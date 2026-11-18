@@ -1,5 +1,19 @@
 # Status
 
+## 2026-11-19 — the Granary's era 4 remodelled from its four-side sheet
+
+- **Done, era 4** (`docs/areas/village-v2/granary-remodel.md`, "Era 4"): a Blender body of its own (`granary4`: the
+  hall 24 by 22, brick to 10.4 under the game's glass, a riveted iron frame with glazing bars and X braces, heavy
+  riveted verges, slate courses, an iron door ring, the clock tower's iron cage, the conservatory's barrel vault on a
+  stone balustrade, the porch on five iron posts with a jib and hook), Blender silos (`granary_silo4`: iron stilt
+  frames and decks, rings, straps, rivets; glass and goo the game's) and one mesh of copper pipes (`granary_pipes4`).
+  The owner's `Window_Iron` in the brick storey. Uploaded, wired.
+- **Seen**: the four sides in the Edit preview beside the sheet (`review/granary-era4-sides.jpg`); the front in one
+  play test at level 40 in daylight (`review/granary-era4-play.jpg`), no error in the console; the great door walked
+  in, the walls and the conservatory's glass stop from inside and out.
+- **Not verified**: a phone; levels 31 to 39 on the new body; the back and the porch in Play.
+- **Next**: era 5 (`Window_Marble`), then the other five houses era by era with his windows, then every emblem.
+
 ## 2026-11-19 — the Granary's era 3 remodelled from its four-side sheet
 
 - **Done, era 3** (`docs/areas/village-v2/granary-remodel.md`, "Era 3"): a Blender body of its own (`granary3`: the

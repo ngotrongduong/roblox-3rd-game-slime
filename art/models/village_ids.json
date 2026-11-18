@@ -282,18 +282,6 @@
 			"ToolStoreTech_Roof": 124890735574936
 		}
 	},
-	"GranaryBody4": {
-		"model": 88020229437450,
-		"texture": 0,
-		"pieces": {
-			"GranaryBody4_Beam": 137598987718735,
-			"GranaryBody4_Door": 89338145041140,
-			"GranaryBody4_Glass": 80065286351182,
-			"GranaryBody4_Lower": 140348793787737,
-			"GranaryBody4_Roof": 117401893745823,
-			"GranaryBody4_Stone": 120262379712752
-		}
-	},
 	"GranaryBody5": {
 		"model": 79402373110592,
 		"texture": 0,
@@ -1558,6 +1546,34 @@
 			"GranaryTurret3_Plaster": 133392139450496,
 			"GranaryTurret3_Stone": 100274932295097,
 			"GranaryTurret3_Timber": 113421593735216
+		}
+	},
+	"GranaryBody4": {
+		"model": 73024023397757,
+		"texture": 0,
+		"pieces": {
+			"GranaryBody4_Beam": 97374947777858,
+			"GranaryBody4_Door": 135756370180534,
+			"GranaryBody4_Gold": 73885572468735,
+			"GranaryBody4_Roof": 95648609854597,
+			"GranaryBody4_Stone": 129011809924022
+		}
+	},
+	"GranaryPipes4": {
+		"model": 108816538791885,
+		"texture": 0,
+		"pieces": {
+			"GranaryPipes4_Copper": 74569490050167,
+			"GranaryPipes4_Gold": 86009037738350
+		}
+	},
+	"GranarySilo4": {
+		"model": 77328195599545,
+		"texture": 0,
+		"pieces": {
+			"GranarySilo4_Gold": 118466256822326,
+			"GranarySilo4_Iron": 105513514494016,
+			"GranarySilo4_Stone": 82331102641863
 		}
 	}
 }

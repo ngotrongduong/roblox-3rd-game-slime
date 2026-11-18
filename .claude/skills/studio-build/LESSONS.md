@@ -735,6 +735,23 @@ the frame too thin, proportions off, the silo bare, the thatch rolled, his windo
   before the upload, as the uploader fills only rows that exist.
 - **Mixed lists and the type checker**: `{ {LEFT, 4.6}, {back, 5.5} }` was read as a list of Vector3s (66
   findings); records `{ n = LEFT, y = 4.6 }` pass.
+
+**Remodelling the Granary's era 4 from its four-side sheet (2026-11-19, `granary4`, `granary_silo4`, `granary_pipes4`)**:
+- **The walk test walks the GROWN house**: at level 40 the house stands 2.14 times its module size, so a wall at hw 12
+  is at x 25.7 in the area's frame. The first walk "went through" the right wall: it had stopped inside it, at -24.5.
+  Read the `Wall` parts' positions in the area's frame before choosing the walk's points.
+- **Teleport above the paving**: at y 2 in `plotAreaFacing`'s frame the character starts under the yard's paving
+  (about 3.4 up) and the first MoveTo goes nowhere; y 6 outside, y 8 inside on the plinth.
+- **Pipes are one mesh**: the copper pipes from the silos' domes over the roof and down to the porch, ten part rods
+  and elbows before, are one mesh of 2304 triangles (`pipe3`: each corner filleted by a short Bezier, rings carried
+  along the path so they never twist; `collar` for the brass flanges), placed at `b.at(0, 0, 0)` like the body.
+- **Rivets cost**: about 375 gold studs at 5 sides were 9380 triangles, the biggest share after the frame; one mesh
+  each stays under the 20000 limit. Space them 1.2 apart, not closer.
+- **A fixture in the way of the owner's piece moves**: the boiler's stack (level 37) stood across his `Window_Iron`
+  in the left wall; it went behind the hall's back left corner instead of losing either.
+- **A wing that changes material**: the glasshouse's wing becomes an all-glass conservatory, while the hall's brick
+  reaches 10.4 and the wing is 8.8 tall: the wing gets its own storey list (glass from the floor), and its
+  `b.timber` from `lowerH` is skipped (a negative height otherwise).
 - **A detail the sheet has not stays**: the small corbelled turret at the front right corner (level 28) is not on
   the era-3 sheet; it is kept, as nothing the owner has seen is taken away without his note.
 

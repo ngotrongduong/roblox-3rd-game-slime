@@ -361,6 +361,14 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     `footprint` (banners, flower boxes, lantern panes, the jib): judge those in Play, not as missing. A new mesh
     field (the silo's `Gold`) needs its `ConfigMeshyKit` row BEFORE the upload, or its id lands nowhere. A Luau
     list of mixed pairs (`{ {LEFT, 4.6} }`) is read by the type checker as Vector3s: use records (`{ n = , y = }`).
+17. **What the Granary's era 4 taught** (2026-11-19, LESSONS "Remodelling the Granary's era 4"): the house GROWS
+    with its level (2.14 times at level 40): a walk test's points are the grown ones, so read a wall part's place in
+    the area's frame first, and teleport at y 6 to 8 (at y 2 the character lands under the paving). Pipes that bend
+    are ONE mesh in the hall's own coordinates (`pipe3`: filleted corners, rings carried along the path), not part
+    rods and elbows. When a remodel puts the owner's piece where an earlier level's fixture stands (the boiler's stack
+    across his window), move the fixture a few studs, never drop it. A wing whose walls change material at the
+    remodel (the glasshouse's conservatory, all glass) gets its own storey list, and any frame drawn from the hall's
+    storey heights (`b.timber` from `lowerH`) is skipped there, or its height comes out below zero.
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.

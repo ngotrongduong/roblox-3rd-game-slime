@@ -91,8 +91,8 @@ Not seen: a phone, the other levels of era 2, the porch and the back in Play.
 ## Era 3 (level 30)
 
 The sheet: a stone ground storey under a half-timbered one, a steep front gable with a smaller gable over it, a clock
-tower behind the ridge, a crenellated stone corner tower at the front left (the game's right, -x), three stone silos
-on timber stilt frames behind with gold bands, a porch along the left and a jib with a hook.
+tower behind the ridge, a crenellated stone corner tower at the back left (+x), three stone silos on timber stilt
+frames behind with gold bands, a porch along the right and a jib with a hook.
 
 | What | Drawing | Game before | New |
 |------|---------|-------------|-----|
@@ -100,11 +100,11 @@ on timber stilt frames behind with gold bands, a porch along the left and a jib 
 | front gable | a gablet 11.4 wide up to 20.1 over the timber storey, studs, a collar, braces, a king post | none | gw 5.7, studs at ±2.6 to 15.1, collar ±2.9, braces, king post |
 | great door | 7.4 wide, crown 6.2 over the floor, a stone ring of voussoirs, leaves open | thin ring, keystone | ring 1.8 deep, 11 voussoirs and a keystone, the module's keystone off |
 | stone | ashlar blocks, quoins at the corners | flat Limestone | ashlar pillows, quoins |
-| corner tower | a round stone tower 3.5 across at the front right, a corbelled crenellated top, a red cone | a square part turret | `GranaryTurret3`: drum with staggered joints, 16 corbels, 12 merlons, the owner's `Window_StoneArch` five times, a red cone and a flag |
+| corner tower | a round stone tower 3.5 across at the back left (x 13.8, z 22), a corbelled crenellated top, a red cone | a square part turret | `GranaryTurret3`: drum with staggered joints, 16 corbels, 12 merlons, the owner's `Window_StoneArch` five times, a red cone and a flag |
 | clock tower | behind the ridge (z 10), 6.2 wide, a flared red cap | at the old spot | zt 10, the clock 0.27 of its width |
 | silos | three, 5.7 across, stone blocks, a timber stilt frame with X braces, a gold band, an iron hoop with rivets, a pipe, red cones | wood on the ground | `GranarySilo3` at (-9, 26.4), (-15, 26.4), (-21, 26.4); the third from level 26 |
 | right side | a wall gable over the middle bays (to 18.7), a dormer | big part dormer | the wall gable in the body, one dormer at z 19.5 |
-| left side | a two-storey wing with its own gable, the porch on posts | part wing | the wing in the body (6.5 out), the porch 1.0..22 at 8.0 to 9.6 |
+| sides | a two-storey wing with its own gable on the left, the porch on posts on the right | part wing | the wing in the body (6.5 out), the porch 1.0..22 at 8.0 to 9.6 |
 | windows | stone-arched, warm glass | parts | the owner's `Window_StoneArch` everywhere, the gable's at 1.25 |
 | fixtures | banners each side of the door, lanterns, ivy, flags on the tower and the turret | other spots | banners at ±8.8, lanterns at ±6.7 6.6, ivy on the wing, flags on the clock tower and the turret |
 
@@ -119,3 +119,36 @@ play test at level 30, daylight (`review/granary-era3-play.jpg`, all of them the
 and the right wall stops from inside and out. Left for the owner's marks: the sheet's ridge reads lower, its back
 eaves lower, and its front shows the corner tower among the silos.
 Not seen: a phone, the other levels of era 3, the back in Play.
+
+## Era 4 (level 40)
+
+The sheet: a glasshouse hall, a tall brick storey under a band of glass in a riveted iron frame, a low slate roof with
+a glass gable and the neon slime in it; a square glass clock tower with a ribbed dome; a glass conservatory with a
+barrel vault on a stone balustrade on the left; a porch on iron posts along the right with a jib and a hook; three
+glass silos of goo on iron frames behind; copper pipes from the silos' domes over the roof.
+
+| What | Drawing | Game before | New |
+|------|---------|-------------|-----|
+| hall | 24 wide, 22 deep, brick to 10.4, eaves 13.6, ridge 21 (pitch about 0.6) | 23 by 17, brick to 5.8, a steep roof | `granary4()`: hw 12, d 22, wallH 13.6, rise 7.4, the shell's brick and glass kept as the game's |
+| frame | heavy iron posts and beams, rivets on every member, X braces in the glass band | thin part posts | corner and door posts, a beam over the brick with rivets, glazing bars, X braces, foot courses |
+| gables | iron verges with rivets, a tie, struts, glazing bars, the slime free in the middle | part truss through the slime | verges 0.9 wide, 8 rivets each, struts beside the slime, a short king post above it |
+| great door | 10.8 wide, an iron ring with rivets, wooden leaves open | brick piers, a gold keystone | the ring and jambs in the body, the piers left out; the gear over the ring from level 36 |
+| roof | blue slate courses, iron verge bars, an iron ridge with gold studs | flat slab | slate courses, riveted verges and ridge |
+| clock tower | glass in an iron cage, 9 wide, a ribbed dome | 8 wide | the cage in the body (posts, legs, two ties, four bands, mullions) |
+| conservatory | a barrel vault of glass on iron ribs on a stone balustrade, arched heads between its posts | a brick wing under a glass vault | out 9.5, 15 long, walls 8.8, rise 4.6: balusters, arched posts, 7 riveted ribs, purlins, a fan at each end; its walls all glass |
+| porch | slates on five iron posts with knee braces, a jib, a pulley, a chain and a hook | three posts | `LEAN_4`: 1..20, 7 out, 9.8 at the wall; five posts as the body's |
+| silos | three glass drums of goo on iron stilts with X braces, iron rings, straps, rivets, ribbed domes | on the ground | `GranarySilo4` at (-10, 26.8), (-16.6, 26.8), (-23.2, 26.8): deck 8, drum to 16; glass and goo are the game's |
+| copper pipes | big copper pipes from each dome over to the roof and down to the porch | thin part rods | `GranaryPipes4`: one mesh, filleted bends, brass flanges; the old rods off when it is there |
+| windows | lit windows in the brick storey | part rows | the owner's `Window_Iron` four times at the back, once in the left wall behind the conservatory |
+
+The code: `granary4()`, `granary_silo4()`, `granary_pipes4()` and the helpers `pipe3`, `collar` in
+`tools/blender/landmark_bodies.py`; `LEAN_4`, `SILOS_4`, `SILO_4_DECK`, `SILO_4_TOP`, `ZT_4` and the era-4 branches in
+`src/server/Granary.luau`. The boiler (level 37) moved behind the hall's back left corner, clear of the owner's window
+in the left wall. Kept though the sheet has none: the turrets at the wing's back corner and the hall's front right
+(on from level 31).
+
+Seen: the four sides in the Edit preview beside the sheet (`review/granary-era4-sides.jpg`) and the front in one play
+test at level 40, daylight (`review/granary-era4-play.jpg`). In Play (the house grown 2.14 times at that level, so the
+walk's points are the grown ones) the great door walks in, the right wall and the left wall behind the conservatory
+stop from inside and out, the conservatory's outer glass stops from both sides, and the hall opens into it.
+Not seen: a phone, the other levels of era 4, the back in Play.

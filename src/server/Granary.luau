@@ -57,6 +57,12 @@ local SILO_3_TOP = 22.1 -- (GranarySilo3: its stone rim's top)
 local ZT_3 = 10
 local GABLE_3_TOP = 20.1
 local TURRET_3 = { 13.8, 22, 3.5, 19.5 }
+-- the glasshouse's own (era 4, remodelled on its four-side sheet 2026-11-19): the porch on five iron posts (as LEAN_1),
+-- the three silos on iron stilts behind the hall (their deck and their drum's top), the tower
+local LEAN_4 = { 1.0, 20.0, 7.0, 9.8, 0.40 }
+local SILOS_4 = { { -10, 26.8 }, { -16.6, 26.8 }, { -23.2, 26.8 } }
+local SILO_4_DECK, SILO_4_TOP = 8, 16
+local ZT_4 = 9
 -- the shell's parts that an era's Blender body stands for (see THE BODY FROM BLENDER in `raise`)
 local function names(list: string, less: string?): { [string]: boolean }
 	local set: { [string]: boolean } = {}
@@ -307,20 +313,20 @@ local LOOKS: { Look } = {
 		},
 	},
 	{
-		hw = 11.5,
-		d = 17,
-		wallH = 12,
-		rise = 9,
+		hw = 12,
+		d = 22,
+		wallH = 13.6,
+		rise = 7.4,
 		over = 1,
-		doorW = 10,
-		doorH = 8.4,
-		lowerH = 5.8,
+		doorW = 10.8,
+		doorH = 8.6,
+		lowerH = 10.4,
 		jet = 0,
 		glassWalls = true,
-		floors = { 5.8, 8.9, 12 },
-		rows = { { 3.6, 1.6, 2, 0 } },
+		floors = { 10.4, 13.6 },
+		rows = {},
 		timber = true,
-		wing = { out = 8.5, len = 10, wallH = 7, rise = 3.4 },
+		wing = { out = 9.5, len = 15, wallH = 8.8, rise = 4.6 },
 		-- (the owner, 2026-11-16: "the fourth era is a steel-framed glasshouse": glass in a dark steel frame on a
 		-- brick foot, brick piers at the door and the corners, as the reference has it. Measured on the four-side
 		-- sheet, 2026-11-18: grey iron, not navy; mint-teal glass; a light stone foot; the brick storey's windows lit
@@ -341,7 +347,7 @@ local LOOKS: { Look } = {
 		accent = C(196, 112, 66),
 		cloth = C(40, 80, 160),
 		gold = C(224, 170, 70),
-		tower = 8,
+		tower = 9,
 		towerWall = C(100, 210, 192),
 		towerRoof = "glass",
 		towerCap = C(100, 210, 192),
@@ -448,6 +454,8 @@ function Granary.footprint(level: number): (number, number, number, number)
 		x0, z1 = SILOS_2[2][1] - L.siloR - 1.6, SILOS_2[2][2] + L.siloR + 1.6
 	elseif era == 3 then
 		x0, z1 = SILOS_3[3][1] - L.siloR - 1.6, SILOS_3[3][2] + L.siloR + 1.6
+	elseif era == 4 then
+		x0, z1 = SILOS_4[3][1] - L.siloR - 1.6, SILOS_4[3][2] + L.siloR + 1.6
 	end
 	return Architecture.grownBox("Granary", SPLIT_Z, PIVOT_X, PIVOT_Z, x0, L.hw + 17, 0, z1)
 end
@@ -507,6 +515,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		leanZ0, leanZ1, leanOut, leanSlope = LEAN_2[1], LEAN_2[2], LEAN_2[3], LEAN_2[5]
 	elseif era == 3 then
 		leanZ0, leanZ1, leanOut, leanSlope = LEAN_3[1], LEAN_3[2], LEAN_3[3], LEAN_3[5]
+	elseif era == 4 then
+		leanZ0, leanZ1, leanOut, leanSlope = LEAN_4[1], LEAN_4[2], LEAN_4[3], LEAN_4[5]
 	end
 
 	-- a wall or a floor from corner to corner
@@ -737,8 +747,10 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		end
 	end
 	if L.glassWalls then
-		-- brick piers at the front corners, a stone cap on each and along the brick foot
-		for _, s in { -1, 1 } do
+		-- brick piers at the front corners, a stone cap on each and along the brick foot (the body's iron posts
+		-- stand there instead)
+		local piers: { number } = if bodied then {} else { -1, 1 }
+		for _, s in piers do
 			b.box("Pier", 1.4, spring - BASE, 1.4, b.at(s * (hw - 0.5), (BASE + spring) / 2, 0.5), L.lower)
 			b.trim("PierCap", 1.7, 0.35, 1.7, b.at(s * (hw - 0.5), spring + 0.17, 0.5), L.stone)
 		end
@@ -819,7 +831,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		-- (the town's body hips its front round a steep gable: the front ghost wedge would show through the hip)
 		if bodied and era == 3 then -1 else nil
 	)
-	local tw, zT = L.tower, if era == 2 then ZT_2 elseif era == 3 then ZT_3 else d * 0.55
+	local tw, zT = L.tower, if era == 2 then ZT_2 elseif era == 3 then ZT_3 elseif era == 4 then ZT_4 else d * 0.55
 	if f >= 18 then
 		-- a golden crest along the ridge
 		for z = 0.4, d - 0.4, 1.7 do
@@ -910,7 +922,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	end
 	if f >= 16 and era == 4 then
 		-- the gear over the door
-		local face, r = b.face(0, doorTop + 1.3, 0, FRONT), 1.1
+		-- (on the body, above its iron door ring)
+		local face, r = b.face(0, doorTop + (if bodied then 2 else 1.3), 0, FRONT), 1.1
 		local s = r * 2.5 / 1.994 -- (its teeth as far out as the stand-in's)
 		-- (a dark plate behind it: brass teeth on pale glass could not be read)
 		b.disc("GearBack", r * 1.35, 0.1, face * CFrame.new(0, 0, -0.05), L.beam)
@@ -1117,6 +1130,15 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		painted("Window_StoneArch", b.face(hw + W.out / 2, 4.6, wz1, back), 0.8)
 		painted("Window_StoneArch", b.face(wx, 4.4, wc, LEFT), 0.85)
 		painted("Window_StoneArch", b.face(wx, 9.9, wc, LEFT), 0.55)
+	elseif era == 4 and bodied then
+		leanHi = LEAN_4[4]
+		-- the glasshouse's (his Window_Iron), in its brick storey: two each side of the back door between the iron
+		-- posts, one in the left wall behind the conservatory (above the brick, the walls are the game's glass)
+		local back = Vector3.new(0, 0, 1)
+		for _, x in { -9.4, -4.95, 4.95, 9.4 } do
+			painted("Window_Iron", b.face(x, 5.6, d, back), 1)
+		end
+		painted("Window_Iron", b.face(hw, 5.4, 19.8, LEFT), 1)
 	end
 	for ri, row in L.rows do
 		local low = ri == 1 -- (flower boxes and awnings on the ground floor's windows only)
@@ -1536,7 +1558,9 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		-- a paved walk along its outer wall (thin, on the lawn: the slime-tech conveyor stands on it)
 		b.trim("WingWalk", 4.4, 0.12, W.len, b.at(x1 + 0.3 + 2.2, 0.06, zc), L.stone)
 		b.trim("WingFloor", W.out - T, 0.1, W.len - T * 2, b.at(x0 + (W.out - T) / 2, BASE + 0.05, zc), floorColour)
-		for _, st in storeys do
+		-- (the glasshouse's body makes its wing a conservatory: glass all the way down to its balustrade)
+		local wingStoreys: { { any } } = if era == 4 and bodied then { { BASE, W.wallH, L.wall, 0 } } else storeys
+		for _, st in wingStoreys do
 			local y0, y1, colour = st[1] :: number, math.min(st[2] :: number, W.wallH), st[3] :: Color3
 			slab("WingWall", x0, x1, y0, y1, WING_Z0, WING_Z0 + T, colour)
 			slab("WingWall", x0, x1, y0, y1, wz1 - T, wz1, colour)
@@ -1586,7 +1610,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		end
 		-- its frame, where the hall has one
 		local wy0 = if L.glassWalls then lowerTop else BASE
-		if L.timber and era ~= 3 then
+		if L.timber and era ~= 3 and not (era == 4 and bodied) then
 			local y, h = (wy0 + W.wallH) / 2, W.wallH - wy0
 			b.timber(b.face(x0 + W.out / 2, y, WING_Z0, FRONT), W.out, h, L.beam)
 			b.timber(b.face(x1, y, zc, LEFT), W.len, h, L.beam)
@@ -1671,11 +1695,13 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			- (if era == 1 then 0.8 * math.sqrt(1 + slope ^ 2) + 0.3 elseif era == 2 or era == 3 then 0.62 else 0.4)
 		b.trim("LeanBeam", 0.4, 0.4, len + 0.6, b.at(px, beamY, zc), L.board)
 		-- (the village's porch stands on six, as its sheet has it)
+		-- (the glasshouse's on five)
 		local postZ = { leanZ0 + 0.3, zc, leanZ1 - 0.3 }
-		if era == 2 then
+		if era == 2 or (era == 4 and bodied) then
+			local n = if era == 2 then 5 else 4
 			postZ = {}
-			for i = 0, 5 do
-				postZ[i + 1] = leanZ0 + 0.3 + i * (len - 0.6) / 5
+			for i = 0, n do
+				postZ[i + 1] = leanZ0 + 0.3 + i * (len - 0.6) / n
 			end
 		end
 		for pi, z in postZ do
@@ -1761,6 +1787,11 @@ local function raise(m: Instance, frame: CFrame, level: number)
 					table.insert(spots, { at[1], at[2], sh })
 				end
 			end
+		elseif era == 4 and bodied then
+			-- (the glasshouse's three on iron stilts in a row behind the hall, as its back and right views have them)
+			for _, at in SILOS_4 do
+				table.insert(spots, { at[1], at[2], sh })
+			end
 		else
 			if f >= 1 then
 				table.insert(spots, { x1, z1, sh })
@@ -1778,13 +1809,18 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			-- and straps), drawn at the era's height; else a pad and the drum of parts
 			-- (the village's, GranarySilo2, on a timber stilt frame: drawn at its own size)
 			-- (the town's, GranarySilo3: a stone drum in a timber frame, a gilded band, an iron hoop and pipe)
+			-- (the glasshouse's, GranarySilo4: an iron stilt frame and deck, the drum's rings, straps and rivets; its
+			-- glass and goo are the game's)
 			local kind = if era == 1
 				then "GranarySilo1_"
 				elseif era == 2 then "GranarySilo2_"
 				elseif era == 3 then "GranarySilo3_"
+				elseif era == 4 and bodied then "GranarySilo4_"
 				else nil
 			local sy = if era == 1 then h / sh else 1
-			local drum = kind and piece(kind .. "Planks", b.at(x, 0, z), 1, sy, 1, L.siloDrum)
+			local first = if era == 4 then "Iron" else "Planks"
+			local drum = kind
+				and piece(kind .. first, b.at(x, 0, z), 1, sy, 1, if era == 4 then L.siloHoop else L.siloDrum)
 			local drumTop = 0.4 + 0.8 + h
 			if kind and drum then
 				local slots: { { any } } = {
@@ -1795,10 +1831,27 @@ local function raise(m: Instance, frame: CFrame, level: number)
 					{ "Gold", L.gold },
 				}
 				for _, slot in slots do
-					piece(kind .. slot[1], b.at(x, 0, z), 1, sy, 1, slot[2], slot[3])
+					if slot[1] ~= first then
+						piece(kind .. slot[1], b.at(x, 0, z), 1, sy, 1, slot[2], slot[3])
+					end
 				end
 				-- (a mesh does not collide: what stops a player)
-				if era == 1 then
+				if era == 4 then
+					drumTop = SILO_4_TOP
+					local dh = SILO_4_TOP - SILO_4_DECK
+					local glass =
+						b.cyl("SiloGlass", sr, dh, b.at(x, SILO_4_DECK + dh / 2, z), L.siloDrum, Enum.Material.Glass)
+					glass.Transparency = 0.65
+					local goo = L.goo or L.glass
+					b.cyl("SiloGoo", sr - 0.35, dh * 0.72 - 0.3, b.at(x, SILO_4_DECK + dh * 0.36, z), goo, nil, false)
+					b.cyl("SiloGooTop", sr - 0.35, 0.3, b.at(x, SILO_4_DECK + dh * 0.72, z), goo, M.Neon, false)
+					for _, sx in { -1, 1 } do
+						for _, sz in { -1, 1 } do
+							local at = b.at(x + sx * 3.1, SILO_4_DECK / 2, z + sz * 3.1)
+							b.box("SiloStop", 0.7, SILO_4_DECK, 0.7, at, L.beam).Transparency = 1
+						end
+					end
+				elseif era == 1 then
 					drumTop = h + 0.28
 					b.cyl("SiloStop", sr, h, b.at(x, h / 2, z), L.siloDrum).Transparency = 1
 				elseif era == 3 then
@@ -1857,13 +1910,18 @@ local function raise(m: Instance, frame: CFrame, level: number)
 				end
 			end
 			table.insert(tips, Vector3.new(x, capTop, z))
-			if era == 4 and i > 1 then
+			if era == 4 and i > 1 and not bodied then
 				-- copper pipes link the goo silos
 				local y = 0.4 + 0.8 + spots[1][3] * 0.3
 				b.rod("SiloPipe", 0.3, Vector3.new(spots[1][1], y, spots[1][2]), Vector3.new(x, y, z), L.accent)
 			end
 		end
-		if era == 4 and #spots >= 1 then
+		-- (the glasshouse's body has its own: GranaryPipes4, from each silo's dome over to the roof and the porch)
+		local piped = era == 4
+			and bodied
+			and piece("GranaryPipes4_Copper", b.at(0, 0, 0), 1, 1, 1, L.accent)
+			and piece("GranaryPipes4_Gold", b.at(0, 0, 0), 1, 1, 1, L.gold)
+		if era == 4 and #spots >= 1 and not piped then
 			-- and one feeds the hall, with a valve wheel
 			local y = 0.4 + 0.8 + sh * 0.6
 			b.rod("SiloPipe", 0.3, Vector3.new(x1, y, z1), Vector3.new(-hw, y, z1), L.accent)
@@ -1985,7 +2043,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 
 	-- THE BOILER behind the wing, with its stack ------------------------------------------------------------
 	if f >= 17 then
-		local sx, sz, st = hw + 1.7, wz1 + 2, wallH + 3.5
+		-- (the glasshouse body's: behind the hall's back left corner, clear of the owner's window in the left wall)
+		local sx, sz, st = hw + 1.7, if era == 4 and bodied then d + 2.2 else wz1 + 2, wallH + 3.5
 		b.box("BoilerFoot", 3.4, 0.5, 3.4, b.at(sx, 0.25, sz), L.stone)
 		b.cyl("Boiler", 1.4, 3, b.at(sx, 2, sz), L.accent)
 		for _, t in { 0.9, 3.1 } do
