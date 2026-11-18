@@ -152,3 +152,40 @@ test at level 40, daylight (`review/granary-era4-play.jpg`). In Play (the house 
 walk's points are the grown ones) the great door walks in, the right wall and the left wall behind the conservatory
 stop from inside and out, the conservatory's outer glass stops from both sides, and the hall opens into it.
 Not seen: a phone, the other levels of era 4, the back in Play.
+
+## Era 5 (level 50)
+
+The sheet: a white marble palace; four giant columns before the front under a deep entablature and a pediment with
+blue raking cornices, gold edges and the crowned slime crest; the great door's round arch in a moulded ring with a gold
+keystone, blue leaves; banners between each pair of columns; pilasters round the sides and the back; a square clock
+tower with columns at its corners under a big ribbed dome; a second dome on its drum on the right slope; a pavilion
+on the left with its own pediment; an arcade along the right; three golden silos in rings of columns behind.
+
+| What | Drawing | Game before | New |
+|------|---------|-------------|-----|
+| hall | 24 wide, 22 deep, eaves 12.8, ridge 19.3 | 24 by 18, plain marble, few details | `granary5()`: hw 12, d 22, wallH 12.8, rise 6.5; a moulded foot of two courses under a cap |
+| front | four giant round columns on pedestals, a deep entablature, a pediment, acroteria | flat wall, a part pediment | columns at x 7.4 and 10.9, z -0.85, r 0.6; entablature 11.05..12.4 out 2 over them; the tympanum, blue raking bands on gold strips, gold balls at the apex and the feet |
+| great door | a round arch, a moulded ring, a gold keystone, leaves open in | a low arch in three cuts, a gold block | round arch R 5 (the module's cuts inside it), the ring 0.85 marble and 0.2 gold, a tapered gold keystone, jamb pilasters, arched leaves with gold panels swung into the hall; the module's keystone off |
+| sides and back | pilasters in every bay, an entablature with blocks under the cornice | gold bands | paired with the owner's windows: 7 pilasters a side, the entablature's cornice in the roof's slab (the roof-line rule); the back's small door under a gold hood |
+| roof | blue tiles, a gold ridge, a balustrade along it behind the tower | flat slab | tiles past the pediments, gold fascias, a gold ridge roll, a balustrade on a marble plinth from z 11.7 to 21.7; the module's ridge crest off |
+| clock tower | marble, columns at the corners, a cornice, the dome | a box | `ZT_5` 6.5, 9 wide: the shaft, a string course over the ridge, four columns, a gold band and cornice; the dial r 0.27 of the tower as era 3 |
+| second dome | a drum with pilasters and lit panes on the right slope, a ribbed dome | none | `DOME_5`: the drum at (-5.5, 15), r 3.9, top 20.8 in the body (8 pilasters, gold-framed lit panes, a cornice); the game's RoyalDome r 3.7 on it |
+| wing | a pavilion with pilasters and a pediment, a small pediment over its outer wall | 10 long, a part gable | out 9, 16 long, walls 9.4, rise 3.2: pilasters at the ends, an entablature, pediments front and back, tiles, a gold ridge; the module's wing roof, windows and eye off |
+| porch | an arcade of round arches on columns along the right | three round posts | `LEAN_5`: 1..21, 6.6 out, 9.4 at the wall; five columns on pads, four arches with rings and gold keystones under an entablature, tiles, rafters |
+| silos | three golden drums in rings of eight columns, gold hoops, a marble ring beam, blue domes | parts | `GranarySilo5` at (-10, 27), (-17, 27), (-24, 27): the drum to 16, the cap `SILO_5_CAP` 3.7 as wide as the ring |
+| windows | lit arched windows in every bay | part rows | the owner's `Window_Marble`: six along the right, one in the left behind the wing, four at the back and three in its pediment, one each in the wing's front and back, three along its outer wall, one in the tower's back, and in the dormers and the turrets (`Window_Iron` in era 4's) |
+
+The code: `granary5()`, `granary_silo5()` in `tools/blender/landmark_bodies.py`; `LEAN_5`, `SILOS_5`, `SILO_5_TOP`,
+`SILO_5_CAP`, `ZT_5`, `DOME_5` and the era-5 branches in `src/server/Granary.luau`. Moved, not taken out: the turret of
+the hall's front right corner (on from level 28) to the back right corner, its window looking right (the front corner
+is the pediment's, over a giant column); the wing's turret (from level 27) to the wing's back corner, as era 4's; the
+small dormers (from level 8) to the tower's front, clear of the wall gable; the door's banners and lanterns between
+the columns; the wing's banners either side of its window; the boiler (from level 37) behind the hall's back left
+corner. The portico (level 46) stands before the door as it did, its balustrade a balcony over the entrance; the Edit
+preview cuts it (it is outside the house's footprint), the play shot shows it.
+
+Seen: the four sides in the Edit preview beside the sheet (`review/granary-era5-sides.jpg`) and the front in one play
+test at level 50, daylight (`review/granary-era5-play.jpg`). In Play (grown 2.2 times) the great door walks in, the
+right wall stops from inside and from outside through the arcade, the hall opens into the wing and the wing's outer
+wall stops, the left wall behind the wing stops; walking to the back the store's loft stops first.
+Not seen: a phone, the other levels of era 5, the back in Play.

@@ -755,6 +755,24 @@ the frame too thin, proportions off, the silo bare, the thatch rolled, his windo
 - **A detail the sheet has not stays**: the small corbelled turret at the front right corner (level 28) is not on
   the era-3 sheet; it is kept, as nothing the owner has seen is taken away without his note.
 
+**Remodelling the Granary's era 5 from its four-side sheet (2026-11-19, `granary5`, `granary_silo5`)**:
+- **Walk the ladder's features against the new body before wiring**: the tower moved to the front (z 6.5) and the
+  house deepened to 22, so the small right dormer (at d x 0.22) and the wall dormer (at the tower) merged into one;
+  the corner turret stood over a giant column, the pediment's corner and the wing's window. Each was moved (the
+  dormers to the tower's front, the turrets to the back corners, the turret's window given a direction), none
+  dropped. A first look at the Edit preview's right side found the merged dormers at once.
+- **The Edit preview cuts the portico**: everything more than 2.5 studs before the front's footprint (z 0) goes,
+  so the portico, the dock and the pedestals are not in `landmark_sides.luau`'s pictures; judge them in Play. I
+  looked for missing parts first: list the names in the preview's model before suspecting the code.
+- **Classical detail is cheap in triangles and quick from local moulds**: pilasters, round columns (lathed foot,
+  tapered shaft, capital), entablatures with blocks under the cornice, pediments with raking bands, balustrades with
+  lathed balusters, an arcade of round arches with rings and keystones: 30000 triangles for the whole hall, 2500 for a
+  silo. Written once inside the era's builder, on the face coordinates `lbox` uses.
+- **A round arch over the module's three straight cuts**: the module's opening (rise 0.36 of the width) lies outside
+  a round arch of radius w/2 everywhere but the crown, so the body's arch hides the ghost wall's cut edges.
+- **An empty `rows` list** (the owner's windows placed by hand) needs every `L.rows[1]` guarded, or the part
+  fallback (no body) errors.
+
 **The owner's fences and gates round the yards (2026-11-18, `src/server/YardKit.luau`)**:
 - **Where a section's posts stand**: a fence GLB with the half turn has its +x end at the section's START in the
   game. A section with its start post cut (`tools/blender/fence_open.py`, `<key>_open.glb`) keeps one post at its

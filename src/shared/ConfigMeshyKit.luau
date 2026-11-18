@@ -836,22 +836,30 @@ return {
 			{ mesh = 86009037738350, tex = "", size = { 33.975, 13.969, 21.32 }, at = { -6.65, 16.215, 16.6 } },
 		},
 		GranaryBody5_Stone = {
-			{ mesh = 138247988475325, tex = "", size = { 39.7, 1.2, 24.3 }, at = { 1.45, 0.6, 7.35 } },
+			{ mesh = 127773394794577, tex = "", size = { 40.37, 1.2, 27.12 }, at = { 1.135, 0.6, 8.76 } },
 		},
-		GranaryBody5_Wall = { { mesh = 126018844219259, tex = "", size = { 33, 25.48, 18 }, at = { 4.5, 13.94, 9 } } },
-		GranaryBody5_Beam = { { mesh = 88032145048563, tex = "", size = { 30.8, 12.1, 18.8 }, at = { -3, 6.75, 9 } } },
+		GranaryBody5_Wall = {
+			{ mesh = 89995920316541, tex = "", size = { 39.72, 24.56, 23.87 }, at = { 1.36, 13.48, 10.365 } },
+		},
+		GranaryBody5_Beam = {
+			{ mesh = 137285883292440, tex = "", size = { 40.65, 26.31, 24.65 }, at = { 1.325, 13.155, 10.325 } },
+		},
 		GranaryBody5_Board = {
-			{ mesh = 99085353941991, tex = "", size = { 40.496, 25.98, 20.54 }, at = { 1.822, 14.19, 9 } },
+			{ mesh = 102145453555233, tex = "", size = { 40.93, 24.72, 25.05 }, at = { 1.2, 13.38, 10.625 } },
 		},
 		GranaryBody5_Roof = {
-			{ mesh = 77296476146988, tex = "", size = { 40.978, 13.551, 20.5 }, at = { 1.511, 13.024, 9 } },
+			{ mesh = 107077260159450, tex = "", size = { 40.888, 12.385, 24.1 }, at = { 1.214, 13.135, 11 } },
 		},
 		GranaryBody5_Door = {
-			{ mesh = 77004123819082, tex = "", size = { 11.966, 8.25, 17.308 }, at = { 0, 5.355, 9.446 } },
+			{ mesh = 95416147398650, tex = "", size = { 11.972, 8.44, 21.333 }, at = { 0, 5.46, 11.473 } },
 		},
 		GranaryBody5_Glass = {
-			{ mesh = 77888356830769, tex = "", size = { 33.26, 8.5, 18.12 }, at = { 4.57, 7.65, 9 } },
+			{ mesh = 99059005703440, tex = "", size = { 5.872, 1.9, 7.766 }, at = { -6.447, 18.75, 15 } },
 		},
+		GranarySilo5_Stone = { { mesh = 89496869941819, tex = "", size = { 8.1, 1, 8.1 }, at = { 0, 0.5, 0 } } },
+		GranarySilo5_Planks = { { mesh = 86490665067389, tex = "", size = { 6, 14.1, 6 }, at = { 0, 8.05, 0 } } },
+		GranarySilo5_Iron = { { mesh = 108550478879229, tex = "", size = { 8.34, 14.7, 8.34 }, at = { 0, 8.65, 0 } } },
+		GranarySilo5_Gold = { { mesh = 106152511359314, tex = "", size = { 8.16, 14.5, 8.16 }, at = { 0, 8.25, 0 } } },
 		-- The Kitchen's five era bodies (tools/blender/landmark_bodies.py, `kitchen`), and era 1's three parts a level
 		-- switches: the open truss of its first levels, the plaster gable that closes it, the chimney's upper stack.
 		KitchenBody1_Stone = {

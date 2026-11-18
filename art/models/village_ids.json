@@ -282,19 +282,6 @@
 			"ToolStoreTech_Roof": 124890735574936
 		}
 	},
-	"GranaryBody5": {
-		"model": 79402373110592,
-		"texture": 0,
-		"pieces": {
-			"GranaryBody5_Beam": 88032145048563,
-			"GranaryBody5_Board": 99085353941991,
-			"GranaryBody5_Door": 77004123819082,
-			"GranaryBody5_Glass": 77888356830769,
-			"GranaryBody5_Roof": 77296476146988,
-			"GranaryBody5_Stone": 138247988475325,
-			"GranaryBody5_Wall": 126018844219259
-		}
-	},
 	"KitchenGable1": {
 		"model": 93561948051400,
 		"texture": 0,
@@ -1574,6 +1561,29 @@
 			"GranarySilo4_Gold": 118466256822326,
 			"GranarySilo4_Iron": 105513514494016,
 			"GranarySilo4_Stone": 82331102641863
+		}
+	},
+	"GranaryBody5": {
+		"model": 82683703983206,
+		"texture": 0,
+		"pieces": {
+			"GranaryBody5_Beam": 137285883292440,
+			"GranaryBody5_Board": 102145453555233,
+			"GranaryBody5_Door": 95416147398650,
+			"GranaryBody5_Glass": 99059005703440,
+			"GranaryBody5_Roof": 107077260159450,
+			"GranaryBody5_Stone": 127773394794577,
+			"GranaryBody5_Wall": 89995920316541
+		}
+	},
+	"GranarySilo5": {
+		"model": 78425465397943,
+		"texture": 0,
+		"pieces": {
+			"GranarySilo5_Gold": 106152511359314,
+			"GranarySilo5_Iron": 108550478879229,
+			"GranarySilo5_Planks": 86490665067389,
+			"GranarySilo5_Stone": 89496869941819
 		}
 	}
 }

@@ -2549,6 +2549,407 @@ def granary_pipes4():
 	return [("GranaryPipes4_Copper", cu, (0, 0, 0), "Copper", 35), ("GranaryPipes4_Gold", gold, (0, 0, 0), "Gold", 35)]
 
 
+def granary5():
+	# era 5 (LOOKS[5] of Granary.luau), remodelled 2026-11-19 on its four-side sheet (views/granary_views_era5.webp,
+	# docs/areas/village-v2/granary-remodel.md "Era 5"): a white marble hall on a moulded foot; four giant columns before
+	# the front under a deep entablature and a pediment with blue raking cornices and golden acroteria; the great door's
+	# round arch in a moulded ring with a golden keystone, its blue leaves open inwards; pilasters and the entablature
+	# round the sides and the back, the back door under a golden hood; blue tiles under a golden ridge and a balustrade
+	# along it behind the tower; the clock tower's marble shaft with columns at its corners; the drum of a second dome on
+	# the right slope; the wing's pavilion on the left under its own pediment; the porch's arcade on five columns along
+	# the right. The windows are the owner's (Window_Marble); the domes, the crest, the portico, the turrets and the silos
+	# (granary_silo5) are the game's.
+	hw, d, wall_h, rise, over = 12.0, 22.0, 12.8, 6.5, 1.0
+	ridge, pitch = wall_h + rise, rise / hw
+	dw, door_top = 10.0, BASE + 8.6
+	R = dw / 2  # a round arch (the module's straight cuts lie inside it)
+	spring = door_top - R
+	t_roof = 0.6
+	drop = t_roof * math.sqrt(1 + pitch * pitch)
+	w_out, w_len, w_h, w_rise = 9.0, 16.0, 9.4, 3.2  # the module's LOOKS[5].wing
+	wz0, wz1 = 1.6, 1.6 + w_len
+	wzc, x1, xm = (wz0 + wz1) / 2, hw + w_out, hw + w_out / 2
+	zt, tw = 6.5, 9.0  # the module's ZT_5 and LOOKS[5].tower
+	lean = (1.0, 21.0, 6.6, 9.4, 0.32)  # the module's LEAN_5
+	dx, dz, d_top, d_r = -5.5, 15.0, 20.8, 3.9  # the module's DOME_5: the second dome's drum
+	ent = 11.05  # the entablature round the hall, to 12.4: on the eave sides its cornice lies in the roof's slab
+	eave_x = hw + over
+	eave_y = ridge - pitch * eave_x
+
+	paint = PAINT[5]
+	alias, first = {}, {}
+	for k in FIELDS:
+		if paint[k] in first:
+			alias[k] = first[paint[k]]
+		else:
+			first[paint[k]] = k
+
+	def mk():
+		own = {k: M() for k in FIELDS if k not in alias}
+		return {k: own[alias.get(k, k)] for k in FIELDS}
+
+	out = mk()
+	stone, wallm, beam, gold, roof = out["Stone"], out["Wall"], out["Beam"], out["Gold"], out["Roof"]
+
+	def pilaster(t, u, v0, v1, w=0.8, n1=0.3):
+		# a marble pilaster on a face: a moulded foot, the shaft, a golden capital under its abacus
+		lbox(t["Beam"], u - w / 2 - 0.12, u + w / 2 + 0.12, v0, v0 + 0.45, -0.02, n1 + 0.1, 0.05)
+		lbox(t["Beam"], u - w / 2, u + w / 2, v0 + 0.45, v1 - 0.5, -0.02, n1, 0.04)
+		lbox(t["Gold"], u - w / 2 - 0.12, u + w / 2 + 0.12, v1 - 0.5, v1 - 0.14, -0.02, n1 + 0.1, 0.05)
+		lbox(t["Gold"], u - w / 2 - 0.2, u + w / 2 + 0.2, v1 - 0.14, v1, -0.02, n1 + 0.16, 0.03)
+
+	def entablature(t, u0, u1, v, deep=0.0):
+		# 1.35 high from v: an architrave, a golden line, the frieze, small blocks under a cornice with a golden edge;
+		# `deep` brings it out over columns
+		lbox(t["Beam"], u0, u1, v, v + 0.4, -0.05, deep + 0.3, 0.03)
+		lbox(t["Gold"], u0, u1, v + 0.4, v + 0.55, -0.05, deep + 0.36, 0.02)
+		lbox(t["Wall"], u0, u1, v + 0.55, v + 0.95, -0.05, deep + 0.22)
+		k = max(2, rnd((u1 - u0) / 1.1))
+		for i in range(k + 1):
+			u = u0 + 0.2 + (u1 - u0 - 0.4) * i / k
+			lbox(t["Beam"], u - 0.13, u + 0.13, v + 0.72, v + 0.95, deep + 0.2, deep + 0.55, 0.02)
+		lbox(t["Beam"], u0 - 0.15, u1 + 0.15, v + 0.95, v + 1.27, -0.05, deep + 0.65, 0.05)
+		lbox(t["Gold"], u0 - 0.15, u1 + 0.15, v + 1.27, v + 1.35, -0.05, deep + 0.55, 0.02)
+
+	def foot(t, u0, u1):
+		# the moulded marble foot: two courses of blocks under a cap
+		courses(t["Stone"], u0, u1, 0, BASE, -0.05, 0.32, 2, 2.4)
+		lbox(t["Beam"], u0 - 0.05, u1 + 0.05, BASE, BASE + 0.22, -0.05, 0.4, 0.05)
+
+	def column(x, z, y0, y1, r=0.6, sides=16):
+		# a round marble column in the module's axes: a square plinth, a golden torus, the shaft narrowing a little,
+		# a golden capital and its abacus
+		X, Y = x, -z
+		mbox(beam, x - r - 0.25, x + r + 0.25, y0, y0 + 0.32, z - r - 0.25, z + r + 0.25, 0.05)
+		G.lat(gold, [(r + 0.22, y0 + 0.32), (r + 0.26, y0 + 0.45), (r + 0.12, y0 + 0.58), (r, y0 + 0.62)], sides, X, Y)
+		G.lat(beam, [(r, y0 + 0.6), (r * 1.02, y0 + (y1 - y0) * 0.35), (r * 0.88, y1 - 0.85)], sides, X, Y)
+		G.lat(gold, [(r * 0.86, y1 - 0.9), (r * 0.95, y1 - 0.72), (r * 1.25, y1 - 0.48), (r * 1.4, y1 - 0.3)], sides, X, Y)
+		mbox(gold, x - r * 1.45, x + r * 1.45, y1 - 0.32, y1, z - r * 1.45, z + r * 1.45, 0.04)
+
+	def balustrade(t, u0, u1, v0, n=0.0, h=1.4, posts=2.8):
+		# a marble balustrade on a face: a foot rail, lathed balusters, a rail with a golden line, posts with golden balls
+		lbox(t["Beam"], u0, u1, v0, v0 + 0.2, n - 0.22, n + 0.22, 0.03)
+		lbox(t["Beam"], u0, u1, v0 + h - 0.22, v0 + h, n - 0.26, n + 0.26, 0.04)
+		lbox(t["Gold"], u0, u1, v0 + h - 0.02, v0 + h + 0.05, n - 0.14, n + 0.14)
+		b0, b1 = v0 + 0.2, v0 + h - 0.22
+		k = max(2, rnd((u1 - u0) / 0.5))
+		for i in range(k):
+			u = u0 + (u1 - u0) * (i + 0.5) / k
+			G.lat(t["Wall"], [(0.08, b0), (0.15, b0 + (b1 - b0) * 0.3), (0.07, b0 + (b1 - b0) * 0.7),
+				(0.1, b0 + (b1 - b0) * 0.88), (0.08, b1)], 6, u, n)
+		np_ = max(1, rnd((u1 - u0) / posts))
+		for i in range(np_ + 1):
+			u = u0 + 0.25 + (u1 - u0 - 0.5) * i / np_
+			lbox(t["Beam"], u - 0.25, u + 0.25, v0, v0 + h + 0.08, n - 0.3, n + 0.3, 0.04)
+			G.ball(t["Gold"], (u, n, v0 + h + 0.3), 0.2, 8, 4)
+
+	def pediment(t, base_v, corners):
+		# a gable end's field over its entablature, its top under the roof's slab; the raking cornice under the verge, a
+		# blue band on a golden edge, a golden fascia on the slab's end; golden acroteria at the apex (and the feet)
+		ux = (ridge - drop - base_v) / pitch
+		G.prism(t["Wall"], [(-ux, base_v), (ux, base_v), (0, ridge - drop)], -T, 0.0)
+		for s in (-1, 1):
+			G.bar(t["Roof"], (s * hw, 0.5, wall_h - drop - 0.35), (0, 0.5, ridge - drop - 0.35), 0.9, 0.7)
+			G.bar(t["Gold"], (s * hw, 0.52, wall_h - drop - 0.74), (0, 0.52, ridge - drop - 0.74), 0.94, 0.12)
+			G.bar(t["Gold"], (s * eave_x, over + 0.03, eave_y - drop / 2), (0, over + 0.03, ridge - drop / 2), 0.07,
+				drop + 0.08)
+			if corners:
+				lbox(t["Gold"], s * (hw + 0.2) - 0.32, s * (hw + 0.2) + 0.32, base_v, base_v + 0.45, 1.2, 1.8, 0.04)
+				G.ball(t["Gold"], (s * (hw + 0.2), 1.5, base_v + 0.75), 0.32, 8, 5)
+		lbox(t["Gold"], -0.4, 0.4, ridge - 0.2, ridge + 0.45, 0.35, 1.15, 0.04)
+		G.ball(t["Gold"], (0, 0.75, ridge + 0.8), 0.36, 8, 5)
+
+	F = faces(hw, d, 0.0)  # front, back, left, right
+
+	# the core of the foot under the floors of the hall and the wing
+	mbox(stone, -hw - 0.2, hw + 0.2, 0, BASE - 0.02, -0.2, d + 0.2)
+	mbox(stone, hw, x1 + 0.3, 0, BASE - 0.02, wz0 - 0.3, wz1 + 0.3)
+
+	# the dock before the door (the leaves open inwards, so it is shallow) and its step
+	dock_d, dock_hw = 3.6, dw / 2 + 1.5
+	mbox(stone, -dock_hw + 0.12, dock_hw - 0.12, 0, BASE - 0.1, -dock_d + 0.12, 0)
+	t = mk()
+	courses(t["Stone"], -dock_hw, dock_hw, 0, BASE - 0.14, -0.4, 0, 2, 2.2)
+	Face(0, 0, dock_d).put(out, t)
+	for ang, x in ((-math.pi / 2, dock_hw), (math.pi / 2, -dock_hw)):
+		t = mk()
+		courses(t["Stone"], -dock_d / 2 + 0.4, dock_d / 2 - 0.4, 0, BASE - 0.14, -0.4, 0, 2, 1.8)
+		Face(ang, x, dock_d / 2).put(out, t)
+	for i in range(4):
+		for j in range(2):
+			mbox(stone, -dock_hw + i * dock_hw / 2, -dock_hw + (i + 1) * dock_hw / 2, BASE - 0.14, BASE,
+				-dock_d + j * dock_d / 2, -dock_d + (j + 1) * dock_d / 2, 0.05)
+	sw = dock_hw - 0.5
+	for i in range(3):
+		mbox(stone, -sw + i * sw * 2 / 3, -sw + (i + 1) * sw * 2 / 3, 0, 0.8, -dock_d - 1.2, -dock_d, 0.08)
+
+	# THE FRONT: the wall round the great door's round arch, the foot, the deep entablature over four giant columns on
+	# pedestals, the pediment; the door's moulded ring, its jambs with golden imposts, a golden keystone
+	t = mk()
+	arch_wall(t["Wall"], dw / 2, hw, spring, R, BASE, ent + 1.35)
+	foot(t, -hw - 0.3, -dock_hw)
+	foot(t, dock_hw, hw + 0.3)
+	entablature(t, -hw - 0.5, hw + 0.5, ent, 1.35)
+	pediment(t, ent + 1.35, True)
+	for s in (-1, 1):
+		pilaster(t, s * (dw / 2 + 0.45), BASE, spring, 0.9, 0.35)
+	ring_band(t["Beam"], dw / 2, spring, R, 0.0, 0.85, -0.02, 0.36)
+	ring_band(t["Gold"], dw / 2, spring, R, 0.85, 1.05, -0.02, 0.42)
+	G.prism(t["Gold"], [(-0.5, door_top - 0.25), (0.5, door_top - 0.25), (0.75, door_top + 1.15), (-0.75, door_top + 1.15)],
+		-0.02, 0.6)
+	F[0].put(out, t)
+	for s in (-1, 1):
+		for x in (7.4, 10.9):
+			mbox(beam, s * x - 0.95, s * x + 0.95, 0, BASE + 0.25, -1.8, 0.1, 0.06)
+			mbox(gold, s * x - 1.0, s * x + 1.0, BASE + 0.25, BASE + 0.33, -1.85, 0.12, 0.02)
+			column(s * x, -0.85, BASE + 0.33, ent, 0.6)
+
+	# the leaves, swung open past square into the hall: a round head to the arch's line, golden panel mouldings, a ring
+	leaf_w = dw / 2 - 0.06
+
+	def leaf_top(u):
+		x = dw / 2 - u  # the shut leaf's point `u` from its hinge
+		return spring + math.sqrt((R - 0.12) ** 2 - x * x) if abs(x) < R - 0.12 else spring
+
+	for s in (-1, 1):
+		t = mk()
+		head = [(leaf_w * (8 - j) / 8 + 0.03 * j / 8, 0.0) for j in range(9)]
+		outline = [(0.03, BASE + 0.04), (leaf_w, BASE + 0.04)] + [(u, max(BASE + 0.5, leaf_top(u))) for u, _ in head]
+		G.prism(t["Door"], outline, -0.13, 0.13)
+		for v in (BASE + 1.1, spring - 0.3):
+			lbox(t["Gold"], 0.3, leaf_w - 0.3, v - 0.08, v + 0.08, -0.17, 0.17)
+		for u in (0.38, leaf_w - 0.38):
+			lbox(t["Gold"], u - 0.08, u + 0.08, BASE + 1.1, spring - 0.3, -0.17, 0.17)
+		for n in (-0.17, 0.17):
+			ring(t["Gold"], (leaf_w - 0.55, n, BASE + 3.4))
+		Face(math.radians(s * 10 - 90), s * dw / 2, -(T + 0.2)).put(out, t)
+
+	# THE BACK: pilasters between the owner's four windows and by the small door, the entablature, the pediment (the
+	# owner's windows in it); the door's two leaves shut on the wall in a marble surround under a golden hood
+	t = mk()
+	wall(t["Wall"], -hw, hw, BASE, ent + 1.35)
+	foot(t, -hw - 0.3, hw + 0.3)
+	for s in (-1, 1):
+		for u, w in ((hw - 0.45, 0.9), (7.25, 0.8), (2.95, 0.8)):
+			pilaster(t, s * u, BASE + 0.22, ent, w)
+	entablature(t, -hw - 0.15, hw + 0.15, ent)
+	pediment(t, ent + 1.35, False)
+	bd_w, bd_h = 2.8, 4.8
+	for s in (-1, 1):
+		a, b = sorted((s * 0.03, s * bd_w / 2))
+		lbox(t["Door"], a, b, BASE + 0.22, BASE + bd_h, 0, 0.14, 0.02)
+		cu = s * bd_w / 4
+		for v in (BASE + 1.0, BASE + bd_h - 0.6):
+			lbox(t["Gold"], cu - 0.45, cu + 0.45, v - 0.06, v + 0.06, 0.1, 0.2)
+		for uu in (cu - 0.45, cu + 0.45):
+			lbox(t["Gold"], uu - 0.06, uu + 0.06, BASE + 1.0, BASE + bd_h - 0.6, 0.1, 0.2)
+		G.ball(t["Gold"], (s * 0.25, 0.2, BASE + 2.7), 0.1, 6, 3)
+		pilaster(t, s * (bd_w / 2 + 0.35), BASE + 0.22, BASE + bd_h + 0.2, 0.55, 0.25)
+	hb = BASE + bd_h + 0.55
+	lbox(t["Beam"], -bd_w / 2 - 0.8, bd_w / 2 + 0.8, BASE + bd_h + 0.2, hb, -0.02, 0.5, 0.04)
+	secs = []
+	for k in range(13):
+		c, sn = math.cos(math.pi * k / 12), math.sin(math.pi * k / 12)
+		secs.append([(1.7 * c, -0.02, hb + 0.6 * sn), (1.95 * c, -0.02, hb + 0.85 * sn + 0.05),
+			(1.95 * c, 0.48, hb + 0.85 * sn + 0.05), (1.7 * c, 0.48, hb + 0.6 * sn)])
+	G.sweep(t["Gold"], secs)
+	G.prism(t["Wall"], [(1.7 * math.cos(math.pi * k / 12), hb + 0.6 * math.sin(math.pi * k / 12)) for k in range(13)],
+		-0.02, 0.3)
+	F[1].put(out, t)
+
+	# THE SIDES: pilasters at the bays (on the left none where the wing stands before it), the entablature, the foot;
+	# the left wall open into the wing as the module's
+	bay_z = [0.45 + i * (d - 0.9) / 6 for i in range(7)]
+	for face, sg in ((F[2], 1), (F[3], -1)):
+		t = mk()
+		holes = ((wz0 + T - d / 2, wz1 - T - d / 2, BASE, w_h - 0.8),) if sg > 0 else ()
+		wall(t["Wall"], -d / 2, d / 2, BASE, wall_h - 0.1, holes)
+		for z in bay_z:
+			if not (sg > 0 and wz0 - 0.5 < z < wz1 + 0.5):
+				pilaster(t, sg * (z - d / 2), BASE + 0.22, ent, 0.8)
+		entablature(t, -d / 2 - 0.15, d / 2 + 0.15, ent)
+		if sg > 0:
+			foot(t, -d / 2 - 0.3, wz0 - d / 2 - 0.3)
+			foot(t, wz1 - d / 2 + 0.3, d / 2 + 0.3)
+		else:
+			foot(t, -d / 2 - 0.3, d / 2 + 0.3)
+		face.put(out, t)
+
+	# THE ROOF: blue tiles past the pediments by the overhang, a golden fascia along each eave, a golden ridge roll; a
+	# balustrade on a marble plinth along the ridge behind the tower
+	rows = max(6, rnd(math.hypot(eave_x, ridge - eave_y) / 0.85))
+	for s in (-1, 1):
+		tiled(roof, "z", (s * eave_x, eave_y), (0, ridge), -over, d + over, rows, t_roof, 0.12)
+		mbar(gold, (s * (eave_x + 0.03), eave_y - drop / 2, -over), (s * (eave_x + 0.03), eave_y - drop / 2, d + over), 0.07,
+			drop + 0.08)
+	roll(gold, (0, over + 0.05, ridge + 0.12), (0, -(d + over + 0.05), ridge + 0.12), 0.26)
+	zb0, zb1 = zt + tw / 2 + 0.7, d - 0.3
+	mbox(beam, -0.55, 0.55, ridge - 0.35, ridge + 0.3, zb0, zb1, 0.05)
+	t = mk()
+	balustrade(t, -(zb1 - zb0) / 2, (zb1 - zb0) / 2, ridge + 0.3, 0.0, 1.3)
+	Face(-math.pi / 2, 0.0, -(zb0 + zb1) / 2).put(out, t)
+
+	# THE CLOCK TOWER: its marble shaft round the module's, a string course over the ridge, a column at each corner up to
+	# a golden band and the cornice; its legs on two tie beams across the hall
+	r_c = tw * 0.27
+	clock_y = ridge + 0.6 + r_c
+	shaft_top = clock_y + r_c + 1
+	string_y = clock_y - r_c - 0.65
+	t_foot, tie_y = ridge - pitch * tw / 2 - 0.8, wall_h - 0.9
+	e = tw / 2
+	for face in (Face(0, 0, -(zt - e)), Face(math.pi, 0, -(zt + e)), Face(-math.pi / 2, e, -zt), Face(math.pi / 2, -e, -zt)):
+		t = mk()
+		wall(t["Wall"], -e, e, t_foot, shaft_top, (), -0.3, 0.0)
+		face.put(out, t)
+	for grow, y0, y1, m in ((0.3, string_y - 0.3, string_y + 0.3, beam), (0.36, string_y + 0.3, string_y + 0.4, gold),
+			(0.25, shaft_top - 0.5, shaft_top - 0.02, gold), (0.6, shaft_top - 0.02, shaft_top + 0.55, beam)):
+		mbox(m, -e - grow, e + grow, y0, y1, zt - e - grow, zt + e + grow, 0.04)
+	for sx in (-1, 1):
+		for sz in (-1, 1):
+			column(sx * (e + 0.05), zt + sz * (e + 0.05), string_y + 0.4, shaft_top - 0.5, 0.4, 12)
+			mbox(beam, sx * (e - 0.6), sx * e, tie_y, t_foot + 0.3, zt + sz * (e - 0.6), zt + sz * e, 0.05)
+	for sz in (-1, 1):
+		z = zt + sz * (e - 0.3)
+		mbox(beam, -hw + T - 0.05, hw - T + 0.05, tie_y - 0.3, tie_y + 0.3, z - 0.3, z + 0.3, 0.06)
+
+	# THE SECOND DOME's drum on the right slope: marble, pilasters from the roof, golden-framed lit panes on its outer
+	# half, a moulded cornice and a lid (the dome is the game's RoyalDome)
+	X, Y = dx, -dz
+	G.lat(wallm, [(d_r, ridge - pitch * (abs(dx) + d_r) - 0.3), (d_r, d_top - 0.6)], 28, X, Y)
+	G.lat(beam, [(d_r - 0.1, d_top - 0.6), (d_r + 0.3, d_top - 0.5), (d_r + 0.42, d_top - 0.12), (d_r + 0.15, d_top),
+		(0.0, d_top)], 28, X, Y)
+	G.lat(gold, [(d_r + 0.01, d_top - 0.95), (d_r + 0.1, d_top - 0.9), (d_r + 0.1, d_top - 0.7), (d_r + 0.01, d_top - 0.65)],
+		28, X, Y)
+	for k in range(8):
+		a = G.TAU * k / 8
+		c, sn = math.cos(a), math.sin(a)
+		y_low = ridge - pitch * abs(dx + d_r * c) - 0.2
+		G.cbox(beam, (X + (d_r + 0.12) * c, Y + (d_r + 0.12) * sn, (y_low + d_top - 0.6) / 2), (0.24, 0.55, d_top - 0.6 - y_low),
+			0.03, a)
+		a = G.TAU * (k + 0.5) / 8
+		c, sn = math.cos(a), math.sin(a)
+		if ridge - pitch * abs(dx + d_r * c) < d_top - 3.4:
+			ya, yb = d_top - 3.0, d_top - 1.1
+			G.cbox(gold, (X + (d_r + 0.03) * c, Y + (d_r + 0.03) * sn, (ya + yb) / 2), (0.08, 1.25, yb - ya + 0.25), 0.01, a)
+			G.cbox(out["Glass"], (X + (d_r + 0.07) * c, Y + (d_r + 0.07) * sn, (ya + yb) / 2), (0.06, 1.0, yb - ya), 0.01, a)
+
+	# THE WING's pavilion on the left: marble walls with pilasters and an entablature (its cornice in its eave's slab),
+	# a pediment to the front and the back, blue tiles with a golden ridge and fascia; open to the hall
+	pw = w_rise / (w_out / 2)
+	ow, w_t = 0.6, 0.5
+	drop_w = w_t * math.sqrt(1 + pw * pw)
+	ridge_w = w_h + w_rise
+	w_ent = 7.4
+	for face, sgn in ((Face(0, 0, -wz0), 1), (Face(math.pi, 0, -wz1), -1)):
+		t = mk()
+		ua, ub = sorted((sgn * hw, sgn * x1))
+		uc = sgn * xm
+		wall(t["Wall"], ua, ub, BASE, w_h)
+		G.prism(t["Wall"], [(ua, w_h - 0.1), (ub, w_h - 0.1), (uc, ridge_w - drop_w)], -T, 0.0)
+		foot(t, ua - (0.3 if sgn < 0 else 0.0), ub + (0.3 if sgn > 0 else 0.0))
+		for u in (ua + 0.45, ub - 0.45):  # (the owner's window in the middle, the banners either side of it)
+			pilaster(t, u, BASE + 0.22, w_ent, 0.8)
+		entablature(t, ua, ub, w_ent)
+		for ue in (ua, ub):
+			G.bar(t["Roof"], (ue, 0.3, w_h - drop_w - 0.25), (uc, 0.3, ridge_w - drop_w - 0.25), 0.55, 0.5)
+			G.bar(t["Gold"], (ue, 0.32, w_h - drop_w - 0.52), (uc, 0.32, ridge_w - drop_w - 0.52), 0.58, 0.1)
+			G.bar(t["Gold"], (ue, ow + 0.03, w_h - drop_w / 2), (uc, ow + 0.03, ridge_w - drop_w / 2), 0.07, drop_w + 0.06)
+		G.ball(t["Gold"], (uc, 0.4, ridge_w + 0.35), 0.28, 8, 5)
+		face.put(out, t)
+	t = mk()
+	wall(t["Wall"], -w_len / 2, w_len / 2, BASE, w_h - 0.1)
+	foot(t, -w_len / 2 - 0.3, w_len / 2 + 0.3)
+	for i in range(5):
+		pilaster(t, -w_len / 2 + 0.45 + i * (w_len - 0.9) / 4, BASE + 0.22, w_ent, 0.8)
+	entablature(t, -w_len / 2 - 0.15, w_len / 2 + 0.15, w_ent)
+	# a small pediment over the middle bays, its roof running back into the wing's slope
+	pb, ph, pa = w_ent + 1.35, 4.3, w_ent + 1.35 + 4.3 * 0.62
+	G.prism(t["Wall"], [(-ph + 0.3, pb), (ph - 0.3, pb), (0, pa - 0.1)], -3.4, 0.0)
+	for s in (-1, 1):
+		G.bar(t["Roof"], (s * ph, -1.45, pb + 0.05), (0, -1.45, pa + 0.2), 3.9, 0.45)
+		G.bar(t["Gold"], (s * ph, 0.47, pb - 0.12), (0, 0.47, pa + 0.03), 0.1, 0.4)
+		G.ball(t["Gold"], (s * (ph - 0.2), 0.3, pb + 0.35), 0.24, 8, 4)
+	G.ball(t["Gold"], (0, 0.3, pa + 0.7), 0.3, 8, 5)
+	Face(-math.pi / 2, x1, -wzc).put(out, t)
+	rows_w = max(4, rnd(math.hypot(w_out / 2, w_rise) / 0.85))
+	for xe, ye in ((x1 + ow, w_h - pw * ow), (hw + 0.05, w_h - pw * 0.05)):
+		tiled(roof, "z", (xe, ye), (xm, ridge_w), wz0 - ow, wz1 + ow, rows_w, w_t, 0.1)
+	roll(gold, (xm, -(wz0 - ow - 0.05), ridge_w + 0.1), (xm, -(wz1 + ow + 0.05), ridge_w + 0.1), 0.2)
+	mbar(gold, (x1 + ow + 0.03, w_h - pw * ow - drop_w / 2, wz0 - ow), (x1 + ow + 0.03, w_h - pw * ow - drop_w / 2, wz1 + ow),
+		0.07, drop_w + 0.06)
+
+	# THE PORCH along the right wall: blue tiles from under the hall's eave, golden edges, a plate and rafters; five
+	# marble columns on stone pads, and between each two a round arch in a marble wall with a ring and a golden
+	# keystone, under an entablature along the posts
+	z0, z1, lo_out, hi, slope = lean
+	run = lo_out + 0.6
+	tiled(roof, "z", (-hw - run, hi - slope * run + 0.18), (-hw, hi + 0.18), z0 - 0.5, z1 + 0.5, 6, 0.35, 0.1)
+	mbar(gold, (-hw - run - 0.03, hi - slope * run, z0 - 0.5), (-hw - run - 0.03, hi - slope * run, z1 + 0.5), 0.07, 0.42)
+	for z in (z0 - 0.5, z1 + 0.5):
+		mbar(gold, (-hw - run, hi - slope * run, z), (-hw - 0.1, hi - slope * 0.1, z), 0.07, 0.42)
+	px = -(hw + lo_out - 0.3)
+	beam_y = hi - slope * (lo_out - 0.3) - 0.4
+	top = beam_y - 0.25
+	raf = hi - 0.41
+	mbox(beam, -hw - 0.35, -hw, raf - 0.6, raf - 0.16, z0 - 0.3, z1 + 0.3, 0.05)
+	posts = [z0 + 0.3 + i * (z1 - z0 - 0.6) / 4 for i in range(5)]
+	for z in posts:
+		mbox(stone, px - 0.75, px + 0.75, 0, FLOOR + 0.3, z - 0.75, z + 0.75, 0.06)
+		column(px, z, FLOOR + 0.3, top, 0.45, 12)
+	n_r = rnd((z1 - z0) / 1.9)
+	for k in range(n_r + 1):
+		z = z0 + 0.15 + (z1 - z0 - 0.3) * k / n_r
+		mbar(beam, (-hw - run + 0.4, raf - slope * (run - 0.4), z), (-hw, raf, z), 0.22, 0.3)
+	zc = (z0 + z1) / 2
+	t = mk()
+	for za, zb in zip(posts, posts[1:]):
+		ua, ub = sorted((zc - za, zc - zb))
+		uc, half = (ua + ub) / 2, (ub - ua) / 2 - 0.45
+		sp = top - half - 0.5
+		for k in range(6):
+			(pu, pv), (qu, qv) = ((uc + half * math.cos(math.pi * j / 6), sp + half * math.sin(math.pi * j / 6)) for j in (k, k + 1))
+			G.prism(t["Wall"], [(pu, pv), (pu, top), (qu, top), (qu, qv)], -0.2, 0.2)
+		secs = []
+		for k in range(13):
+			c, sn = math.cos(math.pi * k / 12), math.sin(math.pi * k / 12)
+			secs.append([(uc + half * c, -0.26, sp + half * sn), (uc + (half + 0.28) * c, -0.26, sp + (half + 0.28) * sn),
+				(uc + (half + 0.28) * c, 0.26, sp + (half + 0.28) * sn), (uc + half * c, 0.26, sp + half * sn)])
+		G.sweep(t["Beam"], secs)
+		G.prism(t["Gold"], [(uc - 0.22, sp + half - 0.05), (uc + 0.22, sp + half - 0.05), (uc + 0.3, sp + half + 0.45),
+			(uc - 0.3, sp + half + 0.45)], -0.3, 0.3)
+	lbox(t["Beam"], zc - z1 - 0.3, zc - z0 + 0.3, top, top + 0.36, -0.3, 0.3, 0.03)
+	lbox(t["Gold"], zc - z1 - 0.3, zc - z0 + 0.3, top + 0.36, top + 0.44, -0.33, 0.33, 0.02)
+	Face(math.pi / 2, px, -zc).put(out, t)
+
+	G.COL.update(paint)
+	return [(f"GranaryBody5_{k}", out[k], (0, 0, 0), k, 35) for k in FIELDS if k not in alias and out[k].v]
+
+
+def granary_silo5():
+	# The capital's silo (the module stands it at its foot): a golden drum 6 across in a ring of eight marble columns
+	# with golden bases and capitals, on a moulded marble foot, under a marble ring beam with a golden line; golden hoops
+	# round the drum. The dome over the ring is the game's (RoyalDome).
+	sr, top, cr = 3.0, 16.0, 3.45  # the module's siloR, SILO_5_TOP; the columns' ring
+	out, gold = new(), M()
+	st, drum, ir = out["Stone"], out["Planks"], out["Iron"]
+	G.lathe(st, [(cr + 0.6, 0.0), (cr + 0.6, 0.7), (cr + 0.42, 0.85), (cr + 0.42, 1.0), (0.0, 1.0)], 32)
+	G.lathe(drum, [(sr, 1.0), (sr, top - 0.9)], 32)
+	for y in (1.0 + (top - 2.0) * f for f in (0.22, 0.5, 0.78)):
+		G.lathe(gold, [(sr - 0.02, y - 0.16), (sr + 0.12, y - 0.1), (sr + 0.12, y + 0.1), (sr - 0.02, y + 0.16)], 32)
+	for k in range(8):
+		a = G.TAU * (k + 0.5) / 8
+		x, y = cr * math.cos(a), cr * math.sin(a)
+		G.lat(gold, [(0.38, 1.0), (0.38, 1.16), (0.27, 1.34)], 10, x, y)
+		G.lat(ir, [(0.26, 1.3), (0.27, 6.0), (0.22, top - 1.4)], 10, x, y)
+		G.lat(gold, [(0.21, top - 1.45), (0.27, top - 1.25), (0.4, top - 1.0)], 10, x, y)
+	G.lathe(ir, [(sr - 0.1, top - 1.0), (cr + 0.55, top - 1.0), (cr + 0.55, top - 0.35), (cr + 0.72, top - 0.2),
+		(cr + 0.72, top), (sr - 0.1, top)], 36, loop=True)
+	G.lathe(gold, [(cr + 0.56, top - 0.78), (cr + 0.63, top - 0.72), (cr + 0.63, top - 0.56), (cr + 0.56, top - 0.5)], 36)
+	G.COL.setdefault("Gold", PAINT[5]["Gold"])
+	return [("GranarySilo5_" + k, out[k], (0, 0, 0), k, 35) for k in SLOTS if out[k].v] + [
+		("GranarySilo5_Gold", gold, (0, 0, 0), "Gold", 35)]
+
+
 # ---------------------------------------------------------------- the Kitchen
 # src/server/Kitchen.luau: an open-fronted cookhouse 28.6 wide and 17.3 deep. The model's origin is the module's own
 # (the front wall's outer face stands at z -5), the great chimney outside the left wall. The slots are the Look's
@@ -4972,7 +5373,7 @@ BODIES = [("GranaryBody1", granary1), ("GranarySilo1", granary_silo1), ("Granary
 	("GranarySilo2", granary_silo2), ("GranaryBody3", granary3), ("GranarySilo3", granary_silo3),
 	("GranaryTurret3", granary_turret3), ("GranaryBody4", granary4), ("GranarySilo4", granary_silo4),
 	("GranaryPipes4", granary_pipes4)]
-BODIES += [("GranaryBody5", lambda: granary(5))]
+BODIES += [("GranaryBody5", granary5), ("GranarySilo5", granary_silo5)]
 BODIES += [(f"KitchenBody{e}", lambda e=e: kitchen(e)) for e in (1, 2, 3, 4, 5)]
 BODIES += [(f"Kitchen{p.capitalize()}1", lambda p=p: kitchen(1, p)) for p in ("truss", "gable", "stack", "lean")]
 BODIES += [(f"GardenBody{e}", lambda e=e: garden(e)) for e in (1, 2, 3, 4, 5)]

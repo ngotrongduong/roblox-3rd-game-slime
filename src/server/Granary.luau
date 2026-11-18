@@ -63,6 +63,14 @@ local LEAN_4 = { 1.0, 20.0, 7.0, 9.8, 0.40 }
 local SILOS_4 = { { -10, 26.8 }, { -16.6, 26.8 }, { -23.2, 26.8 } }
 local SILO_4_DECK, SILO_4_TOP = 8, 16
 local ZT_4 = 9
+-- the capital's own (era 5, remodelled on its four-side sheet 2026-11-19): the porch's arcade on five columns (as
+-- LEAN_1), the three silos in their rings of columns behind the hall (their drum's top, their dome), the tower, the
+-- second dome on its drum on the right slope (x, z, the drum's top, the dome's radius)
+local LEAN_5 = { 1.0, 21.0, 6.6, 9.4, 0.32 }
+local SILOS_5 = { { -10, 27 }, { -17, 27 }, { -24, 27 } }
+local SILO_5_TOP, SILO_5_CAP = 16, 3.7
+local ZT_5 = 6.5
+local DOME_5 = { -5.5, 15, 20.8, 3.7 }
 -- the shell's parts that an era's Blender body stands for (see THE BODY FROM BLENDER in `raise`)
 local function names(list: string, less: string?): { [string]: boolean }
 	local set: { [string]: boolean } = {}
@@ -374,7 +382,7 @@ local LOOKS: { Look } = {
 	},
 	{
 		hw = 12,
-		d = 18,
+		d = 22,
 		wallH = 12.8,
 		rise = 6.5,
 		over = 1,
@@ -383,9 +391,9 @@ local LOOKS: { Look } = {
 		jet = 0,
 		glassWalls = false,
 		floors = {},
-		rows = { { 4.6, 1.6, 2.4, 1 }, { 11.15, 1.5, 1.5, 0 } },
+		rows = {}, -- (the owner's windows, placed where the sheet has them: see THE WINDOWS)
 		timber = false,
-		wing = { out = 9, len = 10, wallH = 7.6, rise = 2.6 },
+		wing = { out = 9, len = 16, wallH = 9.4, rise = 3.2 },
 		wall = C(250, 249, 245),
 		lower = C(250, 249, 245),
 		stone = C(214, 208, 196),
@@ -402,7 +410,7 @@ local LOOKS: { Look } = {
 		accent = C(40, 80, 164),
 		cloth = C(40, 70, 160),
 		gold = C(236, 192, 76),
-		tower = 8.5,
+		tower = 9,
 		towerWall = C(250, 249, 245),
 		towerRoof = "dome",
 		towerCap = C(44, 84, 170), -- (the owner, 2026-11-17: a dome wears its era's roof, colour and tiles)
@@ -456,6 +464,8 @@ function Granary.footprint(level: number): (number, number, number, number)
 		x0, z1 = SILOS_3[3][1] - L.siloR - 1.6, SILOS_3[3][2] + L.siloR + 1.6
 	elseif era == 4 then
 		x0, z1 = SILOS_4[3][1] - L.siloR - 1.6, SILOS_4[3][2] + L.siloR + 1.6
+	elseif era == 5 then
+		x0, z1 = SILOS_5[3][1] - SILO_5_CAP - 1.6, SILOS_5[3][2] + SILO_5_CAP + 1.6
 	end
 	return Architecture.grownBox("Granary", SPLIT_Z, PIVOT_X, PIVOT_Z, x0, L.hw + 17, 0, z1)
 end
@@ -517,6 +527,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		leanZ0, leanZ1, leanOut, leanSlope = LEAN_3[1], LEAN_3[2], LEAN_3[3], LEAN_3[5]
 	elseif era == 4 then
 		leanZ0, leanZ1, leanOut, leanSlope = LEAN_4[1], LEAN_4[2], LEAN_4[3], LEAN_4[5]
+	elseif era == 5 then
+		leanZ0, leanZ1, leanOut, leanSlope = LEAN_5[1], LEAN_5[2], LEAN_5[3], LEAN_5[5]
 	end
 
 	-- a wall or a floor from corner to corner
@@ -831,8 +843,10 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		-- (the town's body hips its front round a steep gable: the front ghost wedge would show through the hip)
 		if bodied and era == 3 then -1 else nil
 	)
-	local tw, zT = L.tower, if era == 2 then ZT_2 elseif era == 3 then ZT_3 elseif era == 4 then ZT_4 else d * 0.55
-	if f >= 18 then
+	local tw, zT =
+		L.tower,
+		if era == 2 then ZT_2 elseif era == 3 then ZT_3 elseif era == 4 then ZT_4 elseif era == 5 then ZT_5 else d * 0.55
+	if f >= 18 and not (era == 5 and bodied) then -- (the capital's body has its golden ridge and a balustrade along it)
 		-- a golden crest along the ridge
 		for z = 0.4, d - 0.4, 1.7 do
 			if math.abs(z - zT) > tw / 2 + 0.3 then
@@ -872,7 +886,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	end
 	if era == 5 then
 		-- the golden slime of the pediment, on a blue round with a golden rim: the owner's crest behind his statue
-		if painted("Crest_Gold", gf(0, wallH + 2.9), 3) then
+		-- (on the body, a little smaller and lower: whole inside its pediment's raking cornices)
+		if painted("Crest_Gold", gf(0, wallH + (if bodied then 2.5 else 2.9)), if bodied then 2.6 else 3) then
 			statue(b.at(0, wallH + 0.7, -jet - 0.1), 1.6, 0.6)
 		else
 			b.disc("CrestRim", 3, 0.2, gf(0, wallH + 2.9) * CFrame.new(0, 0, -0.1), L.gold)
@@ -1015,8 +1030,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	end
 	-- (the gear sits over the arch in the keystone's place: the gold block hid its lower half)
 	local geared = f >= 16 and era == 4
-	-- (the village's and the town's bodies have their own, in their rings of brick and stone)
-	if arched and not geared and not (bodied and era <= 3) then
+	-- (the village's and the town's bodies have their own, in their rings of brick and stone; the capital's a golden one)
+	if arched and not geared and not (bodied and era ~= 4) then
 		local key = if era == 3 then L.stone elseif era == 2 then L.surround else L.gold -- (era 2: a brick, not a gold block)
 		b.trim("Keystone", 1, 1.3, T + 0.7, b.at(0, doorTop + 0.3, T / 2 - 0.15), key)
 	elseif not arched then
@@ -1046,6 +1061,9 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			if f >= 4 then
 				painted("FlowerBox_Pink", b.at(s * (if era == 2 then 7.8 else 7), FLOOR, -1.5), 0.8)
 			end
+		elseif era == 5 and bodied then
+			-- (the capital's: between each pair of its giant columns, under the banner)
+			b.lantern(df(s * 9.15, 3.2), L.glass, IRON, s < 0)
 		else
 			b.lantern(df(s * sideX, BASE + 2.4), L.glass, IRON, s < 0)
 		end
@@ -1061,6 +1079,12 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		elseif f >= 6 and era == 3 and bodied then
 			-- (the town's sheet hangs them long from under the front's pent, over the ground floor's windows)
 			local at, h = df(s * 8.8, 5.9) * CFrame.new(0, 0, -0.75), 4.4
+			if not painted("Banner_SlimeBlue", at, h / 5) then
+				b.banner(at * CFrame.new(0, h / 2, 0), 1.1, h, L.cloth, L.gold)
+			end
+		elseif f >= 6 and era == 5 and bodied then
+			-- (the capital's sheet hangs them between each pair of giant columns)
+			local at, h = df(s * 9.15, 7.4) * CFrame.new(0, 0, -0.1), 3
 			if not painted("Banner_SlimeBlue", at, h / 5) then
 				b.banner(at * CFrame.new(0, h / 2, 0), 1.1, h, L.cloth, L.gold)
 			end
@@ -1139,6 +1163,34 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			painted("Window_Iron", b.face(x, 5.6, d, back), 1)
 		end
 		painted("Window_Iron", b.face(hw, 5.4, 19.8, LEFT), 1)
+	elseif era == 5 and bodied and W then
+		leanHi = LEAN_5[4]
+		-- the capital's (his Window_Marble), in the bays between the body's pilasters: six along the right wall under
+		-- the arcade, one in the left behind the wing, four across the back and three in its pediment, one in the
+		-- middle of the wing's front and back, three along its outer wall, one in the back of the tower (the front has
+		-- none: its columns, banners and lanterns)
+		local back = Vector3.new(0, 0, 1)
+		for i = 1, 6 do
+			painted("Window_Marble", b.face(-hw, 5.6, 0.45 + (i - 0.5) * (d - 0.9) / 6, RIGHT), 0.85)
+		end
+		painted("Window_Marble", b.face(hw, 5.6, 0.45 + 5.5 * (d - 0.9) / 6, LEFT), 0.85)
+		for _, x in { -9.4, -5.1, 5.1, 9.4 } do
+			painted("Window_Marble", b.face(x, 5.6, d, back), 0.9)
+		end
+		painted("Window_Marble", b.face(0, 14.9, d, back), 0.9)
+		for _, s in { -1, 1 } do
+			painted("Window_Marble", b.face(s * 4.4, 13.75, d, back), 0.7)
+		end
+		painted("Window_Marble", b.face(hw + W.out / 2, 4.8, WING_Z0, FRONT), 0.9)
+		painted("Window_Marble", b.face(hw + W.out / 2, 4.8, wz1, back), 0.9)
+		for i = 1, 3 do
+			painted(
+				"Window_Marble",
+				b.face(hw + W.out, 4.8, WING_Z0 + 0.45 + (i - 0.5) * (W.len - 0.9) / 4, LEFT),
+				0.85
+			)
+		end
+		painted("Window_Marble", b.face(0, ridge + 0.6 + tw * 0.27, zT + tw / 2, back), 0.9)
 	end
 	for ri, row in L.rows do
 		local low = ri == 1 -- (flower boxes and awnings on the ground floor's windows only)
@@ -1192,7 +1244,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	end
 
 	-- THE CLOCK TOWER, on queen posts over two tie beams that span the hall under the roof ------------------------
-	local r = tw * (if era == 1 then 0.3 elseif era == 3 then 0.27 else 0.34)
+	local r = tw * (if era == 1 then 0.3 elseif era == 3 or era == 5 then 0.27 else 0.34)
 	-- (stout and low, as the reference has it: the dial sits just over the ridge and the cap right on the dial's
 	-- storey; the belfry and the extra storeys of the first build made it a thin spire. The hamlet's four-side sheet:
 	-- the cap's foot just over the dial. The town's: X-braced a storey over the ridge, the dial over that)
@@ -1326,6 +1378,11 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		b.ball("TowerFinial", 0.35, b.at(0, tip + 0.2, zT), L.gold)
 	end
 
+	if era == 5 and bodied then
+		-- the second dome, on the body's drum on the right slope (as the sheet's front and right views have it)
+		royalDome(b.at(DOME_5[1], DOME_5[3], DOME_5[2]), DOME_5[4], L.towerCap)
+	end
+
 	shell(false) -- (dormers, the store and the wing are built of the shell's helpers, and are no part of the model)
 
 	-- DORMERS --------------------------------------------------------------------------------------------
@@ -1349,6 +1406,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		local own = if era == 2
 			then painted("Window_Green", at, 0.62)
 			elseif era == 3 and bodied then painted("Window_StoneArch", at, 0.42)
+			elseif era == 4 and bodied then painted("Window_Iron", at, winH / 3 * 1.1)
+			elseif era == 5 and bodied then painted("Window_Marble", at, winH / 3 * 1.1)
 			else nil
 		if not own then
 			b.window(at, winW, winH, L.frame, L.glass, { glow = L.glow } :: WindowOpts)
@@ -1365,8 +1424,10 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		end
 	elseif f >= 3 then
 		for _, s in { -1, 1 } do
-			-- (the town's right one behind its wall gable)
-			dormer(s, if era == 3 and s < 0 then 19.5 else d * 0.22, half * 0.7, 2.2, 1.9, 0.9, 1.1, 1.1)
+			-- (the town's right one behind its wall gable; the capital's by the tower's front, as its sheet has them, clear
+			-- of the wall gable)
+			local z = if era == 3 and s < 0 then 19.5 elseif era == 5 and bodied then 2.2 else d * 0.22
+			dormer(s, z, half * 0.7, 2.2, 1.9, 0.9, 1.1, 1.1)
 		end
 	end
 	if f >= 7 and era ~= 2 and not (bodied and era == 3) then -- (the town's body has its own wall gable)
@@ -1593,7 +1654,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 				slab("VaultEnd", xm - a * st[1], xm + a * st[1], y0, y1, WING_Z0, WING_Z0 + T, L.wall)
 				slab("VaultEnd", xm - a * st[1], xm + a * st[1], y0, y1, wz1 - T, wz1, L.wall)
 			end
-		elseif not (bodied and (era == 2 or era == 3)) then -- (their bodies have the cross roof: this one's ghost poked out)
+		-- (the village's and the town's bodies have the cross roof: this one's ghost poked out; the capital's its pavilion)
+		elseif not (bodied and (era == 2 or era == 3 or era == 5)) then
 			b.gable(
 				b.at(hw + (W.out + over) / 2, W.wallH, zc),
 				W.out - over,
@@ -1629,7 +1691,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 					L.stone
 				)
 			end
-		elseif era ~= 2 and era ~= 3 then -- (the village's and the town's are the owner's, with the windows)
+		elseif era ~= 2 and era ~= 3 and L.rows[1] then -- (the village's, the town's and the capital's are the owner's)
 			-- a window to the front with its flower box, two on the outer wall, a round one in the gable
 			local wy = BASE + (W.wallH - BASE) * 0.55
 			local row = L.rows[1]
@@ -1653,8 +1715,11 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		end
 		if f >= 14 then
 			-- banners on the wing's front
-			for _, t in { 0.14, 0.86 } do
-				local at = b.face(x0 + W.out * t, W.wallH - 0.5, WING_Z0, FRONT)
+			-- (the capital's either side of the owner's window, under the body's entablature)
+			local capital = era == 5 and bodied
+			local spots: { number } = if capital then { 0.21, 0.79 } else { 0.14, 0.86 }
+			for _, t in spots do
+				local at = b.face(x0 + W.out * t, if capital then 7.1 else W.wallH - 0.5, WING_Z0, FRONT)
 				if not painted("Banner_SlimeBlue", at * CFrame.new(0, -1.2, 0), 0.48) then
 					b.banner(at, 1, 2.4, L.cloth, L.gold)
 				end
@@ -1697,7 +1762,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		-- (the village's porch stands on six, as its sheet has it)
 		-- (the glasshouse's on five)
 		local postZ = { leanZ0 + 0.3, zc, leanZ1 - 0.3 }
-		if era == 2 or (era == 4 and bodied) then
+		if era == 2 or (era >= 4 and bodied) then
 			local n = if era == 2 then 5 else 4
 			postZ = {}
 			for i = 0, n do
@@ -1736,7 +1801,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		if f >= 8 then
 			-- lamps: the owner's iron wall lanterns on the end posts' outer faces, a lit pane in each; until they
 			-- come, two lamps hanging under the beam
-			local out = if era == 5 then 0.35 else 0.25
+			local out = if era == 5 then (if bodied then 0.42 else 0.35) else 0.25 -- (out of the post's round)
 			for i, z in { leanZ0 + 0.3, leanZ1 - 0.3 } do
 				local on = b.face(px - out, beamY - 1.5, z, RIGHT)
 				if painted("WallLantern_Iron", on, 1) then
@@ -1792,6 +1857,11 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			for _, at in SILOS_4 do
 				table.insert(spots, { at[1], at[2], sh })
 			end
+		elseif era == 5 and bodied then
+			-- (the capital's three in their rings of columns, in a row behind the hall, as its back and right views have them)
+			for _, at in SILOS_5 do
+				table.insert(spots, { at[1], at[2], sh })
+			end
 		else
 			if f >= 1 then
 				table.insert(spots, { x1, z1, sh })
@@ -1816,6 +1886,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 				elseif era == 2 then "GranarySilo2_"
 				elseif era == 3 then "GranarySilo3_"
 				elseif era == 4 and bodied then "GranarySilo4_"
+				elseif era == 5 and bodied then "GranarySilo5_"
 				else nil
 			local sy = if era == 1 then h / sh else 1
 			local first = if era == 4 then "Iron" else "Planks"
@@ -1851,6 +1922,9 @@ local function raise(m: Instance, frame: CFrame, level: number)
 							b.box("SiloStop", 0.7, SILO_4_DECK, 0.7, at, L.beam).Transparency = 1
 						end
 					end
+				elseif era == 5 then
+					drumTop = SILO_5_TOP
+					b.cyl("SiloStop", sr + 0.75, drumTop, b.at(x, drumTop / 2, z), L.siloDrum).Transparency = 1
 				elseif era == 1 then
 					drumTop = h + 0.28
 					b.cyl("SiloStop", sr, h, b.at(x, h / 2, z), L.siloDrum).Transparency = 1
@@ -1893,7 +1967,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			elseif era == 4 then
 				high = ribDome(b.at(x, drumTop, z), sr + 0.15, L.siloCapColour)
 			else
-				high = royalDome(b.at(x, drumTop, z), sr + 0.15, L.siloCapColour)
+				-- (on the capital's body, as wide as its ring of columns)
+				high = royalDome(b.at(x, drumTop, z), if drum then SILO_5_CAP else sr + 0.15, L.siloCapColour)
 			end
 			local capKind = if high then "none" else L.siloCap
 			if not drum then
@@ -1903,7 +1978,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			if f >= 22 and L.siloCap == "dome" then
 				if high then
 					-- (round the dome's lantern, its finial through the middle)
-					crown(b.at(x, drumTop + 1.48 * (sr + 0.15), z), 0.8)
+					crown(b.at(x, drumTop + 1.48 * (if drum then SILO_5_CAP else sr + 0.15), z), 0.8)
 				else
 					crown(b.at(x, capTop - 0.5, z), 0.8)
 					capTop += 0.5
@@ -1957,7 +2032,15 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	end
 
 	-- TURRETS: a round one from the ground at the wing's outer corner, one on the hall's right front corner ------
-	local function turret(tx: number, tz: number, tr: number, y0: number, tTop: number, grounded: boolean)
+	local function turret(
+		tx: number,
+		tz: number,
+		tr: number,
+		y0: number,
+		tTop: number,
+		grounded: boolean,
+		looks: Vector3? -- (where its window looks: the front if not given)
+	)
 		if grounded then
 			b.cyl("TurretFoot", tr + 0.3, BASE, b.at(tx, BASE / 2, tz), L.stone)
 			b.cyl("Turret", tr, tTop - BASE, b.at(tx, (BASE + tTop) / 2, tz), L.towerWall)
@@ -1976,14 +2059,15 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			b.cyl("Turret", tr, tTop - y0 - 1.5, b.at(tx, (y0 + 1.5 + tTop) / 2, tz), L.towerWall, nil, false)
 		end
 		b.cyl("TurretBand", tr + 0.2, 0.4, b.at(tx, tTop - 0.2, tz), L.board, nil, false)
-		b.window(
-			b.face(tx, tTop - 2.2, tz - tr + 0.05, FRONT),
-			0.7,
-			1.3,
-			L.frame,
-			L.glass,
-			{ glow = L.glow } :: WindowOpts
-		)
+		local n = looks or FRONT
+		local at = b.face(tx + n.X * (tr - 0.05), tTop - 2.2, tz + n.Z * (tr - 0.05), n)
+		local own = if era == 4 and bodied
+			then painted("Window_Iron", at, 0.45)
+			elseif era == 5 and bodied then painted("Window_Marble", at, 0.45)
+			else nil
+		if not own then
+			b.window(at, 0.7, 1.3, L.frame, L.glass, { glow = L.glow } :: WindowOpts)
+		end
 		local tTip: number
 		local high: number? -- the roof as a mesh, in the era's manner
 		if era == 3 then
@@ -2034,17 +2118,29 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		table.insert(tips, Vector3.new(tx, tTop + (high or 4.6), tz))
 		towerTip = #tips
 	elseif f >= 12 and W then
-		-- (at the back in the glass era: at the front it hid the vault's fan end)
-		turret(hw + W.out, if era == 4 then wz1 else WING_Z0, 1.9, 0, wingRidge + 1.6, true)
+		-- (at the back in the glass era: at the front it hid the vault's fan end; on the capital's body, the wing's
+		-- window and banners)
+		turret(hw + W.out, if era == 4 or (era == 5 and bodied) then wz1 else WING_Z0, 1.9, 0, wingRidge + 1.6, true)
 	end
 	if f >= 13 then
-		turret(-half, -jet, 1.6, (if jet > 0 then lowerTop else wallH * 0.55) - 1.5, wallH + 2.6, false)
+		-- (on the capital's body at the back right corner, looking out to the right: the front's is the pediment's,
+		-- over a giant column)
+		local back = era == 5 and bodied
+		turret(
+			-half,
+			if back then d else -jet,
+			1.6,
+			(if jet > 0 then lowerTop else wallH * 0.55) - 1.5,
+			wallH + 2.6,
+			false,
+			if back then RIGHT else nil
+		)
 	end
 
 	-- THE BOILER behind the wing, with its stack ------------------------------------------------------------
 	if f >= 17 then
 		-- (the glasshouse body's: behind the hall's back left corner, clear of the owner's window in the left wall)
-		local sx, sz, st = hw + 1.7, if era == 4 and bodied then d + 2.2 else wz1 + 2, wallH + 3.5
+		local sx, sz, st = hw + 1.7, if era >= 4 and bodied then d + 2.2 else wz1 + 2, wallH + 3.5
 		b.box("BoilerFoot", 3.4, 0.5, 3.4, b.at(sx, 0.25, sz), L.stone)
 		b.cyl("Boiler", 1.4, 3, b.at(sx, 2, sz), L.accent)
 		for _, t in { 0.9, 3.1 } do

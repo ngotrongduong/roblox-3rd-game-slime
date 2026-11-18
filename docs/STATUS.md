@@ -1,5 +1,22 @@
 # Status
 
+## 2026-11-19 — the Granary's era 5 remodelled from its four-side sheet
+
+- **Done, era 5** (`docs/areas/village-v2/granary-remodel.md`, "Era 5"): a Blender body of its own (`granary5`: the
+  marble hall 24 by 22 on a moulded foot, four giant columns before the front under a deep entablature and a pediment
+  with blue raking cornices and gold acroteria, the great door's round arch in a moulded ring with a gold keystone,
+  its leaves open into the hall, pilasters and an entablature round the sides and back, the back door under a gold
+  hood, blue tiles under a gold ridge and a balustrade along it, the clock tower's shaft with columns at its corners,
+  the drum of a second dome on the right slope, the wing's pavilion with its pediments, the porch's arcade on five
+  columns) and Blender silos (`granary_silo5`: golden drums in rings of eight columns under a marble ring beam). The
+  owner's `Window_Marble` in every window (and `Window_Iron` in era 4's dormers and turrets). Uploaded, wired.
+- **Seen**: the four sides in the Edit preview beside the sheet (`review/granary-era5-sides.jpg`); the front in one
+  play test at level 50 in daylight (`review/granary-era5-play.jpg`), no error in the console; the great door walked
+  in, the right wall stops from inside and from outside through the arcade, the wing opens off the hall and its outer
+  wall stops.
+- **Not verified**: a phone; levels 41 to 49 on the new body; the back in Play.
+- **Next**: the other five houses era by era with his windows (the Kitchen first), then every emblem.
+
 ## 2026-11-19 — the Granary's era 4 remodelled from its four-side sheet
 
 - **Done, era 4** (`docs/areas/village-v2/granary-remodel.md`, "Era 4"): a Blender body of its own (`granary4`: the

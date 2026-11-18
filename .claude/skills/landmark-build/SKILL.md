@@ -369,6 +369,14 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     across his window), move the fixture a few studs, never drop it. A wing whose walls change material at the
     remodel (the glasshouse's conservatory, all glass) gets its own storey list, and any frame drawn from the hall's
     storey heights (`b.timber` from `lowerH`) is skipped there, or its height comes out below zero.
+18. **What the Granary's era 5 taught** (2026-11-19, LESSONS "Remodelling the Granary's era 5"): before wiring, walk
+    every level feature of the era against the new body (turrets, dormers, banners, lanterns, the boiler, the crest,
+    the ridge crest): a new tower place, a deeper house or a column where a turret stood makes two features collide
+    (two dormers merged into one, a turret over a window). Move each clear and say where in the docs; nothing is
+    dropped. A feature on a new spot that faces the wrong way gets a direction (`turret(..., looks)`). Columns, an
+    arcade and a balustrade are small local moulds in the era's builder (`pilaster`, `column`, `entablature`,
+    `balustrade`, `pediment`), on the same face coordinates as `lbox`; an empty `rows` list needs every `L.rows[1]`
+    guarded. Classical eras give big ladders of moulding in few triangles: era 5's body was 30000 triangles.
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.
