@@ -18,7 +18,9 @@
 - **Not changed**: the Granary's era-3 front gable window sits behind the tiled pent roof that crosses the gable (an
   older clash of that era's design); the sills' tops show their own lit wood.
 - **Next**: the Kitchen's eras 3 to 5; each house after it gets its openings the same way (build, `window_openings`,
-  rebuild the bodies).
+  rebuild the bodies). Hand-over: `tools/blender/landmark_bodies.py` holds, uncommitted, Kitchen moulds begun for era 3
+  and not called yet (`k_post`, `k_timber`, `k_brace`, `block_rows`, `ell`, `k_dormers` with a `lift` for a higher
+  roof, after `ridge_rolls`): use them or drop them.
 
 ## 2026-11-19 — the Kitchen's era 2 remodelled from its four-side sheet
 
