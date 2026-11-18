@@ -127,6 +127,19 @@
 			"Bunting_Posts": { "at": [0.344, 0.067, -0.308], "square": true, "height": 4.6 }
 		}
 	},
+	"windows": {
+		"source": "art/models/windows/meshy/sheet_source.glb",
+		"out": "art/models/windows/meshy",
+		"tex": "MeshyWindows",
+		"gap": 0.004,
+		"pieces": {
+			"Window_Log": { "at": [-0.4, -0.013], "square": true, "height": 3, "hold": "back" },
+			"Window_Green": { "at": [-0.197, -0.015], "square": true, "height": 3, "hold": "back" },
+			"Window_StoneArch": { "at": [-0.003, -0.001], "square": true, "height": 3, "hold": "back" },
+			"Window_Iron": { "at": [0.195, 0.0], "square": true, "height": 3, "hold": "back" },
+			"Window_Marble": { "at": [0.393, -0.003], "square": true, "height": 3, "hold": "back" }
+		}
+	},
 	"restaurant": {
 		"source": "art/models/props/meshy/restaurant/sheet_source.glb",
 		"out": "art/models/props/meshy/restaurant",

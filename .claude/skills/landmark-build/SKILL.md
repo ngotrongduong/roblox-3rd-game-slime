@@ -337,6 +337,14 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     the camera it prints. Then one PIL sheet a building, each era's ChatGPT four-side sheet beside the game's
     (`docs/areas/village-v2/review/sides-<name>.jpg`), sent to the owner; he marks what to fix and his marks are
     the next round's list. Clean up as its header says (Lighting back, FOV 70).
+14. **A remodel era by era (the owner, 2026-11-18, after scoring the refined Granary 40, not ChatGPT's 80-90)**:
+    rebuild the era's body from its four-side sheet with every structural detail it draws (posts and beams as
+    thick as drawn, the house's length to width, the silo's staves, hoops, straps and rivets, the thatch's edge),
+    and his Meshy windows in place of the drawn ones (`Window_Log` for era 1; `ConfigMeshyKit`, one row a window).
+    A window whose wood is off from the house gets a toned copy of his picture (`tools/map/tone_wood.py`), never a
+    redraw. Before changing a piece he has already seen, read it on EVERY view of the sheet, zoomed: a view where
+    another part hides it lies (LESSONS "Remodelling the Granary's era 1"). Small bright parts (rivets) are their
+    own mesh. The Granary's era 1 is the worked example (`granary1`, `granary_silo1`, `LEAN_1`, `SILOS_1`).
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.

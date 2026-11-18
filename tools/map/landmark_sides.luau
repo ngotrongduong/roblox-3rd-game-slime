@@ -121,7 +121,8 @@ local function cut(m: Instance, frame: CFrame, level: number)
 	for _, d in m:GetDescendants() do
 		if d.Parent and x0 and d:IsA("BasePart") then
 			local p = frame:PointToObjectSpace(d.Position)
-			if p.X < x0 - 2 or p.X > x1 + 2 or p.Z < z0 - 2 or p.Z > z1 + 2 then
+			-- (2.5: the Granary's wall lanterns hang 2.1 out of its grown front)
+			if p.X < x0 - 2.5 or p.X > x1 + 2.5 or p.Z < z0 - 2.5 or p.Z > z1 + 2.5 then
 				d:Destroy()
 			end
 		end

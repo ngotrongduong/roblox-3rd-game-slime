@@ -906,19 +906,6 @@
 			"GranaryBody2_Wall": 100916398130861
 		}
 	},
-	"GranaryBody1": {
-		"model": 131594264576487,
-		"texture": 0,
-		"pieces": {
-			"GranaryBody1_Iron": 76483465505886,
-			"GranaryBody1_Pane": 76295309709634,
-			"GranaryBody1_Planks": 125093183040623,
-			"GranaryBody1_Plaster": 105235623739664,
-			"GranaryBody1_Stone": 112948646468915,
-			"GranaryBody1_Thatch": 115920299932016,
-			"GranaryBody1_Timber": 122570262040748
-		}
-	},
 	"KitchenBody1": {
 		"model": 72913115767794,
 		"texture": 0,
@@ -1510,6 +1497,40 @@
 			"DockBody1_Shutters": 116827104770758,
 			"DockBody1_Stone": 139056677369801,
 			"DockBody1_Wall": 106706056620948
+		}
+	},
+	"windows": {
+		"model": 80328998634169,
+		"texture": 92100808843642,
+		"pieces": {
+			"Window_StoneArch": 106527087974082,
+			"Window_Marble": 133388030503399,
+			"Window_Log": 85051138126814,
+			"Window_Iron": 76335109798738,
+			"Window_Green": 72115625939642
+		}
+	},
+	"GranaryBody1": {
+		"model": 99726292103190,
+		"texture": 0,
+		"pieces": {
+			"GranaryBody1_Iron": 135342054206421,
+			"GranaryBody1_Planks": 126955844369428,
+			"GranaryBody1_Plaster": 138127112554811,
+			"GranaryBody1_Stone": 96844837701596,
+			"GranaryBody1_Thatch": 138781564603132,
+			"GranaryBody1_Timber": 84841212527382
+		}
+	},
+	"GranarySilo1": {
+		"model": 135353715195581,
+		"texture": 0,
+		"pieces": {
+			"GranarySilo1_Iron": 92212651702696,
+			"GranarySilo1_Planks": 80715879197518,
+			"GranarySilo1_Rivet": 71634577329851,
+			"GranarySilo1_Stone": 72053765471832,
+			"GranarySilo1_Timber": 102612896962262
 		}
 	}
 }

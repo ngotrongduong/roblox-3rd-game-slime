@@ -17,6 +17,10 @@ return {
 		MeshyFlowerPots = "rbxassetid://120822580306566",
 		MeshyEnvironment = "rbxassetid://74604300726824",
 		MeshyRestaurant = "rbxassetid://101810638561973",
+		MeshyWindows = "rbxassetid://92100808843642", -- art/models/windows/meshy
+		-- art/models/windows/meshy/Window_Log_toned.png: the owner's Window_Log with its wood toned to the hamlet's
+		-- timber (his note, 2026-11-18: the frames' colour was off from the house)
+		MeshyWindowLog = "rbxassetid://82066083972865",
 		-- art/models/village_props/<sheet>/<piece>.glb: one picture a prop
 		MeshyPropLampWood = "rbxassetid://123812703228454",
 		MeshyPropLampPainted = "rbxassetid://129372418162700",
@@ -650,26 +654,82 @@ return {
 				at = { 0.000, 0.000, -0.642 },
 			},
 		},
+		-- the owner's five windows, one an era (2026-11-18: "dùng chúng thay thế cho toàn bộ hệ thống cửa sổ cho các tòa
+		-- nhà"): a log frame lashed with rope, green-painted timber with gold studs, a stone arch, riveted iron with a
+		-- gear, marble with columns and a crown
+		Window_Log = {
+			{
+				mesh = 85051138126814,
+				tex = "MeshyWindowLog",
+				size = { 3.419, 3.000, 0.935 },
+				at = { 0.000, 0.000, -0.468 },
+			},
+		},
+		Window_Green = {
+			{
+				mesh = 72115625939642,
+				tex = "MeshyWindows",
+				size = { 3.338, 3.000, 1.096 },
+				at = { 0.000, 0.000, -0.548 },
+			},
+		},
+		Window_StoneArch = {
+			{
+				mesh = 106527087974082,
+				tex = "MeshyWindows",
+				size = { 2.892, 3.000, 0.849 },
+				at = { 0.000, 0.000, -0.425 },
+			},
+		},
+		Window_Iron = {
+			{
+				mesh = 76335109798738,
+				tex = "MeshyWindows",
+				size = { 2.895, 3.000, 0.673 },
+				at = { 0.000, 0.000, -0.337 },
+			},
+		},
+		Window_Marble = {
+			{
+				mesh = 133388030503399,
+				tex = "MeshyWindows",
+				size = { 3.053, 3.000, 0.632 },
+				at = { 0.000, 0.000, -0.316 },
+			},
+		},
 		-- THE LANDMARKS' BODIES FROM BLENDER (the owner, 2026-11-17: every building rebuilt in Blender): an era's whole
 		-- shell, one mesh a material, painted by the game. tools/blender/landmark_bodies.py prints these rows; they are
 		-- here because this list, not Config's, is the one with room to grow. Held by the middle of the front wall's foot.
 		GranaryBody1_Stone = {
-			{ mesh = 112948646468915, tex = "", size = { 23.7, 1.2, 19.04 }, at = { -3.05, 0.6, 3.98 } },
+			{ mesh = 96844837701596, tex = "", size = { 25.15, 1.75, 25.34 }, at = { -3.775, 0.875, 6.93 } },
 		},
-		GranaryBody1_Plaster = { { mesh = 105235623739664, tex = "", size = { 17, 20.64, 12 }, at = { 0, 11.52, 6 } } },
+		GranaryBody1_Plaster = { { mesh = 138127112554811, tex = "", size = { 17, 18.43, 18 }, at = { 0, 10.965, 9 } } },
 		GranaryBody1_Timber = {
-			{ mesh = 122570262040748, tex = "", size = { 24.692, 21.94, 16.876 }, at = { -2.58, 11.67, 4.732 } },
+			{ mesh = 84841212527382, tex = "", size = { 25.104, 20.98, 22.61 }, at = { -3.618, 10.49, 7.195 } },
 		},
 		GranaryBody1_Thatch = {
-			{ mesh = 115920299932016, tex = "", size = { 27.403, 11.91, 17.104 }, at = { -2.599, 11.845, 5.748 } },
+			{ mesh = 138781564603132, tex = "", size = { 29.08, 13.184, 21.458 }, at = { -3.08, 9.983, 9.029 } },
 		},
 		GranaryBody1_Planks = {
-			{ mesh = 125093183040623, tex = "", size = { 9.15, 11.37, 16.151 }, at = { 0, 6.915, 4.185 } },
+			{ mesh = 126955844369428, tex = "", size = { 9.619, 10.07, 22.358 }, at = { 0, 6.265, 7.091 } },
 		},
 		GranaryBody1_Iron = {
-			{ mesh = 76483465505886, tex = "", size = { 9.295, 3.147, 15.925 }, at = { 0, 3.373, 4.247 } },
+			{ mesh = 135342054206421, tex = "", size = { 17.872, 9.745, 22.08 }, at = { 0, 6.831, 7.396 } },
 		},
-		GranaryBody1_Pane = { { mesh = 76295309709634, tex = "", size = { 16.16, 2, 12.12 }, at = { 0.48, 4.6, 6 } } },
+		-- (the hamlet's silo, held by the middle of its foot)
+		GranarySilo1_Stone = { { mesh = 72053765471832, tex = "", size = { 6.054, 1.7, 6.054 }, at = { 0, 0.875, 0 } } },
+		GranarySilo1_Timber = {
+			{ mesh = 102612896962262, tex = "", size = { 5.58, 12.93, 5.58 }, at = { 0, 8.215, 0 } },
+		},
+		GranarySilo1_Planks = {
+			{ mesh = 80715879197518, tex = "", size = { 5.326, 12.65, 5.326 }, at = { 0, 8.075, 0 } },
+		},
+		GranarySilo1_Iron = {
+			{ mesh = 92212651702696, tex = "", size = { 5.54, 12.45, 5.54 }, at = { 0, 8.075, 0 } },
+		},
+		GranarySilo1_Rivet = {
+			{ mesh = 71634577329851, tex = "", size = { 5.796, 12.271, 5.796 }, at = { 0, 8.2, 0 } },
+		},
 		-- (eras 2 to 5: a mesh is one colour field of the module's Look; two fields of one colour share a mesh)
 		GranaryBody2_Stone = {
 			{ mesh = 101712107919374, tex = "", size = { 34.7, 1.2, 21.54 }, at = { 0.95, 0.6, 4.73 } },

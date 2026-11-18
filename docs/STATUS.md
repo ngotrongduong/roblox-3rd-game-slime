@@ -1,5 +1,23 @@
 # Status
 
+## 2026-11-18 — the Granary's era 1 remodelled from its four-side sheet (the owner's marks, 40 of 100)
+
+- **The owner's marks** (`docs/areas/village-v2/granary-remodel.md`): thin frame, wrong proportions, bare silos,
+  rolled thatch, era 4's pipes and steel, his five Meshy windows to replace every window, every house's emblems poor.
+- **Done, era 1**: a new Blender body (`granary1`: heavy posts and beams as drawn, the hall 17 by 18, the gable's
+  louvred vent and king post, a plank back door, six thatch courses with ragged ends and no rolls, the lean-to with
+  knee braces and a fence) and a whole Blender silo (`granary_silo1`: stone ring, staves light and dark, six iron
+  hoops over upright straps, bright rivets on the crossings, his notes mid-turn); his `Window_Log` on the sides and
+  back with its wood toned to the timber (his note: the frames' colour was off); his iron wall lanterns and a
+  planter in the front bays; golden straw for every house's era 1. Uploaded, wired, CHECK OK (829), TYPES OK.
+- **Seen**: the four sides in the Edit preview; the front and the silos in one play test at level 10 in daylight
+  (`review/granary-era1-play.png`, `review/granary-era1-silo.png`).
+- **Not verified**: a phone; the village layout round the deeper footprint (z 65.7 grown); the other five houses'
+  era-1 roofs in the new straw were not looked at.
+- **Next**: the Granary's eras 2 to 5 the same way, one by one (era 4's copper pipes and steel frames; windows
+  `Window_Green`, `Window_StoneArch`, `Window_Iron`, `Window_Marble`, toned if off), then the other five houses'
+  windows, then every emblem (size and place, then quality through ChatGPT pictures for his Meshy).
+
 ## 2026-11-18 — the six landmarks beside their ChatGPT four-side sheets, for the owner to mark
 
 - **The owner**: the refine round stopped at colour and material; small details in the wrong place and structure out

@@ -27,6 +27,7 @@ const TEXTURE = {
 	flowerpots: "MeshyFlowerPots",
 	environment: "MeshyEnvironment",
 	restaurant: "MeshyRestaurant",
+	windows: "MeshyWindows",
 };
 
 // the era props (art/models/village_props/<sheet>/<piece>.glb): one mesh and one picture a file, each a prop of its own,
@@ -54,7 +55,7 @@ function files() {
 			else if (entry.name.endsWith("_pieces.glb")) out.push(full);
 		}
 	};
-	for (const dir of ["granary/meshy", "kitchen/meshy", "props/meshy"]) walk(path.join(MODELS, dir));
+	for (const dir of ["granary/meshy", "kitchen/meshy", "props/meshy", "windows/meshy"]) walk(path.join(MODELS, dir));
 	const blender = path.join(MODELS, "granary", "blender");
 	for (const name of fs.readdirSync(blender)) if (name.endsWith(".fbx")) out.push(path.join(blender, name));
 	for (const sheet of fs.readdirSync(VILLAGE_PROPS, { withFileTypes: true })) {

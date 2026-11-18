@@ -676,6 +676,26 @@ what is wrong in shape and place, not only colour (skill `landmark-build` §3c p
   pixel on more than 30% of the column) and hold something else; a lighter rule kept strips of sky. The sheet
   script fits the reference and the crop to one row height, five rows a building.
 
+**Remodelling the Granary's era 1 from its four-side sheet (2026-11-18, `granary1`, `granary_silo1`)**: the owner
+scored the refined Granary 40 of 100 where ChatGPT had said 80-90 ("chỉ được cái vỏ bên ngoài hơi giống thôi"):
+the frame too thin, proportions off, the silo bare, the thatch rolled, his windows not used. What the remodel taught:
+- **Read a piece on EVERY view of the sheet before changing it**, zoomed (`zoom.py` on each quarter): I cut the
+  silo from six hoops and straps to four bare hoops from one view where the lean-to roof hid half of it, and the
+  owner asked at once where the upright straps had gone and pointed at the rivet on every crossing. A detail he has
+  seen built is never taken away without his note.
+- **Small bright parts are their own mesh** (`GranarySilo1_Rivet`, painted 222 216 208 in Metal): rivets in the
+  hoops' own mesh and colour vanished at play distance; 0.3 heads on the crossings and 0.2 round the hoops read.
+- **Metal takes the sky's blue**: grey iron 96 96 104 read navy in the preview and lavender in Play; the sheet's
+  warm grey needs 146 130 122.
+- **His Meshy windows toned to the house** (`tools/map/tone_wood.py`): the logs were orange (98 39 6) beside
+  timber posts (84 44 19); saturation and value x 0.8 and the hue 7 degrees redder put them at 91 45 20. His file
+  stays as it is; the toned picture is a texture of its own (`MeshyWindowLog`), worn only by that window.
+- **The preview's footprint cut ate the wall lanterns**: they hang 2.1 out of the grown front, the cut was 2; it is
+  2.5 now. A piece that is made (a print proves it) but not in the preview is being cut, not missing.
+- **One straw for the hamlet**: the golden thatch 238 172 60 went into all six modules' era 1 and every `*_PAINT`.
+- After a Studio crash the test place came back as `StudioTest_AutoRecovery_0.rbxl`: used for the preview and the
+  play test, never saved. White captures again meant a minimized window (`tools/studio_front.ps1 <title>`).
+
 **The owner's fences and gates round the yards (2026-11-18, `src/server/YardKit.luau`)**:
 - **Where a section's posts stand**: a fence GLB with the half turn has its +x end at the section's START in the
   game. A section with its start post cut (`tools/blender/fence_open.py`, `<key>_open.glb`) keeps one post at its

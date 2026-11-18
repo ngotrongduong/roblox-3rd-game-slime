@@ -1,0 +1,22 @@
+{
+ "Window_Log": {
+  "tris": 1030,
+  "config": "Window_Log = { { mesh = 0, tex = \"MeshyWindows\", size = { 3.419, 3.000, 0.935 }, at = { 0.000, 0.000, -0.468 } } },"
+ },
+ "Window_Green": {
+  "tris": 323,
+  "config": "Window_Green = { { mesh = 0, tex = \"MeshyWindows\", size = { 3.338, 3.000, 1.096 }, at = { 0.000, 0.000, -0.548 } } },"
+ },
+ "Window_StoneArch": {
+  "tris": 684,
+  "config": "Window_StoneArch = { { mesh = 0, tex = \"MeshyWindows\", size = { 2.892, 3.000, 0.849 }, at = { 0.000, 0.000, -0.425 } } },"
+ },
+ "Window_Iron": {
+  "tris": 1131,
+  "config": "Window_Iron = { { mesh = 0, tex = \"MeshyWindows\", size = { 2.895, 3.000, 0.673 }, at = { 0.000, 0.000, -0.337 } } },"
+ },
+ "Window_Marble": {
+  "tris": 936,
+  "config": "Window_Marble = { { mesh = 0, tex = \"MeshyWindows\", size = { 3.053, 3.000, 0.632 }, at = { 0.000, 0.000, -0.316 } } },"
+ }
+}
