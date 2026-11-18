@@ -609,6 +609,11 @@ The Garden's house, the third landmark as bodies (`garden_set(era)`, 2026-11-18)
 - **Play shots of the Kitchen**: stage `KitchenStages`, area `KitchenL1`, cell (-1, 0); no loose house to clear.
   Camera `f * lookAt((-22, 35, -72), (-4, 14, 10))` with `f = plotAreaFacing(plot, -1, 0) * (0, 2, 0)`, field of
   view 50, the day's Lighting at `Last + 5`.
+- **The Kitchen's era 2 against its sheet (2026-11-19)**: tiles as separate domed pieces in staggered courses read
+  as the sheet's roof where a slab with grooves did not (`tile_slope`); the verge a band two tiles thick. The eave
+  measured on the front view hung 3.2 (the side views draw 1.2): eave from a side view, verge from the front. The
+  bigger cottage's play camera `f * lookAt((-36, 40, -98), (-6, 17, 12))`. Walk targets go through the area's growth
+  (1.45 round (0, -5)): area = pivot + (x - pivot) * 1.45.
 
 **Refining the Garden against its four-side sheets (2026-11-18)**, the third building of section 3c:
 - Mostly colour again, and a colour change that keeps which fields share a colour needs NO rebuild and no upload

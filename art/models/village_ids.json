@@ -846,22 +846,6 @@
 			"KitchenBody5_Wall": 70639084760845
 		}
 	},
-	"KitchenBody2": {
-		"model": 82989374899212,
-		"texture": 0,
-		"pieces": {
-			"KitchenBody2_Beam": 72215121226722,
-			"KitchenBody2_Board": 138089990218854,
-			"KitchenBody2_Cap": 85381286078301,
-			"KitchenBody2_Chimney": 115164965545933,
-			"KitchenBody2_Frame": 125851542120437,
-			"KitchenBody2_Glass": 132462971021287,
-			"KitchenBody2_Roof": 79912262141670,
-			"KitchenBody2_Shutters": 76568756998852,
-			"KitchenBody2_Stone": 102675995116310,
-			"KitchenBody2_Wall": 128654530337223
-		}
-	},
 	"KitchenBody3": {
 		"model": 135855479474890,
 		"texture": 0,
@@ -1583,6 +1567,56 @@
 			"KitchenBody1_Roof": 130557652354549,
 			"KitchenBody1_Stone": 122897613041463,
 			"KitchenBody1_Wall": 92561022556624
+		}
+	},
+	"KitchenAwning2": {
+		"model": 74270412065037,
+		"texture": 0,
+		"pieces": {
+			"KitchenAwning2_Cap": 111122202312161,
+			"KitchenAwning2_Roof": 139977493233478
+		}
+	},
+	"KitchenBody2": {
+		"model": 103456588098986,
+		"texture": 0,
+		"pieces": {
+			"KitchenBody2_Beam": 85216449334175,
+			"KitchenBody2_Cap": 139558790385126,
+			"KitchenBody2_Chimney": 138098306348465,
+			"KitchenBody2_Lower": 117192888449652,
+			"KitchenBody2_Roof": 102515521245698,
+			"KitchenBody2_Shutters": 84892001264671,
+			"KitchenBody2_Stone": 80488242027713,
+			"KitchenBody2_Wall": 102095227074526
+		}
+	},
+	"KitchenDormer2": {
+		"model": 93037646825224,
+		"texture": 0,
+		"pieces": {
+			"KitchenDormer2_Beam": 73574432848811,
+			"KitchenDormer2_Roof": 78243336628452,
+			"KitchenDormer2_Wall": 126653602238308
+		}
+	},
+	"KitchenLean2": {
+		"model": 89073068245186,
+		"texture": 0,
+		"pieces": {
+			"KitchenLean2_Lower": 95774076830306,
+			"KitchenLean2_Roof": 123184061973931,
+			"KitchenLean2_Stone": 85436743655321
+		}
+	},
+	"KitchenWing2": {
+		"model": 90158558225578,
+		"texture": 0,
+		"pieces": {
+			"KitchenWing2_Beam": 77882102990227,
+			"KitchenWing2_Roof": 114372102065061,
+			"KitchenWing2_Stone": 85870494536569,
+			"KitchenWing2_Wall": 110666637694000
 		}
 	}
 }

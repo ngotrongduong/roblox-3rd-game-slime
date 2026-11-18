@@ -40,3 +40,29 @@ lean-to (-21.2), a lean-to post (z -5.0), the chimney's foot (z 15.2).
 
 Seen: the four sides in the Edit preview; levels 6 (open truss), 8 (gable and stack) and 10 in one play test, daylight.
 Not seen: a phone; the plaster reads whiter than the sheet's cream in the preview's light (the measured colour kept).
+
+## Era 2 (level 20)
+
+The cottage: the hall widened to 28.6 by 33 (`back` 28), walls to 17.2 under a red tile roof (pitch 0.9, ridge 32.3).
+The views disagree on the wing and the lean-to (the back view draws the lean-to at the back under the wing, the right
+view no wing): the front view's small gable at the back right is the wing, the lean-to stays on the right wall's front
+half where era 1 had it, as the front and right views both draw it.
+
+| What | Drawing | Game before | New |
+|------|---------|-------------|-----|
+| hall | 28.6 wide, the walk-in front, 1.2 eave, 3 verge | part walls, 3.2 eave | as drawn (`kitchen2()`), the eave measured on the side views, the verge on the front |
+| front | corner posts 2.3 square on stone pads, the tie beam with iron bolts, a curved brace band from the posts to the beam, the gable with queen studs, diagonals, a head rail, the window with a flower box | thin posts, plain gable | as drawn; two `FlowerBox_Yellow` at scale 1 under the gable window (one stretched to the drawn 7.4 stood 5.4 tall) |
+| sides | stone plinth, a mid rail, posts in bays, long braces from the plate, an X under the right window | half-timber parts | as drawn; the owner's `Window_Green` at x 1.6 on both faces |
+| back | a brown five-plank door with two iron straps and a ring, jamb posts, a window each side with a V brace below and a Λ above, the closed gable with its window | windows only | as drawn; the hall's back wall inside in the brown frame (a boarded dado, rails, posts) seen through the front |
+| roof | six courses of rounded tiles, staggered, a ridge of rolls, a 2-tile verge band | slabs | `tile_slope` (courses of domed tiles), `verge_tiles`, `ridge_rolls` in `landmark_bodies.py` |
+| chimney | brick, proud bricks, a plaster breast on the wall, two cream courses, a pot to 37.3 | part box | in the body (`KitchenBody2_Chimney`, `_Cap`) |
+| lean-to | brown posts on pads, rafters, red tiles (feature 5), the striped awning in their place (feature 8) | slab | `KitchenLean2`, `KitchenAwning2` |
+| wing | two storeys of teal frame at the back right, its own tile roof (feature 7) | part wing | `KitchenWing2`, `Window_Green` in its front and right wall, a box of collision |
+| dormers | one each slope over the front half, a tile roof, a window (feature 9) | part dormers | `KitchenDormer2` with `Window_Green` at x 0.85 |
+
+Walked in Play (in the module's frame; the area grows the house 1.45 times round (0, -5)): in at the front to z 7.4;
+stopped by the left wall from inside (x 13.4), the wing from outside (-23.7), under the lean-to at the wing's front
+(z 10.0), the chimney's foot (z 3.3), the shut back door (z 28.4).
+
+Seen: the four sides in the Edit preview (`review/kitchen-era2-sides.jpg`); level 20 in a play test in daylight
+(`review/kitchen-era2-play.jpg`), no error. Not seen: levels 11 to 19 one by one, a phone.

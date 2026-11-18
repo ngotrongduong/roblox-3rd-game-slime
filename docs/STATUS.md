@@ -1,5 +1,21 @@
 # Status
 
+## 2026-11-19 — the Kitchen's era 2 remodelled from its four-side sheet
+
+- **Done, era 2** (`docs/areas/village-v2/kitchen-remodel.md`, "Era 2"): a Blender body of its own (`kitchen2`: the
+  cottage 28.6 by 33, corner posts 2.3 square on pads, the tie beam with bolts and a curved brace band, the gables
+  framed, the sides and back framed with their braces, the back's plank door with iron straps and a ring, the brown
+  frame of the back wall inside; a roof of domed tiles in staggered courses with a verge band and ridge rolls; the
+  brick chimney with its plaster breast and cream courses) and four switched models: `KitchenLean2` (feature 5),
+  `KitchenWing2` (7), `KitchenAwning2` (8), `KitchenDormer2` (9). The owner's `Window_Green` in every wall, the wing
+  and the dormers. New moulds in `landmark_bodies.py`: `tile_slope`, `verge_tiles`, `ridge_rolls`.
+- **Seen**: the four sides in the Edit preview beside the sheet (`review/kitchen-era2-sides.jpg`); level 20 in a
+  play test in daylight (`review/kitchen-era2-play.jpg`), no error; walked in at the front, stopped by the left wall,
+  the wing, the chimney's foot and the back door, under the lean-to to the wing.
+- **Not verified**: levels 11 to 19 one by one; a phone.
+- **Next**: the Kitchen's eras 3 to 5 (`Window_StoneArch`, `Window_Iron`, `Window_Marble`), then the Garden, Breeding
+  House, Training Hall and Dock, then every emblem.
+
 ## 2026-11-19 — the Kitchen's era 1 remodelled from its four-side sheet
 
 - **Done, era 1** (`docs/areas/village-v2/kitchen-remodel.md`, "Era 1"): a Blender body of its own (`kitchen1`: the

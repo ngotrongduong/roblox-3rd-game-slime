@@ -147,28 +147,32 @@ local LOOKS: { Look } = {
 		},
 	},
 	{
-		back = 12.3,
-		cx = 16.5,
-		cz = 6.2,
-		wallH = 8.6,
-		rise = 9.6,
-		over = 1.5,
-		thick = 0.6,
-		stack = 4,
+		-- (the cottage's body, kitchen2, is measured on its four-side sheet: a tall teal-timbered hall 33 deep under
+		-- six courses of separate tiles, the brick chimney outside the left wall's front half, its pot 4.3 over the
+		-- ridge from feature 3)
+		back = 28,
+		cx = 18.9,
+		cz = 7.3,
+		wallH = 19.4,
+		rise = 12.87,
+		over = 1.2,
+		thick = 1.2,
+		stack = 4.33,
 		spring = 0,
 		archR = 0,
 		emblemY = 3,
 		winY = 5,
-		-- (the sheet's timber is a grey-green teal, its window frames the same; the plaster cream)
+		-- (the sheet's timber is a grey-green teal, its window frames the same; the plaster cream; the back door and
+		-- the frame inside brown, the straps and bolts iron)
 		wall = C(246, 230, 210),
-		lower = C(246, 230, 210),
+		lower = C(156, 96, 52),
 		stone = C(156, 152, 146),
 		beam = C(74, 136, 128),
 		board = C(60, 114, 106),
 		roof = C(198, 70, 58),
 		frame = C(70, 132, 124),
 		glass = C(255, 222, 140),
-		shutters = C(66, 128, 120),
+		shutters = C(58, 60, 68),
 		chimney = C(190, 92, 66),
 		cap = C(232, 222, 200),
 		oven = C(204, 110, 76),
@@ -177,13 +181,14 @@ local LOOKS: { Look } = {
 		accent = C(70, 66, 62),
 		mats = {
 			wall = M.Plaster,
+			lower = M.Wood,
 			stone = M.Cobblestone,
 			beam = M.Wood,
 			board = M.Wood,
-			roof = M.ClayRoofTiles,
+			roof = M.SmoothPlastic, -- (the body's tiles are modelled one by one)
 			frame = M.Wood,
-			shutters = M.Wood,
-			chimney = M.Brick,
+			shutters = M.Metal,
+			chimney = M.SmoothPlastic, -- (and its bricks)
 			cap = M.Limestone,
 			oven = M.Brick,
 			gold = M.Foil,
@@ -332,9 +337,11 @@ function Kitchen.footprint(level: number): (number, number, number, number)
 	local era, f = Kitchen.features(level)
 	-- (the hamlet's body: its chimney 9.8 out of the left wall, its straw 3.5 past the back (and a tree's crown more),
 	-- its lean-to 13 out on the right with the table under it from the first level)
-	local x0 = if era == 1 then -28.5 elseif f >= 12 then -34 elseif f >= 5 then -25.5 else -15.5
-	local x1 = if era == 1 then 24.7 elseif f >= 20 then 25 else 19.6
-	local z1 = if era == 1 then 28 elseif f >= 12 then TERRACE_BACK + 0.7 else 13.6
+	-- (the cottage's: its lean-to 14.5 out on the right, its chimney's cap 8.4 out on the left, its verge 3 past the
+	-- back)
+	local x0 = if era == 1 then -28.5 elseif era == 2 then -30 elseif f >= 12 then -34 elseif f >= 5 then -25.5 else -15.5
+	local x1 = if era == 1 then 24.7 elseif era == 2 then 24 elseif f >= 20 then 25 else 19.6
+	local z1 = if era == 1 then 28 elseif era == 2 then 32 elseif f >= 12 then TERRACE_BACK + 0.7 else 13.6
 	return Architecture.grownBox("Kitchen", SPLIT_Z, PIVOT_X, PIVOT_Z, x0, x1, -7, z1)
 end
 
@@ -604,8 +611,10 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			end
 		end
 	end
-	-- (the hamlet's body has a plan of its own: its collision is built for it below, not by the part house)
+	-- (the hamlet's and the cottage's bodies have plans of their own: their collision is built for them below, not
+	-- by the part house)
 	local hamlet = era == 1 and bodied
+	local cottage = era == 2 and bodied
 	shell(true)
 
 	-- THE FRONT ------------------------------------------------------------------------------------------------
@@ -622,6 +631,22 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			if f >= 1 and not wallLantern(b.at(s * (HW - 0.75), 11.6, Z0 - 0.35), 2.2) then
 				-- 1 a big lantern on each corner post, with a real light
 				lantern(b.at(s * (HW - 0.75), 12.6, Z0 - 0.9), true)
+			end
+		end
+	elseif cottage then
+		-- the body's corner posts (2.3 square, through both walls) and their stone pads stop a player; the front is
+		-- open between them under the great curved braces
+		for _, s in { -1, 1 } do
+			for _, z in { Z0 + 0.8, Z1 - 0.8 } do
+				b.box("PostPad", 3.4, 1.8, 3.4, b.at(s * (HW - 0.8), 0.9, z), L.stone)
+				b.box("Post", 2.3, 15.4, 2.3, b.at(s * (HW - 0.8), 9.5, z), L.beam)
+			end
+			if f >= 6 then
+				flowerBox(b.face(s * (HW - 0.8), 5.2, Z0 - 0.35, FRONT), 2.8) -- 6 (on the corner posts)
+			end
+			if f >= 1 and not wallLantern(b.at(s * (HW - 0.8), 12.4, Z0 - 0.35), 2.2) then
+				-- 1 a big lantern on each corner post, with a real light
+				lantern(b.at(s * (HW - 0.8), 13.4, Z0 - 0.9), true)
 			end
 		end
 	elseif era <= 2 then
@@ -765,8 +790,29 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	-- THE WALLS ------------------------------------------------------------------------------------------------
 	-- the back wall, two lit windows through it either side of the stove
 	local backColour = if era == 3 or era == 4 then L.lower else L.wall
-	slab("BackWall", -HW, HW, FLOOR, if hamlet then 17.5 else wallH, Z1 - T, Z1, backColour)
-	if hamlet then
+	slab("BackWall", -HW, HW, FLOOR, if hamlet then 17.5 elseif cottage then 17.2 else wallH, Z1 - T, Z1, backColour)
+	if cottage then
+		-- the owner's Window_Green where the sheet has them, on both faces of the body's whole walls: either side of
+		-- the back door, in each side wall's window bay; one in each gable, the front's over two window boxes (6)
+		for _, x in { -8.25, 8.25 } do
+			painted("Window_Green", b.face(x, 9.8, Z1, BACK), 1.25)
+			painted("Window_Green", b.face(x, 9.8, Z1 - T, FRONT), 1.25)
+		end
+		for _, s in { -1, 1 } do
+			painted("Window_Green", b.face(s * HW, 10.8, 18, Vector3.new(s, 0, 0)), 1.6)
+			painted("Window_Green", b.face(s * (HW - T), 10.8, 18, Vector3.new(-s, 0, 0)), 1.6)
+		end
+		painted("Window_Green", b.face(0, 23.15, Z0, FRONT), 1.55)
+		painted("Window_Green", b.face(0, 22.9, Z1, BACK), 1.3)
+		if f >= 6 then
+			-- (two of the owner's boxes at their own size on the tie beam: one stretched to the sheet's width stood
+			-- 5.4 tall over the window)
+			for _, x in { -1.8, 1.8 } do
+				painted("FlowerBox_Yellow", b.face(x, 18.6, Z0 - 0.5, FRONT) * CFrame.new(0, 0, -0.75), 1, 0.5)
+			end
+		end
+		slab("HallFloor", -HW + T, HW - T, 0, 0.24, Z0, Z1 - T, L.stone)
+	elseif hamlet then
 		-- the owner's Window_Log where the sheet has them: each side of the back door, in the left wall's front bay,
 		-- in the right wall's back bay behind the lean-to (the body's walls are whole behind them)
 		for _, x in { -8.5, 8.5 } do
@@ -791,8 +837,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	for _, s in { -1, 1 } do
 		local out = Vector3.new(s, 0, 0)
 		local xw = s * (HW - T / 2)
-		if hamlet then
-			slab("SideWall", s * (HW - T), s * HW, FLOOR, 17.5, Z0 + T, Z1 - T, L.wall)
+		if hamlet or cottage then
+			slab("SideWall", s * (HW - T), s * HW, FLOOR, if cottage then 17.2 else 17.5, Z0 + T, Z1 - T, L.wall)
 		elseif era == 1 then
 			-- a plank half wall between posts: a shed, open under the eaves
 			slab("HalfWall", s * (HW - T), s * HW, FLOOR, 3.6, Z0 + 0.9, Z1 - T, L.lower)
@@ -847,8 +893,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		end
 	end
 
-	-- THE ROOF (the hamlet's is all its body's) ----------------------------------------------------------------
-	if era <= 3 and not hamlet then
+	-- THE ROOF (the hamlet's and the cottage's are all their bodies') ------------------------------------------
+	if era <= 3 and not hamlet and not cottage then
 		-- a great gable to the front. Before feature 2 its front is an open truss; then it is closed with plaster
 		-- between timbers and a shuttered window (2).
 		local open = f < 2
@@ -1103,6 +1149,9 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	if hamlet then
 		-- (the body's fieldstone stack is 9.4 by 10 at its foot: its lowest courses stop a player)
 		b.box("ChimneyFoot", 8.8, 8, 9.4, b.at(CX, 4, CZ), L.chimney)
+	elseif cottage then
+		-- (the cottage's brick shaft, 6.4 by 7.4, up to its cap and pot)
+		b.box("ChimneyFoot", 6.4, 8, 7.4, b.at(CX, 4, CZ), L.chimney)
 	else
 		tier("ChimneyFoot", 5.3, 0, 5, L.chimney)
 		tier("ChimneyShoulder", 4.8, 5, 5.6, L.cap)
@@ -1120,7 +1169,9 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		tier("ChimneyBand", 3.65, midTop + 4, midTop + 4.4, L.frame)
 	end
 	if tall then
-		tier("ChimneyCap", 4.3, top, top + 0.7, L.cap)
+		if not cottage then -- (the cottage's pot is its body's: the flue stands on its rim)
+			tier("ChimneyCap", 4.3, top, top + 0.7, L.cap)
+		end
 		local flue = b.cyl("Flue", 0.85, 0.9, b.at(CX, top + 1.15, CZ), DARK, nil, false)
 		-- 3 smoke: one soft emitter (the client's EffectsLod stops it far from the camera)
 		local mouth = Instance.new("Attachment")
@@ -1187,9 +1238,11 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	if f >= 10 then
 		-- 10 the domed bread oven at the chimney's front foot, its mouth glowing
 		-- (the owner's Meshy ovens: the red brick one, then the stone one from the town era on)
-		local ox, oz = CX, 2
+		-- (the cottage's against its chimney's front face, at the sheet's size)
+		local ox, oz = CX, if cottage then 0.3 else 2
 		local brick = era == 2
-		if not painted(if brick then "Oven_Brick" else "Oven_Stone", b.at(ox, 0, oz), if brick then 1 else 0.85) then
+		local size = if cottage then 1.5 elseif brick then 1 else 0.85
+		if not painted(if brick then "Oven_Brick" else "Oven_Stone", b.at(ox, 0, oz), size) then
 			b.box("OvenBase", 4.4, 2, 4, b.at(ox, 1, oz), L.chimney)
 			b.trim("OvenShelf", 4.7, 0.3, 4.3, b.at(ox, 2.15, oz), L.cap)
 			b.ball("OvenDome", 2, b.at(ox, 2.3, oz), L.oven)
@@ -1297,6 +1350,23 @@ local function raise(m: Instance, frame: CFrame, level: number)
 				b.box("TerracePost", 1.2, 8, 1.2, b.at(x, 4, z), L.beam).Transparency = 1
 			end
 		end
+	elseif cottage and f >= 5 and LibraryKit.find("KitchenLean2_Roof") then
+		-- 5 the cottage's lean-to over the table, its own model (KitchenLean2): brown posts in two rows, rafters, red
+		-- tiles; 8 the striped awning in place of its tiles (KitchenAwning2). Its four posts stop a player.
+		piece("KitchenLean2_Stone", b.at(0, 0, 0), 1, 1, 1, L.stone)
+		piece("KitchenLean2_Lower", b.at(0, 0, 0), 1, 1, 1, L.lower)
+		if f >= 8 then
+			-- (smooth, not Fabric: Fabric's dark weave greys the white stripes)
+			piece("KitchenAwning2_Roof", b.at(0, 0, 0), 1, 1, 1, AWN_RED, M.SmoothPlastic)
+			piece("KitchenAwning2_Cap", b.at(0, 0, 0), 1, 1, 1, WHITE, M.SmoothPlastic)
+		else
+			piece("KitchenLean2_Roof", b.at(0, 0, 0), 1, 1, 1, L.roof)
+		end
+		for _, x in { -15.9, -26.2 } do
+			for _, z in { -6.4, 8.4 } do
+				b.box("TerracePost", 1.2, 10, 1.2, b.at(x, 5, z), L.lower).Transparency = 1
+			end
+		end
 	elseif f >= 5 then
 		-- 5 a lean-to on posts over the table: straw, then tiles; 8 a striped awning; 19 a glass canopy with lamps
 		local xp = TX + 0.5 -- the posts' line
@@ -1360,7 +1430,20 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			end
 		end
 	end
-	if f >= 7 then
+	if cottage and f >= 7 and LibraryKit.find("KitchenWing2_Roof") then
+		-- 7 the cottage's tall wing at the right back, its own model (KitchenWing2): two storeys of teal frame under a
+		-- tiled roof, the owner's windows in its front (clear of the hall's eave) and its right wall; closed, a box of
+		-- collision inside it
+		piece("KitchenWing2_Stone", b.at(0, 0, 0), 1, 1, 1, L.stone)
+		piece("KitchenWing2_Wall", b.at(0, 0, 0), 1, 1, 1, L.wall)
+		piece("KitchenWing2_Beam", b.at(0, 0, 0), 1, 1, 1, L.beam)
+		piece("KitchenWing2_Roof", b.at(0, 0, 0), 1, 1, 1, L.roof)
+		for _, y in { 10.6, 17.5 } do
+			painted("Window_Green", b.face(-19.9, y, 10.4, FRONT), 1.4)
+			painted("Window_Green", b.face(-23.3, y, 18, RIGHT), 1.4)
+		end
+		b.box("WingWall", 9, 21.5, 15, b.at(-18.8, 10.75, 17.9), L.wall).Transparency = 1
+	elseif f >= 7 then
 		-- 7 a small gabled wing at the right back, its gable and its lit window to the front
 		local wh, wr = 7, 4.2
 		local wx = (WING_X - HW) / 2
@@ -1393,10 +1476,13 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	-- INSIDE ---------------------------------------------------------------------------------------------------
 	if era >= 2 then
 		-- two lanterns hanging from the roof over the cooking line
+		-- (the cottage's from its front truss's tie: its roof is 25 high there)
 		for _, s in { -1, 1 } do
-			local x, z = s * 7.8, 4.4
-			b.rod("LanternChain", 0.06, Vector3.new(x, 8.2, z), Vector3.new(x, roofY(x) - L.thick - 0.2, z), IRON)
-			lantern(b.at(x, 8.2, z), true)
+			local x, z = s * 7.8, if cottage then 6 else 4.4
+			local y = if cottage then 11.5 else 8.2
+			local hook = if cottage then 16.4 else roofY(x) - L.thick - 0.2
+			b.rod("LanternChain", 0.06, Vector3.new(x, y, z), Vector3.new(x, hook, z), IRON)
+			lantern(b.at(x, y, z), true)
 		end
 	end
 	local cx, cz = -4.6, 1.5
@@ -1447,7 +1533,9 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	-- herbs drying: under the front beam, then on the right pier's inside
 	if era >= 2 then
 		local hx, hz, hy = -7.7, Z0 + 0.45, wallH - 0.9
-		if era >= 3 then
+		if cottage then
+			hx, hy = -6, 17.1 -- (under its tie beam, inside the curved brace)
+		elseif era >= 3 then
 			hx, hz, hy = -(BAY + HW) / 2, Z0 + T + 0.3, 6.6
 			b.trim("HerbRail", 2.6, 0.14, 0.14, b.at(hx, hy, hz), IRON)
 		end
@@ -1459,7 +1547,16 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	end
 
 	-- ON THE ROOF ----------------------------------------------------------------------------------------------
-	if f >= 9 then
+	if cottage and f >= 9 and LibraryKit.find("KitchenDormer2_Roof") then
+		-- 9 a dormer on each slope over the hall's front half, its own model (KitchenDormer2), the owner's window in
+		-- each face
+		piece("KitchenDormer2_Wall", b.at(0, 0, 0), 1, 1, 1, L.wall)
+		piece("KitchenDormer2_Beam", b.at(0, 0, 0), 1, 1, 1, L.beam)
+		piece("KitchenDormer2_Roof", b.at(0, 0, 0), 1, 1, 1, L.roof)
+		for _, s in { -1, 1 } do
+			painted("Window_Green", b.face(s * 10, 24.85, 3.4, Vector3.new(s, 0, 0)), 0.85)
+		end
+	elseif f >= 9 then
 		-- 9 a dormer on each slope (towards the front, clear of the capital's dome)
 		local uF = half * (if vault then 0.85 else 0.6)
 		local h, w, z = 2.6, 3.4, -2.6
@@ -1506,6 +1603,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	end
 	local flagAt = if hamlet
 		then Vector3.new(0, ridge + 1.15, Z0 - 1.4) -- (on the body's block at the ridge's front end)
+		elseif cottage then Vector3.new(0, ridge + 1.05, Z0 - 2) -- (on the body's ridge rolls, near the verge)
 		elseif era <= 3 then Vector3.new(0, ridge + 0.3, Z0 - L.over + 0.7)
 		elseif vault then Vector3.new(0, ridge + 0.2, Z0 + 0.3)
 		else Vector3.new(0, ridge + 0.3, Z0 - 0.1)

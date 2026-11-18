@@ -205,6 +205,16 @@ worked example of one builder for several eras (`granary(era)`, `SHELL_LATER`, `
   `rafter_pair`, `cross_roof` (a main gabled roof with a cross gable over the front, valleys clipped by `tiled`'s
   `a_from` and `cut`), `barrel` (a vault of courses, ribs and purlins). A new house calls them with its own
   numbers; a cluster two houses share is moved into a mould before the second house uses it, never copied.
+  The Kitchen's era 2 added the tile moulds: `tile_slope` (a slope of separate domed tiles in staggered courses,
+  each course's foot lipped, trimmed at valleys by `cut0` / `cut`), `verge_tiles` (the verge as a band of tiles
+  two thick, not a thin board), `ridge_rolls` (a ridge of short rolls).
+- **Measure the eave on a SIDE view and the verge on the FRONT** (the Kitchen's era 2): the front view shows only
+  the verge; an eave taken from it hung 3.2 low and made the roof look taller than its walls in the side views (the
+  drawing's eave was 1.2). A kit piece is never stretched to a drawn width: two `FlowerBox_Yellow` at scale 1, not
+  one at the drawn 7.4 wide (it stood 5.4 tall).
+- **Walk tests in the module's frame**: a house the area grows (`Config.Village.HouseScale`, round the module's
+  `PIVOT_X`, `PIVOT_Z`) stands at `pivot + (x - pivot) * k`; the walk script converts its targets and prints back,
+  or a target meant to be inside lands on a wall.
 - **A roof that moves with a level is its own model** (`GardenRoof3` low over the stone storey, `GardenStorey3`
   the timber storey under the same roof): the body holds only what stays for the whole era.
 - **`b.gable` under a ghost**: its two roof slabs, barge boards and ridge are trim (left out); only its "Gable"
