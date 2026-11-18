@@ -1,5 +1,21 @@
 # Status
 
+## 2026-11-19 — the Granary's era 3 remodelled from its four-side sheet
+
+- **Done, era 3** (`docs/areas/village-v2/granary-remodel.md`, "Era 3"): a Blender body of its own (`granary3`: the
+  hall 22 by 23, an ashlar stone storey with quoins under a half-timbered one, a hipped roof with a front gablet over
+  studs, a collar, braces and a king post, the great door's stone ring of voussoirs, a wall gable on the right, the
+  two-storey wing, the porch, the clock tower behind the ridge), Blender silos (`granary_silo3`: stone drums with
+  staggered joints on timber stilt frames, X braces, gold bands, a riveted hoop, a pipe; the third from level 26) and
+  a Blender corner tower (`granary_turret3`: corbels, merlons, the owner's `Window_StoneArch`, a cone and flag, from
+  level 27). The owner's `Window_StoneArch` in every window. Uploaded, wired.
+- **Seen**: the four sides in the Edit preview beside the sheet (`review/granary-era3-sides.jpg`); the front in one
+  play test at level 30 in daylight (`review/granary-era3-play.jpg`), no error in the console; the great door walked
+  in, the right wall stops from inside and out.
+- **Not verified**: a phone; levels 21 to 29 on the new body; the back and the porch in Play.
+- **Next**: eras 4 and 5 (era 4's copper pipes and steel frames, `Window_Iron`; era 5 `Window_Marble`), then the
+  other five houses era by era with his windows, then every emblem.
+
 ## 2026-11-18 — the Granary's era 2 remodelled from its four-side sheet
 
 - **Done, era 2** (`docs/areas/village-v2/granary-remodel.md`, "Era 2"): a Blender body of its own (`granary2`: the

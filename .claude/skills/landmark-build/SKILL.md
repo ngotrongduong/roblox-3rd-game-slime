@@ -354,6 +354,13 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     saved to Roblox (`list_roblox_studios` shows `persistedToCloud: true`), opened with the running exe's
     `-task EditPlace -placeId <id> -universeId <id>`, never an empty Studio. Judge a material in Play, not in the
     flat sides light: WoodPlanks greys a pale tan, Wood keeps it.
+16. **What the Granary's era 3 taught** (2026-11-19, LESSONS "Remodelling the Granary's era 3"): a stone drum (silo,
+    turret) reads as a tube from course grooves alone; it needs vertical joints too, staggered a course
+    (`block_joints` in `landmark_bodies.py`). A ridge roll that stops where a gablet meets a hip stands out as a
+    dark fin: run it on into the hip. `landmark_sides.luau` cuts what hangs more than 2.5 studs outside
+    `footprint` (banners, flower boxes, lantern panes, the jib): judge those in Play, not as missing. A new mesh
+    field (the silo's `Gold`) needs its `ConfigMeshyKit` row BEFORE the upload, or its id lands nowhere. A Luau
+    list of mixed pairs (`{ {LEFT, 4.6} }`) is read by the type checker as Vector3s: use records (`{ n = , y = }`).
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.

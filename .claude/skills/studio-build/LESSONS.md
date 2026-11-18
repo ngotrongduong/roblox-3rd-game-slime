@@ -718,6 +718,26 @@ the frame too thin, proportions off, the silo bare, the thatch rolled, his windo
 - **Walk it**: the porch side's wall is solid in the part shell, the wing side's open into the hall, as the body
   draws them; a `WalkSpeed` of 0 (the shot setup) makes `MoveTo` stand still, so set it to 16 for the walk and back.
 
+**Remodelling the Granary's era 3 from its four-side sheet (2026-11-19, `granary3`, `granary_silo3`, `granary_turret3`)**:
+- **Stone drums need joints both ways**: the silos and the corner tower with course grooves only read as plain
+  tubes beside the sheet's blocks. `block_joints(m, r, z0, h, rows, k)` lays a thin bead on every vertical joint,
+  staggered half a block a course; with them the drums read as laid stone at the play camera.
+- **A ridge roll's end over a hip**: the front gablet's ridge roll stopped where its slopes met the hip and its cap
+  stood out of the hip as a dark fin. Run the roll on into the hip (to `(gtop + 0.55 - wall_h) / ph`, held under the
+  hip's own end) so the cap is buried.
+- **Measure the gablet against the hall**: the first one (gw 4.8, top 19) read low and narrow beside the sheet; at gw
+  5.7 and top 20.1 its studs, collar and braces sit where drawn. Shoot the front alone, zoomed, beside the sheet's
+  front before the other sides.
+- **The sides preview cuts the far fixtures**: `landmark_sides.luau` drops every part more than 2.5 grown studs
+  outside `Granary.footprint`, so the banners, flower boxes, lantern panes and the jib were missing there and in
+  place in Play. Not a bug; judge them in the play shot.
+- **A new field is a row first**: the silo's `Gold` band is a mesh of its own; its `ConfigMeshyKit` row went in
+  before the upload, as the uploader fills only rows that exist.
+- **Mixed lists and the type checker**: `{ {LEFT, 4.6}, {back, 5.5} }` was read as a list of Vector3s (66
+  findings); records `{ n = LEFT, y = 4.6 }` pass.
+- **A detail the sheet has not stays**: the small corbelled turret at the front right corner (level 28) is not on
+  the era-3 sheet; it is kept, as nothing the owner has seen is taken away without his note.
+
 **The owner's fences and gates round the yards (2026-11-18, `src/server/YardKit.luau`)**:
 - **Where a section's posts stand**: a fence GLB with the half turn has its +x end at the section's START in the
   game. A section with its start post cut (`tools/blender/fence_open.py`, `<key>_open.glb`) keeps one post at its

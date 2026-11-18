@@ -493,10 +493,7 @@ def rgb(r, g, b):
 
 
 IRON = rgb(58, 60, 68)
-LOOK = {  # (era 2 has its own builder since 2026-11-18, `granary2`; its PAINT stays here)
-	3: dict(hw=11, d=16, wall_h=11.8, rise=10, over=1.2, dw=9.6, dh=8.2, lower_h=9.6, jet=0.3, glass=False,
-		floors=(9.6, 11.8), rows=((4.4, 1.5, 2, 1), (10.75, 1.3, 1.4, 0)), timber=True, wing=(8.5, 9.6, 7, 4), tower=7.5,
-		spire=7.5, cap="pyramid"),
+LOOK = {  # (eras 2 and 3 have their own builders since 2026-11-18, `granary2` and `granary3`; their PAINT stays here)
 	4: dict(hw=11.5, d=17, wall_h=12, rise=9, over=1, dw=10, dh=8.4, lower_h=5.8, jet=0.0, glass=True,
 		floors=(5.8, 8.9, 12), rows=((3.6, 1.6, 2, 0),), timber=True, wing=(8.5, 10, 7, 3.4), tower=8, spire=0, cap="glass"),
 	5: dict(hw=12, d=18, wall_h=12.8, rise=6.5, over=1, dw=10, dh=8.6, lower_h=None, jet=0.0, glass=False, floors=(),
@@ -565,12 +562,12 @@ def timbers(m, u0, u1, v0, v1, braces=True, ends=False, gap=None, rivets=False):
 		G.bar(m, (u1 - 0.4, 0.06, v0 + 0.4), (u1 - step, 0.06, v1 - 0.4), 0.2, 0.32)
 
 
-def tiled(m, axis, eave, top, e0, e1, rows, thick, lip=0.13, a_from=0.0, cut=None):
+def tiled(m, axis, eave, top, e0, e1, rows, thick, lip=0.13, a_from=0.0, cut=None, cut0=None):
 	# One slope of tiles from `eave` up to `top`: (x, y) of the module with the ridge along z (`axis` "z"), or (z, y)
 	# with the ridge along x ("x"); e0..e1 along the ridge. A slab `thick` deep, its top on the roof's line as the
 	# module's is, under `rows` courses that each stand `lip` proud at their foot. `a_from` starts it that far up the
 	# slope (the courses stay where a whole slope's are); `cut` (the slope's own x or z -> e1) ends it on a slanting
-	# line, a valley against another roof.
+	# line, a valley against another roof; `cut0` (-> e0) starts it on one, a hip.
 	(ep, ey), (tp, ty) = eave, top
 	run = math.hypot(tp - ep, ty - ey)
 	dp, dy = (tp - ep) / run, (ty - ey) / run
@@ -583,7 +580,11 @@ def tiled(m, axis, eave, top, e0, e1, rows, thick, lip=0.13, a_from=0.0, cut=Non
 	def far(a, d=0.0):
 		return (max(e0 + 0.01, cut(ep + dp * a)) if cut else e1) + d
 
-	G.sweep(m, [[at(a_from, -thick, e0), at(a_from, 0, e0), at(run, 0, e0), at(run, -thick, e0)],
+	def near(a, d=0.0):
+		return (min(e1 - 0.01, cut0(ep + dp * a)) if cut0 else e0) - d
+
+	G.sweep(m, [[at(a_from, -thick, near(a_from)), at(a_from, 0, near(a_from)), at(run, 0, near(run)),
+		at(run, -thick, near(run))],
 		[at(a_from, -thick, far(a_from)), at(a_from, 0, far(a_from)), at(run, 0, far(run)), at(run, -thick, far(run))]])
 	for k in range(rows):
 		a0, a1 = run * k / rows - (0.15 if k == 0 else 0.0), run * (k + 1) / rows + 0.03
@@ -591,7 +592,8 @@ def tiled(m, axis, eave, top, e0, e1, rows, thick, lip=0.13, a_from=0.0, cut=Non
 			continue
 		a0 = max(a0, a_from)
 		foot = -thick if k == 0 else 0.0  # (the eave's course is as thick as the roof)
-		G.sweep(m, [[at(a0, foot, e0 - 0.05), at(a0, lip, e0 - 0.05), at(a1, 0.015, e0 - 0.05), at(a1, -0.02, e0 - 0.05)],
+		G.sweep(m, [[at(a0, foot, near(a0, 0.05)), at(a0, lip, near(a0, 0.05)), at(a1, 0.015, near(a1, 0.05)),
+			at(a1, -0.02, near(a1, 0.05))],
 			[at(a0, foot, far(a0, 0.05)), at(a0, lip, far(a0, 0.05)), at(a1, 0.015, far(a1, 0.05)),
 				at(a1, -0.02, far(a1, 0.05))]])
 
@@ -1490,6 +1492,562 @@ def granary_silo2():
 	G.lathe(tm, [(sr - 0.3, top), (sr + 0.16, top), (sr + 0.16, top + 0.3), (sr - 0.3, top + 0.3)], 24, loop=True)
 	return [("GranarySilo2_" + k, out[k], (0, 0, 0), k, 35) for k in SLOTS if out[k].v] + [
 		("GranarySilo2_Rivet", rv, (0, 0, 0), "Iron", 35)]
+
+
+def granary3():
+	# era 3 (LOOKS[3] of Granary.luau), remodelled 2026-11-18 on the owner's marks (thin timbers, the wrong proportions,
+	# poor windows), measured on views/granary_views_era3.webp (docs/areas/village-v2/granary-remodel.md): a ground
+	# storey of stone blocks under a half-timbered one; the front hipped round a steep timbered gablet over the great
+	# door's massive ring of stone, a pent over its left bay; a wall gable on the right over the porch; a low stone wing
+	# on the left under a cross gable, a pent behind it; the clock tower on tie beams, X-braced over the ridge. The
+	# windows are the owner's (Window_StoneArch, hung by the module); banners, lanterns, dormers, the clock, the silos
+	# and the turret are the game's.
+	hw, d, wall_h, rise, over = 11.0, 23.0, 13.8, 6.6, 1.0
+	low = 9.6  # the stone storey's top
+	ridge, pitch = wall_h + rise, rise / hw
+	ph = 1.2  # the hipped front's pitch
+	over_f = over * pitch / ph  # (the front's eave as high as the sides')
+	z_h = rise / ph  # where the ridge begins
+	gw, gtop, over_g = 5.7, 20.1, 0.6  # the gablet: half its width at the eave, its apex, its verge's overhang
+	gp = (gtop - wall_h) / gw
+	dw, door_top = 7.4, BASE + 6.2
+	R = dw * 0.36
+	spring = door_top - R
+	ring_w = 1.8  # the door's ring of stone
+	P0, P1 = -0.1, 0.3  # a timber's back and face against the plaster's face
+	sill = (low, low + 0.8)
+	t_roof, w_t = 0.6, 0.5
+	drop = t_roof * math.sqrt(1 + pitch * pitch)
+	drop_h = t_roof * math.sqrt(1 + ph * ph)
+	drop_g = w_t * math.sqrt(1 + gp * gp)
+	w_out, w_len, w_h, w_rise = 6.5, 12.4, 7.8, 5.2  # the module's LOOKS[3].wing
+	wz0, wz1 = 1.6, 1.6 + w_len
+	wzc, x1 = (wz0 + wz1) / 2, hw + w_out
+	wp = w_rise / (w_len / 2)
+	wdrop = w_t * math.sqrt(1 + wp * wp)
+	wl = 3.0  # the wing's stone under its timbered front and back
+	zt, tw, spire = 10.0, 6.2, 3.8  # the module's ZT_3, LOOKS[3].tower and .spire
+	gz0, gz1, gtop2 = zt - 6.0, zt + 6.0, 18.7  # the wall gable on the right
+	gp2 = (gtop2 - wall_h) / 6.0
+	drop2 = w_t * math.sqrt(1 + gp2 * gp2)
+
+	paint = PAINT[3]
+	alias, first = {}, {}
+	for k in FIELDS:
+		if paint[k] in first:
+			alias[k] = first[paint[k]]
+		else:
+			first[paint[k]] = k
+
+	def mk():
+		own = {k: M() for k in FIELDS if k not in alias}
+		return {k: own[alias.get(k, k)] for k in FIELDS}
+
+	def post(t, u, v0, v1, w=0.8, slot="Beam"):
+		lbox(t[slot], u - w / 2, u + w / 2, v0, v1, P0, P1, 0.06)
+
+	def brace(t, a, b, slot="Beam", w=0.5):
+		n = (P0 + P1) / 2 - 0.02
+		G.bar(t[slot], (a[0], n, a[1]), (b[0], n, b[1]), P1 - P0 - 0.06, w)
+
+	def rivet(t, u, v, r=0.14):
+		G.stud(t["Band"], (u, P1 - 0.02, v), (0, 1, 0), r)
+
+	def foot_courses(t, u0, u1):
+		courses(t["Stone"], u0, u1, 0, BASE, -0.35, 0.3, 1, 1.8)
+
+	def ashlar(t, u0, u1, v0, v1, rows, length=2.2, skip=None):
+		# courses of stone blocks on a face, every other one half a block on, the joints real grooves
+		h = (v1 - v0) / rows
+		n = max(1, rnd((u1 - u0) / length))
+		step = (u1 - u0) / n
+		for r in range(rows):
+			cuts = [u0 + step * k for k in range(n + 1)]
+			if r % 2:
+				cuts = [u0] + [u0 + step * (k + 0.5) for k in range(n)] + [u1]
+			va, vb = v0 + r * h, v0 + (r + 1) * h
+			for a, b in zip(cuts, cuts[1:]):
+				if not (skip and skip((a + b) / 2, (va + vb) / 2)):
+					G.pillow(t["Lower"], [(b, 0, va), (a, 0, va), (a, 0, vb), (b, 0, vb)], (0, 1, 0), 0.1, 0.07)
+
+	def tiles(m, p, q, k, w, t, off=(0.0, 0.0, 0.0)):
+		# a run of `k` verge tiles from p to q (the module's axes), a joint between each
+		for i in range(k):
+			a0, a1 = (i + 0.04) / k, (i + 0.96) / k
+			mbar(m, tuple(p[j] + (q[j] - p[j]) * a0 + off[j] for j in range(3)),
+				tuple(p[j] + (q[j] - p[j]) * a1 + off[j] for j in range(3)), w, t)
+
+	def arch(k):
+		return (dw / 2 * math.cos(math.radians(k * 30)), spring + R * math.sin(math.radians(k * 30)))
+
+	def under_g(u):
+		# the gablet's roof underside, `u` from its middle
+		return gtop - gp * abs(u) - drop_g
+
+	out = mk()
+	F = faces(hw, d, 0.0)  # front, back, left, right
+	wf, wb, wo = Face(0, 0, -wz0), Face(math.pi, 0, -wz1), Face(-math.pi / 2, x1, -wzc)  # the wing's three walls
+	stone, beam, roof, sur = out["Stone"], out["Beam"], out["Roof"], out["Surround"]
+
+	# the core of the foot under the floors of the hall and the wing
+	mbox(stone, -hw - 0.2, hw + 0.2, 0, BASE - 0.02, -0.2, d + 0.2)
+	mbox(stone, hw, x1 + 0.2, 0, BASE - 0.02, wz0 - 0.2, wz1 + 0.2)
+
+	# the dock before the door and its step
+	leaf_w = dw / 2 - 0.06
+	dock_d, dock_hw = leaf_w + 0.6, dw / 2 + 1.5
+	mbox(stone, -dock_hw + 0.12, dock_hw - 0.12, 0, BASE - 0.1, -dock_d + 0.12, 0)
+	t = mk()
+	courses(t["Stone"], -dock_hw, dock_hw, 0, BASE - 0.14, -0.4, 0, 2, 2.2)
+	Face(0, 0, dock_d).put(out, t)
+	for ang, x in ((-math.pi / 2, dock_hw), (math.pi / 2, -dock_hw)):
+		t = mk()
+		courses(t["Stone"], -dock_d / 2 + 0.4, dock_d / 2 - 0.4, 0, BASE - 0.14, -0.4, 0, 2, 1.8)
+		Face(ang, x, dock_d / 2).put(out, t)
+	for i in range(4):
+		for j in range(2):
+			mbox(stone, -dock_hw + i * dock_hw / 2, -dock_hw + (i + 1) * dock_hw / 2, BASE - 0.14, BASE,
+				-dock_d + j * dock_d / 2, -dock_d + (j + 1) * dock_d / 2, 0.05)
+	sw = dock_hw - 0.5
+	for i in range(3):
+		mbox(stone, -sw + i * sw * 2 / 3, -sw + (i + 1) * sw * 2 / 3, 0, 0.8, -dock_d - 1.2, -dock_d, 0.08)
+
+	# quoins up the stone storey's corners, long and short in turn on each face
+	for sx in (-1, 1):
+		for zc, sz in ((0.0, 1), (d, -1)):
+			for i in range(8):
+				y0 = BASE + i * (low - BASE) / 8
+				wa = 1.5 if i % 2 == 0 else 1.0
+				xa, xb = sorted((sx * (hw - wa), sx * (hw + 0.22)))
+				za, zb = sorted((zc - sz * 0.22, zc + sz * (2.5 - wa)))
+				mbox(sur, xa, xb, y0 + 0.03, y0 + (low - BASE) / 8 - 0.03, za, zb, 0.08)
+
+	# THE FRONT: the stone storey's blocks round the great door; over it the timbered storey (corner posts, posts at
+	# the gablet's feet, a stud each side of its window, braces between) on a heavy sill, a plate under the hip's eave;
+	# the gablet: a collar over the window, a king post, rafters under its verges. The pent over the left bay.
+	def in_ring(u, v):
+		g = ring_w + 0.15
+		if abs(u) > dw / 2 + g:
+			return False
+		return v < spring or (u / (dw / 2 + g)) ** 2 + ((v - spring) / (R + g)) ** 2 < 1
+
+	t = mk()
+	wall(t["Lower"], -hw, hw, BASE, low, [(-dw / 2, dw / 2, 0, door_top)])
+	for s in (-1, 1):
+		G.prism(t["Lower"], [(s * x, y) for x, y in (arch(0), (dw / 2, door_top), arch(3), arch(2), arch(1))], -T, 0)
+	ashlar(t, -hw, hw, BASE, low, 8, 2.2, in_ring)
+	foot_courses(t, -hw - 0.3, -dock_hw)
+	foot_courses(t, dock_hw, hw + 0.3)
+	wall(t["Wall"], -hw, hw, low, wall_h)
+	G.prism(t["Wall"], [(-gw + drop_g / gp, wall_h), (gw - drop_g / gp, wall_h), (0, gtop - drop_g)], -T, 0)
+	lbox(t["Beam"], -hw - 0.3, hw + 0.3, sill[0], sill[1], P0, P1 + 0.1, 0.07)
+	pl = (wall_h - P1 * ph - drop_h - 0.6, wall_h - P1 * ph - drop_h - 0.05)  # (under the hip's eave)
+	for s in (-1, 1):
+		a, b = sorted((s * 3.3, s * (hw + 0.3)))
+		lbox(t["Beam"], a, b, pl[0], pl[1], P0, P1 + 0.04, 0.06)
+		post(t, s * 10.65, sill[1], pl[0], 0.8)
+		post(t, s * 4.9, sill[1], pl[0], 0.7)
+		post(t, s * 2.6, sill[1], 15.1, 0.6)
+		brace(t, (s * 4.45, pl[0] - 0.1), (s * 3.05, sill[1] + 0.15), w=0.42)
+		brace(t, (s * 4.6, under_g(4.6) - 0.35), (s * 0.5, under_g(0.5) - 0.35), w=0.42)
+		for u in (10.65, 4.9, 2.6):
+			rivet(t, s * u, (sill[0] + sill[1]) / 2)
+	lbox(t["Beam"], -2.9, 2.9, 15.1, 15.5, P0, P1 + 0.04, 0.06)
+	post(t, 0, 15.5, gtop - drop_g - 0.25, 0.5)
+	F[0].put(out, t)
+	# (its brackets)
+	for x in (6.0, 10.9):
+		mbar(beam, (x, 7.7, -0.05), (x, 8.75, -1.05), 0.25, 0.25)
+	tiled(roof, "x", (-1.4, 8.4), (0.0, 9.35), 5.6, hw + 0.3, 2, 0.3)
+
+	# the great door's ring of stone: block jambs, an impost, ten voussoirs and a keystone, a joint between each
+	t = mk()
+	rg = t["Surround"]
+	for s in (-1, 1):
+		for i, (v0, v1) in enumerate(((0.0, 1.6), (1.6, 3.2), (3.2, spring - 0.2))):
+			a, b = sorted((s * (dw / 2 - 0.05), s * (dw / 2 + (ring_w if i % 2 == 0 else ring_w - 0.45))))
+			lbox(rg, a, b, v0 + 0.03, v1 - 0.03, -0.75, 0.45, 0.08)
+		a, b = sorted((s * (dw / 2 - 0.25), s * (dw / 2 + ring_w + 0.25)))
+		lbox(rg, a, b, spring - 0.2, spring + 0.2, -0.8, 0.55, 0.06)
+
+	def ring_at(k, n, g0=-0.1, g1=ring_w, n0=-0.75, n1=0.45):
+		a = math.pi * k / n
+		c, sn = math.cos(a), math.sin(a)
+		return [((dw / 2 + g0) * c, n0, spring + (R + g0) * sn), ((dw / 2 + g1) * c, n0, spring + (R + g1) * sn),
+			((dw / 2 + g1) * c, n1, spring + (R + g1) * sn), ((dw / 2 + g0) * c, n1, spring + (R + g0) * sn)]
+
+	nv = 11
+	for k in range(nv):
+		if k == nv // 2:
+			G.sweep(rg, [ring_at(k + 0.035, nv, -0.25, ring_w + 0.4, -0.85, 0.65),
+				ring_at(k + 0.965, nv, -0.25, ring_w + 0.4, -0.85, 0.65)])
+		else:
+			G.sweep(rg, [ring_at(k + 0.035, nv), ring_at(k + 0.965, nv)])
+	F[0].put(out, t)
+
+	# the leaves, swung open past square onto the dock: planks to the arch's line, iron straps, a ring handle
+	leaf_h = spring - BASE
+	planks = max(4, rnd(leaf_w / 0.8))
+
+	def leaf_top(x):
+		q = (dw / 2 - x) / (dw / 2 - 0.32)
+		return spring + (R - 0.32) * math.sqrt(max(0.0, 1 - q * q))
+
+	for s in (-1, 1):
+		t = mk()
+		for k in range(planks):
+			xa, xb = leaf_w * k / planks + 0.015, leaf_w * (k + 1) / planks - 0.015
+			G.prism(t["Door"], [(xa, BASE + 0.04), (xb, BASE + 0.04), (xb, leaf_top(xb)), (xa, leaf_top(xa))], -0.13, 0.13)
+		lo, hi = BASE + leaf_h * 0.22, BASE + leaf_h * 0.78
+		for v in (lo, hi):
+			lbox(t["Band"], 0.05, leaf_w - 0.2, v - 0.12, v + 0.12, -0.2, 0.2, 0.03)
+		G.bar(t["Band"], (0.3, 0, lo + 0.2), (leaf_w - 0.35, 0, hi - 0.2), 0.36, 0.3)
+		for n in (-0.2, 0.2):
+			ring(t["Band"], (leaf_w - 0.55, n, BASE + leaf_h * 0.5))
+		Face(math.radians(90 - s * 10), s * dw / 2, 0.2).put(out, t)
+
+	# THE BACK: the stone storey with an arched plank door in a ring of stone, on steps; the timbered storey on its
+	# sill, a tie under the gable broken by the middle window, a stud each side of it up to a collar, a king post,
+	# struts, braces in the outer bays
+	door_w, door_r = 3.8, 1.9
+	bd_spring = BASE + 3.0
+
+	def in_door(u, v):
+		g = door_r + 0.85
+		return abs(u) < g and (v < bd_spring or u * u + (v - bd_spring) ** 2 < g * g)
+
+	t = mk()
+	wall(t["Lower"], -hw, hw, BASE, low)
+	ashlar(t, -hw, hw, BASE, low, 8, 2.2, in_door)
+	foot_courses(t, -hw - 0.3, -2.4)
+	foot_courses(t, 2.4, hw + 0.3)
+	for k in range(5):
+		xa, xb = -door_w / 2 + k * door_w / 5 + 0.012, -door_w / 2 + (k + 1) * door_w / 5 - 0.012
+		tops = [bd_spring + math.sqrt(max(0.0, door_r * door_r - x * x)) for x in (xa, xb)]
+		G.prism(t["Door"], [(xa, BASE + 0.03), (xb, BASE + 0.03), (xb, tops[1]), (xa, tops[0])], 0, 0.14)
+	for v in (BASE + 0.9, bd_spring - 0.2):
+		lbox(t["Band"], -door_w / 2 + 0.1, door_w / 2 - 0.7, v - 0.12, v + 0.12, 0.12, 0.2, 0.02)
+	ring(t["Band"], (door_w / 2 - 0.5, 0.22, BASE + 2.4), 0.2, 0.045)
+	for s in (-1, 1):
+		a, b = sorted((s * (door_r + 0.02), s * (door_r + 0.8)))
+		for v0, v1 in ((BASE, BASE + 1.5), (BASE + 1.5, bd_spring)):
+			lbox(t["Surround"], a, b, v0 + 0.03, v1 - 0.03, -0.2, 0.32, 0.07)
+	for k in range(7):
+		a0, a1 = math.pi * (k + 0.04) / 7, math.pi * (k + 0.96) / 7
+		G.sweep(t["Surround"], [[(r * math.cos(a), n, bd_spring + r * math.sin(a)) for r, n in
+			((door_r + 0.02, -0.2), (door_r + 0.8, -0.2), (door_r + 0.8, 0.32), (door_r + 0.02, 0.32))] for a in (a0, a1)])
+	lbox(t["Stone"], -2.4, 2.4, 0, 0.6, 0.3, 1.7, 0.08)
+	lbox(t["Stone"], -2.1, 2.1, 0.6, BASE - 0.04, 0.3, 1.0, 0.07)
+	wall(t["Wall"], -hw, hw, low, wall_h)
+	G.prism(t["Wall"], [(-hw + drop / pitch, wall_h), (hw - drop / pitch, wall_h), (0, ridge - drop)], -T, 0)
+	lbox(t["Beam"], -hw - 0.3, hw + 0.3, sill[0], sill[1], P0, P1 + 0.1, 0.07)
+	tie = (wall_h - 0.6, wall_h)
+	for s in (-1, 1):
+		a, b = sorted((s * 2.7, s * (hw - drop / pitch - 0.3)))
+		lbox(t["Beam"], a, b, tie[0], tie[1], P0, P1 + 0.04, 0.07)
+		post(t, s * 10.65, sill[1], tie[0], 0.8)
+		post(t, s * 7.6, sill[1], tie[0], 0.7)
+		post(t, s * 2.4, sill[1], 14.6, 0.6)
+		brace(t, (s * 10.3, tie[0] - 0.1), (s * 7.95, sill[1] + 0.15), w=0.42)
+		brace(t, (s * 8.2, wall_h + 0.2), (s * 2.8, 17.2), w=0.45)
+		for u in (10.65, 7.6, 2.4):
+			rivet(t, s * u, (sill[0] + sill[1]) / 2)
+		for u in (10.65, 7.6):
+			rivet(t, s * u, (tie[0] + tie[1]) / 2)
+	lbox(t["Beam"], -2.7, 2.7, 14.6, 15.0, P0, P1 + 0.04, 0.06)
+	post(t, 0, 15.0, ridge - drop - 0.25, 0.5)
+	F[1].put(out, t)
+
+	# THE LEFT: the hall's wall open to the wing below its roof; blocks before and behind it; the timbered storey over
+	# the wing's roof, a plate under the eave; the pent between the wing and the corner turret
+	t = mk()
+	wall(t["Lower"], -d / 2 + T, d / 2 - T, BASE, low, [(wz0 + T - d / 2, wz1 - T - d / 2, 0, w_h - 0.8)])
+	ashlar(t, -d / 2, wz0 - d / 2, BASE, low, 8, 2.2)
+	ashlar(t, wz1 - d / 2, d / 2, BASE, low, 8, 2.2)
+	foot_courses(t, -d / 2 - 0.3, wz0 - d / 2)
+	foot_courses(t, wz1 - d / 2, d / 2 + 0.3)
+	wall(t["Wall"], -d / 2 + T, d / 2 - T, low, wall_h)
+	lbox(t["Beam"], -d / 2 - 0.3, d / 2 + 0.3, sill[0], sill[1], P0, P1 + 0.1, 0.07)
+	side_pl = (wall_h - P1 * pitch - drop - 0.6, wall_h - P1 * pitch - drop - 0.05)
+	for a, b in ((-d / 2 - 0.3, wzc - 1.0 - d / 2), (wzc + 1.0 - d / 2, d / 2 + 0.3)):  # (broken where the wing's ridge meets it)
+		lbox(t["Beam"], a, b, side_pl[0], side_pl[1], P0, P1 + 0.04, 0.06)
+	for z in (0.35, 4.7, 10.9, 14.3, 18.3, 22.65):
+		post(t, z - d / 2, sill[1], side_pl[0], 0.7)
+		rivet(t, z - d / 2, (sill[0] + sill[1]) / 2)
+	brace(t, (4.4 - d / 2, side_pl[0] - 0.1), (1.9 - d / 2, sill[1] + 0.2), w=0.42)
+	brace(t, (11.2 - d / 2, side_pl[0] - 0.1), (13.7 - d / 2, sill[1] + 0.2), w=0.42)
+	F[2].put(out, t)
+	tiled(roof, "z", (hw + 1.4, 8.7), (hw, 9.55), wz1 + 0.95, 18.4, 2, 0.3)
+
+	# THE RIGHT, under the porch: the stone storey's blocks; the timbered storey, its plate under the eave either side
+	# of the wall gable, a tie at the gable's foot, struts in it
+	t = mk()
+	wall(t["Lower"], -d / 2 + T, d / 2 - T, BASE, low)
+	ashlar(t, -d / 2, d / 2, BASE, low, 8, 2.2)
+	foot_courses(t, -d / 2 - 0.3, d / 2 + 0.3)
+	wall(t["Wall"], -d / 2 + T, d / 2 - T, low, wall_h)
+	G.prism(t["Wall"], [(d / 2 - gz1 + drop2 / gp2, wall_h), (d / 2 - gz0 - drop2 / gp2, wall_h), (d / 2 - zt, gtop2 - drop2)],
+		-T, 0)
+	lbox(t["Beam"], -d / 2 - 0.3, d / 2 + 0.3, sill[0], sill[1], P0, P1 + 0.1, 0.07)
+	lbox(t["Beam"], d / 2 - gz0 - 0.3, d / 2 + 0.3, side_pl[0], side_pl[1], P0, P1 + 0.04, 0.06)
+	lbox(t["Beam"], -d / 2 - 0.3, d / 2 - gz1 + 0.3, side_pl[0], side_pl[1], P0, P1 + 0.04, 0.06)
+	lbox(t["Beam"], d / 2 - gz1 - 0.3, d / 2 - gz0 + 0.3, wall_h - 0.55, wall_h + 0.05, P0, P1 + 0.04, 0.06)
+	for z in (0.35, gz0, zt, gz1, 19.6, 22.65):
+		post(t, d / 2 - z, sill[1], wall_h - 0.55 if gz0 <= z <= gz1 else side_pl[0], 0.7)
+		rivet(t, d / 2 - z, (sill[0] + sill[1]) / 2)
+	brace(t, (d / 2 - 0.65, side_pl[0] - 0.1), (d / 2 - gz0 + 0.3, sill[1] + 0.2), w=0.42)
+	brace(t, (d / 2 - gz1 - 0.3, sill[1] + 0.2), (d / 2 - 19.3, side_pl[0] - 0.1), w=0.42)
+	brace(t, (d / 2 - 19.9, side_pl[0] - 0.1), (d / 2 - 22.35, sill[1] + 0.2), w=0.42)
+	for sg in (-1, 1):
+		brace(t, (d / 2 - zt + sg * 4.4, 14.1), (d / 2 - zt + sg * 1.3, 16.64), w=0.42)
+	F[3].put(out, t)
+
+	# THE ROOF: tile courses; the front hipped (its slope ends on the hip, the sides' on it, a roll along each hip),
+	# the back a gable with red tiles capping its verges, a roll along the ridge. Under the wall gable the right slope
+	# starts at the wall: its eave is not run through the gable.
+	eave_x = hw + over
+	eave_y = ridge - pitch * eave_x
+	rz1 = d + over
+	sl = math.sqrt(1 + pitch * pitch)
+	rows = max(4, rnd(math.hypot(eave_x, ridge - eave_y) / 1.15))
+
+	def hip_z(p):
+		return (rise - pitch * abs(p)) / ph - 0.05
+
+	tiled(roof, "z", (eave_x, eave_y), (0, ridge), 0.0, rz1, rows, t_roof, cut0=hip_z)
+	for za, zb, af in ((0.0, gz0 + 0.3, 0.0), (gz0 + 0.3, gz1 - 0.3, over * sl), (gz1 - 0.3, rz1, 0.0)):
+		tiled(roof, "z", (-eave_x, eave_y), (0, ridge), za, zb, rows, t_roof, a_from=af,
+			cut0=lambda p, za=za: max(za, hip_z(p)))
+	rows_h = max(3, rnd(math.hypot(z_h + over_f, rise + over_f * ph) / 1.15))
+	tiled(roof, "x", (-over_f, wall_h - over_f * ph), (z_h, ridge), -eave_x, eave_x, rows_h, t_roof,
+		cut=lambda p: (rise - ph * p) / pitch + 0.05, cut0=lambda p: -(rise - ph * p) / pitch - 0.05)
+	for s in (-1, 1):
+		tiles(roof, (s * (eave_x + 0.05), eave_y, rz1 - 0.15), (0, ridge, rz1 - 0.15), 12, 0.62, 0.8,
+			(-0.12 * s * pitch / sl, -0.12 / sl, 0.0))
+		roll(roof, (s * eave_x, over_f, eave_y + 0.12), (0, -z_h, ridge + 0.12), 0.4)
+	roll(roof, (0, -z_h + 0.1, ridge + 0.12), (0, -rz1 - 0.3, ridge + 0.12), 0.45)
+
+	# the gablet over the door: its slopes run back into the hip, red tiles on its verges, a roll on its ridge
+	rows_g = max(3, rnd(math.hypot(gw + over_g, gtop - wall_h + over_g * gp) / 1.15))
+	sg_ = math.sqrt(1 + gp * gp)
+	for s in (-1, 1):
+		tiled(roof, "z", (s * (gw + over_g), wall_h - over_g * gp), (0, gtop), -over_g, (gtop - wall_h) / ph + 0.5, rows_g,
+			w_t, cut=lambda p: (gtop - wall_h - gp * abs(p)) / ph + 0.45)
+		tiles(roof, (s * (gw + over_g + 0.05), wall_h - over_g * gp, -over_g + 0.15), (0, gtop, -over_g + 0.15), 9, 0.62,
+			0.8, (-0.12 * s * gp / sg_, -0.12 / sg_, 0.0))
+	# (its roll runs on until the hip has swallowed it: ended where they meet, its end stood out of the hip as a fin)
+	roll(roof, (0, over_g - 0.3, gtop + 0.1), (0, -min(z_h, (gtop + 0.55 - wall_h) / ph), gtop + 0.1), 0.4)
+
+	# the wall gable on the right: its slopes run into the right slope, tiles on its verges, a roll on its ridge
+	rows2 = max(3, rnd(math.hypot(6.9, gtop2 - wall_h + 0.9 * gp2) / 1.15))
+	s2 = math.sqrt(1 + gp2 * gp2)
+	for ez in (gz0 - 0.9, gz1 + 0.9):
+		tiled(roof, "x", (ez, wall_h - 0.9 * gp2), (zt, gtop2), -eave_x, 0.0, rows2, w_t,
+			cut=lambda p: -(ridge - (gtop2 - gp2 * abs(p - zt))) / pitch + 0.4)
+		sg = 1 if ez > zt else -1
+		tiles(roof, (-eave_x + 0.15, wall_h - 0.9 * gp2, ez), (-eave_x + 0.15, gtop2, zt), 7, 0.55, 0.7,
+			(0.0, -0.1 / s2, -0.1 * sg * gp2 / s2))
+	roll(roof, (-eave_x - 0.2, -zt, gtop2 + 0.1), (-(ridge - gtop2) / pitch + 0.3, -zt, gtop2 + 0.1), 0.4)
+
+	# THE WING: stone to 3 under a timbered front and back, its end all stone under a timbered gable
+	for face, u0, u1 in ((wf, hw, x1 + 0.3), (wb, -x1 - 0.3, -hw), (wo, -w_len / 2 - 0.3, w_len / 2 + 0.3)):
+		t = mk()
+		foot_courses(t, u0, u1)
+		face.put(out, t)
+	w_pl = (w_h - P1 * wp - wdrop - 0.55, w_h - P1 * wp - wdrop - 0.05)
+	for face, sg in ((wf, 1), (wb, -1)):
+		t = mk()
+		a, b = sorted((sg * hw, sg * x1))
+		wall(t["Lower"], a, b, BASE, wl)
+		ashlar(t, a, b, BASE, wl, 2, 2.2)
+		wall(t["Wall"], a, b, wl, w_h)
+		lbox(t["Beam"], a, b + 0.3 if sg > 0 else b, wl, wl + 0.45, P0, P1 + 0.06, 0.06)
+		a2, b2 = sorted((sg * hw, sg * (x1 + 0.3)))
+		lbox(t["Beam"], a2, b2, w_pl[0], w_pl[1], P0, P1 + 0.04, 0.06)
+		for x in (11.35, 17.15):
+			post(t, sg * x, wl + 0.45, w_pl[0], 0.6)
+			rivet(t, sg * x, wl + 0.22)
+		brace(t, (sg * 11.7, wl + 0.6), (sg * 12.9, w_pl[0] - 0.1), w=0.4)
+		brace(t, (sg * 16.8, wl + 0.6), (sg * 15.6, w_pl[0] - 0.1), w=0.4)
+		face.put(out, t)
+	t = mk()
+	wall(t["Lower"], -w_len / 2 + T, w_len / 2 - T, BASE, w_h)
+	ashlar(t, -w_len / 2, w_len / 2, BASE, w_h, 6, 2.2)
+	G.prism(t["Wall"], [(-w_len / 2 + wdrop / wp, w_h), (w_len / 2 - wdrop / wp, w_h), (0, w_h + w_rise - wdrop)], -T, 0)
+	lbox(t["Beam"], -4.8, 4.8, w_h - 0.05, w_h + 0.45, P0, P1 + 0.04, 0.06)
+	for s in (-1, 1):
+		brace(t, (s * 3.6, w_h + 0.75), (s * 1.0, w_h + w_rise - wp * 1.0 - wdrop - 0.4), w=0.42)
+	post(t, 0, 10.85, w_h + w_rise - wdrop - 0.2, 0.45)
+	wo.put(out, t)
+	# its roof: the ridge across, out from under the hall's eave to its gable
+	rows_w = max(3, rnd(math.hypot(w_len / 2 + 0.9, w_rise + wp * 0.9) / 1.15))
+	sw_ = math.sqrt(1 + wp * wp)
+	for ez in (wz0 - 0.9, wz1 + 0.9):
+		tiled(roof, "x", (ez, w_h - wp * 0.9), (wzc, w_h + w_rise), hw - 0.5, x1 + 0.9, rows_w, w_t)
+		sg = 1 if ez > wzc else -1
+		tiles(roof, (x1 + 0.75, w_h - wp * 0.9, ez), (x1 + 0.75, w_h + w_rise, wzc), 6, 0.55, 0.7,
+			(0.0, -0.1 / sw_, -0.1 * sg * wp / sw_))
+	roll(roof, (hw - 0.3, -wzc, w_h + w_rise + 0.1), (x1 + 1.1, -wzc, w_h + w_rise + 0.1), 0.4)
+
+	# THE PORCH along the right wall: tiles tucked under the stone storey's top, a wall plate, rafters, a beam on three
+	# posts with knee braces both ways and a brace to the wall, on stone pads
+	z0, z1, lo_out, hi, slope = 1.0, 22.0, 8.0, 9.6, 0.42  # the module's LEAN_3
+	run = lo_out + 0.6
+	tiled(roof, "z", (-hw - run, hi - slope * run + 0.18), (-hw, hi + 0.18), z0 - 0.5, z1 + 0.5, 6, 0.35)
+	ls = math.sqrt(1 + slope * slope)
+	for z in (z0 - 0.35, z1 + 0.35):
+		tiles(roof, (-hw - run, hi - slope * run + 0.18, z), (-hw - 0.2, hi + 0.18 - slope * 0.2, z), 6, 0.5, 0.55,
+			(0.1 * slope / ls, -0.1 / ls, 0.0))
+	px = -(hw + lo_out - 0.3)
+	beam_y = hi - slope * (lo_out - 0.3) - 0.62
+	raf = hi - 0.41  # the rafters' middle line at the wall
+	mbox(beam, -hw - 0.3, -hw, raf - 0.6, raf - 0.16, z0 - 0.3, z1 + 0.3, 0.05)
+	mbox(beam, px - 0.25, px + 0.25, beam_y - 0.25, beam_y + 0.25, z0 - 0.3, z1 + 0.3, 0.05)
+	posts = (z0 + 0.3, (z0 + z1) / 2, z1 - 0.3)
+	for i, z in enumerate(posts):
+		mbox(stone, px - 0.55, px + 0.55, FLOOR - 0.4, FLOOR + 0.3, z - 0.55, z + 0.55, 0.08)
+		mbox(beam, px - 0.3, px + 0.3, FLOOR + 0.3, beam_y - 0.25, z - 0.3, z + 0.3, 0.07)
+		for dz in ((1.6,) if i == 0 else (-1.6,) if i == 2 else (-1.6, 1.6)):
+			mbar(beam, (px, beam_y - 1.9, z), (px, beam_y - 0.15, z + dz), 0.32, 0.34)
+		mbar(beam, (px, beam_y - 1.2, z), (px + 1.3, raf - slope * (lo_out - 1.6) - 0.2, z), 0.3, 0.32)
+	n_r = rnd((z1 - z0) / 2.1)
+	for k in range(n_r + 1):
+		z = z0 + 0.15 + (z1 - z0 - 0.3) * k / n_r
+		mbar(beam, (-hw - run + 0.3, raf - slope * (run - 0.3), z), (-hw, raf, z), 0.3, 0.32)
+
+	# THE CLOCK TOWER on tie beams across the hall, X-braced from the roof to a band, its plastered dial storey over
+	# it; the clock, its side dials and the flag are the game's
+	dial = tw * 0.27
+	clock_y = ridge + 1.9 + dial
+	string_y = clock_y - dial - 0.65
+	shaft_top, t_foot, tie_y = clock_y + dial + 0.5, ridge - pitch * tw / 2 - 0.8, wall_h - 0.9
+	mbox(out["Wall"], -tw / 2, tw / 2, t_foot, shaft_top, zt - tw / 2, zt + tw / 2)
+	for sx in (-1, 1):
+		for sz in (-1, 1):
+			mbox(beam, sx * (tw / 2 - 0.45), sx * (tw / 2 + 0.2), t_foot, shaft_top, zt + sz * (tw / 2 - 0.45),
+				zt + sz * (tw / 2 + 0.2), 0.06)
+			mbox(beam, sx * (tw / 2 - 0.6), sx * tw / 2, tie_y, t_foot + 0.3, zt + sz * (tw / 2 - 0.6), zt + sz * tw / 2, 0.05)
+	for sz in (-1, 1):
+		z = zt + sz * (tw / 2 - 0.3)
+		mbox(beam, -hw + T - 0.05, hw - T + 0.05, tie_y - 0.3, tie_y + 0.3, z - 0.3, z + 0.3, 0.06)
+	xa, xb, e = ridge - pitch * tw / 2 + 0.1, string_y - 0.3, tw / 2 - 0.5
+	for s in (-1, 1):
+		for v0, v1 in ((xa, xb), (xb, xa)):
+			mbar(beam, (-e, v0, zt + s * (tw / 2 + 0.1)), (e, v1, zt + s * (tw / 2 + 0.1)), 0.25, 0.45)
+			mbar(beam, (s * (tw / 2 + 0.1), v0, zt - e), (s * (tw / 2 + 0.1), v1, zt + e), 0.25, 0.45)
+	top = shaft_top + 0.5
+	for grow, y0, y1, ch in ((0.3, string_y - 0.25, string_y + 0.25, 0.06), (0.5, shaft_top, top, 0.1)):
+		mbox(beam, -tw / 2 - grow, tw / 2 + grow, y0, y1, zt - tw / 2 - grow, zt + tw / 2 + grow, ch)
+	mbox(beam, -tw / 2 - 0.85, tw / 2 + 0.85, top, top + 0.3, zt - tw / 2 - 0.85, zt + tw / 2 + 0.85, 0.08)
+	# its cap: a flared pyramid of tile courses, each over the one below
+	hb, y0, n, prof = 3.7, top + 0.3, 7, []
+	for k in range(n):
+		prof += [((hb * (1 - k / n) ** 1.4 + 0.2) * SQ2, y0 + spire * k / n),
+			((hb * (1 - (k + 1) / n) ** 1.4 + 0.04) * SQ2, y0 + spire * (k + 1) / n)]
+	prof.append((0.0, y0 + spire + 0.12))
+	G.lat(out["TowerCap"], prof, 4, 0, -zt, cap_bottom=True, phase=math.pi / 4)
+
+	G.COL.update(paint)
+	return [(f"GranaryBody3_{k}", out[k], (0, 0, 0), k, 35) for k in FIELDS if k not in alias and out[k].v]
+
+
+def block_joints(m, r, z0, h, rows, k):
+	# the upright joints of a round drum's courses (`rows` of `h` from z0, `k` blocks a course), half a block on every
+	# other course: a dark bead each, as the sheets draw the mortar (the course lines are the drum's own grooves)
+	for i in range(rows):
+		for j in range(k):
+			a = G.TAU * (j + (0.5 if i % 2 else 0.0)) / k
+			c, s = math.cos(a), math.sin(a)
+			tx, ty = -s * 0.08, c * 0.08
+
+			def sec(z):
+				return [((r - 0.04) * c + tx, (r - 0.04) * s + ty, z), ((r + 0.05) * c, (r + 0.05) * s, z),
+					((r - 0.04) * c - tx, (r - 0.04) * s - ty, z)]
+
+			G.sweep(m, [sec(z0 + i * h + 0.12), sec(z0 + (i + 1) * h - 0.02)])
+
+
+def granary_silo3():
+	# The town's silo, whole (the module stands it at its foot): a drum of stone courses 5.7 across from the ground to
+	# 22.1 inside a timber frame to 8.7 (posts on stone pads, a ring of beams top and foot, an X brace on each face, a
+	# rivet where it crosses), short iron struts up to a gilded band, an iron hoop under a stone rim, an iron pipe up
+	# its side to the hall's side (+x). The tiled cap is the game's (ConeRoof_Tiles). Silos 6 apart share the frame's
+	# corner posts.
+	sr, top, fh, e = 2.85, 22.1, 8.7, 3.0
+	out, gold = new(), M()
+	st, pl, tm, ir = out["Stone"], out["Planks"], out["Timber"], out["Iron"]
+	n = 18
+	h = (top - 0.5) / n
+	prof = [(sr - 0.08, 0.0)]
+	for i in range(n):
+		prof += [(sr - 0.07, i * h + 0.05), (sr, i * h + 0.13), (sr, (i + 1) * h - 0.02)]
+	prof.append((0.0, top - 0.5))
+	G.lathe(pl, prof, 24)
+	block_joints(st, sr, 0.0, h, n, 8)
+	for sx in (-1, 1):
+		for sy in (-1, 1):
+			G.cbox(st, (sx * e, sy * e, 0.3), (1.0, 1.0, 0.6), 0.08)
+			G.cbox(tm, (sx * e, sy * e, (0.6 + fh) / 2), (0.62, 0.62, fh - 0.6), 0.06)
+	for k in range(4):
+		a = G.TAU * k / 4
+		c, s = math.cos(a), math.sin(a)
+		for z0, z1 in ((0.9, 1.4), (fh - 0.6, fh)):
+			G.cbox(tm, (c * e, s * e, (z0 + z1) / 2), (0.45, 2 * e, z1 - z0), 0.05, a)
+		f = e - 0.35
+		for v0, v1 in ((1.55, fh - 0.75), (fh - 0.75, 1.55)):
+			G.bar(tm, (c * e - s * f, s * e + c * f, v0), (c * e + s * f, s * e - c * f, v1), 0.32, 0.4)
+		G.stud(ir, ((e + 0.2) * c, (e + 0.2) * s, (1.55 + fh - 0.75) / 2), (c, s, 0), 0.17)
+		for v in (1.15, fh - 0.3):
+			for side in (-1, 1):
+				G.stud(ir, ((e + 0.24) * c - s * side * (e - 0.6), (e + 0.24) * s + c * side * (e - 0.6), v), (c, s, 0), 0.12)
+	for k in range(8):
+		a = G.TAU * (k + 0.5) / 8
+		G.cbox(ir, ((sr + 0.1) * math.cos(a), (sr + 0.1) * math.sin(a), (fh + 10.9) / 2), (0.22, 0.3, 10.9 - fh), 0.03, a)
+	G.lathe(gold, [(sr - 0.05, 10.9), (sr + 0.3, 10.95), (sr + 0.3, 11.55), (sr - 0.05, 11.6)], 24)
+	G.lathe(ir, [(sr - 0.05, 19.3), (sr + 0.15, 19.35), (sr + 0.15, 19.75), (sr - 0.05, 19.8)], 24)
+	for k in range(12):
+		a = G.TAU * k / 12
+		G.stud(ir, ((sr + 0.14) * math.cos(a), (sr + 0.14) * math.sin(a), 19.55), (math.cos(a), math.sin(a), 0), 0.13)
+	G.lathe(st, [(sr - 0.3, top - 0.55), (sr + 0.25, top - 0.5), (sr + 0.3, top), (0.0, top)], 24)
+	G.lat(ir, [(0.17, 11.6), (0.17, 19.3)], 8, sr + 0.34, 0.0)
+	for y in (13.4, 17.4):
+		G.cbox(ir, (sr + 0.17, 0.0, y), (0.36, 0.14, 0.22), 0.02)
+	G.COL.setdefault("Gold", PAINT[3]["Gold"])
+	return [("GranarySilo3_" + k, out[k], (0, 0, 0), k, 35) for k in SLOTS if out[k].v] + [
+		("GranarySilo3_Gold", gold, (0, 0, 0), "Gold", 35)]
+
+
+def granary_turret3():
+	# The town's corner tower at the hall's back left (the module stands it at its foot, from level 27): a drum of stone
+	# courses 7 across on a stone foot, a ring of corbels under a crenellated parapet, its top under the game's cone
+	# (ConeRoof_Tiles); its windows are the owner's.
+	tr, top = 3.5, 19.5
+	out = new()
+	st, tm = out["Stone"], out["Plaster"]  # (the drum and the parapet; the foot, the corbels and the copings)
+	# (the drum's joints, dark, in the Timber slot)
+	G.lathe(tm, [(tr + 0.35, 0.0), (tr + 0.35, BASE - 0.12), (tr + 0.2, BASE), (tr - 0.2, BASE)], 28)
+	n = rnd((16.1 - BASE) / 1.2)
+	h = (16.1 - BASE) / n
+	prof = [(tr - 0.1, BASE)]
+	for i in range(n):
+		prof += [(tr - 0.07, BASE + i * h + 0.05), (tr, BASE + i * h + 0.13), (tr, BASE + (i + 1) * h - 0.02)]
+	prof += [(tr - 0.1, 16.1), (0.0, 16.1)]
+	G.lathe(st, prof, 28)
+	block_joints(out["Timber"], tr, BASE, h, n, 10)
+	for k in range(16):
+		a = G.TAU * (k + 0.5) / 16
+		c, s = math.cos(a), math.sin(a)
+		for r0, r1, y0, y1 in ((tr - 0.2, tr + 0.25, 16.1, 16.5), (tr - 0.2, tr + 0.45, 16.5, 16.9)):
+			G.cbox(tm, ((r0 + r1) / 2 * c, (r0 + r1) / 2 * s, (y0 + y1) / 2), (r1 - r0, 0.55, y1 - y0 - 0.03), 0.04, a)
+	G.lathe(tm, [(tr - 0.3, 16.9), (tr + 0.55, 16.9), (tr + 0.55, 17.3), (tr - 0.3, 17.3)], 28, loop=True)
+	p0, p1 = tr - 0.05, tr + 0.4
+	G.lathe(st, [(p1, 17.3), (p1, 17.8), (p0, 17.8), (p0, 17.3)], 28, loop=True)
+	for k in range(12):
+		a = G.TAU * k / 12
+		G.cbox(st, ((p0 + p1) / 2 * math.cos(a), (p0 + p1) / 2 * math.sin(a), 18.45), (p1 - p0, 1.15, 1.3), 0.06, a)
+	G.lathe(tm, [(p0 - 0.1, 19.1), (p1 + 0.12, 19.1), (p1 + 0.12, top), (p0 - 0.1, top)], 28, loop=True)
+	G.lathe(st, [(p0, 16.95), (0.0, 16.95)], 28)
+	return [("GranaryTurret3_" + k, out[k], (0, 0, 0), k, 35) for k in SLOTS if out[k].v]
 
 
 # ---------------------------------------------------------------- the Kitchen
@@ -3912,8 +4470,9 @@ def dock(era, part="body"):
 
 ELEVATIONS = {"front": (0, 1, 0.02), "left": (1, 0, 0.02), "back": (0, -1, 0.02), "right": (-1, 0, 0.02)}
 BODIES = [("GranaryBody1", granary1), ("GranarySilo1", granary_silo1), ("GranaryBody2", granary2),
-	("GranarySilo2", granary_silo2)]
-BODIES += [(f"GranaryBody{e}", lambda e=e: granary(e)) for e in (3, 4, 5)]
+	("GranarySilo2", granary_silo2), ("GranaryBody3", granary3), ("GranarySilo3", granary_silo3),
+	("GranaryTurret3", granary_turret3)]
+BODIES += [(f"GranaryBody{e}", lambda e=e: granary(e)) for e in (4, 5)]
 BODIES += [(f"KitchenBody{e}", lambda e=e: kitchen(e)) for e in (1, 2, 3, 4, 5)]
 BODIES += [(f"Kitchen{p.capitalize()}1", lambda p=p: kitchen(1, p)) for p in ("truss", "gable", "stack", "lean")]
 BODIES += [(f"GardenBody{e}", lambda e=e: garden(e)) for e in (1, 2, 3, 4, 5)]

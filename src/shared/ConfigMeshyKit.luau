@@ -771,34 +771,44 @@ return {
 		GranarySilo2_Rivet = {
 			{ mesh = 114087685314850, tex = "", size = { 7.46, 7.509, 7.46 }, at = { 0, 16.75, 0 } },
 		},
+		-- (the town's, remodelled 2026-11-19 on its four-side sheet: granary3, its own builder)
 		GranaryBody3_Stone = {
-			{ mesh = 112322058758276, tex = "", size = { 37.2, 1.2, 24.04 }, at = { 1.2, 0.6, 5.48 } },
+			{ mesh = 102137715770670, tex = "", size = { 37.05, 1.2, 30.14 }, at = { -0.725, 0.6, 9.63 } },
 		},
 		GranaryBody3_Wall = {
-			{ mesh = 90736667379072, tex = "", size = { 30.8, 13.999, 16.6 }, at = { 4.1, 13.999, 8 } },
+			{ mesh = 101034194873303, tex = "", size = { 28.5, 23.148, 23 }, at = { 3.25, 14.574, 11.5 } },
 		},
-		GranaryBody3_Lower = { { mesh = 89452095793826, tex = "", size = { 30.5, 8.4, 16 }, at = { 4.25, 5.4, 8 } } },
+		GranaryBody3_Lower = {
+			{ mesh = 102349937856483, tex = "", size = { 28.7, 8.4, 23.2 }, at = { 3.25, 5.4, 11.5 } },
+		},
 		GranaryBody3_Beam = {
-			{ mesh = 99626889723262, tex = "", size = { 37.996, 28.6, 19.54 }, at = { 1.572, 15, 8 } },
+			{ mesh = 137759654354391, tex = "", size = { 37.202, 26.248, 24.541 }, at = { -0.761, 13.824, 11.13 } },
 		},
 		GranaryBody3_Surround = {
-			{ mesh = 73565798473251, tex = "", size = { 22.24, 8.725, 16.62 }, at = { 0, 5.562, 7.81 } },
+			{ mesh = 102495379352700, tex = "", size = { 22.44, 9.54, 23.97 }, at = { 0, 4.8, 11.335 } },
 		},
 		GranaryBody3_Roof = {
-			{ mesh = 98751631545450, tex = "", size = { 38.332, 30.845, 19.5 }, at = { 1.334, 21.498, 8 } },
+			{ mesh = 136578581410342, tex = "", size = { 38.25, 25.023, 25.773 }, at = { -0.525, 18.357, 11.414 } },
 		},
 		GranaryBody3_Door = {
-			{ mesh = 101782892513598, tex = "", size = { 11.497, 7.85, 20.976 }, at = { 0, 5.155, 5.612 } },
+			{ mesh = 122180940843956, tex = "", size = { 8.915, 5.849, 26.933 }, at = { 0, 4.155, 9.674 } },
 		},
 		GranaryBody3_Band = {
-			{ mesh = 96759337569961, tex = "", size = { 11.643, 3.22, 20.91 }, at = { 0, 3.41, 5.754 } },
+			{ mesh = 80470152496809, tex = "", size = { 28.682, 11.775, 27.009 }, at = { 2.949, 7.746, 9.887 } },
 		},
-		GranaryBody3_Glass = {
-			{ mesh = 87892760315824, tex = "", size = { 31.06, 14.01, 16.72 }, at = { 4.17, 10.395, 8 } },
+		-- (the town's silo in its timber frame, and its corner tower, each held by the middle of its foot)
+		GranarySilo3_Stone = { { mesh = 80889358844547, tex = "", size = { 7, 22.1, 7 }, at = { 0, 11.05, 0 } } },
+		GranarySilo3_Timber = { { mesh = 96318230130738, tex = "", size = { 6.62, 8.1, 6.62 }, at = { 0, 4.65, 0 } } },
+		GranarySilo3_Planks = { { mesh = 94619546868262, tex = "", size = { 5.7, 21.6, 5.7 }, at = { 0, 10.8, 0 } } },
+		GranarySilo3_Iron = {
+			{ mesh = 90976728208880, tex = "", size = { 6.696, 18.764, 6.672 }, at = { 0.012, 10.418, 0 } },
 		},
-		GranaryBody3_TowerWall = {
-			{ mesh = 95320896779159, tex = "", size = { 7.5, 10.819, 7.5 }, at = { 0, 23.091, 8.8 } },
+		GranarySilo3_Gold = { { mesh = 133437292125760, tex = "", size = { 6.3, 0.7, 6.3 }, at = { 0, 11.25, 0 } } },
+		GranaryTurret3_Stone = { { mesh = 100274932295097, tex = "", size = { 7.8, 17.9, 7.8 }, at = { 0, 10.15, 0 } } },
+		GranaryTurret3_Plaster = {
+			{ mesh = 133392139450496, tex = "", size = { 8.1, 19.5, 8.1 }, at = { 0, 9.75, 0 } },
 		},
+		GranaryTurret3_Timber = { { mesh = 113421593735216, tex = "", size = { 7.1, 14.76, 7.1 }, at = { 0, 8.7, 0 } } },
 		GranaryBody4_Stone = {
 			{ mesh = 120262379712752, tex = "", size = { 38.2, 6.35, 25.24 }, at = { 1.2, 3.175, 5.88 } },
 		},

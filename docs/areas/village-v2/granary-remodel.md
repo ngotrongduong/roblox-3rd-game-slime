@@ -87,3 +87,35 @@ Seen: the four sides in the Edit preview beside the sheet (`review/granary-era2-
 their first, greyer colour) and the front in one play test at level 20, daylight (`review/granary-era2-play.jpg`); in
 Play the great door walks in, the right wall stops from inside and out, and the wing opens into the hall as before.
 Not seen: a phone, the other levels of era 2, the porch and the back in Play.
+
+## Era 3 (level 30)
+
+The sheet: a stone ground storey under a half-timbered one, a steep front gable with a smaller gable over it, a clock
+tower behind the ridge, a crenellated stone corner tower at the front left (the game's right, -x), three stone silos
+on timber stilt frames behind with gold bands, a porch along the left and a jib with a hook.
+
+| What | Drawing | Game before | New |
+|------|---------|-------------|-----|
+| hall | 22 wide, 23 deep, stone storey 9.6, eaves 13.8, a hipped roof with a gablet in front | the shared `granary(3)`, a plain gable | `granary3()`: hw 11, d 23, rise 6.6, the hips cut where the gablet and the wall gable meet them |
+| front gable | a gablet 11.4 wide up to 20.1 over the timber storey, studs, a collar, braces, a king post | none | gw 5.7, studs at ±2.6 to 15.1, collar ±2.9, braces, king post |
+| great door | 7.4 wide, crown 6.2 over the floor, a stone ring of voussoirs, leaves open | thin ring, keystone | ring 1.8 deep, 11 voussoirs and a keystone, the module's keystone off |
+| stone | ashlar blocks, quoins at the corners | flat Limestone | ashlar pillows, quoins |
+| corner tower | a round stone tower 3.5 across at the front right, a corbelled crenellated top, a red cone | a square part turret | `GranaryTurret3`: drum with staggered joints, 16 corbels, 12 merlons, the owner's `Window_StoneArch` five times, a red cone and a flag |
+| clock tower | behind the ridge (z 10), 6.2 wide, a flared red cap | at the old spot | zt 10, the clock 0.27 of its width |
+| silos | three, 5.7 across, stone blocks, a timber stilt frame with X braces, a gold band, an iron hoop with rivets, a pipe, red cones | wood on the ground | `GranarySilo3` at (-9, 26.4), (-15, 26.4), (-21, 26.4); the third from level 26 |
+| right side | a wall gable over the middle bays (to 18.7), a dormer | big part dormer | the wall gable in the body, one dormer at z 19.5 |
+| left side | a two-storey wing with its own gable, the porch on posts | part wing | the wing in the body (6.5 out), the porch 1.0..22 at 8.0 to 9.6 |
+| windows | stone-arched, warm glass | parts | the owner's `Window_StoneArch` everywhere, the gable's at 1.25 |
+| fixtures | banners each side of the door, lanterns, ivy, flags on the tower and the turret | other spots | banners at ±8.8, lanterns at ±6.7 6.6, ivy on the wing, flags on the clock tower and the turret |
+
+The code: `granary3()`, `granary_silo3()`, `granary_turret3()` and the helper `block_joints` in
+`tools/blender/landmark_bodies.py`; `LEAN_3`, `SILOS_3`, `SILO_3_TOP`, `ZT_3`, `GABLE_3_TOP`, `TURRET_3` and the
+era-3 branches in `src/server/Granary.luau`. Kept though the sheet has none: the small corbelled turret at the front
+right corner (level 28), as nothing seen is taken away.
+
+Seen: the four sides in the Edit preview beside the sheet (`review/granary-era3-sides.jpg`; the banners, flower boxes,
+lantern panes and the jib hang more than 2.5 studs outside the footprint, which the preview cuts) and the front in one
+play test at level 30, daylight (`review/granary-era3-play.jpg`, all of them there). In Play the great door walks in
+and the right wall stops from inside and out. Left for the owner's marks: the sheet's ridge reads lower, its back
+eaves lower, and its front shows the corner tower among the silos.
+Not seen: a phone, the other levels of era 3, the back in Play.
