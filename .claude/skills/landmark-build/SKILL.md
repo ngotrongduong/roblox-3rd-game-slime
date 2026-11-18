@@ -377,6 +377,16 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     arcade and a balustrade are small local moulds in the era's builder (`pilaster`, `column`, `entablature`,
     `balustrade`, `pediment`), on the same face coordinates as `lbox`; an empty `rows` list needs every `L.rows[1]`
     guarded. Classical eras give big ladders of moulding in few triangles: era 5's body was 30000 triangles.
+19. **What the Kitchen's era 1 taught** (2026-11-19, LESSONS "Remodelling the Kitchen's era 1"): when the sheet's
+    plan is not the module's (a hall 27 deep where the parts were 17, the chimney further back), the plan becomes
+    the era's (`Look.back`, `cx`, `cz`, read as locals at the top of `raise`), and the era's part house is skipped
+    by one flag (`hamlet`) with a collision of its own: only what a player meets (corner and bay posts, half walls,
+    walls to the plate, the floor, the chimney's foot as ghosts; lean-to posts as invisible boxes). Skip the old
+    roof's ghosts too (a ghost truss of the old plan floats in the hall): `era <= 3 and not hamlet`, the last `else`
+    an explicit `elseif era == 5`. What a stage places by the house at drawn numbers (the dining table) is grown
+    with it (`Architecture.grown`), or it stands in the grown hall's wall. A piece seen through the open front takes
+    a slot whose colour reads there (the hearth in the floor's cobble read dark green; in the chimney's fieldstone,
+    warm). The footprint covers the body and a tree's crown behind it.
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.

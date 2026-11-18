@@ -282,21 +282,6 @@
 			"ToolStoreTech_Roof": 124890735574936
 		}
 	},
-	"KitchenGable1": {
-		"model": 93561948051400,
-		"texture": 0,
-		"pieces": {
-			"KitchenGable1_Beam": 118999105062106,
-			"KitchenGable1_Wall": 112957816765331
-		}
-	},
-	"KitchenTruss1": {
-		"model": 109793033943413,
-		"texture": 0,
-		"pieces": {
-			"KitchenTruss1_Beam": 74053122388694
-		}
-	},
 	"GardenBody2": {
 		"model": 132048575886611,
 		"texture": 0,
@@ -848,22 +833,6 @@
 			"DockVault5_Wall": 129326257689039
 		}
 	},
-	"KitchenBody1": {
-		"model": 72913115767794,
-		"texture": 0,
-		"pieces": {
-			"KitchenBody1_Beam": 103437715635038,
-			"KitchenBody1_Board": 82311912213877,
-			"KitchenBody1_Cap": 102721936671594,
-			"KitchenBody1_Chimney": 93314559392906,
-			"KitchenBody1_Frame": 124686710723449,
-			"KitchenBody1_Glass": 128003266720938,
-			"KitchenBody1_Lower": 73898764296554,
-			"KitchenBody1_Roof": 104874196222234,
-			"KitchenBody1_Stone": 102675995116310,
-			"KitchenBody1_Wall": 126333132721655
-		}
-	},
 	"KitchenBody5": {
 		"model": 115033344839295,
 		"texture": 0,
@@ -875,13 +844,6 @@
 			"KitchenBody5_Roof": 134207839761290,
 			"KitchenBody5_Stone": 79338205898858,
 			"KitchenBody5_Wall": 70639084760845
-		}
-	},
-	"KitchenLean1": {
-		"model": 95485023458848,
-		"texture": 0,
-		"pieces": {
-			"KitchenLean1_Roof": 82718031866667
 		}
 	},
 	"KitchenBody2": {
@@ -930,14 +892,6 @@
 			"KitchenBody4_Lower": 110666637373296,
 			"KitchenBody4_Roof": 114075015717354,
 			"KitchenBody4_Stone": 92118390732206
-		}
-	},
-	"KitchenStack1": {
-		"model": 123027779920444,
-		"texture": 0,
-		"pieces": {
-			"KitchenStack1_Cap": 104750229277854,
-			"KitchenStack1_Chimney": 80651626840429
 		}
 	},
 	"GardenBody1": {
@@ -1584,6 +1538,51 @@
 			"GranarySilo5_Iron": 108550478879229,
 			"GranarySilo5_Planks": 86490665067389,
 			"GranarySilo5_Stone": 89496869941819
+		}
+	},
+	"KitchenGable1": {
+		"model": 98167696442044,
+		"texture": 0,
+		"pieces": {
+			"KitchenGable1_Beam": 86337212238144,
+			"KitchenGable1_Lower": 140256537647414,
+			"KitchenGable1_Wall": 113476288918674
+		}
+	},
+	"KitchenLean1": {
+		"model": 115722612235240,
+		"texture": 0,
+		"pieces": {
+			"KitchenLean1_Beam": 85796548424202,
+			"KitchenLean1_Roof": 121467827536944,
+			"KitchenLean1_Stone": 110058198865319
+		}
+	},
+	"KitchenStack1": {
+		"model": 108214420214798,
+		"texture": 0,
+		"pieces": {
+			"KitchenStack1_Chimney": 135815566662478
+		}
+	},
+	"KitchenTruss1": {
+		"model": 132443375019456,
+		"texture": 0,
+		"pieces": {
+			"KitchenTruss1_Beam": 98956091543282
+		}
+	},
+	"KitchenBody1": {
+		"model": 110223951456757,
+		"texture": 0,
+		"pieces": {
+			"KitchenBody1_Beam": 117379866608691,
+			"KitchenBody1_Cap": 70578179477091,
+			"KitchenBody1_Chimney": 72881670362249,
+			"KitchenBody1_Lower": 91252609792223,
+			"KitchenBody1_Roof": 130557652354549,
+			"KitchenBody1_Stone": 122897613041463,
+			"KitchenBody1_Wall": 92561022556624
 		}
 	}
 }

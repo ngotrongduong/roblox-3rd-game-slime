@@ -773,6 +773,24 @@ the frame too thin, proportions off, the silo bare, the thatch rolled, his windo
 - **An empty `rows` list** (the owner's windows placed by hand) needs every `L.rows[1]` guarded, or the part
   fallback (no body) errors.
 
+**Remodelling the Kitchen's era 1 from its four-side sheet (2026-11-19, `kitchen1`)**:
+- **A plan the module never had**: the sheet's hall is 27.3 deep (the parts were 17.3) and its chimney stands up the
+  left wall's back half. The era got its own plan fields (`Look.back`, `cx`, `cz`, the module-level `Z1`, `CX`, `CZ`
+  gone) and its own collision under one flag (`hamlet`): the old part house's front, side walls and roof were
+  skipped for it, as a ghost of the old plan stands where the new body has no wall (a ghost truss would have floated
+  in the hall). Collision only where a player meets it; nothing up in the roof.
+- **A stage's props at drawn numbers by a grown house**: KitchenStages put the dining table at `Kitchen.terrace`'s
+  drawn x, unscaled, while the house grows 1.45: the table stood in the hall's right wall at every era. Grown now
+  (`Architecture.grown`, the terrace's floor height times the scale).
+- **A piece seen through the open front** reads in the light inside: the hearth in the floor's cobble (`Stone`)
+  came out dark green, in the chimney's fieldstone (`Chimney`) warm. One word in the builder, a rebuild and an
+  upload of the body alone.
+- **The walk test found nothing wrong at once** because the collision was written from the builder's own numbers
+  (corner posts 2.2 at hw-0.75, the half walls' 5.8 between the bay post and the corner post, the chimney's foot
+  8.8 by 9.4 inside its 9.4 by 10): read them off the builder, never off the picture.
+- **The footprint behind a deep straw roof**: a tree's pivot 2 studs past the verge put its crown in the straw; the
+  footprint's back is the verge plus a crown.
+
 **The owner's fences and gates round the yards (2026-11-18, `src/server/YardKit.luau`)**:
 - **Where a section's posts stand**: a fence GLB with the half turn has its +x end at the section's START in the
   game. A section with its start post cut (`tools/blender/fence_open.py`, `<key>_open.glb`) keeps one post at its

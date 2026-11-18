@@ -1,5 +1,23 @@
 # Status
 
+## 2026-11-19 — the Kitchen's era 1 remodelled from its four-side sheet
+
+- **Done, era 1** (`docs/areas/village-v2/kitchen-remodel.md`, "Era 1"): a Blender body of its own (`kitchen1`: the
+  hall 28.6 by 27.3 under a straw roof to 32.9, heavy corner posts 2.2 square, a walk-in bay between posts at +-6,
+  plank half walls and rails in the side bays, the lintel on studs under the tie beam, great and knee braces, the
+  sides and back framed and plastered, the back's plank door with a Z brace, the fieldstone hearth inside; the great
+  chimney tapering up the left wall's back half) and its four switched parts rebuilt to it (`KitchenTruss1`,
+  `KitchenGable1` with the louvred vent, `KitchenStack1`, `KitchenLean1` on four posts). The owner's `Window_Log` in
+  the back and side walls, his iron lanterns on the corner posts. `Kitchen.luau`: `LOOKS` has `back`, `cx`, `cz` an
+  era; the `hamlet` branches build the body's collision; the dining table is placed grown with the house (it stood in
+  the hall's wall).
+- **Seen**: the four sides in the Edit preview beside the sheet (`review/kitchen-era1-sides.jpg`); levels 6, 8 and 10
+  in one play test in daylight (`review/kitchen-era1-play.jpg`), no Kitchen error in the console; walked in at the
+  front, stopped by both side walls, a lean-to post and the chimney's foot.
+- **Not verified**: a phone; the back in Play.
+- **Next**: the Kitchen's eras 2 to 5 (`Window_Green`, `Window_StoneArch`, `Window_Iron`, `Window_Marble`), then the
+  Garden, Breeding House, Training Hall and Dock, then every emblem.
+
 ## 2026-11-19 — the Granary's era 5 remodelled from its four-side sheet
 
 - **Done, era 5** (`docs/areas/village-v2/granary-remodel.md`, "Era 5"): a Blender body of its own (`granary5`: the

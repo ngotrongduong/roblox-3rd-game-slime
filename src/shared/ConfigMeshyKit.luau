@@ -860,34 +860,30 @@ return {
 		GranarySilo5_Planks = { { mesh = 86490665067389, tex = "", size = { 6, 14.1, 6 }, at = { 0, 8.05, 0 } } },
 		GranarySilo5_Iron = { { mesh = 108550478879229, tex = "", size = { 8.34, 14.7, 8.34 }, at = { 0, 8.65, 0 } } },
 		GranarySilo5_Gold = { { mesh = 106152511359314, tex = "", size = { 8.16, 14.5, 8.16 }, at = { 0, 8.25, 0 } } },
-		-- The Kitchen's five era bodies (tools/blender/landmark_bodies.py, `kitchen`), and era 1's three parts a level
-		-- switches: the open truss of its first levels, the plaster gable that closes it, the chimney's upper stack.
+		-- The Kitchen's five era bodies (tools/blender/landmark_bodies.py: `kitchen1` for era 1, `kitchen_set` for the
+		-- rest), and era 1's four parts a level switches: the open truss of its first levels, the plaster gable that
+		-- closes it, the chimney's upper stack, the straw lean-to.
 		KitchenBody1_Stone = {
-			{ mesh = 102675995116310, tex = "", size = { 29.3, 0.77, 1.6 }, at = { 0, 0.635, -4.55 } },
+			{ mesh = 122897613041463, tex = "", size = { 27.4, 0.24, 26.7 }, at = { 0, 0.12, 8.35 } },
 		},
 		KitchenBody1_Wall = {
-			{ mesh = 126333132721655, tex = "", size = { 28.6, 16.416, 0.6 }, at = { 0, 8.508, 12 } },
+			{ mesh = 92561022556624, tex = "", size = { 28.6, 28.674, 27.3 }, at = { 0, 15.237, 8.65 } },
 		},
 		KitchenBody1_Lower = {
-			{ mesh = 73898764296554, tex = "", size = { 28.64, 4.7, 17.14 }, at = { 0, 2.65, 3.87 } },
+			{ mesh = 91252609792223, tex = "", size = { 28.7, 24.624, 27.65 }, at = { 0, 13.212, 8.775 } },
 		},
 		KitchenBody1_Beam = {
-			{ mesh = 103437715635038, tex = "", size = { 28.94, 16.313, 17.75 }, at = { 0, 8.457, 3.705 } },
-		},
-		KitchenBody1_Board = {
-			{ mesh = 82311912213877, tex = "", size = { 33.097, 11.913, 21.44 }, at = { 0, 11.82, 3.65 } },
+			{ mesh = 117379866608691, tex = "", size = { 29.936, 34.02, 32.5 }, at = { 0, 17.01, 8.65 } },
 		},
 		KitchenBody1_Roof = {
-			{ mesh = 104874196222234, tex = "", size = { 34.474, 12.864, 21.4 }, at = { 0, 12.368, 3.65 } },
+			{ mesh = 130557652354549, tex = "", size = { 37.43, 17.558, 34.355 }, at = { 0, 24.547, 8.657 } },
 		},
-		KitchenBody1_Frame = {
-			{ mesh = 124686710723449, tex = "", size = { 14.84, 6.54, 1.22 }, at = { 0, 3.67, 12.11 } },
-		},
-		KitchenBody1_Glass = { { mesh = 128003266720938, tex = "", size = { 14, 2.2, 0.72 }, at = { 0, 5.6, 12 } } },
 		KitchenBody1_Chimney = {
-			{ mesh = 93314559392906, tex = "", size = { 5.4, 19.3, 5.4 }, at = { 16.5, 9.65, 6.2 } },
+			{ mesh = 72881670362249, tex = "", size = { 29.578, 33.32, 12.743 }, at = { 9.389, 16.66, 15.349 } },
 		},
-		KitchenBody1_Cap = { { mesh = 102721936671594, tex = "", size = { 4.9, 9.7, 4.9 }, at = { 16.5, 9.85, 6.2 } } },
+		KitchenBody1_Cap = {
+			{ mesh = 70578179477091, tex = "", size = { 28, 10.18, 28.251 }, at = { 0, 5.29, 8.644 } },
+		},
 		KitchenBody2_Stone = {
 			{ mesh = 102675995116310, tex = "", size = { 29.3, 0.77, 1.6 }, at = { 0, 0.635, -4.55 } },
 		},
@@ -988,23 +984,29 @@ return {
 			{ mesh = 107382998395346, tex = "", size = { 20.52, 29.8, 8.98 }, at = { 8.98, 15.3, 7.95 } },
 		},
 		KitchenTruss1_Beam = {
-			{ mesh = 74053122388694, tex = "", size = { 26.516, 8.618, 0.6 }, at = { 0, 12.346, -4.55 } },
+			{ mesh = 98956091543282, tex = "", size = { 14.777, 9.474, 0.75 }, at = { 0, 24.037, -4.975 } },
 		},
 		KitchenGable1_Wall = {
-			{ mesh = 112957816765331, tex = "", size = { 25.371, 8.516, 0.6 }, at = { 0, 12.458, -4.7 } },
+			{ mesh = 113476288918674, tex = "", size = { 22.831, 10.274, 0.6 }, at = { 0, 24.437, -4.7 } },
+		},
+		KitchenGable1_Lower = {
+			{ mesh = 140256537647414, tex = "", size = { 4.5, 5.524, 0.35 }, at = { 0, 22.762, -5.125 } },
 		},
 		KitchenGable1_Beam = {
-			{ mesh = 118999105062106, tex = "", size = { 26.072, 8.165, 0.31 }, at = { 0, 12.283, -5.105 } },
+			{ mesh = 86337212238144, tex = "", size = { 7.5, 9.474, 0.61 }, at = { 0, 24.037, -5.205 } },
 		},
 		KitchenStack1_Chimney = {
-			{ mesh = 80651626840429, tex = "", size = { 3.5, 2.5, 3.5 }, at = { 16.5, 20.55, 6.2 } },
+			{ mesh = 135815566662478, tex = "", size = { 8.889, 6.05, 8.911 }, at = { 19.44, 36.345, 13.997 } },
 		},
-		KitchenStack1_Cap = {
-			{ mesh = 104750229277854, tex = "", size = { 4.4, 0.7, 4.4 }, at = { 16.5, 22.15, 6.2 } },
+		-- (era 1's straw lean-to over the table, its stone pads, posts and braces)
+		KitchenLean1_Stone = {
+			{ mesh = 110058198865319, tex = "", size = { 8.2, 0.5, 14.6 }, at = { -20.8, 0.25, 2.4 } },
 		},
-		-- (era 1's straw lean-to over the table, worn over the module's LeanRoof slab)
+		KitchenLean1_Beam = {
+			{ mesh = 85796548424202, tex = "", size = { 12.557, 13.644, 14.6 }, at = { -20.578, 7.322, 2.4 } },
+		},
 		KitchenLean1_Roof = {
-			{ mesh = 82718031866667, tex = "", size = { 10.185, 2.203, 11.3 }, at = { -19.27, 5.985, 0.5 } },
+			{ mesh = 121467827536944, tex = "", size = { 14.583, 7.485, 15.835 }, at = { -21.089, 11.657, 2.416 } },
 		},
 		-- The Garden's house as Blender bodies (tools/blender/landmark_bodies.py): one body an era, and the pieces a
 		-- level switches (era 1's open truss, closed gable and lean-to; era 3's roof, or its upper storey under it).

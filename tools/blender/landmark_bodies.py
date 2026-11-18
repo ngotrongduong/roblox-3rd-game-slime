@@ -2988,10 +2988,270 @@ K_PAINT = {
 KITCHEN = {}
 
 
+def kitchen1():
+	# era 1 (LOOKS[1] of Kitchen.luau), remodelled 2026-11-19 on the owner's marks (posts and beams far too thin, a wide
+	# low hall where the drawing has one about as deep as it is wide and twice as tall, a thin chimney, rolls on the
+	# straw), measured on views/kitchen_views_era1.webp with a pixel grid (docs/areas/village-v2/kitchen-remodel.md,
+	# 0.089 stud a pixel): a hall 28.6 wide and 27.3 deep, open to the front between heavy corner posts, a plank half
+	# wall in each side bay, a lintel and a tie beam under a plaster gable with a louvred vent, six hanging courses of
+	# straw a slope, the great fieldstone chimney tapering up the left wall's back half through the eave, a straw lean-to
+	# on two rows of posts along the right wall's front half. The windows are the owner's (Window_Log, hung by the
+	# module); the lanterns, the finial and the flag are the game's. Returns the five models the module asks for.
+	hw, z0, z1 = 14.3, -5.0, 22.3
+	d, zc = z1 - z0, (z0 + z1) / 2
+	pitch, over, verge, TH = 0.9, 3.0, 3.0, 1.9  # (the sheet's straw is thick: at 1.4 it read as shingles)
+	ridge = 20.0 + pitch * hw  # the straw's top: 20 over the wall line (the module's wallH), 32.87 over the ridge
+	slant = math.hypot(1, pitch)
+	under = ridge - TH * slant  # the straw's underside over the ridge
+	raf = under - 0.55 * slant  # the gables' rafters' middle line over the ridge: they lie under the straw
+	raf_in = under - 0.5 * slant  # the trusses' inside
+	plate, tie, lintel = (16.5, 17.5), (17.5, 19.3), (14.4, 15.8)
+	sill, rail, bay = 0.9, (5.0, 5.8), 6.0
+	P0, P1 = -0.1, 0.45  # a timber's back and face against the plaster's face
+	ci = hw - 1.85  # the corner posts' inner faces (2.2 square, 0.35 proud of both walls)
+	cx, cz, row = 19.45, 14.0, 35.28 / 18  # the chimney's middle (the module's CX, CZ) and its courses
+
+	def raf_y(x):
+		return raf - pitch * abs(x)
+
+	def mk():
+		return {k: M() for k in K_FIELDS}
+
+	body, truss, gable, stack, lean = mk(), mk(), mk(), mk(), mk()
+	front, back = Face(0, 0, -z0), Face(math.pi, 0, -z1)
+	sides = (Face(-math.pi / 2, hw, -zc), Face(math.pi / 2, -hw, -zc))
+	beam = body["Beam"]
+
+	def post(t, u, v0, v1, w=1.3, n0=P0, n1=P1):
+		lbox(t["Beam"], u - w / 2, u + w / 2, v0, v1, n0, n1, 0.08)
+
+	def timber(t, u0, u1, v0, v1, n0=P0, n1=P1 - 0.05):
+		lbox(t["Beam"], u0, u1, v0, v1, n0, n1, 0.08)
+
+	def iron(t, u, v, n):
+		# an iron plate with two nails, where a post stands on the sill
+		lbox(t["Cap"], u - 0.45, u + 0.45, v - 0.35, v + 0.35, n - 0.02, n + 0.06, 0.02)
+		for du in (-0.25, 0.25):
+			G.stud(t["Cap"], (u + du, n + 0.06, v), (0, 1, 0), 0.09)
+
+	def rafters(t):
+		# a gable's rafters under the straw's verge, past the corner posts
+		for s in (-1, 1):
+			G.bar(t["Beam"], (s * (hw + 0.3), 0.2, raf_y(hw + 0.3)), (0, 0.2, raf), 0.75, 1.1)
+
+	def closed(t):
+		# a gable over its tie beam: plaster, the louvred vent between queen posts, a king post to the apex
+		xt = (raf - tie[1]) / pitch
+		G.prism(t["Wall"], [(-xt, tie[1]), (xt, tie[1]), (0, raf)], -T, 0)
+		fr, pl = t["Beam"], t["Lower"]
+		vw, v0 = 4.5, tie[1] + 0.7
+		v1 = raf_y(vw / 2 + 0.75) - 0.75 - 0.6  # (its head keeps under the rafters)
+		lbox(pl, -vw / 2, vw / 2, v0, v1, -0.05, 0.08)
+		for s in (-1, 1):
+			lbox(fr, s * vw / 2, s * (vw / 2 + 0.6), v0 - 0.1, v1 + 0.1, P0, P1, 0.06)
+			post(t, s * 3.3, tie[1], raf_y(3.75) - 0.75, 0.9)
+		lbox(fr, -vw / 2 - 0.75, vw / 2 + 0.75, v1, v1 + 0.55, P0, P1 + 0.04, 0.06)
+		lbox(fr, -vw / 2 - 0.75, vw / 2 + 0.75, v0 - 0.45, v0, P0, P1 + 0.06, 0.06)
+		lbox(fr, -0.2, 0.2, v0, v1, P0, 0.2, 0.04)  # (its middle stile)
+		n = round((v1 - v0) / 0.5)
+		for k in range(n):
+			v = v0 + (k + 0.5) * (v1 - v0) / n
+			sec = ((0.06, v + 0.2), (0.3, v - 0.04), (0.3, v - 0.12), (0.06, v + 0.08))
+			for a, b in ((-vw / 2, -0.2), (0.2, vw / 2)):
+				G.sweep(pl, [[(u, nn, vv) for nn, vv in sec] for u in (a, b)])
+		post(t, 0, v1 + 0.55, raf - 0.8, 0.9)
+
+	# THE FRONT: heavy corner posts, two inner posts either side of the walk-in bay, a plank half wall and a rail in
+	# each side bay, the lintel on studs under the tie beam, great braces from the corner posts, knee braces inward
+	t = mk()
+	timber(t, -hw - 0.35, hw + 0.35, tie[0], tie[1], -T - 0.3, P1 + 0.05)
+	timber(t, -ci, ci, lintel[0], lintel[1], -0.7, 0.4)
+	for u in (0, -3.0, 3.0, -6.0, 6.0, -9.2, 9.2):
+		post(t, u, lintel[1], tie[0], 0.6, -0.4, 0.3)
+	for s in (-1, 1):
+		post(t, s * bay, 0, lintel[0], 1.3, -0.85, P1)
+		G.bar(t["Beam"], (s * ci, 0.25, 11.4), (s * 6.9, 0.25, tie[0] - 0.05), 0.6, 1.0)
+		G.bar(t["Beam"], (s * (bay - 0.65), 0.2, 12.0), (s * 3.4, 0.2, lintel[0] + 0.05), 0.5, 0.7)
+		u0, u1 = sorted((s * (bay + 0.65), s * ci))
+		timber(t, u0, u1, 0, sill, -0.5, 0.35)
+		planks(t["Lower"], u0, u1, sill, 4.6, 0.95)
+		timber(t, u0 - 0.05, u1 + 0.05, 4.6, 5.3, -0.7, 0.4)
+		timber(t, u0, u1, 9.8, 10.8, -0.5, 0.3)
+		iron(t, s * (hw - 0.75), 0.55, 0.35)
+	rafters(t)
+	front.put(body, t)
+
+	# the corner posts, through both walls
+	for sx in (-1, 1):
+		for za, zb in ((z0 - 0.35, z0 + 1.85), (z1 - 1.85, z1 + 0.35)):
+			mbox(beam, sx * ci, sx * (hw + 0.35), 0, tie[0], za, zb, 0.1)
+
+	# THE SIDES: a sill, planks to a rail, plaster to the wall plate, a post in the middle, braces under the plate (the
+	# owner's window in one bay of each is the module's: the left's front bay, the right's back bay behind the lean-to)
+	e = d / 2
+	for face in sides:
+		t = mk()
+		timber(t, -e - 0.35, e + 0.35, 0, sill, -T, 0.35)
+		planks(t["Lower"], -e + 1.85, e - 1.85, sill, rail[0], 0.95)
+		timber(t, -e, e, rail[0], rail[1], -T - 0.05, 0.4)
+		wall(t["Wall"], -e, e, rail[1], plate[0])
+		timber(t, -e - 0.35, e + 0.35, plate[0], plate[1], -T - 0.1, P1)
+		post(t, 0, sill, plate[0], 1.3, -T - 0.15, P1)
+		for s in (-1, 1):
+			G.bar(t["Beam"], (s * (e - 1.85), 0.15, 12.8), (s * (e - 5.0), 0.15, plate[0] - 0.05), 0.5, 0.75)
+			G.bar(t["Beam"], (s * 0.65, 0.15, 12.8), (s * 3.85, 0.15, plate[0] - 0.05), 0.5, 0.75)
+		face.put(body, t)
+
+	# THE BACK: a plank door with a Z brace between posts, a bay either side for the owner's windows (the module's),
+	# planks to a rail, a head rail, the gable as the front's closed one; inside, the fieldstone hearth under a mantel
+	t = mk()
+	dw, dh = 3.2, 11.6  # half the door's width, its head
+	jamb = dw + 0.65
+	timber(t, -hw - 0.35, hw + 0.35, 0, sill, -T, 0.35)
+	wall(t["Wall"], -jamb, jamb, sill, rail[1])
+	wall(t["Wall"], -hw, hw, rail[1], tie[0])
+	for s in (-1, 1):
+		u0, u1 = sorted((s * (jamb + 0.65), s * ci))
+		planks(t["Lower"], u0, u1, sill, rail[0], 0.95)
+		timber(t, u0, u1, rail[0], rail[1], -T - 0.05, 0.4)
+		timber(t, u0, u1, 13.0, 13.7, -0.1, 0.4)
+		post(t, s * jamb, sill, tie[0], 1.3, -T - 0.15, P1)
+		G.bar(t["Beam"], (s * ci, 0.15, 15.0), (s * (ci - 2.2), 0.15, tie[0] - 0.05), 0.5, 0.75)
+	timber(t, -hw - 0.35, hw + 0.35, tie[0], tie[1], -T - 0.3, P1 + 0.05)
+	dr = t["Lower"]
+	for k in range(6):
+		lbox(dr, -dw + k * dw / 3 + 0.03, -dw + (k + 1) * dw / 3 - 0.03, sill + 0.03, dh, 0.0, 0.16)
+	for v in (sill + 1.4, dh - 1.4):
+		lbox(t["Beam"], -dw + 0.15, dw - 0.15, v - 0.4, v + 0.4, 0.14, 0.36, 0.04)
+		lbox(t["Cap"], dw - 2.4, dw + 0.1, v - 0.18, v + 0.18, 0.34, 0.42, 0.02)
+	G.bar(t["Beam"], (-dw + 0.6, 0.25, sill + 1.8), (dw - 0.6, 0.25, dh - 1.8), 0.22, 0.7)
+	ring(t["Cap"], (-dw + 0.9, 0.4, (sill + dh) / 2), 0.4, 0.08)
+	timber(t, -jamb - 0.65, jamb + 0.65, dh, dh + 0.8, -0.1, 0.5)
+	rafters(t)
+	closed(t)
+	# (the chimney's own warm fieldstone: in the floor's grey cobble it read dark green through the open front)
+	courses(t["Chimney"], -5.4, 5.4, 0.24, 13.0, -T - 0.35, -T + 0.02, 7, 1.8)
+	lbox(t["Beam"], -6.0, 6.0, 13.0, 13.9, -T - 0.6, -T, 0.06)
+	back.put(body, t)
+
+	# the floor where the yard's pad does not reach, flush under it (the module's HallFloor is its collision)
+	mbox(body["Stone"], -hw + T, hw - T, 0, 0.24, z0, z1 - T)
+
+	# two trusses over the hall: a tie at the plate, a king post, rafters under the straw, struts
+	for zt in (z0 + d / 3, z0 + 2 * d / 3):
+		mbox(beam, -hw + T - 0.05, hw - T + 0.05, plate[0], plate[1], zt - 0.45, zt + 0.45, 0.08)
+		mbox(beam, -0.45, 0.45, plate[1], raf_in - 0.6, zt - 0.45, zt + 0.45, 0.06)
+		for s in (-1, 1):
+			mbar(beam, (s * (hw - 0.7), plate[1] + 0.4, zt), (0, raf_in, zt), 0.8, 0.9)
+			mbar(beam, (s * 0.4, plate[1] + 1.6, zt), (s * 6.5, raf_in - 0.913 * 6.5 - 0.55, zt), 0.6, 0.6)
+
+	# THE ROOF: six courses of straw a slope, each hanging its fringe over the one below, the verges ragged, a saddle
+	# over the ridge (no rolls: the owner on the Granary's); a timber block at each end of the ridge (the finial's)
+	th = body["Roof"]
+	ex = hw + over
+	for s in (-1, 1):
+		thatch(th, (s * ex, ridge - pitch * ex), (0, ridge), z0 - verge, z1 + verge, 6, TH, 1.0, 0.4)
+		thatch(th, (s * 1.6, ridge + 0.4 - pitch * 1.6), (0, ridge + 0.4), z0 - verge - 0.1, z1 + verge + 0.1, 1, 0.6,
+			0.45, 0.25)
+	for za, zb in ((z0 - verge + 0.4, z0 - verge + 2.8), (z1 + verge - 2.8, z1 + verge - 0.4)):
+		mbox(beam, -1.4, 1.4, ridge - 0.5, ridge + 1.15, za, zb, 0.12)
+
+	# THE FRONT GABLE a level switches: before feature 2 an open truss (a king post, a collar, struts), then closed
+	t = mk()
+	post(t, 0, tie[1], raf - 0.8, 0.9, -0.4, 0.35)
+	cw = (raf - 25.3 - 0.74) / pitch
+	lbox(t["Beam"], -cw, cw, 24.5, 25.3, -0.3, 0.3, 0.06)
+	for s in (-1, 1):
+		G.bar(t["Beam"], (s * 0.45, 0, tie[1] + 1.2), (s * 7.3, 0, raf_y(7.3) - 0.95), 0.6, 0.8)
+	front.put(truss, t)
+	t = mk()
+	closed(t)
+	front.put(gable, t)
+
+	# THE GREAT CHIMNEY outside the left wall: fieldstone courses tapering from 9.4 by 10 at the foot to 7.4 at its
+	# shoulder (35.3), a corbelled shoulder of two courses, a stone pot (the module's flue and smoke stand on it). The
+	# first levels' stops at 33.3 (17 courses); feature 3 adds the rest (KitchenStack1).
+	def courses_of(m, r0, r1):
+		rng = random.Random(11 + r0)
+		for r in range(r0, r1):
+			v0, v1 = r * row, (r + 1) * row
+			f = (v0 + v1) / 2 / 35.28
+			hx, hz = (9.4 - 2.0 * f) / 2, (10.0 - 2.6 * f) / 2
+			ring_of(m, rng, r, v0, v1, hx, hz, 2.0)
+
+	def ring_of(m, rng, r, v0, v1, hx, hz, length):
+		# one course round the core; the corners taken in turn by the x and the z faces, the joints staggered
+		mbox(m, cx - hx + 0.3, cx + hx - 0.3, v0, v1, cz - hz + 0.3, cz + hz - 0.3)
+		ax = hz + 0.05 if r % 2 else hz - 0.35  # how far the x faces' blocks run along z
+		az = hx - 0.35 if r % 2 else hx + 0.05
+		for half, along, fixed, on_x in ((ax, cz, cx + hx, True), (ax, cz, cx - hx, True), (az, cx, cz + hz, False),
+			(az, cx, cz - hz, False)):
+			n = max(2, round(2 * half / length))
+			step = 2 * half / n
+			cuts = [-half + step * k for k in range(n + 1)]
+			if r % 2:
+				cuts = [-half] + [-half + step * (k + 0.5) for k in range(n)] + [half]
+			out = 1 if fixed > (cx if on_x else cz) else -1
+			for a, b in zip(cuts, cuts[1:]):
+				p = 0.06 * rng.random()
+				f0, f1 = sorted((fixed - out * 0.35, fixed + out * p))
+				if on_x:
+					mbox(m, f0, f1, v0 + 0.03, v1 - 0.03, along + a + 0.03, along + b - 0.03, 0.12)
+				else:
+					mbox(m, along + a + 0.03, along + b - 0.03, v0 + 0.03, v1 - 0.03, f0, f1, 0.12)
+
+	courses_of(body["Chimney"], 0, 17)
+	courses_of(stack["Chimney"], 17, 18)
+	rng = random.Random(5)
+	ring_of(stack["Chimney"], rng, 0, 35.28, 36.5, 4.0, 4.0, 2.1)
+	ring_of(stack["Chimney"], rng, 1, 36.5, 37.8, 4.4, 4.4, 2.2)
+	mbox(stack["Chimney"], cx - 2.25, cx + 2.25, 37.8, 39.07, cz - 2.25, cz + 2.25, 0.15)
+	mbox(stack["Chimney"], cx - 2.45, cx + 2.45, 39.07, 39.37, cz - 2.45, cz + 2.45, 0.08)
+
+	# THE STRAW LEAN-TO along the right wall's front half (feature 5; the module's terrace cover, TZ0..TZ1): three
+	# courses on a flatter pitch from under the hall's eave, four rafters on two purlins, four posts on stone pads with
+	# knee braces both ways, a ledger on the wall
+	tz0, tz1, hi, sl, out_ = -4.6, 9.4, 15.3, 0.5, 13.0  # (its top 15 under the hall's eave fringe there)
+	thatch(lean["Roof"], (-(hw + out_), hi - sl * out_), (-hw + 0.1, hi + sl * 0.1), tz0 - 0.5, tz1 + 0.5, 3, 0.9, 0.6,
+		0.3)
+	slant2 = math.hypot(1, sl)
+
+	def lu(x):
+		# the lean-to's straw's underside over x
+		return hi - sl * (-hw - x) - 0.9 * slant2
+
+	lb = lean["Beam"]
+	mbox(lb, -hw - 0.5, -hw, lu(-hw) - 1.0, lu(-hw) - 0.15, tz0 - 0.3, tz1 + 0.3, 0.05)
+	zs = [tz0 + 0.6 + k * (tz1 - tz0 - 1.2) / 3 for k in range(4)]
+	for z in zs:
+		mbar(lb, (-hw - 0.3, lu(-hw - 0.3) - 0.4, z), (-(hw + out_) + 0.6, lu(-(hw + out_) + 0.6) - 0.4, z), 0.6, 0.7)
+	for px in (-17.6, -24.0):
+		ptop = lu(px) - 0.79  # under the rafters
+		mbox(lb, px - 0.45, px + 0.45, ptop - 0.9, ptop, tz0 - 0.3, tz1 + 0.3, 0.06)
+		for pz in (zs[0], zs[-1]):
+			mbox(lean["Stone"], px - 0.9, px + 0.9, 0, 0.5, pz - 0.9, pz + 0.9, 0.08)
+			mbox(lb, px - 0.6, px + 0.6, 0.5, ptop - 0.9, pz - 0.6, pz + 0.6, 0.07)
+			foot = ptop - 3.3
+			dz = 1 if pz < (tz0 + tz1) / 2 else -1
+			mbar(lb, (px, foot, pz), (px, ptop - 1.0, pz + dz * 2.3), 0.45, 0.5)
+			for dx in (-1, 1):
+				mbar(lb, (px, foot, pz), (px + dx * 2.2, lu(px + dx * 2.2) - 0.85, pz), 0.45, 0.5)
+
+	def rows(name, dd):
+		return [(f"{name}_{k}", dd[k], (0, 0, 0), k, 35) for k in K_FIELDS if dd[k].v]
+
+	return dict(body=rows("KitchenBody1", body), truss=rows("KitchenTruss1", truss), gable=rows("KitchenGable1", gable),
+		stack=rows("KitchenStack1", stack), lean=rows("KitchenLean1", lean))
+
+
 def kitchen_set(era):
-	# every model of one era: {"body": rows, "truss": rows, "gable": rows, "stack": rows}
+	# every model of one era: {"body": rows, "truss": rows, "gable": rows, "stack": rows} (era 1 is kitchen1's; this
+	# shared builder's era-1 branches go once eras 2-5 have theirs)
 	if era in KITCHEN:
 		return KITCHEN[era]
+	if era == 1:
+		KITCHEN[1] = kitchen1()
+		return KITCHEN[1]
 	L = K_LOOK[era]
 	HW, Z0, Z1, BAY, CX, CZ = K_HW, K_Z0, K_Z1, K_BAY, K_CX, K_CZ
 	ZC, LEN = (Z0 + Z1) / 2, Z1 - Z0
