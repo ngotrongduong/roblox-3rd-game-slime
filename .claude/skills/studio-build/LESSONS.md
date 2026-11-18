@@ -696,6 +696,28 @@ the frame too thin, proportions off, the silo bare, the thatch rolled, his windo
 - After a Studio crash the test place came back as `StudioTest_AutoRecovery_0.rbxl`: used for the preview and the
   play test, never saved. White captures again meant a minimized window (`tools/studio_front.ps1 <title>`).
 
+**Remodelling the Granary's era 2 from its four-side sheet (2026-11-18, `granary2`, `granary_silo2`)**:
+- **An era that outgrows a shared builder gets its own**: era 2 (a two-storey wing with a pent roof and a cross roof,
+  a porch on six posts, silos on a stilt frame, a catwalk on the ridge) left `granary(era)`, which still builds
+  eras 3 to 5 unchanged; its `PAINT[2]` stays, `LOOK[2]` went.
+- **Views that disagree**: the front and back drew the wing with gables to the front and back, the left view one
+  great gable to the left. All three fit as a cross roof, so the model has them all; the silos stand along x as
+  three views have them, not along z as the right one.
+- **A slope through a wing**: the hall's left eave would have run through the wing's upper store; the slope is built
+  in three z parts and the middle one starts inside the wing (`tiled`'s `a_from`).
+- **`G.bar(m, p1, p2, w, t)`**: `w` is the depth OUT of the plane the bar lies in, `t` its width in it; swapped,
+  the X braces stood out of the wall like fins.
+- **Uploads need a Studio whose place is saved to Roblox**: in a local or empty place the uploader stops at
+  "Scope 'asset:read' has not been granted". The running Studio's exe opens the owner's "Slime" with
+  `-task EditPlace -placeId 118370379105805 -universeId 10775623623` and the test place with its file path, each in
+  a window of its own (never `open_application`, which gives an empty Studio). Never saved.
+- **Judge materials in Play**: in the flat sides light the silos' pale staves (251 212 145, WoodPlanks) looked
+  right; in Play's daylight they read grey-brown beside the cream walls. Wood at 240 186 108 gave the sheet's golden
+  tan. Sampled colours shift between two Play shots of the same frame (the place's own colour correction): compare
+  the colour against its neighbours in ONE shot, not across shots.
+- **Walk it**: the porch side's wall is solid in the part shell, the wing side's open into the hall, as the body
+  draws them; a `WalkSpeed` of 0 (the shot setup) makes `MoveTo` stand still, so set it to 16 for the walk and back.
+
 **The owner's fences and gates round the yards (2026-11-18, `src/server/YardKit.luau`)**:
 - **Where a section's posts stand**: a fence GLB with the half turn has its +x end at the section's START in the
   game. A section with its start post cut (`tools/blender/fence_open.py`, `<key>_open.glb`) keeps one post at its

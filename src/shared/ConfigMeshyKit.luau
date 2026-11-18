@@ -730,37 +730,46 @@ return {
 		GranarySilo1_Rivet = {
 			{ mesh = 71634577329851, tex = "", size = { 5.796, 12.271, 5.796 }, at = { 0, 8.2, 0 } },
 		},
-		-- (eras 2 to 5: a mesh is one colour field of the module's Look; two fields of one colour share a mesh)
+		-- (eras 2 to 5: a mesh is one colour field of the module's Look; two fields of one colour share a mesh. Era 2
+		-- remodelled 2026-11-18: its own builder, `granary2`, and a silo on stilts)
 		GranaryBody2_Stone = {
-			{ mesh = 101712107919374, tex = "", size = { 34.7, 1.2, 21.54 }, at = { 0.95, 0.6, 4.73 } },
+			{ mesh = 80359183446912, tex = "", size = { 37.05, 2.2, 29.44 }, at = { 1.275, 1.1, 8.18 } },
 		},
-		GranaryBody2_Wall = { { mesh = 100916398130861, tex = "", size = { 28, 23.72, 14 }, at = { 4, 13.06, 7 } } },
+		GranaryBody2_Wall = {
+			{ mesh = 93596241866821, tex = "", size = { 29.5, 25.964, 21 }, at = { 4.75, 15.182, 10.5 } },
+		},
 		GranaryBody2_Beam = {
-			{ mesh = 135297094283093, tex = "", size = { 28.48, 16.672, 14.55 }, at = { 4, 9.536, 7.025 } },
+			{ mesh = 88208605901620, tex = "", size = { 30.18, 19.293, 22.63 }, at = { 4.75, 10.846, 10.975 } },
 		},
 		GranaryBody2_Board = {
-			{ mesh = 135005136304354, tex = "", size = { 35.496, 25.02, 16.94 }, at = { 1.322, 13.21, 7 } },
+			{ mesh = 99428608963191, tex = "", size = { 18.9, 18.964, 9 }, at = { 0, 19.482, 7.2 } },
 		},
 		GranaryBody2_Surround = {
-			{ mesh = 94490188885280, tex = "", size = { 10.1, 7.75, 1.3 }, at = { 0, 5.075, 0.15 } },
-		},
-		GranaryBody2_Frame = {
-			{ mesh = 82197461002090, tex = "", size = { 27.44, 12.33, 14.84 }, at = { 4.7, 8.795, 7 } },
+			{ mesh = 121018461112828, tex = "", size = { 20.26, 11.054, 21.81 }, at = { -0.13, 5.527, 10.355 } },
 		},
 		GranaryBody2_Roof = {
-			{ mesh = 89917776903642, tex = "", size = { 35.832, 14.286, 16.9 }, at = { 1.084, 12.257, 7 } },
+			{ mesh = 138048968791249, tex = "", size = { 38.244, 16.679, 24.802 }, at = { 1.467, 13.831, 10.901 } },
 		},
 		GranaryBody2_Door = {
-			{ mesh = 131372337031862, tex = "", size = { 10.323, 6.85, 18.483 }, at = { 0, 4.655, 4.858 } },
+			{ mesh = 85759246444264, tex = "", size = { 23.117, 22.2, 27.886 }, at = { -5.81, 11.8, 9.067 } },
 		},
 		GranaryBody2_Band = {
-			{ mesh = 117205355448029, tex = "", size = { 10.469, 2.721, 18.417 }, at = { 0, 3.161, 5 } },
-		},
-		GranaryBody2_Glass = {
-			{ mesh = 129000521532392, tex = "", size = { 26.8, 11.83, 14.12 }, at = { 4.8, 8.805, 7 } },
+			{ mesh = 88405293945507, tex = "", size = { 29.053, 14.453, 26.093 }, at = { 4.713, 9.307, 8.346 } },
 		},
 		GranaryBody2_TowerCap = {
-			{ mesh = 115788684950585, tex = "", size = { 8.4, 6.62, 8.4 }, at = { 0, 29.03, 7.7 } },
+			{ mesh = 84710922560438, tex = "", size = { 9.5, 4.72, 9.5 }, at = { 0, 31.324, 7.2 } },
+		},
+		-- (the village's silo on its stilts, held by the middle of its foot)
+		GranarySilo2_Stone = { { mesh = 75400572573394, tex = "", size = { 7.3, 0.6, 7.3 }, at = { 0, 0.3, 0 } } },
+		GranarySilo2_Timber = {
+			{ mesh = 122231530511521, tex = "", size = { 7.22, 22.3, 7.22 }, at = { 0, 11.75, 0 } },
+		},
+		GranarySilo2_Planks = {
+			{ mesh = 124221633964848, tex = "", size = { 6.929, 9.8, 6.929 }, at = { 0, 17.7, 0 } },
+		},
+		GranarySilo2_Iron = { { mesh = 117268916789776, tex = "", size = { 7.16, 9.6, 7.16 }, at = { 0, 17.7, 0 } } },
+		GranarySilo2_Rivet = {
+			{ mesh = 114087685314850, tex = "", size = { 7.46, 7.509, 7.46 }, at = { 0, 16.75, 0 } },
 		},
 		GranaryBody3_Stone = {
 			{ mesh = 112322058758276, tex = "", size = { 37.2, 1.2, 24.04 }, at = { 1.2, 0.6, 5.48 } },

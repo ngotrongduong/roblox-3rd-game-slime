@@ -1,5 +1,21 @@
 # Status
 
+## 2026-11-18 — the Granary's era 2 remodelled from its four-side sheet
+
+- **Done, era 2** (`docs/areas/village-v2/granary-remodel.md`, "Era 2"): a Blender body of its own (`granary2`: the
+  hall 20 by 21 with walls 11.2 and the ridge 21.6, red corner and door posts with red X panels, the great door's
+  brick ring of voussoirs, gables with studs, struts and a king post, red tile verges; the wing two storeys with a
+  pent roof, gables front and back and a cross roof into the hall; the porch on six posts with knee braces; a flared
+  tower cap; a railed catwalk along the ridge; the back door under a tile hood) and a Blender silo on its stilt
+  frame (`granary_silo2`: legs, ring beams, X braces, a deck, 28 staves, two hoops over four straps, rivets). The
+  owner's `Window_Green` in every window and both dormers. Uploaded, wired, CHECK OK (829), TYPES OK.
+- **Seen**: the four sides in the Edit preview beside the sheet (`review/granary-era2-sides.jpg`); the front in one
+  play test at level 20 in daylight (`review/granary-era2-play.jpg`), no error in the console; the great door walked
+  in, the porch-side wall stops from inside and out. The silos' staves went from WoodPlanks to Wood in that test.
+- **Not verified**: a phone; levels 11 to 19 on the new body; the porch, the back and the catwalk in Play.
+- **Next**: eras 3 to 5 the same way (era 4's copper pipes and steel frames), then the other houses' windows, then
+  every emblem.
+
 ## 2026-11-18 — the Granary's era 1 remodelled from its four-side sheet (the owner's marks, 40 of 100)
 
 - **The owner's marks** (`docs/areas/village-v2/granary-remodel.md`): thin frame, wrong proportions, bare silos,

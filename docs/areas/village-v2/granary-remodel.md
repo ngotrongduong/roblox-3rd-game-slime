@@ -47,3 +47,43 @@ the rivets 222 216 208. The owner's `Window_Log` wears a toned copy of his pictu
 
 Seen: the four sides in the Edit preview and the front and the silos in one play test at level 10, daylight.
 Not seen: a phone, the village layout round the deeper footprint, eras 2 to 5 (next, one by one).
+
+## Era 2 (level 20)
+
+Scale: the hall's front between its corner posts is 20 studs (274 px, 0.073 stud a pixel); the back view is drawn
+wider and lower (its heights x 1.3). The views disagree on the wing: the front and the back draw it with gables to the
+front and the back, the left one with one great gable to the left; the model has all three (a cross roof). The silos
+stand side by side along x in three views, along z in the right one: along x.
+
+| What | Drawing | Game before | New |
+|------|---------|-------------|-----|
+| hall width / depth | 20 / 21.8 (right view 298 px, left 300) | 20 / 14 | 20 / 21 |
+| walls, ridge, pitch | 11.5, 21.6, 0.94-1.05 | 9.4, 18.9 | 11.2, 21.6, 1.04 |
+| front frame | red posts at the corners and by the door, a red X panel under and over each lantern, a green tie beam | thin green bands | as drawn, posts 0.8 |
+| great door | 9.9 wide, crown 9.9 over the ground, a ring of red brick 1.1 thick down to the ground | 8.6, 7.2, thin ring | 9.6, 8.6 over the floor, voussoirs |
+| gables | studs beside the window, struts and a counter brace (an X), a king post over it, red tile verges | thin, green boards | as drawn |
+| wing | two storeys, a pent roof over the ground storey, its own gable to the front (apex 22.8), the back the same, a great gable to the left; X braces in its bays | one low storey, 6 + 3.6 | 9.5 out, 19 long, walls 16.8, ridges 21.6, the cross ridge into the hall's |
+| porch | z 4.8-29 on six posts with knee braces, 10.2 to 6.6 | lean-to of 3 posts, z 1.6-10.2 | z 4-21.4, six posts, 9.2 to 5.6 (under the hall's eave) |
+| tower | 7.3 wide, 7.2 from the front, clock 4.4 across at 25.5, cap 9.1 wide, eave 28, apex 33 | 6.5, at 7.7, spire 6.5 | 7.3, at 7.2, a flared cap 4.6 high |
+| catwalk | a railed deck along the ridge from the tower to the first silo, in all four views | none | deck at the ridge, x -3.65..-7.6, z 8.6-22.6 |
+| silos | two, 6.9 across, drum 12.8-22.6 on a timber stilt frame (legs, ring beams, X braces, a deck), two iron hoops with rivets, four straps; a squat teal cap to 25.9, a gold knob | 5 across, 10.5 high on the ground, tall cones | `GranarySilo2`, at (-8.6, 26) and (-15.6, 26) (their decks clear the back verge), caps 3.3 high |
+| back | a door 3.4 by 5 under a red tile hood, windows each side, red X panels outside them, three windows over the tie beam | small door | as drawn |
+| windows | green frames | parts | the owner's `Window_Green` everywhere (dormers too) |
+| dormers | two alike on the right slope, mid-roof | small + a big wall gable | both big, z 8.5 and 16.3 |
+| colours | wood of the door, porch, stilts and catwalk 165-185, 99-114, 47-49 | door 146 96 56 | one wood 172 104 48 |
+
+The code: `granary2()` and `granary_silo2()` in `tools/blender/landmark_bodies.py` (era 2 left the shared
+`granary(era)`, which still builds eras 3 to 5; its `PAINT[2]` stays); `LOOKS[2]`, `LEAN_2`, `SILOS_2`, `SILO_2_TOP`,
+`ZT_2` and the era-2 branches in `src/server/Granary.luau` (six porch posts, the silos on their stilts with invisible
+stops for the drum and the four legs, the owner's `Window_Green` in every window and both dormers, the lanterns and
+banners where the sheet hangs them, no part gable or wing eye over the body's own). The hall's left slope is cut where
+the wing's cross roof meets it (`a_from`), so no eave runs through the wing.
+
+Colours: the walls cream 242 226 196, the timber green 70 140 104 and 52 112 84 (deeper than the sheet's sage 108 138
+100, kept so it matches the owner's `Window_Green` frames), the brick red 184 72 56, the silos' staves 240 186 108 in
+Wood (in WoodPlanks the sheet's pale tan read grey-brown in Play), the iron 146 130 122.
+
+Seen: the four sides in the Edit preview beside the sheet (`review/granary-era2-sides.jpg`, the silos there still in
+their first, greyer colour) and the front in one play test at level 20, daylight (`review/granary-era2-play.jpg`); in
+Play the great door walks in, the right wall stops from inside and out, and the wing opens into the hall as before.
+Not seen: a phone, the other levels of era 2, the porch and the back in Play.

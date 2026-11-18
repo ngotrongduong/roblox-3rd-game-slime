@@ -345,6 +345,15 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     redraw. Before changing a piece he has already seen, read it on EVERY view of the sheet, zoomed: a view where
     another part hides it lies (LESSONS "Remodelling the Granary's era 1"). Small bright parts (rivets) are their
     own mesh. The Granary's era 1 is the worked example (`granary1`, `granary_silo1`, `LEAN_1`, `SILOS_1`).
+15. **What the Granary's era 2 taught** (2026-11-18, LESSONS "Remodelling the Granary's era 2"): an era that leaves
+    a shared builder gets its own (`granary2`), and the shared one keeps building the others. Where the four views
+    disagree on a mass (the wing's gables), build what two agree on and the third's too when they fit together (a
+    cross roof). A slope that would run through a wing is cut inside it (`tiled`'s `a_from`). `G.bar(m, p1, p2, w,
+    t)`: `w` is the depth out of the plane the bar lies in, `t` its width in it. Walk the body in Play once: a wall
+    the model closes may be open in the part shell (and the reverse); the uploader needs a Studio whose place is
+    saved to Roblox (`list_roblox_studios` shows `persistedToCloud: true`), opened with the running exe's
+    `-task EditPlace -placeId <id> -universeId <id>`, never an empty Studio. Judge a material in Play, not in the
+    flat sides light: WoodPlanks greys a pale tan, Wood keeps it.
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.
