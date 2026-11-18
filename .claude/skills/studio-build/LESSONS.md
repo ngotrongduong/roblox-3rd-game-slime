@@ -796,6 +796,25 @@ the frame too thin, proportions off, the silo bare, the thatch rolled, his windo
 - **The footprint behind a deep straw roof**: a tree's pivot 2 studs past the verge put its crown in the straw; the
   footprint's back is the verge plus a crown.
 
+**Remodelling the Kitchen's era 3 from its four-side sheet (2026-11-19, `kitchen3`, `KitchenTurret3`)**:
+- **The triangle budget of a stone storey**: rows of `lbox` blocks (a chamfered box, 44 triangles) made the body 69480
+  triangles (the lower walls 35116, the tower 18448). `pblock` chamfers only the face (a closed solid of 20) and the
+  blocks grew a little (3.0 long, the plinth 3.2, the tower's 2.3 by 1.4): 36546 in all, under the mesh limit.
+- **A ghost wall across a door**: the ghosts are solid, visible parts 0.12 inside the body; the back wall's ghost
+  showed as pale stone in the plank doorway. Split the ghost round the door and shut it with a transparent box.
+- **The blind recess for free**: before the front windows come (feature 13), the ghost front wall in the stone's
+  colour reads as a recess behind the body's empty openings; a separate recess box sat hidden behind it.
+- **A turret where the views agree**: first put on the middle of the tower's front face (one view); the front, left
+  and back views all draw it on the outer front corner, so it went there, on corbels with a capped top (an open lat
+  gave a negative volume).
+- **Setting a level in Play**: `require` from `execute_luau` is a fresh copy of the module (`PlayerData.isReady`
+  false, update refused). A Script parented to ServerScriptService for a few seconds runs in the game's own VM: it
+  updates `areas.kitchen.level` and fires `VillageEvents.AreaLevelChanged`.
+- **The walk test's frame**: one part's CFrame times its drawn offset is wrong when the area grows the house (1.45
+  at the Kitchen); two parts of known drawn place (the back door box, the chimney's foot) give both the frame and the
+  scale. The yard gate's `GateStop` boxes leave a 2-unit opening at x 0 and the stove stands behind it: walk in at
+  the middle, then round the stove.
+
 **The owner's fences and gates round the yards (2026-11-18, `src/server/YardKit.luau`)**:
 - **Where a section's posts stand**: a fence GLB with the half turn has its +x end at the section's START in the
   game. A section with its start post cut (`tools/blender/fence_open.py`, `<key>_open.glb`) keeps one post at its

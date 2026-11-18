@@ -410,6 +410,15 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     with it (`Architecture.grown`), or it stands in the grown hall's wall. A piece seen through the open front takes
     a slot whose colour reads there (the hearth in the floor's cobble read dark green; in the chimney's fieldstone,
     warm). The footprint covers the body and a tree's crown behind it.
+20. **What the Kitchen's era 3 taught** (2026-11-19, LESSONS "Remodelling the Kitchen's era 3"): a stone storey of
+    `lbox` blocks (44 triangles each) blew the body to 69480 triangles; `pblock` (only the face's edges chamfered,
+    20) and longer blocks brought it to 36546. Ghosts are SOLID visible parts: a ghost back wall across a door shows
+    as pale stone over the body's planks, so split it round the doorway and shut the door with an invisible box. A
+    ghost wall in the stone's colour is the blind recess before a window comes (no extra part). Place a piece where
+    the sheet's views AGREE (the turret on the tower's outer front corner, as all three views draw it), not where one
+    view alone puts it. In Play, `require` from the MCP gets a fresh module copy (PlayerData says "not ready"): set a
+    level with a short Script in ServerScriptService that updates the farm and fires `AreaLevelChanged`; and a walk
+    test's frame comes from two parts of known module place (the scale falls out of their distance).
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.

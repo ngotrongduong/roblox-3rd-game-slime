@@ -66,3 +66,34 @@ stopped by the left wall from inside (x 13.4), the wing from outside (-23.7), un
 
 Seen: the four sides in the Edit preview (`review/kitchen-era2-sides.jpg`); level 20 in a play test in daylight
 (`review/kitchen-era2-play.jpg`), no error. Not seen: levels 11 to 19 one by one, a phone.
+
+## Era 3 (level 30)
+
+The town house: a stone storey to 13.4 under a half-timbered upper floor jettied to 14.5, the nave 28.6 wide and 35
+deep (`back` 30), a red tile roof (pitch 1) to a ridge at 33.3. A left room to x 20.3, a square stone tower at its
+front (20.3 to 27 by 2.7 to 12.1) carrying the chimney up past the ridge and a lit timber turret on its outer front
+corner; a lower stone wing at the back right (from z 13), a loggia arch in the right wall; the terrace on the right.
+The sheet's ridge is lower (about 30): kept at 33.3 so the house still grows from era 2 (32.3). The views disagree
+on the dormers: they stay facing the sides, as era 2's. The back windows sit at x +-11 (the sheet 13.5), clear of the
+nave's side walls inside.
+
+| What | Drawing | Game before | New |
+|------|---------|-------------|-----|
+| front | the great stone arch (9.5 wide, 9 high) with voussoirs, the oval chef emblem in the gable, a window each side with a flower box, wall lanterns | part stone house, roof slabs | as drawn (`kitchen3()`); `Window_StoneArch` at x 16.9 and -18 from feature 13 (level 28), a blind recess (the ghost wall in stone colour) before |
+| stone storey | ashlar rows with chamfered faces, a plinth | part slabs | `pblock` rows (a chamfer on the face only, 20 triangles a block): 69480 triangles came down to 36546 |
+| upper floor | half-timbering with braces and a head rail, white plaster | part frame | in the body (`KitchenBody3_Frame`, `_Beam`, `_Wall`) |
+| sides and back | stone below, timber above; a plank back door with iron straps between two windows, a gable window | windows only | as drawn; `Window_StoneArch` in the left room (z 16, 24.5), the nave's right wall (z 1.6, 9.0), the wing's gable (z 21.5), the back (x +-11) and the back gable |
+| tower | square stone, set back courses, the chimney's crown above the ridge | part chimney with a band | in the body (`KitchenBody3_Chimney`, `_Cap`), its foot a ghost box |
+| turret | a timber lantern on corbels at the tower's outer front corner, glazed all round, a red cone | none at this era | `KitchenTurret3` (feature 15, level 30): board, beam, glass (neon), roof, gold finial |
+| terrace | paved, balustraded, on the right, with parasol tables | none | from feature 11 (level 26), the back part and four `ParasolTable` from 12 |
+| roof | red tile courses, verge bands, ridge rolls, two side dormers | slabs | `tile_slope`, `verge_tiles`, `ridge_rolls`; `Window_StoneArch` 0.75 in the dormers |
+
+Windows: 24 open, 0 dark at level 30, in the preview and in Play (`art/models/windows/openings.json`, "Kitchen3").
+
+Walked in Play (in the module's frame, grown 1.45): in through the yard gate's opening and round the stove into the
+hall (z 11.6); stopped by the front wall at x +-12 (z -5.4), the tower's foot (z 2.3), the nave's walls from inside
+(x +-13.3), the back wall (z 29.0) and the shut back door (z 29.4).
+
+Seen: the four sides in the Edit preview beside the sheet (`review/kitchen-era3-sides.jpg`); level 30 in a play test
+in daylight from the front and the back (`review/kitchen-era3-play.jpg`), no error in the console. Not seen: levels 21
+to 29 one by one (the blind recess, the terrace's first level), a phone.

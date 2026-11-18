@@ -59,6 +59,22 @@ def lbox(m, u0, u1, v0, v1, n0, n1, ch=0.0):
 		G.box(m, c, s)
 
 
+def pblock(m, u0, u1, v0, v1, n0, n1, ch=0.09):
+	# a facing block whose back and sides are buried in the core and its neighbours: only its face's edges chamfered (a
+	# closed solid of 20 triangles; lbox's chamfered box is 44, and a wall of them broke a body's budget, 2026-11-19)
+	ch = min(ch, (u1 - u0) * 0.4, (v1 - v0) * 0.4, (n1 - n0) * 0.8)
+	a = n1 - ch
+	i0 = m.add([(u, n0, v) for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))] +
+		[(u, a, v) for u, v in ((u0, v0), (u1, v0), (u1, v1), (u0, v1))] +
+		[(u, n1, v) for u, v in ((u0 + ch, v0 + ch), (u1 - ch, v0 + ch), (u1 - ch, v1 - ch), (u0 + ch, v1 - ch))])
+	m.f.append(tuple(i0 + j for j in (3, 2, 1, 0)))
+	for i in range(4):
+		j = (i + 1) % 4
+		m.f.append((i0 + i, i0 + j, i0 + 4 + j, i0 + 4 + i))
+		m.f.append((i0 + 4 + i, i0 + 4 + j, i0 + 8 + j, i0 + 8 + i))
+	m.f.append(tuple(i0 + 8 + j for j in range(4)))
+
+
 def mbox(m, x0, x1, y0, y1, z0, z1, ch=0.0):
 	# a box in the module's axes
 	lbox(m, x0, x1, y0, y1, -z1, -z0, ch)
@@ -88,8 +104,8 @@ def wall(m, u0, u1, v0, v1, holes=(), n0=-T, n1=0.0):
 			lbox(m, a, b, v, v1, n0, n1)
 
 
-def courses(m, u0, u1, v0, v1, n0, n1, rows, length=2.0, ch=0.09):
-	# courses of chamfered blocks, every other one half a block on: the joints are real grooves
+def courses(m, u0, u1, v0, v1, n0, n1, rows, length=2.0, ch=0.09, blk=lbox):
+	# courses of chamfered blocks, every other one half a block on: the joints are real grooves (`blk` pblock: cheaper)
 	h = (v1 - v0) / rows
 	n = max(1, round((u1 - u0) / length))
 	step = (u1 - u0) / n
@@ -98,7 +114,7 @@ def courses(m, u0, u1, v0, v1, n0, n1, rows, length=2.0, ch=0.09):
 		if r % 2:
 			cuts = [u0] + [u0 + step * (k + 0.5) for k in range(n)] + [u1]
 		for a, b in zip(cuts, cuts[1:]):
-			lbox(m, a, b, v0 + r * h, v0 + (r + 1) * h, n0, n1, ch)
+			blk(m, a, b, v0 + r * h, v0 + (r + 1) * h, n0, n1, ch)
 
 
 def window(t, uc, vc, w, h, rise=0.32, fw=0.24, frame="Timber", pane="Pane"):
@@ -3302,6 +3318,151 @@ def ridge_rolls(m, p, q, r, piece=3.0):
 		roll(m, (a[0], -a[2], a[1]), (b[0], -b[2], b[1]), r)
 
 
+# the Kitchen's timber on a face (its back 0.1 into the plaster, its face 0.45 out): a post, a rail, a brace
+def k_post(t, u, v0, v1, w=1.1, n0=-0.1, n1=0.45):
+	lbox(t["Beam"], u - w / 2, u + w / 2, v0, v1, n0, n1, 0.08)
+
+
+def k_timber(t, u0, u1, v0, v1, n0=-0.1, n1=0.4):
+	lbox(t["Beam"], u0, u1, v0, v1, n0, n1, 0.08)
+
+
+def k_brace(t, a, b, w=0.9):
+	G.bar(t["Beam"], (a[0], 0.145, a[1]), (b[0], 0.145, b[1]), 0.47, w)
+
+
+def block_rows(m, u0, u1, v0, v1, n0, n1, rows, length=2.0, gap=None, ch=0.09, blk=lbox):
+	# courses() round an opening in the middle of the face: no block of a row stands nearer u = 0 than gap(v) (the
+	# opening's half width) at the row's foot or head
+	h = (v1 - v0) / rows
+	for r in range(rows):
+		vb, vt = v0 + r * h, v0 + (r + 1) * h
+		g = max(gap(vb), gap(vt)) if gap else 0.0
+		for a0, a1 in (((u0, -g), (g, u1)) if g > 0 else ((u0, u1),)):
+			if a1 - a0 < 0.4:
+				continue
+			n = max(1, round((a1 - a0) / length))
+			step = (a1 - a0) / n
+			cuts = [a0 + step * k for k in range(n + 1)]
+			if r % 2:
+				cuts = [a0] + [a0 + step * (k + 0.5) for k in range(n)] + [a1]
+			for a, b in zip(cuts, cuts[1:]):
+				blk(m, a, b, vb, vt, n0, n1, ch)
+
+
+def ell(half, spring, rise, a, g=0.0):
+	# a point of a half-elliptic arch `half` wide each side and `rise` high over its spring, `g` outside its line
+	return ((half + g) * math.cos(a), spring + (rise + g) * math.sin(a))
+
+
+def k_dormers(dormer, mk, ridge, pitch, lift):
+	# THE KITCHEN'S DORMERS, one on each slope (the cottage's feature 9, the town's): a plastered face at |x| 10 over a
+	# sill on the tiles, corner posts, a head rail, its gable with rafters and a king post, plaster cheeks down to the
+	# hall's roof, a tiled roof whose ridge runs in to the valley (the owner's window in each face is the module's).
+	# The cottage's heights; `lift` raises them onto a higher roof.
+	dz0, dz1, dxf, d_line, dpch, d_th = -0.1, 6.9, 10.0, 26.6 + lift, 0.95, 0.5
+	dzc, dhw = (dz0 + dz1) / 2, (dz1 - dz0) / 2
+	dsl = math.hypot(1, dpch)
+	d_ridge = d_line + dpch * dhw
+	d_raf = d_ridge - d_th * dsl - 0.35 * dsl
+
+	def valley(y):
+		# where the dormer's roof at the height y meets the hall's
+		return (ridge - y) / pitch
+
+	for s in (-1, 1):
+		t = mk()
+		wall(t["Wall"], -dhw, dhw, 22.2 + lift, d_line)
+		xt = (d_raf - d_line + 0.6) / dpch
+		G.prism(t["Wall"], [(-xt, d_line - 0.6), (xt, d_line - 0.6), (0, d_raf)], -T, 0)
+		k_timber(t, -dhw - 0.3, dhw + 0.3, 22.9 + lift, 23.55 + lift, -0.1, 0.45)
+		for sg in (-1, 1):
+			k_post(t, sg * (dhw - 0.35), 23.55 + lift, 25.9 + lift, 0.7)
+			G.bar(t["Beam"], (sg * (dhw + 0.5), 0.2, d_raf - dpch * (dhw + 0.5)), (0, 0.2, d_raf), 0.5, 0.7)
+		k_timber(t, -dhw + 0.2, dhw - 0.2, 25.9 + lift, 26.4 + lift)
+		k_post(t, 0, 26.4 + lift, d_raf - 0.35, 0.6)
+		(Face(-math.pi / 2, dxf, -dzc) if s > 0 else Face(math.pi / 2, -dxf, -dzc)).put(dormer, t)
+		for zf, f, su in ((dz0, Face(0, 0, -dz0), s), (dz1, Face(math.pi, 0, -dz1), -s)):
+			t = mk()
+			G.prism(t["Wall"], [(su * dxf, 22.8 + lift), (su * dxf, d_line - 0.05),
+				(su * (valley(d_line) - 0.2), d_line - 0.05)], -T, 0)
+			lbox(t["Beam"], su * (valley(d_line) + 0.3), su * (dxf + 0.3), d_line - 0.55, d_line - 0.05, -0.1, 0.45, 0.06)
+			f.put(dormer, t)
+		dr_ = dormer["Roof"]
+		for eave_z, sz in ((dz0 - 0.6, 1), (dz1 + 0.6, -1)):
+			ey_ = d_line - dpch * 0.6
+
+			def yd(p, eave_z=eave_z, ey_=ey_):
+				return ey_ + dpch * abs(p - eave_z)
+
+			if s > 0:
+				tile_slope(dr_, "x", (eave_z, ey_), (dzc, d_ridge), 0.0, dxf + 0.5, 3, d_th, 2.0, 0.24,
+					cut0=lambda p, yd=yd: valley(yd(p)))
+			else:
+				tile_slope(dr_, "x", (eave_z, ey_), (dzc, d_ridge), -dxf - 0.5, 0.0, 3, d_th, 2.0, 0.24,
+					cut=lambda p, yd=yd: -valley(yd(p)))
+			verge_tiles(dr_, (s * (dxf + 0.3), ey_, eave_z), (s * (dxf + 0.3), d_ridge, dzc), 3, 0.7, 0.6,
+				(0, 0.45 / dsl, -sz * dpch * 0.45 / dsl))
+		ridge_rolls(dr_, (s * (valley(d_ridge) - 0.3), d_ridge + 0.05, dzc), (s * (dxf + 0.6), d_ridge + 0.05, dzc), 0.4, 2.5)
+
+
+def arch_core(m, uc, half, spring, rise, u0, u1, v0, top, n0=-T, n1=0.0, cuts=8):
+	# a wall from u0 to u1 on a face with ONE arched opening (an ellipse `half` wide each side of uc, springing at
+	# `spring`, `rise` high): its two piers, the wall over the arch in straight cuts (a ring of voussoirs hides them)
+	lbox(m, u0, uc - half, v0, top, n0, n1)
+	lbox(m, uc + half, u1, v0, top, n0, n1)
+	pts = [ell(half, spring, rise, math.pi * k / (2 * cuts)) for k in range(2 * cuts + 1)]
+	for (px, py), (qx, qy) in zip(pts, pts[1:]):
+		G.prism(m, [(uc + px, py), (uc + px, top), (uc + qx, top), (uc + qx, qy)], n0, n1)
+
+
+def voussoirs(m, uc, half, spring, rise, g0, g1, n0, n1, k, key=0.0, gap=0.08):
+	# `k` cut stones round an elliptic arch on a face (its middle at u = uc), a joint between each; the middle one (k
+	# odd) stands `key` further out and a little prouder: the keystone
+	da = gap / (2 * min(half, rise))
+	for i in range(k):
+		kk = key if k % 2 and i == k // 2 else 0.0
+		lo, hi = math.pi * i / k + da, math.pi * (i + 1) / k - da
+		secs = []
+		for j in range(4):
+			a = lo + (hi - lo) * j / 3
+			(ui, vi), (uo, vo) = (ell(half, spring, rise, a, g) for g in (g0, g1 + kk))
+			nn = n1 + kk / 3
+			secs.append([(uc + ui, n0, vi), (uc + uo, n0, vo), (uc + uo, nn, vo), (uc + ui, nn, vi)])
+		G.sweep(m, secs)
+
+
+def win_ring(t, uc, vc, sc, slot="Frame"):
+	# a ring of cut stones round the owner's Window_StoneArch at `sc` times its size (2.892 wide, 3 tall, its head a
+	# half circle) with its middle at (uc, vc) on a face: voussoirs over the head, two jamb stones a side, a sill
+	half = 1.446 * sc + 0.08
+	v0 = vc - 1.5 * sc
+	spring = v0 + 1.554 * sc
+	voussoirs(t[slot], uc, half, spring, half, 0.0, 0.85, -0.05, 0.28, 7, 0.3)
+	mid = (v0 + spring) / 2
+	for s in (-1, 1):
+		for va, vb, w in ((v0, mid, 0.95), (mid, spring, 0.7)):
+			lbox(t[slot], uc + s * half, uc + s * (half + w), va + 0.04, vb - 0.04, -0.05, 0.28, 0.06)
+	lbox(t[slot], uc - half - 0.75, uc + half + 0.75, v0 - 0.55, v0 + 0.02, -0.12, 0.5, 0.06)
+
+
+def block_tower(out, mk, slot, x0, x1, z0, z1, y0, y1, row=1.1, length=2.2, faces="flbr", core=True):
+	# a shaft of cut stone x0..x1, z0..z1 (the Kitchen's town tower): a core, then courses of chamfered blocks on the
+	# faces named (f the front, l the +x side, b the back, r the -x side), every other course half a block on; the
+	# front's and the back's run over the sides' ends, so a corner is whole
+	if core:
+		mbox(out[slot], x0 + 0.05, x1 - 0.05, y0, y1, z0 + 0.05, z1 - 0.05)
+	rows = max(1, rnd((y1 - y0) / row))
+	xc, zc = (x0 + x1) / 2, (z0 + z1) / 2
+	hx, hz = (x1 - x0) / 2, (z1 - z0) / 2
+	for key, ang, ox, oy, half in (("f", 0, xc, -z0, hx + 0.1), ("l", -math.pi / 2, x1, -zc, hz),
+			("b", math.pi, xc, -z1, hx + 0.1), ("r", math.pi / 2, x0, -zc, hz)):
+		if key in faces:
+			t = mk()
+			courses(t[slot], -half, half, y0, y1, -0.1, 0.1, rows, length, blk=pblock)
+			Face(ang, ox, oy).put(out, t)
+
+
 def kitchen2():
 	# era 2 (LOOKS[2] of Kitchen.luau), remodelled 2026-11-19 on the owner's marks, measured on
 	# views/kitchen_views_era2.webp (docs/areas/village-v2/kitchen-remodel.md, 0.0867 stud a pixel on the front): a
@@ -3709,6 +3870,363 @@ def kitchen2():
 		wing=rows("KitchenWing2", wing), dormer=rows("KitchenDormer2", dormer))
 
 
+def kitchen3():
+	# era 3, the town (LOOKS[3] of Kitchen.luau), remodelled 2026-11-19 on views/kitchen_views_era3.webp (0.084 stud a
+	# pixel on the front; docs/areas/village-v2/kitchen-remodel.md, "Era 3"): a storey of pale cut stone 13.4 high
+	# with ONE great elliptic arch of voussoirs, a half-timbered gable over it round an oval frame for the emblem (14);
+	# a steep roof of separate red tiles (pitch 1, its line 19 over the nave's walls, the ridge 33.3) running on as
+	# shallow catslides over a closed room on the left and over the loggia and the wing on the right; the great stone
+	# tower outside the left room, a pot on it for the flue; the loggia's arch to the terrace on the right side; the
+	# wing's cross gable at the right back; a dormer on each slope (9); the back's plank door in a ring of voussoirs.
+	# The turret on the tower (15) is its own model. Windows, lanterns, flower boxes, the oven, the terrace, the flag
+	# and the emblem are the module's.
+	hw, z0, z1 = 14.3, -5.0, 30.0
+	d, zc = z1 - z0, (z0 + z1) / 2
+	pitch, line, TH, verge = 1.0, 19.0, 1.2, 1.6
+	ridge = line + pitch * hw
+	slant = math.hypot(1, pitch)
+	under = ridge - TH * slant  # the slab's underside over the ridge
+	raf = under - 0.6 * slant  # the gables' rafters' middle line over the ridge: under the slab
+	XL, XR = 20.3, -24.0  # the left room's outer wall; the loggia's arcade and the wing's gable
+	ap, ATH = 0.45, 0.9  # the catslides' pitch and thickness
+	aslant = math.hypot(1, ap)
+	stone, jetty = 13.4, 14.5  # the stone storey's head, the jetty beam's top
+	P1 = 0.45
+	A_HALF, A_SPRING, A_RISE, A_RING = 9.5, 9.0, 4.1, 2.5  # the great arch (the module's BAY)
+	L_ZC, L_HALF, L_SPRING, L_RISE, L_RING = 5.5, 6.9, 8.4, 3.6, 1.3  # the loggia's, its middle at z 5.5
+	D_HALF, D_SPRING, D_RING = 2.7, 6.2, 1.6  # the back door's
+	W_Z0, w_pch, w_th, w_eave = 13.0, 0.69, 0.8, 14.2  # the wing: from z 13 back, its ridge along x, eaves 1 out
+	w_zc = (W_Z0 + z1) / 2
+	wsl = math.hypot(1, w_pch)
+	w_ridge = w_eave + w_pch * (w_zc - W_Z0 + 1.0)
+	T_X1, T_Z0, T_Z1 = 27.0, 2.7, 12.1  # the tower's foot
+	S_X1, S_Z0, S_Z1 = 26.3, 3.3, 11.5  # its shaft over the string course
+	tcx, tcz = (XL + S_X1) / 2, (S_Z0 + S_Z1) / 2  # (the module's CX, CZ: the pot, its flue and the smoke)
+	t_top = ridge + 1.1
+	OVAL = (20.4, 6.9, 4.0, 0.8)  # the emblem's frame: its middle's height, its half width and height, the timber
+	WIN = 7.0  # the stone storey's windows' middles (the module's Window_StoneArch)
+
+	def mk():
+		return {k: M() for k in K_FIELDS}
+
+	def ya(x):
+		# a catslide's top over x
+		return line - ap * (abs(x) - hw)
+
+	def ya_u(x):
+		return ya(x) - ATH * aslant
+
+	def raf_y(x):
+		return raf - pitch * abs(x)
+
+	def yw(z):
+		# the wing roof's top over z
+		return w_ridge - w_pch * abs(z - w_zc)
+
+	def yw_u(z):
+		return yw(z) - w_th * wsl
+
+	def wing_valley(z):
+		# how far out (|x|) the wing's roof at z runs in to the nave's slope or a catslide
+		y = yw(z)
+		return ridge - y if y >= line else hw + (line - y) / ap
+
+	def aisle_cut(x, s):
+		# where the right catslide over x meets the wing's front slope (s -1) or its back slope (s 1)
+		return w_zc + s * (w_ridge - ya(x)) / w_pch
+
+	def arch_gap(half, spring, rise, ring):
+		# block_rows' gap round an arch and its ring of voussoirs
+		def gap(v):
+			if v <= spring:
+				return half
+			q = (v - spring) / (rise + ring)
+			return (half + ring) * math.sqrt(max(0.0, 1 - q * q))
+		return gap
+
+	def stone_rows(t, u0, u1, gap=None):
+		# the stone storey's face: a plinth course standing out, nine courses over it (the sheet's blocks, 1.4 by 3)
+		block_rows(t["Lower"], u0, u1, 0, 1.0, -0.05, 0.3, 1, 3.2, gap, blk=pblock)
+		block_rows(t["Lower"], u0, u1, 1.0, stone, -0.05, 0.14, 9, 3.0, gap, blk=pblock)
+
+	def bolts(t, u0, u1, v):
+		k = max(1, rnd((u1 - u0) / 2.4))
+		for i in range(k):
+			G.stud(t["Cap"], (u0 + (i + 0.5) * (u1 - u0) / k, P1 + 0.05, v), (0, 1, 0), 0.2)
+
+	def impost(t, half, ring, spring):
+		for s in (-1, 1):
+			lbox(t["Frame"], s * (half - 0.25), s * (half + ring + 0.3), spring - 0.55, spring, -T - 0.12, 0.42, 0.06)
+
+	body, tur = mk(), mk()
+
+	# THE FRONT: the stone storey round the great arch (its piers, the wall over it, courses, voussoirs on imposts), the
+	# side bays' stone rings (the module's windows, 13), the jetty beam with bolts; the gable's plaster round the oval
+	# frame and its dark-wood panel, the king post, posts, rails and braces; the catslides' fronts over the side bays,
+	# the rafters under every verge, the right corner's post
+	t = mk()
+	arch_core(t["Lower"], 0, A_HALF, A_SPRING, A_RISE, XR, XL, 0, jetty)
+	stone_rows(t, XR, XL + 0.12, arch_gap(A_HALF, A_SPRING, A_RISE, A_RING))
+	voussoirs(t["Frame"], 0, A_HALF, A_SPRING, A_RISE, 0.0, A_RING, -T - 0.05, 0.35, 11, 0.5)
+	impost(t, A_HALF, A_RING, A_SPRING)
+	for x in (16.9, -18.0):
+		win_ring(t, x, WIN, 1.6)
+	ring_x = (A_HALF + A_RING) * math.sqrt(1 - ((stone - A_SPRING) / (A_RISE + A_RING)) ** 2)  # (at the jetty's foot)
+	for s, end in ((1, XL + 0.3), (-1, -21.0)):
+		k_timber(t, s * (ring_x + 0.05), end, stone, jetty, -0.1, P1)
+		a, b = sorted((s * (ring_x + 0.05), end))
+		bolts(t, a, b, (stone + jetty) / 2)
+	G.prism(t["Wall"], [(-hw, jetty), (hw, jetty), (hw, raf_y(hw)), (0, raf), (-hw, raf_y(hw))], -T, 0)
+	oy, orx, ory, ow = OVAL
+	for a0 in (0.0, math.pi):
+		G.sweep(t["Beam"], [[((orx + g) * math.cos(a), nn, oy + (ory + g) * math.sin(a))
+			for g, nn in ((-ow / 2, -0.1), (ow / 2, -0.1), (ow / 2, P1), (-ow / 2, P1))]
+			for a in (a0 + math.pi * j / 16 for j in range(17))])
+	G.prism(t["Board"], [((orx - 0.2) * math.cos(a), oy + (ory - 0.2) * math.sin(a)) for a in
+		(G.TAU * j / 32 for j in range(32))], -0.05, 0.1)
+	k_post(t, 0, oy + ory + ow / 2 - 0.1, raf - 0.6, 1.0)
+	for s in (-1, 1):
+		G.bar(t["Beam"], (s * (hw + 0.4), 0.2, raf_y(hw + 0.4)), (0, 0.2, raf), 0.75, 1.1)
+		k_post(t, s * 10.2, jetty, raf_y(10.2) - 0.35, 1.0)
+		k_post(t, s * 12.7, jetty, raf_y(12.7) - 0.35, 0.8)
+		k_timber(t, s * (orx + 0.3), s * 9.7, oy - 0.4, oy + 0.4)
+		k_brace(t, (s * 9.55, jetty + 0.15), (s * 5.9, oy - ory * 0.62), 0.8)
+	xr_ = hw + (ya_u(hw) - jetty) / ap  # (where the right catslide's slab comes down to the jetty's top)
+	G.prism(t["Wall"], [(hw, jetty), (XL, jetty), (XL, ya_u(XL)), (hw, ya_u(hw))], -T, 0)
+	G.prism(t["Wall"], [(-hw, jetty), (-hw, ya_u(hw)), (-xr_, jetty)], -T, 0)
+	for x in (15.8, 18.2, -15.8, -18.2):
+		k_post(t, x, jetty, ya_u(x) - 0.3, 0.7)
+	for s, end in ((1, XL + 0.6), (-1, -20.5)):
+		G.bar(t["Beam"], (s * hw, 0.2, ya_u(hw) - 0.5), (end, 0.2, ya_u(end) - 0.5), 0.6, 0.8)
+	k_post(t, -23.75, 1.0, ya_u(24.2) - 0.15, 0.9)
+	Face(0, 0, -z0).put(body, t)
+
+	# THE LEFT ROOM'S OUTER WALL: stone (behind the tower only its core), two stone rings (the module's windows), the
+	# jetty beam, plaster up to the catslide, rafter tails under its eave
+	def uz(z):
+		return z - zc
+
+	t = mk()
+	lbox(t["Lower"], uz(z0), uz(z1), 0, jetty, -T, 0)
+	for a, b in ((uz(z0), uz(T_Z0)), (uz(T_Z1), uz(z1))):
+		stone_rows(t, a, b)
+		k_timber(t, a - (0.3 if a == uz(z0) else 0.0), b + (0.3 if b == uz(z1) else 0.0), stone, jetty, -0.1, P1)
+	for z in (16.0, 24.5):
+		win_ring(t, uz(z), WIN, 1.8)
+	lbox(t["Wall"], uz(z0), uz(z1), jetty, ya_u(XL) + 0.05, -T, 0)
+	for k in range(15):
+		u = uz(z0) + 1.2 + k * (d - 2.4) / 14
+		if not uz(T_Z0) - 0.3 < u < uz(T_Z1) + 0.3:
+			G.bar(t["Beam"], (u, -0.1, ya_u(XL) - 0.3), (u, 0.9, ya_u(XL + 0.9) - 0.3), 0.35, 0.4)
+	Face(-math.pi / 2, XL, -zc).put(body, t)
+
+	# THE RIGHT SIDE: the loggia's arch to the terrace (its piers, the stone over it up into the catslide, voussoirs on
+	# imposts); the wing's gable over the stone with its stone ring (the module's window), a beam, posts, braces, the
+	# rafters under its verge
+	def ur(z):
+		return L_ZC - z
+
+	t = mk()
+	arch_core(t["Lower"], 0, L_HALF, L_SPRING, L_RISE, ur(W_Z0), ur(z0), 0, 13.9)
+	lbox(t["Lower"], ur(z1), ur(W_Z0), 0, stone, -T, 0)
+	stone_rows(t, ur(z1), ur(z0) + 0.12, arch_gap(L_HALF, L_SPRING, L_RISE, L_RING))
+	voussoirs(t["Frame"], 0, L_HALF, L_SPRING, L_RISE, 0.0, L_RING, -T - 0.05, 0.3, 9, 0.35)
+	impost(t, L_HALF, L_RING, L_SPRING)
+	win_ring(t, ur(w_zc), WIN, 1.8)
+	G.prism(t["Wall"], [(ur(W_Z0), stone), (ur(z1), stone), (ur(z1), yw_u(z1)), (ur(w_zc), yw_u(w_zc)),
+		(ur(W_Z0), yw_u(W_Z0))], -T, 0)
+	zb = (w_ridge - w_th * wsl - (stone + 1.1)) / w_pch  # (the beam's ends half a stud under the wing's slopes)
+	k_timber(t, ur(w_zc + zb), ur(w_zc - zb), stone, stone + 0.6, -0.1, P1)
+	k_post(t, ur(w_zc), stone + 0.6, yw_u(w_zc) - 0.45, 0.9)
+	for sg in (-1, 1):
+		z = w_zc + sg * 4.6
+		k_post(t, ur(z), stone + 0.6, yw_u(z) - 0.4, 0.8)
+		k_brace(t, (ur(z) + sg * 0.45, stone + 0.7), (ur(w_zc) - sg * 0.5, yw_u(w_zc) - 2.0), 0.7)
+		z_e = w_zc + sg * (w_zc - W_Z0 + 0.3)
+		G.bar(t["Beam"], (ur(z_e), 0.2, yw_u(z_e) - 0.45), (ur(w_zc), 0.2, yw_u(w_zc) - 0.45), 0.6, 0.9)
+	Face(math.pi / 2, XR, -L_ZC).put(body, t)
+
+	# THE NAVE'S SIDE WALLS: stone to the jetty's foot, plaster up to the catslides; in the loggia (the right one)
+	# courses, two stone rings (the module's windows) and the jetty beam
+	def un(z):
+		return zc - z
+
+	t = mk()
+	lbox(t["Lower"], un(z1 - T), un(z0 + T), 0, stone, -T, 0)
+	lbox(t["Wall"], un(z1 - T), un(z0 + T), stone, ya_u(hw) + 0.1, -T, 0)
+	stone_rows(t, un(W_Z0), un(z0 + T))
+	for z in (1.6, 9.0):
+		win_ring(t, un(z), WIN, 1.7)
+	k_timber(t, un(W_Z0), un(z0 + T), stone, jetty, -0.1, P1)
+	Face(math.pi / 2, -hw, -zc).put(body, t)
+	t = mk()
+	lbox(t["Lower"], uz(z0 + T), uz(z1 - T), 0, stone, -T, 0)
+	lbox(t["Wall"], uz(z0 + T), uz(z1 - T), stone, ya_u(hw) + 0.1, -T, 0)
+	Face(-math.pi / 2, hw, -zc).put(body, t)
+
+	# THE WING'S FRONT WALL, the loggia's back: stone and courses, the jetty beam, plaster up to the catslide
+	t = mk()
+	lbox(t["Lower"], XR + T, -hw, 0, stone, -T, 0)
+	stone_rows(t, XR + T, -hw)
+	k_timber(t, -21.0, -hw, stone, jetty, -0.1, P1)
+	G.prism(t["Wall"], [(-hw, stone), (-hw, ya_u(hw)), (XR + T, ya_u(XR + T)), (XR + T, stone)], -T, 0)
+	Face(0, 0, -W_Z0).put(body, t)
+
+	# THE BACK (u = -x): the stone storey round the plank door's arch and its voussoirs, the stone rings (the module's
+	# windows), corner posts, the jetty beam with bolts; the gable round the module's window (posts, a sill rail and a
+	# head rail, the king post, queen posts, braces), plaster over the side rooms, rafters under the verges
+	t = mk()
+	arch_core(t["Lower"], 0, D_HALF, D_SPRING, D_HALF, -XL, -XR, 0, jetty)
+	stone_rows(t, -XL - 0.12, -XR + 0.12, arch_gap(D_HALF, D_SPRING, D_HALF, D_RING))
+	voussoirs(t["Frame"], 0, D_HALF, D_SPRING, D_HALF, 0.0, D_RING, -T - 0.05, 0.35, 9, 0.4)
+	for x in (11.0, -11.0):  # (the sheet's are at 13.5: these stay in the hall, clear of its side walls)
+		win_ring(t, -x, WIN, 1.7)
+	k_post(t, -XL + 0.45, 1.0, ya_u(XL) - 0.15, 0.9)
+	k_post(t, -XR - 0.45, 1.0, yw_u(z1) - 0.15, 0.9)
+	k_timber(t, -XL - 0.3, 21.0, stone, jetty, -0.1, P1)
+	bolts(t, -XL, 21.0, (stone + jetty) / 2)
+	bd = t["Board"]  # the door, shut: boards up to the arch, two iron straps with nails, a ring
+	for i in range(6):
+		ua, ub = -D_HALF + i * D_HALF / 3, -D_HALF + (i + 1) * D_HALF / 3
+		u_in = ua if abs(ua) < abs(ub) else ub
+		top_v = D_SPRING + math.sqrt(max(0.0, D_HALF * D_HALF - u_in * u_in))
+		lbox(bd, ua + 0.03, ub - 0.03, 0.24, top_v, -0.5, -0.2 + (0.05 if i % 2 else 0.0))
+	for v in (1.8, 5.0):
+		lbox(t["Cap"], -D_HALF + 0.15, D_HALF - 0.15, v - 0.2, v + 0.2, -0.22, -0.1, 0.03)
+		for u in (-1.8, -0.6, 0.6, 1.8):
+			G.stud(t["Cap"], (u, -0.1, v), (0, 1, 0), 0.1)
+	ring(t["Cap"], (-1.3, -0.05, 3.6), 0.4, 0.08)
+	G.prism(t["Wall"], [(-hw, jetty), (hw, jetty), (hw, raf_y(hw)), (0, raf), (-hw, raf_y(hw))], -T, 0)
+	G.prism(t["Wall"], [(-XL, jetty), (-hw, jetty), (-hw, ya_u(hw)), (-XL, ya_u(XL))], -T, 0)
+	G.prism(t["Wall"], [(hw, jetty), (xr_, jetty), (hw, ya_u(hw))], -T, 0)
+	gy, gs = 20.0, 1.3  # (the module's gable window: its middle, its size)
+	gw, gh = 1.446 * gs + 0.6, 1.5 * gs
+	k_timber(t, -(raf - gy + gh - 0.6), raf - gy + gh - 0.6, gy - gh - 0.8, gy - gh)  # the sill rail, across
+	k_timber(t, -gw - 0.5, gw + 0.5, gy + gh, gy + gh + 0.8)
+	k_post(t, 0, gy + gh + 0.8, raf - 0.6, 1.0)
+	for s in (-1, 1):
+		G.bar(t["Beam"], (s * (hw + 0.4), 0.2, raf_y(hw + 0.4)), (0, 0.2, raf), 0.75, 1.1)
+		k_post(t, s * gw, jetty, gy + gh, 0.9)
+		k_post(t, s * 7.5, jetty, raf_y(7.5) - 0.35, 1.0)
+		k_post(t, s * 11.4, jetty, raf_y(11.4) - 0.35, 0.8)
+		k_brace(t, (s * (gw + 0.5), jetty + 0.15), (s * 7.0, gy - gh - 0.85), 0.8)
+		k_brace(t, (s * 8.0, jetty + 0.15), (s * 10.9, gy - gh - 0.85), 0.7)
+	for s, end in ((-1, -XL - 0.6), (1, 20.5)):
+		G.bar(t["Beam"], (s * hw, 0.2, ya_u(hw) - 0.5), (end, 0.2, ya_u(end) - 0.5), 0.6, 0.8)
+	Face(math.pi, 0, -z1).put(body, t)
+
+	# THE ROOF: the nave's two slopes from the catslides' heads to the ridge, the catslides (the right one stops at the
+	# wing's valleys, before it and behind it), the wing's cross gable running in to the nave; verge tiles, ridge rolls
+	rf = body["Roof"]
+	for s in (-1, 1):
+		tile_slope(rf, "z", (s * hw, line), (0, ridge), z0 - verge, z1 + verge, 6, TH, 2.9, 0.5)
+		for z in (z0 - verge + 0.45, z1 + verge - 0.45):
+			verge_tiles(rf, (s * (hw + 0.15), line, z), (0, ridge, z), 7, 1.1, 2.0, (s * pitch * 0.3 / slant, 0.3 / slant, 0))
+	ridge_rolls(rf, (0, ridge + 0.25, z0 - verge - 0.3), (0, ridge + 0.25, z1 + verge + 0.3), 0.8)
+	exl, exr = XL + 1.0, XR - 1.0
+	tile_slope(rf, "z", (exl, ya(exl)), (hw, line), z0 - verge, z1 + verge, 3, ATH, 2.7, 0.35)
+	tile_slope(rf, "z", (exr, ya(exr)), (-hw, line), z0 - verge, 0.0, 4, ATH, 2.7, 0.35, cut=lambda x: aisle_cut(x, -1))
+	tile_slope(rf, "z", (exr, ya(exr)), (-hw, line), 0.0, z1 + verge, 4, ATH, 2.7, 0.35, cut0=lambda x: aisle_cut(x, 1))
+	for ex, k in ((exl, 3), (exr, 4)):
+		s = 1 if ex > 0 else -1
+		for z in (z0 - verge + 0.4, z1 + verge - 0.4):
+			verge_tiles(rf, (ex + s * 0.1, ya(ex), z), (s * hw, line, z), k, 0.9, 1.4, (s * ap * 0.3 / aslant, 0.3 / aslant, 0))
+	for eave_z, sz in ((W_Z0 - 1.0, 1), (z1 + 1.0, -1)):
+		tile_slope(rf, "x", (eave_z, w_eave), (w_zc, w_ridge), exr, 0.0, 4, w_th, 2.6, 0.3, cut=lambda p: -wing_valley(p))
+		verge_tiles(rf, (exr + 0.1, w_eave, eave_z), (exr + 0.1, w_ridge, w_zc), 4, 0.8, 1.2,
+			(0, 0.4 / wsl, -sz * w_pch * 0.4 / wsl))
+	ridge_rolls(rf, (exr - 0.3, w_ridge + 0.05, w_zc), (-(ridge - w_ridge) + 0.3, w_ridge + 0.05, w_zc), 0.5)
+	k_dormers(body, mk, ridge, pitch, 0.0)
+
+	# THE TOWER outside the left room: its foot of cut stone, a string course, the shaft to ridge + 1.1, two cap courses
+	# and a round pot (the module's flue and smoke stand on its rim, 3.7 over the ridge)
+	block_tower(body, mk, "Chimney", XL, T_X1, T_Z0, T_Z1, 0, stone, 1.4, 2.3, "flb")
+	mbox(body["Cap"], XL, T_X1 + 0.3, stone, stone + 0.7, T_Z0 - 0.3, T_Z1 + 0.3, 0.1)
+	block_tower(body, mk, "Chimney", XL, S_X1, S_Z0, S_Z1, stone + 0.7, t_top, 1.4, 2.3, "flb")
+	block_tower(body, mk, "Chimney", XL, S_X1, S_Z0, S_Z1, ya(XL) + 0.3, t_top, 1.4, 2.3, "r", False)
+	mbox(body["Cap"], XL - 0.4, S_X1 + 0.4, t_top, t_top + 0.8, S_Z0 - 0.4, S_Z1 + 0.4, 0.12)
+	mbox(body["Chimney"], XL - 0.15, S_X1 + 0.15, t_top + 0.8, t_top + 1.3, S_Z0 - 0.15, S_Z1 + 0.15, 0.1)
+	ph = math.pi / 8
+	G.lat(body["Chimney"], [(2.1, t_top + 1.3), (1.95, t_top + 1.9), (1.8, t_top + 2.9)], 8, tcx, -tcz, phase=ph)
+	G.lat(body["Cap"], [(1.75, t_top + 2.8), (2.15, t_top + 2.85), (2.15, t_top + 3.3), (1.0, t_top + 3.3),
+		(0.0, t_top + 3.1)], 8, tcx, -tcz, phase=ph)
+
+	# floors where the pad does not reach (the module's HallFloor is the nave's collision): the nave's, the loggia's,
+	# the closed rooms'
+	st = body["Stone"]
+	mbox(st, -hw + T, hw - T, 0, 0.24, z0, z1 - T)
+	mbox(st, XR + T, -hw, 0, 0.24, z0 + T, W_Z0)
+	mbox(st, hw, XL - T, 0, 0.24, z0 + T, z1 - T)
+	mbox(st, XR + T, -hw, 0, 0.24, W_Z0 + T, z1 - T)
+	# three trusses over the nave (the module's lanterns hang from the front one's tie), the ridge beam whose ends show
+	# under both verges; the loggia's rafters from a ledger on the nave's wall to a plate on the arcade
+	bd = body["Board"]
+	raf_in = under - 0.5 * slant
+	tie = (16.4, 17.2)
+	for zt in (4.4, 13.0, 21.6):
+		mbox(bd, -hw + T - 0.05, hw - T + 0.05, tie[0], tie[1], zt - 0.45, zt + 0.45, 0.08)
+		mbox(bd, -0.45, 0.45, tie[1], raf_in - 0.6, zt - 0.45, zt + 0.45, 0.06)
+		for s in (-1, 1):
+			mbar(bd, (s * (hw - 0.7), tie[1] + 0.4, zt), (0, raf_in, zt), 0.8, 0.9)
+			mbar(bd, (s * 0.4, tie[1] + 1.6, zt), (s * 6.5, raf_in - pitch * 6.5 - 0.55, zt), 0.6, 0.6)
+	mbox(bd, -0.85, 0.85, under - 2.0, under - 0.1, z0 - 0.9, z1 + 0.9, 0.08)
+	mbox(bd, -hw - 0.5, -hw, ya_u(hw) - 1.3, ya_u(hw) - 0.7, z0 + T, W_Z0)
+	mbox(bd, XR + T, XR + T + 0.5, 13.2, 13.7, z0 + T, W_Z0)
+	for k in range(8):
+		z = z0 + T + 0.5 + k * (W_Z0 - z0 - T - 1.0) / 7
+		mbar(bd, (-hw - 0.2, ya_u(hw + 0.2) - 0.35, z), (XR + T + 0.2, ya_u(XR + T + 0.2) - 0.35, z), 0.45, 0.6)
+
+	# THE TURRET (feature 15), its own model: a timber lantern room hung on the tower's outer front corner (as all
+	# three of the sheet's views have it) over a corbel and three struts, lit panes in its open faces (the one inside
+	# the shaft left out), an octagonal cone of tile courses, a gold finial
+	tx, tz, ta = S_X1 + 0.7, S_Z0, 3.8
+	ty0, ty1 = 22.8, 27.6
+	oc = ta / math.cos(ph)  # (its corners' radius)
+	G.lat(tur["Board"], [(oc + 0.35, ty0 - 0.5), (oc + 0.35, ty0)], 8, tx, -tz, cap_bottom=True, cap_top=True, phase=ph)
+	G.lat(tur["Beam"], [(oc - 0.7, ty0 - 1.3), (oc - 0.2, ty0 - 0.5)], 8, tx, -tz, cap_bottom=True, cap_top=True, phase=ph)
+	for p, q in (((S_X1 - 2.2, ty0 - 3.6, S_Z0 + 0.1), (S_X1 - 2.2, ty0 - 0.7, tz - ta + 0.9)),
+			((S_X1 - 0.1, ty0 - 3.6, S_Z0 + 2.6), (tx + ta - 0.9, ty0 - 0.7, S_Z0 + 2.6)),
+			((S_X1 - 0.3, ty0 - 3.6, S_Z0 + 0.3), (tx + 1.8, ty0 - 0.7, tz - 1.8))):
+		mbar(tur["Beam"], p, q, 0.5, 0.6)
+	w = ta * math.tan(ph)
+	for k in range(-2, 5):
+		phi = k * math.pi / 4
+		t = mk()
+		lbox(t["Board"], -w, w, ty0, ty0 + 1.1, -0.35, 0.0)
+		lbox(t["Board"], -w, w, ty1 - 0.8, ty1, -0.35, 0.0)
+		lbox(t["Glass"], -w, w, ty0 + 1.1, ty1 - 0.8, -0.3, -0.12)
+		lbox(t["Beam"], -0.12, 0.12, ty0 + 1.1, ty1 - 0.8, -0.2, 0.06)
+		lbox(t["Beam"], -w, w, ty0 + 2.55, ty0 + 2.75, -0.2, 0.06)
+		lbox(t["Beam"], -w - 0.05, w + 0.05, ty0 + 0.95, ty0 + 1.15, -0.2, 0.18)
+		Face(-phi, tx + ta * math.sin(phi), -(tz - ta * math.cos(phi))).put(tur, t)
+	for k in range(8):
+		a = (k + 0.5) * math.pi / 4
+		px, pz = tx + oc * math.sin(a), tz - oc * math.cos(a)
+		mbox(tur["Beam"], px - 0.25, px + 0.25, ty0, ty1, pz - 0.25, pz + 0.25)
+	G.lat(tur["Beam"], [(oc + 0.2, ty1), (oc + 0.2, ty1 + 0.35)], 8, tx, -tz, cap_bottom=True, cap_top=True, phase=ph)
+	H, R0, n = 5.4, (ta + 1.1) / math.cos(ph), 5
+
+	def cone_r(z):
+		return R0 * (1 - z / H)
+
+	prof = []
+	for c in range(n):
+		b_ = c * H / n
+		prof.append((cone_r(0) + 0.08, 0.0) if c == 0 else (cone_r(b_), b_))
+		prof.append((cone_r(b_) + (0.02 if c == 0 else 0.0), b_ + 0.3))
+		prof.append((cone_r(b_ + H / n) - 0.25, b_ + H / n) if c < n - 1 else (0.0, H))
+	cy = ty1 + 0.3
+	G.lat(tur["Roof"], [(r, cy + z) for r, z in prof], 8, tx, -tz, cap_bottom=True, phase=ph)
+	ay = cy + H
+	G.lat(tur["Gold"], [(0.0, ay - 0.25), (0.4, ay - 0.05), (0.4, ay + 0.3), (0.65, ay + 0.6), (0.65, ay + 0.95),
+		(0.3, ay + 1.3), (0.14, ay + 2.2), (0.0, ay + 2.5)], 8, tx, -tz, phase=ph)
+
+	def rows(name, dd):
+		return [(f"{name}_{k}", dd[k], (0, 0, 0), k, 35) for k in K_FIELDS if dd[k].v]
+
+	return dict(body=rows("KitchenBody3", body), turret=rows("KitchenTurret3", tur))
+
+
 def kitchen_set(era):
 	# every model of one era: {"body": rows, "truss": rows, "gable": rows, "stack": rows} (era 1 is kitchen1's, era 2
 	# kitchen2's; this shared builder's era-1 and era-2 branches go once eras 3-5 have theirs)
@@ -3720,6 +4238,9 @@ def kitchen_set(era):
 	if era == 2:
 		KITCHEN[2] = kitchen2()
 		return KITCHEN[2]
+	if era == 3:
+		KITCHEN[3] = kitchen3()
+		return KITCHEN[3]
 	L = K_LOOK[era]
 	HW, Z0, Z1, BAY, CX, CZ = K_HW, K_Z0, K_Z1, K_BAY, K_CX, K_CZ
 	ZC, LEN = (Z0 + Z1) / 2, Z1 - Z0
@@ -6105,6 +6626,7 @@ BODIES += [("GranaryBody5", granary5), ("GranarySilo5", granary_silo5)]
 BODIES += [(f"KitchenBody{e}", lambda e=e: kitchen(e)) for e in (1, 2, 3, 4, 5)]
 BODIES += [(f"Kitchen{p.capitalize()}1", lambda p=p: kitchen(1, p)) for p in ("truss", "gable", "stack", "lean")]
 BODIES += [(f"Kitchen{p.capitalize()}2", lambda p=p: kitchen(2, p)) for p in ("lean", "awning", "wing", "dormer")]
+BODIES += [("KitchenTurret3", lambda: kitchen(3, "turret"))]
 BODIES += [(f"GardenBody{e}", lambda e=e: garden(e)) for e in (1, 2, 3, 4, 5)]
 BODIES += [(f"Garden{p.capitalize()}1", lambda p=p: garden(1, p)) for p in ("truss", "gable", "lean")]
 BODIES += [(f"Garden{p.capitalize()}3", lambda p=p: garden(3, p)) for p in ("roof", "storey")]

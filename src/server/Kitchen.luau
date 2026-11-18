@@ -47,6 +47,8 @@ local WING_X, WING_Z = -22.3, 6.2 -- the wing's outer wall and its front
 -- reach further back"): two more parasol tables stand there
 local TERRACE_BACK = 17.5
 local KETTLES = { { 22.4, -1 }, { 20.8, 3.4 } }
+-- the town's body (era 3): the left room's outer wall, the loggia's arcade and the wing's gable, the wing's front
+local TOWN_XL, TOWN_XR, TOWN_WING = 20.3, -24, 13
 -- THE SHELL AN ERA'S BLENDER BODY STANDS FOR (see `raise`): these parts become ghosts under it. Nothing a level
 -- switches on is here: the flue and its smoke, the vault's end glass, the columns and every feature keep their parts.
 local SHELL: { [string]: boolean } = {}
@@ -196,17 +198,21 @@ local LOOKS: { Look } = {
 		},
 	},
 	{
-		back = 12.3,
-		cx = 16.5,
-		cz = 6.2,
-		wallH = 9.6,
-		rise = 10.4,
-		over = 1.4,
-		thick = 0.6,
-		stack = 4,
+		-- (the town's body, kitchen3, is measured on its four-side sheet: a stone storey 13.4 high round one great
+		-- arch, a half-timbered gable and a steep roof of separate tiles (its line 19 over the hall's walls, its ridge
+		-- 33.3) running on as catslides over a closed room on the left and the loggia and the wing on the right; the
+		-- stone tower outside the left room, its pot 3.7 over the ridge; the hall 35 deep)
+		back = 30,
+		cx = 23.3,
+		cz = 7.4,
+		wallH = 19,
+		rise = 14.3,
+		over = 1,
+		thick = 1.2,
+		stack = 3.7,
 		spring = 4.4, -- (a low spring and a high crown: at 5.2 and 3.2 the arch read as a square opening)
 		archR = 3.8,
-		emblemY = 2.8,
+		emblemY = 1.4, -- (the middle of the gable's oval timber frame)
 		winY = 7,
 		-- (the sheet's stone storey is a pale warm grey, its timber a warm mid-brown)
 		wall = C(246, 232, 220),
@@ -225,13 +231,13 @@ local LOOKS: { Look } = {
 		accent = C(70, 66, 62),
 		mats = {
 			wall = M.Plaster,
-			lower = M.Brick, -- (pale: dressed stone in courses)
+			lower = M.SmoothPlastic, -- (the body's cut stones are modelled one by one)
 			stone = M.Cobblestone,
 			beam = M.Wood,
 			board = M.Wood,
-			roof = M.ClayRoofTiles,
+			roof = M.SmoothPlastic, -- (and its tiles)
 			frame = M.Limestone,
-			chimney = M.Brick,
+			chimney = M.SmoothPlastic, -- (and the tower's stones)
 			cap = M.Slate,
 			oven = M.Brick,
 			gold = M.Foil,
@@ -339,9 +345,22 @@ function Kitchen.footprint(level: number): (number, number, number, number)
 	-- its lean-to 13 out on the right with the table under it from the first level)
 	-- (the cottage's: its lean-to 14.5 out on the right, its chimney's cap 8.4 out on the left, its verge 3 past the
 	-- back)
-	local x0 = if era == 1 then -28.5 elseif era == 2 then -30 elseif f >= 12 then -34 elseif f >= 5 then -25.5 else -15.5
-	local x1 = if era == 1 then 24.7 elseif era == 2 then 24 elseif f >= 20 then 25 else 19.6
-	local z1 = if era == 1 then 28 elseif era == 2 then 32 elseif f >= 12 then TERRACE_BACK + 0.7 else 13.6
+	-- (the town's: its wing's verge 2 out on the right, then the terrace; its turret's roof 6 past the tower on the left;
+	-- its verge 1.6 past the back)
+	local x0 = if era == 1
+		then -28.5
+		elseif era == 2 then -30
+		elseif era == 3 then (if f >= 12 then -34 elseif f >= 11 then -29.5 else -26)
+		elseif f >= 12 then -34
+		elseif f >= 5 then -25.5
+		else -15.5
+	local x1 = if era == 1 then 24.7 elseif era == 2 then 24 elseif era == 3 then 32.5 elseif f >= 20 then 25 else 19.6
+	local z1 = if era == 1
+		then 28
+		elseif era == 2 then 32
+		elseif era == 3 then 32.2
+		elseif f >= 12 then TERRACE_BACK + 0.7
+		else 13.6
 	return Architecture.grownBox("Kitchen", SPLIT_Z, PIVOT_X, PIVOT_Z, x0, x1, -7, z1)
 end
 
@@ -350,10 +369,12 @@ end
 -- colonnade, as drawn, grown with the house (the table is the stage's own and is not grown itself).
 function Kitchen.terrace(level: number): (number, number, number)
 	local era, f = Kitchen.features(level)
-	local x = if era == 1 then -20.8 elseif f >= 24 then TCX else TCX + 1
-	local gx, gz = Architecture.grown("Kitchen", PIVOT_X, PIVOT_Z, x, if era == 1 then 2.4 else TCZ)
+	-- (the town's in the middle of its loggia, on the body's floor until the terrace is raised)
+	local x = if era == 1 then -20.8 elseif era == 3 then TCX + 0.5 elseif f >= 24 then TCX else TCX + 1
+	local gx, gz =
+		Architecture.grown("Kitchen", PIVOT_X, PIVOT_Z, x, if era == 1 then 2.4 elseif era == 3 then 5.5 else TCZ)
 	local k = Architecture.grown("Kitchen", 0, 0, 1, 0) -- (the house's scale)
-	return gx, gz, if f >= 11 then 0.7 * k else 0.12
+	return gx, gz, if f >= 11 then 0.7 * k elseif era == 3 then 0.24 * k else 0.12
 end
 
 -- where a wall's bays fall (as Architecture.timber sets its posts), so windows sit between posts
@@ -615,6 +636,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	-- by the part house)
 	local hamlet = era == 1 and bodied
 	local cottage = era == 2 and bodied
+	local town = era == 3 and bodied
 	shell(true)
 
 	-- THE FRONT ------------------------------------------------------------------------------------------------
@@ -647,6 +669,24 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			if f >= 1 and not wallLantern(b.at(s * (HW - 0.8), 12.4, Z0 - 0.35), 2.2) then
 				-- 1 a big lantern on each corner post, with a real light
 				lantern(b.at(s * (HW - 0.8), 13.4, Z0 - 0.9), true)
+			end
+		end
+	elseif town then
+		-- the body's stone storey stops a player either side of the great arch. Its side bays' openings are cut for the
+		-- owner's Window_StoneArch (13, on both faces); until then the ghost wall inside the body (a solid part, in the
+		-- darker stone) shows in each as a blind recess. A flower box under each (6), an iron lantern on the stones
+		-- beside the arch (1).
+		for _, s in { -1, 1 } do
+			slab("FrontWall", s * BAY, if s > 0 then TOWN_XL else TOWN_XR, 0, 14.5, Z0, Z0 + T, L.stone)
+			local wx = if s > 0 then 16.9 else -18
+			if f >= 13 then
+				painted("Window_StoneArch", b.face(wx, 7, Z0, FRONT), 1.6)
+				painted("Window_StoneArch", b.face(wx, 7, Z0 + T, BACK), 1.6)
+			end
+			flowerBox(b.face(wx, 3.75, Z0 - 0.5, FRONT), 3.4)
+			if f >= 1 and not wallLantern(b.at(s * 12.8, 9.4, Z0 - 0.14), 1.6) then
+				b.trim("LanternArm", 0.2, 0.2, 1.4, b.at(s * 12.8, 10.5, Z0 - 0.7), IRON)
+				lantern(b.at(s * 12.8, 10.4, Z0 - 1.15), true)
 			end
 		end
 	elseif era <= 2 then
@@ -790,8 +830,45 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	-- THE WALLS ------------------------------------------------------------------------------------------------
 	-- the back wall, two lit windows through it either side of the stove
 	local backColour = if era == 3 or era == 4 then L.lower else L.wall
-	slab("BackWall", -HW, HW, FLOOR, if hamlet then 17.5 elseif cottage then 17.2 else wallH, Z1 - T, Z1, backColour)
-	if cottage then
+	if town then
+		-- (round the back door: a ghost is a solid part inside the body's wall, and one across the doorway hid the
+		-- body's planks; an unseen box behind them shuts the door)
+		slab("BackWall", TOWN_XR, -2.7, FLOOR, 14.5, Z1 - T, Z1, backColour)
+		slab("BackWall", 2.7, TOWN_XL, FLOOR, 14.5, Z1 - T, Z1, backColour)
+		slab("BackWall", -2.7, 2.7, 8.9, 14.5, Z1 - T, Z1, backColour)
+		b.box("BackDoor", 5.4, 8.9, 0.15, b.at(0, 4.45, Z1 - 0.08), L.board).Transparency = 1
+	else
+		local backH = if hamlet then 17.5 elseif cottage then 17.2 else wallH
+		slab("BackWall", -HW, HW, FLOOR, backH, Z1 - T, Z1, backColour)
+	end
+	if town then
+		-- the body's other walls stop a player (ghosts): the left room's outer wall, the loggia's piers either side of
+		-- its arch, the wing's gable and its front; the floors where the pad does not reach. The owner's
+		-- Window_StoneArch on both faces of the walls, where the sheet has them: either side of the back door and in
+		-- the back gable, the left room's two, the two from the hall into the loggia, the wing's gable
+		slab("SideWall", TOWN_XL - T, TOWN_XL, 0, 14.5, Z0, Z1, L.lower)
+		slab("Pier", TOWN_XR, TOWN_XR + T, 0, 14, Z0, -1.4, L.lower)
+		slab("Pier", TOWN_XR, TOWN_XR + T, 0, 14, 12.4, TOWN_WING, L.lower)
+		slab("SideWall", TOWN_XR, TOWN_XR + T, 0, 14, TOWN_WING, Z1, L.lower)
+		slab("SideWall", TOWN_XR + T, -HW, 0, 14, TOWN_WING, TOWN_WING + T, L.lower)
+		local function both(x: number, y: number, z: number, out: Vector3, s: number)
+			painted("Window_StoneArch", b.face(x, y, z, out), s)
+			painted("Window_StoneArch", b.face(x - out.X * T, y, z - out.Z * T, -out), s)
+		end
+		for _, x in { -11, 11 } do
+			both(x, 7, Z1, BACK, 1.7)
+		end
+		both(0, 20, Z1, BACK, 1.3)
+		for _, z in { 16, 24.5 } do
+			both(TOWN_XL, 7, z, LEFT, 1.8)
+		end
+		for _, z in { 1.6, 9 } do
+			both(-HW, 7, z, RIGHT, 1.7)
+		end
+		both(TOWN_XR, 7, (TOWN_WING + Z1) / 2, RIGHT, 1.8)
+		slab("HallFloor", -HW + T, HW - T, 0, 0.24, Z0, Z1 - T, L.stone)
+		slab("HallFloor", TOWN_XR + T, -HW, 0, 0.24, Z0 + T, TOWN_WING, L.stone)
+	elseif cottage then
 		-- the owner's Window_Green where the sheet has them, on both faces of the body's whole walls: either side of
 		-- the back door, in each side wall's window bay; one in each gable, the front's over two window boxes (6)
 		for _, x in { -8.25, 8.25 } do
@@ -837,8 +914,9 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	for _, s in { -1, 1 } do
 		local out = Vector3.new(s, 0, 0)
 		local xw = s * (HW - T / 2)
-		if hamlet or cottage then
-			slab("SideWall", s * (HW - T), s * HW, FLOOR, if cottage then 17.2 else 17.5, Z0 + T, Z1 - T, L.wall)
+		if hamlet or cottage or town then
+			local sideH = if cottage then 17.2 elseif town then 18 else 17.5
+			slab("SideWall", s * (HW - T), s * HW, FLOOR, sideH, Z0 + T, Z1 - T, L.wall)
 		elseif era == 1 then
 			-- a plank half wall between posts: a shed, open under the eaves
 			slab("HalfWall", s * (HW - T), s * HW, FLOOR, 3.6, Z0 + 0.9, Z1 - T, L.lower)
@@ -894,7 +972,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	end
 
 	-- THE ROOF (the hamlet's and the cottage's are all their bodies') ------------------------------------------
-	if era <= 3 and not hamlet and not cottage then
+	if era <= 3 and not hamlet and not cottage and not town then
 		-- a great gable to the front. Before feature 2 its front is an open truss; then it is closed with plaster
 		-- between timbers and a shuttered window (2).
 		local open = f < 2
@@ -1152,6 +1230,9 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	elseif cottage then
 		-- (the cottage's brick shaft, 6.4 by 7.4, up to its cap and pot)
 		b.box("ChimneyFoot", 6.4, 8, 7.4, b.at(CX, 4, CZ), L.chimney)
+	elseif town then
+		-- (the town's tower, its foot 6.7 by 9.4 out of the left room's wall, up to its pot)
+		b.box("ChimneyFoot", 6.7, 13.4, 9.4, b.at(TOWN_XL + 3.35, 6.7, 7.4), L.chimney)
 	else
 		tier("ChimneyFoot", 5.3, 0, 5, L.chimney)
 		tier("ChimneyShoulder", 4.8, 5, 5.6, L.cap)
@@ -1165,11 +1246,11 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			tier("ChimneyBand", 3.7, y - 0.22, y + 0.22, L.gold, M.Metal)
 		end
 		tier("ChimneyBand", 4.4, 8.2, 8.7, L.gold, M.Metal)
-	elseif era == 3 then
+	elseif era == 3 and not town then
 		tier("ChimneyBand", 3.65, midTop + 4, midTop + 4.4, L.frame)
 	end
 	if tall then
-		if not cottage then -- (the cottage's pot is its body's: the flue stands on its rim)
+		if not cottage and not town then -- (the cottage's and the town's pots are their bodies': the flue stands on the rim)
 			tier("ChimneyCap", 4.3, top, top + 0.7, L.cap)
 		end
 		local flue = b.cyl("Flue", 0.85, 0.9, b.at(CX, top + 1.15, CZ), DARK, nil, false)
@@ -1205,7 +1286,15 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		b.trim("ChimneyMouth", 2, 0.1, 2, b.at(CX, top + 0.05, CZ), DARK)
 	end
 	shell(false) -- (the body ends here: all that follows is the game's own)
-	if f >= 15 then
+	if f >= 15 and town then
+		-- 15 the town's turret, its own model (KitchenTurret3): a timber lantern room hung on the tower's outer front
+		-- corner, its panes lit, under an octagonal cone of tiles and a gold finial
+		piece("KitchenTurret3_Board", b.at(0, 0, 0), 1, 1, 1, L.board)
+		piece("KitchenTurret3_Beam", b.at(0, 0, 0), 1, 1, 1, L.beam)
+		piece("KitchenTurret3_Glass", b.at(0, 0, 0), 1, 1, 1, L.glass, M.Neon)
+		piece("KitchenTurret3_Roof", b.at(0, 0, 0), 1, 1, 1, L.roof)
+		piece("KitchenTurret3_Gold", b.at(0, 0, 0), 1, 1, 1, L.gold)
+	elseif f >= 15 then
 		-- 15 the smokehouse turret on the chimney's front corner: a lantern room on a corbel under a cone roof
 		local tx, tz = CX + 1.8, CZ - 2.3
 		local y0 = ridge - 4.5
@@ -1239,7 +1328,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		-- 10 the domed bread oven at the chimney's front foot, its mouth glowing
 		-- (the owner's Meshy ovens: the red brick one, then the stone one from the town era on)
 		-- (the cottage's against its chimney's front face, at the sheet's size)
-		local ox, oz = CX, if cottage then 0.3 else 2
+		-- (the town's against its tower's front face)
+		local ox, oz = CX, if cottage then 0.3 elseif town then 0.45 else 2
 		local brick = era == 2
 		local size = if cottage then 1.5 elseif brick then 1 else 0.85
 		if not painted(if brick then "Oven_Brick" else "Oven_Stone", b.at(ox, 0, oz), size) then
@@ -1281,7 +1371,53 @@ local function raise(m: Instance, frame: CFrame, level: number)
 
 	-- THE TERRACE ----------------------------------------------------------------------------------------------
 	local tY = if f >= 11 then 0.7 else 0.12 -- its floor's top
-	if f >= 11 then
+	if f >= 11 and town then
+		-- 11 the town's: raised on stone in the loggia, out past its arch and along the front of it (steps up at the
+		-- table's end), a balustrade round it, as the sheet has it; 12 further out and back beside the wing's gable,
+		-- four parasols over new tables
+		local edge = if f >= 12 then -33 else -29
+		local back = if f >= 12 then TERRACE_BACK else TOWN_WING
+		local rail = L.frame
+		local zt = Z0 - 2.4 -- its front
+		local zr = zt + 0.35
+		slab("Terrace", edge, -HW, 0, tY, zt, TOWN_WING, L.stone)
+		b.trim(
+			"TerracePaving",
+			-HW - edge - 0.8,
+			0.06,
+			TOWN_WING - zt - 0.8,
+			b.at((edge - HW) / 2, tY + 0.03, (zt + TOWN_WING) / 2),
+			rail
+		)
+		if f >= 12 then
+			slab("Terrace", edge, TOWN_XR - 0.4, 0, tY, TOWN_WING, back, L.stone)
+			b.trim(
+				"TerracePaving",
+				TOWN_XR - 0.4 - edge - 0.8,
+				0.06,
+				back - TOWN_WING,
+				b.at((edge + TOWN_XR - 0.4) / 2, tY + 0.03, (TOWN_WING + back) / 2 - 0.4),
+				rail
+			)
+		end
+		for i = 1, 2 do
+			b.box("TerraceStep", 4.4, 0.35 * i, 0.8, b.at(TCX, 0.175 * i, zt - 0.4 - (2 - i) * 0.8), L.stone)
+		end
+		balustrade(-HW - 0.4, zr, TCX + 2.4, zr, tY, rail, false)
+		balustrade(TCX - 2.4, zr, edge + 0.35, zr, tY, rail, false)
+		balustrade(edge + 0.35, zr, edge + 0.35, back - 0.35, tY, rail, false)
+		balustrade(edge + 0.35, back - 0.35, TOWN_XR - 0.75, back - 0.35, tY, rail, false)
+		if f >= 12 then
+			for i, z in { -2.2, 3.1, 8.6, 13.9 } do
+				-- (in a zigzag clear of the loggia's arch: all show from the front and none touches another)
+				painted(
+					if i % 2 == 1 then "ParasolTable_Red" else "ParasolTable_Blue",
+					b.at(if i % 2 == 1 then -27.4 else -30.4, tY, z),
+					0.75
+				)
+			end
+		end
+	elseif f >= 11 then
 		-- 11 raised on stone, a balustrade round it; 12 it reaches further out and back past the wing's side, four
 		-- parasols over new tables
 		local edge = if f >= 12 then -33 else TX - 1.2 -- how far out the raised floor reaches
@@ -1367,7 +1503,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 				b.box("TerracePost", 1.2, 10, 1.2, b.at(x, 5, z), L.lower).Transparency = 1
 			end
 		end
-	elseif f >= 5 then
+	elseif f >= 5 and not town then -- (the town's table is in its body's loggia)
 		-- 5 a lean-to on posts over the table: straw, then tiles; 8 a striped awning; 19 a glass canopy with lamps
 		local xp = TX + 0.5 -- the posts' line
 		local y0 = math.min(wallH - 1.6, 8) -- the cover's height at the wall (under the main eave),
@@ -1443,7 +1579,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			painted("Window_Green", b.face(-23.3, y, 18, RIGHT), 1.4)
 		end
 		b.box("WingWall", 9, 21.5, 15, b.at(-18.8, 10.75, 17.9), L.wall).Transparency = 1
-	elseif f >= 7 then
+	elseif f >= 7 and not town then -- (the town's wing is its body's)
 		-- 7 a small gabled wing at the right back, its gable and its lit window to the front
 		local wh, wr = 7, 4.2
 		local wx = (WING_X - HW) / 2
@@ -1478,9 +1614,10 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		-- two lanterns hanging from the roof over the cooking line
 		-- (the cottage's from its front truss's tie: its roof is 25 high there)
 		for _, s in { -1, 1 } do
+			-- (the town's from its front truss's tie: 16.4 high, as the cottage's)
 			local x, z = s * 7.8, if cottage then 6 else 4.4
-			local y = if cottage then 11.5 else 8.2
-			local hook = if cottage then 16.4 else roofY(x) - L.thick - 0.2
+			local y = if cottage or town then 11.5 else 8.2
+			local hook = if cottage or town then 16.4 else roofY(x) - L.thick - 0.2
 			b.rod("LanternChain", 0.06, Vector3.new(x, y, z), Vector3.new(x, hook, z), IRON)
 			lantern(b.at(x, y, z), true)
 		end
@@ -1556,6 +1693,12 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		for _, s in { -1, 1 } do
 			painted("Window_Green", b.face(s * 10, 24.85, 3.4, Vector3.new(s, 0, 0)), 0.85)
 		end
+	elseif town then
+		-- 9 the town's dormers are its body's: the owner's window between their sill and head rails, on both faces
+		for _, s in { -1, 1 } do
+			painted("Window_StoneArch", b.face(s * 10, 24.75, 3.4, Vector3.new(s, 0, 0)), 0.75)
+			painted("Window_StoneArch", b.face(s * (10 - T), 24.75, 3.4, Vector3.new(-s, 0, 0)), 0.75)
+		end
 	elseif f >= 9 then
 		-- 9 a dormer on each slope (towards the front, clear of the capital's dome)
 		local uF = half * (if vault then 0.85 else 0.6)
@@ -1604,6 +1747,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	local flagAt = if hamlet
 		then Vector3.new(0, ridge + 1.15, Z0 - 1.4) -- (on the body's block at the ridge's front end)
 		elseif cottage then Vector3.new(0, ridge + 1.05, Z0 - 2) -- (on the body's ridge rolls, near the verge)
+		elseif town then Vector3.new(0, ridge + 1.05, Z0 - 0.9)
 		elseif era <= 3 then Vector3.new(0, ridge + 0.3, Z0 - L.over + 0.7)
 		elseif vault then Vector3.new(0, ridge + 0.2, Z0 + 0.3)
 		else Vector3.new(0, ridge + 0.3, Z0 - 0.1)
@@ -1674,7 +1818,14 @@ local function raise(m: Instance, frame: CFrame, level: number)
 					end
 				end
 			end
-		elseif not painted("ChefEmblem_Plaque", face * CFrame.new(0, 0, if f >= 18 then -0.35 else 0), 1) then
+		elseif
+			-- (the town's in its gable's oval timber frame, proud of the dark panel there)
+			not painted(
+				"ChefEmblem_Plaque",
+				face * CFrame.new(0, 0, if f >= 18 then -0.35 elseif town then -0.12 else 0),
+				if town then 1.4 else 1
+			)
+		then
 			-- 14 the chef-hat emblem with wheat ears on a round dark-wood plaque: the owner's Meshy piece, and this
 			-- stand-in from parts until it comes
 			b.disc("EmblemRim", 2.4, 0.3, face * CFrame.new(0, 0, -0.5), L.gold, bigGold)

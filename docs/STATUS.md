@@ -1,5 +1,23 @@
 # Status
 
+## 2026-11-19 — the Kitchen's era 3 remodelled from its four-side sheet
+
+- **Done, era 3** (`docs/areas/village-v2/kitchen-remodel.md`, "Era 3"): a Blender body of its own (`kitchen3`: the
+  town house, a stone storey of chamfered ashlar under a jettied half-timbered floor, the great arch with voussoirs,
+  the left room, the square stone tower carrying the chimney past the ridge, the back wing and the loggia arch, a red
+  tile roof with side dormers, the plank back door) and `KitchenTurret3` (the lit timber turret on the tower's outer
+  front corner, level 30). The owner's `Window_StoneArch` in every wall (24 open, 0 dark). `Kitchen.luau`: a `town`
+  flag with its own collision (ghost walls split round the back door, piers, the tower's foot), the terrace on the
+  right with its balustrades and parasols, a blind recess before the front windows come. New in
+  `landmark_bodies.py`: `pblock` (a block chamfered on its face only, 20 triangles; the body went from 69480 to 36546).
+- **Seen**: the four sides in the Edit preview beside the sheet (`review/kitchen-era3-sides.jpg`); level 30 in a play
+  test in daylight (`review/kitchen-era3-play.jpg`), no error in the console; walked in through the yard gate and
+  round the stove into the hall, stopped by the front wall, the tower's foot, both nave walls, the back wall and the
+  shut back door; 24 windows open in Play as in `openings.json`.
+- **Not verified**: levels 21 to 29 one by one; a phone.
+- **Next**: the Kitchen's eras 4 and 5 (`Window_Iron`, `Window_Marble`), then the Garden, Breeding House, Training Hall
+  and Dock, then every emblem.
+
 ## 2026-11-19 — the owner's windows seen through, from outside and inside
 
 - **The owner's notes**: "có thể nhìn xuyên qua các ô kính, không cần giữ tông màu vàng nữa"; "từ bên ngoài hay bên
