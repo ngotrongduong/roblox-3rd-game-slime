@@ -1,5 +1,25 @@
 # Status
 
+## 2026-11-19 — the owner's windows seen through, from outside and inside
+
+- **The owner's notes**: "có thể nhìn xuyên qua các ô kính, không cần giữ tông màu vàng nữa"; "từ bên ngoài hay bên
+  trong đều có thể nhìn xuyên qua".
+- **Done**: the five Meshy windows' frames opened where their yellow panes were (`tools/blender/window_glass.py`: the
+  pane's faces and the faces behind it out, the yellow round the opening toned to the frame, a glass piece
+  `<name>_Glass` of its own, the pane outlines in `art/models/windows/meshy/panes.json`). The game lays clear glass in
+  each (`Config.LibraryKit.WindowGlass`) and `Architecture`'s `b.finish()` cuts the walls of parts behind it; a window
+  on a deep mass (the era-5 dormers and turrets) keeps a dark glass. The Blender bodies are cut through behind every
+  open window (`tools/map/window_openings.luau` writes `art/models/windows/openings.json` from the game's own build,
+  `tools/blender/window_cut.py` pushes each pane's outline through the wall and proves it with a ray). The Granary's
+  five bodies and the Kitchen's two (with its wing and dormers) re-uploaded.
+- **Seen in Play**: Granary level 30 out of and into its stone storey, level 50's wing, Kitchen level 20 from outside
+  and inside (`review/windows-*.jpg`); open against dark windows per era match the cuts (Granary 6/0, 13/2, 24/2, 5/5,
+  20/5; Kitchen 4/0, 16/0).
+- **Not changed**: the Granary's era-3 front gable window sits behind the tiled pent roof that crosses the gable (an
+  older clash of that era's design); the sills' tops show their own lit wood.
+- **Next**: the Kitchen's eras 3 to 5; each house after it gets its openings the same way (build, `window_openings`,
+  rebuild the bodies).
+
 ## 2026-11-19 — the Kitchen's era 2 remodelled from its four-side sheet
 
 - **Done, era 2** (`docs/areas/village-v2/kitchen-remodel.md`, "Era 2"): a Blender body of its own (`kitchen2`: the

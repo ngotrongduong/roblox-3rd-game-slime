@@ -1689,6 +1689,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			end
 		end
 	end
+	b.finish() -- (the owner's windows opened through the walls behind them)
 end
 
 -- The Kitchen at its drawn size, then grown (Config.Village.HouseScale).

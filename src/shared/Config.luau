@@ -962,6 +962,21 @@ Config.LibraryKit = {
 	},
 	-- how long a stage waits for the meshes before it leaves a library prop out (seconds)
 	WaitSeconds = 15,
+	-- the glass in the opened pane of each of the owner's windows (his notes, 2026-11-19: "có thể nhìn xuyên qua các ô
+	-- kính, không cần giữ tông màu vàng nữa ... từ bên ngoài hay bên trong"): wherever one of them is placed its
+	-- <name>_Glass (ConfigMeshyKit) lies in the opening, clear where the wall behind is opened (Architecture), dark where
+	-- nothing can be seen through (a solid wall behind)
+	WindowGlass = {
+		Windows = {
+			Window_Log = true,
+			Window_Green = true,
+			Window_StoneArch = true,
+			Window_Iron = true,
+			Window_Marble = true,
+		},
+		Clear = { Colour = { 200, 228, 245 }, Transparency = 0.5, Reflectance = 0.3 },
+		Blind = { Colour = { 60, 80, 100 }, Transparency = 0.15, Reflectance = 0.4 },
+	},
 }
 -- The owner's Meshy pieces are props of this kit too; they grow with every sheet he sends, so they live in ConfigMeshyKit.
 local meshyKit = if script then require(script.Parent.ConfigMeshyKit) else require("./ConfigMeshyKit")

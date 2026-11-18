@@ -656,10 +656,11 @@ return {
 		},
 		-- the owner's five windows, one an era (2026-11-18: "dùng chúng thay thế cho toàn bộ hệ thống cửa sổ cho các tòa
 		-- nhà"): a log frame lashed with rope, green-painted timber with gold studs, a stone arch, riveted iron with a
-		-- gear, marble with columns and a crown
+		-- gear, marble with columns and a crown. Their panes are opened (his note, 2026-11-19: to be seen through from
+		-- outside and inside): tools/blender/window_glass.py takes the lit pane and the back out (frames_pieces.glb)
 		Window_Log = {
 			{
-				mesh = 85051138126814,
+				mesh = 117664464017399,
 				tex = "MeshyWindowLog",
 				size = { 3.419, 3.000, 0.935 },
 				at = { 0.000, 0.000, -0.468 },
@@ -667,7 +668,7 @@ return {
 		},
 		Window_Green = {
 			{
-				mesh = 72115625939642,
+				mesh = 71594518990669,
 				tex = "MeshyWindows",
 				size = { 3.338, 3.000, 1.096 },
 				at = { 0.000, 0.000, -0.548 },
@@ -675,7 +676,7 @@ return {
 		},
 		Window_StoneArch = {
 			{
-				mesh = 106527087974082,
+				mesh = 109170752670108,
 				tex = "MeshyWindows",
 				size = { 2.892, 3.000, 0.849 },
 				at = { 0.000, 0.000, -0.425 },
@@ -683,7 +684,7 @@ return {
 		},
 		Window_Iron = {
 			{
-				mesh = 76335109798738,
+				mesh = 83261378788819,
 				tex = "MeshyWindows",
 				size = { 2.895, 3.000, 0.673 },
 				at = { 0.000, 0.000, -0.337 },
@@ -691,11 +692,28 @@ return {
 		},
 		Window_Marble = {
 			{
-				mesh = 133388030503399,
+				mesh = 104869969807783,
 				tex = "MeshyWindows",
 				size = { 3.053, 3.000, 0.632 },
 				at = { 0.000, 0.000, -0.316 },
 			},
+		},
+		-- the glass in each window's opening (his notes, 2026-11-19: the panes are to be glass, seen through): a thin plate
+		-- where the lit pane was, under the mullions, tools/blender/window_glass.py; Config.LibraryKit.WindowGlass
+		Window_Log_Glass = {
+			{ mesh = 82646237652432, tex = "", size = { 1.926, 1.453, 0.031 }, at = { 0.006, 0.044, -0.227 } },
+		},
+		Window_Green_Glass = {
+			{ mesh = 92052119515307, tex = "", size = { 1.886, 1.478, 0.037 }, at = { 0.037, 0.077, -0.230 } },
+		},
+		Window_StoneArch_Glass = {
+			{ mesh = 123125170368216, tex = "", size = { 1.437, 1.699, 0.020 }, at = { -0.005, -0.181, -0.071 } },
+		},
+		Window_Iron_Glass = {
+			{ mesh = 126108333664678, tex = "", size = { 1.543, 1.331, 0.073 }, at = { -0.013, -0.311, -0.174 } },
+		},
+		Window_Marble_Glass = {
+			{ mesh = 114591915852374, tex = "", size = { 1.424, 1.657, 0.091 }, at = { -0.022, -0.219, -0.110 } },
 		},
 		-- THE LANDMARKS' BODIES FROM BLENDER (the owner, 2026-11-17: every building rebuilt in Blender): an era's whole
 		-- shell, one mesh a material, painted by the game. tools/blender/landmark_bodies.py prints these rows; they are
@@ -703,7 +721,7 @@ return {
 		GranaryBody1_Stone = {
 			{ mesh = 96844837701596, tex = "", size = { 25.15, 1.75, 25.34 }, at = { -3.775, 0.875, 6.93 } },
 		},
-		GranaryBody1_Plaster = { { mesh = 138127112554811, tex = "", size = { 17, 18.43, 18 }, at = { 0, 10.965, 9 } } },
+		GranaryBody1_Plaster = { { mesh = 128436232758792, tex = "", size = { 17, 18.43, 18 }, at = { 0, 10.965, 9 } } },
 		GranaryBody1_Timber = {
 			{ mesh = 84841212527382, tex = "", size = { 25.104, 20.98, 22.61 }, at = { -3.618, 10.49, 7.195 } },
 		},
@@ -736,7 +754,7 @@ return {
 			{ mesh = 80359183446912, tex = "", size = { 37.05, 2.2, 29.44 }, at = { 1.275, 1.1, 8.18 } },
 		},
 		GranaryBody2_Wall = {
-			{ mesh = 93596241866821, tex = "", size = { 29.5, 25.964, 21 }, at = { 4.75, 15.182, 10.5 } },
+			{ mesh = 117063757529012, tex = "", size = { 29.5, 25.964, 21 }, at = { 4.75, 15.182, 10.5 } },
 		},
 		GranaryBody2_Beam = {
 			{ mesh = 88208605901620, tex = "", size = { 30.18, 19.293, 22.63 }, at = { 4.75, 10.846, 10.975 } },
@@ -748,7 +766,7 @@ return {
 			{ mesh = 121018461112828, tex = "", size = { 20.26, 11.054, 21.81 }, at = { -0.13, 5.527, 10.355 } },
 		},
 		GranaryBody2_Roof = {
-			{ mesh = 138048968791249, tex = "", size = { 38.244, 16.679, 24.802 }, at = { 1.467, 13.831, 10.901 } },
+			{ mesh = 104881862592601, tex = "", size = { 38.244, 16.679, 24.802 }, at = { 1.467, 13.831, 10.901 } },
 		},
 		GranaryBody2_Door = {
 			{ mesh = 85759246444264, tex = "", size = { 23.117, 22.2, 27.886 }, at = { -5.81, 11.8, 9.067 } },
@@ -776,19 +794,19 @@ return {
 			{ mesh = 102137715770670, tex = "", size = { 37.05, 1.2, 30.14 }, at = { -0.725, 0.6, 9.63 } },
 		},
 		GranaryBody3_Wall = {
-			{ mesh = 101034194873303, tex = "", size = { 28.5, 23.148, 23 }, at = { 3.25, 14.574, 11.5 } },
+			{ mesh = 120657491381552, tex = "", size = { 28.5, 23.148, 23 }, at = { 3.25, 14.574, 11.5 } },
 		},
 		GranaryBody3_Lower = {
-			{ mesh = 102349937856483, tex = "", size = { 28.7, 8.4, 23.2 }, at = { 3.25, 5.4, 11.5 } },
+			{ mesh = 133988726314047, tex = "", size = { 28.7, 8.4, 23.2 }, at = { 3.25, 5.4, 11.5 } },
 		},
 		GranaryBody3_Beam = {
-			{ mesh = 137759654354391, tex = "", size = { 37.202, 26.248, 24.541 }, at = { -0.761, 13.824, 11.13 } },
+			{ mesh = 120481670064566, tex = "", size = { 37.202, 26.248, 24.541 }, at = { -0.761, 13.824, 11.13 } },
 		},
 		GranaryBody3_Surround = {
 			{ mesh = 102495379352700, tex = "", size = { 22.44, 9.54, 23.97 }, at = { 0, 4.8, 11.335 } },
 		},
 		GranaryBody3_Roof = {
-			{ mesh = 136578581410342, tex = "", size = { 38.25, 25.023, 25.773 }, at = { -0.525, 18.357, 11.414 } },
+			{ mesh = 119803150759910, tex = "", size = { 38.25, 25.023, 25.773 }, at = { -0.525, 18.357, 11.414 } },
 		},
 		GranaryBody3_Door = {
 			{ mesh = 122180940843956, tex = "", size = { 8.915, 5.849, 26.933 }, at = { 0, 4.155, 9.674 } },
@@ -839,16 +857,16 @@ return {
 			{ mesh = 127773394794577, tex = "", size = { 40.37, 1.2, 27.12 }, at = { 1.135, 0.6, 8.76 } },
 		},
 		GranaryBody5_Wall = {
-			{ mesh = 89995920316541, tex = "", size = { 39.72, 24.56, 23.87 }, at = { 1.36, 13.48, 10.365 } },
+			{ mesh = 119235504385582, tex = "", size = { 39.72, 24.56, 23.87 }, at = { 1.36, 13.48, 10.365 } },
 		},
 		GranaryBody5_Beam = {
 			{ mesh = 137285883292440, tex = "", size = { 40.65, 26.31, 24.65 }, at = { 1.325, 13.155, 10.325 } },
 		},
 		GranaryBody5_Board = {
-			{ mesh = 102145453555233, tex = "", size = { 40.93, 24.72, 25.05 }, at = { 1.2, 13.38, 10.625 } },
+			{ mesh = 115915629704924, tex = "", size = { 40.93, 24.72, 25.05 }, at = { 1.2, 13.38, 10.625 } },
 		},
 		GranaryBody5_Roof = {
-			{ mesh = 107077260159450, tex = "", size = { 40.888, 12.385, 24.1 }, at = { 1.214, 13.135, 11 } },
+			{ mesh = 132193206804978, tex = "", size = { 40.888, 12.385, 24.1 }, at = { 1.214, 13.135, 11 } },
 		},
 		GranaryBody5_Door = {
 			{ mesh = 95416147398650, tex = "", size = { 11.972, 8.44, 21.333 }, at = { 0, 5.46, 11.473 } },
@@ -867,7 +885,7 @@ return {
 			{ mesh = 122897613041463, tex = "", size = { 27.4, 0.24, 26.7 }, at = { 0, 0.12, 8.35 } },
 		},
 		KitchenBody1_Wall = {
-			{ mesh = 92561022556624, tex = "", size = { 28.6, 28.674, 27.3 }, at = { 0, 15.237, 8.65 } },
+			{ mesh = 115229326832623, tex = "", size = { 28.6, 28.674, 27.3 }, at = { 0, 15.237, 8.65 } },
 		},
 		KitchenBody1_Lower = {
 			{ mesh = 91252609792223, tex = "", size = { 28.7, 24.624, 27.65 }, at = { 0, 13.212, 8.775 } },
@@ -888,16 +906,16 @@ return {
 			{ mesh = 80488242027713, tex = "", size = { 30.95, 1.8, 34.8 }, at = { 0.275, 0.9, 11.5 } },
 		},
 		KitchenBody2_Wall = {
-			{ mesh = 102095227074526, tex = "", size = { 30.05, 29.608, 33.7 }, at = { 0.725, 15.044, 11.5 } },
+			{ mesh = 92113048302326, tex = "", size = { 30.05, 29.608, 33.7 }, at = { 0.725, 15.044, 11.5 } },
 		},
 		KitchenBody2_Lower = {
 			{ mesh = 117192888449652, tex = "", size = { 27.806, 30.26, 34.8 }, at = { 0, 15.37, 11.5 } },
 		},
 		KitchenBody2_Beam = {
-			{ mesh = 85216449334175, tex = "", size = { 30.136, 30.257, 34.15 }, at = { 0, 15.129, 11.5 } },
+			{ mesh = 98293501165317, tex = "", size = { 30.136, 30.257, 34.15 }, at = { 0, 15.129, 11.5 } },
 		},
 		KitchenBody2_Roof = {
-			{ mesh = 102515521245698, tex = "", size = { 33.009, 16.026, 39.417 }, at = { 0, 25.307, 11.5 } },
+			{ mesh = 73263992190065, tex = "", size = { 33.009, 16.026, 39.417 }, at = { 0, 25.307, 11.5 } },
 		},
 		KitchenBody2_Shutters = {
 			{ mesh = 84892001264671, tex = "", size = { 22.4, 15.21, 34.32 }, at = { 0, 10.485, 11.5 } },
@@ -927,7 +945,7 @@ return {
 			{ mesh = 85870494536569, tex = "", size = { 8.7, 1.8, 15.6 }, at = { -19.25, 0.9, 17.9 } },
 		},
 		KitchenWing2_Wall = {
-			{ mesh = 110666637694000, tex = "", size = { 9.225, 24.082, 15.6 }, at = { -18.8, 13.841, 17.9 } },
+			{ mesh = 85156172683168, tex = "", size = { 9.225, 24.082, 15.6 }, at = { -18.8, 13.841, 17.9 } },
 		},
 		KitchenWing2_Beam = {
 			{ mesh = 77882102990227, tex = "", size = { 10.22, 24.408, 16.3 }, at = { -18.8, 14.004, 17.9 } },
@@ -935,9 +953,9 @@ return {
 		KitchenWing2_Roof = {
 			{ mesh = 114372102065061, tex = "", size = { 11.178, 6.543, 17.226 }, at = { -19.301, 25.004, 17.9 } },
 		},
-		KitchenDormer2_Wall = { { mesh = 126653602238308, tex = "", size = { 20, 6.553, 7 }, at = { 0, 25.476, 3.4 } } },
+		KitchenDormer2_Wall = { { mesh = 106963641772226, tex = "", size = { 20, 6.553, 7 }, at = { 0, 25.476, 3.4 } } },
 		KitchenDormer2_Beam = {
-			{ mesh = 73574432848811, tex = "", size = { 20.9, 6.106, 8.482 }, at = { 0, 25.953, 3.4 } },
+			{ mesh = 82669137765725, tex = "", size = { 20.9, 6.106, 8.482 }, at = { 0, 25.953, 3.4 } },
 		},
 		KitchenDormer2_Roof = {
 			{ mesh = 78243336628452, tex = "", size = { 21.3, 4.887, 9.124 }, at = { 0, 27.973, 3.4 } },

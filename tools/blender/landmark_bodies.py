@@ -18,6 +18,7 @@ import sys
 
 sys.path.insert(0, "C:/Roblox 3rd game/tools/blender")
 import granary_pieces as G  # noqa: E402
+import window_cut  # noqa: E402
 from granary_pieces import M  # noqa: E402
 
 G.COL.update({"Plaster": (0.93, 0.86, 0.71), "Timber": (0.43, 0.28, 0.16), "Thatch": (0.91, 0.75, 0.33),
@@ -6129,7 +6130,8 @@ if os.environ.get("LANDMARK_BODIES"):
 for name, _ in BODIES:
 	G.FRONT[name] = (-0.75, 1.0, 0.45)
 
-G.build(BODIES, views={name: ELEVATIONS for name, _ in BODIES}, merge=True)
+# (the owner's windows the game opens are cut through each body's walls: tools/blender/window_cut.py)
+G.build(BODIES, views={name: ELEVATIONS for name, _ in BODIES}, merge=True, cut=window_cut.cut)
 
 # the kit rows of what was built, for src/shared/ConfigMeshyKit.luau (a new piece gets `mesh = 0`; the upload fills it)
 with open(G.OUT + "pieces.json", encoding="utf-8") as fh:

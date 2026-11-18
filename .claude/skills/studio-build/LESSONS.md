@@ -820,6 +820,21 @@ the frame too thin, proportions off, the silo bare, the thatch rolled, his windo
 - The Kitchen's `GateArch` asks `tiers[5]` = era + 1 at an era's last level, so level 30 already wears the
   slime-tech gate: the ladder's rule (the era's last level shows the next step), kept.
 
+### Windows seen through (2026-11-19, the owner's Meshy windows on the Granary and the Kitchen)
+
+- A body cut in Blender and a wall of parts cut in the game must agree on every window: the game decides
+  (`b.finish()`), writes what it opened (`window_openings.luau` -> `openings.json`), Blender cuts exactly those. A count
+  of open against dark glass per era in Play, equal to the file's, proves the two agree.
+- An exact boolean leaves a face that lies on the cutter's own face: the era-3 stone storey's blocks stand proud of
+  the wall by the glass's depth, so two windows kept their stone until the cut started 0.3 in front of the glass. Prove
+  every cut with a ray through the opened window (`STILL SHUT`), not by the boolean's report.
+- What shuts a window is a mass over the middle of its opening, not anything that touches it: a loft floor reaching
+  0.07 over the top of five wing windows left them dark (and their cut wall showing through dark glass).
+- Meshy's own texture lights the pane's rim and the sill: faces round the opening take the UV of the nearest
+  frame face; the sill's top is the frame's wood lit by the sun and stays.
+- Studio's play camera: a glass part's LookVector points INTO the house (the kit's half turn), so the outside camera is
+  `glass.Position - LookVector * d`.
+
 ### Whole small buildings from Blender (2026-11-17, the garden's tool stores, tools/blender/granary_pieces.py)
 
 The owner, looking at a part-built yard beside ChatGPT's picture: "why is what you build not as beautiful as the

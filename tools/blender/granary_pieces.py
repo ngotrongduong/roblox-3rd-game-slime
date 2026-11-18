@@ -1022,6 +1022,7 @@ def to_object(name, m, loc, slot, angle):
 	bm.free()
 	ob = bpy.data.objects.new(name, me)
 	ob.location = loc
+	ob["angle"] = angle  # (how sharp an edge stays sharp: a later cut smooths its new edges the same way)
 	bpy.context.scene.collection.objects.link(ob)
 	mat = bpy.data.materials.new(slot)
 	mat.diffuse_color = COL[slot] + (1.0,)
@@ -1129,10 +1130,11 @@ def preview(objs, path):
 		fh.write("\n".join(lines))
 
 
-def build(pieces, views=None, merge=False):
+def build(pieces, views=None, merge=False, cut=None):
 	# Builds `pieces` ((name, function) pairs) into OUT: an FBX, a picture and a row of pieces.json each. `views` gives a
 	# piece more pictures ({piece: {tag: camera direction}} -> <Piece>_<tag>.png); `merge` keeps the other pieces' rows of
-	# pieces.json (tools/blender/landmark_bodies.py builds its own pieces through here).
+	# pieces.json (tools/blender/landmark_bodies.py builds its own pieces through here); `cut(name, objects)` changes a
+	# piece's objects before they are measured and written (landmark_bodies.py: the openings of the owner's windows).
 	# `-- <folder>` after Blender's own arguments also writes the Studio preview scripts there
 	preview_to = sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else None
 	os.makedirs(OUT, exist_ok=True)
@@ -1143,6 +1145,8 @@ def build(pieces, views=None, merge=False):
 	for pname, fn in pieces:
 		clear()
 		objs = [to_object(n, m, loc, slot, ang) for n, m, loc, slot, ang in fn()]
+		if cut:
+			cut(pname, objs)
 		info = {}
 		for ob in objs:
 			mm = [ob.matrix_world @ v.co for v in ob.data.vertices]

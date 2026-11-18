@@ -19,6 +19,12 @@ local PondStages = require(script.Parent.PondStages)
 
 local Architecture = {}
 
+local GLASS = Config.LibraryKit.WindowGlass
+local GLAZED: { [string]: boolean } = GLASS.Windows :: any
+local function rgb(c: { number }): Color3
+	return Color3.fromRGB(c[1], c[2], c[3])
+end
+
 function Architecture.new(m: Instance, frame: CFrame, skins: { [string]: Enum.Material }?, seeThrough: number?)
 	local b = {}
 
@@ -29,6 +35,121 @@ function Architecture.new(m: Instance, frame: CFrame, skins: { [string]: Enum.Ma
 	local ghost: { [string]: boolean }? = nil
 	function b.ghost(names: { [string]: boolean }?)
 		ghost = names
+	end
+
+	-- THE OWNER'S WINDOWS SEEN THROUGH (his notes, 2026-11-19: "có thể nhìn xuyên qua các ô kính ... từ bên ngoài hay
+	-- bên trong"): each one's pane is an opening with clear glass in it, through the model's wall behind it (cut in
+	-- Blender by the attributes left on the glass: tools/map/window_openings.luau, tools/blender/landmark_bodies.py).
+	-- `b.finish()`, once the landmark is built, cuts every thin wall of parts behind a window (the ghosts, the game's own)
+	-- round its opening; a window on the face of a deep mass of parts (a dormer's, a turret's) keeps a dark glass.
+	type Hole = { face: CFrame, x: number, y: number, hx: number, hy: number, glass: BasePart }
+	local holes: { Hole } = {}
+	local ghosts: { [BasePart]: boolean } = {}
+	local REACH = 2.5 -- (how deep behind a window a wall may end and still be its wall)
+
+	-- where the part `g` starts and ends behind the window `h`, if it lies square across its opening, and whether it
+	-- covers the opening's middle
+	local function across(g: BasePart, h: Hole): (number?, number?, boolean)
+		local rel = h.face:ToObjectSpace(g.CFrame)
+		local s = g.Size / 2
+		local function reach(axis: Vector3): number
+			return math.abs(rel.XVector:Dot(axis)) * s.X
+				+ math.abs(rel.YVector:Dot(axis)) * s.Y
+				+ math.abs(rel.ZVector:Dot(axis)) * s.Z
+		end
+		local ex, ey, ez = reach(Vector3.xAxis), reach(Vector3.yAxis), reach(Vector3.zAxis)
+		local square = math.max(math.abs(rel.XVector.Z), math.abs(rel.YVector.Z), math.abs(rel.ZVector.Z)) > 0.99
+		local p = rel.Position
+		if
+			square
+			and p.Z - ez > -0.15
+			and math.abs(p.X - h.x) < ex + h.hx - 0.05
+			and math.abs(p.Y - h.y) < ey + h.hy - 0.05
+		then
+			return p.Z - ez, p.Z + ez, math.abs(p.X - h.x) < ex and math.abs(p.Y - h.y) < ey
+		end
+		return nil, nil, false
+	end
+
+	-- the wall `g` cut round the opening of `h`: the boxes left and right of it, under and over it, which it returns (a
+	-- ghost wedge, a gable's, is only made unseen: it keeps its collision)
+	local function cut(g: BasePart, h: Hole): { BasePart }
+		local left: { BasePart } = {}
+		local block = g:IsA("Part") and (g :: Part).Shape == Enum.PartType.Block
+		if not block then
+			g.Transparency = 1
+			return left
+		end
+		local rel = h.face:ToObjectSpace(g.CFrame)
+		local s = g.Size / 2
+		local function reach(axis: Vector3): number
+			return math.abs(rel.XVector:Dot(axis)) * s.X
+				+ math.abs(rel.YVector:Dot(axis)) * s.Y
+				+ math.abs(rel.ZVector:Dot(axis)) * s.Z
+		end
+		local p = rel.Position
+		local x0, x1, y0, y1 =
+			p.X - reach(Vector3.xAxis),
+			p.X + reach(Vector3.xAxis),
+			p.Y - reach(Vector3.yAxis),
+			p.Y + reach(Vector3.yAxis)
+		local ez = reach(Vector3.zAxis)
+		local hx0, hx1 = math.max(h.x - h.hx, x0), math.min(h.x + h.hx, x1)
+		local hy0, hy1 = math.max(h.y - h.hy, y0), math.min(h.y + h.hy, y1)
+		for _, r in { { x0, hx0, y0, y1 }, { hx1, x1, y0, y1 }, { hx0, hx1, y0, hy0 }, { hx0, hx1, hy1, y1 } } do
+			if r[2] - r[1] > 0.05 and r[4] - r[3] > 0.05 then
+				local q = g:Clone()
+				q.Size = Vector3.new(r[2] - r[1], r[4] - r[3], ez * 2)
+				q.CFrame = h.face * CFrame.new((r[1] + r[2]) / 2, (r[3] + r[4]) / 2, p.Z)
+				q.Parent = g.Parent
+				ghosts[q] = true
+				table.insert(left, q)
+			end
+		end
+		g:Destroy()
+		return left
+	end
+
+	-- every window opened, once the whole landmark stands (its walls come before and after its windows): the ghost walls
+	-- behind it cut round it and its glass clear, unless it sits on the face of a part the game built (it stays dark)
+	function b.finish()
+		local parts: { BasePart } = {}
+		for _, d in m:GetDescendants() do
+			if d:IsA("BasePart") and not d:IsA("MeshPart") then
+				table.insert(parts, d)
+			end
+		end
+		for _, h in holes do
+			local behind, shut = {}, false
+			for _, p in parts do
+				local near, far, whole = across(p, h)
+				-- (a wall the window is on: thin, a ghost or the game's own block or a ghost wedge; anything else that
+				-- shows over the opening's middle, a dormer's or a turret's whole mass, shuts it; one that only reaches
+				-- its edge, a loft's floor, a crate, is seen through the glass as it is: the Granary's era-5 wing)
+				if near and far and near < 0.6 and p.Parent then
+					local block = p:IsA("Part") and (p :: Part).Shape == Enum.PartType.Block
+					if far < REACH and (block or ghosts[p]) then
+						table.insert(behind, p)
+					elseif not ghosts[p] and p.Transparency < 0.3 and whole then
+						shut = true
+					end
+				end
+			end
+			local g = h.glass
+			local look = if shut then GLASS.Blind else GLASS.Clear
+			g.Color = rgb(look.Colour)
+			g.Transparency = look.Transparency
+			g.Reflectance = look.Reflectance
+			if not shut then
+				g:SetAttribute("Open", true)
+				for _, p in behind do
+					for _, q in cut(p, h) do
+						table.insert(parts, q)
+					end
+				end
+			end
+		end
+		holes = {}
 	end
 
 	local function make(
@@ -68,6 +189,9 @@ function Architecture.new(m: Instance, frame: CFrame, skins: { [string]: Enum.Ma
 			p.Size =
 				Vector3.new(math.max(size.X - 0.12, 0.05), math.max(size.Y - 0.12, 0.05), math.max(size.Z - 0.12, 0.05))
 			p.CastShadow = false
+			p.Parent = m
+			ghosts[p] = true
+			return p
 		end
 		p.Parent = m
 		return p
@@ -307,6 +431,25 @@ function Architecture.new(m: Instance, frame: CFrame, skins: { [string]: Enum.Ma
 		p.CanTouch = false
 		p.CanQuery = false
 		p.Parent = m
+		-- (the owner's windows: their glass, a prop of its own beside them in the kit, lies in the opening, made clear by
+		-- `b.finish()`: see THE OWNER'S WINDOWS SEEN THROUGH)
+		local glazed = if GLAZED[src.Name] and src.Parent then src.Parent:FindFirstChild(src.Name .. "_Glass") else nil
+		if glazed and glazed:IsA("Model") then
+			local g = b.mesh(glazed, cf, scale, rgb(GLASS.Blind.Colour), Enum.Material.Glass)
+			if g then
+				g.Transparency = GLASS.Blind.Transparency
+				g.Reflectance = GLASS.Blind.Reflectance
+				g.CastShadow = false
+				g:SetAttribute("Window", src.Name)
+				g:SetAttribute("Place", frame:ToObjectSpace(cf))
+				g:SetAttribute("Scale", scale)
+				local at = cf:PointToObjectSpace(g.Position)
+				table.insert(
+					holes,
+					{ face = cf, x = at.X, y = at.Y, hx = g.Size.X / 2 + 0.05, hy = g.Size.Y / 2 + 0.05, glass = g }
+				)
+			end
+		end
 		return p
 	end
 

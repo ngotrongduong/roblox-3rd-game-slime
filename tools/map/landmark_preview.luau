@@ -32,21 +32,24 @@ end
 module(ReplicatedStorage.Shared, "ConfigMeshyKitPreview", ConfigMeshyKit)
 local config = Config:gsub("script%.Parent%.ConfigMeshyKit", "script.Parent.ConfigMeshyKitPreview" .. stamp)
 local props = (require :: any)(module(ReplicatedStorage.Shared, "ConfigPreview", config)).LibraryKit.Props
-_G.GranaryPreviewKit = {
-	find = function(piece: string): Model?
-		local src = kit and kit:FindFirstChild(piece)
-		local p = props[piece]
-		if not (src and p) then
-			return nil
-		end
-		local part = src:FindFirstChildWhichIsA("BasePart")
-		part.Size = Vector3.new(table.unpack(p[1].size))
-		-- (an uploaded mesh came in half a turn round, as server/LibraryKit turns it back; a preview script's did not)
-		local uploaded = part:IsA("MeshPart") and part.MeshId ~= ""
-		part.CFrame = CFrame.new(table.unpack(p[1].at)) * CFrame.Angles(0, if uploaded then math.pi else 0, 0)
-		return src
-	end,
-}
+local function find(piece: string): Model?
+	local src = kit and kit:FindFirstChild(piece)
+	local p = props[piece]
+	if not (src and p) then
+		return nil
+	end
+	local part = src:FindFirstChildWhichIsA("BasePart")
+	part.Size = Vector3.new(table.unpack(p[1].size))
+	-- (an uploaded mesh came in half a turn round, as server/LibraryKit turns it back; a preview script's did not)
+	local uploaded = part:IsA("MeshPart") and part.MeshId ~= ""
+	part.CFrame = CFrame.new(table.unpack(p[1].at)) * CFrame.Angles(0, if uploaded then math.pi else 0, 0)
+	-- (the owner's windows: Architecture lays their glass, the prop beside them, in the opening)
+	if props[piece .. "_Glass"] then
+		find(piece .. "_Glass")
+	end
+	return src
+end
+_G.GranaryPreviewKit = { find = find }
 module(server, "ArchitecturePreview", Architecture)
 -- (the yards' fences and gates, when `YardKit=src/server/YardKit.luau` is passed: the same kit)
 if YardKit then

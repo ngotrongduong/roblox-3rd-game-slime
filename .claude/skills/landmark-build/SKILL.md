@@ -163,10 +163,23 @@ worked example of one builder for several eras (`granary(era)`, `SHELL_LATER`, `
   fixture stay the kit's and the module's, switched on by level as before.
 - **The part shell stays as the collider** (`b.ghost(names)` in `Architecture`): a named part that is not solid is
   not made; a solid one stays opaque, 0.12 smaller, no shadow, hidden inside the model. Players stand, are stopped
-  and walk in exactly as before, and the camera still stops at the walls. So the model's walls are NOT cut for
-  windows or a back door (the old wall would show through): panes lie on both faces, a shut door lies on the wall;
-  only the great door is a real opening. Ghost is switched off round the parts that reuse the shell's helpers but
-  must show (dormers, the store inside, a part-built wing).
+  and walk in exactly as before, and the camera still stops at the walls. A shut door lies on the wall; the great
+  door is a real opening. Ghost is switched off round the parts that reuse the shell's helpers but must show
+  (dormers, the store inside, a part-built wing).
+- **The owner's windows are seen through** (his notes, 2026-11-19: "từ bên ngoài hay bên trong đều có thể nhìn xuyên
+  qua"). A house that wears `Window_Log`/`_Green`/`_StoneArch`/`_Iron`/`_Marble` gets clear glass in each and its
+  walls opened behind them, in this order once its body is built: (1) the preview of the house
+  (`real_kit_preview.luau`, then `landmark_preview.luau`) at each era's FIRST level that has all its windows (the
+  Granary's era 5: 41), then `tools/map/window_openings.luau` writes `art/models/windows/openings.json` (the windows
+  `b.finish()` opened, where they are, their scale); (2) `landmark_bodies.py` rebuilds the bodies: `window_cut.py`
+  pushes each pane's outline from 0.3 in front of the glass through the wall, and its `STILL SHUT` line names a
+  window something still covers (a roof crossing a gable window is a clash of the design, not of the cut); (3) take
+  the re-cut bodies out of `village_ids.json`, upload, and count open against dark glass per era in Play: the counts
+  must equal `openings.json`'s. `b.finish()` (the last line of the module's `raise`) cuts thin walls of parts round
+  each opening and leaves a window dark only on a mass that covers its middle (a dormer's, a turret's); a loft floor
+  or a crate that reaches the edge of an opening is seen through the glass. New windows' frames go through
+  `tools/blender/window_glass.py` first (the opened frame, the `<name>_Glass` piece, `meshy/panes.json`); a frame
+  uploaded again is copied into its `Window_*` row by hand (the upload script's regex does not reach those rows).
 - **The great door stands open** at every era, leaves swung about 100 degrees against the wall outside, and the
   floor inside is clear enough to walk in. Prove it in Play: `Humanoid:MoveTo` from 26 studs out to 14 inside, then
   at a side wall from inside and from outside; print the positions in the area's frame.

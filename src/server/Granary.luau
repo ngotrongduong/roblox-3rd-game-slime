@@ -2220,6 +2220,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			b.ball("Beacon", 0.4, b.at(p.X, p.Y + 0.1, p.Z), L.goo or L.glass, M.Neon)
 		end
 	end
+	b.finish() -- (the owner's windows opened through the walls behind them)
 end
 
 -- The Granary at its drawn size, then grown (Config.Village.HouseScale).
