@@ -419,6 +419,14 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     view alone puts it. In Play, `require` from the MCP gets a fresh module copy (PlayerData says "not ready"): set a
     level with a short Script in ServerScriptService that updates the farm and fires `AreaLevelChanged`; and a walk
     test's frame comes from two parts of known module place (the scale falls out of their distance).
+21. **Tight joints, a rivet on each (the owner's standing rule, 2026-11-19)**: braces, beams, posts and rafters
+    meet tight, nothing pokes past a joint or out of a roof, and a rivet sits on every joint ("tại những điểm giao
+    nhau thường có 1 cái đinh tán ... tăng sự hoàn thiện"). Square `G.bar`/`lbox` ends crossing at an angle leave
+    notches and overhangs: draw timbers in a face with `member(m, p, q, w, n0, n1, cuts)` (`cut_u` plumb, `cut_v`
+    level, `cut_line` a rafter's underside), rafters mitred at the apex (`cut_u(0, s)`), posts cut to the rafters'
+    undersides, braces cut into their corners; in module axes `mbar_cut`. Where tiles stop short of a joint, grow the
+    timber up to them (`plate`). Then LOOK at close-ups of every joint in the sides preview (about 50 studs off,
+    straight on) before calling a body done: a coincident pair of rivets shows as one bitten head.
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.

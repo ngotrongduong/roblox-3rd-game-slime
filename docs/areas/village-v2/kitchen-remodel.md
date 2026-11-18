@@ -97,3 +97,13 @@ hall (z 11.6); stopped by the front wall at x +-12 (z -5.4), the tower's foot (z
 Seen: the four sides in the Edit preview beside the sheet (`review/kitchen-era3-sides.jpg`); level 30 in a play test
 in daylight from the front and the back (`review/kitchen-era3-play.jpg`), no error in the console. Not seen: levels 21
 to 29 one by one (the blind recess, the terrace's first level), a phone.
+
+Joints (the owner, 2026-11-19: "chú ý đến những chi tiết như điểm giao nhau giữa các thanh giằng, xà cột ... chưa giao
+khít với nhau hoặc thừa"; "tại những điểm giao nhau thường có 1 cái đinh tán"): every gable timber is a `member` cut on
+the face it meets. The barge rafters are mitred at the apex and end on the corner post, their end grown up to the
+catslide's underside where the last nave tiles stop short; the corner post is one piece up to the catslide's
+underside run on inwards (two halves left a notch of plaster); posts are cut to the rafters' undersides, braces into
+their corners; the catslide rafters seat on the jetty beam's end. The dormers' rafters are mitred and cut plumb at the
+tiles' edge, their posts, collar and king post cut to the rafters. An iron rivet sits on every joint, brass ones on
+the turret's frame and its struts' feet; one rivet where a post's top and a rail's crossing coincide. Before and after
+in the preview (`review/kitchen-era3-joints.jpg`) and in Play at level 30 (`review/kitchen-era3-joints-play.jpg`).

@@ -814,6 +814,14 @@ the frame too thin, proportions off, the silo bare, the thatch rolled, his windo
   at the Kitchen); two parts of known drawn place (the back door box, the chimney's foot) give both the frame and the
   scale. The yard gate's `GateStop` boxes leave a 2-unit opening at x 0 and the stove stands behind it: walk in at
   the middle, then round the stove.
+- **Tight joints (the owner's note, the same day)**: he sent three close-ups of the gable: posts running past the
+  rafters, braces stopping short, square ends overhanging; and asked for a rivet on every joint. `member` (a strip
+  in a face clipped by lines) fixes the ends; the first close-up after it still showed two things a full-house
+  shot hides: a corner post split in halves cut to two different roof lines left a notch of plaster, and the nave's
+  last tiles stop short of the wall line so a gap showed over the barge's end (grown up with `plate`). Two rivets on
+  the same spot (a post's top rivet and a rail's crossing rivet) read as one bitten head. The dormers' rafters were
+  square `G.bar`s meeting at the apex (a notch on top) with square tails poking out under the eave: mitred and cut
+  plumb now. Look at each joint at about 50 studs straight on in the sides preview, the four sides in turn.
 
 **The owner's fences and gates round the yards (2026-11-18, `src/server/YardKit.luau`)**:
 - **Where a section's posts stand**: a fence GLB with the half turn has its +x end at the section's START in the

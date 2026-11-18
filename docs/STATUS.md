@@ -1,5 +1,17 @@
 # Status
 
+## 2026-11-19 — tight timber joints and rivets (the owner's note), the Kitchen's era 3 first
+
+- **The owner's rule** ("điểm giao nhau giữa các thanh giằng, xà cột ... chưa giao khít với nhau hoặc thừa"; "tại những
+  điểm giao nhau thường có 1 cái đinh tán"; "kiểm tra cả ở những nhà đã dựng lúc trước nữa"): every brace, beam, post
+  and rafter meets tight, nothing runs past a joint, a rivet on every joint; earlier houses checked too.
+- **Done, the Kitchen's era 3**: `member`/`plate` and the cut helpers in `landmark_bodies.py` (a timber's end cut on
+  the face it meets), the gables, dormers and turret redone that way with rivets (`kitchen-remodel.md`, "Era 3",
+  Joints). Seen: before and after in the Edit preview (`review/kitchen-era3-joints.jpg`), level 30 in Play from the
+  front and the back (`review/kitchen-era3-joints-play.jpg`). CHECK OK, TYPES OK.
+- **Next**: the same check on the earlier bodies (the Kitchen's eras 1 and 2, the Granary's eras 1 to 5), then the
+  Kitchen's eras 4 and 5 with tight joints from the start.
+
 ## 2026-11-19 — the Kitchen's era 3 remodelled from its four-side sheet
 
 - **Done, era 3** (`docs/areas/village-v2/kitchen-remodel.md`, "Era 3"): a Blender body of its own (`kitchen3`: the
