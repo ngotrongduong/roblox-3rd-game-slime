@@ -660,6 +660,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			{ "Chimney", L.chimney },
 			{ "Cap", L.cap },
 			{ "Gold", L.gold, bigGold },
+			{ "Iron", IRON }, -- (the rivets on the timbers' joints, dark as the Granary's: era 1 so far)
 		}
 		for _, slot in slots do
 			piece(body .. "_" .. slot[1], b.at(0, 0, 0), 1, 1, 1, slot[2], slot[3])
@@ -669,12 +670,12 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			-- (3) the chimney's upper stack and capstone
 			if f < 2 then
 				piece("KitchenTruss1_Beam", b.at(0, 0, 0), 1, 1, 1, L.beam)
-				piece("KitchenTruss1_Cap", b.at(0, 0, 0), 1, 1, 1, L.cap) -- (the rivets on its joints)
+				piece("KitchenTruss1_Iron", b.at(0, 0, 0), 1, 1, 1, IRON) -- (the rivets on its joints)
 			else
 				piece("KitchenGable1_Wall", b.at(0, 0, 0), 1, 1, 1, L.wall)
 				piece("KitchenGable1_Lower", b.at(0, 0, 0), 1, 1, 1, L.lower)
 				piece("KitchenGable1_Beam", b.at(0, 0, 0), 1, 1, 1, L.beam)
-				piece("KitchenGable1_Cap", b.at(0, 0, 0), 1, 1, 1, L.cap)
+				piece("KitchenGable1_Iron", b.at(0, 0, 0), 1, 1, 1, IRON)
 			end
 			if f >= 3 then
 				piece("KitchenStack1_Chimney", b.at(0, 0, 0), 1, 1, 1, L.chimney)

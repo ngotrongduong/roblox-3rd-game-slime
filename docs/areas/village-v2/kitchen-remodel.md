@@ -50,6 +50,19 @@ their undersides, the struts from its sides up to them. A rivet on every joint (
 new `KitchenTruss1_Cap` and `KitchenGable1_Cap` carry the gables' rivets). Seen in Play at level 1 (the open truss)
 and 10, front, inside and back (`review/kitchen-era1-joints-play.jpg`). The lean-to's frame was not part of this pass.
 
+Rivets to the Garden's standard (the owner's era-1 round, 2026-11-19: "làm một lượt các nhà khác ở cùng cấp 1 trước để
+chúng ta có một hệ thống nhất về kiểu dáng và quy cách"; landmark-build item 24). The rivet audit found 61 heads on the
+front (nine spots doubled), pink (the chimney cap's `Cap`, 140 124 120) and 0.13 to 0.25 in the game. Now: only the
+gables and the trusses carry them, in a new `Iron` slot (60 60 66, Metal) at 0.215 (0.31 in the game, the Garden's and
+the Granary's small head), on the running timber's middle line: the closed gable's four (each queen post on the tie,
+each queen post's head where its middle line crosses the rafter's), the open truss's seven (the king post on the tie,
+the collar across it, the collar's ends and the struts' heads on the rafters, ONE for both struts' feet), each inner
+truss's four a face (the king post on the tie, the struts' feet, the struts' heads). None under the tie beams: the
+lintel's studs, the posts, rails, braces and sills lost theirs, and the sills' iron plates went. The back door's straps
+and ring moved to `Iron`. `KitchenBody1`, `KitchenTruss1`, `KitchenGable1` rebuilt and re-uploaded
+(`KitchenBody1_Cap` is gone). Seen in Play at levels 1 and 10, daylight (`review/kitchen-era1-rivets-*-play.jpg`); no
+Kitchen errors. Not seen: a phone; the back and inside from the floor.
+
 ## Era 2 (level 20)
 
 The cottage: the hall widened to 28.6 by 33 (`back` 28), walls to 17.2 under a red tile roof (pitch 0.9, ridge 32.3).

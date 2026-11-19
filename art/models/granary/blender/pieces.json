@@ -1783,27 +1783,27 @@
     ],
     "signed_volume": 2562.209
    },
-   "KitchenBody1_Cap": {
+   "KitchenBody1_Iron": {
     "size_studs_xyz": [
-     29.772,
-     29.536,
-     28.722
+     14.599,
+     24.688,
+     19.549
     ],
     "centre_studs_xyz": [
      0.0,
-     14.968,
-     8.65
+     14.464,
+     13.263
     ],
-    "triangles": 2876,
+    "triangles": 608,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 0.814
+    "signed_volume": 0.401
    }
   },
-  "triangles": 30658
+  "triangles": 28390
  },
  "KitchenBody2": {
   "objects": {
@@ -2454,27 +2454,27 @@
     ],
     "signed_volume": 17.52
    },
-   "KitchenTruss1_Cap": {
+   "KitchenTruss1_Iron": {
     "size_studs_xyz": [
-     13.536,
-     5.523,
-     0.186
+     16.959,
+     6.909,
+     0.397
     ],
     "centre_studs_xyz": [
-     -0.016,
-     22.3,
-     -5.393
+     -0.021,
+     21.65,
+     -5.539
     ],
-    "triangles": 160,
+    "triangles": 140,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 0.039
+    "signed_volume": 0.078
    }
   },
-  "triangles": 212
+  "triangles": 192
  },
  "KitchenGable1": {
   "objects": {
@@ -2535,27 +2535,27 @@
     ],
     "signed_volume": 15.583
    },
-   "KitchenGable1_Cap": {
+   "KitchenGable1_Iron": {
     "size_studs_xyz": [
-     6.908,
-     7.097,
-     0.136
+     6.989,
+     8.613,
+     0.247
     ],
     "centre_studs_xyz": [
-     -0.016,
-     23.087,
-     -5.518
+     -0.021,
+     22.502,
+     -5.613
     ],
-    "triangles": 100,
+    "triangles": 80,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 0.028
+    "signed_volume": 0.045
    }
   },
-  "triangles": 644
+  "triangles": 624
  },
  "KitchenStack1": {
   "objects": {

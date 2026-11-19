@@ -17,9 +17,12 @@
   the Training Hall and the Dock have no rivets.
 - **Seen in Play** at levels 1 and 10, front and back, daylight (`review/garden-era1-rivets-*-play.jpg`); no Garden
   errors. Not seen: a phone; the sides from the yard.
-- **Next (the owner's order, 2026-11-19)**: era 1 of the Kitchen, the Breeding House, the Training Hall and the Dock
-  to one standard with the Granary and the Garden (corners, rivets, joints, windows: item 24 and the audit), then era
-  2 of all six. `landmark_bodies.py` holds an unwired era-2 Garden builder (still gold rivets) for that round.
+- **Done, the Kitchen's era 1 to the same standard** (`kitchen-remodel.md`, "Rivets to the Garden's standard"): rivets
+  only in the gables and trusses, iron, 0.31 in the game, none under the tie beams; `KitchenBody1`, `KitchenTruss1`,
+  `KitchenGable1` re-uploaded; seen in Play at 1 and 10 (`review/kitchen-era1-rivets-*-play.jpg`).
+- **Next (the owner's order, 2026-11-19)**: era 1 of the Breeding House, the Training Hall and the Dock to one
+  standard with the Granary, the Garden and the Kitchen (corners, rivets, joints, windows: item 24 and the audit), then
+  era 2 of all six. `landmark_bodies.py` holds an unwired era-2 Garden builder (still gold rivets) for that round.
 
 ## 2026-11-19 — the Garden's era 1 remodelled from its four-side sheet
 
