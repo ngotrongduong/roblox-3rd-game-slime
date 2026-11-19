@@ -14,7 +14,11 @@
   the two small upper windows went; a square window in the middle bay; every timber of the front's timbered storey cut
   to what it meets with a rivet (`granary-remodel.md`, "Era 3"). `GranaryBody3` rebuilt and re-uploaded, 22 open, 2
   dark. Seen in Play at level 30 (`review/granary-era3-front-*.jpg`).
-- **Next**: the joint audit with item 22 on the Granary's eras 1 to 5 (era 3's front done), then the Kitchen's eras 4
+- **Done, the Granary's era-1 joints (item 22)**: its members already met tight; the missing rivets added (queen and
+  king posts' heads and feet, the vent's sill, the arch's feet and crown, the back door's head, the sill rails at the
+  corner posts, the lean-to's beam, rails and braces, the clock tower's string course and top beam). Only
+  `GranaryBody1_Iron` changed and was re-uploaded. Seen in Play at 10 (`review/granary-era1-joints-*.jpg`).
+- **Next**: the joint audit with item 22 on the Granary's eras 2, 3 (back and sides), 4 and 5, then the Kitchen's eras 4
   and 5, then the Garden, Breeding House, Training Hall and Dock, then the emblems.
 
 ## 2026-11-19 — the Kitchen's era 3: beams, diagonals, square and round windows (the owner's notes)

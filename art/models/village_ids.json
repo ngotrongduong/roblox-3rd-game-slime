@@ -1500,18 +1500,6 @@
 			"Window_Green": 71594518990669
 		}
 	},
-	"GranaryBody1": {
-		"model": 137696159061036,
-		"texture": 0,
-		"pieces": {
-			"GranaryBody1_Iron": 135342054206421,
-			"GranaryBody1_Planks": 126955844369428,
-			"GranaryBody1_Plaster": 128436232758792,
-			"GranaryBody1_Stone": 96844837701596,
-			"GranaryBody1_Thatch": 138781564603132,
-			"GranaryBody1_Timber": 84841212527382
-		}
-	},
 	"GranaryBody2": {
 		"model": 127343688969295,
 		"texture": 0,
@@ -1690,6 +1678,18 @@
 			"GranaryBody3_Stone": 102137715770670,
 			"GranaryBody3_Surround": 102495379352700,
 			"GranaryBody3_Wall": 99361020832488
+		}
+	},
+	"GranaryBody1": {
+		"model": 139051174173429,
+		"texture": 0,
+		"pieces": {
+			"GranaryBody1_Iron": 117510286801231,
+			"GranaryBody1_Planks": 126955844369428,
+			"GranaryBody1_Plaster": 128436232758792,
+			"GranaryBody1_Stone": 96844837701596,
+			"GranaryBody1_Thatch": 138781564603132,
+			"GranaryBody1_Timber": 84841212527382
 		}
 	}
 }

@@ -249,8 +249,11 @@ def granary1():
 	def rail(t, u0, u1, v0, v1):
 		lbox(t["Timber"], u0, u1, v0, v1, P0, P1 - 0.04, 0.07)
 
-	def rivet(t, u, v, r=0.17):
-		G.stud(t["Iron"], (u, P1 - 0.02, v), (0, 1, 0), r)
+	def rivet(t, u, v, r=0.17, n=P1 - 0.02):
+		# a rivet head on a joint (the owner's rule, 2026-11-19: one at every joint), its foot just in the face at n
+		G.stud(t["Iron"], (u, n, v), (0, 1, 0), r)
+
+	RAIL = P1 - 0.06  # (a rivet's depth on a sill rail, whose face is P1 - 0.04)
 
 	# the core of the foot under the floor
 	mbox(stone, -hw - 0.2, hw + 0.2, 0, BASE - 0.02, -0.2, d + 0.2)
@@ -284,6 +287,7 @@ def granary1():
 			post(t, s * 4.6, tie[1], raf_y(4.6), 0.9)
 			for u in (4.6, 8.1):
 				rivet(t, s * u, (tie[0] + tie[1]) / 2)
+			rivet(t, s * 4.6, raf_y(4.6))  # (the queen post's head, on the rafter)
 		vw, v0, v1 = 4.0, tie[1] + 0.2, 11.3
 		lbox(pl, -vw / 2, vw / 2, v0, v1, -0.05, 0.08)
 		for s in (-1, 1):
@@ -300,6 +304,9 @@ def granary1():
 		post(t, 0, v1 + 0.55, raf - 0.1, 0.9)  # the king post to the apex
 		for s in (-1, 1):
 			rivet(t, s * (vw / 2 + 0.3), v1 + 0.27, 0.14)
+			rivet(t, s * (vw / 2 + 0.3), v0 - 0.02, 0.14, P1 + 0.04)  # (the stiles' feet on the sill)
+		rivet(t, 0, v1 + 0.27, 0.14)  # (the king post's foot)
+		rivet(t, 0, raf - 0.05)  # (its head, where the rafters meet)
 
 	# THE FRONT: the great door between heavy posts under a timber arch; the side bays plastered on the stone foot, a
 	# sill rail over it (the lanterns and the planters are the module's)
@@ -315,12 +322,14 @@ def granary1():
 	wall(t["Plaster"], -hw, hw, foot, tie[0], [(-dw / 2, dw / 2, 0, tie[0])])
 	G.prism(t["Plaster"], [(-dw / 2, tie[0])] + arcp(ar) + [(dw / 2, tie[0])], -T, 0)
 	G.prism(t["Timber"], arcp(ar) + arcp(ar + 0.6)[::-1], -0.3, 0.36)
+	rivet(t, 0, crown + 0.3, 0.15, 0.34)  # (the arch's crown under the tie beam)
 	for s in (-1, 1):
 		post(t, s * (dw / 2 + 0.5), 0, tie[0], 1.0)
+		rivet(t, s * (dw / 2 + 0.21), spring + 0.21, 0.15, 0.34)  # (its foot on the post)
 		foot_courses(t, s * (dw / 2 + 1.0), s * (hw + 0.3))
 		rail(t, s * (dw / 2 + 1.0), s * (hw - 0.4), foot, 2.5)
 		for u in (dw / 2 + 1.4, hw - 0.9):
-			rivet(t, s * u, 2.12, 0.14)
+			rivet(t, s * u, 2.12, 0.14, RAIL)
 	gable(t)
 	front.put(out, t)
 
@@ -363,6 +372,8 @@ def granary1():
 			rivet(t, u, (plate[0] + plate[1]) / 2)
 		for u in (-d / 2 + 0.5, d / 2 - 0.5):
 			rivet(t, u, (plate[0] + plate[1]) / 2)
+		for u in (-d / 2 + 0.9, d / 2 - 0.9):
+			rivet(t, u, 2.12, 0.14, RAIL)  # (the sill rail into the corner post)
 		face.put(out, t)
 
 	# THE BACK: a plank door with a Z brace on two stone steps between posts, the gable as the front's (a window each
@@ -377,6 +388,9 @@ def granary1():
 		rail(t, s * (jamb + 0.45), s * (hw - 0.4), foot, 2.5)
 		post(t, s * jamb, BASE, tie[0], 0.9)
 		rivet(t, s * jamb, (tie[0] + tie[1]) / 2)
+		rivet(t, s * jamb, BASE + door_h + 0.3, 0.15, P1 + 0.02)  # (the door's head over the post)
+		for u in (jamb + 0.85, hw - 0.9):
+			rivet(t, s * u, 2.12, 0.14, RAIL)
 	lbox(fr, -jamb - 0.45, jamb + 0.45, BASE + door_h, BASE + door_h + 0.6, P0, P1 + 0.04, 0.06)
 	# (the back door is shut and lies on the wall, which is not cut: the game's own wall stands inside the model's)
 	for k in range(4):
@@ -428,6 +442,15 @@ def granary1():
 	mbox(timber, -tw / 2 - 0.3, tw / 2 + 0.3, string_y - 0.35, string_y + 0.35, zt - tw / 2 - 0.3, zt + tw / 2 + 0.3, 0.07)
 	mbox(timber, -tw / 2 - 0.5, tw / 2 + 0.5, shaft_top, shaft_top + 0.5, zt - tw / 2 - 0.5, zt + tw / 2 + 0.5, 0.1)
 	mbox(timber, -tw / 2 - 0.85, tw / 2 + 0.85, shaft_top + 0.5, shaft_top + 0.8, zt - tw / 2 - 0.85, zt + tw / 2 + 0.85, 0.08)
+	# a rivet where the string course and the top beam cross each corner post, on every face
+	iron = out["Iron"]
+	for y, o in ((string_y, tw / 2 + 0.28), (shaft_top + 0.25, tw / 2 + 0.48)):
+		for k in (-1, 1):
+			a = k * (tw / 2 - 0.25)
+			mrivet(iron, (a, y, zt - o), (0, 0, -1), 0.15)
+			mrivet(iron, (a, y, zt + o), (0, 0, 1), 0.15)
+			mrivet(iron, (o, y, zt + a), (1, 0, 0), 0.15)
+			mrivet(iron, (-o, y, zt + a), (-1, 0, 0), 0.15)
 
 	# THE LEAN-TO along the right wall: straw on a flatter pitch, tucked under the hall's eave, on three posts with knee
 	# braces both ways and a fence of two rails along its open side (the module's era-1 lean-to: z 4.4 to 18.2, 7.6 out,
@@ -445,8 +468,14 @@ def granary1():
 	for z in (z0 + 0.3, zc, z1 - 0.3):
 		mbox(stone, px - 0.55, px + 0.55, FLOOR - 0.4, FLOOR + 0.3, z - 0.55, z + 0.55, 0.08)
 		mbox(timber, px - 0.35, px + 0.35, FLOOR + 0.3, beam_y - 0.3, z - 0.35, z + 0.35, 0.07)
+		# rivets on the open side: the beam on the post, the fence's rails through it (the upper one where the braces'
+		# feet meet the post too), each brace's head
+		mrivet(iron, (px - 0.28, beam_y, z), (-1, 0, 0))
+		for y in (FLOOR + 0.8, FLOOR + 1.6):
+			mrivet(iron, (px - 0.33, y, z), (-1, 0, 0), 0.14)
 		for dz in ((-1.4, 1.4) if z == zc else (1.4,) if z < zc else (-1.4,)):
 			mbar(timber, (px, beam_y - 1.5, z), (px, beam_y - 0.2, z + dz), 0.3, 0.32)
+			mrivet(iron, (px - 0.28, beam_y - 0.1, z + dz * 0.92), (-1, 0, 0), 0.14)
 		mbar(timber, (px - 0.3, beam_y + 0.25, z), (-hw, lean_hi - 1.15, z), 0.35, 0.4)
 
 	return [("GranaryBody1_" + k, out[k], (0, 0, 0), k, 35) for k in SLOTS if out[k].v]

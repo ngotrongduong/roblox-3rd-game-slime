@@ -48,6 +48,15 @@ the rivets 222 216 208. The owner's `Window_Log` wears a toned copy of his pictu
 Seen: the four sides in the Edit preview and the front and the silos in one play test at level 10, daylight.
 Not seen: a phone, the village layout round the deeper footprint, eras 2 to 5 (next, one by one).
 
+The joint audit (SKILL item 22, 2026-11-19): every member already ran to what it meets (the tie beam and the wall
+plates flush with the corner posts' faces, the queen and king posts into the rafters, the arch's ends on the door
+posts), so only rivets were missing: the queen posts' heads on the rafters, the king post's foot and head, the vent's
+sill under its stiles, the arch's feet and crown, the back door's head over its posts, the sill rails at the corner
+posts and either side of the back door, the lean-to's beam on each post, its rails through them and each brace's head,
+and the clock tower's string course and top beam over each corner post on all four faces. A rivet on a sill rail sits
+at its own face (`RAIL`), not the posts'. One rivet where the lean-to's upper rail and the braces' feet meet the post
+(two side by side read as a cluster). Seen in Play at 10 (`review/granary-era1-joints-*.jpg`).
+
 ## Era 2 (level 20)
 
 Scale: the hall's front between its corner posts is 20 studs (274 px, 0.073 stud a pixel); the back view is drawn

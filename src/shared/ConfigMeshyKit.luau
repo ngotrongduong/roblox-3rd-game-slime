@@ -811,7 +811,7 @@ return {
 			{ mesh = 126955844369428, tex = "", size = { 9.619, 10.07, 22.358 }, at = { 0, 6.265, 7.091 } },
 		},
 		GranaryBody1_Iron = {
-			{ mesh = 135342054206421, tex = "", size = { 17.872, 9.745, 22.08 }, at = { 0, 6.831, 7.396 } },
+			{ mesh = 117510286801231, tex = "", size = { 25.178, 19.506, 22.116 }, at = { -3.653, 10.82, 7.414 } },
 		},
 		-- (the hamlet's silo, held by the middle of its foot)
 		GranarySilo1_Stone = { { mesh = 72053765471832, tex = "", size = { 6.054, 1.7, 6.054 }, at = { 0, 0.875, 0 } } },
