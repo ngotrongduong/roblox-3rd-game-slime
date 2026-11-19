@@ -41,6 +41,7 @@ local PINK = C(255, 122, 164) -- the heart
 local ROSE = C(214, 72, 120) -- its rim
 local WHITE = C(252, 250, 244)
 local FIRE = C(255, 150, 60)
+local ROPE = C(196, 164, 110) -- (the hamlet's window's lashings, the Garden's)
 local EGGS = { C(250, 240, 214), C(176, 214, 240), C(255, 198, 214), C(192, 236, 200) }
 local BLOOMS = { C(255, 120, 150), C(255, 214, 80), C(240, 90, 80) }
 -- the era's planter, from the owner's prop sheet (art/models/village_props/planter)
@@ -103,10 +104,12 @@ type Look = {
 
 local LOOKS: { Look } = {
 	{ -- 1 hamlet
-		hw = 7.2,
+		-- (remodelled on its four-side sheet, 2026-11-19: docs/areas/village-v2/breeding-remodel.md; wallH is the plate's
+		-- top, rise the straw crown's over it)
+		hw = 7,
 		depth = 11, -- (the owner, 2026-11-17: the houses lacked depth; as deep as the pier is long once grown)
-		wallH = 6.6,
-		rise = 5,
+		wallH = 7,
+		rise = 6,
 		-- (measured on the four-side sheet with tools/map/sheet_colours.py, the lit tones: an orange-brown timber, a
 		-- warm pinkish cream plaster, a grey-mauve fieldstone)
 		wall = C(246, 226, 212),
@@ -370,6 +373,19 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 	local function painted(name: string, cf: CFrame, s: number, deep: number?): BasePart?
 		return piece(name, cf, s, s, deep or s, Color3.new(1, 1, 1), M.SmoothPlastic)
 	end
+	-- OUR WINDOWS (tools/blender/window_framed.py; the owner, 2026-11-19, as the Garden's): the hamlet's lashed one at
+	-- `cf`, `s` times its size, its surround in the timber, its lashings in rope
+	local function ours(cf: CFrame, s: number)
+		if piece("Window_Lashed", cf, s, s, s, L.board) then
+			piece("Window_Lashed_Frame", cf, s, s, s, L.beam)
+			piece("Window_Lashed_Trim", cf, s, s, s, ROPE, M.SmoothPlastic)
+		end
+	end
+	-- ... on both faces of a wall `T` thick, where the room behind it is seen
+	local function oursBoth(x: number, y: number, z: number, out: Vector3, s: number)
+		ours(b.face(x, y, z, out), s)
+		ours(b.face(x - out.X * T, y, z - out.Z * T, -out), s)
+	end
 	-- THE ERA'S BLENDER BODY (tools/blender/landmark_bodies.py): the hall and its side rooms as one model, a mesh a
 	-- colour field, in the hall's own coordinates. Under it the shell's parts are ghosts (`shell`): its solid ones
 	-- stay as what a player walks against, the rest is not made. Without the meshes the parts stand as before.
@@ -389,6 +405,7 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		{ "Frame", L.frame },
 		{ "Glass", L.glass, M.Neon },
 		{ "Shutters", L.shutters },
+		{ "Iron", IRON }, -- (the rivets in the gables, dark as the Granary's)
 	}
 	local function worn(model: string)
 		for _, slot in slots do
@@ -1098,7 +1115,48 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 	end
 	shell(true)
 
-	if era <= 2 then
+	if era == 1 then
+		-- A HAY BARN (remodelled on its four-side sheet: docs/areas/village-v2/breeding-remodel.md): the front open
+		-- between two jamb posts under a tie beam, a corner post beside each, half-timbered sides and back. Under the
+		-- model every ghost below stays inside it
+		local sill = FLOOR + 2.3
+		slab("HallFloor", -hw - 0.4, hw + 0.4, FLOOR, FLOOR + 0.2, HZ - 0.8, zb + 0.2, hallFloor)
+		for _, s in { -1, 1 } do
+			slab("SideWall", s * (hw - T), s * hw, FLOOR, sill, HZ + 0.8, zb, L.lower)
+			slab("SideWall", s * (hw - T), s * hw, sill, top, HZ + 0.8, zb, L.wall)
+			b.timber(b.face(s * hw, (FLOOR + top) / 2, (HZ + 0.8 + zb) / 2, V(s, 0, 0)), depth - 0.8, wallH, L.beam)
+			-- (each front corner: ONE corner post on its pad, the jamb post on its own beside it)
+			b.box("PostPad", 1.3, 1.05, 1.3, b.at(s * 6.65, FLOOR + 0.525, HZ + 0.4), L.stone)
+			b.box("Post", 1.1, wallH - 1.05, 1.1, b.at(s * 6.6, FLOOR + 1.05 + (wallH - 1.05) / 2, HZ + 0.4), L.beam)
+			b.box("PostPad", 1.2, 0.8, 1.3, b.at(s * 5.32, FLOOR + 0.4, HZ + 0.4), L.stone)
+			-- (narrower than the model's jamb: its outer top is cut on the rafter)
+			b.box("Post", 0.8, 6.6, 1.1, b.at(s * 5.12, FLOOR + 0.8 + 3.3, HZ + 0.4), L.beam)
+			b.beam("Brace", 0.45, 0.45, V(s * 4.68, FLOOR + 5.36, HZ + 0.2), V(s * 2.4, FLOOR + 7.5, HZ + 0.2), L.board)
+			-- 2 a lantern on each jamb post's face
+			if f >= 2 then
+				lamp(b.face(s * 5.34, FLOOR + 5.2, HZ - 0.2, FRONT), 1, true)
+			end
+		end
+		slab("BackWall", -hw, hw, FLOOR, sill, zb - T, zb, L.lower)
+		slab("BackWall", -hw, hw, sill, top, zb - T, zb, L.wall)
+		b.timber(b.face(0, (FLOOR + top) / 2, zb, BACK), hw * 2, wallH, L.beam)
+		b.box("TieBeam", if bodied then 9 else hw * 2, 0.7, 0.6, b.at(0, FLOOR + 7.875, HZ + 0.2), L.beam)
+		-- the roof: its gable to the front, open as a truss until 2 closes it (under the model only the back gable's
+		-- ghost stays, low enough to keep under the rafters)
+		local open = f < 2
+		frontGable(0, hw, top, HZ, zb, if bodied then 2.6 else rise, 1, L.wall, if open or bodied then -1 else nil)
+		if not bodied and open then
+			b.box("KingPost", 0.5, rise - 0.7, 0.5, b.at(0, top + (rise - 0.7) / 2, HZ + 0.3), L.beam)
+		end
+		-- our windows: two in the right wall, two in the back beside the door
+		oursBoth(-hw, FLOOR + 3.4, zc - 2.3, V(-1, 0, 0), 0.8)
+		oursBoth(-hw, FLOOR + 3.4, zc + 2.6, V(-1, 0, 0), 0.8)
+		for _, s in { -1, 1 } do
+			oursBoth(s * 4.3, FLOOR + 3.4, zb, BACK, 0.8)
+		end
+		heartFace = b.face(0, FLOOR + 9.4, HZ - 0.45, FRONT)
+		interior(hw - T, zb - T, FLOOR + 0.2, top - 1.2)
+	elseif era <= 2 then
 		-- A TIMBER HALL: plank (then plaster) walls framed in timber, its whole front open between two posts, its
 		-- gable to the front
 		local sill = FLOOR + 2.6
@@ -1587,45 +1645,43 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 	if era == 1 then
 		if f >= 3 then
 			-- 3 a thatched hay lean-to on the hall's left side with a lit window (high at the wall, low outside)
-			local x1, x2 = hw, hw + 4.6
+			-- (as the sheet draws it: 6.4 wide, its straw from under the hall's first tier; under the model the block and
+			-- the wedge stay inside its walls and its roof)
+			local x1, x2 = hw, hw + 6.4
 			local xm = (x1 + x2) / 2
-			slab("LeanWall", x1, x2, FLOOR, FLOOR + 3.3, z0, z1, L.lower)
+			slab("LeanWall", x1, x2, FLOOR, FLOOR + 4, z0, z1, L.lower)
 			b.wedge(
 				"LeanWall",
 				z1 - z0,
-				1.7,
+				2.5,
 				x2 - x1,
-				b.at(xm, FLOOR + 4.15, zm) * CFrame.Angles(0, -math.pi / 2, 0),
+				b.at(xm, FLOOR + 5.25, zm) * CFrame.Angles(0, -math.pi / 2, 0),
 				L.wall
 			)
 			local roof = b.beam(
 				"LeanRoof",
 				z1 - z0 + 1.2,
 				0.55,
-				V(x1 + 0.1, FLOOR + 5.5, zm),
-				V(x2 + 0.7, FLOOR + 3.45, zm),
+				V(x1 + 0.1, FLOOR + 7, zm),
+				V(x2 + 0.6, FLOOR + 4.6, zm),
 				L.roof
 			)
 			roof.CastShadow = true
-			b.rod("EaveRoll", 0.42, V(x2 + 0.6, FLOOR + 3.35, z0 - 0.6), V(x2 + 0.6, FLOOR + 3.35, z1 + 0.6), L.roof)
-			b.rod("ThatchCourse", 0.3, V(xm + 0.4, FLOOR + 4.75, z0 - 0.6), V(xm + 0.4, FLOOR + 4.75, z1 + 0.6), STRAW)
+			b.rod("EaveRoll", 0.42, V(x2 + 0.5, FLOOR + 4.35, z0 - 0.6), V(x2 + 0.5, FLOOR + 4.35, z1 + 0.6), L.roof)
 			for _, x in { x1 + 0.3, x2 - 0.3 } do
-				b.trim("LeanPost", 0.5, 3.3, 0.5, b.at(x, FLOOR + 1.65, z0 - 0.05), L.beam)
+				b.trim("LeanPost", 0.5, 4, 0.5, b.at(x, FLOOR + 2, z0 - 0.05), L.beam)
 			end
-			b.window(
-				b.face(xm, FLOOR + 2.1, z0, FRONT),
-				1.4,
-				1.4,
-				L.frame,
-				L.glass,
-				{ shutters = L.shutters, glow = true }
-			)
+			-- our windows: one in its front, two in its side, one in its back
+			ours(b.face(hw + 2, FLOOR + 3, z0, FRONT), 0.8)
+			ours(b.face(x2, FLOOR + 3, HZ + 3.6, V(1, 0, 0)), 0.8)
+			ours(b.face(x2, FLOOR + 3, HZ + 7.4, V(1, 0, 0)), 0.8)
+			ours(b.face(hw + 2, FLOOR + 3, z1, BACK), 0.8)
 			if not painted("HayBales_Stack", b.at(x2 + 1.1, FLOOR, z0 + 1.4), 0.5) then
 				b.box("HayBale", 1.8, 1.1, 1.2, b.at(x2 + 1.1, FLOOR + 0.55, z0 + 1.4), HAY)
 			end
 			if f >= 4 then
 				-- 4 a fieldstone chimney stands up through the lean-to's roof
-				chimney(x2 - 1.4, z1 - 1.5, FLOOR + 10, 1.8, L.stone)
+				chimney(hw + 3.9, zc, FLOOR + 11.8, 3.2, L.stone)
 			end
 		end
 	elseif era == 2 then
@@ -1873,6 +1929,7 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 			b.slime(b.at(x, FLOOR + 2, z), 0.95, L.gold, M.Metal)
 		end
 	end
+	b.finish() -- (our windows opened through the walls behind them)
 end
 
 -- The Breeding House at its drawn size, then its house grown (Config.Village.HouseScale).

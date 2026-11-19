@@ -170,12 +170,19 @@ worked example of one builder for several eras (`granary(era)`, `SHELL_LATER`, `
   qua"). A house that wears `Window_Log`/`_Green`/`_StoneArch`/`_Iron`/`_Marble` gets clear glass in each and its
   walls opened behind them, in this order once its body is built: (1) the preview of the house
   (`real_kit_preview.luau`, then `landmark_preview.luau`) at each era's FIRST level that has all its windows (the
-  Granary's era 5: 41), then `tools/map/window_openings.luau` writes `art/models/windows/openings.json` (the windows
-  `b.finish()` opened, where they are, their scale); (2) `landmark_bodies.py` rebuilds the bodies: `window_cut.py`
+  Granary's era 5: 41), then `tools/map/window_openings.luau` lists the windows `b.finish()` opened (where they are,
+  their scale), keyed by the body's first word and era (`Breeding1` for `BreedingBody1`), and
+  `tools/map/merge_openings.py <result> Breeding1` puts ONLY the remodelled eras into
+  `art/models/windows/openings.json` (the preview returns all five; an era not remodelled yet must not be cut);
+  (2) `landmark_bodies.py` rebuilds the bodies: `window_cut.py`
   pushes each pane's outline from 0.3 in front of the glass through the wall, and its `STILL SHUT` line names a
-  window something still covers (a roof crossing a gable window is a clash of the design, not of the cut); (3) take
+  window something still covers (a roof crossing a gable window is a clash of the design, not of the cut); every
+  window must show as cut in one piece or the other ("8 of 12 ... through 1 objects" in the body, the other 4 in the
+  lean-to); (3) take
   the re-cut bodies out of `village_ids.json`, upload, and count open against dark glass per era in Play: the counts
-  must equal `openings.json`'s. `b.finish()` (the last line of the module's `raise`) cuts thin walls of parts round
+  must equal `openings.json`'s. A preview that counts every window dark ("12 dark") means the module never calls
+  `b.finish()`: the Breeding House had none until 2026-11-19, and the Training Hall and the Dock still have none (add
+  it before their windows). `b.finish()` (the last line of the module's `raise`) cuts thin walls of parts round
   each opening and leaves a window dark only on a mass that covers its middle (a dormer's, a turret's); a loft floor
   or a crate that reaches the edge of an opening is seen through the glass. New windows' frames go through
   `tools/blender/window_glass.py` first (the opened frame, the `<name>_Glass` piece, `meshy/panes.json`); a frame
@@ -501,7 +508,9 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     own pixels); every number goes into a table in `docs/areas/village-v2/<house>-remodel.md` (drawn / before / new);
     then the quarter is laid half over the Blender elevation at the same studs, ground and middle
     (`tools/map/sheet_compare.py`) and the builder fitted until the outlines meet. A tiered thatch is tiers fitted
-    one by one with an exponent (`straw_tier`), each fringe standing proud of the next. Every ghost of the part shell
+    one by one with an exponent (`straw_tier`), each fringe standing proud of the next; a sheet of fat rolls of straw
+    (the Breeding House) takes `bulge` 2 to 2.2, which swells each tier's face and fringe out of its line (at 1 the
+    tiers read as thin slabs beside the drawing). Every ghost of the part shell
     is a SEEN part: keep each inside the new body (no king post or collar ghost under straw, gable ghosts at a low
     rise, a back wall ghost as thin as its door) and walk in to look back at each wall. `window_cut.py` never cuts an
     open truss (its king post stands before the gable's window comes). An add-on's roof (a lean-to) is read against

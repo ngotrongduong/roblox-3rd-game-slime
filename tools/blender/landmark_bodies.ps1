@@ -15,4 +15,4 @@ if ($Audit) {
 	$env:LANDMARK_AUDIT = "1"
 }
 $out = & "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b --factory-startup -P "C:\Roblox 3rd game\tools\blender\landmark_bodies.py" 2>&1
-$out | Where-Object { $_ -match "granary_pieces|ROW|RIVETS|Error|Traceback|line \d+|Exception" } | ForEach-Object { "$_" }
+$out | Where-Object { $_ -match "granary_pieces|ROW|RIVETS|STILL SHUT|window_cut|Error|Traceback|line \d+|Exception" } | ForEach-Object { "$_" }

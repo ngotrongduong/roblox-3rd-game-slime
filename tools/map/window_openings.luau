@@ -3,7 +3,8 @@
 -- by the same openings. Build the previews first (tools/map/real_kit_preview.luau, then tools/map/landmark_preview.luau
 -- for each landmark), then:
 --   node tools/studio_mcp.js run tools/map/window_openings.luau <studio_id> Edit
--- and save what it returns as art/models/windows/openings.json. Per landmark and era ("Granary3"), each opened window: its
+-- and save what it returns to a file, then put only the eras remodelled into art/models/windows/openings.json with
+-- tools/map/merge_openings.py (the others stay as they are). Per landmark and era ("Granary3"), each opened window: its
 -- prop, where it is held in the landmark's frame (CFrame components) and its scale (Blender finds the wall behind it).
 local HttpService = game:GetService("HttpService")
 
@@ -14,7 +15,8 @@ for _, folder in workspace:GetChildren() do
 		for _, m in folder:GetChildren() do
 			local level = tonumber(m.Name:match("^L(%d+)$"))
 			if level then
-				local key = house .. math.ceil(level / 10)
+				-- the body's own first word (window_cut reads "Breeding1" off BreedingBody1, "Training1" off TrainingBody1)
+				local key = house:match("^%u%l+") .. math.ceil(level / 10)
 				local list, blind = {}, 0
 				for _, d in m:GetDescendants() do
 					local window = d:GetAttribute("Window")

@@ -405,14 +405,6 @@
 			"BreedingBody5_Wall": 127339976695914
 		}
 	},
-	"BreedingChimney1": {
-		"model": 120959970420141,
-		"texture": 0,
-		"pieces": {
-			"BreedingChimney1_Frame": 110154066508723,
-			"BreedingChimney1_Stone": 116953671638058
-		}
-	},
 	"BreedingRoof3": {
 		"model": 92323247494526,
 		"texture": 0,
@@ -985,46 +977,6 @@
 			"PropPlanterWood": 72226167645727
 		},
 		"tex": "MeshyPropPlanterWood"
-	},
-	"BreedingBody1": {
-		"model": 127234368411578,
-		"texture": 0,
-		"pieces": {
-			"BreedingBody1_Beam": 102727202715417,
-			"BreedingBody1_Board": 72497886259405,
-			"BreedingBody1_Frame": 136485058367626,
-			"BreedingBody1_Glass": 101370855658546,
-			"BreedingBody1_Lower": 130613333933210,
-			"BreedingBody1_Roof": 133567829286756,
-			"BreedingBody1_Shutters": 105621482028490,
-			"BreedingBody1_Stone": 139002923546090,
-			"BreedingBody1_Wall": 103745687404540
-		}
-	},
-	"BreedingGable1": {
-		"model": 94833904071953,
-		"texture": 0,
-		"pieces": {
-			"BreedingGable1_Beam": 112469256007805,
-			"BreedingGable1_Wall": 71963239787511
-		}
-	},
-	"BreedingLean1": {
-		"model": 122676605780534,
-		"texture": 0,
-		"pieces": {
-			"BreedingLean1_Beam": 121301074544412,
-			"BreedingLean1_Lower": 81134388688008,
-			"BreedingLean1_Roof": 139348704501565,
-			"BreedingLean1_Wall": 140596956852360
-		}
-	},
-	"BreedingTruss1": {
-		"model": 130715545897337,
-		"texture": 0,
-		"pieces": {
-			"BreedingTruss1_Beam": 121570635213073
-		}
 	},
 	"banner_blue_spoon": {
 		"model": 98882964176254,
@@ -1688,6 +1640,56 @@
 		"pieces": {
 			"KitchenTruss1_Beam": 122247239282861,
 			"KitchenTruss1_Iron": 102440044830549
+		}
+	},
+	"BreedingBody1": {
+		"model": 88377956112629,
+		"texture": 0,
+		"pieces": {
+			"BreedingBody1_Beam": 130617066743486,
+			"BreedingBody1_Board": 76220273469406,
+			"BreedingBody1_Gold": 133418570868322,
+			"BreedingBody1_Iron": 75007375942268,
+			"BreedingBody1_Lower": 101000984122394,
+			"BreedingBody1_Roof": 103964736550776,
+			"BreedingBody1_Stone": 79303369162040,
+			"BreedingBody1_Wall": 81936833565920
+		}
+	},
+	"BreedingChimney1": {
+		"model": 117689450513326,
+		"texture": 0,
+		"pieces": {
+			"BreedingChimney1_Iron": 75963941107111,
+			"BreedingChimney1_Stone": 75923586719600
+		}
+	},
+	"BreedingGable1": {
+		"model": 105078869079824,
+		"texture": 0,
+		"pieces": {
+			"BreedingGable1_Beam": 126091883315093,
+			"BreedingGable1_Iron": 89886501196280,
+			"BreedingGable1_Wall": 122745326174084
+		}
+	},
+	"BreedingLean1": {
+		"model": 128932146312366,
+		"texture": 0,
+		"pieces": {
+			"BreedingLean1_Beam": 131534091883620,
+			"BreedingLean1_Lower": 123518816391602,
+			"BreedingLean1_Roof": 107966639454577,
+			"BreedingLean1_Stone": 80451887551591,
+			"BreedingLean1_Wall": 91044571412777
+		}
+	},
+	"BreedingTruss1": {
+		"model": 90191404142565,
+		"texture": 0,
+		"pieces": {
+			"BreedingTruss1_Beam": 124323058830462,
+			"BreedingTruss1_Iron": 126703954210492
 		}
 	}
 }

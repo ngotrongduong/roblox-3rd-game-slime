@@ -20,9 +20,17 @@
 - **Done, the Kitchen's era 1 to the same standard** (`kitchen-remodel.md`, "Rivets to the Garden's standard"): rivets
   only in the gables and trusses, iron, 0.31 in the game, none under the tie beams; `KitchenBody1`, `KitchenTruss1`,
   `KitchenGable1` re-uploaded; seen in Play at 1 and 10 (`review/kitchen-era1-rivets-*-play.jpg`).
-- **Next (the owner's order, 2026-11-19)**: era 1 of the Breeding House, the Training Hall and the Dock to one
-  standard with the Granary, the Garden and the Kitchen (corners, rivets, joints, windows: item 24 and the audit), then
-  era 2 of all six. `landmark_bodies.py` holds an unwired era-2 Garden builder (still gold rivets) for that round.
+- **Done, the Breeding House's era 1** (`breeding-remodel.md`): remodelled from its four-side sheet on a grid (open
+  front between jamb posts, tie, side and back framing, four fat straw tiers to a crown, lean-to and chimney as
+  drawn), rivets to the standard (gables only, iron, audit ok), our `Window_Lashed` in every wall, seen through (12
+  open, `b.finish()` added: the module had none). `BreedingBody1`, `BreedingTruss1`, `BreedingGable1`,
+  `BreedingLean1`, `BreedingChimney1` uploaded; seen in Play at 1 and 10, front and back, walked in
+  (`review/breeding-era1-*-play.jpg`). Not seen: a phone.
+- **Tools**: `tools/map/merge_openings.py` puts only the remodelled eras of a preview into `openings.json`;
+  `window_openings.luau` keys by the body's first word (`Breeding1`); the bodies' build shows `window_cut`'s lines.
+- **Next (the owner's order, 2026-11-19)**: era 1 of the Training Hall and the Dock to one standard with the others
+  (corners, rivets, joints, windows: item 24 and the audit; both modules still lack `b.finish()`), then era 2 of all
+  six. `landmark_bodies.py` holds an unwired era-2 Garden builder (still gold rivets) for that round.
 
 ## 2026-11-19 — the Garden's era 1 remodelled from its four-side sheet
 
