@@ -927,6 +927,21 @@ the frame too thin, proportions off, the silo bare, the thatch rolled, his windo
   frame face; the sill's top is the frame's wood lit by the sun and stays.
 - Studio's play camera: a glass part's LookVector points INTO the house (the kit's half turn), so the outside camera is
   `glass.Position - LookVector * d`.
+- A module with no `b.finish()` opens nothing: the preview counts every window dark ("Breeding1: 0 open, 12 dark",
+  2026-11-19). The Breeding House, the Training Hall and the Dock were written before it; each needs it as the last line
+  of `raise` before its windows are read. `window_openings.luau` keys by the body's first word (`Breeding1`, as
+  `window_cut` reads `BreedingBody1`), and `merge_openings.py` takes only the remodelled era into `openings.json`.
+
+### Timbers by rank (2026-11-19, the Breeding House's era 1; landmark-build item 25)
+
+- Wrong: every timber's face flush at one depth (the era-1 "flush" standard read too far). The owner, on the open
+  truss: "những thanh xà ngang, dọc hay chéo đều có cùng một độ dày giống nhau là sai ... trông nó quá phẳng". Flush is
+  for joints (no gap, no end past), never for faces.
+- Right: `RANK_FACE` in `landmark_bodies.py`, main 1.0 (ties, plates, sills, rafters: proudest and widest), rail 0.8,
+  post 0.62 (posts, studs, king posts; about 0.75 of the main's width), brace 0.32 (braces, struts; about 0.55 wide).
+  The Breeding House's era 1: faces 0.32 / 0.26 / 0.2 / 0.1 out of the wall, studs 0.55 to 0.7 wide, braces 0.34 to
+  0.4, against a tie 0.75 tall and rafters 0.8; a rivet on the face of its own timber (the king post's lower). Seen
+  in Play from three quarters (`review/breeding-era1-ranks-*-play.jpg`): straight on the steps hide.
 
 ### Whole small buildings from Blender (2026-11-17, the garden's tool stores, tools/blender/granary_pieces.py)
 

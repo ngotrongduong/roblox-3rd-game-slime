@@ -548,6 +548,23 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
       một hệ thống nhất về kiểu dáng và quy cách", "sau khi xong era 1 ta chuyển tiếp sang era 2"): era by era across
       every house, not house by house. Era 1 of the Granary, Garden, Kitchen, Breeding House, Training Hall and Dock to
       one standard (corners, rivets, joints, windows), then era 2 of all six, and so on.
+25. **Timbers by rank, never one thickness** (the owner, 2026-11-19, on the Breeding House's open truss: "những thanh
+    xà ngang, dọc hay chéo đều có cùng một độ dày giống nhau là sai, xà ngang thường dày và to nhất, các thanh xà chéo
+    thường nhỏ hơn, các thanh xà dọc cũng thế. nên cho chúng độ dày mỏng khác nhau để tạo độ sâu cho hình ảnh ... trông
+    nó quá phẳng"; then "lưu nó vào bài học nhé để lần sau không mắc phải nữa"). Item 22's "flush" is about tight
+    JOINTS (no gap, no end poking past), never about faces: every timber's face flush at one depth made the frame read
+    as a flat painting. The ranks, `RANK_FACE` in `tools/blender/landmark_bodies.py`, as a share of the main
+    timbers' face out of their wall:
+    - **main** 1.0: tie beams, wall plates, sills, principal rafters. The proudest AND the widest (Breeding era 1: face
+      0.32 out, tie 0.75 tall, rafters 0.8).
+    - **rail** 0.8: mid rails, a door's head.
+    - **post** 0.62: corner and jamb posts, studs, king posts (`B1F`); studs and king posts about 0.75 of the main's
+      width (0.55 to 0.7 against 0.75 to 0.95); a corner post keeps the width a corner needs.
+    - **brace** 0.32: braces, struts, knee braces; about 0.55 of the main's width (0.34 to 0.4).
+    A free-standing truss or gable frame steps on both faces (each member centred on its plane, the main deepest:
+    the Training Hall's 0.95 / 0.8 / 0.7 / 0.5 deep about n -0.125). A rivet sits on the face of the timber it is in
+    (`nail(t, u, v, n)`: a tie's or a rafter's FM, a king post's B1F). Judge it from three quarters in Play, never
+    straight on: from the front the steps hide; at an angle each timber shows its side and its shadow on the next.
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.

@@ -95,7 +95,7 @@ local LOOKS: { Look } = {
 	{ -- 1 hamlet
 		hw = 10,
 		depth = 13.2, -- (the owner, 2026-11-17: the houses lacked depth; as deep as the pier is long once grown)
-		wallH = 6.2,
+		wallH = 6.4, -- (measured on its four-side sheet: docs/areas/village-v2/training-remodel.md)
 		rise = 6,
 		-- (each era's colours measured on its four-side sheet, the lit tone of each surface: orange-brown timber here)
 		wall = C(204, 120, 62),
@@ -367,7 +367,21 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		{ "Frame", L.frame },
 		{ "Glass", L.glass, M.Neon },
 		{ "Shutters", PLANK },
+		{ "Iron", IRON }, -- (the rivets in the gables, dark as the Granary's)
 	}
+	-- OUR WINDOWS (tools/blender/window_framed.py; as the Breeding House's): the hamlet's lashed one at `cf`, `s` times
+	-- its size, its surround in the timber, its lashings in rope
+	local function ours(cf: CFrame, s: number)
+		if piece("Window_Lashed", cf, s, s, s, L.board) then
+			piece("Window_Lashed_Frame", cf, s, s, s, L.beam)
+			piece("Window_Lashed_Trim", cf, s, s, s, ROPE, M.SmoothPlastic)
+		end
+	end
+	-- ... on both faces of a wall `T` thick, where the room behind it is seen
+	local function oursBoth(x: number, y: number, z: number, out: Vector3, s: number)
+		ours(b.face(x, y, z, out), s)
+		ours(b.face(x - out.X * T, y, z - out.Z * T, -out), s)
+	end
 	local function worn(model: string)
 		for _, slot in slots do
 			piece(model .. "_" .. slot[1], b.at(0, 0, 0), 1, 1, 1, slot[2], slot[3])
@@ -1099,7 +1113,56 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		end
 	end
 	shell(true)
-	if era <= 2 then
+	if era == 1 then
+		-- A PLANK BARN (remodelled on its four-side sheet: docs/areas/village-v2/training-remodel.md): the front open
+		-- between two jamb posts under a tie beam, a corner post beside each, plank walls. Under the model every ghost
+		-- below stays inside it
+		slab("HallFloor", -hw - 0.4, hw + 0.4, FLOOR, FLOOR + 0.2, HZ - 0.8, zb + 0.2, hallFloor)
+		for _, s in { -1, 1 } do
+			slab("SideWall", s * (hw - T), s * hw, FLOOR, top, HZ + 0.8, zb, L.wall)
+			b.timber(b.face(s * hw, (FLOOR + top) / 2, (HZ + 0.8 + zb) / 2, V(s, 0, 0)), depth - 0.8, wallH, L.beam)
+			-- (each front corner: ONE corner post on its pad, the jamb post on its own beside it)
+			b.box("PostPad", 1.2, 1, 1.2, b.at(s * 9.6, FLOOR + 0.5, HZ + 0.4), L.stone)
+			b.box("Post", 1.1, wallH - 1, 1.1, b.at(s * 9.6, FLOOR + 1 + (wallH - 1) / 2, HZ + 0.4), L.beam)
+			b.box("PostPad", 1.3, 1, 1.2, b.at(s * 8.25, FLOOR + 0.5, HZ + 0.4), L.stone)
+			-- (narrower than the model's jamb: its outer top is cut on the rafter)
+			b.box("Post", 1, 5.6, 1.1, b.at(s * 8.1, FLOOR + 1 + 2.8, HZ + 0.4), L.beam)
+			b.beam("Brace", 0.4, 0.4, V(s * 7.5, FLOOR + 4.4, HZ + 0.05), V(s * 5.2, FLOOR + 6.8, HZ + 0.05), L.board)
+			-- 2 a lantern on each jamb post's face
+			if f >= 2 then
+				lamp(b.face(s * 8.25, FLOOR + 4.6, HZ - 0.2, FRONT), 1, true)
+			end
+		end
+		slab("BackWall", -hw, hw, FLOOR, top, zb - T, zb, L.wall)
+		b.timber(b.face(0, (FLOOR + top) / 2, zb, BACK), hw * 2, wallH, L.beam)
+		b.box("TieBeam", if bodied then 14 else hw * 2, 0.7, 0.6, b.at(0, FLOOR + 7.2, HZ + 0.2), L.beam)
+		-- the roof: its gable to the front, open as a truss until 2 closes it (under the model only a low back gable's
+		-- ghost stays, under the rafters)
+		local open = f < 2
+		frontGable(
+			0,
+			hw,
+			top,
+			HZ,
+			zb,
+			if bodied then 2.6 else rise,
+			if bodied then 0.5 else 1,
+			L.wall,
+			if open or bodied then -1 else nil
+		)
+		if not bodied and open then
+			b.box("KingPost", 0.5, rise - 0.7, 0.5, b.at(0, top + (rise - 0.7) / 2, HZ + 0.3), L.beam)
+		end
+		-- our windows: two in each side wall, two in the back beside the door
+		for _, s in { -1, 1 } do
+			for _, d in { -1, 1 } do
+				oursBoth(s * hw, FLOOR + 4.15, zc + d * 3.14, V(s, 0, 0), 0.75)
+			end
+			oursBoth(s * 5.3, FLOOR + 3.8, zb, BACK, 0.8)
+		end
+		shieldFace = b.face(0, FLOOR + 10, HZ - 0.45, FRONT)
+		interior(hw - T, zb - T, FLOOR + 0.2, top - 1.2)
+	elseif era <= 2 then
 		-- A TIMBER HALL: plank (then plaster) walls framed in timber, its whole front open between two posts, its
 		-- gable to the front
 		local sill = FLOOR + 2.6
@@ -1455,8 +1518,8 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 	end
 
 	-- THE TOWER at the hall's right end (-x) ---------------------------------------------------------------------
-	local tr = ({ 1.9, 2.3, 2.7, 2.7, 2.8 })[era] -- half its width
-	local tx = -((if era == 5 then hw + 3.2 else hw) + tr + ({ 1.4, 1.2, 0.6, 0.5, 0.3 })[era])
+	local tr = ({ 2.8, 2.3, 2.7, 2.7, 2.8 })[era] -- half its width
+	local tx = -((if era == 5 then hw + 3.2 else hw) + tr + ({ 1.8, 1.2, 0.6, 0.5, 0.3 })[era])
 	local tz = HZ + 3.3
 	local capTop: number? -- the top of its cap, where the banner's mast stands
 	local function towerWindow(y: number, side: boolean)
@@ -1492,49 +1555,39 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 	shell(true)
 	if era == 1 then
 		if f >= 4 then
-			-- 4 a lookout stand: four braced log legs, a railed platform as high as the eaves, a ladder
-			local P = top
-			local reach = if f >= 5 then P + 3.4 else P
-			for i, a in CORNERS do
-				local c = CORNERS[i % 4 + 1]
-				local ax, az, cx, cz = tx + a[1] * tr, tz + a[2] * tr, tx + c[1] * tr, tz + c[2] * tr
-				b.rod("TowerLeg", 0.3, V(ax, FLOOR, az), V(ax, reach, az), L.beam)
-				b.beam("TowerBrace", 0.3, 0.3, V(ax, FLOOR + 0.5, az), V(cx, P - 0.6, cz), L.board)
-				b.beam("TowerBrace", 0.3, 0.3, V(cx, FLOOR + 0.5, cz), V(ax, P - 0.6, az), L.board)
-				local e = tr + 0.45
-				local p, q = V(tx + a[1] * e, P, tz + a[2] * e), V(tx + c[1] * e, P, tz + c[2] * e)
-				b.trim("PlatformPost", 0.3, 1.5, 0.3, b.at(p.X, P + 0.95, p.Z), L.beam)
-				b.beam("PlatformRail", 0.25, 0.25, p + V(0, 1.6, 0), q + V(0, 1.6, 0), L.beam)
-				b.beam("PlatformRail", 0.2, 0.2, p + V(0, 0.9, 0), q + V(0, 0.9, 0), L.board)
+			-- 4 a lookout (the sheet's, measured): four legs leaning in from their pads, two bands, the deck as high as
+			-- the hall's third tier of straw (the X braces are the model's)
+			local D0, D1 = FLOOR + 13.3, FLOOR + 14.3
+			local function leg(y: number): number
+				return 2.75 - 0.6 * (y - FLOOR) / 13.3
 			end
-			b.box("Platform", tr * 2 + 1.3, 0.4, tr * 2 + 1.3, b.at(tx, P, tz), PLANK)
-			for _, k in { -0.45, 0.45 } do
-				b.rod("Ladder", 0.1, V(tx + k, FLOOR, tz - tr - 2), V(tx + k, P + 0.2, tz - tr - 0.7), L.board)
+			for _, a in CORNERS do
+				b.rod(
+					"TowerLeg",
+					0.3,
+					V(tx + a[1] * 2.75, FLOOR, tz + a[2] * 2.75),
+					V(tx + a[1] * leg(D0), D0, tz + a[2] * leg(D0)),
+					L.beam
+				)
 			end
-			for i = 1, 6 do
-				local t = i / 7
-				local y, z = FLOOR + t * (P + 0.2 - FLOOR), tz - tr - 2 + t * 1.3
-				b.rod("LadderRung", 0.08, V(tx - 0.45, y, z), V(tx + 0.45, y, z), L.board)
+			for _, y in { FLOOR + 4.25, FLOOR + 9.25 } do
+				local h = leg(y) * 2
+				for _, d in { -1, 1 } do
+					b.box("TowerBand", h, 0.8, 0.6, b.at(tx, y, tz + d * leg(y)), L.beam)
+					b.box("TowerBand", 0.6, 0.8, h, b.at(tx + d * leg(y), y, tz), L.beam)
+				end
 			end
+			b.box("Platform", 6, 0.9, 6, b.at(tx, (D0 + D1) / 2, tz), PLANK)
 			if f >= 5 then
-				-- 5 the lookout becomes a tower: a cabin with lit windows under a thatch cap, well above the hall
-				local P2 = P + 3.4
-				for i, a in CORNERS do
-					local c = CORNERS[i % 4 + 1]
-					local ax, az, cx, cz = tx + a[1] * tr, tz + a[2] * tr, tx + c[1] * tr, tz + c[2] * tr
-					b.beam("TowerBrace", 0.28, 0.28, V(ax, P + 1.9, az), V(cx, P2 - 0.3, cz), L.board)
-					b.trim("CabinPost", 0.4, 3, 0.4, b.at(ax, P2 + 1.7, az), L.beam)
+				-- 5 the lantern room on the deck under its straw cap and finial (the model's; its posts here)
+				for _, a in CORNERS do
+					b.box("CabinPost", 0.4, 1.4, 0.4, b.at(tx + a[1] * 2.3, D1 + 0.75, tz + a[2] * 2.3), L.beam)
 				end
-				b.box("CabinFloor", tr * 2 + 1, 0.4, tr * 2 + 1, b.at(tx, P2, tz), PLANK)
-				slab("Cabin", tx - tr + 0.1, tx + tr - 0.1, P2 + 0.2, P2 + 3.2, tz - tr + 0.1, tz + tr - 0.1, L.wall)
-				b.window(b.face(tx, P2 + 1.8, tz - tr + 0.08, FRONT), 1.5, 1.5, L.frame, L.glass, { glow = true })
-				b.window(b.face(tx + tr - 0.08, P2 + 1.8, tz, SIDE), 1.5, 1.5, L.frame, L.glass, { glow = true })
-				local cap = b.at(tx, P2 + 3.2, tz)
-				local s = tr + 1.3
-				if not piece("ThatchCap_Tower", cap, s, 2, s, Color3.new(1, 1, 1), M.SmoothPlastic) then
-					b.cone(cap, s, 3.5, 4, L.roof)
+				if not bodied then
+					local cap = b.at(tx, D1 + 1.9, tz)
+					b.cone(cap, 4, 3.4, 4, L.roof)
 				end
-				capTop = P2 + 3.2 + 3.5
+				capTop = FLOOR + 21.6 -- (the flag's mast stands up through the finial's knob)
 			end
 		end
 	elseif era == 2 then
@@ -1766,6 +1819,7 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 			end
 		end
 	end
+	b.finish() -- (our windows opened through the walls behind them)
 end
 
 -- The Training Hall at its drawn size, then its house grown (Config.Village.HouseScale).

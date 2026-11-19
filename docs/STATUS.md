@@ -1,5 +1,25 @@
 # Status
 
+## 2026-11-19 — timbers by rank; the Training Hall's era 1
+
+- **The owner's rule** (landmark-build item 25, LESSONS "Timbers by rank"): timbers are never one thickness; "xà
+  ngang thường dày và to nhất, các thanh xà chéo thường nhỏ hơn, các thanh xà dọc cũng thế". `RANK_FACE` in
+  `landmark_bodies.py`: main (ties, plates, sills, rafters) 1.0 of the face and widest, rails 0.8, posts and studs
+  0.62 (about 0.75 as wide), braces 0.32 (about 0.55 as wide); a free truss steps on both faces.
+- **Done, the Breeding House's era 1 to the ranks**: `BreedingBody1`, `BreedingTruss1`, `BreedingGable1`,
+  `BreedingLean1` rebuilt and re-uploaded; seen in Play from three quarters (`review/breeding-era1-ranks-*-play.jpg`).
+- **Done, the Training Hall's era 1** (`training-remodel.md`): remodelled from its four-side sheet on a grid (open
+  front between jamb posts, knee braces, plank walls with braces, the back door, three fat straw tiers, the lookout
+  and its lantern room as drawn), timbers by rank, rivets to the standard, our `Window_Lashed` seen through
+  (`b.finish()` added). Five bodies uploaded; Play at 1 and 10: 12 open, walked in, the walls hold
+  (`review/training-era1-*-play.jpg`). Not seen: a phone. The tower stands 5.5 further out than drawn.
+- **Tools**: `tools/kit/rows_to_config.py <build output>` sets the sizes and places of a build's rows in
+  `ConfigMeshyKit.luau` (reports MISSING, STALE, TWICE); `tools/kit/forget_uploads.py <models>` takes re-cut bodies
+  out of `village_ids.json` before an upload.
+- **Next (the owner's order)**: the ranks on the Granary's, the Garden's and the Kitchen's era 1; the Dock's era 1
+  remodelled from its sheet (still no `b.finish()`); then era 2 of all six. The bodies are about 12k triangles (the
+  straw 8.5-9.6k of it) against a building's 1,500-4,000: thin the straw for phones in that round.
+
 ## 2026-11-19 — the Garden's era 1 rivets and corners; the rivet audit
 
 - **The owner's rule, settled** (landmark-build item 24, LESSONS "The Garden's era 1: rivets and corners"): a rivet
