@@ -628,10 +628,12 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			-- (3) the chimney's upper stack and capstone
 			if f < 2 then
 				piece("KitchenTruss1_Beam", b.at(0, 0, 0), 1, 1, 1, L.beam)
+				piece("KitchenTruss1_Cap", b.at(0, 0, 0), 1, 1, 1, L.cap) -- (the rivets on its joints)
 			else
 				piece("KitchenGable1_Wall", b.at(0, 0, 0), 1, 1, 1, L.wall)
 				piece("KitchenGable1_Lower", b.at(0, 0, 0), 1, 1, 1, L.lower)
 				piece("KitchenGable1_Beam", b.at(0, 0, 0), 1, 1, 1, L.beam)
+				piece("KitchenGable1_Cap", b.at(0, 0, 0), 1, 1, 1, L.cap)
 			end
 			if f >= 3 then
 				piece("KitchenStack1_Chimney", b.at(0, 0, 0), 1, 1, 1, L.chimney)

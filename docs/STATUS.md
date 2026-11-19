@@ -12,10 +12,11 @@
   the dormers; `kitchen3` rebuilt (corner posts, beams, rafters, the arch beam) and re-uploaded. 24 open, 0 dark.
 - **Seen**: Play at level 30 in daylight, front, back and both arch joints close (`review/kitchen-era3-beams-play.jpg`).
   CHECK OK, TYPES OK.
-- **In the source, not built yet**: the Kitchen's era 1 joint pass in `landmark_bodies.py` (rafters, queen and king
-  posts, braces, rivets); built and uploaded with the audit below.
-- **Next**: the joint audit with item 22 on the Kitchen's eras 1 and 2 and the Granary's eras 1 to 5, then the
-  Kitchen's eras 4 and 5, then the Garden, Breeding House, Training Hall and Dock, then the emblems.
+- **Done, the Kitchen's era 1 joints**: every brace, post, rafter and truss member cut on what it meets with a rivet
+  (`kitchen-remodel.md`, "Era 1", Joints); `KitchenBody1`, `KitchenTruss1`, `KitchenGable1` rebuilt and re-uploaded,
+  `KitchenTruss1_Cap` and `KitchenGable1_Cap` new. Seen in Play at levels 1 and 10 (`review/kitchen-era1-joints-play.jpg`).
+- **Next**: the joint audit with item 22 on the Kitchen's era 2 and the Granary's eras 1 to 5, then the Kitchen's eras
+  4 and 5, then the Garden, Breeding House, Training Hall and Dock, then the emblems.
 
 ## 2026-11-19 — tight timber joints and rivets (the owner's note), the Kitchen's era 3 first
 

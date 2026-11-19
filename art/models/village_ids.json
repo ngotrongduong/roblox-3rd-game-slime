@@ -1454,15 +1454,6 @@
 			"GranarySilo5_Stone": 89496869941819
 		}
 	},
-	"KitchenGable1": {
-		"model": 98167696442044,
-		"texture": 0,
-		"pieces": {
-			"KitchenGable1_Beam": 86337212238144,
-			"KitchenGable1_Lower": 140256537647414,
-			"KitchenGable1_Wall": 113476288918674
-		}
-	},
 	"KitchenLean1": {
 		"model": 115722612235240,
 		"texture": 0,
@@ -1477,13 +1468,6 @@
 		"texture": 0,
 		"pieces": {
 			"KitchenStack1_Chimney": 135815566662478
-		}
-	},
-	"KitchenTruss1": {
-		"model": 132443375019456,
-		"texture": 0,
-		"pieces": {
-			"KitchenTruss1_Beam": 98956091543282
 		}
 	},
 	"KitchenAwning2": {
@@ -1579,19 +1563,6 @@
 			"GranaryBody5_Wall": 119235504385582
 		}
 	},
-	"KitchenBody1": {
-		"model": 130772708035320,
-		"texture": 0,
-		"pieces": {
-			"KitchenBody1_Beam": 117379866608691,
-			"KitchenBody1_Cap": 70578179477091,
-			"KitchenBody1_Chimney": 72881670362249,
-			"KitchenBody1_Lower": 91252609792223,
-			"KitchenBody1_Roof": 130557652354549,
-			"KitchenBody1_Stone": 122897613041463,
-			"KitchenBody1_Wall": 115229326832623
-		}
-	},
 	"KitchenBody2": {
 		"model": 90186246403881,
 		"texture": 0,
@@ -1659,6 +1630,37 @@
 			"KitchenBody3_Roof": 139555242204045,
 			"KitchenBody3_Stone": 102834215705425,
 			"KitchenBody3_Wall": 121446789301021
+		}
+	},
+	"KitchenBody1": {
+		"model": 88037684522508,
+		"texture": 0,
+		"pieces": {
+			"KitchenBody1_Beam": 107178918799936,
+			"KitchenBody1_Cap": 133594223803211,
+			"KitchenBody1_Chimney": 72881670362249,
+			"KitchenBody1_Lower": 91252609792223,
+			"KitchenBody1_Roof": 130557652354549,
+			"KitchenBody1_Stone": 122897613041463,
+			"KitchenBody1_Wall": 115229326832623
+		}
+	},
+	"KitchenGable1": {
+		"model": 92486923560662,
+		"texture": 0,
+		"pieces": {
+			"KitchenGable1_Beam": 104461588657986,
+			"KitchenGable1_Cap": 115952245253359,
+			"KitchenGable1_Lower": 140256537647414,
+			"KitchenGable1_Wall": 113476288918674
+		}
+	},
+	"KitchenTruss1": {
+		"model": 115463646335337,
+		"texture": 0,
+		"pieces": {
+			"KitchenTruss1_Beam": 122247239282861,
+			"KitchenTruss1_Cap": 97919826734363
 		}
 	}
 }

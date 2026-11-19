@@ -41,6 +41,15 @@ lean-to (-21.2), a lean-to post (z -5.0), the chimney's foot (z 15.2).
 Seen: the four sides in the Edit preview; levels 6 (open truss), 8 (gable and stack) and 10 in one play test, daylight.
 Not seen: a phone; the plaster reads whiter than the sheet's cream in the preview's light (the measured colour kept).
 
+Joints (the owner's rule and his approved standard, 2026-11-19, landmark-build items 21 and 22): the gable rafters
+mitred at the apex and seated on the tie beam; the queen and king posts cut to the rafters' undersides; the front's
+great braces and knee braces, the sides' and the back's braces cut into their corners (they were square bars running
+into the posts and the plate); the open truss (`KitchenTruss1`) with its king post, collar and struts cut to the
+rafters; the two inner trusses with rafters mitred at the apex and seated on the tie, the king post's head cut to
+their undersides, the struts from its sides up to them. A rivet on every joint (both faces of the inner trusses; the
+new `KitchenTruss1_Cap` and `KitchenGable1_Cap` carry the gables' rivets). Seen in Play at level 1 (the open truss)
+and 10, front, inside and back (`review/kitchen-era1-joints-play.jpg`). The lean-to's frame was not part of this pass.
+
 ## Era 2 (level 20)
 
 The cottage: the hall widened to 28.6 by 33 (`back` 28), walls to 17.2 under a red tile roof (pitch 0.9, ridge 32.3).
