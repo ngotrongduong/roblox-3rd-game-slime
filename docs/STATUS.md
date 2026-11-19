@@ -18,8 +18,14 @@
   gables stood through the new roof as white spikes (only its front gable stays under the body), and the gable window
   hid behind the flower box (window 0.6 under the head rail, a 2-wide box on the tie). Seen at levels 11 and 20,
   `review/garden-era2-*.jpg`.
-- **Next**: era 2 of the Breeding House, the Training Hall and the Dock, one at a time, with item 28 and the new
-  `TILE` (their era-2 roofs are still ClayRoofTiles).
+- **The Breeding House's era 2** (its agent remodelled it from `views/breeding_views_era2.webp`; `docs/areas/
+  village-v2/breeding-remodel.md`): plaster and coral timber, one big front gable over a wide arch with the heart, a
+  brick stove room with its chimney on the left, the wing at level 18 on the right, the new `TILE`, rafters by item 28,
+  ranks, rivets, `Window_Square` windows seen through (8 open, 0 dark). Fixed in Play: the back gable's windows under
+  the rafters and their flowers (moved in), the stove room's collider standing through its lean roof (lowered). Seen
+  at levels 11 and 20 and walked into, `review/breeding-era2-*.jpg`.
+- **Next**: era 2 of the Training Hall and the Dock, one at a time, with item 28 and the new `TILE` (their era-2
+  roofs are still ClayRoofTiles).
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 

@@ -337,21 +337,6 @@
 			"GardenBody4_Roof": 75460222071413
 		}
 	},
-	"BreedingBody2": {
-		"model": 95907667775945,
-		"texture": 0,
-		"pieces": {
-			"BreedingBody2_Beam": 90707065249458,
-			"BreedingBody2_Board": 91311168472428,
-			"BreedingBody2_Frame": 129435002187674,
-			"BreedingBody2_Glass": 129493776889817,
-			"BreedingBody2_Lower": 135596471061953,
-			"BreedingBody2_Roof": 98406367046904,
-			"BreedingBody2_Shutters": 105621482028490,
-			"BreedingBody2_Stone": 96054382219114,
-			"BreedingBody2_Wall": 74540903208191
-		}
-	},
 	"BreedingBody3": {
 		"model": 86926147208335,
 		"texture": 0,
@@ -410,18 +395,6 @@
 			"BreedingStorey3_Board": 93518881558589,
 			"BreedingStorey3_Roof": 139087413268022,
 			"BreedingStorey3_Wall": 106759835972231
-		}
-	},
-	"BreedingWing2": {
-		"model": 121554827184293,
-		"texture": 0,
-		"pieces": {
-			"BreedingWing2_Beam": 138667088701719,
-			"BreedingWing2_Board": 109649084132134,
-			"BreedingWing2_Frame": 122136916965043,
-			"BreedingWing2_Glass": 129882678896410,
-			"BreedingWing2_Roof": 127571634727638,
-			"BreedingWing2_Wall": 92226855843258
 		}
 	},
 	"TrainingBody2": {
@@ -1701,6 +1674,32 @@
 			"KitchenWing2_Shutters": 98280305839505,
 			"KitchenWing2_Stone": 85870494536569,
 			"KitchenWing2_Wall": 85156172683168
+		}
+	},
+	"BreedingWing2": {
+		"model": 105659940986893,
+		"texture": 0,
+		"pieces": {
+			"BreedingWing2_Beam": 123637318672290,
+			"BreedingWing2_Frame": 132324160663267,
+			"BreedingWing2_Roof": 122415678031035,
+			"BreedingWing2_Shutters": 127588355081008,
+			"BreedingWing2_Wall": 123831803536277
+		}
+	},
+	"BreedingBody2": {
+		"model": 87161818489344,
+		"texture": 0,
+		"pieces": {
+			"BreedingBody2_Beam": 100314652686521,
+			"BreedingBody2_Frame": 87284807620531,
+			"BreedingBody2_Gold": 112225275010318,
+			"BreedingBody2_Iron": 123372237318679,
+			"BreedingBody2_Lower": 138645822670813,
+			"BreedingBody2_Roof": 100541076988021,
+			"BreedingBody2_Shutters": 121009877870223,
+			"BreedingBody2_Stone": 109372288813575,
+			"BreedingBody2_Wall": 107075949492767
 		}
 	}
 }

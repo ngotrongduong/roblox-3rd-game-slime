@@ -6400,14 +6400,14 @@ def garden(era, part="body"):
 # pieces stay the module's)
 B_FIELDS = ("Stone", "Wall", "Lower", "Beam", "Gold", "Board", "Roof", "Frame", "Glass", "Shutters", "Iron")
 BF, B_Z0, B_Z1 = 0.4, 20.0, 31.0  # the module's FLOOR, HZ and zb
-B_LOOK = {1: (7.0, 7.0, 6.0), 2: (8.2, 7.2, 5.4), 3: (8.6, 8.0, 4.8), 4: (8.0, 10.0, 6.6), 5: (9.6, 10.5, 3.6)}  # hw, wallH, rise
+B_LOOK = {1: (7.0, 7.0, 6.0), 2: (8.2, 7.6, 6.75), 3: (8.6, 8.0, 4.8), 4: (8.0, 10.0, 6.6), 5: (9.6, 10.5, 3.6)}  # hw, wallH, rise
 B_PAINT = {
 	1: dict(Stone=rgb(168, 136, 134), Wall=rgb(246, 226, 212), Lower=rgb(182, 104, 50), Beam=rgb(170, 94, 40),
 		Gold=rgb(236, 190, 70), Board=rgb(140, 72, 28), Roof=rgb(238, 172, 60), Frame=rgb(160, 86, 36),
 		Glass=rgb(250, 204, 110), Shutters=rgb(150, 110, 150), Iron=rgb(60, 60, 66)),
 	2: dict(Stone=rgb(232, 222, 200), Wall=rgb(250, 228, 214), Lower=rgb(190, 92, 66), Beam=rgb(246, 126, 114),
 		Gold=rgb(236, 190, 70), Board=rgb(214, 92, 82), Roof=rgb(198, 70, 58), Frame=rgb(250, 246, 236),
-		Glass=rgb(250, 198, 100), Shutters=rgb(214, 104, 136), Iron=rgb(60, 60, 66)),
+		Glass=rgb(250, 198, 100), Shutters=rgb(150, 96, 54), Iron=rgb(60, 60, 66)),
 	3: dict(Stone=rgb(176, 148, 160), Wall=rgb(250, 228, 214), Lower=rgb(208, 180, 192), Beam=rgb(164, 96, 52),
 		Gold=rgb(236, 190, 70), Board=rgb(124, 70, 44), Roof=rgb(190, 62, 50), Frame=rgb(222, 216, 202),
 		Glass=rgb(250, 198, 100), Shutters=rgb(150, 110, 150), Iron=rgb(60, 60, 66)),
@@ -6675,127 +6675,178 @@ def breeding_set(era):
 		stone_stack(ch, mk, "Stone", cx, ZC, 3.3, BF + 8.76, BF + 11.8, 1.0)
 		stone_stack(ch, mk, "Stone", cx, ZC, 3.5, BF + 11.8, BF + 12.64, 0.84)
 		G.lat(ch["Iron"], [(1.0, BF + 12.6), (1.0, BF + 13.2), (0.72, BF + 13.2), (0.72, BF + 12.9)], 12, cx, -ZC)
-	elif era <= 2:
-		# A TIMBER HALL: two posts on stone pads under a tie beam, its whole front open, its gable to the front; plank
-		# half walls under plaster and thatch at the hamlet, plaster on rose beams under tiles at the village
-		sill = BF + 2.6
+	elif era == 2:
+		# A TIMBER HALL UNDER ONE BIG TILED GABLE, measured on breeding_views_era2.webp with a pixel grid (0.026 stud a
+		# pixel: the front's 430 px between the hall's corner posts are hw * 2; docs/areas/village-v2/breeding-remodel.md,
+		# "Era 2"): ONE wide arch open in the front between coral piers under a ring of coral timber and a tie beam, a plaster
+		# gable with its heart over it, a plank door in an arch of bricks between two windows at the back, the brick stove
+		# room on the left wall under its own gently sloping tiles with a brick chimney, the little right wing beside it.
+		# The standard of the Granary, Kitchen and Garden (landmark-build items 21, 22, 24, 25, 27): the roof is `tile_roof` /
+		# `verge_tiles` / `ridge_rolls` (TILE), the timbers stand by rank (plates, ties, sills, the arch ring and the
+		# gable's rafters FM the proudest, rails, posts, braces the deepest), rivets are dark iron and only in the gable's
+		# framing, and every gable has a main rafter FLUSH under the slab from the apex to the eave's end, each stud cut on
+		# its underside. The sheet's four views disagree in scale (the hall's wall is 9.4 high in the front, 7.1 in the
+		# back; its depth 17.8 in the sides): heights are their mean, the depth the owner's.
+		roof, stone, low, brown = body["Roof"], body["Stone"], body["Lower"], body["Shutters"]
+		P, TH, RW, XE = 0.75, 0.4, 0.5, hw + 1.3  # the roof's pitch (the front's rafters, laid over the render), its slab, a rafter, the eave
+		FM = 0.40  # the main timbers' face; rail, post and brace faces by RANK_FACE
+		FR, FP, FB = FM * RANK_FACE["rail"], FM * RANK_FACE["post"], FM * RANK_FACE["brace"]
+		hy = math.hypot(1, P)
+		A = top + 0.1 + P * hw  # the slab's underside at the ridge (it is 0.1 over the wall's top at the gable's foot)
+		RID = A + TH * hy
+		EY = RID - P * XE
+		DA = RW * hy  # a rafter's depth, plumb
+		UE = XE - 0.05  # (the rafters run to the eave's end)
+		PAD = BF + 0.75
+		AW, SPR, AR, RING = 5.3, BF + 4.4, 2.0, 0.8  # the arch's half width, spring and rise; its ring
+		SG = 3.0  # the front gable's studs
+		BX = 2.5  # the back's studs beside the door
+		DW, DSP = 1.25, BF + 2.8  # the back door's half width and its spring (a round arch)
+
+		def bx(m, x0, x1, y0, y1, z0, z1, ch=0.0):
+			mbox(m, min(x0, x1), max(x0, x1), y0, y1, min(z0, z1), max(z0, z1), ch)
+
+		def flare(x):
+			# how far a verge stands out of its gable: 0.15 at the ridge, 0.9 at the eave
+			return 0.15 + 0.75 * min(1.0, abs(x) / XE)
+
+		def rm(u):
+			# the rafter's middle line: the rivets' height
+			return A - DA / 2 - P * abs(u)
+
+		# the roof: one pitch a side from the ridge roll to an eave that kicks out over the walls
 		for s in (-1, 1):
-			x = s * (hw - 0.45)
-			mbox(body["Stone"], x - 0.73, x + 0.73, BF, BF + 0.52, Z0 - 0.28, Z0 + 1.18, 0.1)
-			mbox(beam, x - 0.47, x + 0.47, BF + 0.5, top - 0.76, Z0 - 0.02, Z0 + 0.92, 0.06)
-			mbar(board, (s * (hw - 0.7), top - 2.7, Z0 + 0.45), (s * (hw - 2.5), top - 0.8, Z0 + 0.45), 0.45, 0.45)
-		# (it ends inside the posts' outer faces and a hair under the eaves: a longer one stands out of the roof)
-		mbox(beam, -hw + 0.05, hw - 0.05, top - 0.78, top - 0.02, Z0 - 0.03, Z0 + 0.93, 0.07)
-		pitch, drop, ridge = gable_roof(body, mk, 0, hw, top, Z0, Z1, rise, 1, thatched=era == 1)
+			tile_roof(roof, "z", (s * XE, EY), (0, RID), Z0 - 1.0, Z1 + 1.0, TH, cut=lambda x: Z1 + flare(x),
+				cut0=lambda x: Z0 - flare(x))
+			for sz in (-1, 1):
+				zf = lambda x, sz=sz: (Z0 - flare(x) + 0.3) if sz < 0 else (Z1 + flare(x) - 0.3)
+				verge_tiles(roof, (s * (XE + 0.05), EY, zf(XE)), (0, RID, zf(0)), off=(s * P * 0.3 / hy, 0.3 / hy, 0))
+		ridge_rolls(roof, (0, RID + 0.2, Z0 - 0.4), (0, RID + 0.2, Z1 + 0.4))
+
+		# the hall's four corners: a post on its pad, proud of both walls (the front pair brown as the sheet draws them)
+		for s in (-1, 1):
+			for zf, d in ((Z0, 1), (Z1, -1)):
+				bx(beam, s * (hw - 1.15), s * (hw + 0.4), BF, PAD, zf - d * 0.4, zf + d * 1.1, 0.06)
+				bx(brown if d > 0 else beam, s * (hw - 1.0), s * (hw + FP), PAD, top - 0.4, zf - d * FP, zf + d * 0.9, 0.05)
+
+		def gable(t, front):
+			# the plaster under the roof, its two main rafters, the studs cut on their underside, an iron head on each joint
+			bm, wl = t["Beam"], t["Wall"]
+			plate(wl, [(-hw, top), (hw, top), (hw, top + 0.1), (0, A), (-hw, top + 0.1)], -T, 0)
+			for s in (-1, 1):
+				plate(bm, [(0, A), (s * UE, A - P * UE), (s * UE, A - P * UE - DA), (0, A - DA)], -0.06, FM)
+			under = (cut_line((0, A - DA), -P, -1), cut_line((0, A - DA), P, -1))
+			bolt = lambda u, v, n: rivet(t, u, v, n - 0.01, 0.135, "Iron")
+			bolt(0, rm(0), FM)  # (the apex)
+			if front:
+				# the tie beam over the arch, its ends cut on the rafters' lower edge; two studs from it to the rafters
+				tm = top + 0.025
+				member(bm, (-hw - 1.5, tm), (hw + 1.5, tm), 0.85, -0.06, FM, under)
+				for s in (-1, 1):
+					member(bm, (s * SG, top), (s * SG, A - 1.0), 0.48, -0.06, FP, (cut_v(top + 0.45, 1),) + under)
+					bolt(s * SG, rm(SG), FM)  # (the stud's head on the rafter)
+					bolt(s * SG, tm, FM)  # (its foot on the tie beam)
+			else:
+				# the back: a king stud from the plate to the apex
+				member(bm, (0, top - 0.3), (0, A), 0.5, -0.06, FP, (cut_v(top, 1),) + under)
+				bolt(0, top - 0.45, FM)  # (its foot on the plate)
+
+		# the front: the arch (piers on pads, a ring with its keystone), the plate from the pier to the corner post
+		t = mk()
+		bm = t["Beam"]
+		arch_wall(t["Wall"], AW, hw, SPR, AR, BF, top)
+		ring_band(bm, AW, SPR, AR, -0.05, RING, -0.1, FM)
+		for s in (-1, 1):
+			lbox(bm, s * (AW - 0.09), s * (AW + RING + 0.3), BF, PAD, -0.14, FM, 0.05)  # (the pad: a sill, a main timber)
+			lbox(bm, s * AW, s * (AW + RING), PAD, SPR, -0.1, FP, 0.04)
+			lbox(bm, s * AW, s * (hw + 0.25), top - 0.4, top, -0.1, FM, 0.04)
+			lbox(bm, s * (AW + RING + 0.3), s * (hw - 1.0), BF, BF + 0.5, -0.1, FR, 0.04)  # (the skirting to the corner)
+		lbox(bm, -0.45, 0.45, SPR + AR - 0.05, SPR + AR + RING + 0.05, FM - 0.02, FM + 0.1, 0.03)  # (the keystone)
+		gable(t, True)
+		front.put(body, t)
+		# the sides: the plaster, a sill and the plate on it (the rooms stand against them)
 		for s, F in sides:
 			t = mk()
-			ua, ub = sorted((s * (Z0 + 0.8 - ZC), s * (Z1 - ZC)))
-			if era == 1:
-				planks(t["Lower"], ua, ub, BF, sill)
-				wall(t["Wall"], ua, ub, sill, top)
-			else:
-				wall(t["Wall"], ua, ub, BF, top)
-			lbox(t["Beam"], ua, ub, sill - 0.18, sill + 0.18, -0.06, 0.26, 0.05)
-			timbers(t["Beam"], ua, ub, BF, top - 0.3, braces=era == 2)
-			if era == 1 and s == -1:
-				# (the right wall's two windows, in its end bays; the left wall is the lean-to's)
-				for d in (-1, 1):
-					window(t, (ua + ub) / 2 + d * 3.27, BF + 4.5, 1.3, 1.6, 0.35, 0.2, "Frame", "Glass")
+			bm = t["Beam"]
+			wall(t["Wall"], -e, e, BF, top)
+			lbox(bm, -e - 0.25, e + 0.25, top - 0.4, top, -0.1, FM, 0.04)
+			lbox(bm, -(e - 1.0), e - 1.0, BF, BF + 0.7, -0.08, FM, 0.04)
 			F.put(body, t)
+		# the back: plaster, the plate (a main timber), two studs beside the door, a skirting; the door a round arch of
+		# planks in a ring of bricks with a gold knob (the two windows, with their sills, and the gable's are the game's)
 		t = mk()
-		if era == 1:
-			for u0, u1 in ((-hw, -1.5), (1.5, hw)):
-				planks(t["Lower"], u0, u1, BF, sill)
-			lbox(t["Wall"], -1.5, 1.5, BF, sill, -T, 0)
-			wall(t["Wall"], -hw, hw, sill, top)
-		else:
-			wall(t["Wall"], -hw, hw, BF, top)
-		for u0, u1 in ((-hw, -1.5), (1.5, hw)):
-			lbox(t["Beam"], u0, u1, sill - 0.18, sill + 0.18, -0.06, 0.26, 0.05)
-		timbers(t["Beam"], -hw + 0.15, hw - 0.15, BF, top - 0.1, braces=False, gap=(-1.5, 1.5))
-		plank_door(t, 1.2, 3.6, BF, "Beam" if era == 1 else "Board")
-		# (a window in the middle of each end bay of that frame)
-		length = hw * 2 - 0.3
-		wu = length / 2 - 0.2 - (length - 0.4) / max(1, rnd(length / 3.2)) / 2
-		for d in (-1, 1):
-			window(t, d * wu, BF + 4.6, 1.4, 1.7, 0.35, 0.22, "Frame", "Glass")
-		gable_wall(t, hw, top, pitch, drop, ridge)
+		bm, low, brown = t["Beam"], t["Lower"], t["Shutters"]
+		wall(t["Wall"], -hw, hw, BF, top)
+		lbox(bm, -(hw + 0.25), hw + 0.25, top - 0.9, top, -0.1, FM, 0.04)
+		for s in (-1, 1):
+			lbox(bm, s * (BX - 0.28), s * (BX + 0.28), BF + 0.6, top - 0.9, -0.08, FP, 0.04)
+			lbox(bm, s * (BX - 0.45), s * (BX + 0.45), BF, BF + 0.6, -0.1, FM, 0.04)  # (the stud's pad)
+			lbox(low, s * (BX + 0.45), s * (hw - 1.0), BF, BF + 0.6, -0.06, 0.1, 0.04)
+			# (a sill under each of the game's windows)
+			lbox(t["Frame"], s * 4.8 - 1.35, s * 4.8 + 1.35, BF + 2.5, BF + 2.85, -0.05, 0.3, 0.05)
+		arc = [(DW * math.cos(a * math.pi / 8), DSP + DW * math.sin(a * math.pi / 8)) for a in range(9)]
+		G.prism(brown, [(-DW, BF), (DW, BF)] + arc, -0.1, 0.06)
+		for u in (-0.62, 0.0, 0.62):
+			lbox(brown, u - 0.03, u + 0.03, BF + 0.1, BF + 2.8, 0.05, 0.12)
+		for v in (BF + 0.9, BF + 2.2):
+			lbox(brown, -DW + 0.1, DW - 0.1, v, v + 0.24, 0.05, 0.16, 0.03)
+		ring_band(low, DW, DSP, DW, 0.0, 0.5, -0.06, 0.2)
+		for s in (-1, 1):
+			lbox(low, s * DW, s * (DW + 0.5), BF, DSP, -0.06, 0.2, 0.03)
+		lbox(t["Gold"], 0.7, 0.9, BF + 1.55, BF + 1.75, 0.06, 0.2, 0.04)
+		gable(t, False)
 		back.put(body, t)
-		if era == 1:
-			# the open truss of the first levels
-			t = mk()
-			rafter_pair(t["Beam"], pitch, top - 0.45, ridge, drop, -0.3, 0.5, 0.5, 0.36)
-			lbox(t["Beam"], -0.3, 0.3, top - 0.02, ridge - 0.67, -0.6, 0.0, 0.05)
-			hc = hw - (rise * 0.5 + drop) / pitch
-			lbox(t["Beam"], -hc, hc, top + rise * 0.5 - 0.23, top + rise * 0.5 + 0.23, -0.55, -0.05, 0.05)
-			front.put(parts["truss"], t)
-			# the plaster gable that closes it (the heart hangs on it)
-			t = mk()
-			gable_wall(t, hw, top, pitch, drop, ridge)
-			front.put(parts["gable"], t)
-			# the thatched warm room on the left wall: plank walls, plaster up to its lean roof (high at the hall)
-			ln = parts["lean"]
-			x1, x2 = hw, hw + 4.6
-			F0, F1, F2 = room_faces(x1, x2)
-			t = mk()
-			planks(t["Lower"], x1, x2, BF, BF + 3.3)
-			G.prism(t["Wall"], [(x1, BF + 3.3), (x2, BF + 3.3), (x2, BF + 3.4), (x1, BF + 5.15)], -T, 0)
-			F0.put(ln, t)
-			t = mk()
-			planks(t["Lower"], -re, re, BF, BF + 3.3)
-			F1.put(ln, t)
-			t = mk()
-			planks(t["Lower"], -x2, -x1, BF, BF + 3.3)
-			G.prism(t["Wall"], [(-x2, BF + 3.3), (-x1, BF + 3.3), (-x1, BF + 5.15), (-x2, BF + 3.4)], -T, 0)
-			F2.put(ln, t)
-			thatch(ln["Roof"], (x2 + 0.7, BF + 3.72), (x1 + 0.05, BF + 5.8), rz0 - 0.6, rz1 + 0.6, 2, 0.6, 0.55)
-			roll(ln["Roof"], (x2 + 0.62, -(rz0 - 0.7), BF + 3.45), (x2 + 0.62, -(rz1 + 0.7), BF + 3.45), 0.32)
-			for x, z in ((x1 + 0.3, rz0 - 0.05), (x2 - 0.3, rz0 - 0.05), (x2 - 0.3, rz1 + 0.05)):
-				mbox(ln["Beam"], x - 0.27, x + 0.27, BF, BF + 3.3, z - 0.27, z + 0.27, 0.05)
-			mbox(ln["Beam"], x1, x2, BF + 3.2, BF + 3.52, rz0 - 0.3, rz0 - 0.02, 0.04)
-			mbox(ln["Beam"], x2 + 0.02, x2 + 0.3, BF + 3.2, BF + 3.52, rz0 - 0.3, rz1 + 0.3, 0.04)
-			# the fieldstone chimney that stands up through that roof
-			ch = parts["chimney"]
-			cx, cz, y1 = x2 - 1.4, rz1 - 1.5, BF + 10
-			stone_stack(ch, mk, "Stone", cx, cz, 1.8, BF + 3.4, y1)
-			mbox(ch["Frame"], cx - 1.17, cx + 1.17, y1 - 0.02, y1 + 0.42, cz - 1.17, cz + 1.17, 0.08)
-		else:
-			t = mk()
-			gable_wall(t, hw, top, pitch, drop, ridge)
-			front.put(body, t)
-			# the brick stove room on the left wall under its own tiled gable, its brick chimney with a cream cap
-			x1, x2, h = hw, hw + 5.6, BF + 5.2
-			low = body["Lower"]
-			box_room(body, mk, x1, x2, rz0, rz1, BF, h, "Lower")
-			F0, F1, F2 = room_faces(x1, x2)
-			for F, u0, u1 in ((F0, x1, x2 + 0.2), (F1, -re - 0.2, re + 0.2), (F2, -x2 - 0.2, -x1)):
-				t = mk()
-				lbox(t["Stone"], u0, u1, BF, BF + 0.62, 0, 0.3 if F is F0 else 0.2, 0.05)
-				F.put(body, t)
-			room_roof(body, (x1 + x2) / 2, 2.8, h, "Lower")
-			cx, cz, y1 = x2 - 1.3, rz1 - 1.4, BF + 12.5
-			mbox(low, cx - 0.88, cx + 0.88, BF + 5, y1, cz - 0.88, cz + 0.88, 0.07)
-			mbox(low, cx - 1.0, cx + 1.0, y1 - 0.95, y1 - 0.6, cz - 1.0, cz + 1.0, 0.05)
-			mbox(body["Frame"], cx - 1.12, cx + 1.12, y1 - 0.02, y1 + 0.42, cz - 1.12, cz + 1.12, 0.08)
-			# the right wing of level 18: plaster on rose posts under its own tiled gable, a window in its side
-			wg = parts["wing"]
-			xa, xb, h = -hw, -hw - 5.2, BF + 5
-			box_room(wg, mk, xa, xb, rz0, rz1, BF, h, "Wall")
+
+		# the side rooms: a plaster room with a gently sloping lean roof tucked under the hall's eave (its high end 7.6,
+		# the Granary's way: the hall's slab stands over it), the walls cut on the roof's underside, a plate along it
+		XL, YL = hw + 0.35, 7.0
+
+		def room(dst, sg, w, sl, post, bricks):
+			lh = math.hypot(1, sl)
+			xa, xb = sg * hw, sg * (hw + w)
+			yu = lambda x: YL - TH * lh - sl * (abs(x) - XL)
+			xe = hw + w + 0.8
+			za, zz = rz0 - 0.7, rz1 + 0.7
+			tile_roof(dst["Roof"], "z", (sg * xe, YL - sl * (xe - XL)), (sg * XL, YL), za, zz, TH)
+			for zf in (za + 0.3, zz - 0.3):
+				verge_tiles(dst["Roof"], (sg * (xe + 0.05), YL - sl * (xe + 0.05 - XL), zf), (sg * XL, YL, zf),
+					off=(sg * sl * 0.3 / lh, 0.3 / lh, 0))
 			F0, F1, F2 = room_faces(xa, xb)
+			for F, k in ((F0, 1), (F2, -1)):
+				t = mk()
+				ua, ub = k * xa, k * xb
+				plate(t["Wall"], [(ua, BF), (ub, BF), (ub, yu(xb)), (ua, yu(xa))], -T, 0)
+				plate(t["Beam"], [(ua, yu(xa) - 0.4), (ub, yu(xb) - 0.4), (ub, yu(xb)), (ua, yu(xa))], -0.06, FM)
+				if bricks:
+					lbox(t["Beam"], ua, ub, BF, BF + 0.45, -0.08, FM, 0.04)
+					courses(t["Lower"], min(ua, ub), max(ua, ub), BF + 0.45, BF + 2.7, -0.1, 0.1, 4, 1.5, 0.08, pblock)
+					lbox(t["Beam"], ua, ub, BF + 2.7, BF + 3.0, -0.08, FR, 0.04)
+				else:
+					lbox(t["Beam"], ua + k * 0.6, ub - k * 0.6, BF, BF + 0.5, -0.08, FM, 0.04)
+				F.put(dst, t)
 			t = mk()
-			for x in (xb + 0.3, xa - 0.3):
-				lbox(t["Beam"], x - 0.27, x + 0.27, BF, h, -0.02, 0.26, 0.05)
-			lbox(t["Beam"], xb, xa, h - 0.42, h - 0.02, -0.04, 0.28, 0.05)
-			lbox(t["Beam"], xb + 0.5, xa - 0.5, BF, BF + 0.4, -0.04, 0.24, 0.05)
-			F0.put(wg, t)
-			t = mk()
-			timbers(t["Beam"], -re + 0.1, re - 0.1, BF, h - 0.3)
-			window(t, 0, BF + 3.0, 1.4, 1.7, 0.35, 0.22, "Frame", "Glass")
-			F1.put(wg, t)
-			t = mk()
-			timbers(t["Beam"], -xa + 0.1, -xb - 0.1, BF, h - 0.02, ends=True)
-			F2.put(wg, t)
-			room_roof(wg, (xa + xb) / 2, 2.6, h)
+			lbox(t["Wall"], -re, re, BF, yu(xb), -T, 0)
+			lbox(t["Beam"], -re, re, yu(xb) - 0.4, yu(xb), -0.06, FM, 0.04)
+			lbox(t["Beam"], -re + 0.9, re - 0.9, BF, BF + 0.5, -0.08, FM, 0.04)
+			if bricks:
+				courses(t["Lower"], -re + 0.9, re - 0.9, BF + 0.5, BF + 2.0, -0.1, 0.1, 3, 1.5, 0.08, pblock)
+				lbox(t["Frame"], -1.3, 1.3, BF + 2.05, BF + 2.4, -0.05, 0.3, 0.05)  # (the sill of the game's window)
+			F1.put(dst, t)
+			for zf, d in ((rz0, 1), (rz1, -1)):
+				bx(dst["Beam"], xb - sg * 1.1, xb + sg * 0.35, BF, PAD, zf - d * 0.35, zf + d * 1.1, 0.06)
+				bx(dst[post], xb - sg * 0.95, xb + sg * FP, PAD, yu(xb) - 0.4, zf - d * FP, zf + d * 0.9, 0.05)
+
+		room(body, 1, 7.2, 0.25, "Beam", True)
+		# the brick chimney through its roof: courses of bricks, a cap of pale stone (the pot is the game's)
+		cx, cz, y1 = hw + 2.5, ZC + 0.5, BF + 11.4
+		stone_stack(body, mk, "Lower", cx, cz, 2.4, BF + 5.6, y1, 0.8)
+		bx(stone, cx - 1.6, cx + 1.6, y1 - 0.02, y1 + 0.4, cz - 1.6, cz + 1.6, 0.08)
+		# the right wing (level 18): the same, a little lower, brown posts, a window and its sill in the front
+		wg = parts["wing"]
+		room(wg, -1, 4.6, 0.30, "Shutters", False)
+		t = mk()
+		lbox(t["Frame"], -(hw + 2.3) - 1.4, -(hw + 2.3) + 1.4, BF + 1.55, BF + 1.9, -0.05, 0.3, 0.05)
+		Face(0, 0, -rz0).put(wg, t)
 	elif era == 3:
 		# A STONE HALL: ONE great arch of two-tone voussoirs under a keystone, quoins, a string course; a round turret
 		# with its chimney on the left, a half-timbered wing on the right. Its roof is a model of its own: at the

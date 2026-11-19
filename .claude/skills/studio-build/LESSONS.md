@@ -347,6 +347,20 @@ was left there (this game has none); read it there if a cave is ever wanted.
 - Wrong way: a part shell left with the old era's roof shape (side gables) under a body remodelled to one front gable:
   the shell's gable walls stood through the new slopes as white spikes. Right way: under the body, only the shell's
   pieces that fit inside it.
+- Breeding House era 2 (2026-11-20): wrong way: heights worked out from pixel counts on a four-view sheet whose views
+  disagree in scale (the hall's wall 9.4 high in the front, 7.1 in the back): the first body stood 1.4 studs too
+  tall and its pitch 0.9, the egg's crown would have sat 4 over the sheet's. Right way: build, lay the sheet over the
+  render (`sheet_compare.py`: ortho scale = (bbox diagonal * 0.95 + 0.2) over 800 px; ground = the bbox's low y) and
+  read heights off the overlay: wall 7.6, pitch 0.75 (the rafters' lower edges, read at the collar), eave kick 1.3.
+- Wrong way: `courses(...)` on a back face with u0 > u1 (a room's back wall in the back face's axes): negative widths
+  make pblock a mirrored blob that hangs under the floor. Right way: sort the span before `courses` (plates take
+  either order, courses and pblock do not).
+- A lean roof tucked under the hall's eave: its high end 0.6 under the hall slab's underside at that x, walls cut on its
+  underside (`yu(x)`), a plate along it; the sloping walls are `plate` outlines, not boxes.
+- Wrong way: the side room's collider block left at the module's flat 5.2 under the body's lean roof (4.9 under the
+  tiles at the outer wall): seen from above, its outer edge stood through as a brick stripe. Right way: the block under
+  the lean roof's LOW end (4.3). And gable windows set by the old wall's share (`hw * 0.56`) stood under the rafters,
+  their flowers over the glass: near the middle stud (`hw * 0.28`), the box low on the tie.
 
 ## References
 

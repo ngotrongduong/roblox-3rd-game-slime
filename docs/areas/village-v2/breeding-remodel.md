@@ -55,3 +55,32 @@ None on the corner, jamb or lean-to posts, rails, braces, sills or the lean-to.
 
 Still different from the sheet: its front braces are curved, ours straight; its straw is strands, ours a smooth face
 with a sawtooth fringe (low poly); the house is 11 deep against the sheet's 13.6 (the owner's depth).
+
+## Era 2 (levels 11 to 20), 2026-11-20
+
+Measured on `views/breeding_views_era2.webp` (2x2: front, left / back, right) and fitted by laying the sheet's quarter
+over the Blender elevation at the same studs (`tools/map/sheet_compare.py`; front 26.4 px a stud, back 24.1). The four
+views disagree in scale (the stove room 5 to 9.5 wide, the wing 3.4 to 6, the hall's wall 7 to 9.4 high): the overlay
+decided, the depth stays the owner's 11. Build: the `era == 2` branch of `breeding_set`; `BreedingBody2`, `BreedingWing2`.
+
+| What | Drawing | Game before | New |
+|------|---------|-------------|-----|
+| hall | plaster and coral timber, ONE big front gable, wall plate 7.6, roof pitch 0.75, eaves kicked 1.3 (flare 0.15 to 0.9) | open timber hall, rise 5.4, tiles of the module | `hw` 8.2, `wallH` 7.6, `rise` 6.75; `tile_roof` / `verge_tiles` / `ridge_rolls` (TILE) |
+| front | one wide arch (inner half 5.3, spring 4.4, rise 2.0) between coral piers on pads, a ring 0.8 under a tie beam (0.85) cut on the rafters; brown corner posts | open between two posts | as drawn; `FrontWall` colliders for the piers |
+| gable | plaster, a main rafter flush under the slab, two studs at x 3.0, the heart on it (centre plate + 1.8) | rail and struts | studs and rafters cut on the underside; iron heads 0.135 at the apex, the studs' feet and heads |
+| back | plaster, coral plate, two studs at 2.5, an arched plank door (half 1.25) in a brick ring, a window and sill either side (x 4.8, scale 0.75), two gable windows over flower boxes | plaster, plank door | as drawn, windows are `Window_Square` |
+| stove room (+x) | brick base to 2.7 under plaster, pink corner posts, a lean roof of tiles (high end 7.0, falling 0.25), a brick chimney 2.4 wide at hw + 2.5 to 11.8 with a pale cap; the oven in its front, a window in its end | 5.6 wide, front gable, chimney in its corner | 7.2 wide, no gable under the body, the game's oven stays, our window in the end |
+| wing (-x, feature 8) | plaster, brown posts, a lean roof (falling 0.3), a square window and sill | round window and flower box | 4.6 wide, `Window_Square`, no flower box |
+| lanterns | on the arch's piers, 4.5 up | on the old posts | x 6.0, y 4.5 |
+
+Triangles: body 8,259 (roof 2,263, brick 3,344), wing 802. Rivets: 5 front, 2 back, r 0.135, dark iron, no flag.
+
+Still different from the sheet: the stove roof is lower and gentler than the sheet's (it meets the hall's eave, the
+sheet's climbs over it); the sheet's pink diagonal knee braces at the arch are not modelled; the brick is 3,300
+triangles (courses of chamfered blocks), the first thing to cut if a phone budget asks.
+Then in Studio (2026-11-20): the `Breeding2` openings (8 open, 0 dark; `window_cut` 7 in the body, 1 in the wing, none
+shut), both bodies uploaded, seen in Play at levels 11 and 20 (`review/breeding-era2-*.jpg`). Fixed in Play: the back
+gable's windows stood under the rafters and behind their flowers (moved in to `hw * 0.28`, the boxes 2 wide at the tie);
+the stove room's collider block (flat at 5.2) stood through its lean roof's low end as a brick stripe (4.3 under the
+body). Walked in through the arch 13 studs and stopped by both side walls from inside. The level-19 dormers (the owner's
+`Dormer_RedRoof`, ladder row 9) stay: from the front and the back they show edge-on as small red shapes.

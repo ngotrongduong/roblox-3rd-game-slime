@@ -142,8 +142,8 @@ local LOOKS: { Look } = {
 	{ -- 2 painted
 		hw = 8.2,
 		depth = 11,
-		wallH = 7.2,
-		rise = 5.4,
+		wallH = 7.6, -- (the sheet laid over the body: the hall's plate at 7.6, its roof at the pitch 0.75)
+		rise = 6.75,
 		-- (the sheet's timber a warm coral, its plaster cream; under Wood in daylight a cooler pink turns purple)
 		wall = C(250, 228, 214),
 		lower = C(190, 92, 66),
@@ -153,7 +153,7 @@ local LOOKS: { Look } = {
 		roof = C(198, 70, 58),
 		frame = C(250, 246, 236),
 		glass = C(250, 198, 100), -- (deep: lit Neon panes wash out to white in daylight)
-		shutters = C(214, 104, 136),
+		shutters = C(150, 96, 54), -- (the sheet's brown: corner posts, the plank door, the windows' frames)
 		cloth = C(176, 146, 228),
 		gold = C(236, 190, 70),
 		accent = C(110, 72, 42),
@@ -164,7 +164,7 @@ local LOOKS: { Look } = {
 			stone = M.Limestone,
 			beam = M.Wood,
 			board = M.Wood,
-			roof = M.ClayRoofTiles,
+			roof = M.SmoothPlastic, -- (the body's tiles)
 			frame = M.WoodPlanks,
 			shutters = M.WoodPlanks,
 			gold = M.Foil,
@@ -375,16 +375,19 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 	end
 	-- OUR WINDOWS (tools/blender/window_framed.py; the owner, 2026-11-19, as the Garden's): the hamlet's lashed one at
 	-- `cf`, `s` times its size, its surround in the timber, its lashings in rope
-	local function ours(cf: CFrame, s: number)
-		if piece("Window_Lashed", cf, s, s, s, L.board) then
+	-- (`kind`, the village's square window (Window_Square), in the era's brown timber: era 2's, from the sheet)
+	local function ours(cf: CFrame, s: number, kind: string?)
+		if kind then
+			piece(kind, cf, s, s, s, L.shutters)
+		elseif piece("Window_Lashed", cf, s, s, s, L.board) then
 			piece("Window_Lashed_Frame", cf, s, s, s, L.beam)
 			piece("Window_Lashed_Trim", cf, s, s, s, ROPE, M.SmoothPlastic)
 		end
 	end
 	-- ... on both faces of a wall `T` thick, where the room behind it is seen
-	local function oursBoth(x: number, y: number, z: number, out: Vector3, s: number)
-		ours(b.face(x, y, z, out), s)
-		ours(b.face(x - out.X * T, y, z - out.Z * T, -out), s)
+	local function oursBoth(x: number, y: number, z: number, out: Vector3, s: number, kind: string?)
+		ours(b.face(x, y, z, out), s, kind)
+		ours(b.face(x - out.X * T, y, z - out.Z * T, -out), s, kind)
 	end
 	-- THE ERA'S BLENDER BODY (tools/blender/landmark_bodies.py): the hall and its side rooms as one model, a mesh a
 	-- colour field, in the hall's own coordinates. Under it the shell's parts are ghosts (`shell`): its solid ones
@@ -1228,16 +1231,36 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 					V(s * hw * 0.3, top + rise * 0.66, HZ - 0.1),
 					L.beam
 				)
-				lamp(b.face(s * (hw - 0.45), FLOOR + 3.9, HZ, FRONT), 1, true)
+				-- (the sheet's lanterns hang on the arch's piers, a little beside the old posts)
+				lamp(b.face(s * 6.0, FLOOR + 4.5, HZ, FRONT), 1, true)
 			end
 			if f >= 6 then
-				-- 6 two flower boxes on the gable's beam, one each side of the heart (one box in the middle hid it)
+				-- 6 two flower boxes on the gable's beam, one each side of the heart (one box in the middle hid it), and
+				-- two under the back gable's windows (low and narrower there: higher, their flowers hid the glass)
 				for _, s in { -1, 1 } do
 					flowerBox(b.face(s * hw * 0.56, top + 0.75, HZ, FRONT), 2.3, true)
+					if era == 2 and bodied then
+						flowerBox(b.face(s * hw * 0.28, top + 0.2, zb, BACK), 2.0, true)
+					else
+						flowerBox(b.face(s * hw * 0.56, top + 0.75, zb, BACK), 2.3, true)
+					end
 				end
 			end
 		end
-		heartFace = b.face(0, top + rise * 0.5, HZ - 0.3, FRONT)
+		-- (the sheet's heart is centred 1.8 over the plate)
+		heartFace = b.face(0, top + 1.8, HZ - 0.3, FRONT)
+		if bodied then
+			-- (the arch's piers: what a player walks against, the body's own are meshes)
+			for _, s in { -1, 1 } do
+				slab("FrontWall", s * 5.3, s * hw, FLOOR, top, HZ, HZ + 0.8, L.wall)
+			end
+			-- our windows, as the sheet's back: two beside the door and two in the gable over them (near the middle
+			-- stud: further out the rafter hid their top)
+			for _, s in { -1, 1 } do
+				oursBoth(s * 4.8, FLOOR + 3.6, zb, BACK, 0.75, "Window_Square")
+				ours(b.face(s * hw * 0.28, top + 2.1, zb, BACK), 0.5, "Window_Square")
+			end
+		end
 		interior(hw - T, zb - T, FLOOR + 0.2, top - 1.2)
 	elseif era == 3 then
 		-- A STONE HALL with one great arch; 14 a jettied half-timbered storey under a higher roof
@@ -1624,7 +1647,10 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		if upper ~= lower then
 			b.timber(b.face(cx, (sill + FLOOR + h) / 2, za, FRONT), half * 2, FLOOR + h - sill, L.beam)
 		end
-		frontGable(cx, half, FLOOR + h, za, zb2, half * 0.85, 0.5, upper)
+		if not (era == 2 and bodied) then
+			-- (era 2's body has the rooms' lean roofs)
+			frontGable(cx, half, FLOOR + h, za, zb2, half * 0.85, 0.5, upper)
+		end
 	end
 	-- a round lit window in a wall at `face`
 	local function roundWindow(face: CFrame, r: number)
@@ -1686,28 +1712,40 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		end
 	elseif era == 2 then
 		-- a red brick stove room with a brick chimney
-		local x1, x2 = hw, hw + 5.6
-		sideRoom(x1, x2, z0, z1, 5.2, L.lower, L.lower)
+		local x1, x2 = hw, hw + 7.2
+		-- (under the body the block stays under its lean roof's low end: at 5.2 its outer edge stood through the tiles)
+		sideRoom(x1, x2, z0, z1, if bodied then 4.3 else 5.2, L.lower, L.lower)
 		b.trim("RoomPlinth", x2 - x1 + 0.3, 0.6, 0.4, b.at((x1 + x2) / 2, FLOOR + 0.3, z0 - 0.1), L.stone)
-		local window = b.face(x1 + 1.5, FLOOR + 3.2, z0, FRONT)
-		if not painted("Window_Shutters", window, 0.5, 0.3) then
-			b.window(window, 1.3, 1.5, L.frame, L.glass, { shutters = L.shutters, glow = true })
+		if bodied then
+			-- (the sheet's stove room has no window in its front: one in its outer end)
+			ours(b.face(x2, FLOOR + 3.4, zm, V(1, 0, 0)), 0.7, "Window_Square")
+		else
+			local window = b.face(x1 + 1.5, FLOOR + 3.2, z0, FRONT)
+			if not painted("Window_Shutters", window, 0.5, 0.3) then
+				b.window(window, 1.3, 1.5, L.frame, L.glass, { shutters = L.shutters, glow = true })
+			end
 		end
-		chimney(x2 - 1.3, z1 - 1.4, FLOOR + 12.5, 1.7, L.lower)
+		-- (the body's chimney: 2.4 wide at the hall's side, to 11.4; the pot is this one's)
+		chimney(hw + 2.5, zc + 0.5, FLOOR + 11.4, 2.4, L.lower)
 		if f >= 7 then
 			-- 7 a bread-oven mouth with a glowing fire in the stove room's front, under its own little tiled roof
 			fireMouth(b.face(x1 + 3.9, FLOOR, z0, FRONT), L.stone, L.roof)
 		end
 		if f >= 8 then
 			-- 8 a tiled bay on the hall's right side with a round lit window: the right wing
-			local xa, xb = -hw - 5.2, -hw
+			local xa, xb = -hw - 4.6, -hw
 			sideRoom(xa, xb, z0, z1, 5, L.wall, L.wall)
 			for _, x in { xa + 0.3, xb - 0.3 } do
 				b.trim("BayPost", 0.5, 5, 0.3, b.at(x, FLOOR + 2.5, z0 - 0.1), L.beam)
 			end
 			b.trim("BayRail", xb - xa, 0.4, 0.3, b.at((xa + xb) / 2, FLOOR + 4.8, z0 - 0.1), L.beam)
-			roundWindow(b.face((xa + xb) / 2, FLOOR + 3.1, z0, FRONT), 0.95)
-			flowerBox(b.face((xa + xb) / 2, FLOOR + 1.5, z0, FRONT), 2.8)
+			if bodied then
+				-- (the sheet's wing has a square window and no flower box)
+				ours(b.face((xa + xb) / 2, FLOOR + 3.0, z0, FRONT), 0.7, "Window_Square")
+			else
+				roundWindow(b.face((xa + xb) / 2, FLOOR + 3.1, z0, FRONT), 0.95)
+				flowerBox(b.face((xa + xb) / 2, FLOOR + 1.5, z0, FRONT), 2.8)
+			end
 		end
 	elseif era == 3 then
 		-- a round stone turret under a red cone roof, its chimney behind; the right wing half-timbered

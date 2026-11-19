@@ -617,7 +617,8 @@ Left open for this step (STATUS, "Not verified"): side and back walls not walked
 of the grow split at the Granary, Kitchen and Garden. (The Garden's flower box over its gable window: fixed at era 2,
 2026-11-20, a smaller box on the tie, the window 0.6 under the head rail.) A part shell of a different roof shape than
 its body (a side-gabled shell under a front-gabled body) shows its gable walls through the slopes as spikes: under a
-body keep only the shell pieces that fit inside it (the Garden's `tiledRoof`).
+body keep only the shell pieces that fit inside it (the Garden's `tiledRoof`). The same for a side room's collider block:
+it is flat on top, so under a lean roof it stays under the roof's LOW end (the Breeding House's stove room, 5.2 to 4.3).
 
 ## 4. Least time, least tokens
 
