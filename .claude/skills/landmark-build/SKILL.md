@@ -171,7 +171,8 @@ worked example of one builder for several eras (`granary(era)`, `SHELL_LATER`, `
   walls opened behind them, in this order once its body is built: (1) the preview of the house
   (`real_kit_preview.luau`, then `landmark_preview.luau`) at each era's FIRST level that has all its windows (the
   Granary's era 5: 41), then `tools/map/window_openings.luau` lists the windows `b.finish()` opened (where they are,
-  their scale), keyed by the body's first word and era (`Breeding1` for `BreedingBody1`), and
+  their scale), keyed by the body's first word and era (`Breeding1` for `BreedingBody1`; the `Boathouse` module's
+  bodies are `DockBody*`, so it is keyed `Dock1`), and
   `tools/map/merge_openings.py <result> Breeding1` puts ONLY the remodelled eras into
   `art/models/windows/openings.json` (the preview returns all five; an era not remodelled yet must not be cut);
   (2) `landmark_bodies.py` rebuilds the bodies: `window_cut.py`

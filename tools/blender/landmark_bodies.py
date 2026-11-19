@@ -7637,12 +7637,13 @@ def training(era, part="body"):
 # (the boathouse on the pond's bank, its whole front open to the water, and the lighthouse beside it. The floor, the
 # landing, the fish, the glass, the columns, the battlements, the lighthouse's door, gallery, lantern room and cap and
 # the kit's pieces stay the module's)
-D_FIELDS = ("Stone", "Wall", "Lower", "Beam", "Gold", "Board", "Roof", "Frame", "Glass", "Shutters", "White", "Red")
+D_FIELDS = ("Stone", "Wall", "Lower", "Beam", "Gold", "Board", "Roof", "Frame", "Glass", "Shutters", "White", "Red", "Iron")
 DF, D_X, D_Z0, D_Z1 = 0.4, -2.0, 28.6, 39.0  # the module's FLOOR, BX, HZ and zb
 D_LX, D_LZ = 12.0, 32.5  # the lighthouse's middle
-D_LOOK = {1: (7.6, 5.6, 5.4), 2: (8.0, 6.0, 5.6), 3: (8.2, 6.8, 5.4), 4: (8.4, 7.0, 8.4), 5: (8.4, 11.0, 5.0)}  # hw, wallH, rise
+D_LOOK = {1: (7.6, 5.1, 5.4), 2: (8.0, 6.0, 5.6), 3: (8.2, 6.8, 5.4), 4: (8.4, 7.0, 8.4), 5: (8.4, 11.0, 5.0)}  # hw, wallH, rise
 D_GROWN = {1: (1, 1), 2: (1, 2), 3: (2, 3), 4: (3, 4), 5: (4, 5)}  # how far the lighthouse has grown: "light", "tall"
-D_SAME = dict(Glass=rgb(238, 158, 60), Shutters=rgb(176, 128, 78), White=rgb(244, 240, 230), Red=rgb(204, 62, 54))
+D_SAME = dict(Glass=rgb(238, 158, 60), Shutters=rgb(176, 128, 78), White=rgb(244, 240, 230), Red=rgb(204, 62, 54),
+	Iron=rgb(60, 60, 66))  # (the rivets in the hamlet's gables, dark as the Granary's)
 D_PAINT = {
 	1: dict(Stone=rgb(150, 146, 138), Wall=rgb(204, 120, 62), Lower=rgb(176, 96, 46), Beam=rgb(150, 78, 34),
 		Gold=rgb(236, 190, 70), Board=rgb(118, 60, 26), Roof=rgb(238, 172, 60), Frame=rgb(160, 86, 36), **D_SAME),
@@ -7733,10 +7734,165 @@ def dock_set(era):
 						rr = R(k * hd) + 0.24
 						G.stud(dst["Gold"], (D_LX + c * rr, -(D_LZ + s * rr), y0 + k * hd), (c, -s, 0), 0.16)
 
-	if era <= 2:
+	if era == 1:
+		# A PLANK BOATHOUSE ON PILES, measured on dock_views_era1.webp with a pixel grid (docs/areas/village-v2/
+		# dock-remodel.md; 0.0375 stud a pixel: the front's 411 px between the corner posts' outer faces are
+		# hw * 2 + 2 * B1F): the whole front open between two corner posts under a tie beam on knee braces, a deck rim
+		# on piles under the walls, plank walls to a plate, the back's plank door between two windows under a king
+		# post gable, four tiers of straw. The frame is the Training Hall's standard (landmark-build items 22, 24, 25):
+		# ONE post a corner, timbers by rank, joints cut tight, rivets only in the gables (dark iron, 0.31 in the game
+		# at HouseScale 2.45)
+		DM, DV, DR, DD = (-0.6, 0.35), (-0.458, 0.207), (-0.505, 0.255), (-0.36, 0.11)
+		B1F, PIN, PDEEP = DV[1], 6.75, 1.05  # the posts' face; a corner post's inner x and depth
+		POUT = hw + B1F
+		PX = (PIN + POUT) / 2  # a corner post's middle line
+		DECK0, DECK1 = DF - 0.7, DF + 0.04  # the deck rim beams (the module's floor top is DF)
+		FT0, FT1 = DF + 5.25, DF + 6.2  # the tie beams, front and back, their ends on the rafters
+		TM = (FT0 + FT1) / 2
+		PL0 = top - 0.7  # the side plates' underside
+		PITCH = 0.93  # (43 degrees, the front's rafters)
+		RL = math.sqrt(1 + PITCH * PITCH)
+		RK = 0.8 * RL  # a rafter's depth, plumb
+		V9 = DF + 12.3  # the top tier's straw closes over the gables there
+		SU = e - PDEEP  # the side walls' ends, at the corner posts
+
+		def rbot(u):
+			# a rafter's underside: it seats on the corner post's inner top corner
+			return top + PITCH * (PIN - abs(u))
+
+		def rmid(u):
+			return rbot(u) + RK / 2
+
+		def under(s):
+			return cut_line((s * PIN, top), -s * PITCH, -1)
+
+		def across(s, u):
+			# the rafter's middle line straight across from where a timber's middle line meets its underside at |u|
+			return s * (u + PITCH * 0.4 / RL), rbot(u) + 0.4 / RL
+
+		def nail(t, u, v):
+			# a joint's rivet (the Garden's head in the game: 0.31 / 2.45), on a main timber's face
+			rivet(t, u, v, DM[1] - 0.01, 0.127, "Iron")
+
+		def brace(t, a, b, w, cuts):
+			# a brace from a to b (u, v: where its middle line meets the timbers it stops on), its ends cut on them
+			du, dv = b[0] - a[0], b[1] - a[1]
+			member(t["Beam"], (a[0] - du * 0.3, a[1] - dv * 0.3), (b[0] + du * 0.3, b[1] + dv * 0.3), w, *DD, cuts)
+
+		def gplanks(m, u0, u1, v0, v1, cuts, w=0.7):
+			# planks() cut to a gable's outline
+			k = max(1, round((u1 - u0) / w))
+			step = (u1 - u0) / k
+			for i in range(-1, k):
+				a, b = (u0, u1) if i < 0 else (u0 + i * step + 0.03, u0 + (i + 1) * step - 0.03)
+				poly = [(a, v0), (b, v0), (b, v1), (a, v1)]
+				for c, nrm in cuts:
+					poly = clip(poly, c, nrm)
+				if len(poly) >= 3:
+					plate(m, poly, -T, -0.04 if i < 0 else (0.05 if i % 2 else 0.0))
+
+		def pile(x, z, collar):
+			# a round pile down into the water (the mid ones carry a collar under the deck)
+			prof = [(0.6, -3.0), (0.6, DECK0 - (0.5 if collar else 0.0))]
+			if collar:
+				prof += [(0.74, DECK0 - 0.5), (0.74, DECK0 - 0.18), (0.6, DECK0)]
+			G.lat(beam, prof, 10, x, -z)
+
+		ZF, ZB = Z0 + 0.42, Z1 - 0.42  # (the piles' and posts' middle lines, front and back)
+		for x in (-PX, -hw / 3, hw / 3, PX):
+			for z in (ZF, ZB):
+				pile(x, z, abs(x) < PX - 1)
+		for s in (-1, 1):
+			for k in (1, 2):
+				pile(s * PX, ZF + (ZB - ZF) * k / 3, True)
+			for zf, d in ((Z0, 1), (Z1, -1)):
+				# each corner: ONE post to the plate on its deck block
+				mbox(beam, s * PIN, s * POUT, DF, top, zf - d * B1F, zf + d * PDEEP, 0.06)
+				mbox(beam, s * (PX - 0.73), s * (PX + 0.72), DF - 0.85, DF + 0.1, zf - d * 0.31, zf + d * 1.14, 0.06)
+		# the deck's rim beams between the blocks, under the walls
+		mbox(beam, -PX + 0.73, PX - 0.73, DECK0, DECK1, Z0 - 0.35, Z0 + 0.6, 0.04)
+		mbox(beam, -PX + 0.73, PX - 0.73, DECK0, DECK1, Z1 - 0.6, Z1 + 0.35, 0.04)
+		for s in (-1, 1):
+			mbox(beam, s * (hw - 0.6), s * (hw + 0.35), DECK0, DECK1, Z0 + 1.14, Z1 - 1.14, 0.04)
+
+		def t1_gable(t, closed, back=False):
+			# a gable on its tie beam: rafters seated on the corner posts, a strut each side from the tie to the rafter
+			# (the back's king post too), all running up into the top tier's straw. Its rivets: the struts' heads on
+			# the rafters, the king post's foot on the tie
+			bm = t["Beam"]
+			if closed:
+				gplanks(t["Wall"], -PIN, PIN, FT1 - 0.05, V9, (under(-1), under(1)))
+			for s in (-1, 1):
+				member(bm, (s * (POUT + 0.6), rmid(POUT + 0.6)), (0, rmid(0)), 0.8, *DM,
+					(cut_u(s * POUT, -s), cut_u(0, s), cut_v(top, 1), cut_v(V9, -1)))
+				ua, ub = (0.55, 3.0) if back else (2.4, 3.9)
+				brace(t, (s * ua, FT1), (s * ub, rbot(ub)), 0.6, (cut_v(FT1, 1), under(s)))
+				nail(t, *across(s, ub))
+			if back:
+				member(bm, (0, FT1 - 0.3), (0, rbot(0) + 1), 0.7, *DV, (cut_v(FT1, 1), under(-1), under(1)))
+				nail(t, 0, TM)
+
+		# the front: a knee brace each side from the corner post to the tie beam; nothing else, the whole front open
+		t = mk()
+		for s in (-1, 1):
+			brace(t, (s * PIN, DF + 3.43), (s * 4.7, FT0), 0.6, (cut_u(s * PIN, -s), cut_v(FT0, -1)))
+		member(t["Beam"], (-PIN, TM), (PIN, TM), FT1 - FT0, *DM, (under(-1), under(1)))
+		front.put(body, t)
+		# the sides: planks between the posts to a plate, a brace rising from each corner post to the plate (the one
+		# window a side is the game's)
+		for s, F in sides:
+			t = mk()
+			lbox(t["Beam"], -SU, SU, PL0, top, *DM, 0.05)
+			planks(t["Wall"], -SU, SU, DF, PL0)
+			for d in (1, -1):
+				u = -d * SU
+				brace(t, (u, DF + 2.1), (u + d * 1.3, PL0), 0.6, (cut_u(u, d), cut_v(PL0, -1)))
+			F.put(body, t)
+		# the back: the tie beam as the front's, planks to it, the plank door in its frame (jambs under a head), a
+		# brace from each corner post to the tie; its gable closed, the king post in it (the two windows are the game's)
+		t = mk()
+		bm = t["Beam"]
+		member(bm, (-PIN, TM), (PIN, TM), FT1 - FT0, *DM, (under(-1), under(1)))
+		for s in (-1, 1):
+			outer = sorted((s * 1.75, s * PIN))
+			planks(t["Wall"], outer[0], outer[1], DF, FT0)
+			lbox(bm, s * 1.05, s * 1.75, DF, DF + 3.4, *DV, 0.05)  # (the door's jamb)
+			brace(t, (s * PIN, DF + 3.3), (s * 4.8, FT0), 0.6, (cut_u(s * PIN, -s), cut_v(FT0, -1)))
+		lbox(bm, -1.75, 1.75, DF + 3.4, DF + 4.0, *DR, 0.05)  # (the door's head)
+		planks(t["Wall"], -1.75, 1.75, DF + 4.0, FT0)
+		lbox(t["Lower"], -1.05, 1.05, DF, DF + 3.4, -0.3, -0.02)
+		for i in range(4):
+			lbox(t["Lower"], -1.05 + i * 0.525 + 0.02, -1.05 + (i + 1) * 0.525 - 0.02, DF, DF + 3.38, -0.1, 0.06 if i % 2 else 0.02)
+		for v0 in (DF + 0.3, DF + 2.55):
+			lbox(t["Board"], -1.0, 1.0, v0, v0 + 0.4, 0.0, 0.16, 0.03)
+		G.ball(t["Gold"], (-0.75, 0.2, DF + 1.45), 0.2)
+		t1_gable(t, True, back=True)
+		back.put(body, t)
+
+		def gable_cut(y):
+			# the straw stops over the rafters' outer edge (the rivets on their middle lines show)
+			return max(0.0, PIN - (max(y, top) - top - RK) / PITCH + 0.55)
+
+		# (each tier fitted to the sheet's outline, front and side, each fringe standing proud of the tier under it; the
+		# lower three stop at the gables' rafters, the top one runs on across the gables and closes in the crown)
+		roof = body["Roof"]
+		straw_tier(roof, ZC, DF + 4.9, DF + 7.6, (9.17, 7.3), (e + 1.45, e + 0.4), 1.3, cut=gable_cut, bulge=2.0)
+		straw_tier(roof, ZC, DF + 7.4, DF + 9.6, (7.39, 5.1), (e + 0.95, e + 0.25), 1.3, cut=gable_cut, bulge=2.0)
+		straw_tier(roof, ZC, DF + 9.4, DF + 11.3, (5.23, 3.0), (e + 0.6, e + 0.1), 1.3, cut=gable_cut, bulge=2.0)
+		straw_tier(roof, ZC, DF + 11.05, DF + 12.3, (3.08, 1.8), (e + 0.4, e - 0.5), 1.5, crown=DF + 13.0, bulge=2.0)
+		# the open truss of the first levels (its king post on the tie beam), then the plank gable that closes it (the
+		# fish hangs on it)
+		t = mk()
+		t1_gable(t, False)
+		member(t["Beam"], (0, FT1 - 0.3), (0, V9 + 1), 0.7, *DV, (cut_v(FT1, 1), cut_v(V9, -1)))
+		nail(t, 0, TM)
+		front.put(parts["truss"], t)
+		t = mk()
+		t1_gable(t, True)
+		front.put(parts["gable"], t)
+	elif era == 2:
 		# A TIMBER BOATHOUSE: four posts down into the water under a header, the whole front open, its gable to the
-		# front; plank walls under thatch at the hamlet, plaster on blue beams under tiles at the village. A plank
-		# door between two windows at its back.
+		# front; plaster on blue beams under tiles at the village. A plank door between two windows at its back.
 		sill = DF + 1.4
 		hz = Z0 + (0.2 if era == 1 else 0.25)
 		for x in posts:

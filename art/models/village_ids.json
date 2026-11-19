@@ -639,14 +639,6 @@
 			"DockBody5_Wall": 112900456241832
 		}
 	},
-	"DockGable1": {
-		"model": 137197494690359,
-		"texture": 0,
-		"pieces": {
-			"DockGable1_Beam": 134999700603361,
-			"DockGable1_Wall": 129162315870957
-		}
-	},
 	"DockLight1": {
 		"model": 116614959401711,
 		"texture": 0,
@@ -758,13 +750,6 @@
 			"DockTall5_Gold": 134345513952006,
 			"DockTall5_Stone": 101383843333748,
 			"DockTall5_Wall": 98770249181489
-		}
-	},
-	"DockTruss1": {
-		"model": 131667947215226,
-		"texture": 0,
-		"pieces": {
-			"DockTruss1_Board": 83999974512289
 		}
 	},
 	"DockVault5": {
@@ -1183,21 +1168,6 @@
 			"PropFenceStoneBare": 112715886436414
 		},
 		"tex": "MeshyPropFenceStoneBare"
-	},
-	"DockBody1": {
-		"model": 100905511668669,
-		"texture": 0,
-		"pieces": {
-			"DockBody1_Beam": 86779469559011,
-			"DockBody1_Board": 110932515642556,
-			"DockBody1_Frame": 84988286542364,
-			"DockBody1_Glass": 108151202795190,
-			"DockBody1_Lower": 121760441279827,
-			"DockBody1_Roof": 119123720128190,
-			"DockBody1_Shutters": 116827104770758,
-			"DockBody1_Stone": 139056677369801,
-			"DockBody1_Wall": 106706056620948
-		}
 	},
 	"windows": {
 		"model": 80328998634169,
@@ -1690,6 +1660,36 @@
 		"pieces": {
 			"KitchenTruss1_Beam": 70903884447529,
 			"KitchenTruss1_Iron": 76480229729176
+		}
+	},
+	"DockBody1": {
+		"model": 103549310708515,
+		"texture": 0,
+		"pieces": {
+			"DockBody1_Beam": 109522194420832,
+			"DockBody1_Board": 113154556228459,
+			"DockBody1_Gold": 128100832726735,
+			"DockBody1_Iron": 122385298322652,
+			"DockBody1_Lower": 115458509393494,
+			"DockBody1_Roof": 96241948551882,
+			"DockBody1_Wall": 111130199913009
+		}
+	},
+	"DockGable1": {
+		"model": 135313050564503,
+		"texture": 0,
+		"pieces": {
+			"DockGable1_Beam": 79561778166492,
+			"DockGable1_Iron": 78710388103179,
+			"DockGable1_Wall": 99476205657535
+		}
+	},
+	"DockTruss1": {
+		"model": 71898258809892,
+		"texture": 0,
+		"pieces": {
+			"DockTruss1_Beam": 119786245100240,
+			"DockTruss1_Iron": 84285012542891
 		}
 	}
 }

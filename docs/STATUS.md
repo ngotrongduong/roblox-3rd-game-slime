@@ -21,8 +21,12 @@
   rivets on their timbers' new faces, the audit ok, no window shut. `GranaryBody1`, `KitchenBody1`, `KitchenTruss1`,
   `KitchenGable1`, `KitchenLean1`, `KitchenStack1`, `GardenBody1`, `GardenTruss1`, `GardenGable1`, `GardenLean1`
   re-uploaded; seen in Play from three quarters (`review/*-era1-ranks-*-play.jpg`), no errors. Not seen: a phone.
-- **Next (the owner's order)**: the Dock's era 1 remodelled from its sheet (still no `b.finish()`), with the ranks;
-  then era 2 of all six. The bodies are about 12k triangles (the
+- **Done, the Dock's era 1** (`dock-remodel.md`): remodelled from its four-side sheet on a grid (open front to the
+  water between corner posts, knee braces, a tie, four fat straw tiers, the plank back with its door and two windows),
+  timbers by rank, rivets to the standard, our `Window_Lashed` seen through (8 open; `b.finish()` added). `DockBody1`,
+  `DockTruss1`, `DockGable1` uploaded; Play at 1 and 10, walked in (`review/dock-era1-*-play.jpg`). Not seen: a
+  phone. Era 1 of all six houses is now to one standard.
+- **Next (the owner's order)**: era 2 of all six, each remodelled from its sheet first. The bodies are about 12k triangles (the
   straw 8.5-9.6k of it) against a building's 1,500-4,000: thin the straw for phones in that round.
 
 ## 2026-11-19 — the Garden's era 1 rivets and corners; the rivet audit

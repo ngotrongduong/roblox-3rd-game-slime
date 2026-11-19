@@ -15,8 +15,9 @@ for _, folder in workspace:GetChildren() do
 		for _, m in folder:GetChildren() do
 			local level = tonumber(m.Name:match("^L(%d+)$"))
 			if level then
-				-- the body's own first word (window_cut reads "Breeding1" off BreedingBody1, "Training1" off TrainingBody1)
-				local key = house:match("^%u%l+") .. math.ceil(level / 10)
+				-- the body's own first word (window_cut reads "Breeding1" off BreedingBody1, "Training1" off TrainingBody1;
+				-- the Boathouse module wears DockBody*)
+				local key = (house == "Boathouse" and "Dock" or house:match("^%u%l+")) .. math.ceil(level / 10)
 				local list, blind = {}, 0
 				for _, d in m:GetDescendants() do
 					local window = d:GetAttribute("Window")

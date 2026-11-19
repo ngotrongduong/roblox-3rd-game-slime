@@ -105,7 +105,7 @@ local LOOKS: { Look } = {
 	{ -- 1 hamlet
 		hw = 7.6,
 		depth = 10.4, -- (the owner, 2026-11-17: the house at least as deep as the pier is long, once it has grown)
-		wallH = 5.6,
+		wallH = 5.1, -- (the sheet's plate, 5.06 over the floor)
 		rise = 5.4,
 		-- (each era's colours measured on its four-side sheet, the lit tone of each surface: orange-brown timber here)
 		wall = C(204, 120, 62),
@@ -356,7 +356,8 @@ local function raise(m: Instance, area: CFrame, level: number)
 	end
 	-- THE BLENDER BODY of the era: one mesh a colour field, drawn in this frame's own coordinates
 	local bodyName = "DockBody" .. era
-	local bodied = LibraryKit.find(bodyName .. "_Stone") ~= nil -- the one field every era's body has
+	-- (the hamlet's body has no stone: its timber is the field every era's body has)
+	local bodied = LibraryKit.find(bodyName .. "_Stone") ~= nil or LibraryKit.find(bodyName .. "_Beam") ~= nil
 	local function shell(on: boolean)
 		b.ghost(if on and bodied then SHELL else nil)
 	end
@@ -373,7 +374,21 @@ local function raise(m: Instance, area: CFrame, level: number)
 		{ "Shutters", PLANK },
 		{ "White", WHITE },
 		{ "Red", RED },
+		{ "Iron", IRON }, -- (the rivets in the hamlet's gables, dark as the Granary's)
 	}
+	-- OUR WINDOWS (tools/blender/window_framed.py; as the Training Hall's): the hamlet's lashed one at `cf`, `s` times
+	-- its size, its surround in the timber, its lashings in rope
+	local function ours(cf: CFrame, s: number)
+		if piece("Window_Lashed", cf, s, s, s, L.board) then
+			piece("Window_Lashed_Frame", cf, s, s, s, L.beam)
+			piece("Window_Lashed_Trim", cf, s, s, s, ROPE, M.SmoothPlastic)
+		end
+	end
+	-- ... on both faces of a wall `T` thick, where the room behind it is seen
+	local function oursBoth(x: number, y: number, z: number, out: Vector3, s: number)
+		ours(b.face(x, y, z, out), s)
+		ours(b.face(x - out.X * T, y, z - out.Z * T, -out), s)
+	end
 	local function worn(model: string)
 		for _, slot in slots do
 			piece(model .. "_" .. slot[1], b.at(0, 0, 0), 1, 1, 1, slot[2], slot[3])
@@ -913,7 +928,22 @@ local function raise(m: Instance, area: CFrame, level: number)
 	local header = if bodied then hw * 2 - 0.2 else hw * 2 + 0.6
 
 	shell(true)
-	if era == 1 then
+	if era == 1 and bodied then
+		-- A PLANK BOATHOUSE ON PILES (remodelled on its four-side sheet: docs/areas/village-v2/dock-remodel.md): the
+		-- front open between two corner posts under a tie beam, plank walls, a closed back with its plank door. Under
+		-- the model every ghost below stays inside it
+		walls(FLOOR, top, L.wall)
+		for _, s in { -1, 1 } do
+			-- (ONE corner post a corner: the model's, 1.06 wide, its middle line 7.28 out)
+			b.box("Post", 1.06, wallH, 1.25, b.at(BX + s * 7.28, FLOOR + wallH / 2, HZ + 0.42), L.beam)
+			-- our windows: one in each side wall, two in the back beside the door
+			oursBoth(BX + s * hw, FLOOR + 2.5, zc, V(s, 0, 0), 1)
+			oursBoth(BX + s * 4.2, FLOOR + 2.66, zb, V(0, 0, 1), 0.8)
+		end
+		-- (a low gable ghost, under the rafters; the front end is the model's)
+		frontGable(BX, hw, top, HZ, zb, 2, 0.4, L.wall, -1)
+		fishY, fishZ, fishR, frontZ = top + 2.9, HZ - 0.06, 2.3, HZ - 0.2
+	elseif era == 1 then
 		walls(FLOOR, top, L.wall)
 		for _, s in { -1, 1 } do
 			b.trim("WallBand", T + 0.2, 1.4, depth, b.at(BX + s * (hw - T / 2), FLOOR + 0.7, zc), L.lower)
@@ -1579,6 +1609,7 @@ local function raise(m: Instance, area: CFrame, level: number)
 		boat(b.at(BOAT_X, WATER + 0.32, BOAT_Z) * CFrame.Angles(0, math.rad(172), 0), boatForm)
 		b.rod("Mooring", 0.05, V(BOAT_X + 1.1, WATER + 1.15, BOAT_Z - 1), V(PIER_X - 2.6, 0.6, BOAT_Z - 0.65), ROPE)
 	end
+	b.finish() -- (our windows opened through the walls behind them)
 end
 
 -- The Boathouse at its drawn size, then its house grown (Config.Village.HouseScale) and set back on the pond's far
