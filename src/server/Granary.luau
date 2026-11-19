@@ -930,8 +930,9 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		-- the owner's window in the gable, between the body's studs
 		painted("Window_Green", gf(0, 14.4), 1.3)
 	elseif era == 3 and bodied then
-		-- (the town's: the big one of the front's steep gable, between its studs, under the collar)
-		painted("Window_StoneArch", gf(0, 12.9), 1.25)
+		-- (the town's: the front gable's, between its studs, under the collar: a square one in the era's timber, the
+		-- owner's choice, 2026-11-19, for a square timber bay; tools/blender/window_framed.py)
+		piece("Window_Square", gf(0, 12.75), 1.1, 1.1, 1.1, L.beam)
 	elseif era > 1 then
 		-- (the hamlet's gable has the body's louvred vent between its queen posts, as its sheet draws it)
 		-- an arched window in the gable, as the sheets draw it (2026-11-18; it was a round one; the body's own is the same)
@@ -1163,15 +1164,14 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		painted("Window_Green", b.face(wx, 18.55, wc, LEFT), 0.65)
 	elseif era == 3 and W then
 		leanHi = LEAN_3[4]
-		-- the town's (his stone arch): one a storey each side of the door; three in the back's
-		-- timbered storey and one each side of its door; one a storey on the left wall behind the wing; two under the
-		-- right's wall gable and one in it; one in each of the wing's walls and its gable (the front gable's is with the
-		-- gable)
+		-- the town's (his stone arch): one each side of the door in the stone storey (the timbered one's two small ones
+		-- went, 2026-11-19: their bays are timber); three in the back's timbered storey and one each side of its door;
+		-- one a storey on the left wall behind the wing; two under the right's wall gable and one in it; one in each of
+		-- the wing's walls and its gable (the front gable's is with the gable)
 		local back = Vector3.new(0, 0, 1)
 		local wx, wc = hw + W.out, (WING_Z0 + wz1) / 2
 		for _, s in { -1, 1 } do
 			painted("Window_StoneArch", b.face(s * 8.8, 3.9, 0, FRONT), 0.85)
-			painted("Window_StoneArch", b.face(s * 7.8, 11.1, 0, FRONT), 0.68)
 			painted("Window_StoneArch", b.face(s * 5.8, 4.2, d, back), 0.9)
 			painted("Window_StoneArch", b.face(s * 5.4, 11.85, d, back), 0.75)
 			painted("Window_StoneArch", b.face(-hw, 11.6, ZT_3 + s * 2.3, RIGHT), 0.72)

@@ -120,6 +120,16 @@ and the right wall stops from inside and out. Left for the owner's marks: the sh
 eaves lower, and its front shows the corner tower among the silos.
 Not seen: a phone, the other levels of era 3, the back in Play.
 
+The front's timbered storey, the owner's marks (2026-11-19: the hip's tiles ran across the gablet's window, "2 cái cửa
+sổ nhỏ có thể bỏ đi, ô cửa giữa nhà thì có thể chọn khung cửa sổ vuông, sửa các thanh xà ngang xà dọc lại cho đúng
+theo nguyên tắc"): the hip's eave stops at the gablet's verges and behind them starts 0.6 up the slope from the wall
+(begun at the face, its first course's lip showed through the plaster as a red line); the two small windows went, their
+bays a post (7.6) and a brace each; the middle bay between the studs holds `Window_Square` (1.1, in the era's beam
+colour). Every timber meets what it runs to (item 22): plates from the corners to the studs, braces cut into their
+corners, the gablet's rafters from the plates to the king post, the collar's ends cut on the rafters, a rivet on each
+joint. 22 open, 2 dark (`openings.json`, "Granary3"). Seen in Play at level 30, close and whole
+(`review/granary-era3-front-timbers.jpg`, `review/granary-era3-front-whole.jpg`).
+
 ## Era 4 (level 40)
 
 The sheet: a glasshouse hall, a tall brick storey under a band of glass in a riveted iron frame, a low slate roof with

@@ -455,6 +455,9 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
       ring round it ("1 khung cửa sổ thì chỉ có 1 khung vòm đá thôi"). Our pieces in Play are named `<piece>Part`.
       He approved them as the standard ("khung cửa sổ rất đẹp, cứ như vậy mà làm"): a new house's windows are ours
       from the start, each layer a real bevelled piece, colours from the era, checked close in Play.
+    - **No roof across a gable's face**: a hip's or a pent's eave stops at a gable's verges (the Granary's era 3 ran
+      across its gablet's window); behind the gable the slope starts a little up from the wall (`tiled`'s `a_from`),
+      not at its face, or the first course's lip shows through the plaster as a line.
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.

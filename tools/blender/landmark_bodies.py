@@ -1658,18 +1658,35 @@ def granary3():
 	G.prism(t["Wall"], [(-gw + drop_g / gp, wall_h), (gw - drop_g / gp, wall_h), (0, gtop - drop_g)], -T, 0)
 	lbox(t["Beam"], -hw - 0.3, hw + 0.3, sill[0], sill[1], P0, P1 + 0.1, 0.07)
 	pl = (wall_h - P1 * ph - drop_h - 0.6, wall_h - P1 * ph - drop_h - 0.05)  # (under the hip's eave)
+	# (the owner, 2026-11-19, item 22: every timber runs to what it meets, cut on it, a rivet on each joint; the bays
+	# that held the two small windows a post and a brace each, his square window between the studs in the middle.
+	# The plates run from the corners to the studs; the gablet's rafters from the plates to the king post under its
+	# verges, the collar's ends cut on them)
+	vr = lambda u: gtop - drop_g - 0.35 - gp * abs(u)  # (a rafter's middle line)
+	und = vr(0) - 0.21 * math.sqrt(1 + gp * gp)  # (its underside at the middle)
+	pm, cm = (pl[0] + pl[1]) / 2, 15.3  # (the plate's and the collar's middles)
 	for s in (-1, 1):
-		a, b = sorted((s * 3.3, s * (hw + 0.3)))
+		a, b = sorted((s * 2.9, s * (hw + 0.3)))
 		lbox(t["Beam"], a, b, pl[0], pl[1], P0, P1 + 0.04, 0.06)
 		post(t, s * 10.65, sill[1], pl[0], 0.8)
+		post(t, s * 7.6, sill[1], pl[0], 0.7)
 		post(t, s * 4.9, sill[1], pl[0], 0.7)
-		post(t, s * 2.6, sill[1], 15.1, 0.6)
-		brace(t, (s * 4.45, pl[0] - 0.1), (s * 3.05, sill[1] + 0.15), w=0.42)
-		brace(t, (s * 4.6, under_g(4.6) - 0.35), (s * 0.5, under_g(0.5) - 0.35), w=0.42)
-		for u in (10.65, 4.9, 2.6):
+		post(t, s * 2.6, sill[1], cm - 0.2, 0.6)
+		cut_in = lambda u0, u1: (cut_u(s * u0, -s), cut_u(s * u1, s), cut_v(pl[0], -1), cut_v(sill[1], 1))
+		tbrace(t, (s * 10.25, pl[0]), (s * 7.95, sill[1]), 0.42, P0 + 0.02, P1 - 0.03, cut_in(10.25, 7.95), 0.6, "Band")
+		tbrace(t, (s * 4.55, pl[0]), (s * 2.9, sill[1]), 0.42, P0 + 0.02, P1 - 0.03, cut_in(4.55, 2.9), 0.5, "Band")
+		member(t["Beam"], (0.0, vr(0)), (s * 7.0, vr(7.0)), 0.42, P0, P1, (cut_u(s * 0.25, s), cut_v(pl[1], 1)))
+		for u in (10.65, 7.6, 4.9, 2.6):
 			rivet(t, s * u, (sill[0] + sill[1]) / 2)
-	lbox(t["Beam"], -2.9, 2.9, 15.1, 15.5, P0, P1 + 0.04, 0.06)
-	post(t, 0, 15.5, gtop - drop_g - 0.25, 0.5)
+		for u in (10.65, 7.6, 4.9, 3.25):
+			rivet(t, s * u, pm)
+		for u in (0.75, 3.05, 5.55):
+			rivet(t, s * u, vr(u))
+		rivet(t, s * 2.6, cm)
+	member(t["Beam"], (-4.0, cm), (4.0, cm), 0.4, P0, P1 + 0.04,
+		(cut_line((0.0, und), -gp, -1), cut_line((0.0, und), gp, -1)))
+	post(t, 0, cm + 0.2, gtop - drop_g - 0.25, 0.5)
+	rivet(t, 0, cm)
 	F[0].put(out, t)
 	# (its brackets)
 	for x in (6.0, 10.9):
@@ -1835,8 +1852,17 @@ def granary3():
 		tiled(roof, "z", (-eave_x, eave_y), (0, ridge), za, zb, rows, t_roof, a_from=af,
 			cut0=lambda p, za=za: max(za, hip_z(p)))
 	rows_h = max(3, rnd(math.hypot(z_h + over_f, rise + over_f * ph) / 1.15))
-	tiled(roof, "x", (-over_f, wall_h - over_f * ph), (z_h, ridge), -eave_x, eave_x, rows_h, t_roof,
-		cut=lambda p: (rise - ph * p) / pitch + 0.05, cut0=lambda p: -(rise - ph * p) / pitch - 0.05)
+	# (the owner, 2026-11-19: the hip's eave ran on across the gablet's foot, over its window. It stops at the gablet's
+	# verges; between them the hip starts at the wall, under the gablet's roof)
+	hip1 = lambda p: (rise - ph * p) / pitch + 0.05
+	hip0 = lambda p: -(rise - ph * p) / pitch - 0.05
+	g = gw + over_g
+	h_eave = (-over_f, wall_h - over_f * ph)
+	tiled(roof, "x", h_eave, (z_h, ridge), -eave_x, -g, rows_h, t_roof, cut0=hip0)
+	tiled(roof, "x", h_eave, (z_h, ridge), g, eave_x, rows_h, t_roof, cut=hip1)
+	# (begun at the wall's face its first course's lip showed through the plaster as a red line: 0.6 further up)
+	tiled(roof, "x", h_eave, (z_h, ridge), -g, g, rows_h, t_roof, a_from=over_f * math.sqrt(1 + ph * ph) + 0.6,
+		cut=lambda p: min(g, hip1(p)), cut0=lambda p: max(-g, hip0(p)))
 	for s in (-1, 1):
 		tiles(roof, (s * (eave_x + 0.05), eave_y, rz1 - 0.15), (0, ridge, rz1 - 0.15), 12, 0.62, 0.8,
 			(-0.12 * s * pitch / sl, -0.12 / sl, 0.0))

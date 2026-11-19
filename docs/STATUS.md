@@ -10,8 +10,12 @@
   bodies re-uploaded. `kitchen-remodel.md`, landmark-build SKILL (windows).
 - **Seen in Play**: the Kitchen at 10, 20, 30, the Granary at 10 to 50, close and whole (`review/windows-ours-*.jpg`).
   CHECK OK, TYPES OK. Not seen: a phone; the Granary's era-3 banner hangs over the window right of the door (as before).
-- **Next**: the joint audit with item 22 on the Granary's eras 1 to 5, then the Kitchen's eras 4 and 5, then the
-  Garden, Breeding House, Training Hall and Dock, then the emblems.
+- **Done, the Granary's era-3 front (the owner's marks)**: the hip's eave no longer runs across the gablet's window;
+  the two small upper windows went; a square window in the middle bay; every timber of the front's timbered storey cut
+  to what it meets with a rivet (`granary-remodel.md`, "Era 3"). `GranaryBody3` rebuilt and re-uploaded, 22 open, 2
+  dark. Seen in Play at level 30 (`review/granary-era3-front-*.jpg`).
+- **Next**: the joint audit with item 22 on the Granary's eras 1 to 5 (era 3's front done), then the Kitchen's eras 4
+  and 5, then the Garden, Breeding House, Training Hall and Dock, then the emblems.
 
 ## 2026-11-19 — the Kitchen's era 3: beams, diagonals, square and round windows (the owner's notes)
 
