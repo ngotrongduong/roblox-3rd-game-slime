@@ -1,5 +1,22 @@
 # Status
 
+## 2026-11-19 — the Kitchen's era 3: beams, diagonals, square and round windows (the owner's notes)
+
+- **The owner's notes**: square or round windows where an arch reads wrong in a square timber frame; a corner's beam to
+  the post and the diagonal on to the beam; a missing post at the left room's front corner; the jetty beam to meet the
+  great arch. Of two answers for the arch he chose the end cut along its curve ("tôi thích cách giải quyết thế này
+  hơn"), then approved the whole round as the standard ("lần sau cứ theo như thế này mà xử lý"): landmark-build SKILL
+  item 22, studio-build LESSONS.
+- **Done**: `tools/blender/window_framed.py` (Claude's `Window_Square` and `Window_Round` in timber, see-through,
+  uploaded; `Config.Glass.Windows`); `Kitchen.luau`'s `framed` puts the round one in the back gable and square ones in
+  the dormers; `kitchen3` rebuilt (corner posts, beams, rafters, the arch beam) and re-uploaded. 24 open, 0 dark.
+- **Seen**: Play at level 30 in daylight, front, back and both arch joints close (`review/kitchen-era3-beams-play.jpg`).
+  CHECK OK, TYPES OK.
+- **In the source, not built yet**: the Kitchen's era 1 joint pass in `landmark_bodies.py` (rafters, queen and king
+  posts, braces, rivets); built and uploaded with the audit below.
+- **Next**: the joint audit with item 22 on the Kitchen's eras 1 and 2 and the Granary's eras 1 to 5, then the
+  Kitchen's eras 4 and 5, then the Garden, Breeding House, Training Hall and Dock, then the emblems.
+
 ## 2026-11-19 — tight timber joints and rivets (the owner's note), the Kitchen's era 3 first
 
 - **The owner's rule** ("điểm giao nhau giữa các thanh giằng, xà cột ... chưa giao khít với nhau hoặc thừa"; "tại những

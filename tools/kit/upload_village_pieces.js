@@ -41,8 +41,10 @@ const propName = (key) =>
 		.join("");
 
 const studio = process.argv[2];
+// (keys after the studio: only those files go up, where other work waits in the folders unuploaded)
+const only = process.argv.slice(3);
 if (!studio) {
-	console.error("usage: node tools/kit/upload_village_pieces.js <studio_id>");
+	console.error("usage: node tools/kit/upload_village_pieces.js <studio_id> [key ...]");
 	process.exit(2);
 }
 
@@ -55,7 +57,7 @@ function files() {
 			else if (entry.name.endsWith("_pieces.glb")) out.push(full);
 		}
 	};
-	for (const dir of ["granary/meshy", "kitchen/meshy", "props/meshy", "windows/meshy"]) walk(path.join(MODELS, dir));
+	for (const dir of ["granary/meshy", "kitchen/meshy", "props/meshy", "windows/meshy", "windows/framed"]) walk(path.join(MODELS, dir));
 	const blender = path.join(MODELS, "granary", "blender");
 	for (const name of fs.readdirSync(blender)) if (name.endsWith(".fbx")) out.push(path.join(blender, name));
 	for (const sheet of fs.readdirSync(VILLAGE_PROPS, { withFileTypes: true })) {
@@ -160,8 +162,8 @@ async function main(client) {
 	const ids = fs.existsSync(IDS) ? JSON.parse(fs.readFileSync(IDS, "utf8")) : {};
 	for (const file of files()) {
 		const key = path.basename(file).replace(/(_pieces)?\.(glb|fbx)$/, "");
-		if (ids[key]) {
-			console.log(`SKIP ${key} (in village_ids.json)`);
+		if (ids[key] || (only.length > 0 && !only.includes(key))) {
+			console.log(`SKIP ${key}`);
 			continue;
 		}
 		const model = await uploadModel(client, key, file);

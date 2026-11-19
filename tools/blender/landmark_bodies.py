@@ -3052,10 +3052,20 @@ def kitchen1():
 		for du in (-0.25, 0.25):
 			G.stud(t["Cap"], (u + du, n + 0.06, v), (0, 1, 0), 0.09)
 
+	r_hv = 0.55 * slant  # (the gable rafters' half depth, upright: 1.1 wide)
+	r_foot = (raf - r_hv - tie[1]) / pitch  # (where their underside comes down to the tie beam's top)
+
+	def under_r(s):
+		return cut_line((0, raf - r_hv), -s * pitch, -1)
+
 	def rafters(t):
-		# a gable's rafters under the straw's verge, past the corner posts
+		# a gable's rafters under the straw's verge: mitred at the apex, their feet cut level on the tie beam's top
+		# (they used to run on past it, down the corner posts' faces), a rivet at the apex and on each seat
 		for s in (-1, 1):
-			G.bar(t["Beam"], (s * (hw + 0.3), 0.2, raf_y(hw + 0.3)), (0, 0.2, raf), 0.75, 1.1)
+			member(t["Beam"], (-s * 1.0, raf + pitch), (s * (hw + 2), raf_y(hw + 2)), 1.1, -0.175, 0.575,
+				[cut_u(0, s), cut_v(tie[1], 1)])
+			rivet(t, s * (r_foot - 0.3), raf_y(r_foot - 0.3), 0.575)
+		rivet(t, 0, raf, 0.575)
 
 	def closed(t):
 		# a gable over its tie beam: plaster, the louvred vent between queen posts, a king post to the apex
@@ -3067,7 +3077,9 @@ def kitchen1():
 		lbox(pl, -vw / 2, vw / 2, v0, v1, -0.05, 0.08)
 		for s in (-1, 1):
 			lbox(fr, s * vw / 2, s * (vw / 2 + 0.6), v0 - 0.1, v1 + 0.1, P0, P1, 0.06)
-			post(t, s * 3.3, tie[1], raf_y(3.75) - 0.75, 0.9)
+			member(fr, (s * 3.3, tie[1]), (s * 3.3, raf + 1), 0.9, P0, P1, [under_r(s)])  # (a queen post, up to the rafter)
+			rivet(t, s * 3.3, tie[1] + 0.4, P1)
+			rivet(t, s * 3.3, raf_y(3.3) - r_hv - 0.45, P1)
 		lbox(fr, -vw / 2 - 0.75, vw / 2 + 0.75, v1, v1 + 0.55, P0, P1 + 0.04, 0.06)
 		lbox(fr, -vw / 2 - 0.75, vw / 2 + 0.75, v0 - 0.45, v0, P0, P1 + 0.06, 0.06)
 		lbox(fr, -0.2, 0.2, v0, v1, P0, 0.2, 0.04)  # (its middle stile)
@@ -3077,7 +3089,8 @@ def kitchen1():
 			sec = ((0.06, v + 0.2), (0.3, v - 0.04), (0.3, v - 0.12), (0.06, v + 0.08))
 			for a, b in ((-vw / 2, -0.2), (0.2, vw / 2)):
 				G.sweep(pl, [[(u, nn, vv) for nn, vv in sec] for u in (a, b)])
-		post(t, 0, v1 + 0.55, raf - 0.8, 0.9)
+		member(fr, (0, v1 + 0.55), (0, raf + 1), 0.9, P0, P1, [under_r(-1), under_r(1)])  # (the king post)
+		rivet(t, 0, v1 + 0.95, P1)
 
 	# THE FRONT: heavy corner posts, two inner posts either side of the walk-in bay, a plank half wall and a rail in
 	# each side bay, the lintel on studs under the tie beam, great braces from the corner posts, knee braces inward
@@ -3086,10 +3099,17 @@ def kitchen1():
 	timber(t, -ci, ci, lintel[0], lintel[1], -0.7, 0.4)
 	for u in (0, -3.0, 3.0, -6.0, 6.0, -9.2, 9.2):
 		post(t, u, lintel[1], tie[0], 0.6, -0.4, 0.3)
+		for v in (lintel[1] + 0.35, tie[0] - 0.35):
+			rivet(t, u, v, 0.3, 0.13)
 	for s in (-1, 1):
 		post(t, s * bay, 0, lintel[0], 1.3, -0.85, P1)
-		G.bar(t["Beam"], (s * ci, 0.25, 11.4), (s * 6.9, 0.25, tie[0] - 0.05), 0.6, 1.0)
-		G.bar(t["Beam"], (s * (bay - 0.65), 0.2, 12.0), (s * 3.4, 0.2, lintel[0] + 0.05), 0.5, 0.7)
+		# the great brace from the corner post up to the tie beam, lapped over the lintel (a rivet where it crosses), and
+		# the knee brace from the inner post to the lintel, both cut on the faces they meet
+		tbrace(t, (s * ci, 11.4), (s * 6.9, tie[0]), 1.0, -0.05, 0.55, [cut_u(s * ci, -s), cut_v(tie[0], -1)], 0.9)
+		rivet(t, s * (ci - (sum(lintel) / 2 - 11.4) * (ci - 6.9) / (tie[0] - 11.4)), sum(lintel) / 2, 0.55)
+		tbrace(t, (s * (bay - 0.65), 12.0), (s * 3.4, lintel[0]), 0.7, -0.05, 0.45,
+			[cut_u(s * (bay - 0.65), -s), cut_v(lintel[0], -1)], 0.7)
+		rivet(t, s * (hw - 0.75), tie[0] - 0.6, P1)  # (the corner post under the tie beam)
 		u0, u1 = sorted((s * (bay + 0.65), s * ci))
 		timber(t, u0, u1, 0, sill, -0.5, 0.35)
 		planks(t["Lower"], u0, u1, sill, 4.6, 0.95)
@@ -3389,6 +3409,20 @@ def plate(m, poly, n0, n1):
 def rivet(t, u, v, n, r=0.17):
 	# a round iron head on a joint, on the face at depth n
 	G.stud(t["Cap"], (u, n, v), (0, 1, 0), r)
+
+
+def tbrace(t, a, b, w, n0, n1, cuts, inset=0.8):
+	# a brace in a face from a to b (u, v), on the faces it meets, its ends cut by `cuts`, a rivet near each end
+	du, dv = b[0] - a[0], b[1] - a[1]
+	member(t["Beam"], (a[0] - du * 0.3, a[1] - dv * 0.3), (b[0] + du * 0.3, b[1] + dv * 0.3), w, n0, n1, cuts)
+	k = inset / math.hypot(du, dv)
+	for f in (k, 1 - k):
+		rivet(t, a[0] + du * f, a[1] + dv * f, n1)
+
+
+def mrivet(m, p, d, r=0.17):
+	# a rivet head in module axes at p, facing d
+	G.stud(m, (p[0], -p[2], p[1]), (d[0], -d[2], d[1]), r)
 
 
 def mbar_cut(m, p, q, w, t, cuts=(), heads=(), hm=None):
@@ -4100,7 +4134,11 @@ def kitchen3():
 		member(t["Beam"], (s * (hw - 1), cv + ap), (end + s * 3, cv - ap * (abs(end) - hw + 3)), 0.8, -0.1, 0.5,
 			[cut_u(s * (hw + 0.5), s), cut_u(end, -s), cut_v(v0, 1)])
 		rivet(t, s * (hw + 0.95), cv - ap * 0.95, 0.5)
-		rivet(t, end - s * 0.6, max(v0 + 0.45, cv - ap * (abs(end) - 0.6 - hw)), 0.5)
+		# (its foot's rivet: by its end, or where it still stands deep on the jetty beam when it runs on to a corner post
+		# and thins out along the beam's top: the owner, 2026-11-19, the rafter to meet the beam)
+		uj = hw + (cv - hc - v0) / ap
+		uf = min(abs(end) - 0.6, uj + 0.35)
+		rivet(t, s * uf, max(v0 + 0.36, cv - ap * (uf - hw)), 0.5)
 
 	def cat_post(t, u, v0, w):
 		s = 1 if u > 0 else -1
@@ -4129,10 +4167,22 @@ def kitchen3():
 	for x in (16.9, -18.0):
 		win_ring(t, x, WIN, 1.6)
 	ring_x = (A_HALF + A_RING) * math.sqrt(1 - ((stone - A_SPRING) / (A_RISE + A_RING)) ** 2)  # (at the jetty's foot)
-	for s, end in ((1, XL + 0.3), (-1, -21.0)):
-		k_timber(t, s * (ring_x + 0.05), end, stone, jetty, -0.1, P1)
-		a, b = sorted((s * (ring_x + 0.05), end))
-		bolts(t, a, b, (stone + jetty) / 2)
+
+	def ring_u(v):
+		# the voussoirs' outer curve at the height v (and a hair off it)
+		q = (v - A_SPRING) / (A_RISE + A_RING)
+		return (A_HALF + A_RING) * math.sqrt(max(0.0, 1 - q * q)) + 0.02
+
+	# the jetty beam each side of the arch runs on until it meets the arch, its end cut along the voussoirs' outer curve
+	# (the owner, 2026-11-19: "thanh xà ngang phải giao nhau với phần vòm cong chứ không dừng ở 1 đoạn"; of a square end
+	# over the arch's shoulder and this pointed one along the curve he chose this: "tôi thích cách giải quyết thế này
+	# hơn"); its other end on the right corner's post, or lapping the left corner. The outline starts and ends at the
+	# far corners: Roblox fans each face from its first vertex, and a fan from a point on the curve spikes past it
+	for s, end in ((1, XL + 0.3), (-1, XR + 0.7)):
+		curve = [(s * ring_u(jetty - (jetty - stone) * i / 6), jetty - (jetty - stone) * i / 6) for i in range(7)]
+		plate(t["Beam"], [(end, jetty)] + curve + [(end, stone)], -0.1, P1)
+		a, b = sorted((s * ring_u((stone + jetty) / 2), end))
+		bolts(t, a, b, (stone + jetty) / 2)  # (the first one by the arch: a bolt on that joint too)
 	G.prism(t["Wall"], [(-hw, jetty), (hw, jetty), (hw, raf_y(hw)), (0, raf), (-hw, raf_y(hw))], -T, 0)
 	oy, orx, ory, ow = OVAL
 	for a0 in (0.0, math.pi):
@@ -4161,9 +4211,15 @@ def kitchen3():
 	G.prism(t["Wall"], [(-hw, jetty), (-hw, ya_u(hw)), (-xr_, jetty)], -T, 0)
 	for x in (15.8, 18.2, -15.8, -18.2):
 		cat_post(t, x, jetty, 0.7)
-	for s, end in ((1, XL + 0.3), (-1, -21.0)):
+	for s, end in ((1, XL + 0.3), (-1, XR + 0.7)):
 		cat_rafter(t, s, end, jetty)
-	member(t["Beam"], (-23.75, 1.0), (-23.75, ridge), 0.9, -0.1, 0.45, [cut_line((-hw, ya_u(hw) - 0.02), ap, -1)])
+	# the corner posts (the owner, 2026-11-19: the left one was missing, "phần bên trái nhà này thiếu cái cột gỗ"): the
+	# right one up to the catslide's underside, the jetty beam and the rafter run on to it; the left one up to the
+	# catslide's rafter, as the back's left corner, the beam lapping the corner over it
+	member(t["Beam"], (XR + 0.25, 1.0), (XR + 0.25, ridge), 0.9, -0.1, 0.45, [cut_line((-hw, ya_u(hw) - 0.02), ap, -1)])
+	member(t["Beam"], (XL - 0.45, 1.0), (XL - 0.45, ridge), 0.9, -0.1, 0.45, [cut_line((hw, cat_top - 2 * hc), -ap, -1)])
+	for u in (XR + 0.25, XL - 0.45):
+		rivet(t, u, (stone + jetty) / 2, 0.45)
 	Face(0, 0, -z0).put(body, t)
 
 	# THE LEFT ROOM'S OUTER WALL: stone (behind the tower only its core), two stone rings (the module's windows), the
@@ -4263,8 +4319,9 @@ def kitchen3():
 		[cut_line((-hw, cat_top - 2 * hc), ap, -1)])  # (the left room's corner post, up to the catslide's rafter)
 	rivet(t, -XL + 0.45, (stone + jetty) / 2, 0.45)
 	k_post(t, -XR - 0.45, 1.0, yw_u(z1) - 0.15, 0.9)
-	k_timber(t, -XL - 0.3, 21.0, stone, jetty, -0.1, P1)
-	bolts(t, -XL, 21.0, (stone + jetty) / 2)
+	rivet(t, -XR - 0.45, (stone + jetty) / 2, 0.45)
+	k_timber(t, -XL - 0.3, -XR - 0.9, stone, jetty, -0.1, P1)  # (on to the wing's corner post)
+	bolts(t, -XL, -XR - 0.9, (stone + jetty) / 2)
 	bd = t["Board"]  # the door, shut: boards up to the arch, two iron straps with nails, a ring
 	for i in range(6):
 		ua, ub = -D_HALF + i * D_HALF / 3, -D_HALF + (i + 1) * D_HALF / 3
@@ -4299,7 +4356,7 @@ def kitchen3():
 			[cut_v(jetty, 1), cut_v(sv - 0.8, -1), cut_u(s * (gw + 0.45), s), cut_u(s * 7.0, -s)])
 		brace(t, (s * 8.0, jetty), (s * 11.0, sv - 0.8), 0.7,
 			[cut_v(jetty, 1), cut_v(sv - 0.8, -1), cut_u(s * 8.0, s), cut_u(s * 11.0, -s)])
-	for s, end in ((-1, -XL - 0.3), (1, 21.0)):
+	for s, end in ((-1, -XL - 0.3), (1, -XR - 0.9)):
 		cat_rafter(t, s, end, jetty)
 	Face(math.pi, 0, -z1).put(body, t)
 

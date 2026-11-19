@@ -155,7 +155,10 @@ def open_frame(ob, tris, pane, lo, dim):
 		len(gone), len(rim), size.x, size.z, size.y, dim.x, dim.z, dim.y))
 
 
-rows, plates, check, panes = [], [], [], {}
+rows, plates, check = [], [], []
+# (the outlines of the windows Claude made, tools/blender/window_framed.py, stay beside these)
+with open(PANES, encoding="utf-8") as fh:
+	panes = json.load(fh)
 for ob in windows:
 	me = ob.data
 	me.calc_loop_triangles()

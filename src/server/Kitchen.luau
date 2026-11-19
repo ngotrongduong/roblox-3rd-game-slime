@@ -459,6 +459,12 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	local function painted(name: string, cf: CFrame, s: number, deep: number?): BasePart?
 		return piece(name, cf, s, s, deep or s, Color3.new(1, 1, 1), M.SmoothPlastic)
 	end
+	-- the plain windows in the era's own timber (tools/blender/window_framed.py: Window_Square, Window_Round) where an
+	-- arch reads wrong, in a square timber frame (the owner, 2026-11-19), on both faces of a wall `T` thick
+	local function framed(name: string, x: number, y: number, z: number, out: Vector3, sx: number, sy: number)
+		piece(name, b.face(x, y, z, out), sx, sy, sy, L.beam)
+		piece(name, b.face(x - out.X * T, y, z - out.Z * T, -out), sx, sy, sy, L.beam)
+	end
 	-- a tiled cone roof `r` round at the eave and `up` high, the middle of its foot at `cf`
 	local function coneRoof(cf: CFrame, r: number, up: number, colour: Color3)
 		if piece("ConeRoof_Tiles", cf, r, up / 1.3, r, colour) then
@@ -844,8 +850,9 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	if town then
 		-- the body's other walls stop a player (ghosts): the left room's outer wall, the loggia's piers either side of
 		-- its arch, the wing's gable and its front; the floors where the pad does not reach. The owner's
-		-- Window_StoneArch on both faces of the walls, where the sheet has them: either side of the back door and in
-		-- the back gable, the left room's two, the two from the hall into the loggia, the wing's gable
+		-- Window_StoneArch on both faces of the walls, where the sheet has them: either side of the back door, the
+		-- left room's two, the two from the hall into the loggia, the wing's gable; a round one in the back gable's
+		-- square timber frame under the king post (the owner, 2026-11-19: an arch there reads wrong)
 		slab("SideWall", TOWN_XL - T, TOWN_XL, 0, 14.5, Z0, Z1, L.lower)
 		slab("Pier", TOWN_XR, TOWN_XR + T, 0, 14, Z0, -1.4, L.lower)
 		slab("Pier", TOWN_XR, TOWN_XR + T, 0, 14, 12.4, TOWN_WING, L.lower)
@@ -858,7 +865,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		for _, x in { -11, 11 } do
 			both(x, 7, Z1, BACK, 1.7)
 		end
-		both(0, 20, Z1, BACK, 1.3)
+		framed("Window_Round", 0, 20, Z1, BACK, 1.15, 1.15)
 		for _, z in { 16, 24.5 } do
 			both(TOWN_XL, 7, z, LEFT, 1.8)
 		end
@@ -1694,10 +1701,10 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			painted("Window_Green", b.face(s * 10, 24.85, 3.4, Vector3.new(s, 0, 0)), 0.85)
 		end
 	elseif town then
-		-- 9 the town's dormers are its body's: the owner's window between their sill and head rails, on both faces
+		-- 9 the town's dormers are its body's: a square window in their timber between the sill rail and the collar,
+		-- on both faces (the sheet's; an arch there read wrong: the owner, 2026-11-19)
 		for _, s in { -1, 1 } do
-			painted("Window_StoneArch", b.face(s * 10, 24.75, 3.4, Vector3.new(s, 0, 0)), 0.75)
-			painted("Window_StoneArch", b.face(s * (10 - T), 24.75, 3.4, Vector3.new(-s, 0, 0)), 0.75)
+			framed("Window_Square", s * 10, 24.75, 3.4, Vector3.new(s, 0, 0), 0.85, 0.75)
 		end
 	elseif f >= 9 then
 		-- 9 a dormer on each slope (towards the front, clear of the capital's dome)

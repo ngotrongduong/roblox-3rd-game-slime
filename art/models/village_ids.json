@@ -1625,21 +1625,6 @@
 			"KitchenWing2_Wall": 85156172683168
 		}
 	},
-	"KitchenBody3": {
-		"model": 88551522338148,
-		"texture": 0,
-		"pieces": {
-			"KitchenBody3_Beam": 110264200608755,
-			"KitchenBody3_Board": 111357696612791,
-			"KitchenBody3_Cap": 84383584360016,
-			"KitchenBody3_Chimney": 99507600432329,
-			"KitchenBody3_Frame": 133147843167619,
-			"KitchenBody3_Lower": 101599353604755,
-			"KitchenBody3_Roof": 138236448763295,
-			"KitchenBody3_Stone": 102834215705425,
-			"KitchenBody3_Wall": 129256238003528
-		}
-	},
 	"KitchenTurret3": {
 		"model": 137839294196091,
 		"texture": 0,
@@ -1649,6 +1634,31 @@
 			"KitchenTurret3_Glass": 85448762941713,
 			"KitchenTurret3_Gold": 112640124475150,
 			"KitchenTurret3_Roof": 111760226350644
+		}
+	},
+	"framed": {
+		"model": 75482905508568,
+		"texture": 0,
+		"pieces": {
+			"Window_Square": 115918593642666,
+			"Window_Square_Glass": 129770197793124,
+			"Window_Round_Glass": 114403857812270,
+			"Window_Round": 137497244221252
+		}
+	},
+	"KitchenBody3": {
+		"model": 131353107838323,
+		"texture": 0,
+		"pieces": {
+			"KitchenBody3_Beam": 78958803808398,
+			"KitchenBody3_Board": 76401821911440,
+			"KitchenBody3_Cap": 129596492889444,
+			"KitchenBody3_Chimney": 99507600432329,
+			"KitchenBody3_Frame": 133147843167619,
+			"KitchenBody3_Lower": 74939274905978,
+			"KitchenBody3_Roof": 139555242204045,
+			"KitchenBody3_Stone": 102834215705425,
+			"KitchenBody3_Wall": 121446789301021
 		}
 	}
 }

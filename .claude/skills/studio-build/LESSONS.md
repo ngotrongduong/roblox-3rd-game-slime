@@ -822,6 +822,20 @@ the frame too thin, proportions off, the silo bare, the thatch rolled, his windo
   the same spot (a post's top rivet and a rail's crossing rivet) read as one bitten head. The dormers' rafters were
   square `G.bar`s meeting at the apex (a notch on top) with square tails poking out under the eave: mitred and cut
   plumb now. Look at each joint at about 50 studs straight on in the sides preview, the four sides in turn.
+- **Beams and diagonals, his second round (approved as the standard: landmark-build item 22)**: four more close-ups:
+  a corner's beam stopping short of the post and the diagonal stopping short of the beam (front right, back wing
+  side), a missing post at the left room's front corner, and the jetty beam stopping on the plaster short of the great
+  arch. The beam to the arch went through three tries: cut to the voussoirs' curve it threw a spike (Roblox fans a
+  face from its FIRST vertex and `G.prism`'s back face from its LAST; the outline began on the curve), then a square
+  end laid over the arch's shoulder; shown both, he chose the pointed end along the curve. The spike went once the
+  outline started and ended at the far corners. Ask with a picture when two honest answers exist; it cost one upload.
+- **Plain windows where an arch reads wrong**: inside a square timber frame (the back gable's panel, the dormers) he
+  wanted square or round windows. `tools/blender/window_framed.py` makes `Window_Square` and `Window_Round` in the
+  era's timber, with glass and outlines merged into `meshy/panes.json`, so they open like the owner's Meshy windows.
+  A window in a dormer whose cheek the hall's roof crosses stays `STILL SHUT` from inside (the roof at 0.01 depth):
+  a design clash, not a bad cut; from outside it is see-through.
+- **Daylight in Play**: `Lighting.ClockTime` set once is overwritten by the game's day cycle; set it every frame
+  in the client's camera binding (`BindToRenderStep`) for the shot.
 
 **The owner's fences and gates round the yards (2026-11-18, `src/server/YardKit.luau`)**:
 - **Where a section's posts stand**: a fence GLB with the half turn has its +x end at the section's START in the

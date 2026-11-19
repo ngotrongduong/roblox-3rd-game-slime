@@ -427,6 +427,26 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     undersides, braces cut into their corners; in module axes `mbar_cut`. Where tiles stop short of a joint, grow the
     timber up to them (`plate`). Then LOOK at close-ups of every joint in the sides preview (about 50 studs off,
     straight on) before calling a body done: a coincident pair of rivets shows as one bitten head.
+22. **Beams and diagonals: the owner's standard from now on** (2026-11-19, after four notes on the Kitchen's era 3,
+    approved together: "những lưu ý về xà ngang xà chéo nói chung là ổn rồi ... lần sau cứ theo như thế này mà xử lý").
+    Check every gable and storey for these before the sides preview, on every building and era:
+    - **At a corner** the horizontal beam runs on until it touches the corner post; the diagonal over it (a
+      catslide's rafter, a brace) runs on until it meets that beam, seated on the beam's top and thinning out along
+      it, a rivet where it still stands deep on the beam (`cat_rafter`: its end on the post, its foot cut level on
+      the beam). No gap of plaster between beam, post and diagonal.
+    - **Every corner of a timbered storey has its post**, the corner of a side room or wing too (the Kitchen's left
+      room had none at its front-left corner). Cut its top to the rafter's underside, a rivet where it meets the beam.
+    - **A beam meeting an arch runs on to the arch**, never stopping short on the plaster, its end cut ALONG the
+      voussoirs' outer curve: a pointed end that follows the curve. The owner chose this over a square end laid over
+      the arch's shoulder ("tôi thích cách giải quyết thế này hơn"). A bolt by that joint. Draw the end as one `plate`
+      outline with the curve sampled (6 steps over the beam's depth).
+    - **Roblox fans every n-gon face from its first vertex** (`G.prism`'s back face from its LAST): a concave outline
+      (a curve-cut end) starts AND ends at far corners from which every edge is seen, or the face throws a spike past
+      the outline. Order it `[far top] + curve + [far bottom]`.
+    - **Where an arched window reads wrong** (inside a square timber frame: a gable panel between posts, a dormer),
+      use the plain timber windows `Window_Square` and `Window_Round` (`tools/blender/window_framed.py`, see-through
+      like the owner's; `framed(name, x, y, z, out, sx, sy)` in `Kitchen.luau` puts one on both faces of a wall). The
+      owner, 2026-11-19: "ở những vị trí như thế này thì làm cửa sổ hình vuông hoặc tròn sẽ đẹp hơn".
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.

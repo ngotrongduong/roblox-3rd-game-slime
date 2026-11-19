@@ -715,6 +715,21 @@ return {
 		Window_Marble_Glass = {
 			{ mesh = 114591915852374, tex = "", size = { 1.424, 1.657, 0.091 }, at = { -0.022, -0.219, -0.110 } },
 		},
+		-- two plain windows in the era's own timber where an arch reads wrong, in a square timber frame (the owner,
+		-- 2026-11-19: "làm cửa sổ hình vuông hoặc tròn sẽ đẹp hơn"): no picture, painted L.beam by the module, their glass
+		-- beside them as his windows have; tools/blender/window_framed.py
+		Window_Square = {
+			{ mesh = 115918593642666, tex = "", size = { 3.100, 2.980, 0.660 }, at = { 0.000, -0.010, -0.330 } },
+		},
+		Window_Square_Glass = {
+			{ mesh = 129770197793124, tex = "", size = { 1.960, 1.960, 0.020 }, at = { 0.000, 0.000, -0.180 } },
+		},
+		Window_Round = {
+			{ mesh = 137497244221252, tex = "", size = { 3.000, 3.000, 0.490 }, at = { 0.000, 0.000, -0.245 } },
+		},
+		Window_Round_Glass = {
+			{ mesh = 114403857812270, tex = "", size = { 2.260, 2.260, 0.020 }, at = { 0.000, 0.000, -0.180 } },
+		},
 		-- THE LANDMARKS' BODIES FROM BLENDER (the owner, 2026-11-17: every building rebuilt in Blender): an era's whole
 		-- shell, one mesh a material, painted by the game. tools/blender/landmark_bodies.py prints these rows; they are
 		-- here because this list, not Config's, is the one with room to grow. Held by the middle of the front wall's foot.
@@ -964,19 +979,19 @@ return {
 			{ mesh = 102834215705425, tex = "", size = { 43.1, 0.24, 34.4 }, at = { -1.85, 0.12, 12.2 } },
 		},
 		KitchenBody3_Wall = {
-			{ mesh = 129256238003528, tex = "", size = { 44.3, 17.354, 35 }, at = { -1.85, 22.077, 12.5 } },
+			{ mesh = 121446789301021, tex = "", size = { 44.3, 17.354, 35 }, at = { -1.85, 22.077, 12.5 } },
 		},
 		KitchenBody3_Lower = {
-			{ mesh = 101599353604755, tex = "", size = { 44.9, 14.5, 35.6 }, at = { -1.85, 7.25, 12.5 } },
+			{ mesh = 74939274905978, tex = "", size = { 44.9, 14.5, 35.6 }, at = { -1.85, 7.25, 12.5 } },
 		},
 		KitchenBody3_Beam = {
-			{ mesh = 110264200608755, tex = "", size = { 45.775, 30.532, 36.15 }, at = { -1.612, 16.266, 12.5 } },
+			{ mesh = 78958803808398, tex = "", size = { 45.775, 30.532, 36.15 }, at = { -1.612, 16.266, 12.5 } },
 		},
 		KitchenBody3_Board = {
-			{ mesh = 111357696612791, tex = "", size = { 37.315, 31.263, 36.8 }, at = { -4.743, 15.871, 12.5 } },
+			{ mesh = 76401821911440, tex = "", size = { 37.315, 31.263, 36.8 }, at = { -4.743, 15.871, 12.5 } },
 		},
 		KitchenBody3_Roof = {
-			{ mesh = 138236448763295, tex = "", size = { 47.112, 21.068, 38.621 }, at = { -1.844, 23.816, 12.5 } },
+			{ mesh = 139555242204045, tex = "", size = { 47.112, 21.068, 38.621 }, at = { -1.844, 23.816, 12.5 } },
 		},
 		KitchenBody3_Frame = {
 			{ mesh = 133147843167619, tex = "", size = { 45.3, 12.343, 36.017 }, at = { -1.85, 9.922, 12.492 } },
@@ -985,7 +1000,7 @@ return {
 			{ mesh = 99507600432329, tex = "", size = { 6.95, 37.3, 9.6 }, at = { 23.625, 18.65, 7.4 } },
 		},
 		KitchenBody3_Cap = {
-			{ mesh = 84383584360016, tex = "", size = { 51.936, 36.1, 36.422 }, at = { 1.332, 19.65, 12.5 } },
+			{ mesh = 129596492889444, tex = "", size = { 51.936, 36.1, 36.422 }, at = { 1.332, 19.65, 12.5 } },
 		},
 		KitchenTurret3_Beam = {
 			{ mesh = 133441567336452, tex = "", size = { 8.1, 9.071, 8.1 }, at = { 27, 23.415, 3.3 } },

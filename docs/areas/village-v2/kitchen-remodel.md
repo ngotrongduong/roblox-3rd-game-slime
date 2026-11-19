@@ -86,9 +86,13 @@ nave's side walls inside.
 | tower | square stone, set back courses, the chimney's crown above the ridge | part chimney with a band | in the body (`KitchenBody3_Chimney`, `_Cap`), its foot a ghost box |
 | turret | a timber lantern on corbels at the tower's outer front corner, glazed all round, a red cone | none at this era | `KitchenTurret3` (feature 15, level 30): board, beam, glass (neon), roof, gold finial |
 | terrace | paved, balustraded, on the right, with parasol tables | none | from feature 11 (level 26), the back part and four `ParasolTable` from 12 |
-| roof | red tile courses, verge bands, ridge rolls, two side dormers | slabs | `tile_slope`, `verge_tiles`, `ridge_rolls`; `Window_StoneArch` 0.75 in the dormers |
+| roof | red tile courses, verge bands, ridge rolls, two side dormers | slabs | `tile_slope`, `verge_tiles`, `ridge_rolls`; `Window_Square` in the dormers (the owner's note: square or round in a square timber frame) |
 
-Windows: 24 open, 0 dark at level 30, in the preview and in Play (`art/models/windows/openings.json`, "Kitchen3").
+Windows: 24 open, 0 dark at level 30, in the preview and in Play (`art/models/windows/openings.json`, "Kitchen3"):
+`Window_StoneArch` 18, `Window_Square` 4 (the dormers, both faces), `Window_Round` 2 (the back gable, both faces). The
+square and round ones are Claude's, in the era's timber (`tools/blender/window_framed.py`), see-through like the
+owner's; the dormers' inner faces stay `STILL SHUT` in the cut's ray test because the hall's roof crosses the dormer
+cheek inside (from outside they are clear).
 
 Walked in Play (in the module's frame, grown 1.45): in through the yard gate's opening and round the stove into the
 hall (z 11.6); stopped by the front wall at x +-12 (z -5.4), the tower's foot (z 2.3), the nave's walls from inside
@@ -107,3 +111,14 @@ their corners; the catslide rafters seat on the jetty beam's end. The dormers' r
 tiles' edge, their posts, collar and king post cut to the rafters. An iron rivet sits on every joint, brass ones on
 the turret's frame and its struts' feet; one rivet where a post's top and a rail's crossing coincide. Before and after
 in the preview (`review/kitchen-era3-joints.jpg`) and in Play at level 30 (`review/kitchen-era3-joints-play.jpg`).
+
+Beams and diagonals, the owner's second round (2026-11-19, approved as the standard: landmark-build item 22):
+- the corner's beam runs to the post and the catslide's rafter runs on until it meets the beam (front right at
+  `XR + 0.25`, the back wing's corner): the jetty beam ends at `XR + 0.7`, the rafter's foot cut level on the beam's
+  top with its rivet where it still stands deep;
+- a post at the left room's front corner (`XL - 0.45`), cut to the catslide rafter's underside, a rivet on the beam;
+- the jetty beam each side runs on to the great arch, its end cut along the voussoirs' outer curve (`ring_u`), a bolt
+  by the joint. A square end over the arch's shoulder was tried and shown; the owner chose the pointed end along the
+  curve ("tôi thích cách giải quyết thế này hơn"). Its outline starts and ends at the far corners (Roblox fans a face
+  from its first vertex; one starting on the curve threw a spike).
+Seen in Play at level 30 in daylight, front, back and both arch joints close (`review/kitchen-era3-beams-play.jpg`).
