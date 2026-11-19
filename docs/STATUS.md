@@ -37,7 +37,14 @@
   old body's frame, glass and shutter rows were left in the config (taken out). Seen at levels 11 and 20 and walked
   into, `review/dock-era2-*.jpg`. The owner's notes, done and seen in Play: the ridge roll floated over the top course
   (it was lifted 0.25 over every house's; now seated as theirs), and the two gold knee braces on the front are gone.
-- **Done: era 2 of all six houses.** Next, when the owner sets it: era 3 of the six the same way, one at a time.
+- **Done: era 2 of all six houses.**
+- **Era 3, the same way, one house at a time (the owner: "ok làm tiếp đi")**:
+  - The Granary's era 3 to the standard (`granary-remodel.md`, "To the standard"): every roof the shared `TILE`
+    with its valleys cut and ridges seated, rafters by item 28, ranks, rivets (audit ok on every face), roof
+    SmoothPlastic; masses and windows unchanged. `GranaryBody3`, `GranarySilo3` uploaded, seen at levels 21 and 30,
+    walked into, `review/granary-era3-std-*.jpg`. The body is 24,095 triangles (the roof 6,797 at the sheet's tile).
+  - Next: the Kitchen's era 3 (already remodelled from its sheet, to the standard as the Granary's), then the Garden,
+    the Breeding House, the Training Hall and the Dock remodelled from `views/<house>_views_era3.webp`.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 

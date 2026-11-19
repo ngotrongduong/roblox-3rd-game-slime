@@ -1333,22 +1333,22 @@
    },
    "GranaryBody3_Beam": {
     "size_studs_xyz": [
-     37.202,
+     37.346,
      26.248,
-     24.541
+     24.624
     ],
     "centre_studs_xyz": [
-     -0.761,
+     -0.689,
      13.824,
-     11.13
+     11.172
     ],
-    "triangles": 3504,
+    "triangles": 3372,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 233.902
+    "signed_volume": 262.267
    },
    "GranaryBody3_Surround": {
     "size_studs_xyz": [
@@ -1371,22 +1371,22 @@
    },
    "GranaryBody3_Roof": {
     "size_studs_xyz": [
-     38.25,
-     25.023,
-     25.773
+     38.258,
+     25.065,
+     25.809
     ],
     "centre_studs_xyz": [
-     -0.525,
-     18.357,
-     11.414
+     -0.577,
+     18.335,
+     11.351
     ],
-    "triangles": 3178,
+    "triangles": 6797,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 890.685
+    "signed_volume": 6169.104
    },
    "GranaryBody3_Door": {
     "size_studs_xyz": [
@@ -1409,25 +1409,25 @@
    },
    "GranaryBody3_Band": {
     "size_studs_xyz": [
-     37.046,
+     37.174,
      24.683,
-     27.109
+     27.201
     ],
     "centre_studs_xyz": [
-     -0.591,
+     -0.503,
      14.199,
-     9.937
+     9.983
     ],
-    "triangles": 3968,
+    "triangles": 2088,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 2.71
+    "signed_volume": 2.395
    }
   },
-  "triangles": 22488
+  "triangles": 24095
  },
  "GranaryBody4": {
   "objects": {
@@ -8453,9 +8453,9 @@
    },
    "GranarySilo3_Timber": {
     "size_studs_xyz": [
-     6.62,
+     6.8,
      8.1,
-     6.62
+     6.8
     ],
     "centre_studs_xyz": [
      0.0,
@@ -8468,7 +8468,7 @@
      0.0,
      0.0
     ],
-    "signed_volume": 32.305
+    "signed_volume": 41.531
    },
    "GranarySilo3_Planks": {
     "size_studs_xyz": [
@@ -8491,22 +8491,22 @@
    },
    "GranarySilo3_Iron": {
     "size_studs_xyz": [
-     6.696,
-     18.764,
-     6.672
+     7.08,
+     15.193,
+     7.08
     ],
     "centre_studs_xyz": [
-     0.012,
-     10.418,
+     0.0,
+     12.204,
      0.0
     ],
-    "triangles": 1240,
+    "triangles": 920,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 11.382
+    "signed_volume": 11.36
    },
    "GranarySilo3_Gold": {
     "size_studs_xyz": [
@@ -8528,7 +8528,7 @@
     "signed_volume": 15.561
    }
   },
-  "triangles": 6072
+  "triangles": 5752
  },
  "GranaryTurret3": {
   "objects": {

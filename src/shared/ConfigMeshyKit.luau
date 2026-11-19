@@ -879,26 +879,26 @@ return {
 			{ mesh = 136913041994819, tex = "", size = { 28.7, 8.4, 23.2 }, at = { 3.25, 5.4, 11.5 } },
 		},
 		GranaryBody3_Beam = {
-			{ mesh = 111069597045088, tex = "", size = { 37.202, 26.248, 24.541 }, at = { -0.761, 13.824, 11.13 } },
+			{ mesh = 95409307482078, tex = "", size = { 37.346, 26.248, 24.624 }, at = { -0.689, 13.824, 11.172 } },
 		},
 		GranaryBody3_Surround = {
 			{ mesh = 102495379352700, tex = "", size = { 22.44, 9.54, 23.97 }, at = { 0, 4.8, 11.335 } },
 		},
 		GranaryBody3_Roof = {
-			{ mesh = 94409201817552, tex = "", size = { 38.25, 25.023, 25.773 }, at = { -0.525, 18.357, 11.414 } },
+			{ mesh = 92495683424227, tex = "", size = { 38.258, 25.065, 25.809 }, at = { -0.577, 18.335, 11.351 } },
 		},
 		GranaryBody3_Door = {
 			{ mesh = 122180940843956, tex = "", size = { 8.915, 5.849, 26.933 }, at = { 0, 4.155, 9.674 } },
 		},
 		GranaryBody3_Band = {
-			{ mesh = 79028500548364, tex = "", size = { 37.046, 24.683, 27.109 }, at = { -0.591, 14.199, 9.937 } },
+			{ mesh = 129128011413111, tex = "", size = { 37.174, 24.683, 27.201 }, at = { -0.503, 14.199, 9.983 } },
 		},
 		-- (the town's silo in its timber frame, and its corner tower, each held by the middle of its foot)
 		GranarySilo3_Stone = { { mesh = 80889358844547, tex = "", size = { 7, 22.1, 7 }, at = { 0, 11.05, 0 } } },
-		GranarySilo3_Timber = { { mesh = 96318230130738, tex = "", size = { 6.62, 8.1, 6.62 }, at = { 0, 4.65, 0 } } },
+		GranarySilo3_Timber = { { mesh = 96338837315154, tex = "", size = { 6.8, 8.1, 6.8 }, at = { 0, 4.65, 0 } } },
 		GranarySilo3_Planks = { { mesh = 94619546868262, tex = "", size = { 5.7, 21.6, 5.7 }, at = { 0, 10.8, 0 } } },
 		GranarySilo3_Iron = {
-			{ mesh = 90976728208880, tex = "", size = { 6.696, 18.764, 6.672 }, at = { 0.012, 10.418, 0 } },
+			{ mesh = 126086590883841, tex = "", size = { 7.08, 15.193, 7.08 }, at = { 0, 12.204, 0 } },
 		},
 		GranarySilo3_Gold = { { mesh = 133437292125760, tex = "", size = { 6.3, 0.7, 6.3 }, at = { 0, 11.25, 0 } } },
 		GranaryTurret3_Stone = { { mesh = 100274932295097, tex = "", size = { 7.8, 17.9, 7.8 }, at = { 0, 10.15, 0 } } },

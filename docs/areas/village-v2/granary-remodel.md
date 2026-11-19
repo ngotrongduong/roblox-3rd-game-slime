@@ -183,6 +183,38 @@ and wing, the tower (`review/granary-era3-back-round-window.jpg`, `review/granar
 `review/granary-era3-joints-right.jpg`, `review/granary-era3-joints-left.jpg`, `review/granary-era3-joints-tower.jpg`).
 Not seen: a phone; the silos' frames and the corner turret, their own pieces, are not audited yet.
 
+### To the standard (2026-11-20)
+
+Era 3 brought to the village's standard, as era 2 of the six houses was (landmark-build items 22, 24, 25, 27, 28);
+masses and measurements unchanged.
+- One tile: every tiled roof (hall hips and slopes, the wall gable's, the wing's, the porch's) is `tile_roof`,
+  `verge_tiles`, `ridge_rolls` of the shared `TILE`; the hall's -x slope and the front hip are cut along their valleys
+  (`cut`, `cut0`, `a_from`, split on a course line, error under 0.3 studs); the ridge rolls sit at the slab's apex + 0.2.
+  The module: `roof = M.SmoothPlastic`, colour (198, 70, 58) for the roofs, the tower cap and the silo cap colour.
+- Gable rafters (28): the gablet, the back hall gable, the wall gable and the wing gable each have two rafters flush under
+  the slab mitred at the apex with a rivet; plates, studs and braces stop on their underside.
+- Timbers by rank (25): plates thickest, posts 0.30 deep (0.62), rails 0.8 of the plate's, braces 0.32; the silos' stilt
+  frames wear rails 0.8 over 0.62 posts.
+- Rivets (24): gable framing, tower crossings, the porch beam over each post and the silo frames' X crossings; none on
+  sills, corner posts, tie ends or brace feet; all r 0.15 (0.33 in game), iron. Audit: `ok` on all nine faces of
+  `GranaryBody3` and the four of `GranarySilo3` (was SIZE on six faces).
+- Windows unchanged: the owner's `Window_StoneArch` set, `Window_Round`, `Window_Square`; no old part window or drawn
+  frame remained. `window_cut`: 15 of 20 open, the same 5 dark as before (the turret's own piece).
+- Triangles: `GranaryBody3` 24,095 (was 22,488: Roof 3,178 -> 6,797 at the sheet's tile size; Beam 3,504 -> 3,372, Band
+  3,968 -> 2,088); `GranarySilo3` 5,752 (unchanged). Far over the 1,500-4,000 of a building, as the body was; the
+  tile is held to the sheet (item 27), so any cut is the owner's choice.
+- Still differs from the sheet: the corner tower among the silos is a separate piece and not in this body; the
+  wing's ridge roll still pierces the hall's eave slab near x 11-12 (existing geometry, hidden under the roll); the
+  clock face and flags are the module's. Seen: the four elevations, the iso and a top plan of every roof junction
+  (no bare slab, no tile running through another roof).
+- In the game: `GranaryBody3` and `GranarySilo3` uploaded (the windows unchanged, so no new openings run). Seen in Play
+  at levels 21 and 30, front, back, right side and from above: every roof tiled, the valleys clean, the ridges seated,
+  no shell through a roof. Walked in through the great door from 45 out to the hall's middle; the side walls stop the
+  player at 29.5 across from inside and 31.8 from outside, the back wall at 23.5 deep. No Granary errors in the
+  console. Shots: `review/granary-era3-std-l30-front.jpg`, `-l30-back.jpg`, `-l30-side.jpg`, `-l30-top.jpg`,
+  `-l21.jpg`. Not seen: a phone. Left as they were: the module's two part dormers (a small red-roofed box with a
+  window on each side slope) and the clock tower's smooth pyramid cap (a tower cap is not a tile, item 27).
+
 ## Era 4 (level 40)
 
 The sheet: a glasshouse hall, a tall brick storey under a band of glass in a riveted iron frame, a low slate roof with

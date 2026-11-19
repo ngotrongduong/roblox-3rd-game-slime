@@ -587,7 +587,8 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     studs), never widened for the budget: widened to 5.6 x 5.0 the owner saw it at once (2026-11-20, "mỗi viên ngói
     vừa thô vừa to"). At the sheet's size the Granary's tiles are 7,600 triangles, the Kitchen's 3,500, the Garden's
     1,900. Tower caps and silo caps are not tiles. Era 2 also wears timbers by rank (25) and rivets by 24: one a spot,
-    none on corner posts, tie-beam ends or sills.
+    none on corner posts, tie-beam ends or sills. The Granary's era 3 holds to it too (2026-11-20: its roofs, rafters,
+    timbers, rivets and the silo frames), and the other houses' era 3 follow it one at a time.
     The owner, 2026-11-19: "textture và cấu trúc của mái nhà cần phải đồng bộ". The same roof means three things:
     - **The material**: the module's era-2 `mats.roof` is `M.SmoothPlastic` (Granary, Kitchen; Garden, BreedingHouse,
       TrainingHall and Boathouse at their remodel). The tiles are modelled; ClayRoofTiles painted a second, smaller

@@ -347,6 +347,12 @@ was left there (this game has none); read it there if a cave is ever wanted.
 - Wrong way: a part shell left with the old era's roof shape (side gables) under a body remodelled to one front gable:
   the shell's gable walls stood through the new slopes as white spikes. Right way: under the body, only the shell's
   pieces that fit inside it.
+- Granary era 3 (2026-11-20): wrong way: tiling the two slopes that meet at a valley whole. Right way: the -x slope
+  is split on a course line (`a_v`, `top_v`) into a low piece cut by the valley and an upper one, since the slab has
+  two sections only; the front hip is cut against the gablet the same way. Wrong way: the rafter-foot rivet at the
+  plate-top height (it floats beyond the cut foot); right way: on the rafter, one rise above the plate. Wrong way:
+  rivet radius 0.12 to 0.14 (the audit says SIZE): r 0.15 only, and drop every rivet item 24 forbids. Top plan: a
+  scratch script that loads the built FBX, one colour a slot, a sun at 15 degrees, ortho from above.
 - Breeding House era 2 (2026-11-20): wrong way: heights worked out from pixel counts on a four-view sheet whose views
   disagree in scale (the hall's wall 9.4 high in the front, 7.1 in the back): the first body stood 1.4 studs too
   tall and its pitch 0.9, the egg's crown would have sat 4 over the sheet's. Right way: build, lay the sheet over the
