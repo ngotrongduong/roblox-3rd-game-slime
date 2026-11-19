@@ -520,6 +520,25 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     - Nothing hangs over a rivet: a lantern or a sign goes between a post's rivets.
     - Before building, list each face's rivets as (u, v) with the joint each serves; check doubles and covers; then
       build once. The Granary's era 1 is the model to look at first.
+    - **Few, and the Granary's kind** (the owner, 2026-11-19, the Garden's era 1: "nhà vườn đang gắn quá nhiều đinh",
+      "có chung kiểu đinh tán", then his marks: "những đinh ở vị trí này có thể bỏ đi"). A rivet on every joint was too
+      many: the Garden's front had 18 on a face a third of the Granary's. He kept only the gable's six (the studs on the
+      tie beam, the studs and struts on the rafters) and took out every one on the corner posts, the half wall's posts,
+      the tie beam's ends and the sills. So: the gable's framing first, none on a lantern's post or a small post of a
+      half wall, none on a sill. The head is the Granary's: `G.stud` (five sides), the `Iron` slot (60, 60, 66, Metal),
+      and the same size in the game: r = the Granary's 0.14 to 0.17 times 2.2 / the house's `HouseScale` (the Garden's
+      0.12). Compare the two houses in Play at the same 30 studs before showing it.
+    - **The audit, before and after every build** (the owner: "dựng tool nếu có thể để những lần sau ta chỉ cần gọi
+      chúng ra"): `& "C:\Roblox 3rd game\tools\blender\landmark_bodies.ps1" -Audit <models>` builds nothing and prints a
+      `RIVETS` line a face of each model (a build prints them too): heads, radius in the game, slot, square studs of
+      face a head, every head's (x or z, y), and the flags SIZE, NOT-IRON, DOUBLE, DENSE. The standard is the
+      Granary's era 1, measured by it: 104 to 216 square studs of a body's face a head, heads 0.31 to 0.37 in the game,
+      iron. A gable or truss piece's heads stand on its body's face: add them to the body's. A line with a flag is
+      fixed before the upload; GranarySilo1's SIZE (its hoop bolts) is the one kept.
+    - **The order of the round** (the owner, 2026-11-19: "làm một lượt các nhà khác ở cùng cấp 1 trước để chúng ta có
+      một hệ thống nhất về kiểu dáng và quy cách", "sau khi xong era 1 ta chuyển tiếp sang era 2"): era by era across
+      every house, not house by house. Era 1 of the Granary, Garden, Kitchen, Breeding House, Training Hall and Dock to
+      one standard (corners, rivets, joints, windows), then era 2 of all six, and so on.
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.

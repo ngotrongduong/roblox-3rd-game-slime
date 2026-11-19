@@ -1165,25 +1165,25 @@ return {
 		-- The Garden's house as Blender bodies (tools/blender/landmark_bodies.py): one body an era, and the pieces a
 		-- level switches (era 1's open truss, closed gable and lean-to; era 3's roof, or its upper storey under it).
 		GardenBody1_Stone = {
-			{ mesh = 132803988076527, tex = "", size = { 11.08, 0.97, 10.6 }, at = { 0, 0.685, 23.5 } },
+			{ mesh = 83448912549865, tex = "", size = { 11.5, 0.97, 10.7 }, at = { 0, 0.685, 23.5 } },
 		},
 		GardenBody1_Wall = {
-			{ mesh = 126971396926672, tex = "", size = { 10.8, 6.64, 9.07 }, at = { 0, 5.93, 23.965 } },
+			{ mesh = 91181303677051, tex = "", size = { 10.8, 6.64, 8.9 }, at = { 0, 5.93, 24.05 } },
 		},
 		GardenBody1_Lower = {
-			{ mesh = 97446318030569, tex = "", size = { 10.9, 4.58, 10.11 }, at = { 0, 2.49, 23.505 } },
+			{ mesh = 84002250402481, tex = "", size = { 10.9, 4.58, 10.11 }, at = { 0, 2.49, 23.505 } },
 		},
 		GardenBody1_Beam = {
-			{ mesh = 138078611529938, tex = "", size = { 11.28, 9.05, 10.54 }, at = { 0, 4.725, 23.59 } },
+			{ mesh = 123917904106668, tex = "", size = { 11.2, 9.05, 10.4 }, at = { 0, 4.725, 23.5 } },
 		},
-		GardenBody1_Gold = {
-			{ mesh = 140112405928938, tex = "", size = { 11.432, 5.87, 10.73 }, at = { 0, 4.16, 23.591 } },
+		GardenBody1_Iron = {
+			{ mesh = 130973643063657, tex = "", size = { 5.785, 6.613, 0.238 }, at = { 0.011, 5.523, 28.667 } },
 		},
 		GardenBody1_Board = {
 			{ mesh = 131843267458424, tex = "", size = { 2.4, 3.03, 0.16 }, at = { 0, 2.615, 28.58 } },
 		},
 		GardenBody1_Roof = {
-			{ mesh = 140396206018677, tex = "", size = { 13.5, 6.75, 12.7 }, at = { 0, 8.405, 23.5 } },
+			{ mesh = 135246353597403, tex = "", size = { 13.5, 6.75, 12.7 }, at = { 0, 8.405, 23.5 } },
 		},
 		GardenBody2_Wall = {
 			{ mesh = 115752695567212, tex = "", size = { 13, 11.115, 10 }, at = { 0, 5.757, 23.5 } },
@@ -1258,22 +1258,22 @@ return {
 			{ mesh = 121084331684782, tex = "", size = { 20.12, 3.2, 5.21 }, at = { 0, 3.9, 25.555 } },
 		},
 		GardenTruss1_Beam = {
-			{ mesh = 114455122563507, tex = "", size = { 7.49, 2.64, 0.35 }, at = { 0, 7.93, 18.425 } },
+			{ mesh = 96103947504039, tex = "", size = { 7.49, 2.64, 0.3 }, at = { 0, 7.93, 18.45 } },
 		},
-		GardenTruss1_Gold = {
-			{ mesh = 80497292873893, tex = "", size = { 6.593, 0.49, 0.174 }, at = { -0.012, 6.85, 18.233 } },
+		GardenTruss1_Iron = {
+			{ mesh = 118234284109497, tex = "", size = { 5.785, 2.709, 0.096 }, at = { -0.011, 7.475, 18.262 } },
 		},
 		GardenGable1_Wall = {
 			{ mesh = 95606210898018, tex = "", size = { 6.9, 2.64, 0.6 }, at = { 0, 7.93, 18.8 } },
 		},
 		GardenGable1_Beam = {
-			{ mesh = 101524630740661, tex = "", size = { 7.49, 2.64, 0.35 }, at = { 0, 7.93, 18.425 } },
+			{ mesh = 83446686264927, tex = "", size = { 7.49, 2.64, 0.3 }, at = { 0, 7.93, 18.45 } },
 		},
-		GardenGable1_Gold = {
-			{ mesh = 80497292873893, tex = "", size = { 6.593, 0.49, 0.174 }, at = { -0.012, 6.85, 18.233 } },
+		GardenGable1_Iron = {
+			{ mesh = 108395387397560, tex = "", size = { 5.785, 2.709, 0.096 }, at = { -0.011, 7.475, 18.262 } },
 		},
 		GardenLean1_Beam = {
-			{ mesh = 82508098759502, tex = "", size = { 0.58, 3.6, 9.2 }, at = { -9, 2, 23.8 } },
+			{ mesh = 95367638529961, tex = "", size = { 0.58, 3.6, 9.2 }, at = { -9, 2, 23.8 } },
 		},
 		GardenLean1_Roof = {
 			{ mesh = 96224146205975, tex = "", size = { 5.539, 2.618, 9.7 }, at = { -7.913, 4.439, 23.8 } },

@@ -880,6 +880,14 @@ the frame too thin, proportions off, the silo bare, the thatch rolled, his windo
   that covers one.
 - **Work by the joint's logic, the Granary's era 1 as the model**: I lost two rounds placing rivets by eye. Reason
   per joint (which timber runs, which stops, where the middle lines are), write the numbers, then build once.
+- **Wrong 4, right places but too many and too small**: a rivet on every joint gave 18 on a front a third of the
+  Granary's, and the heads (r 0.09 at the Garden's 2.6) read as dots beside the Granary's. He: "nhà vườn đang gắn quá
+  nhiều đinh", "có chung kiểu đinh tán", then he circled what to take out (every one on the corner posts, the half
+  wall's posts and the tie beam's ends). Kept: the gables' six. The fix that stays: the rivet audit
+  (`landmark_bodies.ps1 -Audit`, landmark-build item 24) measures every face against the Granary's era 1 (104 to 216
+  square studs a head, 0.31 to 0.37 in the game, iron) before a build; its first run found the Kitchen's era 1 with
+  pink heads of 0.13 to 0.25, nine doubled spots and a front twice as dense, and no rivets at all on the Breeding
+  House, the Training Hall and the Dock.
 
 **The owner's fences and gates round the yards (2026-11-18, `src/server/YardKit.luau`)**:
 - **Where a section's posts stand**: a fence GLB with the half turn has its +x end at the section's START in the

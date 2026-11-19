@@ -981,323 +981,285 @@
   "objects": {
    "GranaryBody1_Stone": {
     "size_studs_xyz": [
-     23.7,
-     1.2,
-     19.04
+     25.15,
+     1.75,
+     25.34
     ],
     "centre_studs_xyz": [
-     -3.05,
-     0.6,
-     3.98
+     -3.775,
+     0.875,
+     6.93
     ],
-    "triangles": 4468,
+    "triangles": 4380,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 372.598
+    "signed_volume": 519.922
    },
    "GranaryBody1_Plaster": {
     "size_studs_xyz": [
      17.0,
-     20.64,
-     12.0
+     18.43,
+     18.0
     ],
     "centre_studs_xyz": [
      0.0,
-     11.52,
-     6.0
+     10.965,
+     9.0
     ],
-    "triangles": 100,
+    "triangles": 308,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 548.252
+    "signed_volume": 485.804
    },
    "GranaryBody1_Timber": {
     "size_studs_xyz": [
-     24.692,
-     21.94,
-     16.936
+     25.104,
+     20.98,
+     22.61
     ],
     "centre_studs_xyz": [
-     -2.58,
-     11.67,
-     4.752
+     -3.618,
+     10.49,
+     7.195
     ],
-    "triangles": 4696,
+    "triangles": 3344,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 166.182
+    "signed_volume": 237.406
    },
    "GranaryBody1_Thatch": {
     "size_studs_xyz": [
-     27.219,
-     11.278,
-     16.428
+     29.08,
+     13.184,
+     21.458
     ],
     "centre_studs_xyz": [
-     -2.647,
-     11.771,
-     5.786
+     -3.08,
+     9.983,
+     9.029
     ],
-    "triangles": 3088,
+    "triangles": 5552,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 607.743
+    "signed_volume": 1162.72
    },
    "GranaryBody1_Planks": {
     "size_studs_xyz": [
-     9.15,
-     11.37,
-     16.151
+     9.619,
+     10.07,
+     22.358
     ],
     "centre_studs_xyz": [
      0.0,
-     6.915,
-     4.185
+     6.265,
+     7.091
     ],
-    "triangles": 312,
+    "triangles": 480,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 12.143
+    "signed_volume": 15.162
    },
    "GranaryBody1_Iron": {
     "size_studs_xyz": [
-     9.295,
-     3.732,
-     15.925
+     25.178,
+     19.506,
+     22.116
     ],
     "centre_studs_xyz": [
-     0.0,
-     3.666,
-     4.247
+     -3.653,
+     10.82,
+     7.414
     ],
-    "triangles": 864,
+    "triangles": 2544,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 1.403
-   },
-   "GranaryBody1_Pane": {
-    "size_studs_xyz": [
-     16.16,
-     2.0,
-     12.12
-    ],
-    "centre_studs_xyz": [
-     0.48,
-     4.6,
-     6.0
-    ],
-    "triangles": 560,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 2.386
+    "signed_volume": 1.291
    }
   },
-  "triangles": 14088
+  "triangles": 16608
  },
  "GranaryBody2": {
   "objects": {
    "GranaryBody2_Stone": {
     "size_studs_xyz": [
-     34.7,
-     1.2,
-     21.54
+     37.05,
+     2.2,
+     29.44
     ],
     "centre_studs_xyz": [
-     0.95,
-     0.6,
-     4.73
+     1.275,
+     1.1,
+     8.18
     ],
-    "triangles": 6020,
+    "triangles": 6548,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 594.683
+    "signed_volume": 965.949
    },
    "GranaryBody2_Wall": {
     "size_studs_xyz": [
-     28.0,
-     23.72,
-     14.0
+     29.5,
+     25.964,
+     21.0
     ],
     "centre_studs_xyz": [
-     4.0,
-     13.06,
-     7.0
+     4.75,
+     15.182,
+     10.5
     ],
-    "triangles": 200,
+    "triangles": 668,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 860.677
+    "signed_volume": 1391.163
    },
    "GranaryBody2_Beam": {
     "size_studs_xyz": [
-     28.48,
-     16.672,
-     14.8
+     30.18,
+     19.693,
+     22.63
     ],
     "centre_studs_xyz": [
-     4.0,
-     9.536,
-     6.9
+     4.75,
+     11.046,
+     10.975
     ],
-    "triangles": 4160,
+    "triangles": 3052,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 74.149
+    "signed_volume": 188.381
    },
    "GranaryBody2_Board": {
     "size_studs_xyz": [
-     35.496,
-     25.02,
-     16.94
+     18.9,
+     18.964,
+     9.0
     ],
     "centre_studs_xyz": [
-     1.322,
-     13.21,
-     7.0
+     0.0,
+     19.482,
+     7.2
     ],
-    "triangles": 1072,
+    "triangles": 572,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 134.129
+    "signed_volume": 131.017
    },
-   "GranaryBody2_Frame": {
+   "GranaryBody2_Surround": {
     "size_studs_xyz": [
-     27.44,
-     11.79,
-     14.88
+     20.26,
+     11.0,
+     21.81
     ],
     "centre_studs_xyz": [
-     4.7,
-     8.525,
-     7.0
+     -0.13,
+     5.5,
+     10.355
     ],
-    "triangles": 3472,
+    "triangles": 2020,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 30.44
+    "signed_volume": 57.029
    },
    "GranaryBody2_Roof": {
     "size_studs_xyz": [
-     35.978,
-     14.38,
-     16.9
+     38.244,
+     16.679,
+     24.802
     ],
     "centre_studs_xyz": [
-     1.011,
-     12.21,
-     7.0
+     1.467,
+     13.831,
+     10.901
     ],
-    "triangles": 644,
+    "triangles": 3056,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 455.409
+    "signed_volume": 1154.063
    },
    "GranaryBody2_Door": {
     "size_studs_xyz": [
-     10.323,
-     6.85,
-     18.483
+     23.117,
+     22.2,
+     27.886
     ],
     "centre_studs_xyz": [
-     0.0,
-     4.655,
-     4.858
+     -5.81,
+     11.8,
+     9.067
     ],
-    "triangles": 168,
+    "triangles": 3008,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 13.586
+    "signed_volume": 71.198
    },
    "GranaryBody2_Band": {
     "size_studs_xyz": [
-     10.469,
-     2.721,
-     18.417
+     37.016,
+     26.477,
+     26.093
     ],
     "centre_studs_xyz": [
-     0.0,
-     3.161,
-     5.0
+     1.424,
+     15.318,
+     8.346
     ],
-    "triangles": 888,
+    "triangles": 6028,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 2.469
-   },
-   "GranaryBody2_Glass": {
-    "size_studs_xyz": [
-     26.8,
-     11.23,
-     14.68
-    ],
-    "centre_studs_xyz": [
-     4.8,
-     8.505,
-     7.0
-    ],
-    "triangles": 1252,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 7.322
+    "signed_volume": 3.552
    },
    "GranaryBody2_TowerCap": {
     "size_studs_xyz": [
-     8.4,
-     6.62,
-     8.4
+     9.5,
+     4.72,
+     9.5
     ],
     "centre_studs_xyz": [
      0.0,
-     29.03,
-     7.7
+     31.324,
+     7.2
     ],
     "triangles": 112,
     "origin_location_blender": [
@@ -1305,194 +1267,418 @@
      0.0,
      0.0
     ],
-    "signed_volume": 151.973
+    "signed_volume": 109.69
    }
   },
-  "triangles": 17988
+  "triangles": 25064
  },
  "GranaryBody3": {
   "objects": {
    "GranaryBody3_Stone": {
     "size_studs_xyz": [
-     37.2,
+     37.05,
      1.2,
-     24.04
+     30.14
     ],
     "centre_studs_xyz": [
-     1.2,
+     -0.725,
      0.6,
-     5.48
+     9.63
     ],
-    "triangles": 6636,
+    "triangles": 3864,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 715.476
+    "signed_volume": 863.59
    },
    "GranaryBody3_Wall": {
     "size_studs_xyz": [
-     30.8,
-     13.999,
-     16.6
+     28.5,
+     23.148,
+     23.0
     ],
     "centre_studs_xyz": [
-     4.1,
-     13.999,
-     8.0
+     3.25,
+     14.574,
+     11.5
     ],
-    "triangles": 96,
+    "triangles": 946,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 224.2
+    "signed_volume": 650.492
    },
    "GranaryBody3_Lower": {
     "size_studs_xyz": [
-     30.5,
+     28.7,
      8.4,
-     16.0
+     23.2
     ],
     "centre_studs_xyz": [
-     4.25,
+     3.25,
      5.4,
-     8.0
+     11.5
     ],
-    "triangles": 164,
+    "triangles": 4696,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 391.881
+    "signed_volume": 487.85
    },
    "GranaryBody3_Beam": {
     "size_studs_xyz": [
-     37.996,
-     28.6,
-     19.54
+     37.202,
+     26.248,
+     24.541
     ],
     "centre_studs_xyz": [
-     1.572,
-     15.0,
-     8.0
+     -0.761,
+     13.824,
+     11.13
     ],
-    "triangles": 8816,
+    "triangles": 3504,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 246.2
+    "signed_volume": 233.902
    },
    "GranaryBody3_Surround": {
     "size_studs_xyz": [
-     22.24,
-     8.725,
-     16.62
+     22.44,
+     9.54,
+     23.97
     ],
     "centre_studs_xyz": [
      0.0,
-     5.562,
-     7.81
+     4.8,
+     11.335
     ],
-    "triangles": 1916,
+    "triangles": 2152,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 47.198
+    "signed_volume": 117.941
    },
    "GranaryBody3_Roof": {
     "size_studs_xyz": [
-     38.478,
-     30.941,
-     19.5
+     38.25,
+     25.023,
+     25.773
     ],
     "centre_studs_xyz": [
-     1.261,
-     21.45,
-     8.0
+     -0.525,
+     18.357,
+     11.414
     ],
-    "triangles": 804,
+    "triangles": 3178,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 775.331
+    "signed_volume": 890.685
    },
    "GranaryBody3_Door": {
     "size_studs_xyz": [
-     11.497,
-     7.85,
-     20.976
+     8.915,
+     5.849,
+     26.933
     ],
     "centre_studs_xyz": [
      0.0,
-     5.155,
-     5.612
+     4.155,
+     9.674
     ],
-    "triangles": 192,
+    "triangles": 180,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 17.261
+    "signed_volume": 11.648
    },
    "GranaryBody3_Band": {
     "size_studs_xyz": [
-     11.643,
-     3.22,
-     20.91
+     37.046,
+     24.683,
+     27.109
     ],
     "centre_studs_xyz": [
-     0.0,
-     3.41,
-     5.754
+     -0.591,
+     14.199,
+     9.937
     ],
-    "triangles": 888,
+    "triangles": 3968,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 2.789
-   },
-   "GranaryBody3_Glass": {
+    "signed_volume": 2.71
+   }
+  },
+  "triangles": 22488
+ },
+ "GranaryBody4": {
+  "objects": {
+   "GranaryBody4_Stone": {
     "size_studs_xyz": [
-     31.06,
-     13.46,
-     17.28
+     41.19,
+     2.65,
+     30.64
     ],
     "centre_studs_xyz": [
-     4.17,
-     10.12,
-     8.0
+     1.345,
+     1.325,
+     8.18
     ],
-    "triangles": 1892,
+    "triangles": 9712,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 11.215
+    "signed_volume": 1040.114
    },
-   "GranaryBody3_TowerWall": {
+   "GranaryBody4_Beam": {
     "size_studs_xyz": [
-     7.5,
-     10.819,
-     7.5
+     44.437,
+     28.52,
+     28.841
+    ],
+    "centre_studs_xyz": [
+     0.082,
+     14.96,
+     9.129
+    ],
+    "triangles": 11456,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 565.623
+   },
+   "GranaryBody4_Roof": {
+    "size_studs_xyz": [
+     32.69,
+     14.413,
+     24.45
+    ],
+    "centre_studs_xyz": [
+     -3.292,
+     13.822,
+     11.175
+    ],
+    "triangles": 524,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 583.441
+   },
+   "GranaryBody4_Door": {
+    "size_studs_xyz": [
+     12.905,
+     8.45,
+     27.607
     ],
     "centre_studs_xyz": [
      0.0,
-     23.091,
-     8.8
+     5.455,
+     8.337
+    ],
+    "triangles": 344,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 22.477
+   },
+   "GranaryBody4_Gold": {
+    "size_studs_xyz": [
+     41.066,
+     27.617,
+     24.328
+    ],
+    "centre_studs_xyz": [
+     1.451,
+     15.285,
+     11.0
+    ],
+    "triangles": 10900,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.285
+   }
+  },
+  "triangles": 32936
+ },
+ "GranaryBody5": {
+  "objects": {
+   "GranaryBody5_Stone": {
+    "size_studs_xyz": [
+     40.37,
+     1.2,
+     27.12
+    ],
+    "centre_studs_xyz": [
+     1.135,
+     0.6,
+     8.76
+    ],
+    "triangles": 5756,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 948.46
+   },
+   "GranaryBody5_Wall": {
+    "size_studs_xyz": [
+     39.72,
+     24.56,
+     23.87
+    ],
+    "centre_studs_xyz": [
+     1.36,
+     13.48,
+     10.365
+    ],
+    "triangles": 3376,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1122.916
+   },
+   "GranaryBody5_Beam": {
+    "size_studs_xyz": [
+     40.65,
+     26.31,
+     24.65
+    ],
+    "centre_studs_xyz": [
+     1.325,
+     13.155,
+     10.325
+    ],
+    "triangles": 12448,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 719.827
+   },
+   "GranaryBody5_Board": {
+    "size_studs_xyz": [
+     40.93,
+     24.72,
+     25.05
+    ],
+    "centre_studs_xyz": [
+     1.2,
+     13.38,
+     10.625
+    ],
+    "triangles": 8860,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 136.987
+   },
+   "GranaryBody5_Roof": {
+    "size_studs_xyz": [
+     40.888,
+     12.385,
+     24.1
+    ],
+    "centre_studs_xyz": [
+     1.214,
+     13.135,
+     11.0
+    ],
+    "triangles": 834,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 744.045
+   },
+   "GranaryBody5_Door": {
+    "size_studs_xyz": [
+     11.972,
+     8.44,
+     21.333
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.46,
+     11.473
+    ],
+    "triangles": 168,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 20.326
+   },
+   "GranaryBody5_Glass": {
+    "size_studs_xyz": [
+     5.872,
+     1.9,
+     7.766
+    ],
+    "centre_studs_xyz": [
+     -6.447,
+     18.75,
+     15.0
+    ],
+    "triangles": 264,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.68
+   }
+  },
+  "triangles": 31706
+ },
+ "KitchenBody1": {
+  "objects": {
+   "KitchenBody1_Stone": {
+    "size_studs_xyz": [
+     27.4,
+     0.24,
+     26.7
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.12,
+     8.35
     ],
     "triangles": 12,
     "origin_location_blender": [
@@ -1500,746 +1686,294 @@
      0.0,
      0.0
     ],
-    "signed_volume": 608.545
-   }
-  },
-  "triangles": 21416
- },
- "GranaryBody4": {
-  "objects": {
-   "GranaryBody4_Stone": {
-    "size_studs_xyz": [
-     38.2,
-     6.35,
-     25.24
-    ],
-    "centre_studs_xyz": [
-     1.2,
-     3.175,
-     5.88
-    ],
-    "triangles": 7252,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 787.901
-   },
-   "GranaryBody4_Lower": {
-    "size_studs_xyz": [
-     12.6,
-     4.62,
-     1.1
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     3.51,
-     0.15
-    ],
-    "triangles": 792,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 13.685
-   },
-   "GranaryBody4_Beam": {
-    "size_studs_xyz": [
-     38.526,
-     27.84,
-     23.168
-    ],
-    "centre_studs_xyz": [
-     1.337,
-     14.62,
-     6.686
-    ],
-    "triangles": 9828,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 228.755
-   },
-   "GranaryBody4_Roof": {
-    "size_studs_xyz": [
-     31.176,
-     15.251,
-     19.5
-    ],
-    "centre_studs_xyz": [
-     -2.89,
-     13.874,
-     8.5
-    ],
-    "triangles": 472,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 469.376
-   },
-   "GranaryBody4_Door": {
-    "size_studs_xyz": [
-     11.966,
-     8.05,
-     22.173
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     5.255,
-     6.014
-    ],
-    "triangles": 192,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 18.402
-   },
-   "GranaryBody4_Glass": {
-    "size_studs_xyz": [
-     19.5,
-     2.0,
-     17.12
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     3.6,
-     8.5
-    ],
-    "triangles": 480,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 2.191
-   }
-  },
-  "triangles": 19016
- },
- "GranaryBody5": {
-  "objects": {
-   "GranaryBody5_Stone": {
-    "size_studs_xyz": [
-     39.7,
-     1.2,
-     24.3
-    ],
-    "centre_studs_xyz": [
-     1.45,
-     0.6,
-     7.35
-    ],
-    "triangles": 6900,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 803.124
-   },
-   "GranaryBody5_Wall": {
-    "size_studs_xyz": [
-     33.0,
-     25.48,
-     18.0
-    ],
-    "centre_studs_xyz": [
-     4.5,
-     13.94,
-     9.0
-    ],
-    "triangles": 200,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 1433.003
-   },
-   "GranaryBody5_Beam": {
-    "size_studs_xyz": [
-     30.8,
-     12.1,
-     18.8
-    ],
-    "centre_studs_xyz": [
-     -3.0,
-     6.75,
-     9.0
-    ],
-    "triangles": 2116,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 82.72
-   },
-   "GranaryBody5_Board": {
-    "size_studs_xyz": [
-     40.496,
-     25.98,
-     20.54
-    ],
-    "centre_studs_xyz": [
-     1.822,
-     14.19,
-     9.0
-    ],
-    "triangles": 10340,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 254.53
-   },
-   "GranaryBody5_Roof": {
-    "size_studs_xyz": [
-     40.978,
-     13.551,
-     20.5
-    ],
-    "centre_studs_xyz": [
-     1.511,
-     13.024,
-     9.0
-    ],
-    "triangles": 644,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 526.508
-   },
-   "GranaryBody5_Door": {
-    "size_studs_xyz": [
-     11.966,
-     8.25,
-     17.308
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     5.355,
-     9.446
-    ],
-    "triangles": 192,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 18.897
-   },
-   "GranaryBody5_Glass": {
-    "size_studs_xyz": [
-     33.26,
-     8.5,
-     18.12
-    ],
-    "centre_studs_xyz": [
-     4.57,
-     7.65,
-     9.0
-    ],
-    "triangles": 2540,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 12.249
-   }
-  },
-  "triangles": 22932
- },
- "KitchenBody1": {
-  "objects": {
-   "KitchenBody1_Stone": {
-    "size_studs_xyz": [
-     29.3,
-     0.77,
-     1.6
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     0.635,
-     -4.55
-    ],
-    "triangles": 176,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 7.589
+    "signed_volume": 175.579
    },
    "KitchenBody1_Wall": {
     "size_studs_xyz": [
      28.6,
-     16.416,
-     0.6
+     28.674,
+     27.3
     ],
     "centre_studs_xyz": [
      0.0,
-     8.508,
-     12.0
+     15.237,
+     8.65
     ],
-    "triangles": 20,
+    "triangles": 194,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 200.381
+    "signed_volume": 619.632
    },
    "KitchenBody1_Lower": {
     "size_studs_xyz": [
-     28.64,
-     4.7,
-     17.14
+     28.7,
+     24.624,
+     27.65
     ],
     "centre_studs_xyz": [
      0.0,
-     2.65,
-     3.87
+     13.212,
+     8.775
     ],
-    "triangles": 600,
+    "triangles": 1356,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 66.883
+    "signed_volume": 360.938
    },
    "KitchenBody1_Beam": {
     "size_studs_xyz": [
-     28.94,
-     16.313,
-     17.75
+     29.5,
+     34.02,
+     32.5
     ],
     "centre_studs_xyz": [
      0.0,
-     8.457,
-     3.705
+     17.01,
+     8.65
     ],
-    "triangles": 2716,
+    "triangles": 2596,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 198.293
-   },
-   "KitchenBody1_Board": {
-    "size_studs_xyz": [
-     33.097,
-     11.913,
-     21.44
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     11.82,
-     3.65
-    ],
-    "triangles": 48,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 29.268
+    "signed_volume": 1160.914
    },
    "KitchenBody1_Roof": {
     "size_studs_xyz": [
-     34.221,
-     12.456,
-     21.4
+     37.43,
+     17.558,
+     34.355
     ],
     "centre_studs_xyz": [
      0.0,
-     12.372,
-     3.65
+     24.547,
+     8.657
     ],
-    "triangles": 3452,
+    "triangles": 7624,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 1098.491
-   },
-   "KitchenBody1_Frame": {
-    "size_studs_xyz": [
-     14.84,
-     6.54,
-     1.22
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     3.67,
-     12.11
-    ],
-    "triangles": 588,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 6.728
-   },
-   "KitchenBody1_Glass": {
-    "size_studs_xyz": [
-     14.0,
-     2.2,
-     0.72
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     5.6,
-     12.0
-    ],
-    "triangles": 160,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 1.008
+    "signed_volume": 4422.963
    },
    "KitchenBody1_Chimney": {
     "size_studs_xyz": [
-     4.5,
-     19.3,
-     4.5
+     29.578,
+     33.32,
+     12.743
     ],
     "centre_studs_xyz": [
-     16.5,
-     9.65,
-     6.2
+     9.389,
+     16.66,
+     15.349
     ],
-    "triangles": 4876,
+    "triangles": 16000,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 250.689
+    "signed_volume": 2562.209
    },
    "KitchenBody1_Cap": {
     "size_studs_xyz": [
-     4.1,
-     9.7,
-     4.1
+     29.772,
+     29.536,
+     28.722
     ],
     "centre_studs_xyz": [
-     16.5,
-     9.85,
-     6.2
+     0.0,
+     14.968,
+     8.65
     ],
-    "triangles": 88,
+    "triangles": 2876,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 15.333
+    "signed_volume": 0.814
    }
   },
-  "triangles": 12724
+  "triangles": 30658
  },
  "KitchenBody2": {
   "objects": {
    "KitchenBody2_Stone": {
     "size_studs_xyz": [
-     29.3,
-     0.77,
-     1.6
+     30.95,
+     1.8,
+     34.8
     ],
     "centre_studs_xyz": [
-     0.0,
-     0.635,
-     -4.55
+     0.275,
+     0.9,
+     11.5
     ],
-    "triangles": 176,
+    "triangles": 1376,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 7.589
+    "signed_volume": 476.595
    },
    "KitchenBody2_Wall": {
     "size_studs_xyz": [
-     28.6,
-     17.177,
-     17.3
+     30.05,
+     29.608,
+     33.7
     ],
     "centre_studs_xyz": [
-     0.0,
-     8.889,
-     3.65
+     0.725,
+     15.044,
+     11.5
     ],
-    "triangles": 76,
+    "triangles": 482,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 456.022
+    "signed_volume": 1204.218
+   },
+   "KitchenBody2_Lower": {
+    "size_studs_xyz": [
+     27.5,
+     30.351,
+     34.8
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     15.416,
+     11.5
+    ],
+    "triangles": 1196,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 314.055
    },
    "KitchenBody2_Beam": {
     "size_studs_xyz": [
-     29.08,
-     16.911,
-     17.84
+     29.5,
+     30.588,
+     34.15
     ],
     "centre_studs_xyz": [
      0.0,
-     8.855,
-     3.66
+     15.294,
+     11.5
     ],
-    "triangles": 3104,
+    "triangles": 2344,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 171.979
-   },
-   "KitchenBody2_Board": {
-    "size_studs_xyz": [
-     32.33,
-     11.463,
-     20.84
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     12.502,
-     3.65
-    ],
-    "triangles": 48,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 21.832
+    "signed_volume": 833.126
    },
    "KitchenBody2_Roof": {
     "size_studs_xyz": [
-     31.994,
-     11.689,
-     20.8
+     33.009,
+     16.026,
+     39.417
     ],
     "centre_studs_xyz": [
      0.0,
-     12.856,
-     3.65
+     25.307,
+     11.5
     ],
-    "triangles": 460,
+    "triangles": 3382,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 555.171
-   },
-   "KitchenBody2_Frame": {
-    "size_studs_xyz": [
-     29.44,
-     6.54,
-     16.67
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     3.67,
-     4.385
-    ],
-    "triangles": 1500,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 17.244
-   },
-   "KitchenBody2_Glass": {
-    "size_studs_xyz": [
-     28.72,
-     3.8,
-     15.89
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     4.8,
-     4.415
-    ],
-    "triangles": 480,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 2.823
+    "signed_volume": 2705.08
    },
    "KitchenBody2_Shutters": {
     "size_studs_xyz": [
-     29.4,
-     4.7,
-     17.12
+     29.74,
+     27.834,
+     34.39
     ],
     "centre_studs_xyz": [
      0.0,
-     2.75,
-     3.88
+     16.074,
+     11.5
     ],
-    "triangles": 1456,
+    "triangles": 3668,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 4.213
+    "signed_volume": 1.359
    },
    "KitchenBody2_Chimney": {
     "size_studs_xyz": [
-     4.5,
-     24.7,
-     4.5
+     6.579,
+     37.25,
+     7.579
     ],
     "centre_studs_xyz": [
-     16.5,
-     12.35,
-     6.2
+     18.9,
+     18.675,
+     7.3
     ],
-    "triangles": 132,
+    "triangles": 5188,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 291.663
+    "signed_volume": 143.557
    },
    "KitchenBody2_Cap": {
     "size_studs_xyz": [
-     4.1,
-     20.4,
-     4.1
+     7.6,
+     35.57,
+     8.6
     ],
     "centre_studs_xyz": [
-     16.5,
-     15.2,
-     6.2
+     18.9,
+     17.785,
+     7.3
     ],
-    "triangles": 132,
+    "triangles": 112,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 24.815
+    "signed_volume": 1681.577
    }
   },
-  "triangles": 7564
+  "triangles": 17748
  },
  "KitchenBody3": {
   "objects": {
    "KitchenBody3_Stone": {
     "size_studs_xyz": [
-     29.0,
-     9.001,
-     17.77
+     43.1,
+     0.24,
+     34.4
     ],
     "centre_studs_xyz": [
-     0.0,
-     4.501,
-     3.615
-    ],
-    "triangles": 1704,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 39.582
-   },
-   "KitchenBody3_Wall": {
-    "size_studs_xyz": [
-     26.56,
-     9.658,
-     17.3
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     14.429,
-     3.65
-    ],
-    "triangles": 16,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 153.91
-   },
-   "KitchenBody3_Lower": {
-    "size_studs_xyz": [
-     28.6,
-     9.6,
-     17.3
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     4.8,
-     3.65
-    ],
-    "triangles": 156,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 420.684
-   },
-   "KitchenBody3_Beam": {
-    "size_studs_xyz": [
-     29.2,
-     18.705,
-     18.23
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     9.753,
-     3.465
-    ],
-    "triangles": 1272,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 105.963
-   },
-   "KitchenBody3_Board": {
-    "size_studs_xyz": [
-     32.159,
-     12.259,
-     20.64
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     13.884,
-     3.65
+     -1.85,
+     0.12,
+     12.2
     ],
     "triangles": 48,
     "origin_location_blender": [
@@ -2247,105 +1981,162 @@
      0.0,
      0.0
     ],
-    "signed_volume": 22.272
+    "signed_volume": 342.528
+   },
+   "KitchenBody3_Wall": {
+    "size_studs_xyz": [
+     44.3,
+     17.354,
+     35.0
+    ],
+    "centre_studs_xyz": [
+     -1.85,
+     22.077,
+     12.5
+    ],
+    "triangles": 380,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 659.504
+   },
+   "KitchenBody3_Lower": {
+    "size_studs_xyz": [
+     44.9,
+     14.5,
+     35.6
+    ],
+    "centre_studs_xyz": [
+     -1.85,
+     7.25,
+     12.5
+    ],
+    "triangles": 13144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2003.631
+   },
+   "KitchenBody3_Beam": {
+    "size_studs_xyz": [
+     45.775,
+     30.532,
+     36.15
+    ],
+    "centre_studs_xyz": [
+     -1.612,
+     16.266,
+     12.5
+    ],
+    "triangles": 1984,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 305.362
+   },
+   "KitchenBody3_Board": {
+    "size_studs_xyz": [
+     37.315,
+     31.263,
+     36.8
+    ],
+    "centre_studs_xyz": [
+     -4.743,
+     15.871,
+     12.5
+    ],
+    "triangles": 780,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 363.069
    },
    "KitchenBody3_Roof": {
     "size_studs_xyz": [
-     31.796,
-     12.492,
-     20.6
+     47.112,
+     21.068,
+     38.621
     ],
     "centre_studs_xyz": [
-     0.0,
-     14.254,
-     3.65
+     -1.844,
+     23.816,
+     12.5
     ],
-    "triangles": 460,
+    "triangles": 6558,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 560.489
+    "signed_volume": 3571.673
    },
    "KitchenBody3_Frame": {
     "size_studs_xyz": [
-     32.795,
-     19.6,
-     18.18
+     36.72,
+     9.853,
+     36.0
     ],
     "centre_studs_xyz": [
-     1.678,
-     10.2,
-     3.63
+     -6.06,
+     11.167,
+     12.483
     ],
-    "triangles": 2204,
+    "triangles": 988,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 50.597
-   },
-   "KitchenBody3_Glass": {
-    "size_studs_xyz": [
-     28.72,
-     4.8,
-     15.89
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     5.3,
-     4.415
-    ],
-    "triangles": 480,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 3.919
+    "signed_volume": 107.678
    },
    "KitchenBody3_Chimney": {
     "size_studs_xyz": [
-     4.5,
-     26.5,
-     4.5
+     6.95,
+     37.3,
+     9.6
     ],
     "centre_studs_xyz": [
-     16.5,
-     13.25,
-     6.2
+     23.625,
+     18.65,
+     7.4
     ],
-    "triangles": 6636,
+    "triangles": 6780,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 318.155
+    "signed_volume": 2036.975
    },
    "KitchenBody3_Cap": {
     "size_studs_xyz": [
-     4.1,
-     22.2,
-     4.1
+     51.936,
+     36.1,
+     36.422
     ],
     "centre_studs_xyz": [
-     16.5,
-     16.1,
-     6.2
+     1.332,
+     19.65,
+     12.5
     ],
-    "triangles": 132,
+    "triangles": 3072,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 24.815
+    "signed_volume": 212.109
    }
   },
-  "triangles": 13108
+  "triangles": 33734
  },
  "KitchenBody4": {
   "objects": {
@@ -2379,32 +2170,32 @@
      4.8,
      3.65
     ],
-    "triangles": 156,
+    "triangles": 476,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 316.871
+    "signed_volume": 308.892
    },
    "KitchenBody4_Beam": {
     "size_studs_xyz": [
      29.7,
-     15.193,
-     19.1
+     15.292,
+     19.196
     ],
     "centre_studs_xyz": [
      0.0,
-     11.977,
-     3.65
+     12.026,
+     3.602
     ],
-    "triangles": 3728,
+    "triangles": 5868,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 174.785
+    "signed_volume": 192.462
    },
    "KitchenBody4_Board": {
     "size_studs_xyz": [
@@ -2436,80 +2227,61 @@
      14.385,
      3.65
     ],
-    "triangles": 192,
+    "triangles": 296,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 269.399
+    "signed_volume": 268.578
    },
    "KitchenBody4_Frame": {
     "size_studs_xyz": [
      21.6,
-     7.54,
-     17.94
+     4.96,
+     17.83
     ],
     "centre_studs_xyz": [
      0.0,
-     4.17,
-     3.75
+     2.88,
+     3.695
     ],
-    "triangles": 1028,
+    "triangles": 572,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 14.051
-   },
-   "KitchenBody4_Glass": {
-    "size_studs_xyz": [
-     14.0,
-     3.2,
-     0.72
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     6.1,
-     12.0
-    ],
-    "triangles": 160,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 1.423
+    "signed_volume": 7.038
    },
    "KitchenBody4_Chimney": {
     "size_studs_xyz": [
-     4.5,
-     25.0,
-     4.5
+     5.4,
+     23.0,
+     5.4
     ],
     "centre_studs_xyz": [
      16.5,
-     12.5,
+     11.5,
      6.2
     ],
-    "triangles": 6372,
+    "triangles": 6900,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 305.187
+    "signed_volume": 414.755
    },
    "KitchenBody4_Cap": {
     "size_studs_xyz": [
-     4.1,
-     20.7,
-     4.1
+     4.9,
+     18.7,
+     4.9
     ],
     "centre_studs_xyz": [
      16.5,
-     15.35,
+     14.35,
      6.2
     ],
     "triangles": 132,
@@ -2518,18 +2290,18 @@
      0.0,
      0.0
     ],
-    "signed_volume": 24.815
+    "signed_volume": 35.405
    },
    "KitchenBody4_Gold": {
     "size_studs_xyz": [
-     19.543,
-     16.08,
-     13.8
+     19.893,
+     14.28,
+     14.15
     ],
     "centre_studs_xyz": [
-     8.628,
-     16.24,
-     1.2
+     8.803,
+     15.34,
+     1.375
     ],
     "triangles": 404,
     "origin_location_blender": [
@@ -2537,10 +2309,10 @@
      0.0,
      0.0
     ],
-    "signed_volume": 21.268
+    "signed_volume": 29.653
    }
   },
-  "triangles": 13804
+  "triangles": 16280
  },
  "KitchenBody5": {
   "objects": {
@@ -2574,42 +2346,42 @@
      8.957,
      2.815
     ],
-    "triangles": 612,
+    "triangles": 1272,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 721.168
+    "signed_volume": 714.277
    },
    "KitchenBody5_Board": {
     "size_studs_xyz": [
-     33.595,
+     33.98,
      28.17,
      19.88
     ],
     "centre_studs_xyz": [
-     1.838,
+     2.03,
      14.485,
      3.13
     ],
-    "triangles": 2892,
+    "triangles": 1524,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 102.866
+    "signed_volume": 90.818
    },
    "KitchenBody5_Roof": {
     "size_studs_xyz": [
-     22.791,
-     7.809,
+     22.535,
+     7.781,
      18.8
     ],
     "centre_studs_xyz": [
      0.0,
-     15.096,
+     15.159,
      3.65
     ],
     "triangles": 316,
@@ -2618,32 +2390,13 @@
      0.0,
      0.0
     ],
-    "signed_volume": 302.181
-   },
-   "KitchenBody5_Glass": {
-    "size_studs_xyz": [
-     28.72,
-     4.8,
-     15.89
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     5.3,
-     4.415
-    ],
-    "triangles": 480,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 3.919
+    "signed_volume": 300.346
    },
    "KitchenBody5_Chimney": {
     "size_studs_xyz": [
-     5.04,
+     6.03,
      29.5,
-     5.04
+     6.03
     ],
     "centre_studs_xyz": [
      16.5,
@@ -2656,18 +2409,18 @@
      0.0,
      0.0
     ],
-    "signed_volume": 335.111
+    "signed_volume": 480.38
    },
    "KitchenBody5_Cap": {
     "size_studs_xyz": [
-     20.08,
+     20.52,
      29.8,
-     8.54
+     8.98
     ],
     "centre_studs_xyz": [
-     8.76,
+     8.98,
      15.3,
-     8.17
+     7.95
     ],
     "triangles": 240,
     "origin_location_blender": [
@@ -2675,46 +2428,65 @@
      0.0,
      0.0
     ],
-    "signed_volume": 26.08
+    "signed_volume": 36.135
    }
   },
-  "triangles": 7396
+  "triangles": 6208
  },
  "KitchenTruss1": {
   "objects": {
    "KitchenTruss1_Beam": {
     "size_studs_xyz": [
-     26.516,
-     8.618,
-     0.6
+     15.971,
+     9.534,
+     0.75
     ],
     "centre_studs_xyz": [
      0.0,
-     12.346,
-     -4.55
+     24.067,
+     -4.975
     ],
-    "triangles": 136,
+    "triangles": 52,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 18.8
+    "signed_volume": 17.52
+   },
+   "KitchenTruss1_Cap": {
+    "size_studs_xyz": [
+     13.536,
+     5.523,
+     0.186
+    ],
+    "centre_studs_xyz": [
+     -0.016,
+     22.3,
+     -5.393
+    ],
+    "triangles": 160,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.039
    }
   },
-  "triangles": 136
+  "triangles": 212
  },
  "KitchenGable1": {
   "objects": {
    "KitchenGable1_Wall": {
     "size_studs_xyz": [
-     25.371,
-     8.516,
+     22.831,
+     10.274,
      0.6
     ],
     "centre_studs_xyz": [
      0.0,
-     12.458,
+     24.437,
      -4.7
     ],
     "triangles": 8,
@@ -2723,85 +2495,180 @@
      0.0,
      0.0
     ],
-    "signed_volume": 64.817
+    "signed_volume": 70.368
    },
-   "KitchenGable1_Beam": {
+   "KitchenGable1_Lower": {
     "size_studs_xyz": [
-     26.072,
-     8.165,
-     0.31
+     4.5,
+     5.524,
+     0.35
     ],
     "centre_studs_xyz": [
      0.0,
-     12.283,
-     -5.105
+     22.762,
+     -5.125
     ],
-    "triangles": 180,
+    "triangles": 276,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 8.215
+    "signed_volume": 4.314
+   },
+   "KitchenGable1_Beam": {
+    "size_studs_xyz": [
+     7.5,
+     9.534,
+     0.61
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     24.067,
+     -5.205
+    ],
+    "triangles": 260,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 15.583
+   },
+   "KitchenGable1_Cap": {
+    "size_studs_xyz": [
+     6.908,
+     7.097,
+     0.136
+    ],
+    "centre_studs_xyz": [
+     -0.016,
+     23.087,
+     -5.518
+    ],
+    "triangles": 100,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.028
    }
   },
-  "triangles": 188
+  "triangles": 644
  },
  "KitchenStack1": {
   "objects": {
    "KitchenStack1_Chimney": {
     "size_studs_xyz": [
-     2.9,
-     5.0,
-     2.9
+     8.889,
+     6.05,
+     8.911
     ],
     "centre_studs_xyz": [
-     16.5,
-     21.8,
-     6.2
+     19.44,
+     36.345,
+     13.997
     ],
-    "triangles": 980,
+    "triangles": 2412,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 43.171
-   },
-   "KitchenStack1_Cap": {
-    "size_studs_xyz": [
-     3.7,
-     0.7,
-     3.7
-    ],
-    "centre_studs_xyz": [
-     16.5,
-     24.65,
-     6.2
-    ],
-    "triangles": 44,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 9.482
+    "signed_volume": 322.371
    }
   },
-  "triangles": 1024
+  "triangles": 2412
  },
  "GardenBody1": {
   "objects": {
    "GardenBody1_Stone": {
     "size_studs_xyz": [
-     11.36,
-     0.52,
-     1.36
+     11.5,
+     0.97,
+     10.7
     ],
     "centre_studs_xyz": [
      0.0,
-     0.46,
-     18.9
+     0.685,
+     23.5
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 9.73
+   },
+   "GardenBody1_Wall": {
+    "size_studs_xyz": [
+     10.8,
+     6.64,
+     8.9
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.93,
+     24.05
+    ],
+    "triangles": 132,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 51.621
+   },
+   "GardenBody1_Lower": {
+    "size_studs_xyz": [
+     10.9,
+     4.58,
+     10.11
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.49,
+     23.505
+    ],
+    "triangles": 576,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 50.783
+   },
+   "GardenBody1_Beam": {
+    "size_studs_xyz": [
+     11.2,
+     9.05,
+     10.4
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.725,
+     23.5
+    ],
+    "triangles": 1320,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 86.29
+   },
+   "GardenBody1_Board": {
+    "size_studs_xyz": [
+     2.4,
+     3.03,
+     0.16
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.615,
+     28.58
     ],
     "triangles": 88,
     "origin_location_blender": [
@@ -2809,162 +2676,48 @@
      0.0,
      0.0
     ],
-    "signed_volume": 1.805
-   },
-   "GardenBody1_Wall": {
-    "size_studs_xyz": [
-     10.8,
-     9.64,
-     9.2
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     5.02,
-     23.9
-    ],
-    "triangles": 56,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 80.024
-   },
-   "GardenBody1_Lower": {
-    "size_studs_xyz": [
-     10.9,
-     2.42,
-     9.25
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     1.41,
-     23.925
-    ],
-    "triangles": 504,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 71.313
-   },
-   "GardenBody1_Beam": {
-    "size_studs_xyz": [
-     11.32,
-     9.498,
-     10.35
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     4.949,
-     23.625
-    ],
-    "triangles": 1256,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 31.614
-   },
-   "GardenBody1_Board": {
-    "size_studs_xyz": [
-     13.583,
-     7.816,
-     12.54
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     6.687,
-     23.5
-    ],
-    "triangles": 144,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 11.55
+    "signed_volume": 0.358
    },
    "GardenBody1_Roof": {
     "size_studs_xyz": [
-     14.649,
-     6.212,
-     12.5
+     13.5,
+     6.75,
+     12.7
     ],
     "centre_studs_xyz": [
      0.0,
-     8.144,
+     8.405,
      23.5
     ],
-    "triangles": 1684,
+    "triangles": 8368,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 204.629
+    "signed_volume": 146.355
    },
-   "GardenBody1_Frame": {
+   "GardenBody1_Iron": {
     "size_studs_xyz": [
-     1.22,
-     1.96,
-     2.14
+     5.785,
+     6.613,
+     0.238
     ],
     "centre_studs_xyz": [
-     5.21,
-     4.57,
-     23.9
+     0.011,
+     5.523,
+     28.667
     ],
-    "triangles": 228,
+    "triangles": 240,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 1.756
-   },
-   "GardenBody1_Glass": {
-    "size_studs_xyz": [
-     0.72,
-     1.5,
-     1.3
-    ],
-    "centre_studs_xyz": [
-     5.1,
-     4.6,
-     23.9
-    ],
-    "triangles": 80,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 0.219
-   },
-   "GardenBody1_Shutters": {
-    "size_studs_xyz": [
-     2.4,
-     3.4,
-     0.18
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     1.9,
-     28.57
-    ],
-    "triangles": 148,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 1.407
+    "signed_volume": 0.027
    }
   },
-  "triangles": 4188
+  "triangles": 10900
  },
  "GardenBody2": {
   "objects": {
@@ -3446,80 +3199,118 @@
   "objects": {
    "GardenTruss1_Beam": {
     "size_studs_xyz": [
-     8.098,
-     3.677,
-     0.6
+     7.49,
+     2.64,
+     0.3
     ],
     "centre_studs_xyz": [
      0.0,
-     8.091,
-     18.8
+     7.93,
+     18.45
     ],
-    "triangles": 112,
+    "triangles": 84,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 4.596
+    "signed_volume": 1.731
+   },
+   "GardenTruss1_Iron": {
+    "size_studs_xyz": [
+     5.785,
+     2.709,
+     0.096
+    ],
+    "centre_studs_xyz": [
+     -0.011,
+     7.475,
+     18.262
+    ],
+    "triangles": 140,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.014
    }
   },
-  "triangles": 112
+  "triangles": 224
  },
  "GardenGable1": {
   "objects": {
    "GardenGable1_Wall": {
     "size_studs_xyz": [
-     8.845,
-     3.44,
+     6.9,
+     2.64,
      0.6
     ],
     "centre_studs_xyz": [
      0.0,
-     8.12,
+     7.93,
      18.8
     ],
-    "triangles": 8,
+    "triangles": 32,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 9.128
+    "signed_volume": 5.737
    },
    "GardenGable1_Beam": {
     "size_studs_xyz": [
-     9.0,
-     3.318,
-     0.31
+     7.49,
+     2.64,
+     0.3
     ],
     "centre_studs_xyz": [
      0.0,
-     8.039,
-     18.395
+     7.93,
+     18.45
     ],
-    "triangles": 112,
+    "triangles": 84,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 2.018
+    "signed_volume": 1.53
+   },
+   "GardenGable1_Iron": {
+    "size_studs_xyz": [
+     5.785,
+     2.709,
+     0.096
+    ],
+    "centre_studs_xyz": [
+     -0.011,
+     7.475,
+     18.262
+    ],
+    "triangles": 120,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.012
    }
   },
-  "triangles": 120
+  "triangles": 236
  },
  "GardenLean1": {
   "objects": {
    "GardenLean1_Beam": {
     "size_studs_xyz": [
      0.58,
-     3.75,
+     3.6,
      9.2
     ],
     "centre_studs_xyz": [
      -9.0,
-     2.075,
+     2.0,
      23.8
     ],
     "triangles": 132,
@@ -3528,17 +3319,17 @@
      0.0,
      0.0
     ],
-    "signed_volume": 4.519
+    "signed_volume": 4.428
    },
    "GardenLean1_Roof": {
     "size_studs_xyz": [
-     5.403,
-     2.026,
+     5.539,
+     2.618,
      9.7
     ],
     "centre_studs_xyz": [
-     -7.892,
-     4.362,
+     -7.913,
+     4.439,
      23.8
     ],
     "triangles": 352,
@@ -3547,7 +3338,7 @@
      0.0,
      0.0
     ],
-    "signed_volume": 40.686
+    "signed_volume": 50.284
    }
   },
   "triangles": 484
@@ -3738,12 +3529,12 @@
    "BreedingBody1_Wall": {
     "size_studs_xyz": [
      14.4,
-     10.87,
+     10.504,
      10.2
     ],
     "centre_studs_xyz": [
      0.0,
-     5.835,
+     5.652,
      25.9
     ],
     "triangles": 56,
@@ -3752,7 +3543,7 @@
      0.0,
      0.0
     ],
-    "signed_volume": 103.95
+    "signed_volume": 101.37
    },
    "BreedingBody1_Lower": {
     "size_studs_xyz": [
@@ -3776,12 +3567,12 @@
    "BreedingBody1_Beam": {
     "size_studs_xyz": [
      14.92,
-     10.734,
+     10.369,
      11.33
     ],
     "centre_studs_xyz": [
      0.0,
-     5.767,
+     5.584,
      25.635
     ],
     "triangles": 1368,
@@ -3790,17 +3581,17 @@
      0.0,
      0.0
     ],
-    "signed_volume": 42.01
+    "signed_volume": 41.845
    },
    "BreedingBody1_Board": {
     "size_studs_xyz": [
-     17.142,
-     7.88,
-     13.54
+     15.257,
+     6.744,
+     12.9
     ],
     "centre_studs_xyz": [
      0.0,
-     8.085,
+     7.517,
      25.5
     ],
     "triangles": 72,
@@ -3809,26 +3600,26 @@
      0.0,
      0.0
     ],
-    "signed_volume": 12.58
+    "signed_volume": 5.991
    },
    "BreedingBody1_Roof": {
     "size_studs_xyz": [
-     18.275,
-     6.94,
+     18.71,
+     7.436,
      13.5
     ],
     "centre_studs_xyz": [
      0.0,
-     9.18,
+     9.182,
      25.5
     ],
-    "triangles": 2252,
+    "triangles": 1812,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 266.034
+    "signed_volume": 425.461
    },
    "BreedingBody1_Frame": {
     "size_studs_xyz": [
@@ -3888,7 +3679,7 @@
     "signed_volume": 1.484
    }
   },
-  "triangles": 5816
+  "triangles": 5376
  },
  "BreedingBody2": {
   "objects": {
@@ -4503,7 +4294,7 @@
   "objects": {
    "BreedingTruss1_Beam": {
     "size_studs_xyz": [
-     11.401,
+     10.349,
      4.485,
      0.6
     ],
@@ -4518,7 +4309,7 @@
      0.0,
      0.0
     ],
-    "signed_volume": 6.065
+    "signed_volume": 5.508
    }
   },
   "triangles": 112
@@ -4527,13 +4318,13 @@
   "objects": {
    "BreedingGable1_Wall": {
     "size_studs_xyz": [
-     12.296,
-     4.27,
+     11.244,
+     3.904,
      0.6
     ],
     "centre_studs_xyz": [
      0.0,
-     9.135,
+     8.952,
      20.3
     ],
     "triangles": 8,
@@ -4542,17 +4333,17 @@
      0.0,
      0.0
     ],
-    "signed_volume": 15.75
+    "signed_volume": 13.17
    },
    "BreedingGable1_Beam": {
     "size_studs_xyz": [
      12.6,
-     4.154,
+     3.789,
      0.31
     ],
     "centre_studs_xyz": [
      0.0,
-     9.057,
+     8.874,
      19.895
     ],
     "triangles": 92,
@@ -4561,7 +4352,7 @@
      0.0,
      0.0
     ],
-    "signed_volume": 3.183
+    "signed_volume": 3.019
    }
   },
   "triangles": 100
@@ -4627,13 +4418,13 @@
    },
    "BreedingLean1_Roof": {
     "size_studs_xyz": [
-     6.398,
-     2.704,
+     6.514,
+     2.75,
      10.8
     ],
     "centre_studs_xyz": [
-     10.247,
-     4.894,
+     10.286,
+     4.871,
      25.85
     ],
     "triangles": 400,
@@ -4642,7 +4433,7 @@
      0.0,
      0.0
     ],
-    "signed_volume": 58.746
+    "signed_volume": 72.858
    }
   },
   "triangles": 1004
@@ -4995,12 +4786,12 @@
    "TrainingBody1_Wall": {
     "size_studs_xyz": [
      20.1,
-     11.5,
+     11.15,
      12.45
     ],
     "centre_studs_xyz": [
      0.0,
-     6.15,
+     5.975,
      24.425
     ],
     "triangles": 836,
@@ -5009,7 +4800,7 @@
      0.0,
      0.0
     ],
-    "signed_volume": 215.569
+    "signed_volume": 211.983
    },
    "TrainingBody1_Lower": {
     "size_studs_xyz": [
@@ -5033,12 +4824,12 @@
    "TrainingBody1_Beam": {
     "size_studs_xyz": [
      20.52,
-     11.372,
+     11.022,
      13.53
     ],
     "centre_studs_xyz": [
      0.0,
-     6.086,
+     5.911,
      24.135
     ],
     "triangles": 1592,
@@ -5047,17 +4838,17 @@
      0.0,
      0.0
     ],
-    "signed_volume": 53.291
+    "signed_volume": 53.119
    },
    "TrainingBody1_Board": {
     "size_studs_xyz": [
-     22.689,
-     9.223,
-     15.74
+     20.832,
+     8.109,
+     15.1
     ],
     "centre_studs_xyz": [
      0.0,
-     8.046,
+     7.489,
      24.0
     ],
     "triangles": 72,
@@ -5066,26 +4857,26 @@
      0.0,
      0.0
     ],
-    "signed_volume": 16.076
+    "signed_volume": 7.805
    },
    "TrainingBody1_Roof": {
     "size_studs_xyz": [
-     23.899,
-     7.857,
+     24.292,
+     8.364,
      15.7
     ],
     "centre_studs_xyz": [
      0.0,
-     9.321,
+     9.318,
      24.0
     ],
-    "triangles": 3076,
+    "triangles": 2572,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 388.883
+    "signed_volume": 620.256
    },
    "TrainingBody1_Frame": {
     "size_studs_xyz": [
@@ -5145,7 +4936,7 @@
     "signed_volume": 1.484
    }
   },
-  "triangles": 8120
+  "triangles": 7616
  },
  "TrainingBody2": {
   "objects": {
@@ -6743,12 +6534,12 @@
    "DockBody1_Wall": {
     "size_studs_xyz": [
      15.3,
-     10.264,
+     9.896,
      10.45
     ],
     "centre_studs_xyz": [
      -2.0,
-     5.532,
+     5.348,
      33.825
     ],
     "triangles": 680,
@@ -6757,7 +6548,7 @@
      0.0,
      0.0
     ],
-    "signed_volume": 191.812
+    "signed_volume": 189.027
    },
    "DockBody1_Lower": {
     "size_studs_xyz": [
@@ -6781,12 +6572,12 @@
    "DockBody1_Beam": {
     "size_studs_xyz": [
      15.72,
-     13.527,
+     13.159,
      10.87
     ],
     "centre_studs_xyz": [
      -2.0,
-     3.764,
+     3.579,
      33.865
     ],
     "triangles": 1380,
@@ -6795,17 +6586,17 @@
      0.0,
      0.0
     ],
-    "signed_volume": 32.773
+    "signed_volume": 32.607
    },
    "DockBody1_Board": {
     "size_studs_xyz": [
-     17.95,
-     7.599,
-     12.94
+     16.061,
+     6.459,
+     12.3
     ],
     "centre_studs_xyz": [
      -2.0,
-     7.62,
+     7.05,
      33.8
     ],
     "triangles": 164,
@@ -6814,26 +6605,26 @@
      0.0,
      0.0
     ],
-    "signed_volume": 18.825
+    "signed_volume": 11.891
    },
    "DockBody1_Roof": {
     "size_studs_xyz": [
-     19.07,
-     7.354,
+     19.512,
+     7.848,
      12.9
     ],
     "centre_studs_xyz": [
      -2.0,
-     8.373,
+     8.376,
      33.8
     ],
-    "triangles": 2092,
+    "triangles": 1684,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 266.509
+    "signed_volume": 426.168
    },
    "DockBody1_Frame": {
     "size_studs_xyz": [
@@ -6893,7 +6684,7 @@
     "signed_volume": 1.158
    }
   },
-  "triangles": 6452
+  "triangles": 6044
  },
  "DockBody2": {
   "objects": {
@@ -8376,5 +8167,1020 @@
    }
   },
   "triangles": 1620
+ },
+ "KitchenLean1": {
+  "objects": {
+   "KitchenLean1_Stone": {
+    "size_studs_xyz": [
+     8.2,
+     0.5,
+     14.6
+    ],
+    "centre_studs_xyz": [
+     -20.8,
+     0.25,
+     2.4
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.281
+   },
+   "KitchenLean1_Beam": {
+    "size_studs_xyz": [
+     12.557,
+     13.644,
+     14.6
+    ],
+    "centre_studs_xyz": [
+     -20.578,
+     7.322,
+     2.4
+    ],
+    "triangles": 500,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 112.904
+   },
+   "KitchenLean1_Roof": {
+    "size_studs_xyz": [
+     14.583,
+     7.485,
+     15.835
+    ],
+    "centre_studs_xyz": [
+     -21.089,
+     11.657,
+     2.416
+    ],
+    "triangles": 768,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 325.098
+   }
+  },
+  "triangles": 1444
+ },
+ "GranarySilo1": {
+  "objects": {
+   "GranarySilo1_Stone": {
+    "size_studs_xyz": [
+     6.054,
+     1.7,
+     6.054
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.875,
+     0.0
+    ],
+    "triangles": 1056,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 12.204
+   },
+   "GranarySilo1_Timber": {
+    "size_studs_xyz": [
+     5.58,
+     12.93,
+     5.58
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.215,
+     0.0
+    ],
+    "triangles": 768,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 266.233
+   },
+   "GranarySilo1_Planks": {
+    "size_studs_xyz": [
+     5.326,
+     12.65,
+     5.326
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.075,
+     0.0
+    ],
+    "triangles": 528,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 25.039
+   },
+   "GranarySilo1_Iron": {
+    "size_studs_xyz": [
+     5.54,
+     12.45,
+     5.54
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.075,
+     0.0
+    ],
+    "triangles": 1328,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 41.52
+   },
+   "GranarySilo1_Rivet": {
+    "size_studs_xyz": [
+     5.796,
+     12.271,
+     5.796
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.2,
+     0.0
+    ],
+    "triangles": 1440,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.155
+   }
+  },
+  "triangles": 5120
+ },
+ "GranarySilo2": {
+  "objects": {
+   "GranarySilo2_Stone": {
+    "size_studs_xyz": [
+     7.3,
+     0.6,
+     7.3
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.3,
+     0.0
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.772
+   },
+   "GranarySilo2_Timber": {
+    "size_studs_xyz": [
+     7.22,
+     22.3,
+     7.22
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     11.75,
+     0.0
+    ],
+    "triangles": 1300,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 95.959
+   },
+   "GranarySilo2_Planks": {
+    "size_studs_xyz": [
+     6.929,
+     9.8,
+     6.929
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     17.7,
+     0.0
+    ],
+    "triangles": 1280,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 500.888
+   },
+   "GranarySilo2_Iron": {
+    "size_studs_xyz": [
+     7.16,
+     9.6,
+     7.16
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     17.7,
+     0.0
+    ],
+    "triangles": 560,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 27.986
+   },
+   "GranarySilo2_Rivet": {
+    "size_studs_xyz": [
+     7.46,
+     7.509,
+     7.46
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     16.75,
+     0.0
+    ],
+    "triangles": 640,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.508
+   }
+  },
+  "triangles": 3956
+ },
+ "GranarySilo3": {
+  "objects": {
+   "GranarySilo3_Stone": {
+    "size_studs_xyz": [
+     7.0,
+     22.1,
+     7.0
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     11.05,
+     0.0
+    ],
+    "triangles": 1448,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 164.858
+   },
+   "GranarySilo3_Timber": {
+    "size_studs_xyz": [
+     6.62,
+     8.1,
+     6.62
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.65,
+     0.0
+    ],
+    "triangles": 624,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 32.305
+   },
+   "GranarySilo3_Planks": {
+    "size_studs_xyz": [
+     5.7,
+     21.6,
+     5.7
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.8,
+     0.0
+    ],
+    "triangles": 2616,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 542.887
+   },
+   "GranarySilo3_Iron": {
+    "size_studs_xyz": [
+     6.696,
+     18.764,
+     6.672
+    ],
+    "centre_studs_xyz": [
+     0.012,
+     10.418,
+     0.0
+    ],
+    "triangles": 1240,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 11.382
+   },
+   "GranarySilo3_Gold": {
+    "size_studs_xyz": [
+     6.3,
+     0.7,
+     6.3
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     11.25,
+     0.0
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 15.561
+   }
+  },
+  "triangles": 6072
+ },
+ "GranaryTurret3": {
+  "objects": {
+   "GranaryTurret3_Stone": {
+    "size_studs_xyz": [
+     7.8,
+     17.9,
+     7.8
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.15,
+     0.0
+    ],
+    "triangles": 2880,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 804.088
+   },
+   "GranaryTurret3_Plaster": {
+    "size_studs_xyz": [
+     8.1,
+     19.5,
+     8.1
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.75,
+     0.0
+    ],
+    "triangles": 2024,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 58.903
+   },
+   "GranaryTurret3_Timber": {
+    "size_studs_xyz": [
+     7.1,
+     14.76,
+     7.1
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.7,
+     0.0
+    ],
+    "triangles": 960,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.952
+   }
+  },
+  "triangles": 5864
+ },
+ "GranarySilo4": {
+  "objects": {
+   "GranarySilo4_Stone": {
+    "size_studs_xyz": [
+     7.2,
+     0.6,
+     7.2
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.3,
+     0.0
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.278
+   },
+   "GranarySilo4_Iron": {
+    "size_studs_xyz": [
+     7.0,
+     15.4,
+     7.0
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.3,
+     0.0
+    ],
+    "triangles": 1708,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": -13.817
+   },
+   "GranarySilo4_Gold": {
+    "size_studs_xyz": [
+     7.141,
+     14.719,
+     7.141
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.445,
+     0.0
+    ],
+    "triangles": 1600,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.142
+   }
+  },
+  "triangles": 3484
+ },
+ "GranaryPipes4": {
+  "objects": {
+   "GranaryPipes4_Copper": {
+    "size_studs_xyz": [
+     17.824,
+     5.054,
+     6.424
+    ],
+    "centre_studs_xyz": [
+     -14.592,
+     19.577,
+     23.908
+    ],
+    "triangles": 468,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 9.712
+   },
+   "GranaryPipes4_Gold": {
+    "size_studs_xyz": [
+     18.161,
+     4.879,
+     6.81
+    ],
+    "centre_studs_xyz": [
+     -14.557,
+     19.76,
+     23.855
+    ],
+    "triangles": 468,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.418
+   }
+  },
+  "triangles": 936
+ },
+ "GranarySilo5": {
+  "objects": {
+   "GranarySilo5_Stone": {
+    "size_studs_xyz": [
+     8.1,
+     1.0,
+     8.1
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.5,
+     0.0
+    ],
+    "triangles": 224,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 50.196
+   },
+   "GranarySilo5_Planks": {
+    "size_studs_xyz": [
+     6.0,
+     14.1,
+     6.0
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.05,
+     0.0
+    ],
+    "triangles": 64,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 264.074
+   },
+   "GranarySilo5_Iron": {
+    "size_studs_xyz": [
+     8.34,
+     14.7,
+     8.34
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.65,
+     0.0
+    ],
+    "triangles": 752,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 40.006
+   },
+   "GranarySilo5_Gold": {
+    "size_studs_xyz": [
+     8.16,
+     14.5,
+     8.16
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.25,
+     0.0
+    ],
+    "triangles": 1432,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 43.788
+   }
+  },
+  "triangles": 2472
+ },
+ "KitchenLean2": {
+  "objects": {
+   "KitchenLean2_Stone": {
+    "size_studs_xyz": [
+     12.3,
+     0.6,
+     16.8
+    ],
+    "centre_studs_xyz": [
+     -21.05,
+     0.3,
+     1.0
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 9.375
+   },
+   "KitchenLean2_Lower": {
+    "size_studs_xyz": [
+     14.204,
+     14.972,
+     16.0
+    ],
+    "centre_studs_xyz": [
+     -21.402,
+     8.086,
+     1.0
+    ],
+    "triangles": 428,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 140.267
+   },
+   "KitchenLean2_Roof": {
+    "size_studs_xyz": [
+     14.946,
+     5.861,
+     16.4
+    ],
+    "centre_studs_xyz": [
+     -21.595,
+     14.103,
+     1.0
+    ],
+    "triangles": 572,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 217.46
+   },
+   "KitchenLean2_Shutters": {
+    "size_studs_xyz": [
+     11.133,
+     6.59,
+     15.637
+    ],
+    "centre_studs_xyz": [
+     -21.353,
+     11.614,
+     0.731
+    ],
+    "triangles": 480,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.072
+   }
+  },
+  "triangles": 1656
+ },
+ "KitchenAwning2": {
+  "objects": {
+   "KitchenAwning2_Roof": {
+    "size_studs_xyz": [
+     14.56,
+     5.2,
+     17.12
+    ],
+    "centre_studs_xyz": [
+     -21.58,
+     14.0,
+     1.0
+    ],
+    "triangles": 1084,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 23.82
+   },
+   "KitchenAwning2_Cap": {
+    "size_studs_xyz": [
+     14.56,
+     5.2,
+     17.12
+    ],
+    "centre_studs_xyz": [
+     -21.58,
+     14.0,
+     1.0
+    ],
+    "triangles": 920,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 20.365
+   }
+  },
+  "triangles": 2004
+ },
+ "KitchenWing2": {
+  "objects": {
+   "KitchenWing2_Stone": {
+    "size_studs_xyz": [
+     8.7,
+     1.8,
+     15.6
+    ],
+    "centre_studs_xyz": [
+     -19.25,
+     0.9,
+     17.9
+    ],
+    "triangles": 484,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 62.536
+   },
+   "KitchenWing2_Wall": {
+    "size_studs_xyz": [
+     9.225,
+     24.082,
+     15.6
+    ],
+    "centre_studs_xyz": [
+     -18.8,
+     13.841,
+     17.9
+    ],
+    "triangles": 208,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 433.765
+   },
+   "KitchenWing2_Beam": {
+    "size_studs_xyz": [
+     10.532,
+     24.703,
+     16.3
+    ],
+    "centre_studs_xyz": [
+     -18.8,
+     14.151,
+     17.9
+    ],
+    "triangles": 1272,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 301.019
+   },
+   "KitchenWing2_Roof": {
+    "size_studs_xyz": [
+     11.178,
+     6.543,
+     17.226
+    ],
+    "centre_studs_xyz": [
+     -19.301,
+     25.004,
+     17.9
+    ],
+    "triangles": 1240,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 279.164
+   },
+   "KitchenWing2_Shutters": {
+    "size_studs_xyz": [
+     9.102,
+     18.898,
+     16.224
+    ],
+    "centre_studs_xyz": [
+     -19.311,
+     16.566,
+     17.9
+    ],
+    "triangles": 1240,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.249
+   }
+  },
+  "triangles": 4444
+ },
+ "KitchenDormer2": {
+  "objects": {
+   "KitchenDormer2_Wall": {
+    "size_studs_xyz": [
+     20.0,
+     6.553,
+     7.0
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     25.476,
+     3.4
+    ],
+    "triangles": 120,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 61.672
+   },
+   "KitchenDormer2_Beam": {
+    "size_studs_xyz": [
+     20.9,
+     6.335,
+     8.0
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     26.068,
+     3.4
+    ],
+    "triangles": 600,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 24.573
+   },
+   "KitchenDormer2_Roof": {
+    "size_studs_xyz": [
+     21.3,
+     4.887,
+     9.124
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     27.973,
+     3.4
+    ],
+    "triangles": 936,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 103.791
+   },
+   "KitchenDormer2_Shutters": {
+    "size_studs_xyz": [
+     21.092,
+     5.031,
+     6.54
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     26.351,
+     3.4
+    ],
+    "triangles": 240,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.023
+   }
+  },
+  "triangles": 1896
+ },
+ "KitchenTurret3": {
+  "objects": {
+   "KitchenTurret3_Beam": {
+    "size_studs_xyz": [
+     8.1,
+     9.071,
+     8.1
+    ],
+    "centre_studs_xyz": [
+     27.0,
+     23.415,
+     3.3
+    ],
+    "triangles": 448,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 66.622
+   },
+   "KitchenTurret3_Board": {
+    "size_studs_xyz": [
+     8.247,
+     5.3,
+     8.247
+    ],
+    "centre_studs_xyz": [
+     27.0,
+     24.95,
+     3.3
+    ],
+    "triangles": 200,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 42.824
+   },
+   "KitchenTurret3_Roof": {
+    "size_studs_xyz": [
+     9.948,
+     5.4,
+     9.948
+    ],
+    "centre_studs_xyz": [
+     27.0,
+     30.6,
+     3.3
+    ],
+    "triangles": 224,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 150.163
+   },
+   "KitchenTurret3_Glass": {
+    "size_studs_xyz": [
+     7.43,
+     2.9,
+     7.43
+    ],
+    "centre_studs_xyz": [
+     27.0,
+     25.35,
+     3.3
+    ],
+    "triangles": 84,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 11.503
+   },
+   "KitchenTurret3_Gold": {
+    "size_studs_xyz": [
+     8.136,
+     16.47,
+     8.136
+    ],
+    "centre_studs_xyz": [
+     27.0,
+     27.565,
+     3.3
+    ],
+    "triangles": 716,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.266
+   }
+  },
+  "triangles": 1672
  }
 }

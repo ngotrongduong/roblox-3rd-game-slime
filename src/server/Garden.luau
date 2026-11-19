@@ -1051,6 +1051,7 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		{ "Frame", L.frame },
 		{ "Glass", L.glass, M.Neon },
 		{ "Shutters", L.shutters },
+		{ "Iron", IRON }, -- (the rivets on the timbers' joints, dark as the Granary's)
 	}
 	local function worn(model: string)
 		for _, slot in slots do
@@ -1189,34 +1190,27 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 				wallH,
 				L.beam
 			)
-			-- (the front corner: a heavy post on a tall stone pad, the side's corner post beside it; under the model these
-			-- stay inside both)
-			b.box("PostPad", 1.25, 0.97, 1.05, b.at(s * 4.295, FLOOR + 0.485, HZ + 0.225), L.stone)
-			b.box(
-				"Post",
-				1.63,
-				wallH - 0.97,
-				0.62,
-				b.at(s * 4.585, FLOOR + 0.97 + (wallH - 0.97) / 2, HZ + 0.31),
-				L.beam
-			)
+			-- (each front corner: ONE post on a tall stone pad, which the front and the side both run into, as the
+			-- model's; under the model these stay inside it)
+			b.box("PostPad", 1.6, 0.97, 1.6, b.at(s * 4.95, FLOOR + 0.485, HZ + 0.45), L.stone)
+			b.box("Post", 1.3, wallH - 0.97, 1.3, b.at(s * 4.95, FLOOR + 0.97 + (wallH - 0.97) / 2, HZ + 0.45), L.beam)
 			b.beam(
 				"Brace",
 				0.46,
 				0.46,
-				Vector3.new(s * 3.77, FLOOR + 4.44, HZ + 0.2),
-				Vector3.new(s * 2.67, top - 0.75, HZ + 0.2),
+				Vector3.new(s * 4.3, FLOOR + 4.44, HZ + 0.2),
+				Vector3.new(s * 3.2, top - 0.75, HZ + 0.2),
 				L.board
 			)
 			-- the plank half wall each side of the walk-in gap
-			slab("FrontWall", s * 1.5, s * 3.77, FLOOR, FLOOR + 2.22, HZ, HZ + T, L.lower)
+			slab("FrontWall", s * 1.5, s * 4.3, FLOOR, FLOOR + 2.22, HZ, HZ + T, L.lower)
 		end
 		-- (as thin as the model's plank door, which it must not cover from inside)
 		slab("BackWall", -hw, hw, FLOOR, sill, zb - 0.3, zb - 0.02, L.lower)
 		slab("BackWall", -hw, hw, sill, top, zb - 0.3, zb - 0.02, L.wall)
 		b.timber(b.face(0, (FLOOR + top) / 2, zb, BACK), hw * 2, wallH, L.beam)
 		-- (under the model it ends inside the posts: a ghost longer than the model's beam would stand out of the thatch)
-		b.box("TieBeam", if bodied then 7.54 else hw * 2 + 1, 0.75, 0.7, b.at(0, top - 0.375, HZ + 0.25), L.beam)
+		b.box("TieBeam", if bodied then 8.6 else hw * 2 + 1, 0.75, 0.75, b.at(0, top - 0.375, HZ + 0.175), L.beam)
 		-- our window in the back gable, square in the gable's timber (the front's comes with its plaster at 2)
 		ours(b.face(0, FLOOR + 7.52, zb, BACK), 0.55, "Window_Square")
 		-- the roof: its gable faces the front, open as a truss until 2 closes it (under the model only its gable walls
@@ -1296,7 +1290,8 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 				L.beam
 			)
 			for _, s in { -1, 1 } do
-				lamp(b.face(s * 4.3, FLOOR + 3.9, HZ - 0.15, FRONT), 1, true)
+				-- (on the corner post over the half wall's rail; the owner took the post's rivets out, 2026-11-19)
+				lamp(b.face(s * 4.95, FLOOR + 3.24, HZ - 0.2, FRONT), 0.9, true)
 			end
 		end
 		if f >= 3 then

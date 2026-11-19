@@ -1,17 +1,25 @@
 # Status
 
-## 2026-11-19 — the Garden's era 1 rivets and corners: PAUSED, code not committed
+## 2026-11-19 — the Garden's era 1 rivets and corners; the rivet audit
 
 - **The owner's rule, settled** (landmark-build item 24, LESSONS "The Garden's era 1: rivets and corners"): a rivet
   sits on the running timber's middle line, straight across from where the stopping timber's middle line meets it
   (the middle of the crossing, not the seam where they touch); one rivet a spot; dark iron (`Iron` slot); one post a
-  wall corner shared by both walls; no lantern over a rivet.
-- **Not committed, not built**: `tools/blender/landmark_bodies.py` (era 1's crossing rivets, one post a corner) and
-  `src/server/Garden.luau` (the `Iron` slot, era 1's part shell). `ConfigMeshyKit.luau` and `village_ids.json` hold the
-  previous upload (rivets on the seams). The exact rivet numbers and steps to finish (build, re-upload, preview every
-  joint, Play level 10, checks, commit) are in the hand-over note
-  `C:\Users\ngotr\AppData\Roaming\Claude\side-session-notes\local_5c4baaf2-8309-43cd-9a97-39fe2ca24ef0\landmark-joints-windows-handover.md`.
-- **Not verified**: none of the crossing version has been seen in Studio.
+  wall corner shared by both walls; no lantern over a rivet. Then his marks: few, the Granary's kind ("nhà vườn đang
+  gắn quá nhiều đinh", "có chung kiểu đinh tán", "những đinh ở vị trí này có thể bỏ đi").
+- **Done**: the Garden's era 1 with one post a corner, rivets only in the gables (six a gable, the truss seven), heads
+  the Granary's in the game (r 0.12, iron), the porch lanterns between them (`garden-remodel.md`, "Corners and
+  rivets"). `GardenBody1`, `GardenTruss1`, `GardenGable1`, `GardenLean1` rebuilt and re-uploaded.
+- **New tool**: the rivet audit, `& "C:\Roblox 3rd game\tools\blender\landmark_bodies.ps1" -Audit <models>` (builds
+  nothing; a build prints it too): a `RIVETS` line a face, flags SIZE, NOT-IRON, DOUBLE, DENSE against the Granary's
+  era 1 (landmark-build item 24). Its first run over every era-1 model: the Granary and the Garden pass; the Kitchen's
+  era 1 has pink heads of 0.13 to 0.25 in the game, nine doubled spots and a front twice as dense; the Breeding House,
+  the Training Hall and the Dock have no rivets.
+- **Seen in Play** at levels 1 and 10, front and back, daylight (`review/garden-era1-rivets-*-play.jpg`); no Garden
+  errors. Not seen: a phone; the sides from the yard.
+- **Next (the owner's order, 2026-11-19)**: era 1 of the Kitchen, the Breeding House, the Training Hall and the Dock
+  to one standard with the Granary and the Garden (corners, rivets, joints, windows: item 24 and the audit), then era
+  2 of all six. `landmark_bodies.py` holds an unwired era-2 Garden builder (still gold rivets) for that round.
 
 ## 2026-11-19 — the Garden's era 1 remodelled from its four-side sheet
 

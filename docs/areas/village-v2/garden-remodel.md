@@ -37,3 +37,20 @@ Walked in Play: from the yard through the gap to z -5731.3, the house's middle.
 
 Seen: the four sides in the Edit preview beside the sheet (`review/garden-era1-sides.jpg`); levels 1 and 2 (open truss),
 7 (gable, window, lanterns) and 10 (lean-to over the right window) in one play test, daylight. Not seen: a phone.
+
+### Corners and rivets (the owner's notes, 2026-11-19; landmark-build item 24)
+
+- ONE post a corner (x 4.3 to 5.6, 1.1 deep from the front or back face, `PIN`, `POUT`, `PDEEP`) on one stone pad; the
+  front and the side run into it, every timber's face flush at 0.2 out of its wall (`G1F`). The part shell's corner is
+  the same post (`Post` 1.3 x 1.3 at x 4.95, `PostPad` 1.6), the knee brace from (4.3, 4.64) to (3.2, the tie), the tie
+  beam 8.6 when bodied.
+- Rivets only in the gables, six a gable: the studs on the tie beam (x 1.165), and on each rafter where the stud's
+  and the strut's middle lines cross the rafter's; the open truss adds the king post on the tie. The walls under the tie
+  beam carry none: the owner marked every one on the corner posts, the half wall's posts and the tie beam's ends to come
+  out ("nhà vườn đang gắn quá nhiều đinh", "những đinh ở vị trí này có thể bỏ đi"); the lean-to none either.
+- Their heads are the Granary's era-1 small ones at the Garden's scale ("có chung kiểu đinh tán"): `G.stud`, five sides,
+  dark iron (60, 60, 66) in Metal, r 0.12 here (the Granary's 0.14 times 2.2 / 2.6).
+- The porch lanterns hang on the corner posts at FLOOR + 3.24, scale 0.9.
+- Seen in Play at levels 1 and 10, front and back, daylight (`review/garden-era1-rivets-l1-play.jpg`, `-l10-play.jpg`,
+  `-l10-back-play.jpg`); no Garden errors. Not seen: a phone; the sides from the yard (only the Edit preview, before the
+  marks).
