@@ -29,8 +29,14 @@
 - **The owner's notes on the result**:
   - "kết cấu mái rạ cho tất cả các nhà era 1 không hoàn toàn giống nhau". Done: one straw for every era-1 roof and lean-to (`STRAW` in `landmark_bodies.py`, landmark-build item 26). The Granary and the Kitchen moved from `thatch()` courses to straw tiers. The tuft is 2 game studs on every house. The straw is now 1.8-3.4k triangles a house, from 5.5-9.6k. Ten bodies re-uploaded and seen in Play (`review/straw-era1-*-play.jpg`), no errors.
   - The gables stay an open truss at the first levels and close at level 6 (Dock) or 7 (the others), as the ladders say. The owner chose "Giữ như hiện tại" when asked.
-- **Next (the owner's order)**: era 2 of all six, each remodelled from its sheet first. The bodies are about 12k triangles (the
-  straw 8.5-9.6k of it) against a building's 1,500-4,000: thin the straw for phones in that round.
+- **Next (the owner's order)**: era 2 of all six, in a new session. Every house has its era-2 four-side sheet
+  (`views/<house>_views_era2.webp`). The Granary's and the Kitchen's era 2 already wear bodies from their sheets (the
+  2026-11-18 and 2026-11-19 sections below): bring them to era 1's standard (ranks item 25, rivets item 24, one straw
+  item 26 where the roof is straw, windows seen through). Then the Garden (its WIP `garden2` builder still has gold
+  rivets), the Breeding House, the Training Hall and the Dock, each remodelled from its sheet on a grid first.
+- **Era 1, still open**: not seen on a phone; the Training tower 5.5 and the Dock lighthouse 3 studs out from where
+  the sheets draw them; `KitchenBody1` about 24k triangles (chimney and frame) against a building's 1,500-4,000; the
+  straw tiers' edges still step (tuft 2 studs).
 
 ## 2026-11-19 — the Garden's era 1 rivets and corners; the rivet audit
 
