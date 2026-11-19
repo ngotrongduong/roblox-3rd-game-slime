@@ -475,7 +475,16 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
       nghĩ nên kết nối thế nào cho đẹp và hợp lý chứ không phải cứ có ống đồng là được"): from a source (a silo's
       outlet) into one main pipe and into the house at one point, never roof to roof or out of nothing; level runs and
       plumb drops with square bends, no slant across the plan; a flange where it leaves and enters, a band on each tee,
-      a clamp along a long run. A sheet's decorative arcs of pipe are redrawn this way, not copied.
+      a clamp along a long run. A sheet's decorative arcs of pipe are redrawn this way, not copied. Find each pipe's
+      purpose first: a kitchen's copper is its hoods' smoke (the duct turns under the roof, rises through it in a boot
+      between ribs and purlins, runs level into the chimney between its bands) and its kettles' stills (risers into
+      one main, one flange on the chimney); a pipe with no purpose is removed, its upgrade step given to one that has
+      one. The houses' part-built `pipe()` helpers end in a gold ball: end them in a flange (`PipeFlange`), balls only
+      at the bends and tees.
+    - **A steel fan's spokes reach the rim** (the Kitchen's era 4): bars a few studs behind the end rib float there
+      however tight they look head on; make them deep enough to meet the rib from behind and run on under it, a rivet
+      on the rib over each, the ring flush with their faces and riveted at each crossing. On a ribbed vault the purlins
+      get a rivet over every rib and at both end ribs.
     - **Two traps the era-3 audit hit**: a rivet on a member that stands proud of the plaster (a sill 0.1 out) is put
       at that member's face, not the plaster's, or it is buried; a Python lambda helper `lambda u, v, s=s, n=k` called
       `f(u, v, x)` binds `x` to `s`, not `n` (rivets flew off the clock tower): put the defaulted parameter you pass

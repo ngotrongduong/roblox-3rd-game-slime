@@ -5006,15 +5006,23 @@ def kitchen_set(era):
 				if abs(i) > 0:
 					G.stud(t["Beam"], (i * 2.2, 0.27, wall_h), (0, 1, 0), 0.12)
 			G.cog(t["Gold"], 0, hub, 1.15, 0.27, 0.5, 10)
+			# (item 22: the spokes run deep enough to meet the vault's end rib from behind (n 0.4) and on under it to 0.1
+			# inside its outer line, a rivet on the rib over each; the ring flush with their faces, a rivet where each
+			# crosses it; they floated 0.48 behind the rib, unriveted)
+			ring_u, ring_v = 0.55 * HW, 0.55 * rise
 			for k in range(1, 12):
 				a = math.radians(k * 15)
-				G.bar(t["Beam"], (0, -0.2, hub), ((HW - 0.4) * math.cos(a), -0.2, wall_h + (rise - 0.4) * math.sin(a)), 0.25, 0.25)
+				ex, ey = (HW - 0.1) * math.cos(a), wall_h + (rise - 0.1) * math.sin(a)
+				G.bar(t["Beam"], (0, 0.04, hub), (ex, 0.04, ey), 0.72, 0.25)
+				G.stud(t["Beam"], ((HW - 0.25) * math.cos(a), 0.9, wall_h + (rise - 0.25) * math.sin(a)), (0, 1, 0), 0.12)
+				kc = 1 / math.hypot(ex / ring_u, (ey - hub) / ring_v)
+				G.stud(t["Beam"], (kc * ex, 0.4, hub + kc * (ey - hub)), (0, 1, 0), 0.1)
 			secs = []
 			for k in range(21):
 				a = math.pi * k / 20
 				c, sn = math.cos(a), math.sin(a)
-				secs.append([((0.55 * HW + g) * c, n, hub + (0.55 * rise + g) * sn) for g, n in
-					((-0.13, -0.34), (0.13, -0.34), (0.13, -0.06), (-0.13, -0.06))])
+				secs.append([((ring_u + g) * c, n, hub + (ring_v + g) * sn) for g, n in
+					((-0.13, -0.34), (0.13, -0.34), (0.13, 0.4), (-0.13, 0.4))])
 			G.sweep(t["Beam"], secs)
 	front.put(body, t)
 
@@ -5074,6 +5082,7 @@ def kitchen_set(era):
 					G.stud(t["Beam"], (u, 0.14, v), (0, 1, 0), 0.1)
 				if i < 4:
 					lbox(t["Beam"], u + step / 2 - 0.06, u + step / 2 + 0.06, 4.7, wall_h - 0.5, -0.1, 0.06)
+					G.stud(t["Beam"], (u + step / 2, 0.06, mid), (0, 1, 0), 0.08)  # (where the bar crosses the rail)
 			lbox(t["Beam"], -e, e, mid - 0.07, mid + 0.07, -0.1, 0.06)
 		else:
 			wall(t["Lower" if era == 3 else "Wall"], -e, e, 0.3, wall_h)
@@ -5198,14 +5207,26 @@ def kitchen_set(era):
 			lo, hi = (a0, a1) if k < 8 else (a1, a0)
 			sec = [P(lo, -0.15), P(lo, 0.3), P(hi, 0.17), P(hi, -0.15)]
 			G.sweep(body["Roof"], [[(x, -z, y) for x, y in sec] for z in (za, zb)])
-		for i in range(5):
-			z = Z0 + 0.2 + i * (LEN - 0.4) / 4
+		rib_z = [Z0 + 0.2 + i * (LEN - 0.4) / 4 for i in range(5)]
+		for z in rib_z:
 			rib(z - 0.2, z + 0.2, 0.1, 0.5)
 		rib(za - 0.1, za + 0.4, -0.45, 0.55)
 		rib(zb - 0.4, zb + 0.1, -0.45, 0.55)
 		for k in range(1, 12):
-			x, y = P(math.radians(k * 15), 0.4)
-			roll(beam, (x, -za + 0.05, y), (x, -zb - 0.05, y), 0.2 if k == 6 else 0.14, 6)
+			a = math.radians(k * 15)
+			x, y = P(a, 0.4)
+			rr = 0.2 if k == 6 else 0.14
+			roll(beam, (x, -za + 0.05, y), (x, -zb - 0.05, y), rr, 6)
+			# (item 22: a rivet on the purlin over each rib it crosses, and on each end rib over the purlin's end)
+			nx, ny = math.cos(a) / (HW + 0.5), math.sin(a) / (rise + 0.5)
+			nl = math.hypot(nx, ny)
+			out = (nx / nl, 0, ny / nl)
+			px, py = P(a, 0.4 + rr)
+			for z in rib_z:
+				G.stud(beam, (px, -z, py), out, 0.09)
+			ex, ey = P(a, 0.55)
+			for z in (za + 0.15, zb - 0.15):
+				G.stud(beam, (ex, -z, ey), out, 0.1)
 
 	# THE GREAT CHIMNEY, outside the left wall: a foot, a shoulder, two shafts, a cap -----------------------------------
 	tall_top = ridge + L["stack"]

@@ -155,3 +155,25 @@ rope reads as rope only in SmoothPlastic (Fabric drew it near black).
 
 Era 2's joints (the same rules, item 22): the front's teal frame, the wing's side and the back's V and Λ braces cut to
 the members they meet, a rivet on each; seen in Play at level 20.
+
+Era 4's joints (item 22): the front fan's spokes floated 0.48 behind the vault's end rib and stopped at its inner line,
+unriveted. They are deep bars now (`n` -0.32 to 0.4) that meet the rib from behind and run on under it, a rivet on the
+rib over each spoke; the half ring is flush with their faces, a rivet at each crossing. On the vault, a rivet on each
+purlin over every rib it crosses and on both end ribs over each purlin's end; on the side walls, one where each glazing
+bar crosses the mid rail. `KitchenBody4` rebuilt and re-uploaded (only `_Beam` changed). Era 5 is masonry (pilasters,
+cornice, pediment, domes): checked in Play at level 50, nothing to change.
+
+The copper pipes of eras 4 and 5 (the owner's rule from the Granary, 2026-11-19: a pipe joins two things, level runs,
+plumb drops, a flange where it ends). Before: at 17 an arc of pipe hugged the vault from the chimney and stopped on its
+far slope, a second ran along the crown and down to just over the badge (the capital's two ran from the chimney up the
+pediment roof and stopped on it); at 20 the two kettles each had a pipe into the chimney. Now:
+- **17, the cooking line's flue**: the hoods' duct (which ran inside to the chimney's wall) turns under the roof at
+  `x` 9 (the capital's 12.5), rises through it in a brass boot (the vault's between two ribs and two purlins, the
+  capital's through the flat aisle roof clear of the nave's eaves) and runs level into the chimney's face between its
+  bands, a flange where it enters;
+- **20, the kettles**: a riser out of each dome's top (a brass collar where the finial was) into ONE main that runs
+  level over the second kettle (its riser tees in) and into the chimney's outer face at one point, a flange there.
+  The main runs 11.5 high: the sheet's runs, measured on its grid against the kettles, are 10.6 to 13.2 (the turret's
+  corbel above 13.3 caps it); its pipes are 0.2 to 0.26 of a kettle's glass wide, so `r` 0.3 stays.
+`pipe()` in `Kitchen.luau` ends in a flange (`PipeFlange`), balls only at the bends. Seen in Play at 40 and 50
+(`review/kitchen-era4-*.jpg`, `review/kitchen-era5-*.jpg`).

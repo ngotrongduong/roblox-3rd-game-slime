@@ -36,8 +36,16 @@
   over the row, square turn to the hall, down into its roof through a brass boot; the pipes that joined nothing gone.
   `GranaryBody4`, `GranaryPipes4` rebuilt and re-uploaded. Seen in Play at 40 (`review/granary-era4-*.jpg`).
 - **The Granary's era 5**: masonry only (columns, entablature, arcade), checked close in Play at 50: nothing to change.
-- **Next**: the silo frames of the Granary's eras 3 and 4 (their own pieces), then the Kitchen's eras 4 and 5, then
-  the Garden, Breeding House, Training Hall and Dock, then the emblems.
+- **Done, the Kitchen's eras 4 and 5 (item 22 and the pipe rule)**: era 4's fan spokes meet the vault's end rib with a
+  rivet over each, a rivet at each ring crossing, on the purlins over the ribs, on the end ribs, at the side walls'
+  bar crossings (`KitchenBody4` re-uploaded). The copper pipes as systems: at 17 the hoods' duct rises through the roof
+  and runs level into the chimney (it replaced arcs over the vault and a pipe down to the badge that joined nothing); at
+  20 the two kettles' risers into one main into the chimney; flanges where pipes end (`kitchen-remodel.md`, era 4).
+  Era 5 masonry: nothing to change. Seen in Play at 40 and 50 (`review/kitchen-era4-*.jpg`, `review/kitchen-era5-*.jpg`).
+  CHECK OK, TYPES OK.
+- **Next**: the silo frames of the Granary's eras 3 and 4 (their own pieces), then the Garden, Breeding House,
+  Training Hall and Dock (their `pipe()` helpers are the Kitchen's old one: balls at both ends, check every pipe joins
+  two things), then the emblems.
 
 ## 2026-11-19 — the Kitchen's era 3: beams, diagonals, square and round windows (the owner's notes)
 

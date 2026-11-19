@@ -614,13 +614,18 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		end
 		return lamp ~= nil
 	end
-	-- a pipe through `points` (in the building's frame), a fitting at every bend and at its end
+	-- a pipe through `points` (in the building's frame): a fitting at every bend, a flange where it ends in what it
+	-- feeds (a pipe joins two things, level runs and plumb drops: the owner, 2026-11-19)
 	local function pipe(points: { Vector3 }, r: number, colour: Color3)
 		for i = 1, #points - 1 do
 			b.rod("Pipe", r, points[i], points[i + 1], colour)
 			local p = points[i + 1]
-			b.ball("PipeJoint", r * 1.5, b.at(p.X, p.Y, p.Z), L.gold, bigGold)
+			if i < #points - 1 then
+				b.ball("PipeJoint", r * 1.5, b.at(p.X, p.Y, p.Z), L.gold, bigGold)
+			end
 		end
+		local p, q = points[#points], points[#points - 1]
+		b.disc("PipeFlange", r * 1.7, 0.25, b.face(p.X, p.Y, p.Z, q - p), L.gold, bigGold)
 	end
 
 	-- THE BODY FROM BLENDER (the owner, 2026-11-17: "dựng lại tất cả các công trình bằng blender", "chủ yếu là dựng
@@ -1383,28 +1388,35 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		end
 	end
 	if f >= 20 and L.goo then
-		-- 20 two kettles of glowing goo beside the chimney, piped into it
-		for i, k in KETTLES do
+		-- 20 two kettles of glowing goo beside the chimney, their stills on its flue: a riser out of each dome's top
+		-- (a brass collar where the finial was) into ONE main that runs level over the second and into the chimney's face
+		-- (the owner, 2026-11-19: a pipe joins two things; it was two pipes side by side)
+		for _, k in KETTLES do
 			local kx, kz = k[1], k[2]
 			b.cyl("KettleBase", 2, 1.4, b.at(kx, 0.7, kz), if era == 5 then L.stone else L.lower)
 			b.silo(kx, 1.4, kz, 1.5, 3.2, L.wall, L.gold, "none", IRON, L.goo)
 			local cap = b.at(kx, 5.4, kz)
 			if piece("GlassDome_Frame", cap, 1.55, 1.55, 1.55, IRON) then
 				piece("GlassDome_Glass", cap, 1.55, 1.55, 1.55, L.goo, M.Glass)
-				piece("GlassDome_Finial", cap * CFrame.new(0, 0.99 * 1.55, 0), 1.55, 1.55, 1.55, L.gold)
 			else
 				b.ball("KettleCap", 1.55, cap, IRON)
-				b.ball("Finial", 0.3, cap * CFrame.new(0, 1.7, 0), L.gold, M.Metal)
 			end
-			local y = 8.6 + i
-			local z = CZ + 1.2 - i * 0.8
-			pipe({
-				Vector3.new(kx, 6.8, kz),
-				Vector3.new(kx, y, kz),
-				Vector3.new(kx, y, z),
-				Vector3.new(CX + 1.6, y, z),
-			}, 0.3, L.accent)
+			b.cyl("PipeCollar", 0.5, 0.3, b.at(kx, 6.95, kz), L.gold, bigGold, false)
 		end
+		local ax, az = KETTLES[1][1], KETTLES[1][2]
+		local bx, bz = KETTLES[2][1], KETTLES[2][2]
+		local y = 11.5 -- (the sheet's run 10.6 to 13.2 high, measured on its grid; under the turret's corbel)
+		local face = CX + (if era == 5 then 2.35 else 2.1) -- (the chimney's middle shaft: round in the capital)
+		pipe({
+			Vector3.new(ax, 6.9, az),
+			Vector3.new(ax, y, az),
+			Vector3.new(bx, y, az),
+			Vector3.new(bx, y, CZ),
+			Vector3.new(face, y, CZ),
+		}, 0.3, L.accent)
+		-- (the second's riser tees into the main over it)
+		b.rod("Pipe", 0.3, Vector3.new(bx, 6.9, bz), Vector3.new(bx, y, bz), L.accent)
+		b.ball("PipeJoint", 0.45, b.at(bx, y, bz), L.gold, bigGold)
 	end
 
 	-- THE TERRACE ----------------------------------------------------------------------------------------------
@@ -1692,7 +1704,24 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			end
 			b.cyl("HoodStem", 0.45, 2, b.at(x, y + 2.5, z), L.accent, nil, false)
 		end
-		b.rod("HoodDuct", 0.45, Vector3.new(-5.2, y + 3.5, z), Vector3.new(HW - 0.3, y + 3.5, z), L.accent)
+		if f >= 17 then
+			-- 17 the duct becomes a flue over the roof: it turns under the roof, rises through it (a brass boot) and runs
+			-- level into the chimney's face (the vault's between two ribs and two purlins; the capital's through the flat
+			-- aisle roof, clear of the nave's eaves). It replaced copper arcs over the vault and a pipe down to the badge
+			-- that joined nothing (the owner, 2026-11-19: a pipe joins two things).
+			local xr = if vault then 9 else 12.5
+			local yr = if vault then 18.4 else wallH + 1.6 -- (the vault's between the chimney's two lower bands)
+			pipe({
+				Vector3.new(-5.2, y + 3.5, z),
+				Vector3.new(xr, y + 3.5, z),
+				Vector3.new(xr, y + 3.5, CZ),
+				Vector3.new(xr, yr, CZ),
+				Vector3.new(CX - (if vault then 1.75 else 2.35), yr, CZ),
+			}, 0.45, L.accent)
+			b.cyl("FlueBoot", 0.75, 0.5, b.at(xr, if vault then 17.25 else wallH + 0.35, CZ), L.gold, bigGold, false)
+		else
+			b.rod("HoodDuct", 0.45, Vector3.new(-5.2, y + 3.5, z), Vector3.new(HW - 0.3, y + 3.5, z), L.accent)
+		end
 		-- a pot rack on chains from the roof, over the back of the right side (the owner's Meshy piece)
 		local rx, rz, ry = -9.1, 8.2, 8.4
 		for _, s in { -1.9, 1.9 } do
@@ -1753,31 +1782,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			b.window(b.face(s * uF, y0 + h * 0.52, z, out), 1.8, 1.6, L.frame, L.glass, { glow = true })
 		end
 	end
-	if f >= 17 then
-		-- 17 copper pipes from the chimney over the roof
-		if vault then
-			local over: { Vector3 } = { Vector3.new(CX - 1.7, wallH + (rise + 0.45) * math.sin(math.rad(30)), CZ) }
-			for k = 2, 8 do
-				local t = math.rad(k * 15)
-				table.insert(over, Vector3.new((HW + 0.45) * math.cos(t), wallH + (rise + 0.45) * math.sin(t), CZ))
-			end
-			pipe(over, 0.3, L.accent)
-			local y = wallH + rise + 0.3
-			pipe({
-				Vector3.new(1.6, y, CZ),
-				Vector3.new(1.6, y, Z0 - 0.5),
-				Vector3.new(1.6, wallH + L.emblemY + 3.1, Z0 - 0.5),
-			}, 0.3, L.accent)
-		else
-			for _, z in { CZ, CZ - 1.4 } do
-				pipe({
-					Vector3.new(CX - 1.8, wallH + 1.8, z),
-					Vector3.new(AISLE + 0.3, wallH + 1.8, z),
-					Vector3.new(4.6, roofY(4.6) + 0.4, z),
-				}, 0.3, L.accent)
-			end
-		end
-	end
+	-- (17, the cooking line's flue over the roof into the chimney, is built with the hoods' duct)
 	if f >= 21 then
 		-- 21 a balustrade with gold urns along the roof's edge: over the side bays at the front, down both sides
 		for _, s in { -1, 1 } do

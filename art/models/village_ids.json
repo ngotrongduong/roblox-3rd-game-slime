@@ -846,22 +846,6 @@
 			"KitchenBody5_Wall": 70639084760845
 		}
 	},
-	"KitchenBody4": {
-		"model": 127166106822349,
-		"texture": 0,
-		"pieces": {
-			"KitchenBody4_Beam": 109735001469695,
-			"KitchenBody4_Board": 108732556187827,
-			"KitchenBody4_Cap": 137303451425995,
-			"KitchenBody4_Chimney": 98313997422383,
-			"KitchenBody4_Frame": 71433031884288,
-			"KitchenBody4_Glass": 129199597521292,
-			"KitchenBody4_Gold": 131043452890171,
-			"KitchenBody4_Lower": 110666637373296,
-			"KitchenBody4_Roof": 114075015717354,
-			"KitchenBody4_Stone": 92118390732206
-		}
-	},
 	"GardenBody1": {
 		"model": 86524540046740,
 		"texture": 0,
@@ -1690,6 +1674,22 @@
 		"pieces": {
 			"GranaryPipes4_Copper": 115132263734007,
 			"GranaryPipes4_Gold": 105414408091794
+		}
+	},
+	"KitchenBody4": {
+		"model": 128073660853442,
+		"texture": 0,
+		"pieces": {
+			"KitchenBody4_Beam": 115991512251575,
+			"KitchenBody4_Board": 108732556187827,
+			"KitchenBody4_Cap": 137303451425995,
+			"KitchenBody4_Chimney": 98313997422383,
+			"KitchenBody4_Frame": 71433031884288,
+			"KitchenBody4_Glass": 129199597521292,
+			"KitchenBody4_Gold": 131043452890171,
+			"KitchenBody4_Lower": 110666637373296,
+			"KitchenBody4_Roof": 114075015717354,
+			"KitchenBody4_Stone": 92118390732206
 		}
 	}
 }
