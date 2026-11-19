@@ -191,7 +191,7 @@ glass silos of goo on iron frames behind; copper pipes from the silos' domes ove
 | conservatory | a barrel vault of glass on iron ribs on a stone balustrade, arched heads between its posts | a brick wing under a glass vault | out 9.5, 15 long, walls 8.8, rise 4.6: balusters, arched posts, 7 riveted ribs, purlins, a fan at each end; its walls all glass |
 | porch | slates on five iron posts with knee braces, a jib, a pulley, a chain and a hook | three posts | `LEAN_4`: 1..20, 7 out, 9.8 at the wall; five posts as the body's |
 | silos | three glass drums of goo on iron stilts with X braces, iron rings, straps, rivets, ribbed domes | on the ground | `GranarySilo4` at (-10, 26.8), (-16.6, 26.8), (-23.2, 26.8): deck 8, drum to 16; glass and goo are the game's |
-| copper pipes | big copper pipes from each dome over to the roof and down to the porch | thin part rods | `GranaryPipes4`: one mesh, filleted bends, brass flanges; the old rods off when it is there |
+| copper pipes | big copper pipes from each dome over to the roof and down to the porch | thin part rods | `GranaryPipes4`: one mesh, filleted bends, brass flanges; the old rods off when it is there; re-routed as one system 2026-11-19 (below) |
 | windows | lit windows in the brick storey | part rows | the owner's `Window_Iron` four times at the back, once in the left wall behind the conservatory |
 
 The code: `granary4()`, `granary_silo4()`, `granary_pipes4()` and the helpers `pipe3`, `collar` in
@@ -205,6 +205,25 @@ test at level 40, daylight (`review/granary-era4-play.jpg`). In Play (the house 
 walk's points are the grown ones) the great door walks in, the right wall and the left wall behind the conservatory
 stop from inside and out, the conservatory's outer glass stops from both sides, and the hall opens into it.
 Not seen: a phone, the other levels of era 4, the back in Play.
+
+The joints, item 22 (2026-11-19). The gables: the struts stood 0.1 off the tie and ended square under the verges, and
+the short king post over the slime stood on nothing. Now each strut is cut on the tie's top and the verge's underside,
+the king post stands on a collar (17.94 to 18.3) cut on both verges and is cut on them at its head, rivets on every
+joint. The sides' X braces stopped short of the posts, the rail and the plate: now each diagonal runs corner to corner
+of its bay, cut on all four, one lapped behind the other, a rivet near each end and on the crossing. The porch as era
+3's: knee braces cut under the beam with a rivet on each head, the wall braces cut on the rafters, the rafters (8 bays)
+over the posts.
+
+The copper pipes, the owner's mark ("điều chỉnh vị trí và hướng đi của các ống đồng nối giữa các silo và căn nhà ...
+suy nghĩ nên kết nối thế nào cho đẹp và hợp lý chứ không phải cứ có ống đồng là được"). Before: a pipe slantwise from
+the first silo to the roof, each silo's arched onto the next, two arched out of the roof and back into it by the tower,
+one from the eave onto the porch's roof; none of them joined two things. Now one system: a short riser from each
+dome's finial (a brass flange on it) into ONE main pipe level with the ridge (21.8) over the row; brass bands on the
+two tees; past the first dome (x -6) it turns square to the hall, runs over the back eave and drops into the right
+slope at z 21 through a brass boot; clamps half way along each run. Seen in Play at level 40: the silos' side, the
+front right and the porch (`review/granary-era4-pipes.jpg`, `review/granary-era4-pipes-front.jpg`,
+`review/granary-era4-joints-porch.jpg`, `review/granary-era4-joints-side.jpg`, `review/granary-era4-joints-gable.jpg`).
+Not seen: a phone; the silos' stilt frames and the boiler behind the left corner not audited.
 
 ## Era 5 (level 50)
 
@@ -242,3 +261,8 @@ test at level 50, daylight (`review/granary-era5-play.jpg`). In Play (grown 2.2 
 right wall stops from inside and from outside through the arcade, the hall opens into the wing and the wing's outer
 wall stops, the left wall behind the wing stops; walking to the back the store's loft stops first.
 Not seen: a phone, the other levels of era 5, the back in Play.
+
+The joints, item 22 (2026-11-19): era 5 is masonry, no timber or iron frame. Checked in Play at level 50, the front
+portico and the arcade close: the columns' capitals carry the entablature, the arcade's arches spring from the
+capitals with a keystone each, the pilasters run up to the entablature. Nothing to change
+(`review/granary-era5-joints-portico.jpg`, `review/granary-era5-joints-arcade.jpg`).

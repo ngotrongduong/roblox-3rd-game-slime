@@ -30,8 +30,14 @@
   window in the middle bay; the two gables (right wall, wing end) round ones too, as era 2's. `GranaryBody3` rebuilt and
   re-uploaded, 15 open. Seen in Play at 30 (`review/granary-era3-back*.jpg`, `review/granary-era3-joints-*.jpg`).
   Not audited yet: the silos' stilt frames and the corner turret (their own pieces).
-- **Next**: the joint audit with item 22 on the Granary's eras 4 and 5 (and era 3's silo frames), then the Kitchen's
-  eras 4 and 5, then the Garden, Breeding House, Training Hall and Dock, then the emblems.
+- **Done, the Granary's era-4 joints and copper pipes**: the gables' struts cut on the tie and the verges, the king
+  post on a collar, the sides' X braces corner to corner, the porch as era 3's, rivets on every joint. The owner's mark
+  on the pipes (connect silos and house so it looks right and makes sense): one riser from each dome into one main pipe
+  over the row, square turn to the hall, down into its roof through a brass boot; the pipes that joined nothing gone.
+  `GranaryBody4`, `GranaryPipes4` rebuilt and re-uploaded. Seen in Play at 40 (`review/granary-era4-*.jpg`).
+- **The Granary's era 5**: masonry only (columns, entablature, arcade), checked close in Play at 50: nothing to change.
+- **Next**: the silo frames of the Granary's eras 3 and 4 (their own pieces), then the Kitchen's eras 4 and 5, then
+  the Garden, Breeding House, Training Hall and Dock, then the emblems.
 
 ## 2026-11-19 — the Kitchen's era 3: beams, diagonals, square and round windows (the owner's notes)
 

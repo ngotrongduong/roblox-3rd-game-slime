@@ -2334,9 +2334,6 @@ def granary4():
 	def rail(t, u0, u1, v0, v1, n1=P1):
 		lbox(t["Beam"], u0, u1, v0, v1, P0, n1, 0.06)
 
-	def brace(t, a, b, w=0.4):
-		G.bar(t["Beam"], (a[0], (P0 + P1) / 2 - 0.04, a[1]), (b[0], (P0 + P1) / 2 - 0.04, b[1]), P1 - P0 - 0.08, w)
-
 	def rivet(t, u, v, n=P1, r=0.13):
 		G.stud(t["Gold"], (u, n - 0.02, v), (0, 1, 0), r)
 
@@ -2359,28 +2356,43 @@ def granary4():
 		# the roof's underside over a gable, `u` from its middle
 		return ridge - pitch * abs(u) - drop
 
+	def verge_cut(s):
+		# keep below a verge's underside (its middle line 0.4 under the roof's underside, 0.9 wide across the slope)
+		return cut_line((0, under(0) - 0.4 - 0.45 * math.sqrt(1 + pitch * pitch)), -s * pitch, -1)
+
 	def gable(t):
-		# a glass gable's frame: the tie at its foot, heavy verges with rivets, a short king post under the apex (the
-		# glowing slime stands in the middle, as the sheet has it), a strut each side from beside it up to the verge,
-		# glazing bars between
+		# a glass gable's frame: the tie at its foot, heavy verges with rivets, a short king post under the apex on a
+		# collar (the glowing slime stands in the middle under it, as the sheet has it), a strut each side from the tie
+		# up to the verge, glazing bars between.
+		# (item 22, 2026-11-19: the struts stood 0.1 off the tie and ended square under the verges, the king post stood
+		# on nothing. Now the struts are cut on the tie and the verge, the king post stands on a collar cut on both
+		# verges and is cut on them at its head, a rivet on each joint)
 		tie = (wall_h - 0.85, wall_h - 0.15)
 		rail(t, -hw + 0.1, hw - 0.1, tie[0], tie[1])
 		rivets(t, -hw + 0.5, hw - 0.5, (tie[0] + tie[1]) / 2, 1.3)
 		n = (P0 + P1) / 2
+		sn = P1 - 0.08  # (a strut's, the collar's and the king post's face, behind the verges')
+		col = (17.94, 18.3)
 		for s in (-1, 1):
 			G.bar(t["Beam"], (s * (hw - 0.05), n, under(hw) - 0.45), (0, n, under(0) - 0.4), P1 - P0, 0.9)
 			for i in range(1, 9):
 				u = s * hw * i / 9
 				rivet(t, u, under(u) - 0.45, P1 + 0.02)
-			brace(t, (s * 2.6, tie[1] + 0.1), (s * hw * 0.58, under(hw * 0.58) - 0.85), 0.45)
-			rivet(t, s * 2.6, tie[1] + 0.35)
+			a, b = (s * 2.6, tie[1]), (s * hw * 0.58, under(hw * 0.58) - 0.85)
+			du, dv = b[0] - a[0], b[1] - a[1]
+			member(t["Beam"], (a[0] - du * 0.2, a[1] - dv * 0.2), (b[0] + du * 0.2, b[1] + dv * 0.2), 0.45, P0, sn,
+				(cut_v(tie[1], 1), verge_cut(s)))
+			for f in (0.12, 0.8):
+				rivet(t, a[0] + du * f, a[1] + dv * f, sn + 0.02)
+			rivet(t, s * 1.55, (col[0] + col[1]) / 2, sn + 0.02, 0.11)
 			for u in (3.4, 5.2, 7.0, 8.8, 10.6):
 				top = under(u) - 0.85
 				if top > tie[1] + 0.3:
 					lbox(t["Beam"], s * u - 0.1, s * u + 0.1, tie[1], top, P0, 0.16, 0.02)
-		post(t, 0, 18.3, under(0) - 0.6, 0.6)
-		rivet(t, 0, 18.5)
-		rivet(t, 0, under(0) - 0.8, P1 + 0.02, 0.2)
+		member(t["Beam"], (-3.0, sum(col) / 2), (3.0, sum(col) / 2), col[1] - col[0], P0, sn, (verge_cut(-1), verge_cut(1)))
+		member(t["Beam"], (0, col[1] - 0.3), (0, under(0)), 0.6, P0, sn, (cut_v(col[1], 1), verge_cut(-1), verge_cut(1)))
+		rivet(t, 0, (col[0] + col[1]) / 2, sn + 0.02, 0.11)
+		rivet(t, 0, 18.6, sn + 0.02)
 
 	out = mk()
 	F = faces(hw, d, 0.0)  # front, back, left, right
@@ -2516,10 +2528,21 @@ def granary4():
 		rail(t, -d / 2 - 0.2, d / 2 + 0.2, low, low + 0.6, P1 + 0.05)
 		rivets(t, -d / 2 + 0.4, d / 2 - 0.4, low + 0.3, 1.2, P1 + 0.05)
 		rail(t, -d / 2 - 0.3, d / 2 + 0.3, side_pl[0], side_pl[1])
+		# (item 22, 2026-11-19: the X braces stopped 0.05 off the posts and 0.1 off the rail and the plate. Now each
+		# diagonal runs corner to corner of its bay, cut on the posts, the rail and the plate, one lapped behind the
+		# other, a rivet near each end and on the crossing)
 		for za, zb in zip(bay_z, bay_z[1:]):
 			ua, ub = sorted((sg * (za - d / 2), sg * (zb - d / 2)))
-			for va, vb in ((low + 0.7, side_pl[0] - 0.1), (side_pl[0] - 0.1, low + 0.7)):
-				brace(t, (ua + 0.45, va), (ub - 0.45, vb), 0.3)
+			ca, cb, va, vb = ua + 0.4, ub - 0.4, low + 0.6, side_pl[0]
+			cuts = (cut_u(ca, 1), cut_u(cb, -1), cut_v(va, 1), cut_v(vb, -1))
+			for (pa, pb), n1 in ((((ca, va), (cb, vb)), P1 - 0.04), (((ca, vb), (cb, va)), P1 - 0.1)):
+				du, dv = pb[0] - pa[0], pb[1] - pa[1]
+				member(t["Beam"], (pa[0] - du * 0.2, pa[1] - dv * 0.2), (pb[0] + du * 0.2, pb[1] + dv * 0.2), 0.3, P0, n1,
+					cuts)
+				k = 0.45 / math.hypot(du, dv)
+				for f in (k, 1 - k):
+					rivet(t, pa[0] + du * f, pa[1] + dv * f, n1 + 0.02, 0.1)
+			rivet(t, (ca + cb) / 2, (va + vb) / 2, P1 - 0.02, 0.11)
 		if sg > 0:
 			foot_courses(t, -d / 2 - 0.3, wz0 - d / 2 - 0.3)
 			foot_courses(t, wz1 - d / 2 + 0.3, d / 2 + 0.3)
@@ -2651,18 +2674,26 @@ def granary4():
 	mbox(beam, -hw - 0.35, -hw, raf - 0.6, raf - 0.16, z0 - 0.3, z1 + 0.3, 0.05)
 	mbox(beam, px - 0.28, px + 0.28, beam_y - 0.28, beam_y + 0.28, z0 - 0.3, z1 + 0.3, 0.05)
 	posts = [z0 + 0.3 + i * (z1 - z0 - 0.6) / 4 for i in range(5)]
+	# (item 22, 2026-11-19: the knee braces' and the wall braces' heads ended square under the beam and the rafters, the
+	# rafters stood between the posts. Now each head is cut on what it meets, a rivet on each knee brace's head, the
+	# rafters line up with the posts, as era 3's)
+	under_raf = lambda x: raf - 0.16 + slope * (x + hw)  # (a rafter's underside, x out from the wall)
 	for i, z in enumerate(posts):
 		mbox(stone, px - 0.55, px + 0.55, FLOOR - 0.4, FLOOR + 0.3, z - 0.55, z + 0.55, 0.08)
 		mbox(beam, px - 0.25, px + 0.25, FLOOR + 0.3, beam_y - 0.28, z - 0.25, z + 0.25, 0.04)
 		mbox(beam, px - 0.36, px + 0.36, FLOOR + 0.3, FLOOR + 0.6, z - 0.36, z + 0.36, 0.04)
 		for dz in ((1.5,) if i == 0 else (-1.5,) if i == 4 else (-1.5, 1.5)):
-			mbar(beam, (px, beam_y - 1.7, z), (px, beam_y - 0.2, z + dz), 0.24, 0.28)
-		mbar(beam, (px, beam_y - 1.1, z), (px + 1.3, raf - slope * (lo_out - 1.6) - 0.2, z), 0.24, 0.28)
+			mbar_cut(beam, (px, beam_y - 1.7, z), (px, beam_y + 0.3, z + dz * 2.0 / 1.5), 0.24, 0.28,
+				[((0, beam_y - 0.28, 0), (0, -1, 0))])
+			mrivet(gold, (px - 0.13, beam_y - 0.6, z + dz * 1.1 / 1.5), (-1, 0, 0), 0.11)
+		wy = raf - slope * (lo_out - 1.6) - 0.2 - (beam_y - 1.1)
+		mbar_cut(beam, (px, beam_y - 1.1, z), (px + 1.3 * 1.4, beam_y - 1.1 + wy * 1.4, z), 0.24, 0.28,
+			[((px + 1.3, under_raf(px + 1.3), 0), (slope, -1, 0))])
 		G.stud(gold, (px - 0.27, -z, beam_y), (-1, 0, 0), 0.14)
 		G.stud(gold, (px - 0.27, -z, beam_y - 1.7), (-1, 0, 0), 0.12)
-	n_r = rnd((z1 - z0) / 1.9)
+	n_r = 8  # (two rafters a bay, one over each post)
 	for k in range(n_r + 1):
-		z = z0 + 0.15 + (z1 - z0 - 0.3) * k / n_r
+		z = z0 + 0.3 + (z1 - z0 - 0.6) * k / n_r
 		mbar(beam, (-hw - run + 0.3, raf - slope * (run - 0.3), z), (-hw, raf, z), 0.22, 0.3)
 	# (the jib: an arm out of the front post under the beam, a strut under it, a pulley, a chain and a hook)
 	jz, jy = posts[0], beam_y - 0.7
@@ -2761,33 +2792,38 @@ def collar(m, p, q, r, length=0.24, sides=10):
 
 
 def granary_pipes4():
-	# The slime-tech copper pipes, in the hall's own axes (the module holds them at the front wall's foot): from each
-	# silo's dome over to the next and from the first over the hall's back roof, two on the left slope by the tower,
-	# one from the right eave down to the porch; brass flanges at their ends and joints.
+	# The slime-tech copper pipes, in the hall's own axes (the module holds them at the front wall's foot): the goo
+	# leaves each silo through its dome's finial up a short riser into ONE main pipe over the row, level with the
+	# ridge; past the first silo it turns square to the hall and drops into the right slope just inside the back
+	# gable. Brass flanges on the finials, bands on the tees, clamps along the runs, a boot where it goes through the
+	# slates.
+	# (the owner, 2026-11-19: "điều chỉnh vị trí và hướng đi của các ống đồng nối giữa các silo và căn nhà ... suy nghĩ
+	# nên kết nối thế nào cho đẹp và hợp lý chứ không phải cứ có ống đồng là được". Before, a pipe ran slantwise from
+	# the first silo to the roof, each silo's arched over onto the next, two arched out of the roof and back into it by
+	# the tower and one from the eave onto the porch's roof: they joined nothing)
 	cu, gold = M(), M()
 	ridge, pitch = 13.6 + 7.4, 7.4 / 12.0
+	silo_x, silo_z = (-23.2, -16.6, -10.0), 26.8  # the module's SILOS_4
+	foot, main = 20.25, 21.8  # a riser's foot on its finial (the dome's finial ends 20.29 up); the main pipe's line
+	xe, ze = -6.0, 21.0  # where the main pipe turns to the hall (past the first dome) and where it drops
 
 	def B(x, y, z):
 		return (x, -z, y)
 
-	def roof_y(x):
-		return ridge - pitch * abs(x) + 0.05
-
-	runs = [
-		[B(-10, 19.0, 26.8), B(-10, 22.4, 26.8), B(-6.6, 22.4, 19.6), B(-6.6, roof_y(6.6), 19.6)],
-		[B(-16.6, 19.0, 26.8), B(-16.6, 21.4, 26.8), B(-12.3, 21.4, 26.8), B(-12.3, 18.3, 26.8)],
-		[B(-23.2, 19.0, 26.8), B(-23.2, 21.4, 26.8), B(-18.9, 21.4, 26.8), B(-18.9, 18.3, 26.8)],
-		[B(9.2, roof_y(9.2), 6.4), B(9.2, 22.8, 6.4), B(6.2, 22.8, 6.4), B(6.2, roof_y(6.2), 6.4)],
-		[B(9.9, roof_y(9.9), 11.2), B(9.9, 21.4, 11.2), B(7.0, 21.4, 11.2), B(7.0, roof_y(7.0), 11.2)],
-		[B(-11.2, roof_y(11.2), 19.6), B(-11.2, 15.4, 19.6), B(-13.8, 15.4, 19.6), B(-13.8, 9.35, 19.6)],
-	]
-	for pts in runs:
-		pipe3(cu, pts, 0.32, 0.85)
-		collar(gold, pts[0], pts[1], 0.46)
-		collar(gold, pts[-1], pts[-2], 0.46)
-		for a, b in zip(pts[1:], pts[2:-1]):
-			mid = tuple((a[i] + b[i]) / 2 for i in range(3))
-			collar(gold, mid, b, 0.42, 0.2)
+	roof = ridge - pitch * abs(xe) + 0.05
+	pipe3(cu, [B(silo_x[0], foot - 0.3, silo_z), B(silo_x[0], main, silo_z), B(xe, main, silo_z), B(xe, main, ze),
+		B(xe, roof - 0.3, ze)], 0.32, 0.85)
+	for x in silo_x[1:]:
+		pipe3(cu, [B(x, foot - 0.3, silo_z), B(x, main, silo_z)], 0.32, 0.0)
+		collar(gold, B(x, main, silo_z), B(x + 1, main, silo_z), 0.42, 0.9)
+		collar(gold, B(x, main - 0.6, silo_z), B(x, main, silo_z), 0.4, 0.2)
+	for x in silo_x:
+		collar(gold, B(x, foot, silo_z), B(x, main, silo_z), 0.46, 0.3)
+	for x in ((silo_x[0] + silo_x[1]) / 2, (silo_x[1] + silo_x[2]) / 2, (silo_x[2] + xe) / 2):
+		collar(gold, B(x, main, silo_z), B(x + 1, main, silo_z), 0.4, 0.2)
+	collar(gold, B(xe, main, (silo_z + ze) / 2), B(xe, main, ze), 0.4, 0.2)
+	collar(gold, B(xe, (main + roof) / 2, ze), B(xe, roof, ze), 0.4, 0.2)
+	collar(gold, B(xe, roof + 0.12, ze), B(xe, main, ze), 0.55, 0.3)
 	G.COL.setdefault("Copper", (0.77, 0.44, 0.26))
 	G.COL.setdefault("Gold", PAINT[4]["Gold"])
 	return [("GranaryPipes4_Copper", cu, (0, 0, 0), "Copper", 35), ("GranaryPipes4_Gold", gold, (0, 0, 0), "Gold", 35)]

@@ -471,6 +471,11 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
       cửa sổ tròn"): one `Window_Round` sized to its bay (its ring is 3.0 at scale 1; leave about 0.5 each side), and a
       timbered storey's small side windows go when the middle one is the feature. Change its `openings.json` entry
       (window, place, scale) with it and rebuild the body, or the old hole's corners show round the ring.
+    - **A pipe joins two things and its route makes sense** (the owner, 2026-11-19, the Granary's era-4 copper: "suy
+      nghĩ nên kết nối thế nào cho đẹp và hợp lý chứ không phải cứ có ống đồng là được"): from a source (a silo's
+      outlet) into one main pipe and into the house at one point, never roof to roof or out of nothing; level runs and
+      plumb drops with square bends, no slant across the plan; a flange where it leaves and enters, a band on each tee,
+      a clamp along a long run. A sheet's decorative arcs of pipe are redrawn this way, not copied.
     - **Two traps the era-3 audit hit**: a rivet on a member that stands proud of the plaster (a sill 0.1 out) is put
       at that member's face, not the plaster's, or it is buried; a Python lambda helper `lambda u, v, s=s, n=k` called
       `f(u, v, x)` binds `x` to `s`, not `n` (rivets flew off the clock tower): put the defaulted parameter you pass

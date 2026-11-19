@@ -2027,7 +2027,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 				b.rod("SiloPipe", 0.3, Vector3.new(spots[1][1], y, spots[1][2]), Vector3.new(x, y, z), L.accent)
 			end
 		end
-		-- (the glasshouse's body has its own: GranaryPipes4, from each silo's dome over to the roof and the porch)
+		-- (the glasshouse's body has its own: GranaryPipes4, a riser from each silo's dome into one main pipe that
+		-- turns to the hall and drops into its roof behind the gable)
 		local piped = era == 4
 			and bodied
 			and piece("GranaryPipes4_Copper", b.at(0, 0, 0), 1, 1, 1, L.accent)

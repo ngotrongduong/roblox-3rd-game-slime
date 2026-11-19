@@ -1416,25 +1416,6 @@
 			"GranaryTurret3_Timber": 113421593735216
 		}
 	},
-	"GranaryBody4": {
-		"model": 73024023397757,
-		"texture": 0,
-		"pieces": {
-			"GranaryBody4_Beam": 97374947777858,
-			"GranaryBody4_Door": 135756370180534,
-			"GranaryBody4_Gold": 73885572468735,
-			"GranaryBody4_Roof": 95648609854597,
-			"GranaryBody4_Stone": 129011809924022
-		}
-	},
-	"GranaryPipes4": {
-		"model": 108816538791885,
-		"texture": 0,
-		"pieces": {
-			"GranaryPipes4_Copper": 74569490050167,
-			"GranaryPipes4_Gold": 86009037738350
-		}
-	},
 	"GranarySilo4": {
 		"model": 77328195599545,
 		"texture": 0,
@@ -1690,6 +1671,25 @@
 			"GranaryBody3_Stone": 102137715770670,
 			"GranaryBody3_Surround": 102495379352700,
 			"GranaryBody3_Wall": 118623139070865
+		}
+	},
+	"GranaryBody4": {
+		"model": 77760633394122,
+		"texture": 0,
+		"pieces": {
+			"GranaryBody4_Beam": 85496550864147,
+			"GranaryBody4_Door": 135756370180534,
+			"GranaryBody4_Gold": 114729169669234,
+			"GranaryBody4_Roof": 95648609854597,
+			"GranaryBody4_Stone": 129011809924022
+		}
+	},
+	"GranaryPipes4": {
+		"model": 103742036240863,
+		"texture": 0,
+		"pieces": {
+			"GranaryPipes4_Copper": 115132263734007,
+			"GranaryPipes4_Gold": 105414408091794
 		}
 	}
 }
