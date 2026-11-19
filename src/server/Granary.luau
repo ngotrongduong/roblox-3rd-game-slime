@@ -1080,8 +1080,10 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		-- sheet has them)
 		-- (the village's: the same, in the middle of each side bay between its red X panels)
 		-- (the town's: between the door's ring of stone and the banner)
-		local lx = if era == 2 then 7.95 elseif era == 3 then 6.7 else 6.3
-		local ly = if era == 2 then 8.4 elseif era == 3 then 6.6 else 6
+		-- (the town's: over the middle of each window, as the window under the bay's post; at 6.7 it hung on the
+		-- window's shoulder)
+		local lx = if era == 2 then 7.95 elseif era == 3 then 7.6 else 6.3
+		local ly = if era == 2 then 8.4 elseif era == 3 then 6.8 else 6
 		local hung = era <= 3 and painted("WallLantern_Iron", df(s * lx, ly), 1)
 		if hung then
 			local pane =
@@ -1092,7 +1094,11 @@ local function raise(m: Instance, frame: CFrame, level: number)
 				light.Parent = pane
 			end
 			if f >= 4 then
-				painted("FlowerBox_Pink", b.at(s * (if era == 2 then 7.8 else 7), FLOOR, -1.5), 0.8)
+				painted(
+					"FlowerBox_Pink",
+					b.at(s * (if era == 2 then 7.8 elseif era == 3 then 7.6 else 7), FLOOR, -1.5),
+					0.8
+				)
 			end
 		elseif era == 5 and bodied then
 			-- (the capital's: between each pair of its giant columns, under the banner)
@@ -1109,19 +1115,15 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			if not painted("Banner_SlimeBlue", at, h / 5) then
 				b.banner(at * CFrame.new(0, h / 2, 0), 1.1, h, L.cloth, L.gold)
 			end
-		elseif f >= 6 and era == 3 and bodied then
-			-- (the town's sheet hangs them long from under the front's pent, over the ground floor's windows)
-			local at, h = df(s * 8.8, 5.9) * CFrame.new(0, 0, -0.75), 4.4
-			if not painted("Banner_SlimeBlue", at, h / 5) then
-				b.banner(at * CFrame.new(0, h / 2, 0), 1.1, h, L.cloth, L.gold)
-			end
 		elseif f >= 6 and era == 5 and bodied then
 			-- (the capital's sheet hangs them between each pair of giant columns)
 			local at, h = df(s * 9.15, 7.4) * CFrame.new(0, 0, -0.1), 3
 			if not painted("Banner_SlimeBlue", at, h / 5) then
 				b.banner(at * CFrame.new(0, h / 2, 0), 1.1, h, L.cloth, L.gold)
 			end
-		elseif f >= 6 then
+		elseif f >= 6 and not (era == 3 and bodied) then
+			-- (none on the town's body: its sheet hung them long from under the front's pent, over the ground floor's
+			-- windows, and the owner took them out, 2026-11-20: "2 lá cờ che khuất cửa sổ thì bỏ đi")
 			local top = math.min(wallH - 0.5, doorTop + 1.4)
 			local z = if top > lowerTop then -jet else 0
 			-- (short enough to end above the lantern under it)
@@ -1177,12 +1179,17 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		-- and one in it; one in each of the wing's walls and its gable (the front gable's is with the gable). The two
 		-- gables' are round ones in the era's timber under the body's rafters (the owner's round one in era 2's cross
 		-- gable, 2026-11-19: "để nó đỡ nhàm", the walls under them all arches)
+		-- Each in the middle of its own stretch of wall (the owner, 2026-11-20: "các cửa sổ bị lệch, phải căn chỉnh
+		-- lại"): the front's between the door's ring of stone (5.5) and the quoins (9.75), under the timbered storey's
+		-- post at 7.6; the right's in the middle of their bays under the wall gable (posts at z 4, 10, 16; sill 10.4 to
+		-- tie 13.25). The back's stay at 5.8, nearer the door than its stretch's middle: further out the first silo's
+		-- frame stands before the left one
 		local back = Vector3.new(0, 0, 1)
 		local wx, wc = hw + W.out, (WING_Z0 + wz1) / 2
 		for _, s in { -1, 1 } do
-			painted("Window_StoneArch", b.face(s * 8.8, 3.9, 0, FRONT), 0.85)
+			painted("Window_StoneArch", b.face(s * 7.6, 3.9, 0, FRONT), 0.85)
 			painted("Window_StoneArch", b.face(s * 5.8, 4.2, d, back), 0.9)
-			painted("Window_StoneArch", b.face(-hw, 11.6, ZT_3 + s * 2.3, RIGHT), 0.72)
+			painted("Window_StoneArch", b.face(-hw, 11.8, ZT_3 + s * 3, RIGHT), 0.72)
 		end
 		-- (the bay between the studs is 4.2 square: 10.4 to 14.6 high, so a 3.15 ring sits in its middle)
 		piece("Window_Round", b.face(0, 12.5, d, back), 1.05, 1.05, 1.05, L.beam)

@@ -1304,7 +1304,7 @@
      14.574,
      11.5
     ],
-    "triangles": 946,
+    "triangles": 944,
     "origin_location_blender": [
      0.0,
      0.0,
@@ -1323,13 +1323,13 @@
      5.4,
      11.5
     ],
-    "triangles": 4696,
+    "triangles": 4720,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 487.85
+    "signed_volume": 487.841
    },
    "GranaryBody3_Beam": {
     "size_studs_xyz": [
@@ -1342,13 +1342,13 @@
      13.824,
      11.172
     ],
-    "triangles": 3372,
+    "triangles": 3364,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 262.267
+    "signed_volume": 262.734
    },
    "GranaryBody3_Surround": {
     "size_studs_xyz": [
@@ -1427,7 +1427,7 @@
     "signed_volume": 2.395
    }
   },
-  "triangles": 24095
+  "triangles": 24109
  },
  "GranaryBody4": {
   "objects": {

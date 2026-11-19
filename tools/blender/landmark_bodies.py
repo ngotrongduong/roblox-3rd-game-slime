@@ -1836,7 +1836,11 @@ def granary3():
 	wall(t["Wall"], -hw, hw, low, wall_h)
 	G.prism(t["Wall"], [(-gw + drop_g / gp, wall_h), (gw - drop_g / gp, wall_h), (0, gtop - drop_g)], -T, 0)
 	lbox(t["Beam"], -hw - 0.3, hw + 0.3, sill[0], sill[1], P0, FM, 0.07)
-	pl = (wall_h - FM * ph - drop_h - 0.6, wall_h - FM * ph - drop_h - 0.05)  # (under the hip's eave)
+	# (under the hip's eave, its top at the foot of the eave's tiles: `tile_slope`'s first course starts 0.2 down the
+	# slope and is t_roof deep. Under the slab's line at the plate's face it stood 0.4 lower, plaster showing over it:
+	# the owner, 2026-11-20, "thanh xà ngang ở 2 bên mái cần phải nâng lên cho sát với phần chân mái ngói")
+	h_foot = wall_h - over_f * ph - (0.2 * ph + t_roof) / math.hypot(1, ph)
+	pl = (h_foot - 0.57, h_foot - 0.02)
 	# (the owner, 2026-11-19, item 22: every timber runs to what it meets, cut on it; the bays that held the two small
 	# windows a post and a brace each, his square window between the studs in the middle. The plates run from the
 	# corners to the studs. 2026-11-20, item 28: the gablet's two rafters flush under its slab from the apex, mitred

@@ -214,6 +214,22 @@ masses and measurements unchanged.
   console. Shots: `review/granary-era3-std-l30-front.jpg`, `-l30-back.jpg`, `-l30-side.jpg`, `-l30-top.jpg`,
   `-l21.jpg`. Not seen: a phone. Left as they were: the module's two part dormers (a small red-roofed box with a
   window on each side slope) and the clock tower's smooth pyramid cap (a tower cap is not a tile, item 27).
+- The owner's notes, 2026-11-20, on the front at level 30: "thanh xà ngang ở 2 bên mái cần phải nâng lên cho sát với
+  phần chân mái ngói", "2 lá cờ che khuất cửa sổ thì bỏ đi" and "các cửa sổ bị lệch, phải căn chỉnh lại". The plates either side of the gablet sat under the
+  slab's line at their own face, 0.4 under the foot of the hip's eave tiles (on the hip's steep 1.2 pitch and 0.5
+  overhang that foot stands behind the plate's face), plaster showing between: their top is now 0.02 under that foot
+  (`h_foot`, the first course 0.2 down the slope and `t_roof` deep); the posts and braces under them run up to them,
+  the gablet's rafters sit on them. The front's two long banners over the ground floor's windows are gone from era 3
+  (era 2's at level 16 and the later eras' stay; the wing's two at level 29 hang beside its window and stay). Every
+  window was checked against the stretch of wall it stands in: the front's two (x 8.8, pushed against the corner and
+  the front's right turret) are now in the middle between the door's ring of stone and the quoins (x 7.6, under the
+  timbered storey's posts), each lantern over its window's middle (it hung on the window's shoulder) and its flower
+  box under it; the right's two under the wall gable (z 7.7 and 12.3, crowded on the middle post) in the middle of
+  their bays (z 7, 13, y 11.8). The back's two stay at 5.8 (further out the first silo's frame stands before the
+  left one); the left's, the wing's, the round ones and the dormers' were already centred. Openings run again
+  (`Granary3`: 20 open, 2 dark), the body re-cut (15 of 20, the same five in the turret's own piece). Seen in Play at
+  levels 21 and 30: `review/granary-era3-plate-flush.jpg`, `-windows-front.jpg`, `-std-l30-front.jpg`,
+  `-std-l30-side.jpg`, `-std-l21.jpg`; no Granary errors in the console.
 
 ## Era 4 (level 40)
 

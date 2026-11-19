@@ -43,6 +43,9 @@
     with its valleys cut and ridges seated, rafters by item 28, ranks, rivets (audit ok on every face), roof
     SmoothPlastic; masses and windows unchanged. `GranaryBody3`, `GranarySilo3` uploaded, seen at levels 21 and 30,
     walked into, `review/granary-era3-std-*.jpg`. The body is 24,095 triangles (the roof 6,797 at the sheet's tile).
+    The owner's three notes on it, done and seen in Play at levels 21 and 30: the plates either side of the front's
+    gablet raised to the foot of the eave's tiles; the front's two long banners over the ground floor's windows gone;
+    the front's and the right's windows each in the middle of its stretch of wall, the lanterns over them.
   - Next: the Kitchen's era 3 (already remodelled from its sheet, to the standard as the Granary's), then the Garden,
     the Breeding House, the Training Hall and the Dock remodelled from `views/<house>_views_era3.webp`.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is

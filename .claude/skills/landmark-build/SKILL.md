@@ -222,6 +222,15 @@ worked example of one builder for several eras (`granary(era)`, `SHELL_LATER`, `
   corner posts, rafters' eave ends, wall plates, jetty beams, eave bands). In the body every timber's eave end
   stays half a stud under that line; a ghosted SOLID beam of the module is shortened when `bodied` (a ghost is only
   0.06 a face smaller than the old part). Shoot each era's roof from above the eave in the Edit preview.
+  The other way round, a plate under a tiled eave has its TOP at the foot of the eave's tiles (`tile_slope`'s first
+  course starts 0.2 down the slope and is the roof's thickness deep), not under the slab's line at the plate's own
+  face: on a steep slope with a short overhang that foot stands behind the plate's face, and the owner saw the plaster
+  between them at once (the Granary's era 3 front, 2026-11-20).
+- **Each window in the middle of its own stretch of wall** (the owner, 2026-11-20: "các cửa sổ bị lệch, phải căn
+  chỉnh lại"): between the timbers of its bay, or between a door's ring and the quoins or a turret; a lantern over a
+  window hangs over its middle, never on its shoulder. Shoot every face once square-on and look at each window
+  against its neighbours before a house is called done; a window kept off the middle (a silo frame before it) says
+  why in a comment.
 - **A part a level switches inside one era is its own small model** (`KitchenTruss1`, `KitchenGable1`,
   `KitchenStack1`), placed under the module's own `features(level)` test; a hole the model has and the old part
   had not gets a new invisible stop (`BayStop`). An arch's ring starts inside the arch line.

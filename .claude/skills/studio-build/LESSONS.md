@@ -410,6 +410,12 @@ was left there (this game has none); read it there if a cave is ever wanted.
 - Wrong way: the hall's inside dressing kept at its old spot when the remodel put a window in that wall (the Dock's net
   behind the back window, its floats filling the glass). Right way: look through every new window from outside in
   Play, and move what stands behind it to a wall without one.
+- Granary era 3, the owner's notes (2026-11-20). Wrong way: the front's plates set under the slab's line at their own
+  face; on the hip's 1.2 pitch and 0.5 overhang the eave tiles' foot stands behind that face, and 0.4 of plaster
+  showed between plate and tiles. Right way: the plate's top at the tiles' foot (the first course 0.2 down the slope,
+  `t_roof` deep). Wrong way: windows placed where the sheet seemed to put them (the front's pushed to the corners, the
+  right's crowded on the middle post) and a banner hung over a window. Right way: each window in the middle of its
+  stretch of wall, the lantern over its middle, nothing hung in front of glass; look at every face square-on once.
 
 ## References
 

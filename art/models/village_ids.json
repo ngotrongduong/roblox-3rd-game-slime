@@ -1676,20 +1676,6 @@
 			"DockBody2_Wall": 129825541059672
 		}
 	},
-	"GranaryBody3": {
-		"model": 86641836580954,
-		"texture": 0,
-		"pieces": {
-			"GranaryBody3_Band": 129128011413111,
-			"GranaryBody3_Beam": 95409307482078,
-			"GranaryBody3_Door": 122180940843956,
-			"GranaryBody3_Lower": 136913041994819,
-			"GranaryBody3_Roof": 92495683424227,
-			"GranaryBody3_Stone": 102137715770670,
-			"GranaryBody3_Surround": 102495379352700,
-			"GranaryBody3_Wall": 118623139070865
-		}
-	},
 	"GranarySilo3": {
 		"model": 76610645304698,
 		"texture": 0,
@@ -1699,6 +1685,20 @@
 			"GranarySilo3_Planks": 94619546868262,
 			"GranarySilo3_Stone": 80889358844547,
 			"GranarySilo3_Timber": 96338837315154
+		}
+	},
+	"GranaryBody3": {
+		"model": 133036887465695,
+		"texture": 0,
+		"pieces": {
+			"GranaryBody3_Band": 125503640782019,
+			"GranaryBody3_Beam": 136670665592294,
+			"GranaryBody3_Door": 122180940843956,
+			"GranaryBody3_Lower": 136614322741522,
+			"GranaryBody3_Roof": 92495683424227,
+			"GranaryBody3_Stone": 102137715770670,
+			"GranaryBody3_Surround": 102495379352700,
+			"GranaryBody3_Wall": 78343313160810
 		}
 	}
 }
