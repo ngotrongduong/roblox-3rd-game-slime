@@ -319,14 +319,6 @@
 			"GardenBody5_Wall": 134326055838864
 		}
 	},
-	"GardenGable1": {
-		"model": 139414651982071,
-		"texture": 0,
-		"pieces": {
-			"GardenGable1_Beam": 97887906597706,
-			"GardenGable1_Wall": 72471070398859
-		}
-	},
 	"GardenRoof3": {
 		"model": 124476463464281,
 		"texture": 0,
@@ -345,13 +337,6 @@
 			"GardenStorey3_Board": 123030168915077,
 			"GardenStorey3_Roof": 96901842143312,
 			"GardenStorey3_Wall": 87699328211914
-		}
-	},
-	"GardenTruss1": {
-		"model": 104908132358772,
-		"texture": 0,
-		"pieces": {
-			"GardenTruss1_Beam": 87714472500708
 		}
 	},
 	"GardenBody4": {
@@ -831,29 +816,6 @@
 			"DockVault5_Gold": 116696464332672,
 			"DockVault5_Roof": 136951782889707,
 			"DockVault5_Wall": 129326257689039
-		}
-	},
-	"GardenBody1": {
-		"model": 86524540046740,
-		"texture": 0,
-		"pieces": {
-			"GardenBody1_Beam": 75205063542886,
-			"GardenBody1_Board": 128252862660511,
-			"GardenBody1_Frame": 75222172643391,
-			"GardenBody1_Glass": 120713753230689,
-			"GardenBody1_Lower": 83836526818951,
-			"GardenBody1_Roof": 120937685415004,
-			"GardenBody1_Shutters": 115239808209648,
-			"GardenBody1_Stone": 74389604545504,
-			"GardenBody1_Wall": 100736655495207
-		}
-	},
-	"GardenLean1": {
-		"model": 73575796561844,
-		"texture": 0,
-		"pieces": {
-			"GardenLean1_Beam": 72762501398499,
-			"GardenLean1_Roof": 119820006750961
 		}
 	},
 	"cart_awning": {
@@ -1688,6 +1650,44 @@
 			"KitchenBody5_Roof": 134207839761290,
 			"KitchenBody5_Stone": 79338205898858,
 			"KitchenBody5_Wall": 114362510969445
+		}
+	},
+	"GardenBody1": {
+		"model": 94047089266779,
+		"texture": 0,
+		"pieces": {
+			"GardenBody1_Beam": 138078611529938,
+			"GardenBody1_Board": 131843267458424,
+			"GardenBody1_Gold": 140112405928938,
+			"GardenBody1_Lower": 97446318030569,
+			"GardenBody1_Roof": 140396206018677,
+			"GardenBody1_Stone": 132803988076527,
+			"GardenBody1_Wall": 126971396926672
+		}
+	},
+	"GardenGable1": {
+		"model": 115248018168912,
+		"texture": 0,
+		"pieces": {
+			"GardenGable1_Beam": 101524630740661,
+			"GardenGable1_Gold": 80497292873893,
+			"GardenGable1_Wall": 95606210898018
+		}
+	},
+	"GardenLean1": {
+		"model": 80995593062621,
+		"texture": 0,
+		"pieces": {
+			"GardenLean1_Beam": 82508098759502,
+			"GardenLean1_Roof": 96224146205975
+		}
+	},
+	"GardenTruss1": {
+		"model": 90561947578187,
+		"texture": 0,
+		"pieces": {
+			"GardenTruss1_Beam": 114455122563507,
+			"GardenTruss1_Gold": 80497292873893
 		}
 	}
 }

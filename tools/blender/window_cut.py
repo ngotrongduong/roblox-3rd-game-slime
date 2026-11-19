@@ -136,6 +136,8 @@ def _boxes_touch(lo1, hi1, lo2, hi2):
 
 
 def cut(pname, objs):
+	if "Truss" in pname:
+		return  # (an open truss is worn only on the levels before its gable holds a window: its king post stays whole)
 	m = re.match(r"^([A-Z][a-z]+)[A-Za-z]*?(\d)$", pname)
 	openings, panes = _load()
 	wins = openings.get(m.group(1) + m.group(2), []) if m else []

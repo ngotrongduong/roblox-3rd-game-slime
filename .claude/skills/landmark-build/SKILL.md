@@ -494,6 +494,18 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
       at that member's face, not the plaster's, or it is buried; a Python lambda helper `lambda u, v, s=s, n=k` called
       `f(u, v, x)` binds `x` to `s`, not `n` (rivets flew off the clock tower): put the defaulted parameter you pass
       positionally first, and trace stray studs by wrapping `G.stud` and printing the high ones.
+23. **A remodel comes before windows, pipes and joints, and it is MEASURED** (the owner, 2026-11-19: "Nếu toà nhà
+    chưa được chỉnh sửa lại theo đúng hình tham chiếu thì đừng có kiểm tra cửa sổ hay gì cả, xây lại cho đúng đi
+    đã"; "sao trước đó đo kỹ lắm mà, còn chia ô các thứ để đo cho chính xác"; LESSONS "Remodelling the Garden's era
+    1"). Each quarter of the sheet is cropped and lined every 10 px (`tools/map/sheet_grid.py`, labels in the sheet's
+    own pixels); every number goes into a table in `docs/areas/village-v2/<house>-remodel.md` (drawn / before / new);
+    then the quarter is laid half over the Blender elevation at the same studs, ground and middle
+    (`tools/map/sheet_compare.py`) and the builder fitted until the outlines meet. A tiered thatch is tiers fitted
+    one by one with an exponent (`straw_tier`), each fringe standing proud of the next. Every ghost of the part shell
+    is a SEEN part: keep each inside the new body (no king post or collar ghost under straw, gable ghosts at a low
+    rise, a back wall ghost as thin as its door) and walk in to look back at each wall. `window_cut.py` never cuts an
+    open truss (its king post stands before the gable's window comes). An add-on's roof (a lean-to) is read against
+    every wall window on the side overlay.
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.

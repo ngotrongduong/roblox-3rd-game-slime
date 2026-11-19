@@ -837,6 +837,30 @@ the frame too thin, proportions off, the silo bare, the thatch rolled, his windo
 - **Daylight in Play**: `Lighting.ClockTime` set once is overwritten by the game's day cycle; set it every frame
   in the client's camera binding (`BindToRenderStep`) for the shot.
 
+**Remodelling the Garden's era 1 from its four-side sheet (2026-11-19, `garden_set` era 1, `docs/areas/village-v2/garden-remodel.md`)**:
+- **Measured, then laid over**: every height and width was read on `tools/map/sheet_grid.py` crops (labels in the
+  sheet's own pixels), then the quarter was laid half over the Blender elevation at the same studs, ground and
+  middle (`tools/map/sheet_compare.py`; the `_front/_back/_left/_right.png` renders), and fitted until the outlines
+  met in the blend. Compare the RIGHT render: the first front overlay used `_back.png`.
+- **A beehive roof is tiers, each swelling**: four straw tiers (feet 5.05 / 7.35 / 8.83 / 10.21) fitted by `straw_tier`
+  with an exponent to each tier's drawn outline, so each one bellies out and turns in, the next tier's fringe 0.2-0.4
+  proud of the one below.
+- **Ghosts are seen**: `b.ghost` keeps SHELL boxes as visible parts 0.12 smaller (no shadow). A king post and collar
+  ghost poked through the straw, the gable ghost's full rise stood out of the thatch, a back wall ghost as thick as the
+  frame covered the plank door from inside, and a "HalfWall" outside SHELL showed whole. Every ghost now sits inside
+  the body (front post and pad, half walls, side walls, a back wall as thin as the door, the tie beam, gable walls at a
+  rise of 2.6); the truss's king post and collar have none. Walk in once and look back at each wall.
+- **The open truss is never cut**: `window_cut.py` holed the truss king post with the front gable window's cutter (the
+  window comes at the gable's level, the truss stands before it). `cut()` skips every "Truss" piece.
+- **A lean-to under a tier, clear of a window**: its head first ran across the right wall's window; it sits under the
+  first tier's fringe at 5.5 now. Read every wall window against every add-on's roof on the side overlay.
+- **The interior keeps a door clear**: `interior(half, zBack, y, lightY, door)` lays shelves, bench, pots and the tool
+  board in the walls' length less a door gap (the back's plank door, 1.5); other eras pass nothing.
+- **The play test**: the house sits at world (-412.7, base 2.0, -5732.6), scale 2.6, its front to +z and the lean-to on
+  +x; truss for levels 1-6, the gable from 7, the lean-to from 8. Set a level from the Server with
+  `ServerStorage.VillageEvents.AreaLevelChanged:Fire(player, "garden", level)`; shoot with a scriptable camera on
+  RenderStepped (`_G.ShotCF`).
+
 **The owner's fences and gates round the yards (2026-11-18, `src/server/YardKit.luau`)**:
 - **Where a section's posts stand**: a fence GLB with the half turn has its +x end at the section's START in the
   game. A section with its start post cut (`tools/blender/fence_open.py`, `<key>_open.glb`) keeps one post at its

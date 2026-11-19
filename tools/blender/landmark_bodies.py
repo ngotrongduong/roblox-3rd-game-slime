@@ -5484,7 +5484,7 @@ def box_room(out, mk, xa, xb, za, zb, v0, v1, slot, faces="fob", n0=-T):
 
 G_FIELDS = ("Stone", "Wall", "Lower", "Beam", "Gold", "Board", "Roof", "Frame", "Glass", "Shutters")
 GF, G_Z0, G_Z1 = 0.2, 18.5, 28.5  # the module's FLOOR, HZ and zb: its floor, its front wall and its back wall
-G_LOOK = {1: (5.4, 6.2, 4.2), 2: (6.5, 6.8, 4.8), 3: (7.2, 6.8, 4.6), 4: (5.4, 9.4, 5.4), 5: (5.5, 9.0, 3.2)}  # hw, wallH, rise
+G_LOOK = {1: (5.4, 6.41, 4.2), 2: (6.5, 6.8, 4.8), 3: (7.2, 6.8, 4.6), 4: (5.4, 9.4, 5.4), 5: (5.5, 9.0, 3.2)}  # hw, wallH, rise
 G_PAINT = {
 	1: dict(Stone=rgb(150, 146, 138), Wall=rgb(240, 212, 178), Lower=rgb(182, 106, 50), Beam=rgb(172, 98, 42),
 		Gold=rgb(236, 190, 70), Board=rgb(148, 82, 34), Roof=rgb(238, 172, 60), Frame=rgb(158, 90, 38),
@@ -5505,6 +5505,99 @@ G_PAINT = {
 G_NAMES = dict(body="GardenBody{}", truss="GardenTruss1", gable="GardenGable1", lean="GardenLean1", roof="GardenRoof3",
 	storey="GardenStorey3")
 GARDEN = {}
+
+
+def rr(s, a, c, r):
+	# the right half of a rounded rectangle (half sizes a across, c along, corners r), from the front's middle round to
+	# the back's middle: the point `s` along it and the outward normal there, (x, z, nx, nz) about its middle
+	l1, la, l2 = a - r, math.pi * r / 2, 2 * (c - r)
+	if s <= l1:
+		return s, -c, 0.0, -1.0
+	s -= l1
+	if s <= la:
+		k = s / r
+		return a - r + r * math.sin(k), -c + r - r * math.cos(k), math.sin(k), -math.cos(k)
+	s -= la
+	if s <= l2:
+		return a, -c + r + s, 1.0, 0.0
+	s -= l2
+	if s <= la:
+		k = s / r
+		return a - r + r * math.cos(k), c - r + r * math.sin(k), math.cos(k), math.sin(k)
+	return max(0.0, a - r - (s - la)), c, 0.0, 1.0
+
+
+def rr_len(a, c, r):
+	return 2 * (a - r) + math.pi * r + 2 * (c - r)
+
+
+def rr_from(x, a, c, r):
+	# how far round from the front's middle that half reaches x
+	if x <= a - r:
+		return max(0.0, x)
+	return a - r + r * math.asin(min(1.0, (x - (a - r)) / r))
+
+
+def straw_tier(m, zc, y0, y1, a, c, p=2.0, thick=0.6, cut=None, crown=None, step=0.28):
+	# One tier of a beehive thatch (the Garden's era 1): a band of straw round the house from y0 up to y1, where the
+	# tier above hides it; `a` and `c` its half width across and along (at its foot, at its top), drawn in faster
+	# towards the top as `p` grows; its foot one fringe of tufts, every other one hanging lower. `cut(y)`: the half
+	# width it leaves open over each gable, and it is two halves, front to back round each side; `crown` (a height):
+	# it closes over the top in a low cap instead of tucking under a tier.
+	def size(t):
+		f = t**p
+		aa, cc = a[0] - (a[0] - a[1]) * f, c[0] - (c[0] - c[1]) * f
+		return aa, cc, min(1.3, 0.45 * aa, 0.45 * cc)
+
+	# the section as (t, out, rise): round the fringe and up the face, then back down inside (the face's rows close
+	# where a high `p` turns it in under the next tier)
+	tip = (0.0, 0.24, 0.1)
+	face = [(0.15, 0.22, 0.0), (0.35, 0.15, 0.0), (0.55, 0.09, 0.0), (0.72, 0.05, 0.0), (0.86, 0.02, 0.0), (1.0, 0.0, 0.0)]
+	inside = (0.06, -thick * 0.7, 0.22)
+	prof = [inside, tip] + face if crown else [tip] + face + [(1.0, -thick * 0.6, 0.0), (0.5, -thick, 0.0), inside]
+
+	def point(u, side, t, out, rise):
+		y = y0 + (y1 - y0) * t + rise
+		aa, cc, r = size(t)
+		s0 = rr_from(cut(y), aa, cc, r) if cut else 0.0
+		x, z, nx, nz = rr(s0 + u * (rr_len(aa, cc, r) - 2 * s0), aa, cc, r)
+		return (side * (x + nx * out), -(zc + z + nz * out), y)
+
+	def section(u, side, j):
+		hang = j % 2 == 0
+		return [point(u, side, t, out + 0.06, rise - 0.32) if (t, out, rise) == tip and hang else
+			point(u, side, t, out, rise) for t, out, rise in prof]
+
+	aa, cc, r = size(0.0)
+	s0 = rr_from(cut(y0), aa, cc, r) if cut else 0.0
+	n = max(4, 2 * round((rr_len(aa, cc, r) - 2 * s0) / step / 2))
+	if cut:
+		for side in (1, -1):
+			G.sweep(m, [section(j / n, side, j) for j in range(n + 1)])
+		return
+	rows = []
+	for sec in [section(j / n, 1, j) for j in range(n)] + [section(1 - j / n, -1, n + j) for j in range(n)]:
+		i0 = m.add(sec)
+		rows.append(list(range(i0, i0 + len(sec))))
+	k = len(rows)
+	if not crown:
+		for i in range(k):
+			G.bridge(m, rows[i], rows[(i + 1) % k], len(prof))
+		return
+	for i in range(k):
+		ra, rb = rows[i], rows[(i + 1) % k]
+		for q in range(len(prof) - 1):
+			m.f.append((ra[q], rb[q], rb[q + 1], ra[q + 1]))
+	# the cap: a ring half way in, the crown's middle over it; a ceiling under the band
+	at, ct, _ = size(1.0)
+	shrink = (ct - at * 0.5) / ct
+	mid = [m.add([(m.v[r[-1]][0] * 0.5, -zc + (m.v[r[-1]][1] + zc) * shrink, y1 + (crown - y1) * 0.65)]) for r in rows]
+	cap, low = m.add([(0.0, -zc, crown)]), m.add([(0.0, -zc, y0 + 0.22)])
+	for i in range(k):
+		j = (i + 1) % k
+		m.f.append((rows[i][-1], rows[j][-1], mid[j], mid[i]))
+		m.f.append((mid[i], mid[j], cap))
+		m.f.append((rows[j][0], rows[i][0], low))
 
 
 def garden_set(era):
@@ -5538,74 +5631,147 @@ def garden_set(era):
 		plank_door(t, w, h, GF, frame)
 
 	if era == 1:
-		# A POTTING SHED: two posts on stone pads under a tie beam, plank half walls under plaster, thatch
-		sill, pitch, th = GF + 2.4, rise / hw, 0.6
-		drop, ridge = th * math.sqrt(1 + pitch * pitch), top + rise
+		# A POTTING SHED, measured on garden_views_era1.webp with a pixel grid (0.0231 stud a pixel: the walls' 467 px
+		# are hw * 2; docs/areas/village-v2/garden-remodel.md): heavy posts on tall stone pads, a tie beam on knee
+		# braces over the open front, a plank half wall with a walk-in gap, plaster over planks on the sides and the
+		# back, the back's plank door, gables of studs and struts round a window, and four tiers of straw like a
+		# beehive: the lower two stop at the gables' rafters, the upper two close round the crown
+		gold, stone = body["Gold"], body["Stone"]
+		pad, tie, hz = GF + 0.97, top - 0.75, (Z1 - Z0) / 2
+		RU, RK, V9 = 3.15, 1.085, 9.25  # the rafters' inner edge on the tie beam, its run a stud up; the straw over 9.25
+
+		def rafter_in(v):
+			return RU - (v - top) * RK
+
+		def zr(zf, d, n0, n1):
+			# depths n0..n1 in from an end wall's face (zf, d 1 the front, -1 the back) as the module's z
+			return zf + d * n0, zf + d * n1
+
 		for s in (-1, 1):
-			x = s * (hw - 0.4)
-			mbox(body["Stone"], x - 0.68, x + 0.68, GF, GF + 0.52, Z0 - 0.28, Z0 + 1.08, 0.1)
-			mbox(beam, x - 0.45, x + 0.45, GF + 0.5, top - 0.76, Z0 - 0.05, Z0 + 0.85, 0.06)
-			mbar(board, (s * (hw - 0.75), top - 2.6, Z0 + 0.4), (s * (hw - 2.4), top - 0.7, Z0 + 0.4), 0.45, 0.45)
-		# (it ends inside the posts' outer faces and a hair under the eaves: a longer one stands out of the thatch)
-		mbox(beam, -hw + 0.05, hw - 0.05, top - 0.78, top - 0.02, Z0 - 0.03, Z0 + 0.83, 0.07)
+			for zf, d in ((Z0, 1), (Z1, -1)):
+				# each corner: a post under the tie beam on its pad, proud of the side wall's corner post on its own
+				mbox(stone, s * 3.67, s * 4.92, GF, pad, *zr(zf, d, -0.3, 0.75), 0.08)
+				mbox(stone, s * 4.92, s * 5.54, GF, GF + 0.95, *zr(zf, d, -0.12, 1.08), 0.08)
+				mbox(beam, s * 3.77, s * 4.79, pad, top, *zr(zf, d, -0.15, 0.62), 0.06)
+				mbox(beam, s * 4.47, s * 5.4, pad, top, *zr(zf, d, 0.0, 0.93), 0.06)
+				# gold studs: low on the posts (the front's high one is the lantern's plate), high on a plate at the
+				# back, and both on the corner post's side
+				mrivet(gold, (s * 4.28, 1.45, zf - d * 0.15), (0, 0, -d), 0.13)
+				if d == -1:
+					mbox(gold, s * 4.1, s * 4.46, 4.6, 4.96, *zr(zf, d, -0.15, -0.2))
+					mrivet(gold, (s * 4.28, 4.78, zf + 0.2), (0, 0, 1), 0.12)
+				zs = zf + d * 0.465
+				mbox(gold, s * 5.4, s * 5.45, 4.64, 5.0, zs - 0.18, zs + 0.18)
+				for v in (1.46, 4.82):
+					mrivet(gold, (s * 5.45, v, zs), (s, 0, 0), 0.12)
+			mbox(beam, s * 4.8, s * 5.4, tie, top, Z0 + 0.93, Z1 - 0.93)  # (the side's plate, under the straw)
+		for zf, d in ((Z0, 1), (Z1, -1)):
+			mbox(beam, -3.77, 3.77, tie, top, *zr(zf, d, -0.1, 0.6), 0.06)
 
-		def low_braces(t, ua, ub):
-			for d, u in ((1, ua), (-1, ub)):
-				G.bar(t["Board"], (u + d * 0.4, 0.06, sill + 0.25), (u + d * 1.9, 0.06, top - 0.75), 0.2, 0.3)
+		def g1_gable(t, closed):
+			# a gable on the tie beam: rafters seated on it, studs beside the window and struts in the corners cut to
+			# the rafters' undersides, all running up into the third tier's straw (the sheet hides the apex there)
+			bm = t["Beam"]
+			if closed:
+				u9 = rafter_in(V9) + 0.3
+				G.prism(t["Wall"], [(-RU - 0.3, top), (RU + 0.3, top), (u9, V9), (-u9, V9)], -T, 0)
+				# (the window is the game's Window_Square, 6.9 to 8.54 with its own sill; the king post stands on its head)
+				member(bm, (0, 8.2), (0, 9.6), 0.4, -0.06, 0.2, (cut_v(8.54, 1), cut_v(V9, -1)))
+			for s in (-1, 1):
+				inner = cut_line((s * RU, top), -s / RK, -1)
+				member(bm, (s * (RU + 0.3 + 0.4 * RK), top - 0.4), (s * (rafter_in(9.6) + 0.3), 9.6), 0.4, -0.1, 0.25,
+					(cut_v(top, 1), cut_v(V9, -1)))
+				rivet(t, s * (rafter_in(top + 0.25) + 0.3), top + 0.25, 0.25, 0.13, "Gold")
+				member(bm, (s * 1.165, top - 0.3), (s * 1.165, 9.0), 0.41, -0.06, 0.2, (cut_v(top, 1), inner))
+				rivet(t, s * 1.165, top + 0.2, 0.2, 0.11, "Gold")
+				member(bm, (s * 1.61, top - 0.23), (s * 2.89, 7.3), 0.3, -0.06, 0.18, (cut_v(top, 1), inner))
+				rivet(t, s * 2.06, 6.7, 0.18, 0.1, "Gold")
+				rivet(t, s * 2.47, 7.0, 0.18, 0.1, "Gold")
 
+		# the front: knee braces into the posts and the beam, a plank half wall each side of the walk-in gap
+		t = mk()
+		for s in (-1, 1):
+			tbrace(t, (s * 3.77, 4.64), (s * 2.67, tie), 0.46, -0.45, 0.05, (cut_u(s * 3.77, -s), cut_v(tie, -1)), 0.55,
+				"Gold")
+			u0, u1 = sorted((s * 1.85, s * 3.77))
+			lbox(t["Beam"], u0, u1, GF, GF + 0.35, -0.62, 0.12, 0.04)
+			planks(t["Lower"], u0, u1, GF + 0.35, 2.05)
+			lbox(t["Beam"], u0, u1, 2.05, 2.42, -0.66, 0.16, 0.05)
+			# (the sheet's half wall runs on across; the game's door stays open, a post each side of the gap)
+			lbox(t["Beam"], s * 1.5, s * 1.85, GF, 2.6, -0.68, 0.18, 0.05)
+			rivet(t, s * 1.675, 2.24, 0.18, 0.11, "Gold")
+		lbox(t["Gold"], -0.26, 0.26, 5.93, 6.5, 0.1, 0.17, 0.03)
+		rivet(t, 0, 6.22, 0.17, 0.13, "Gold")
+		front.put(body, t)
+		# the sides: planks to the sill, plaster to the plate, a head rail under the straw, braces from the corners
+		ua, ub = -(hz - 0.93), hz - 0.93
 		for s, F in sides:
 			t = mk()
-			ua, ub = sorted((s * (Z0 + 0.8 - ZC), s * (Z1 - ZC)))
-			planks(t["Lower"], ua, ub, GF, sill)
-			wall(t["Wall"], ua, ub, sill, top)
-			lbox(t["Beam"], ua, ub, sill - 0.18, sill + 0.18, -0.06, 0.26, 0.05)
-			timbers(t["Beam"], ua, ub, GF, top - 0.3, braces=False)
-			low_braces(t, ua, ub)
-			if s == 1:
-				window(t, (ua + ub) / 2, 4.6, 1.3, 1.5, 0.3, 0.2, "Frame", "Glass")
+			lbox(t["Beam"], ua, ub, GF, 0.66, -0.62, 0.12, 0.04)
+			planks(t["Lower"], ua, ub, 0.66, 2.26)
+			lbox(t["Beam"], ua, ub, 2.26, 2.61, -0.66, 0.2, 0.05)
+			wall(t["Wall"], ua, ub, 2.61, top)
+			lbox(t["Beam"], ua, ub, 4.98, 5.33, -0.06, 0.24, 0.05)
+			for d, u in ((1, ua), (-1, ub)):
+				tbrace(t, (u, 2.61), (u + d * 2.37, 4.98), 0.46, -0.1, 0.18, (cut_u(u, d), cut_v(2.61, 1), cut_v(4.98, -1)),
+					0.5, "Gold")
 			F.put(body, t)
+		# the back: planks and plaster either side of the shut plank door, great braces, the closed gable
 		t = mk()
-		for u0, u1 in ((-hw, -1.5), (1.5, hw)):
-			planks(t["Lower"], u0, u1, GF, sill)
-			lbox(t["Beam"], u0, u1, sill - 0.18, sill + 0.18, -0.06, 0.26, 0.05)
-		lbox(t["Wall"], -1.5, 1.5, GF, sill, -T, 0)
-		wall(t["Wall"], -hw, hw, sill, top)
-		timbers(t["Beam"], -hw + 0.15, hw - 0.15, GF, top - 0.1, braces=False, gap=(-1.5, 1.5))
-		low_braces(t, -hw + 0.15, hw - 0.15)
-		door(t, 1.2, 3.4)
-		G.prism(t["Wall"], [(-hw + drop / pitch, top), (hw - drop / pitch, top), (0, ridge - drop)], -T, 0)
-		rafter_pair(t["Beam"], pitch, top, ridge, drop)
-		lbox(t["Beam"], -0.2, 0.2, top - 0.1, ridge - drop - 0.2, -0.02, 0.22, 0.04)
-		back.put(body, t)
 		for s in (-1, 1):
-			# (thicker, each course standing well proud, as the sheet's tiers: at 0.6 and 0.34 it read as flat shingles)
-			thatch(body["Roof"], (s * (hw + 1), top - pitch), (0, ridge), Z0 - 1, Z1 + 1, 4, th + 0.3, 0.7)
-			# the barge boards UNDER the straw's ends, as the sheet draws them (in front, they hid its tiers)
-			dv = (th + 0.3) * math.sqrt(1 + pitch * pitch) + 0.2
-			for z in (Z0 - 0.8, Z1 + 0.8):
-				mbar(board, (s * (hw + 0.3), top - pitch * 0.3 - dv, z), (0, ridge - dv, z), 0.3, 0.45)
-		roll(body["Roof"], (0, -Z0 + 1.25, ridge + 0.15), (0, -Z1 - 1.25, ridge + 0.15), 0.8)
-		# the open truss of the first levels
+			u0, u1 = sorted((s * 1.88, s * 3.77))
+			lbox(t["Beam"], u0, u1, GF, GF + 0.35, -0.62, 0.12, 0.04)
+			planks(t["Lower"], u0, u1, GF + 0.35, 2.26)
+			lbox(t["Beam"], u0, u1, 2.26, 2.63, -0.66, 0.2, 0.05)
+			tbrace(t, (s * 3.77, 3.41), (s * 2.12, tie), 0.42, -0.45, 0.05, (cut_u(s * 3.77, -s), cut_v(tie, -1)), 0.55,
+				"Gold")
+			lbox(t["Beam"], s * 1.26, s * 1.88, GF, 4.78, -0.62, 0.3, 0.05)
+			rivet(t, s * 1.57, 5.06, 0.36, 0.12, "Gold")
+		wall(t["Wall"], -3.77, 3.77, 2.63, tie, [(-1.88, 1.88, 2.63, 5.35)])
+		lbox(t["Beam"], -2.08, 2.08, 4.78, 5.35, -0.62, 0.36, 0.05)
+		lbox(t["Lower"], -1.26, 1.26, GF, 4.78, -0.3, -0.02)
+		for i in range(5):
+			lbox(t["Lower"], -1.26 + i * 0.504 + 0.02, -1.26 + (i + 1) * 0.504 - 0.02, GF, 4.76, -0.1, 0.06 if i % 2 else 0.02)
+		for v0, v1 in ((1.1, 1.56), (3.63, 4.13)):
+			lbox(t["Board"], -1.2, 1.2, v0, v1, 0.0, 0.16, 0.03)
+			for u in (-0.85, 0.0, 0.85):
+				rivet(t, u, (v0 + v1) / 2, 0.16, 0.11, "Gold")
+		ring(t["Gold"], (-0.74, 0.1, 2.54), 0.28, 0.06)
+		rivet(t, -0.74, 2.86, 0.06, 0.09, "Gold")
+		rivet(t, 0, 6.22, 0.1, 0.13, "Gold")
+		g1_gable(t, True)
+		back.put(body, t)
+
+		def gable_cut(y):
+			# the straw stops over the rafters' outer half, plumb under their feet
+			return max(0.0, rafter_in(max(y, top)) + 0.35)
+
+		# (each tier's face fitted to the sheet's outline on a stud grid, front and side: it swells, then turns in under
+		# the next one, whose fringe stands 0.2 to 0.4 proud of it; the third stands a little further out at the
+		# gables than drawn, over the rafters' tops)
+		roof = body["Roof"]
+		straw_tier(roof, ZC, 5.25, 7.95, (6.45, 4.05), (hz + 1.05, hz + 0.1), 3.5, cut=gable_cut)
+		straw_tier(roof, ZC, 7.55, 9.43, (5.06, 3.14), (hz + 0.51, hz - 0.29), 1.3, cut=gable_cut)
+		straw_tier(roof, ZC, 9.03, 10.81, (3.69, 1.47), (hz + 0.1, hz - 1.33), 1.64)
+		straw_tier(roof, ZC, 10.41, 11.6, (2.45, 1.79), (hz - 0.84, hz - 1.48), 3.5, crown=11.78)
+		# the open truss of the first levels, then the plaster gable that closes it (its window is the game's)
 		t = mk()
-		rafter_pair(t["Beam"], pitch, top - 0.45, ridge, drop, -0.3, 0.5, 0.5, 0.36)
-		lbox(t["Beam"], -0.3, 0.3, top - 0.02, ridge - 0.67, -0.6, 0.0, 0.05)
-		lbox(t["Beam"], -1.95, 1.95, top + rise * 0.5 - 0.23, top + rise * 0.5 + 0.23, -0.55, -0.05, 0.05)
+		g1_gable(t, False)
+		member(t["Beam"], (0, top - 0.3), (0, 9.6), 0.4, -0.06, 0.2, (cut_v(top, 1), cut_v(V9, -1)))
+		member(t["Beam"], (-3.2, 8.0), (3.2, 8.0), 0.3, -0.06, 0.2,
+			(cut_line((RU, top), -1 / RK, -1), cut_line((-RU, top), 1 / RK, -1)))
 		front.put(parts["truss"], t)
-		# the plaster gable that closes it (its window is the game's)
 		t = mk()
-		G.prism(t["Wall"], [(-hw + drop / pitch, top), (hw - drop / pitch, top), (0, ridge - drop)], -T, 0)
-		lbox(t["Beam"], -hw + 0.9, hw - 0.9, top - 0.02, top + 0.42, -0.02, 0.26, 0.05)
-		rafter_pair(t["Beam"], pitch, top, ridge, drop)
-		lbox(t["Beam"], -0.2, 0.2, top + 2.55, ridge - drop - 0.2, -0.02, 0.22, 0.04)
+		g1_gable(t, True)
 		front.put(parts["gable"], t)
-		# the lean-to along the left wall
+		# the lean-to along the right wall (the game's level 3), its head tucked under the first tier's fringe and over
+		# the wall's window (its frame's top is 4.94, half a stud out)
 		ln = parts["lean"]
-		# (shaggier as the main roof; not thicker, or its slab swallows the lean-to's plate)
-		thatch(ln["Roof"], (-hw - 4.25, GF + 3.68), (-hw + 0.05, GF + 5.13), Z0 + 0.6, Z1, 2, 0.5, 0.55)
-		roll(ln["Roof"], (-hw - 4.2, -Z0 - 0.5, GF + 3.4), (-hw - 4.2, -Z1 - 0.1, GF + 3.4), 0.34)
+		thatch(ln["Roof"], (-hw - 4.25, GF + 3.55), (-hw + 0.05, GF + 5.5), Z0 + 0.6, Z1, 2, 0.5, 0.55)
+		roll(ln["Roof"], (-hw - 4.2, -Z0 - 0.5, GF + 3.27), (-hw - 4.2, -Z1 - 0.1, GF + 3.27), 0.34)
 		for z in (Z0 + 1, Z1 - 0.4):
-			mbox(ln["Beam"], -hw - 3.89, -hw - 3.31, GF, GF + 3.3, z - 0.29, z + 0.29, 0.05)
-		mbox(ln["Beam"], -hw - 3.86, -hw - 3.34, GF + 3.25, GF + 3.75, Z0 + 0.7, Z1 - 0.1, 0.05)
+			mbox(ln["Beam"], -hw - 3.89, -hw - 3.31, GF, GF + 3.2, z - 0.29, z + 0.29, 0.05)
+		mbox(ln["Beam"], -hw - 3.86, -hw - 3.34, GF + 3.15, GF + 3.6, Z0 + 0.7, Z1 - 0.1, 0.05)
 	elif era == 2:
 		# A COTTAGE: cream plaster on teal beams, a flat timber arch over the open front, a cross-gabled tile roof
 		aw, spring, R = 3.4, GF + 3.9, 1.9

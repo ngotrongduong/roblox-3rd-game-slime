@@ -38,6 +38,7 @@ local WATER = C(96, 170, 220)
 local GRAPE = C(126, 78, 160)
 local GLAZE = C(190, 232, 226) -- a cold frame's panes
 local GOO = C(96, 232, 70)
+local ROPE = C(196, 164, 110) -- (the hamlet's window's lashings)
 local BLOOMS = { C(255, 120, 150), C(255, 214, 80), C(240, 90, 80) }
 -- the era's planter, from the owner's prop sheet (art/models/village_props/planter)
 local PLANTERS = { "PropPlanterWood", "PropPlanterRiveted", "PropPlanterStone", "PropPlanterCrown", "PropPlanterRoyal" }
@@ -95,7 +96,7 @@ local LOOKS: { Look } = {
 	{ -- 1 hamlet
 		hw = 5.4,
 		depth = 10, -- (the owner, 2026-11-17: the houses lacked depth; as deep as the pier is long once grown)
-		wallH = 6.2,
+		wallH = 6.41, -- (the tie beam's top, measured on the four-side sheet: docs/areas/village-v2/garden-remodel.md)
 		rise = 4.2,
 		-- (measured on the four-side sheet with tools/map/sheet_colours.py, the lit tones: an orange-brown timber,
 		-- warm cream plaster, plank half walls in the timber's colour)
@@ -414,6 +415,39 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 	local function painted(name: string, cf: CFrame, s: number, deep: number?): BasePart?
 		return piece(name, cf, s, s, deep or s, Color3.new(1, 1, 1), M.SmoothPlastic)
 	end
+	-- OUR WINDOWS in place of every old one, his and the parts' (the owner, 2026-11-19: "thay cho toàn bộ những khung
+	-- cửa sổ cũ tôi đưa cho bạn bằng khung bạn dựng đi"; tools/blender/window_framed.py): the era's own at `cf`, `s` times
+	-- its size, its surround and its rope or gold in the era's colours; `kind` (Window_Round, Window_Square) in the era's
+	-- timber where its own reads wrong: a gable, a timber storey
+	local own = ({ "Window_Lashed", "Window_Painted", "Window_Arch", "Window_Riveted", "Window_Palace" })[era]
+	local function ours(cf: CFrame, s: number, kind: string?)
+		if kind then
+			piece(kind, cf, s, s, s, L.beam)
+		elseif piece(own, cf, s, s, s, L.board) then
+			piece(
+				own .. "_Frame",
+				cf,
+				s,
+				s,
+				s,
+				if era == 1 or era == 4 then L.beam elseif era == 5 then L.stone else L.frame
+			)
+			piece(
+				own .. "_Trim",
+				cf,
+				s,
+				s,
+				s,
+				if era == 1 then ROPE else L.gold,
+				if era == 1 then M.SmoothPlastic else nil
+			)
+		end
+	end
+	-- ... on both faces of a wall `T` thick, where the room behind it is seen
+	local function oursBoth(x: number, y: number, z: number, out: Vector3, s: number)
+		ours(b.face(x, y, z, out), s)
+		ours(b.face(x - out.X * T, y, z - out.Z * T, -out), s)
+	end
 	-- a tiled cone roof `r` round at the eave and `up` high, the middle of its foot at `cf`
 	local function coneRoof(cf: CFrame, r: number, up: number, colour: Color3)
 		if piece("ConeRoof_Tiles", cf, r, up / 1.3, r, colour) then
@@ -540,12 +574,20 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 			light(kit, L.glass, 14, 0.6)
 		end
 	end
-	-- a pipe through `points` (in the garden's frame), a fitting at every bend and at its end
-	local function pipe(points: { Vector3 }, r: number, colour: Color3)
+	-- a pipe through `points` (in the garden's frame): a fitting at every bend, a flange where it ends in what it feeds,
+	-- a fitting there too when it ends in another pipe (`tee`) (a pipe joins two things, level runs and plumb drops:
+	-- the owner, 2026-11-19)
+	local function pipe(points: { Vector3 }, r: number, colour: Color3, tee: boolean?)
 		for i = 1, #points - 1 do
 			b.rod("Pipe", r, points[i], points[i + 1], colour)
 			local p = points[i + 1]
-			b.ball("PipeJoint", r * 1.5, b.at(p.X, p.Y, p.Z), L.gold, bigGold)
+			if i < #points - 1 or tee then
+				b.ball("PipeJoint", r * 1.5, b.at(p.X, p.Y, p.Z), L.gold, bigGold)
+			end
+		end
+		if not tee then
+			local p, q = points[#points], points[#points - 1]
+			b.disc("PipeFlange", r * 1.7, 0.25, b.face(p.X, p.Y, p.Z, q - p), L.gold, bigGold)
 		end
 	end
 	-- ARCHES, round the garden's middle line (x 0): point `k` of eight on a half ring `half` wide and `R` high
@@ -1024,6 +1066,8 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 			if f >= 3 then
 				worn("GardenLean1")
 			end
+		elseif era == 2 and f >= 7 then
+			worn("GardenDormer2") -- (7 the cottage's dormer; the town's two are its roof's)
 		elseif era == 3 then
 			-- the town's roof stands on the stone storey, or (15) on the jettied storey that lifts it
 			worn(if f >= 15 then "GardenStorey3" else "GardenRoof3")
@@ -1031,13 +1075,16 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 	end
 	shell(true)
 	-- what is seen through the open front, against the back wall at `zBack` on the floor `y`: shelves of pots over
-	-- a potting bench, the tools on their board, seed sacks, a warm light at `lightY`
-	local function interior(half: number, zBack: number, y: number, lightY: number)
+	-- a potting bench, the tools on their board, seed sacks, a warm light at `lightY`; all of it beside a back door
+	-- `door` wide each side of the middle
+	local function interior(half: number, zBack: number, y: number, lightY: number, door: number?)
 		local z = zBack - 0.45
+		local d = door or 0
+		local mid, wide = (half + d) / 2, half - d -- (each half's middle and width)
 		for i, h in { 2.4, 3.7 } do
-			b.trim("Shelf", half - 0.6, 0.18, 0.8, b.at(half / 2, y + h, z), PLANK)
+			b.trim("Shelf", wide - 0.6, 0.18, 0.8, b.at(mid, y + h, z), PLANK)
 			for k = 1, 3 do
-				local x = half / 2 + (k - 2) * (half - 1.6) / 3
+				local x = mid + (k - 2) * (wide - 1.6) / 3
 				b.cyl("Pot", 0.3, 0.45, b.at(x, y + h + 0.32, z), POT, nil, false)
 				b.ball(
 					"PotPlant",
@@ -1047,16 +1094,16 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 				)
 			end
 		end
-		b.trim("Bench", half - 0.6, 0.22, 1.3, b.at(half / 2, y + 1.2, z - 0.2), PLANK)
+		b.trim("Bench", wide - 0.6, 0.22, 1.3, b.at(mid, y + 1.2, z - 0.2), PLANK)
 		for _, s in { -1, 1 } do
-			b.trim("BenchLeg", 0.25, 1.1, 1.1, b.at(half / 2 + s * (half / 2 - 0.5), y + 0.55, z - 0.2), BOX)
+			b.trim("BenchLeg", 0.25, 1.1, 1.1, b.at(mid + s * (wide / 2 - 0.5), y + 0.55, z - 0.2), BOX)
 		end
-		b.cyl("Pot", 0.42, 0.6, b.at(half / 2 - 0.6, y + 1.6, z - 0.3), POT, nil, false)
-		b.ball("PotPlant", 0.5, b.at(half / 2 - 0.6, y + 2.2, z - 0.3), LEAF)
-		local bx = -half / 2
-		b.trim("ToolBoard", half - 0.8, 2.6, 0.16, b.at(bx, y + 2.9, zBack - 0.1), PLANK)
+		b.cyl("Pot", 0.42, 0.6, b.at(mid - 0.6, y + 1.6, z - 0.3), POT, nil, false)
+		b.ball("PotPlant", 0.5, b.at(mid - 0.6, y + 2.2, z - 0.3), LEAF)
+		local bx = -mid
+		b.trim("ToolBoard", wide - 0.8, 2.6, 0.16, b.at(bx, y + 2.9, zBack - 0.1), PLANK)
 		for k = -1, 1 do
-			local x = bx + k * (half - 1.8) / 3
+			local x = bx + k * (wide - 1.8) / 3
 			b.rod("ToolHandle", 0.08, Vector3.new(x, y + 2, zBack - 0.3), Vector3.new(x, y + 4, zBack - 0.3), BOX)
 			b.trim("ToolHead", if k == 0 then 0.55 else 0.42, 0.55, 0.1, b.at(x, y + 1.8, zBack - 0.3), IRON)
 		end
@@ -1073,7 +1120,7 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		light(b.ball("HouseLight", 0.32, b.at(0, lightY, zBack - depth / 2), L.glass, M.Neon), L.glass, 18, 0.6)
 	end
 	-- a tiled roof over x -half..half, z z0..z1 from `y`: its ridge across the garden, a gable over the door facing
-	-- the front (`cross` wide, `crossUp` high) with a shuttered window; 6 a flower box under that window
+	-- the front (`cross` wide, `crossUp` high) with our window, round in the town's timber; 6 a flower box under it
 	local function tiledRoof(
 		y: number,
 		half: number,
@@ -1094,29 +1141,21 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		b.gable(b.at(0, y, z0 + len / 2) * turn, len, cross, crossUp, 0.6, L.roof, L.wall, L.board, nil, nil, 1)
 		local face = b.face(0, y, z0, FRONT)
 		b.trim("GableRail", cross, 0.45, 0.25, face * CFrame.new(0, 0.05, -0.1), L.beam)
-		if not painted("Window_Shutters", face * CFrame.new(0, crossUp * 0.42, 0), 0.5, 0.3) then
-			b.window(
-				face * CFrame.new(0, crossUp * 0.42, 0),
-				1.3,
-				1.4,
-				L.frame,
-				L.glass,
-				{ shutters = L.shutters, glow = true }
-			)
-		end
+		-- (round, in the gable's point: its sill over the flower box)
+		ours(face * CFrame.new(0, crossUp * 0.6, 0), crossUp * 0.13, "Window_Round")
 		if f >= 6 then
 			flowerBox(face * CFrame.new(0, 0.5, 0), 2.6, true)
 		end
 	end
-	-- 7 a dormer with a lit window on the front slope of a roof that starts at `y` over the wall at z `z0` (the
-	-- owner's Meshy dormer)
+	-- 7 a dormer with our window on the front slope of a roof that starts at `y` over the wall at z `z0`: its body is
+	-- the era's Blender piece (tools/blender/landmark_bodies.py `g_dormer`, worn with the body), parts without one
 	local function dormer(x: number, y: number, z0: number, pitch: number)
 		-- its face stands half a stud up the slope, its back ends where the slope reaches its own roof: a steep roof
 		-- makes a short dormer, and none of it is buried
 		local zf, yb = z0 + 0.5, y + pitch * 0.5 - 0.15
 		local zk = z0 + (yb + 2 - y) / pitch
-		local lit = painted("Dormer_RedRoof", b.face(x, yb + 1.25, zk, FRONT), 0.5, (zk - zf) / 5.619)
-		if not lit then
+		ours(b.face(x, yb + 1, zf, FRONT), 0.45, if era == 3 then "Window_Square" else nil)
+		if not bodied then
 			shell(false) -- (its little roof is its own)
 			b.box("Dormer", 2.2, 1.6, zk - zf, b.at(x, yb + 0.8, (zf + zk) / 2), L.wall)
 			b.gable(
@@ -1132,15 +1171,13 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 				nil,
 				1
 			)
-			b.window(b.face(x, yb + 0.9, zf, FRONT), 1.2, 1.2, L.frame, L.glass, { glow = true })
 			shell(true)
-		else
-			light(lit, L.glass, 10, 0.5)
 		end
 	end
 
 	if era == 1 then
-		-- A POTTING SHED: plank and plaster walls framed in timber, thatch, its whole front open between two posts
+		-- A POTTING SHED: plank and plaster walls framed in timber, four tiers of thatch, its front open over a plank
+		-- half wall with a walk-in gap (measured on the four-side sheet: docs/areas/village-v2/garden-remodel.md)
 		local sill = FLOOR + 2.4
 		slab("HouseFloor", -hw - 0.4, hw + 0.4, FLOOR, FLOOR + 0.2, HZ - 0.8, zb + 0.2, PLANK)
 		for _, s in { -1, 1 } do
@@ -1152,30 +1189,38 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 				wallH,
 				L.beam
 			)
-			b.box("PostPad", 1.3, 0.5, 1.3, b.at(s * (hw - 0.4), FLOOR + 0.25, HZ + 0.4), L.stone)
+			-- (the front corner: a heavy post on a tall stone pad, the side's corner post beside it; under the model these
+			-- stay inside both)
+			b.box("PostPad", 1.25, 0.97, 1.05, b.at(s * 4.295, FLOOR + 0.485, HZ + 0.225), L.stone)
 			b.box(
 				"Post",
-				0.8,
-				wallH - 0.5,
-				0.8,
-				b.at(s * (hw - 0.4), FLOOR + 0.5 + (wallH - 0.5) / 2, HZ + 0.4),
+				1.63,
+				wallH - 0.97,
+				0.62,
+				b.at(s * 4.585, FLOOR + 0.97 + (wallH - 0.97) / 2, HZ + 0.31),
 				L.beam
 			)
 			b.beam(
 				"Brace",
-				0.4,
-				0.4,
-				Vector3.new(s * (hw - 0.6), top - 2.5, HZ + 0.4),
-				Vector3.new(s * (hw - 2.2), top - 0.75, HZ + 0.4),
+				0.46,
+				0.46,
+				Vector3.new(s * 3.77, FLOOR + 4.44, HZ + 0.2),
+				Vector3.new(s * 2.67, top - 0.75, HZ + 0.2),
 				L.board
 			)
+			-- the plank half wall each side of the walk-in gap
+			slab("FrontWall", s * 1.5, s * 3.77, FLOOR, FLOOR + 2.22, HZ, HZ + T, L.lower)
 		end
-		slab("BackWall", -hw, hw, FLOOR, sill, zb - T, zb, L.lower)
-		slab("BackWall", -hw, hw, sill, top, zb - T, zb, L.wall)
+		-- (as thin as the model's plank door, which it must not cover from inside)
+		slab("BackWall", -hw, hw, FLOOR, sill, zb - 0.3, zb - 0.02, L.lower)
+		slab("BackWall", -hw, hw, sill, top, zb - 0.3, zb - 0.02, L.wall)
 		b.timber(b.face(0, (FLOOR + top) / 2, zb, BACK), hw * 2, wallH, L.beam)
 		-- (under the model it ends inside the posts: a ghost longer than the model's beam would stand out of the thatch)
-		b.box("TieBeam", if bodied then hw * 2 - 0.2 else hw * 2 + 1, 0.7, 0.8, b.at(0, top - 0.35, HZ + 0.4), L.beam)
-		-- the roof: its gable faces the front, open as a truss until 2 closes it
+		b.box("TieBeam", if bodied then 7.54 else hw * 2 + 1, 0.75, 0.7, b.at(0, top - 0.375, HZ + 0.25), L.beam)
+		-- our window in the back gable, square in the gable's timber (the front's comes with its plaster at 2)
+		ours(b.face(0, FLOOR + 7.52, zb, BACK), 0.55, "Window_Square")
+		-- the roof: its gable faces the front, open as a truss until 2 closes it (under the model only its gable walls
+		-- stay, as ghosts: low enough to keep under the straw and the rafters)
 		local open = f < 2
 		local over = 1
 		local pitch = rise / hw
@@ -1183,7 +1228,7 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 			b.at(0, top, zc) * turn,
 			depth,
 			hw * 2,
-			rise,
+			if bodied then 2.6 else rise,
 			over,
 			L.roof,
 			L.wall,
@@ -1234,14 +1279,14 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 					L.board
 				)
 			end
-			b.box("KingPost", 0.5, rise - 0.7, 0.5, b.at(0, top + (rise - 0.7) / 2, HZ + 0.3), L.beam)
-			b.box("Collar", if bodied then hw - 1.6 else hw, 0.4, 0.4, b.at(0, top + rise * 0.5, HZ + 0.3), L.beam)
-		else
-			-- 2 the gable closed with cream plaster and a shuttered window, big lanterns on the two front posts
-			local face = b.face(0, top + 1.5, HZ, FRONT)
-			if not painted("Window_Shutters", face, 0.55, 0.3) then
-				b.window(face, 1.5, 1.5, L.frame, L.glass, { shutters = L.shutters, glow = true })
+			-- (the model's own truss has them, which no ghost of these sizes would stay inside)
+			if not bodied then
+				b.box("KingPost", 0.5, rise - 0.7, 0.5, b.at(0, top + (rise - 0.7) / 2, HZ + 0.3), L.beam)
+				b.box("Collar", hw, 0.4, 0.4, b.at(0, top + rise * 0.5, HZ + 0.3), L.beam)
 			end
+		else
+			-- 2 the gable closed with cream plaster and our window, lanterns on the two front posts
+			ours(b.face(0, FLOOR + 7.52, HZ, FRONT), 0.55, "Window_Square")
 			b.trim(
 				"GableRail",
 				hw * 2 - 0.4,
@@ -1251,7 +1296,7 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 				L.beam
 			)
 			for _, s in { -1, 1 } do
-				lamp(b.face(s * (hw - 0.4), FLOOR + 3.9, HZ, FRONT), 1, true)
+				lamp(b.face(s * 4.3, FLOOR + 3.9, HZ - 0.15, FRONT), 1, true)
 			end
 		end
 		if f >= 3 then
@@ -1264,7 +1309,7 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 				"LeanRoof",
 				lz1 - lz0 + 0.8,
 				0.5,
-				Vector3.new(x1 + 0.1, FLOOR + 4.9, lzc),
+				Vector3.new(x1 + 0.1, FLOOR + 5.4, lzc),
 				Vector3.new(x2 - 0.6, FLOOR + 3.5, lzc),
 				L.roof
 			).CastShadow =
@@ -1291,7 +1336,10 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 				b.trim("Herbs", 0.35, 0.8, 0.35, b.at(x2 + 0.1, FLOOR + 2.85, z), if k == 1 then VINE else LEAF)
 			end
 		end
-		interior(hw - T, zb - T, FLOOR + 0.2, top + 0.4)
+		-- our window in the middle of each side wall (the lean-to's roof starts over the right one)
+		oursBoth(hw, FLOOR + 3.74, zc, LEFT, 0.8)
+		oursBoth(-hw, FLOOR + 3.74, zc, RIGHT, 0.8)
+		interior(hw - T, zb - T, FLOOR + 0.2, top + 0.4, 1.5) -- (the back's plank door)
 	elseif era == 2 then
 		-- A COTTAGE: cream plaster on teal beams under red tiles, one wide arch in its front
 		local aw, spring, R = 3.4, FLOOR + 3.9, 1.9
@@ -1318,14 +1366,11 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		b.trim("FrameRail", hw * 2, 0.5, 0.25, b.face(0, top - 0.25, HZ, FRONT) * CFrame.new(0, 0, -0.1), L.beam)
 		slab("BackWall", -hw, hw, FLOOR, top, zb - T, zb, L.wall)
 		b.timber(b.face(0, (FLOOR + top) / 2, zb, BACK), hw * 2, wallH, L.beam)
-		b.window(
-			b.face(hw, FLOOR + 3.6, zc + 1.75, LEFT),
-			1.5,
-			2,
-			L.frame,
-			L.glass,
-			{ shutters = L.shutters, glow = true }
-		)
+		-- our windows: one in the left wall, two in the back (the Blender body's own frames are gone)
+		oursBoth(hw, FLOOR + 3.6, zc + 1.75, LEFT, 0.6)
+		for _, s in { -1, 1 } do
+			oursBoth(s * 4.1, FLOOR + 3.7, zb, BACK, 0.6)
+		end
 		tiledRoof(top, hw, HZ, zb, rise, 5.6, 3.3)
 		if f >= 7 then
 			dormer(4.5, top, HZ, rise / (depth / 2))
@@ -1371,10 +1416,7 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 			slab("SideWall", s * (hw - T), s * hw, FLOOR, top, HZ + T, zb, L.lower)
 			b.trim("Quoin", 1, wallH, 0.3, front * CFrame.new(-s * (hw - 0.5), FLOOR + wallH / 2, 0), L.frame)
 			b.trim("Plinth", hw - aw, 0.8, 0.3, front * CFrame.new(-s * (hw + aw) / 2, FLOOR + 0.4, -0.05), L.stone)
-			local window = b.face(s * (aw + hw) / 2 + s * 0.15, FLOOR + 3.5, HZ, FRONT)
-			if not painted("Window_Arched", window, 0.72, 0.25) then
-				b.window(window, 2, 2.4, L.frame, L.glass, { arch = true, glow = true })
-			end
+			oursBoth(s * (aw + hw) / 2 + s * 0.15, FLOOR + 3.5, HZ, FRONT, 0.76)
 			lamp(b.face(s * (aw + 0.5), FLOOR + 4.5, HZ, FRONT), 0.75, true)
 		end
 		archWall("FrontWall", aw, spring, R, top, zf, T, L.lower)
@@ -1382,7 +1424,11 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		b.trim("Keystone", 0.8, 1, 0.5, front * CFrame.new(0, spring + R + 0.2, -0.1), L.frame)
 		b.trim("Cornice", hw * 2 + 0.6, 0.45, 0.5, front * CFrame.new(0, top - 0.22, -0.1), L.frame)
 		slab("BackWall", -hw, hw, FLOOR, top, zb - T, zb, L.lower)
-		b.window(b.face(hw, FLOOR + 3.6, zc, LEFT), 1.8, 2.4, L.frame, L.glass, { arch = true, glow = true })
+		-- our windows: one in the left wall, two in the back (the Blender body's own frames are gone)
+		oursBoth(hw, FLOOR + 3.6, zc, LEFT, 0.8)
+		for _, s in { -1, 1 } do
+			oursBoth(s * 4.3, FLOOR + 3.8, zb, BACK, 0.85)
+		end
 		-- the cold frame is a stone side bay now, under a tiled lean-to roof
 		local x1, x2 = -hw, -hw - 3.4
 		local bz0, bz1 = HZ + 1.6, zb - 0.8
@@ -1399,14 +1445,7 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 			L.roof
 		).CastShadow =
 			true
-		b.window(
-			b.face((x1 + x2) / 2, FLOOR + 2.3, bz0, FRONT),
-			1.4,
-			1.8,
-			L.frame,
-			L.glass,
-			{ arch = true, glow = true }
-		)
+		ours(b.face((x1 + x2) / 2, FLOOR + 2.3, bz0, FRONT), 0.6)
 		if f >= 13 then
 			-- 13 ivy climbs the orangery's two front corners and over its arch (the owner's Meshy ivy up the
 			-- corners; leaves and white blooms along the arch)
@@ -1454,17 +1493,11 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 					sh - 0.5,
 					L.beam
 				)
-				b.window(
-					b.face(s * 4.7, top + 0.5 + (sh - 0.5) / 2, z0, FRONT),
-					1.4,
-					1.7,
-					L.frame,
-					L.glass,
-					{ shutters = L.shutters, glow = true }
-				)
+				-- (our windows in square timber frames: a timber storey)
+				ours(b.face(s * 4.7, top + 0.5 + (sh - 0.5) / 2, z0, FRONT), 0.56, "Window_Square")
 			end
 			b.timber(b.face(0, top + 0.5 + (sh - 0.5) / 2, z0, FRONT), half * 2, sh - 0.5, L.beam)
-			b.window(b.face(0, top + 0.5 + (sh - 0.5) / 2, z0, FRONT), 2, 1.8, L.frame, L.glass, { glow = true })
+			ours(b.face(0, top + 0.5 + (sh - 0.5) / 2, z0, FRONT), 0.62, "Window_Square")
 		end
 		local up = if f >= 15 then 5 else rise
 		tiledRoof(roofY, half, z0, z1, up, 6, 3.6)
@@ -1598,18 +1631,16 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 			M.Metal
 		)
 		if f >= 18 then
-			-- 18 copper pipes from the tower over the aisle and up the vault to the roof's lantern
-			local up = 0.45
-			local points = { Vector3.new(TX - 2.7, FLOOR + 6.4, TZ), Vector3.new(ax + 0.6, FLOOR + 6.4, TZ) }
-			table.insert(points, Vector3.new(ax + 0.6, eave + up + 0.1, TZ))
-			table.insert(points, Vector3.new(hw + 0.3, FLOOR + 6.8 + up, TZ))
-			for k = 1, 3 do
-				local x, y = arc(hw + up, spring, R + up, k)
-				table.insert(points, Vector3.new(x, y, TZ))
-			end
-			table.insert(points, Vector3.new(r2 + 0.5, s2 + 0.5, TZ))
-			pipe(points, 0.3, L.accent)
-			painted("PipeValve_Copper", b.face(TX - 2.6, FLOOR + 4.2, TZ + 1.2, RIGHT), 0.55)
+			-- 18 a copper pipe from the tower to the greenhouse: out of the tower's foot through a valve, level over to
+			-- the aisle, down plumb and into its brick plinth (a pipe joins two things: the owner, 2026-11-19)
+			local pz = TZ + 1.2
+			pipe({
+				Vector3.new(TX - 2.6, FLOOR + 4.2, pz),
+				Vector3.new(ax + 0.6, FLOOR + 4.2, pz),
+				Vector3.new(ax + 0.6, FLOOR + 0.8, pz),
+				Vector3.new(ax, FLOOR + 0.8, pz),
+			}, 0.3, L.accent)
+			painted("PipeValve_Copper", b.face(TX - 2.6, FLOOR + 4.2, pz, RIGHT), 0.55)
 		end
 		interior(hw - 0.4, zb - T, FLOOR + 0.2, spring - 1.4)
 		-- (the glass walls and fans less see-through than the game's 0.4: over the dark hall they read navy, the
@@ -1656,10 +1687,10 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 				wface * CFrame.new(-s * (wx - hw - 0.7) / 2, (FLOOR + wh) / 2, 0),
 				L.beam
 			)
-			local window = b.face(s * (hw + wx) / 2 - s * 0.2, FLOOR + 3.4, wz0, FRONT)
-			if not painted("Window_Arched", window, 0.8, 0.25) then
-				b.window(window, 2.2, 2.8, L.frame, L.glass, { arch = true, glow = true })
-			end
+			-- our windows: the wing's front, back and outer side (the Blender body's own frames are gone)
+			ours(b.face(s * (hw + wx) / 2 - s * 0.2, FLOOR + 3.4, wz0, FRONT), 0.85)
+			ours(b.face(s * (hw + wx) / 2, FLOOR + 3.7, wz1, BACK), 0.85)
+			ours(b.face(s * wx, FLOOR + 3.7, (wz0 + wz1) / 2, Vector3.new(s, 0, 0)), 0.85)
 			balustrade(x0 + s * 0.3, wz0, s * wx, wz0, wh + 0.4, L.wall, true, true, true)
 			balustrade(s * wx, wz0, s * wx, wz1, wh + 0.4, L.wall, false, false, true)
 			-- (13, in marble: the owner's Meshy flowering vine up each wing's outer corner)
@@ -1919,7 +1950,8 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		local door = b.face(TX - 2.6, FLOOR + 2.2, TZ, RIGHT)
 		b.trim("TowerDoor", 1.7, 3, 0.25, door * CFrame.new(0, 0, -0.05), L.board)
 		b.disc("TowerDoorHead", 0.85, 0.25, door * CFrame.new(0, 1.5, -0.05), L.board)
-		b.window(b.face(TX, FLOOR + h - 1.2, TZ - 2.6, FRONT), 1, 1, L.frame, L.glass, { glow = true })
+		-- (beside the slime tech's chute, whose spout stands where the window was)
+		ours(b.face(if era == 4 then TX + 1.5 else TX, FLOOR + h - 1.2, TZ - 2.6, FRONT), if era == 4 then 0.5 else 0.4)
 	end
 	-- a round tower in two stages, to `y1` and `y2`, under a cone cap `capUp` high; returns its tip
 	local function roundTower(y1: number, y2: number, capUp: number): number
@@ -1934,9 +1966,11 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		local door = b.face(TX - 3, FLOOR + 2.3, TZ, RIGHT)
 		b.trim("TowerDoor", 1.7, 3, 0.3, door, L.board)
 		b.disc("TowerDoorHead", 0.85, 0.3, door * CFrame.new(0, 1.5, 0), L.board)
-		b.window(b.face(TX, FLOOR + 6, TZ - 3, FRONT), 1.1, 1.5, L.frame, L.glass, { arch = true, glow = true })
-		b.window(b.face(TX, y1 + 4.2, TZ - 2.7, FRONT), 1, 1.4, L.frame, L.glass, { arch = true, glow = true })
-		b.window(b.face(TX - 2.7, y1 + 4.2, TZ, RIGHT), 1, 1.4, L.frame, L.glass, { arch = true, glow = true })
+		-- (our windows a little into the round wall: flat, their sides would stand off its curve)
+		local s = if era == 5 then 0.45 else 0.5
+		ours(b.face(TX, FLOOR + 6, TZ - 2.9, FRONT), s)
+		ours(b.face(TX, y1 + 4.2, TZ - 2.6, FRONT), s)
+		ours(b.face(TX - 2.6, y1 + 4.2, TZ, RIGHT), s)
 		return y2 + 0.45 + capUp
 	end
 	-- 14 a gallery round the tower at `y`, from the wall `inner` out to `outer`: a deck on struts, a rail
@@ -2038,7 +2072,8 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 				M.Metal
 			)
 		end
-		pipe({ Vector3.new(TX + 1.1, FLOOR + 5.9, TZ + 1.1), Vector3.new(TX + 1.1, 16.2, TZ + 1.1) }, 0.25, L.accent)
+		-- (up from the brick foot to the deck under the wheel's head)
+		pipe({ Vector3.new(TX + 1.1, FLOOR + 5.84, TZ + 1.1), Vector3.new(TX + 1.1, 16.27, TZ + 1.1) }, 0.25, L.accent)
 		if f >= 20 then
 			local tank = painted("GooTank_Glass", b.at(TX, FLOOR + 5.85, TZ), 1.1)
 			if tank then
@@ -2052,11 +2087,16 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 					b.cyl("GooTank", 0.8, 2.6, b.at(10.7, FLOOR + 1.3, z), GOO, M.Neon, false)
 				end
 			end
+			-- (the front tank piped along the ground to the right bed's header, into its foot: drawn at the yard's
+			-- size from the grown tank, and kept from the house's growing)
+			local from = #m:GetChildren()
+			local tankX, tankZ = Architecture.grown("Garden", PIVOT_X, PIVOT_Z, 10.7, 20.1 - 0.83)
 			pipe({
-				Vector3.new(10.7, FLOOR + 0.5, 19.2),
-				Vector3.new(10.7, FLOOR + 0.5, 13),
+				Vector3.new(tankX, FLOOR + 0.5, tankZ + 0.3),
+				Vector3.new(tankX, FLOOR + 0.5, 13),
 				Vector3.new(BEDX, FLOOR + 0.5, 13),
-			}, 0.2, L.accent)
+			}, 0.2, L.accent, true)
+			Architecture.keep(m, from, had)
 		end
 		basin(TZ - 2.6, true, 4.3)
 		painted("PipeValve_Copper", b.face(TX - 1.6, FLOOR + 3.2, TZ - 2.6, FRONT), 0.45)
@@ -2112,8 +2152,9 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 					b.ball("Sprinkler", 0.3, b.at(x, FLOOR + 4.3, z), L.gold, M.Metal)
 				end
 			end
+			-- (from the first arch's top, over the others, down into the ground)
 			pipe(
-				{ Vector3.new(x, FLOOR + 4.7, 1.7), Vector3.new(x, FLOOR + 4.7, 13), Vector3.new(x, FLOOR + 0.5, 13) },
+				{ Vector3.new(x, FLOOR + 4.7, 1.7), Vector3.new(x, FLOOR + 4.7, 13), Vector3.new(x, FLOOR + 0.13, 13) },
 				0.2,
 				hoop
 			)
@@ -2128,6 +2169,7 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 			end
 		end
 	end
+	b.finish() -- (our windows opened through the walls behind them)
 end
 
 -- The Garden at its drawn size, then its house grown (Config.Village.HouseScale).

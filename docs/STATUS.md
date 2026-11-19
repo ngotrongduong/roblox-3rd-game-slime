@@ -1,5 +1,24 @@
 # Status
 
+## 2026-11-19 — the Garden's era 1 remodelled from its four-side sheet
+
+- **The owner's order**: a house not yet rebuilt to its sheet is rebuilt first, measured on a grid ("Nếu toà nhà chưa
+  được chỉnh sửa lại theo đúng hình tham chiếu thì đừng có kiểm tra cửa sổ hay gì cả, xây lại cho đúng đi đã"; "sao
+  trước đó đo kỹ lắm mà, còn chia ô các thứ để đo cho chính xác"). Already remodelled: the Granary 1-5, the Kitchen 1-3.
+- **Done, era 1** (`docs/areas/village-v2/garden-remodel.md`, "Era 1"): `garden_set` era 1 rebuilt to the sheet's
+  numbers (stone pads and heavy corner posts, the open front over a plank half wall with knee braces, the sides' rails,
+  plaster and braces, the back's plank door with gold-studded straps, the gables' studs and king post on a square
+  window, four swelling straw tiers to a crown at 11.58); `GardenBody1`, `GardenTruss1`, `GardenGable1`, `GardenLean1`
+  rebuilt and re-uploaded, 6 open. Ours everywhere: `Window_Square` in the gables, `Window_Lashed` in the side walls.
+  The part shell's ghosts all inside the body; a walk-in gap in the half wall; the interior keeps the back door clear.
+  Tools: `tools/map/sheet_grid.py`, `tools/map/sheet_compare.py` (landmark-build 3c item 23, LESSONS).
+- **Also in this change**: our windows and the pipe ends in the Garden's eras 2 to 5 from the window pass before the
+  order (they are remodelled next, so seen again then).
+- **Seen**: the four sides in the Edit preview beside the sheet (`review/garden-era1-sides.jpg`); Play at levels 1, 2,
+  7 and 10 in daylight, walked in to the house's middle; no Garden errors. CHECK OK, TYPES OK. Not seen: a phone.
+- **Next**: the Garden's eras 2 to 5 the same way, then the Kitchen's eras 4 and 5, the Breeding House, the Training
+  Hall and the Dock, each remodelled from its sheet before its windows, pipes and joints.
+
 ## 2026-11-19 — our own windows in place of the owner's five; the Kitchen's era 2 joints
 
 - **The owner's notes**: he liked the arched window Claude built for the Kitchen's stone storey and asked for all his
