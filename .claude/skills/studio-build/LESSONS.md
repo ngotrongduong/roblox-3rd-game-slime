@@ -942,6 +942,9 @@ the frame too thin, proportions off, the silo bare, the thatch rolled, his windo
   The Breeding House's era 1: faces 0.32 / 0.26 / 0.2 / 0.1 out of the wall, studs 0.55 to 0.7 wide, braces 0.34 to
   0.4, against a tie 0.75 tall and rafters 0.8; a rivet on the face of its own timber (the king post's lower). Seen
   in Play from three quarters (`review/breeding-era1-ranks-*-play.jpg`): straight on the steps hide.
+- Adding the ranks to a finished house (the Granary, Kitchen, Garden era 1): keep the posts where they are, take the
+  main as the posts' face / 0.62 and let the horizontals grow outward. Nothing in the outline or the joints moves;
+  the rivet audit stayed ok and no window shut (`review/*-era1-ranks-*-play.jpg`).
 
 ### Whole small buildings from Blender (2026-11-17, the garden's tool stores, tools/blender/granary_pieces.py)
 

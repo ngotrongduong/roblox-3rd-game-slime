@@ -565,6 +565,10 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     the Training Hall's 0.95 / 0.8 / 0.7 / 0.5 deep about n -0.125). A rivet sits on the face of the timber it is in
     (`nail(t, u, v, n)`: a tie's or a rafter's FM, a king post's B1F). Judge it from three quarters in Play, never
     straight on: from the front the steps hide; at an angle each timber shows its side and its shadow on the next.
+    On a house already built (the Granary, Kitchen and Garden's era 1, 2026-11-19): when its corner posts already
+    stand at what will be the post depth, set the main to that face / 0.62 and let the plates, ties and sills grow
+    OUT past the posts (Granary main 0.48, Kitchen 0.56, Garden 0.32): no outline moves, no post needs a new joint,
+    the rivets keep their (u, v) and only move onto their timber's new face. Era 1 of every house but the Dock has them.
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.

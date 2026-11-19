@@ -16,8 +16,13 @@
 - **Tools**: `tools/kit/rows_to_config.py <build output>` sets the sizes and places of a build's rows in
   `ConfigMeshyKit.luau` (reports MISSING, STALE, TWICE); `tools/kit/forget_uploads.py <models>` takes re-cut bodies
   out of `village_ids.json` before an upload.
-- **Next (the owner's order)**: the ranks on the Granary's, the Garden's and the Kitchen's era 1; the Dock's era 1
-  remodelled from its sheet (still no `b.finish()`); then era 2 of all six. The bodies are about 12k triangles (the
+- **Done, the ranks on the Granary's, the Kitchen's and the Garden's era 1**: posts kept, the main timbers grown out
+  to the posts' face / 0.62 (Granary 0.48, Kitchen 0.56 with its free trusses stepped on both faces, Garden 0.32);
+  rivets on their timbers' new faces, the audit ok, no window shut. `GranaryBody1`, `KitchenBody1`, `KitchenTruss1`,
+  `KitchenGable1`, `KitchenLean1`, `KitchenStack1`, `GardenBody1`, `GardenTruss1`, `GardenGable1`, `GardenLean1`
+  re-uploaded; seen in Play from three quarters (`review/*-era1-ranks-*-play.jpg`), no errors. Not seen: a phone.
+- **Next (the owner's order)**: the Dock's era 1 remodelled from its sheet (still no `b.finish()`), with the ranks;
+  then era 2 of all six. The bodies are about 12k triangles (the
   straw 8.5-9.6k of it) against a building's 1,500-4,000: thin the straw for phones in that round.
 
 ## 2026-11-19 — the Garden's era 1 rivets and corners; the rivet audit

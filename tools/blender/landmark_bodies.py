@@ -227,8 +227,13 @@ def granary1():
 	ridge, pitch = wall_h + rise, rise / hw  # (the thatch's top line: 16.2 over the ridge, 9.4 over the walls)
 	plate, tie, foot = (7.15, 7.9), (7.8, 8.7), 1.75  # the eave sides' wall plate, the gables' tie beam, the stone foot
 	dw, spring, crown = 8.0, 5.6, 7.3  # the great door: its width, where its timber arch springs, its inner crown
-	P0, P1 = -0.1, 0.32  # a timber's back and face against the plaster's face
-	TH = 1.1  # the thatch's thickness across the slope
+	P0 = -0.1  # a timber's back against the plaster's face
+	# the timbers' faces by rank (the owner, 2026-11-19: "trông nó quá phẳng"; RANK_FACE, landmark-build item 25): the main
+	# timbers (tie beams, wall plates, sills, arch, rafters) stand proudest and widest, rails next, posts and studs 0.62 of
+	# it (the corner posts' 0.3), braces and struts the deepest and thinnest
+	FM = 0.48
+	FR, FP, FB = (FM * RANK_FACE[k] for k in ("rail", "post", "brace"))
+	TH = 1.1 # the thatch's thickness across the slope
 	slant = math.hypot(1, pitch)
 	raf = ridge - TH * slant - 0.4 * slant  # the rafters' middle line over the ridge: they lie under the straw
 
@@ -244,17 +249,19 @@ def granary1():
 		# the stone foot outside: two courses of blocks standing proud of the plaster
 		courses(t["Stone"], u0, u1, 0, foot, -0.35, 0.3, 2, 1.7)
 
-	def post(t, u, v0, v1, w=0.95):
-		lbox(t["Timber"], u - w / 2, u + w / 2, v0, v1, P0, P1, 0.07)
+	def post(t, u, v0, v1, w=0.75):
+		lbox(t["Timber"], u - w / 2, u + w / 2, v0, v1, P0, FP, 0.07)
 
 	def rail(t, u0, u1, v0, v1):
-		lbox(t["Timber"], u0, u1, v0, v1, P0, P1 - 0.04, 0.07)
+		# a sill on the stone foot: a main timber
+		lbox(t["Timber"], u0, u1, v0, v1, P0, FM, 0.07)
 
-	def rivet(t, u, v, r=0.17, n=P1 - 0.02):
-		# a rivet head on a joint (the owner's rule, 2026-11-19: one at every joint), its foot just in the face at n
+	def rivet(t, u, v, r=0.17, n=FM - 0.02):
+		# a rivet head on a joint (the owner's rule, 2026-11-19: one at every joint), its foot just in the face at n (the
+		# face of the timber that runs on there: a main timber's unless told)
 		G.stud(t["Iron"], (u, n, v), (0, 1, 0), r)
 
-	RAIL = P1 - 0.06  # (a rivet's depth on a sill rail, whose face is P1 - 0.04)
+	RAIL = FM - 0.02  # (a rivet's depth on a sill, a main timber)
 
 	# the core of the foot under the floor
 	mbox(stone, -hw - 0.2, hw + 0.2, 0, BASE - 0.02, -0.2, d + 0.2)
@@ -281,32 +288,32 @@ def granary1():
 		# what the front and the back share over the walls: the tie beam past the corners, the plaster triangle, the
 		# rafters under the straw's verge, queen posts up to them, the louvred vent on the tie beam, the king post
 		fr, pl = t["Timber"], t["Planks"]
-		lbox(fr, -hw - 0.35, hw + 0.35, tie[0], tie[1], P0, P1 + 0.04, 0.08)
+		lbox(fr, -hw - 0.35, hw + 0.35, tie[0], tie[1], P0, FM, 0.08)
 		G.prism(t["Plaster"], [(-hw + 0.2, tie[1]), (hw - 0.2, tie[1]), (0, raf + 0.3)], -T, 0)
 		for s in (-1, 1):
-			G.bar(fr, (s * (hw + 0.2), 0.08, raf_y(hw + 0.2)), (0, 0.08, raf), 0.5, 0.75)
-			post(t, s * 4.6, tie[1], raf_y(4.6), 0.9)
+			G.bar(fr, (s * (hw + 0.2), (FM - 0.28) / 2, raf_y(hw + 0.2)), (0, (FM - 0.28) / 2, raf), 0.5, FM + 0.28)
+			post(t, s * 4.6, tie[1], raf_y(4.6), 0.7)
 			for u in (4.6, 8.1):
 				rivet(t, s * u, (tie[0] + tie[1]) / 2)
 			rivet(t, s * 4.6, raf_y(4.6))  # (the queen post's head, on the rafter)
 		vw, v0, v1 = 4.0, tie[1] + 0.2, 11.3
 		lbox(pl, -vw / 2, vw / 2, v0, v1, -0.05, 0.08)
 		for s in (-1, 1):
-			lbox(fr, s * vw / 2, s * (vw / 2 + 0.6), v0 - 0.1, v1 + 0.1, P0, P1, 0.06)
-		lbox(fr, -vw / 2 - 0.75, vw / 2 + 0.75, v1, v1 + 0.55, P0, P1 + 0.04, 0.06)
-		lbox(fr, -vw / 2 - 0.75, vw / 2 + 0.75, v0 - 0.2, v0 + 0.15, P0, P1 + 0.06, 0.06)
-		lbox(fr, -0.2, 0.2, v0, v1, P0, 0.2, 0.04)  # (its middle stile)
+			lbox(fr, s * vw / 2, s * (vw / 2 + 0.6), v0 - 0.1, v1 + 0.1, P0, FP, 0.06)
+		lbox(fr, -vw / 2 - 0.75, vw / 2 + 0.75, v1, v1 + 0.55, P0, FR, 0.06)
+		lbox(fr, -vw / 2 - 0.75, vw / 2 + 0.75, v0 - 0.2, v0 + 0.15, P0, FR, 0.06)
+		lbox(fr, -0.2, 0.2, v0, v1, P0, FB + 0.04, 0.04)  # (its middle stile: thin, a brace's depth)
 		n = round((v1 - v0) / 0.42)
 		for k in range(n):
 			v = v0 + (k + 0.5) * (v1 - v0) / n
 			sec = ((0.06, v + 0.16), (0.27, v - 0.03), (0.27, v - 0.1), (0.06, v + 0.07))
 			for a, b in ((-vw / 2, -0.2), (0.2, vw / 2)):
 				G.sweep(pl, [[(u, nn, vv) for nn, vv in sec] for u in (a, b)])
-		post(t, 0, v1 + 0.55, raf - 0.1, 0.9)  # the king post to the apex
+		post(t, 0, v1 + 0.55, raf - 0.1, 0.7)  # the king post to the apex
 		for s in (-1, 1):
-			rivet(t, s * (vw / 2 + 0.3), v1 + 0.27, 0.14)
-			rivet(t, s * (vw / 2 + 0.3), v0 - 0.02, 0.14, P1 + 0.04)  # (the stiles' feet on the sill)
-		rivet(t, 0, v1 + 0.27, 0.14)  # (the king post's foot)
+			rivet(t, s * (vw / 2 + 0.3), v1 + 0.27, 0.14, FR - 0.02)  # (the stiles' heads on the head rail)
+			rivet(t, s * (vw / 2 + 0.3), v0 - 0.02, 0.14, FR - 0.02)  # (the stiles' feet on the sill)
+		rivet(t, 0, v1 + 0.27, 0.14, FR - 0.02)  # (the king post's foot)
 		rivet(t, 0, raf - 0.05)  # (its head, where the rafters meet)
 
 	# THE FRONT: the great door between heavy posts under a timber arch; the side bays plastered on the stone foot, a
@@ -322,11 +329,11 @@ def granary1():
 
 	wall(t["Plaster"], -hw, hw, foot, tie[0], [(-dw / 2, dw / 2, 0, tie[0])])
 	G.prism(t["Plaster"], [(-dw / 2, tie[0])] + arcp(ar) + [(dw / 2, tie[0])], -T, 0)
-	G.prism(t["Timber"], arcp(ar) + arcp(ar + 0.6)[::-1], -0.3, 0.36)
-	rivet(t, 0, crown + 0.3, 0.15, 0.34)  # (the arch's crown under the tie beam)
+	G.prism(t["Timber"], arcp(ar) + arcp(ar + 0.6)[::-1], -0.3, FM)  # (the arch: a main timber, the proudest)
+	rivet(t, 0, crown + 0.3, 0.15)  # (the arch's crown under the tie beam)
 	for s in (-1, 1):
-		post(t, s * (dw / 2 + 0.5), 0, tie[0], 1.0)
-		rivet(t, s * (dw / 2 + 0.21), spring + 0.21, 0.15, 0.34)  # (its foot on the post)
+		post(t, s * (dw / 2 + 0.5), 0, tie[0], 1.0)  # (the great door's posts keep their width)
+		rivet(t, s * (dw / 2 + 0.21), spring + 0.21, 0.15)  # (the arch's foot on the post)
 		foot_courses(t, s * (dw / 2 + 1.0), s * (hw + 0.3))
 		rail(t, s * (dw / 2 + 1.0), s * (hw - 0.4), foot, 2.5)
 		for u in (dw / 2 + 1.4, hw - 0.9):
@@ -366,7 +373,7 @@ def granary1():
 		wall(t["Plaster"], -d / 2 + T, d / 2 - T, foot, plate[1] + 1.0)
 		foot_courses(t, -d / 2 + 0.4, d / 2 - 0.4)
 		rail(t, -d / 2 + 0.3, d / 2 - 0.3, foot, 2.5)
-		lbox(t["Timber"], -d / 2 - 0.35, d / 2 + 0.35, plate[0], plate[1], P0, P1 + 0.04, 0.08)
+		lbox(t["Timber"], -d / 2 - 0.35, d / 2 + 0.35, plate[0], plate[1], P0, FM, 0.08)
 		for u in (-3.0, 3.0):
 			post(t, u, 2.5, plate[0])
 			rivet(t, u, 2.12)
@@ -389,10 +396,10 @@ def granary1():
 		rail(t, s * (jamb + 0.45), s * (hw - 0.4), foot, 2.5)
 		post(t, s * jamb, BASE, tie[0], 0.9)
 		rivet(t, s * jamb, (tie[0] + tie[1]) / 2)
-		rivet(t, s * jamb, BASE + door_h + 0.3, 0.15, P1 + 0.02)  # (the door's head over the post)
+		rivet(t, s * jamb, BASE + door_h + 0.3, 0.15, FR - 0.02)  # (the door's head over the post)
 		for u in (jamb + 0.85, hw - 0.9):
 			rivet(t, s * u, 2.12, 0.14, RAIL)
-	lbox(fr, -jamb - 0.45, jamb + 0.45, BASE + door_h, BASE + door_h + 0.6, P0, P1 + 0.04, 0.06)
+	lbox(fr, -jamb - 0.45, jamb + 0.45, BASE + door_h, BASE + door_h + 0.6, P0, FR, 0.06)
 	# (the back door is shut and lies on the wall, which is not cut: the game's own wall stands inside the model's)
 	for k in range(4):
 		lbox(t["Planks"], -door_w / 2 + k * door_w / 4 + 0.012, -door_w / 2 + (k + 1) * door_w / 4 - 0.012, BASE + 0.03,
@@ -411,7 +418,7 @@ def granary1():
 	# the corner posts, a stud and more through, standing on the foot
 	for sx in (-1, 1):
 		for z0, z1 in ((-0.35, 0.6), (d - 0.6, d + 0.35)):
-			mbox(timber, sx * (hw - 0.6), sx * (hw + 0.35), foot, plate[1], z0, z1, 0.07)
+			mbox(timber, sx * (hw - 0.6), sx * (hw + FP), foot, plate[1], z0, z1, 0.07)
 
 	# THE ROOF: six courses of straw a slope, each hanging its fringe over the one below, the verge's ends ragged (no
 	# rolls: the owner, "phần mép của mái rơm không phồng lên như một hình trụ"), a short saddle of straw over the ridge
@@ -462,21 +469,22 @@ def granary1():
 	px = -(hw + lean_out - 0.3)
 	beam_y = lean_hi - slope * (lean_out - 0.3) - 0.8 * math.hypot(1, slope) - 0.3
 	mbox(timber, -hw - 0.35, -hw, lean_hi - 1.45, lean_hi - 0.9, z0 - 0.3, z1 + 0.3, 0.05)
-	mbox(timber, px - 0.3, px + 0.3, beam_y - 0.3, beam_y + 0.3, z0 - 0.3, z1 + 0.3, 0.05)
+	bx = 0.42  # (the beam, a main timber, stands wider and prouder than the posts under it: 0.26 half width)
+	mbox(timber, px - bx, px + bx, beam_y - 0.3, beam_y + 0.3, z0 - 0.3, z1 + 0.3, 0.05)
 	zc = (z0 + z1) / 2
 	for y in (FLOOR + 0.8, FLOOR + 1.6):
 		mbox(timber, px - 0.13, px + 0.13, y - 0.18, y + 0.18, z0 + 0.3, z1 - 0.3, 0.04)
 	for z in (z0 + 0.3, zc, z1 - 0.3):
 		mbox(stone, px - 0.55, px + 0.55, FLOOR - 0.4, FLOOR + 0.3, z - 0.55, z + 0.55, 0.08)
-		mbox(timber, px - 0.35, px + 0.35, FLOOR + 0.3, beam_y - 0.3, z - 0.35, z + 0.35, 0.07)
+		mbox(timber, px - 0.26, px + 0.26, FLOOR + 0.3, beam_y - 0.3, z - 0.26, z + 0.26, 0.07)
 		# rivets on the open side: the beam on the post, the fence's rails through it (the upper one where the braces'
 		# feet meet the post too), each brace's head
-		mrivet(iron, (px - 0.28, beam_y, z), (-1, 0, 0))
+		mrivet(iron, (px - bx + 0.02, beam_y, z), (-1, 0, 0))
 		for y in (FLOOR + 0.8, FLOOR + 1.6):
-			mrivet(iron, (px - 0.33, y, z), (-1, 0, 0), 0.14)
+			mrivet(iron, (px - 0.24, y, z), (-1, 0, 0), 0.14)
 		for dz in ((-1.4, 1.4) if z == zc else (1.4,) if z < zc else (-1.4,)):
-			mbar(timber, (px, beam_y - 1.5, z), (px, beam_y - 0.2, z + dz), 0.3, 0.32)
-			mrivet(iron, (px - 0.28, beam_y - 0.1, z + dz * 0.92), (-1, 0, 0), 0.14)
+			mbar(timber, (px, beam_y - 1.5, z), (px, beam_y - 0.2, z + dz), 0.22, 0.26)
+			mrivet(iron, (px - bx + 0.02, beam_y - 0.1, z + dz * 0.92), (-1, 0, 0), 0.14)
 		mbar(timber, (px - 0.3, beam_y + 0.25, z), (-hw, lean_hi - 1.15, z), 0.35, 0.4)
 
 	return [("GranaryBody1_" + k, out[k], (0, 0, 0), k, 35) for k in SLOTS if out[k].v]
@@ -3294,8 +3302,13 @@ def kitchen1():
 	raf_in = under - 0.5 * slant  # the trusses' inside
 	plate, tie, lintel = (16.5, 17.5), (17.5, 19.3), (14.4, 15.8)
 	sill, rail, bay = 0.9, (5.0, 5.8), 6.0
-	P0, P1 = -0.1, 0.45  # a timber's back and face against the plaster's face
-	ci = hw - 1.85  # the corner posts' inner faces (2.2 square, 0.35 proud of both walls)
+	P0 = -0.1  # a timber's back against the plaster's face
+	# the timbers' faces by rank (the owner, 2026-11-19: "trông nó quá phẳng"; RANK_FACE, landmark-build item 25): the main
+	# timbers (tie beams, plates, sills, rafters) proudest and widest, rails next, posts and studs 0.62 of it (the corner
+	# posts' 0.35 stand as they were), braces and struts deepest and thinnest
+	KM = 0.56
+	KR, KP, KB = (KM * RANK_FACE[k] for k in ("rail", "post", "brace"))
+	ci = hw - 1.85 # the corner posts' inner faces (2.2 square, 0.35 proud of both walls)
 	cx, cz, row = 19.45, 14.0, 35.28 / 18  # the chimney's middle (the module's CX, CZ) and its courses
 
 	def raf_y(x):
@@ -3309,10 +3322,11 @@ def kitchen1():
 	sides = (Face(-math.pi / 2, hw, -zc), Face(math.pi / 2, -hw, -zc))
 	beam = body["Beam"]
 
-	def post(t, u, v0, v1, w=1.3, n0=P0, n1=P1):
+	def post(t, u, v0, v1, w=1.3, n0=P0, n1=KP):
 		lbox(t["Beam"], u - w / 2, u + w / 2, v0, v1, n0, n1, 0.08)
 
-	def timber(t, u0, u1, v0, v1, n0=P0, n1=P1 - 0.05):
+	def timber(t, u0, u1, v0, v1, n0=P0, n1=KM):
+		# a main timber (a tie beam, a plate, a sill) unless given a rail's KR
 		lbox(t["Beam"], u0, u1, v0, v1, n0, n1, 0.08)
 
 	def nail(t, u, v, n):
@@ -3340,7 +3354,7 @@ def kitchen1():
 		# (they used to run on past it, down the corner posts' faces); no rivet at the apex or on the tie's ends (the
 		# Garden's standard)
 		for s in (-1, 1):
-			member(t["Beam"], (-s * 1.0, raf + pitch), (s * (hw + 2), raf_y(hw + 2)), 1.1, -0.175, 0.575,
+			member(t["Beam"], (-s * 1.0, raf + pitch), (s * (hw + 2), raf_y(hw + 2)), 1.1, -0.175, KM,
 				[cut_u(0, s), cut_v(tie[1], 1)])
 
 	def closed(t):
@@ -3352,42 +3366,42 @@ def kitchen1():
 		v1 = raf_y(vw / 2 + 0.75) - 0.75 - 0.6  # (its head keeps under the rafters)
 		lbox(pl, -vw / 2, vw / 2, v0, v1, -0.05, 0.08)
 		for s in (-1, 1):
-			lbox(fr, s * vw / 2, s * (vw / 2 + 0.6), v0 - 0.1, v1 + 0.1, P0, P1, 0.06)
-			member(fr, (s * 3.3, tie[1]), (s * 3.3, raf + 1), 0.9, P0, P1, [under_r(s)])  # (a queen post, up to the rafter)
-			nail(t, s * 3.3, TIE_M, P1 + 0.05)  # (the queen post on the tie: on the tie's middle line under it)
-			nail(t, s * 3.3, raf_y(3.3), 0.575)  # (its head: where its middle line crosses the rafter's)
-		lbox(fr, -vw / 2 - 0.75, vw / 2 + 0.75, v1, v1 + 0.55, P0, P1 + 0.04, 0.06)
-		lbox(fr, -vw / 2 - 0.75, vw / 2 + 0.75, v0 - 0.45, v0, P0, P1 + 0.06, 0.06)
-		lbox(fr, -0.2, 0.2, v0, v1, P0, 0.2, 0.04)  # (its middle stile)
+			lbox(fr, s * vw / 2, s * (vw / 2 + 0.6), v0 - 0.1, v1 + 0.1, P0, KP, 0.06)
+			member(fr, (s * 3.3, tie[1]), (s * 3.3, raf + 1), 0.7, P0, KP, [under_r(s)])  # (a queen post, up to the rafter)
+			nail(t, s * 3.3, TIE_M, KM)  # (the queen post on the tie: on the tie's middle line under it)
+			nail(t, s * 3.3, raf_y(3.3), KM)  # (its head: where its middle line crosses the rafter's)
+		lbox(fr, -vw / 2 - 0.75, vw / 2 + 0.75, v1, v1 + 0.55, P0, KR, 0.06)
+		lbox(fr, -vw / 2 - 0.75, vw / 2 + 0.75, v0 - 0.45, v0, P0, KR, 0.06)
+		lbox(fr, -0.2, 0.2, v0, v1, P0, KB + 0.04, 0.04)  # (its middle stile: thin, a brace's depth)
 		n = round((v1 - v0) / 0.5)
 		for k in range(n):
 			v = v0 + (k + 0.5) * (v1 - v0) / n
 			sec = ((0.06, v + 0.2), (0.3, v - 0.04), (0.3, v - 0.12), (0.06, v + 0.08))
 			for a, b in ((-vw / 2, -0.2), (0.2, vw / 2)):
 				G.sweep(pl, [[(u, nn, vv) for nn, vv in sec] for u in (a, b)])
-		member(fr, (0, v1 + 0.55), (0, raf + 1), 0.9, P0, P1, [under_r(-1), under_r(1)])  # (the king post: no rivet)
+		member(fr, (0, v1 + 0.55), (0, raf + 1), 0.7, P0, KP, [under_r(-1), under_r(1)])  # (the king post: no rivet)
 
 	# THE FRONT: heavy corner posts, two inner posts either side of the walk-in bay, a plank half wall and a rail in
 	# each side bay, the lintel on studs under the tie beam, great braces from the corner posts, knee braces inward. No
 	# rivets under the tie beam (the Garden's standard; they were 50, with nine doubled and iron plates on the sills)
 	t = mk()
-	timber(t, -hw - 0.35, hw + 0.35, tie[0], tie[1], -T - 0.3, P1 + 0.05)
-	timber(t, -ci, ci, lintel[0], lintel[1], -0.7, 0.4)
+	timber(t, -hw - 0.35, hw + 0.35, tie[0], tie[1], -T - 0.3, KM)
+	timber(t, -ci, ci, lintel[0], lintel[1], -0.7, KR)
 	for u in (0, -3.0, 3.0, -6.0, 6.0, -9.2, 9.2):
-		post(t, u, lintel[1], tie[0], 0.6, -0.4, 0.3)
+		post(t, u, lintel[1], tie[0], 0.6, -0.4, KP)
 	for s in (-1, 1):
-		post(t, s * bay, 0, lintel[0], 1.3, -0.85, P1)
+		post(t, s * bay, 0, lintel[0], 1.3, -0.85)
 		# the great brace from the corner post up to the tie beam, lapped over the lintel, and the knee brace from the
 		# inner post to the lintel, both cut on the faces they meet
-		tbrace(t, (s * ci, 11.4), (s * 6.9, tie[0]), 1.0, -0.05, 0.55, [cut_u(s * ci, -s), cut_v(tie[0], -1)], 0.9,
+		tbrace(t, (s * ci, 11.4), (s * 6.9, tie[0]), 0.8, -0.05, KB, [cut_u(s * ci, -s), cut_v(tie[0], -1)], 0.9,
 			heads=False)
-		tbrace(t, (s * (bay - 0.65), 12.0), (s * 3.4, lintel[0]), 0.7, -0.05, 0.45,
+		tbrace(t, (s * (bay - 0.65), 12.0), (s * 3.4, lintel[0]), 0.6, -0.05, KB,
 			[cut_u(s * (bay - 0.65), -s), cut_v(lintel[0], -1)], 0.7, heads=False)
 		u0, u1 = sorted((s * (bay + 0.65), s * ci))
-		timber(t, u0, u1, 0, sill, -0.5, 0.35)
+		timber(t, u0, u1, 0, sill, -0.5)
 		planks(t["Lower"], u0, u1, sill, 4.6, 0.95)
-		timber(t, u0 - 0.05, u1 + 0.05, 4.6, 5.3, -0.7, 0.4)
-		timber(t, u0, u1, 9.8, 10.8, -0.5, 0.3)
+		timber(t, u0 - 0.05, u1 + 0.05, 4.6, 5.3, -0.7, KR)
+		timber(t, u0, u1, 9.8, 10.8, -0.5, KR)
 	rafters(t)
 	front.put(body, t)
 
@@ -3401,18 +3415,18 @@ def kitchen1():
 	e = d / 2
 	for face in sides:
 		t = mk()
-		timber(t, -e - 0.35, e + 0.35, 0, sill, -T, 0.35)
+		timber(t, -e - 0.35, e + 0.35, 0, sill, -T)
 		planks(t["Lower"], -e + 1.85, e - 1.85, sill, rail[0], 0.95)
-		timber(t, -e, e, rail[0], rail[1], -T - 0.05, 0.4)
+		timber(t, -e, e, rail[0], rail[1], -T - 0.05, KR)
 		wall(t["Wall"], -e, e, rail[1], plate[0])
-		timber(t, -e - 0.35, e + 0.35, plate[0], plate[1], -T - 0.1, P1)
-		post(t, 0, sill, plate[0], 1.3, -T - 0.15, P1)
+		timber(t, -e - 0.35, e + 0.35, plate[0], plate[1], -T - 0.1)
+		post(t, 0, sill, plate[0], 1.3, -T - 0.15)
 		for s in (-1, 1):
 			# the braces from the corner post and the middle post up to the plate, cut on the faces they meet (they were
 			# square bars, their ends over the posts and into the plate); no rivets on a side wall (the Garden's)
-			tbrace(t, (s * (e - 1.85), 12.8), (s * (e - 5.0), plate[0]), 0.75, -0.1, 0.4,
+			tbrace(t, (s * (e - 1.85), 12.8), (s * (e - 5.0), plate[0]), 0.6, -0.1, KB,
 				[cut_u(s * (e - 1.85), -s), cut_v(plate[0], -1)], 0.7, heads=False)
-			tbrace(t, (s * 0.65, 12.8), (s * 3.85, plate[0]), 0.75, -0.1, 0.4, [cut_u(s * 0.65, s), cut_v(plate[0], -1)],
+			tbrace(t, (s * 0.65, 12.8), (s * 3.85, plate[0]), 0.6, -0.1, KB, [cut_u(s * 0.65, s), cut_v(plate[0], -1)],
 				0.7, heads=False)
 		face.put(body, t)
 
@@ -3421,18 +3435,18 @@ def kitchen1():
 	t = mk()
 	dw, dh = 3.2, 11.6  # half the door's width, its head
 	jamb = dw + 0.65
-	timber(t, -hw - 0.35, hw + 0.35, 0, sill, -T, 0.35)
+	timber(t, -hw - 0.35, hw + 0.35, 0, sill, -T)
 	wall(t["Wall"], -jamb, jamb, sill, rail[1])
 	wall(t["Wall"], -hw, hw, rail[1], tie[0])
 	for s in (-1, 1):
 		u0, u1 = sorted((s * (jamb + 0.65), s * ci))
 		planks(t["Lower"], u0, u1, sill, rail[0], 0.95)
-		timber(t, u0, u1, rail[0], rail[1], -T - 0.05, 0.4)
-		timber(t, u0, u1, 13.0, 13.7, -0.1, 0.4)
-		post(t, s * jamb, sill, tie[0], 1.3, -T - 0.15, P1)
-		tbrace(t, (s * ci, 15.0), (s * (ci - 2.2), tie[0]), 0.75, -0.1, 0.4, [cut_u(s * ci, -s), cut_v(tie[0], -1)], 0.6,
+		timber(t, u0, u1, rail[0], rail[1], -T - 0.05, KR)
+		timber(t, u0, u1, 13.0, 13.7, -0.1, KR)
+		post(t, s * jamb, sill, tie[0], 1.3, -T - 0.15)
+		tbrace(t, (s * ci, 15.0), (s * (ci - 2.2), tie[0]), 0.6, -0.1, KB, [cut_u(s * ci, -s), cut_v(tie[0], -1)], 0.6,
 			heads=False)  # (no rivets under the tie beam: the Garden's standard)
-	timber(t, -hw - 0.35, hw + 0.35, tie[0], tie[1], -T - 0.3, P1 + 0.05)
+	timber(t, -hw - 0.35, hw + 0.35, tie[0], tie[1], -T - 0.3)
 	dr = t["Lower"]
 	for k in range(6):
 		lbox(dr, -dw + k * dw / 3 + 0.03, -dw + (k + 1) * dw / 3 - 0.03, sill + 0.03, dh, 0.0, 0.16)
@@ -3441,7 +3455,7 @@ def kitchen1():
 		lbox(t["Iron"], dw - 2.4, dw + 0.1, v - 0.18, v + 0.18, 0.34, 0.42, 0.02)
 	G.bar(t["Beam"], (-dw + 0.6, 0.25, sill + 1.8), (dw - 0.6, 0.25, dh - 1.8), 0.22, 0.7)
 	ring(t["Iron"], (-dw + 0.9, 0.4, (sill + dh) / 2), 0.4, 0.08)
-	timber(t, -jamb - 0.65, jamb + 0.65, dh, dh + 0.8, -0.1, 0.5)
+	timber(t, -jamb - 0.65, jamb + 0.65, dh, dh + 0.8, -0.1, KR)
 	rafters(t)
 	closed(t)
 	# (the chimney's own warm fieldstone: in the floor's grey cobble it read dark green through the open front)
@@ -3462,25 +3476,27 @@ def kitchen1():
 	ku = raf_in - 0.45 * math.hypot(1, kr)  # (their underside over the ridge line)
 	wi = hw - T + 0.05  # (the tie's ends in the walls)
 
-	def truss_rivets(x, y, zt):
-		# a rivet on both faces of a truss member 0.9 thick (the king post, the tie, the rafters)
+	def truss_rivets(x, y, zt, o=0.44):
+		# a rivet on both faces of the member it is in, o out of the truss's middle: the tie and the rafters are main
+		# timbers 0.9 thick (0.44), the king post 0.7 (0.34), a strut 0.4
 		for sz in (-1, 1):
-			mrivet(body["Iron"], (x, y, zt + sz * 0.44), (0, 0, sz), 0.215)
+			mrivet(body["Iron"], (x, y, zt + sz * o), (0, 0, sz), 0.215)
 
 	for zt in (z0 + d / 3, z0 + 2 * d / 3):
+		# (a free truss steps on both faces: the tie and the rafters 0.9 thick, the king post 0.7, the struts 0.4)
 		mbox(beam, -wi, wi, plate[0], plate[1], zt - 0.45, zt + 0.45, 0.08)
 		G.prism(beam, [(-0.45, plate[1]), (0.45, plate[1]), (0.45, ku - kr * 0.45), (0, ku), (-0.45, ku - kr * 0.45)],
-			-zt - 0.45, -zt + 0.45)
+			-zt - 0.35, -zt + 0.35)
 		truss_rivets(0, sum(plate) / 2, zt)  # (the king post on the tie)
-		truss_rivets(0, plate[1] + 1.6, zt)  # (both struts' feet on the king post)
+		truss_rivets(0, plate[1] + 1.6, zt, 0.34)  # (both struts' feet on the king post)
 		for s in (-1, 1):
 			f = (s * (hw - 0.7), plate[1] + 0.4)
-			mbar_cut(beam, (f[0] + s * 1.0, f[1] - kr * 1.0, zt), (-s * 0.5, raf_in + kr * 0.5, zt), 0.8, 0.9,
+			mbar_cut(beam, (f[0] + s * 1.0, f[1] - kr * 1.0, zt), (-s * 0.5, raf_in + kr * 0.5, zt), 0.9, 0.9,
 				[((0, plate[1], zt), (0, 1, 0)), ((s * wi, 0, zt), (-s, 0, 0)), ((0, 0, zt), (s, 0, 0))])
 			# the strut: from the king post's side up to the rafter's underside at x 6.5
 			a, b = (s * 0.45, plate[1] + 1.6), (s * 6.5, ku - kr * 6.5 - 0.3)
 			du, dv = b[0] - a[0], b[1] - a[1]
-			mbar_cut(beam, (a[0] - du * 0.2, a[1] - dv * 0.2, zt), (b[0] + du * 0.2, b[1] + dv * 0.2, zt), 0.6, 0.6,
+			mbar_cut(beam, (a[0] - du * 0.2, a[1] - dv * 0.2, zt), (b[0] + du * 0.2, b[1] + dv * 0.2, zt), 0.4, 0.6,
 				[((s * 0.45, 0, zt), (s, 0, 0)), ((0, ku, zt), (-s * kr, -1, 0))])
 			truss_rivets(*cross(a, b, raf_in, kr), zt)  # (its head on the rafter)
 
@@ -3501,16 +3517,20 @@ def kitchen1():
 	# on the tie's middle line, the collar across it, the collar's ends and the struts' heads where their middle lines
 	# cross the rafters', ONE where both struts' feet meet the king post
 	t = mk()
-	member(t["Beam"], (0, tie[1]), (0, raf + 1), 0.9, -0.4, 0.35, [under_r(-1), under_r(1)])
-	nail(t, 0, TIE_M, P1 + 0.05)
-	member(t["Beam"], (-hw, 24.9), (hw, 24.9), 0.8, -0.3, 0.3, [under_r(-1), under_r(1)])
-	nail(t, 0, 24.9, 0.35)  # (the collar across the king post)
-	nail(t, 0, tie[1] + 1.2, 0.35)  # (both struts' feet)
+	# (an open truss steps on both faces round the rafters' middle, n 0.19: the king post +-0.23, the collar +-0.29, the
+	# struts +-0.12, against the rafters' +-0.37)
+	rc = (KM - 0.175) / 2
+	pk, pc, pb = (rc - KP * 0.66, rc + KP * 0.66), (rc - KR * 0.66, rc + KR * 0.66), (rc - KB * 0.66, rc + KB * 0.66)
+	member(t["Beam"], (0, tie[1]), (0, raf + 1), 0.7, *pk, [under_r(-1), under_r(1)])
+	nail(t, 0, TIE_M, KM)
+	member(t["Beam"], (-hw, 24.9), (hw, 24.9), 0.7, *pc, [under_r(-1), under_r(1)])
+	nail(t, 0, 24.9, pc[1])  # (the collar across the king post: on the collar's face)
+	nail(t, 0, tie[1] + 1.2, pk[1])  # (both struts' feet, on the king post)
 	for s in (-1, 1):
-		nail(t, *cross((0, 24.9), (s * hw, 24.9), raf, pitch), 0.575)  # (the collar's end on the rafter)
+		nail(t, *cross((0, 24.9), (s * hw, 24.9), raf, pitch), KM)  # (the collar's end on the rafter)
 		a, b = (s * 0.45, tie[1] + 1.2), (s * 7.3, raf_y(7.3) - r_hv - 0.35)
-		tbrace(t, a, b, 0.8, -0.3, 0.3, [cut_u(s * 0.45, s), under_r(s)], 0.7, heads=False)
-		nail(t, *cross(a, b, raf, pitch), 0.575)  # (the strut's head on the rafter)
+		tbrace(t, a, b, 0.6, *pb, [cut_u(s * 0.45, s), under_r(s)], 0.7, heads=False)
+		nail(t, *cross(a, b, raf, pitch), KM)  # (the strut's head on the rafter)
 	front.put(truss, t)
 	t = mk()
 	closed(t)
@@ -3575,15 +3595,15 @@ def kitchen1():
 		mbar(lb, (-hw - 0.3, lu(-hw - 0.3) - 0.4, z), (-(hw + out_) + 0.6, lu(-(hw + out_) + 0.6) - 0.4, z), 0.6, 0.7)
 	for px in (-17.6, -24.0):
 		ptop = lu(px) - 0.79  # under the rafters
-		mbox(lb, px - 0.45, px + 0.45, ptop - 0.9, ptop, tz0 - 0.3, tz1 + 0.3, 0.06)
+		mbox(lb, px - 0.55, px + 0.55, ptop - 0.9, ptop, tz0 - 0.3, tz1 + 0.3, 0.06)  # (the purlin: a main timber)
 		for pz in (zs[0], zs[-1]):
 			mbox(lean["Stone"], px - 0.9, px + 0.9, 0, 0.5, pz - 0.9, pz + 0.9, 0.08)
-			mbox(lb, px - 0.6, px + 0.6, 0.5, ptop - 0.9, pz - 0.6, pz + 0.6, 0.07)
+			mbox(lb, px - 0.45, px + 0.45, 0.5, ptop - 0.9, pz - 0.45, pz + 0.45, 0.07)  # (a post: 0.75 of the purlin's)
 			foot = ptop - 3.3
 			dz = 1 if pz < (tz0 + tz1) / 2 else -1
-			mbar(lb, (px, foot, pz), (px, ptop - 1.0, pz + dz * 2.3), 0.45, 0.5)
+			mbar(lb, (px, foot, pz), (px, ptop - 1.0, pz + dz * 2.3), 0.34, 0.36)
 			for dx in (-1, 1):
-				mbar(lb, (px, foot, pz), (px + dx * 2.2, lu(px + dx * 2.2) - 0.85, pz), 0.45, 0.5)
+				mbar(lb, (px, foot, pz), (px + dx * 2.2, lu(px + dx * 2.2) - 0.85, pz), 0.34, 0.36)
 
 	def rows(name, dd):
 		return [(f"{name}_{k}", dd[k], (0, 0, 0), k, 35) for k in K_FIELDS if dd[k].v]
@@ -5660,7 +5680,12 @@ def garden_set(era):
 		stone = body["Stone"]
 		pad, tie, hz = GF + 0.97, top - 0.75, (Z1 - Z0) / 2
 		RU, RK, V9 = 3.15, 1.085, 9.25  # the rafters' inner edge on the tie beam, its run a stud up; the straw over 9.25
-		G1F, PIN, POUT, PDEEP = 0.2, 4.3, 5.6, 1.1  # the timbers' face; a corner post's inner and outer x, its depth in
+		# the timbers' faces by rank (the owner, 2026-11-19: "trông nó quá phẳng"; RANK_FACE, landmark-build item 25): G1F
+		# is the posts' (the corner posts stand as they were), the main timbers' (tie beam, plates, sills, rafters) 0.32
+		# are the proudest, then rails, the braces and struts the deepest
+		G1F, PIN, POUT, PDEEP = 0.2, 4.3, 5.6, 1.1  # the posts' face; a corner post's inner and outer x, its depth in
+		FM = G1F / RANK_FACE["post"]
+		FR, FB = FM * RANK_FACE["rail"], FM * RANK_FACE["brace"]
 		SU, PC, TM = hz - PDEEP, (PIN + POUT) / 2, (tie + top) / 2  # the side walls' ends; a post's and the tie's middle
 		SP, SQ = (1.61, top - 0.23), (2.89, 7.3)  # a gable strut's axis, from the tie beam up to a rafter
 		SK = (SQ[1] - SP[1]) / (SQ[0] - SP[0])
@@ -5678,21 +5703,22 @@ def garden_set(era):
 			# tán" with the Granary). Only the gables carry rivets: the walls under the tie beam have none (his marks:
 			# "nhà vườn đang gắn quá nhiều đinh", "những đinh ở vị trí này có thể bỏ đi", every one on the posts, the
 			# half wall and the tie beam's ends)
-			rivet(t, u, v, G1F - 0.01, 0.12, "Iron")
+			rivet(t, u, v, FM - 0.01, 0.12, "Iron")  # (every head stands on a main timber's face: the tie beam or a rafter)
 
 		def g1_brace(t, a, b, w, cuts):
 			# a brace from a to b (u, v: where its middle line meets the timbers it stops on), its ends cut on them
 			du, dv = b[0] - a[0], b[1] - a[1]
-			member(t["Beam"], (a[0] - du * 0.3, a[1] - dv * 0.3), (b[0] + du * 0.3, b[1] + dv * 0.3), w, -0.25, G1F, cuts)
+			member(t["Beam"], (a[0] - du * 0.3, a[1] - dv * 0.3), (b[0] + du * 0.3, b[1] + dv * 0.3), w, -0.25, FB, cuts)
 
 		for s in (-1, 1):
 			for zf, d in ((Z0, 1), (Z1, -1)):
 				# each corner: one post on its stone pad
 				mbox(stone, s * (PIN - 0.15), s * (POUT + 0.15), GF, pad, *zr(zf, d, -G1F - 0.15, PDEEP + 0.15), 0.08)
 				mbox(beam, s * PIN, s * POUT, pad, top, *zr(zf, d, -G1F, PDEEP), 0.06)
-			mbox(beam, s * (hw - 0.6), s * POUT, tie, top, Z0 + PDEEP, Z1 - PDEEP)  # (the side's plate, under the straw)
+			# (the side's plate, under the straw: a main timber, proud of the corner posts' face)
+			mbox(beam, s * (hw - 0.6), s * (POUT + FM - G1F), tie, top, Z0 + PDEEP, Z1 - PDEEP)
 		for zf, d in ((Z0, 1), (Z1, -1)):
-			mbox(beam, -PIN, PIN, tie, top, *zr(zf, d, -G1F, 0.55), 0.06)  # (the tie beam, between the posts)
+			mbox(beam, -PIN, PIN, tie, top, *zr(zf, d, -FM, 0.55), 0.06)  # (the tie beam, between the posts)
 
 		def g1_gable(t, closed):
 			# a gable on the tie beam: rafters seated on it, studs beside the window and struts in the corners cut to
@@ -5704,27 +5730,31 @@ def garden_set(era):
 				u9 = rafter_in(V9) + 0.3
 				G.prism(t["Wall"], [(-RU - 0.3, top), (RU + 0.3, top), (u9, V9), (-u9, V9)], -T, 0)
 				# (the window is the game's Window_Square, 6.9 to 8.54 with its own sill; the king post stands on its head)
-				member(bm, (0, 8.2), (0, 9.6), 0.4, -0.06, G1F, (cut_v(8.54, 1), cut_v(V9, -1)))
-			rm = RU + 0.3  # (a rafter's middle line at the tie beam's top; it runs in RK a stud up)
+				member(bm, (0, 8.2), (0, 9.6), 0.3, -0.06, G1F, (cut_v(8.54, 1), cut_v(V9, -1)))
+			# (a closed gable's timbers stand on its plaster, backs in it; an open truss stands free, so its members step on
+			# both faces round the rafters' middle: the rafters -0.12 to FM, the posts and the braces centred on it)
+			cn = (FM - 0.12) / 2
+			a0, a1, a2 = (-0.1, -0.06, -0.06) if closed else (-0.12, 2 * cn - G1F, 2 * cn - FB)
+			rm = RU + 0.3 # (a rafter's middle line at the tie beam's top; it runs in RK a stud up)
 			hu = (top + rm / RK - SP[1] + SK * SP[0]) / (SK + 1 / RK)  # (the strut's middle line on the rafter's)
 			for s in (-1, 1):
 				inner = cut_line((s * RU, top), -s / RK, -1)
-				member(bm, (s * (RU + 0.3 + 0.4 * RK), top - 0.4), (s * (rafter_in(9.6) + 0.3), 9.6), 0.4, -0.1, G1F,
+				member(bm, (s * (RU + 0.3 + 0.4 * RK), top - 0.4), (s * (rafter_in(9.6) + 0.3), 9.6), 0.4, a0, FM,
 					(cut_v(top, 1), cut_v(V9, -1)))
-				member(bm, (s * 1.165, top - 0.3), (s * 1.165, 9.0), 0.41, -0.06, G1F, (cut_v(top, 1), inner))
-				member(bm, (s * SP[0], SP[1]), (s * SQ[0], SQ[1]), 0.3, -0.06, G1F, (cut_v(top, 1), inner))
+				member(bm, (s * 1.165, top - 0.3), (s * 1.165, 9.0), 0.3, a1, G1F, (cut_v(top, 1), inner))
+				member(bm, (s * SP[0], SP[1]), (s * SQ[0], SQ[1]), 0.22, a2, FB, (cut_v(top, 1), inner))
 				for u, v in ((1.165, TM), (1.165, top + (rm - 1.165) / RK), (hu, top + (rm - hu) / RK)):
 					g1_nail(t, s * u, v)
 
 		# the front: knee braces into the posts and the beam, a plank half wall each side of the walk-in gap
 		t = mk()
 		for s in (-1, 1):
-			g1_brace(t, (s * PIN, 4.64), (s * (PIN - 1.1), tie), 0.46, (cut_u(s * PIN, -s), cut_v(tie, -1)))
+			g1_brace(t, (s * PIN, 4.64), (s * (PIN - 1.1), tie), 0.3, (cut_u(s * PIN, -s), cut_v(tie, -1)))
 			u0, u1 = sorted((s * 1.85, s * (PIN - 0.15)))
-			lbox(t["Beam"], u0, u1, GF, GF + 0.35, -0.62, G1F, 0.04)  # (the sill, to the post's pad)
+			lbox(t["Beam"], u0, u1, GF, GF + 0.35, -0.62, FM, 0.04)  # (the sill, to the post's pad: a main timber)
 			u0, u1 = sorted((s * 1.85, s * PIN))
 			planks(t["Lower"], u0, u1, GF + 0.35, 2.05)
-			lbox(t["Beam"], u0, u1, 2.05, 2.42, -0.62, G1F, 0.05)
+			lbox(t["Beam"], u0, u1, 2.05, 2.42, -0.62, FR, 0.05)
 			# (the sheet's half wall runs on across; the game's door stays open, a post each side of the gap)
 			lbox(t["Beam"], s * 1.5, s * 1.85, GF, 2.6, -0.62, G1F, 0.05)
 		front.put(body, t)
@@ -5732,27 +5762,27 @@ def garden_set(era):
 		# where the rail meets the post
 		for s, F in sides:
 			t = mk()
-			lbox(t["Beam"], -SU + 0.15, SU - 0.15, GF, 0.66, -0.62, G1F, 0.04)  # (the sill, between the posts' pads)
+			lbox(t["Beam"], -SU + 0.15, SU - 0.15, GF, 0.66, -0.62, FM, 0.04)  # (the sill, between the posts' pads)
 			planks(t["Lower"], -SU, SU, 0.66, 2.26)
-			lbox(t["Beam"], -SU, SU, 2.26, 2.61, -0.66, G1F, 0.05)
+			lbox(t["Beam"], -SU, SU, 2.26, 2.61, -0.66, FR, 0.05)
 			wall(t["Wall"], -SU, SU, 2.61, top)
-			lbox(t["Beam"], -SU, SU, 4.98, 5.33, -0.06, G1F, 0.05)
+			lbox(t["Beam"], -SU, SU, 4.98, 5.33, -0.06, FR, 0.05)
 			for d in (1, -1):
 				u = -d * SU
-				g1_brace(t, (u, 2.61), (u + d * 2.2, 4.98), 0.46, (cut_u(u, d), cut_v(2.61, 1), cut_v(4.98, -1)))
+				g1_brace(t, (u, 2.61), (u + d * 2.2, 4.98), 0.3, (cut_u(u, d), cut_v(2.61, 1), cut_v(4.98, -1)))
 			F.put(body, t)
 		# the back: planks and plaster either side of the shut plank door, great braces, the closed gable
 		t = mk()
 		for s in (-1, 1):
 			u0, u1 = sorted((s * 1.88, s * (PIN - 0.15)))
-			lbox(t["Beam"], u0, u1, GF, GF + 0.35, -0.62, G1F, 0.04)
+			lbox(t["Beam"], u0, u1, GF, GF + 0.35, -0.62, FM, 0.04)
 			u0, u1 = sorted((s * 1.88, s * PIN))
 			planks(t["Lower"], u0, u1, GF + 0.35, 2.26)
-			lbox(t["Beam"], u0, u1, 2.26, 2.63, -0.66, G1F, 0.05)
-			g1_brace(t, (s * PIN, 3.41), (s * (PIN - 1.65), tie), 0.42, (cut_u(s * PIN, -s), cut_v(tie, -1)))
+			lbox(t["Beam"], u0, u1, 2.26, 2.63, -0.66, FR, 0.05)
+			g1_brace(t, (s * PIN, 3.41), (s * (PIN - 1.65), tie), 0.3, (cut_u(s * PIN, -s), cut_v(tie, -1)))
 			lbox(t["Beam"], s * 1.26, s * 1.88, GF, 4.78, -0.62, G1F, 0.05)  # (the door's post)
 		wall(t["Wall"], -PIN, PIN, 2.63, tie, [(-1.88, 1.88, 2.63, 5.35)])
-		lbox(t["Beam"], -2.08, 2.08, 4.78, 5.35, -0.62, G1F, 0.05)  # (the door's head, on its posts)
+		lbox(t["Beam"], -2.08, 2.08, 4.78, 5.35, -0.62, FR, 0.05)  # (the door's head, on its posts)
 		lbox(t["Lower"], -1.26, 1.26, GF, 4.78, -0.3, -0.02)
 		for i in range(5):
 			lbox(t["Lower"], -1.26 + i * 0.504 + 0.02, -1.26 + (i + 1) * 0.504 - 0.02, GF, 4.76, -0.1, 0.06 if i % 2 else 0.02)
@@ -5779,7 +5809,8 @@ def garden_set(era):
 		# (the open truss: the king post stands on the tie beam, no collar to crowd the studs' joints)
 		t = mk()
 		g1_gable(t, False)
-		member(t["Beam"], (0, top - 0.3), (0, 9.6), 0.4, -0.06, G1F, (cut_v(top, 1), cut_v(V9, -1)))
+		cn = (FM - 0.12) / 2  # (the free truss's middle, as g1_gable's)
+		member(t["Beam"], (0, top - 0.3), (0, 9.6), 0.3, 2 * cn - G1F, G1F, (cut_v(top, 1), cut_v(V9, -1)))
 		g1_nail(t, 0, TM)  # (the king post in the tie beam)
 		front.put(parts["truss"], t)
 		t = mk()
@@ -5792,8 +5823,9 @@ def garden_set(era):
 		thatch(ln["Roof"], (-hw - 4.25, GF + 3.55), (-hw + 0.05, GF + 5.5), Z0 + 0.6, Z1, 2, 0.5, 0.55)
 		roll(ln["Roof"], (-hw - 4.2, -Z0 - 0.5, GF + 3.27), (-hw - 4.2, -Z1 - 0.1, GF + 3.27), 0.34)
 		for z in (Z0 + 1, Z1 - 0.4):
-			mbox(ln["Beam"], -hw - 3.89, -hw - 3.31, GF, GF + 3.15, z - 0.29, z + 0.29, 0.05)
-		mbox(ln["Beam"], -hw - 3.89, -hw - 3.31, GF + 3.15, GF + 3.6, Z0 + 0.7, Z1 - 0.1, 0.05)
+			mbox(ln["Beam"], -hw - 3.89, -hw - 3.31, GF, GF + 3.15, z - 0.22, z + 0.22, 0.05)  # (posts)
+		# (the plate on them, a main timber: proud of the posts' open face by FM - G1F)
+		mbox(ln["Beam"], -hw - 3.89 - (FM - G1F), -hw - 3.31, GF + 3.15, GF + 3.6, Z0 + 0.7, Z1 - 0.1, 0.05)
 	elif era == 2:
 		# A COTTAGE, measured on garden_views_era2.webp with a pixel grid (0.026 stud a pixel: the front's 500 px are
 		# hw * 2; docs/areas/village-v2/garden-remodel.md, "Era 2"): teal posts on pads and cream plaster, one wide flat
