@@ -353,6 +353,14 @@ was left there (this game has none); read it there if a cave is ever wanted.
   plate-top height (it floats beyond the cut foot); right way: on the rafter, one rise above the plate. Wrong way:
   rivet radius 0.12 to 0.14 (the audit says SIZE): r 0.15 only, and drop every rivet item 24 forbids. Top plan: a
   scratch script that loads the built FBX, one colour a slot, a sun at 15 degrees, ortho from above.
+- Kitchen era 3 (2026-11-20): wrong way: one slab for the wing's slope whose valley cut is a kinked curve (the slab
+  has two sections, it drew a chord: floor and stone showed through as slivers, in the old model too). Right way: split
+  on a course line (`a_v`, `a_from`), a linear cut each, the lower piece against the catslide valley, the upper
+  against the nave's. Wrong way: rafters 0.07 under the slab (`under - 0.6 * slant`); right way `- 0.55 * slant`, flush.
+  Wrong way: rivets in the stone `Cap` slot, r 0.1 to 0.2, with a bolt row (audit: DENSE, SIZE, NOT-IRON, 44 and 63
+  heads); right way: the `Iron` slot, r 0.235 in module units, one a spot by item 24, none on corner posts (30 a
+  face, ok). Wrong way: a roll ending on the valley point; right way: the valley point plus 0.45, tucked into the
+  slope. Top plan camera: x = tx + d sin(t) sin(yaw), y = ty - d sin(t) cos(yaw), else the render is blank.
 - Breeding House era 2 (2026-11-20): wrong way: heights worked out from pixel counts on a four-view sheet whose views
   disagree in scale (the hall's wall 9.4 high in the front, 7.1 in the back): the first body stood 1.4 studs too
   tall and its pitch 0.9, the egg's crown would have sat 4 over the sheet's. Right way: build, lay the sheet over the

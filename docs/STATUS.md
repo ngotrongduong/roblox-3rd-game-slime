@@ -46,8 +46,12 @@
     The owner's three notes on it, done and seen in Play at levels 21 and 30: the plates either side of the front's
     gablet raised to the foot of the eave's tiles; the front's two long banners over the ground floor's windows gone;
     the front's and the right's windows each in the middle of its stretch of wall, the lanterns over them.
-  - Next: the Kitchen's era 3 (already remodelled from its sheet, to the standard as the Granary's), then the Garden,
-    the Breeding House, the Training Hall and the Dock remodelled from `views/<house>_views_era3.webp`.
+  - The Kitchen's era 3 to the standard (`kitchen-remodel.md`, "To the standard"): one tile on every roof, the wing's
+    slope split on a course so both valleys close, rafters flush, ranks, rivets in a new dark `Iron` slot (audit ok on
+    every face); `KitchenBody3` uploaded, seen at levels 21 and 30, walked into, `review/kitchen-era3-std-*.jpg`.
+    32,290 triangles (was 33,734).
+  - Next: the Garden, the Breeding House, the Training Hall and the Dock remodelled from
+    `views/<house>_views_era3.webp`, one at a time.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 

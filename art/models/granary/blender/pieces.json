@@ -1986,12 +1986,12 @@
    "KitchenBody3_Wall": {
     "size_studs_xyz": [
      44.3,
-     17.354,
+     17.425,
      35.0
     ],
     "centre_studs_xyz": [
      -1.85,
-     22.077,
+     22.113,
      12.5
     ],
     "triangles": 380,
@@ -2000,7 +2000,7 @@
      0.0,
      0.0
     ],
-    "signed_volume": 659.504
+    "signed_volume": 661.931
    },
    "KitchenBody3_Lower": {
     "size_studs_xyz": [
@@ -2023,13 +2023,13 @@
    },
    "KitchenBody3_Beam": {
     "size_studs_xyz": [
-     45.775,
-     30.532,
-     36.15
+     46.001,
+     30.603,
+     36.452
     ],
     "centre_studs_xyz": [
-     -1.612,
-     16.266,
+     -1.725,
+     16.301,
      12.5
     ],
     "triangles": 1984,
@@ -2038,7 +2038,7 @@
      0.0,
      0.0
     ],
-    "signed_volume": 305.362
+    "signed_volume": 383.468
    },
    "KitchenBody3_Board": {
     "size_studs_xyz": [
@@ -2061,22 +2061,22 @@
    },
    "KitchenBody3_Roof": {
     "size_studs_xyz": [
-     47.112,
-     21.068,
-     38.621
+     46.996,
+     20.584,
+     38.671
     ],
     "centre_studs_xyz": [
-     -1.844,
-     23.816,
+     -1.85,
+     23.656,
      12.5
     ],
-    "triangles": 6558,
+    "triangles": 6154,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 3571.673
+    "signed_volume": 21871.568
    },
    "KitchenBody3_Frame": {
     "size_studs_xyz": [
@@ -2118,25 +2118,44 @@
    },
    "KitchenBody3_Cap": {
     "size_studs_xyz": [
-     51.936,
-     36.1,
-     36.422
+     29.85,
+     36.2,
+     27.619
     ],
     "centre_studs_xyz": [
-     1.332,
-     19.65,
-     12.5
+     12.375,
+     19.6,
+     16.21
     ],
-    "triangles": 3072,
+    "triangles": 352,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 212.109
+    "signed_volume": 211.54
+   },
+   "KitchenBody3_Iron": {
+    "size_studs_xyz": [
+     45.129,
+     29.458,
+     36.788
+    ],
+    "centre_studs_xyz": [
+     -2.329,
+     16.32,
+     12.5
+    ],
+    "triangles": 1680,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.205
    }
   },
-  "triangles": 33734
+  "triangles": 32290
  },
  "KitchenBody4": {
   "objects": {

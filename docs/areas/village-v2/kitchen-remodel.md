@@ -145,6 +145,29 @@ Beams and diagonals, the owner's second round (2026-11-19, approved as the stand
   from its first vertex; one starting on the curve threw a spike).
 Seen in Play at level 30 in daylight, front, back and both arch joints close (`review/kitchen-era3-beams-play.jpg`).
 
+### To the standard (2026-11-20)
+
+Masses, measurements and windows kept; only the roof, timbers and rivets changed (build: `rebuild_e2.ps1 build KitchenBody3`).
+- One tile: `tile_roof`, `verge_tiles`, `ridge_rolls` on the nave, catslides, wing and dormers; valleys cut, crossed
+  tiles shortened. The wing slope is split on a course line so both valleys close (the old model showed slivers).
+  Rolls sit at the apex + 0.2 and run into the slopes. Roof colour C(198,70,58), SmoothPlastic (module and body agree).
+- Gable rafters flush under the slab (`under - 0.55 * slant`), mitred at the apex with a rivet; everything under
+  them stops on their underside. Timbers by rank (`RANK_FACE`), one post a corner.
+- Rivets: new `Iron` slot (dark, module r 0.235), placed by item 24. Audit: front 30 heads, back 30, right 8 and 8,
+  left 8, every face `ok` (139 sq studs a head on the big faces). Before: DENSE, SIZE and NOT-IRON on every face.
+- Triangles: body 33,734 before, 32,290 after (Roof 6,558 to 6,154; Cap 3,072 to 352; new Iron 1,680). Turret
+  unchanged (1,672).
+- Still differs from the sheet: its roof is lower; the dormers face the sides; windows, lanterns and the emblem are the
+  module's, not in the body render; the turret keeps its brass rivets (audit flags SIZE, NOT-IRON) and its cone.
+- In the game (2026-11-20): `KitchenBody3` uploaded (`window_cut` 24 of 24 open, the windows unchanged so no new
+  openings run); its new `KitchenBody3_Iron` row added by hand (`rows_to_config` said MISSING), no stale row. Seen in
+  Play at levels 21 and 30, front, back, the terrace side and from above: every roof tiled, the valleys closed, the
+  ridges seated, the rivets dark on the timbers. Walked in through the great arch from 45 out to the hall's middle;
+  the side walls stop the player at 19.4 either side from inside and 29.9 from outside. No Kitchen errors in the
+  console. Shots: `review/kitchen-era3-std-l30-front.jpg`, `-l30-back.jpg`, `-l30-side.jpg`, `-l30-top.jpg`,
+  `-l21.jpg`. Not seen: a phone. Until level 28 the front's two windows are the blind recesses of the ladder (the
+  window is that level's step).
+
 ## Our windows in place of his five (the owner, 2026-11-19)
 
 "tôi thích cái khung cửa sổ bạn dựng đấy, rất đẹp. thay cho toàn bộ những khung cửa sổ cũ tôi đưa cho bạn bằng khung

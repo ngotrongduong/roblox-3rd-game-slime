@@ -3310,7 +3310,7 @@ K_PAINT = {
 		Shutters=rgb(58, 60, 68), Chimney=rgb(190, 92, 66), Cap=rgb(232, 222, 200), Gold=rgb(236, 190, 70),
 		Iron=rgb(60, 60, 66)),
 	3: dict(Stone=rgb(176, 160, 152), Wall=rgb(246, 232, 220), Lower=rgb(222, 204, 192), Beam=rgb(150, 84, 40),
-		Board=rgb(128, 70, 32), Roof=rgb(190, 62, 50), Frame=rgb(222, 216, 202), Glass=rgb(255, 222, 140),
+		Board=rgb(128, 70, 32), Roof=rgb(198, 70, 58), Frame=rgb(222, 216, 202), Glass=rgb(255, 222, 140),
 		Shutters=rgb(222, 216, 202), Chimney=rgb(204, 196, 192), Cap=rgb(164, 156, 152), Gold=rgb(236, 190, 70),
 		Iron=rgb(60, 60, 66)),
 	4: dict(Stone=rgb(74, 80, 92), Wall=rgb(120, 232, 204), Lower=rgb(198, 112, 74), Beam=rgb(72, 74, 78),
@@ -3930,7 +3930,7 @@ def ell(half, spring, rise, a, g=0.0):
 	return ((half + g) * math.cos(a), spring + (rise + g) * math.sin(a))
 
 
-def k_dormers(dormer, mk, ridge, pitch, lift):
+def k_dormers(dormer, mk, ridge, pitch, lift, rivet):
 	# THE KITCHEN'S DORMERS, one on each slope (the cottage's feature 9, the town's): a plastered face at |x| 10 over a
 	# sill on the tiles, corner posts, a head rail, its gable with rafters and a king post, plaster cheeks down to the
 	# hall's roof, a tiled roof whose ridge runs in to the valley (the owner's window in each face is the module's).
@@ -3946,7 +3946,11 @@ def k_dormers(dormer, mk, ridge, pitch, lift):
 		return (ridge - y) / pitch
 
 	# the gable's timbers tight (the owner, 2026-11-19): the rafters mitred at the apex and cut plumb at the tiles' edge,
-	# the posts, the collar and the king post cut to the rafters' undersides, a rivet on every joint
+	# flush under the slab (item 28), the posts, the collar and the king post cut to their undersides; by rank (item 25:
+	# the posts at 0.45, the main timbers at 0.45 / 0.62, the collar a rail), the rivets by item 24: the posts' feet on the
+	# sill, their heads on the rafters, the collar's ends on the rafters, the king post's foot on the collar, the apex
+	FM = 0.45 / RANK_FACE["post"]
+	FR = FM * RANK_FACE["rail"]
 	r_hv = 0.35 * dsl  # (the rafters' half depth, upright: 0.7 wide)
 	r_under = d_raf - r_hv  # (their underside over the apex)
 
@@ -3958,19 +3962,19 @@ def k_dormers(dormer, mk, ridge, pitch, lift):
 		wall(t["Wall"], -dhw, dhw, 22.2 + lift, d_line)
 		xt = (d_raf - d_line + 0.6) / dpch
 		G.prism(t["Wall"], [(-xt, d_line - 0.6), (xt, d_line - 0.6), (0, d_raf)], -T, 0)
-		k_timber(t, -dhw - 0.3, dhw + 0.3, 22.9 + lift, 23.55 + lift, -0.1, 0.45)
+		k_timber(t, -dhw - 0.3, dhw + 0.3, 22.9 + lift, 23.55 + lift, -0.1, FM)
 		for sg in (-1, 1):
 			pu = sg * (dhw - 0.35)
 			member(t["Beam"], (pu, 23.55 + lift), (pu, d_raf), 0.7, -0.1, 0.42, [under_d(sg)])
-			member(t["Beam"], (-sg * 1.0, d_raf + dpch), (sg * (dhw + 2), d_raf - dpch * (dhw + 2)), 0.7, -0.05, 0.45,
+			member(t["Beam"], (-sg * 1.0, d_raf + dpch), (sg * (dhw + 2), d_raf - dpch * (dhw + 2)), 0.7, -0.05, FM,
 				[cut_u(0, sg), cut_u(sg * (dhw + 0.55), -sg)])
-			rivet(t, pu, 23.55 + lift + 0.35, 0.42)
-			rivet(t, pu, d_raf - dpch * abs(pu), 0.45)
-			rivet(t, sg * ((r_under - 26.15 - lift) / dpch - 0.35), 26.15 + lift, 0.4)
-		member(t["Beam"], (-dhw, 26.15 + lift), (dhw, 26.15 + lift), 0.5, -0.1, 0.4, [under_d(-1), under_d(1)])
+			rivet(t, pu, (22.9 + 23.55) / 2 + lift)
+			rivet(t, pu, d_raf - dpch * abs(pu))
+			rivet(t, sg * ((r_under - 26.15 - lift) / dpch - 0.35), 26.15 + lift)
+		member(t["Beam"], (-dhw, 26.15 + lift), (dhw, 26.15 + lift), 0.5, -0.1, FR, [under_d(-1), under_d(1)])
 		member(t["Beam"], (0, 26.4 + lift), (0, d_raf), 0.6, -0.1, 0.4, [under_d(-1), under_d(1)])
-		rivet(t, 0, 26.15 + lift, 0.4)
-		rivet(t, 0, d_raf, 0.45)
+		rivet(t, 0, 26.15 + lift, FR - 0.02)
+		rivet(t, 0, d_raf)
 		(Face(-math.pi / 2, dxf, -dzc) if s > 0 else Face(math.pi / 2, -dxf, -dzc)).put(dormer, t)
 		for zf, f, su in ((dz0, Face(0, 0, -dz0), s), (dz1, Face(math.pi, 0, -dz1), -s)):
 			t = mk()
@@ -3986,14 +3990,13 @@ def k_dormers(dormer, mk, ridge, pitch, lift):
 				return ey_ + dpch * abs(p - eave_z)
 
 			if s > 0:
-				tile_slope(dr_, "x", (eave_z, ey_), (dzc, d_ridge), 0.0, dxf + 0.5, 3, d_th, 2.0, 0.24,
-					cut0=lambda p, yd=yd: valley(yd(p)))
+				tile_roof(dr_, "x", (eave_z, ey_), (dzc, d_ridge), 0.0, dxf + 0.5, d_th, cut0=lambda p, yd=yd: valley(yd(p)))
 			else:
-				tile_slope(dr_, "x", (eave_z, ey_), (dzc, d_ridge), -dxf - 0.5, 0.0, 3, d_th, 2.0, 0.24,
-					cut=lambda p, yd=yd: -valley(yd(p)))
-			verge_tiles(dr_, (s * (dxf + 0.3), ey_, eave_z), (s * (dxf + 0.3), d_ridge, dzc), 3, 0.7, 0.6,
-				(0, 0.45 / dsl, -sz * dpch * 0.45 / dsl))
-		ridge_rolls(dr_, (s * (valley(d_ridge) - 0.3), d_ridge + 0.05, dzc), (s * (dxf + 0.6), d_ridge + 0.05, dzc), 0.4, 2.5)
+				tile_roof(dr_, "x", (eave_z, ey_), (dzc, d_ridge), -dxf - 0.5, 0.0, d_th, cut=lambda p, yd=yd: -valley(yd(p)))
+			verge_tiles(dr_, (s * (dxf + 0.3), ey_, eave_z), (s * (dxf + 0.3), d_ridge, dzc),
+				off=(0, 0.45 / dsl, -sz * dpch * 0.45 / dsl))
+		# (the roll runs on until the hall's slope has swallowed it, at the apex + 0.2 as every house's)
+		ridge_rolls(dr_, (s * (valley(d_ridge) - 0.45), d_ridge + 0.2, dzc), (s * (dxf + 0.6), d_ridge + 0.2, dzc))
 
 
 def arch_core(m, uc, half, spring, rise, u0, u1, v0, top, n0=-T, n1=0.0, cuts=8):
@@ -4529,12 +4532,18 @@ def kitchen3():
 	ridge = line + pitch * hw
 	slant = math.hypot(1, pitch)
 	under = ridge - TH * slant  # the slab's underside over the ridge
-	raf = under - 0.6 * slant  # the gables' rafters' middle line over the ridge: under the slab
+	raf = under - 0.55 * slant  # the gables' rafters' middle line over the ridge: flush under the slab (item 28)
 	XL, XR = 20.3, -24.0  # the left room's outer wall; the loggia's arcade and the wing's gable
 	ap, ATH = 0.45, 0.9  # the catslides' pitch and thickness
 	aslant = math.hypot(1, ap)
 	stone, jetty = 13.4, 14.5  # the stone storey's head, the jetty beam's top
-	P1 = 0.45
+	P1 = 0.45  # (the posts' face)
+	# the owner's standard (landmark-build 22 to 28, the Granary's and the Kitchen's era 2 the worked examples,
+	# 2026-11-20): timbers by rank (the posts stand at P1, so the main timbers at P1 / 0.62 and grow OUT past them: no
+	# outline moves), the era's one tile, the gables' rafters flush under the slab, dark iron rivets by item 24
+	FM = P1 / RANK_FACE["post"]
+	FR, FB = FM * RANK_FACE["rail"], FM * RANK_FACE["brace"]
+	RO = 0.2  # (a ridge roll's middle over the slab's apex: seated as every house's; lifted it floated, the owner 2026-11-20)
 	A_HALF, A_SPRING, A_RISE, A_RING = 9.5, 9.0, 4.1, 2.5  # the great arch (the module's BAY)
 	L_ZC, L_HALF, L_SPRING, L_RISE, L_RING = 5.5, 6.9, 8.4, 3.6, 1.3  # the loggia's, its middle at z 5.5
 	D_HALF, D_SPRING, D_RING = 2.7, 6.2, 1.6  # the back door's
@@ -4593,10 +4602,13 @@ def kitchen3():
 		block_rows(t["Lower"], u0, u1, 0, 1.0, -0.05, 0.3, 1, 3.2, gap, blk=pblock)
 		block_rows(t["Lower"], u0, u1, 1.0, stone, -0.05, 0.14, 9, 3.0, gap, blk=pblock)
 
-	def bolts(t, u0, u1, v):
-		k = max(1, rnd((u1 - u0) / 2.4))
-		for i in range(k):
-			G.stud(t["Cap"], (u0 + (i + 0.5) * (u1 - u0) / k, P1 + 0.05, v), (0, 1, 0), 0.2)
+	def rivet(t, u, v, n=None, r=0.235):
+		# a dark iron head (item 24: few, the gable's framing first, one a spot, on the middle line of the timber that runs
+		# on), its foot just in the face of that timber at n (a main timber's unless told); r 0.235 is the Granary era 1's
+		# 0.14 to 0.17 in the game (0.34 over HouseScale 1.45)
+		G.stud(t["Iron"], (u, FM - 0.02 if n is None else n, v), (0, 1, 0), r)
+
+	JM = (stone + jetty) / 2  # (the jetty beam's middle line)
 
 	def impost(t, half, ring, spring):
 		for s in (-1, 1):
@@ -4608,56 +4620,61 @@ def kitchen3():
 	hr = 0.55 * slant  # (the barge rafters' half depth, upright: 1.1 wide)
 	ru = raf - hr  # (their underside over the ridge line)
 	hc = 0.4 * aslant  # (the catslides' rafters': 0.8 wide)
-	cat_top = ya_u(hw) - 0.05  # (their top at the nave's wall line, under the slab)
+	cat_top = ya_u(hw) - 0.02  # (their top at the nave's wall line, flush under the slab)
+	cat_mid = lambda u: cat_top - hc - ap * (abs(u) - hw)  # (a catslide rafter's middle line over u)
 
 	def under_rafters():
 		return [cut_line((0, ru), -pitch, -1), cut_line((0, ru), pitch, -1)]
 
-	def gable_post(t, u, v0, w, n1=0.45):
+	def gable_post(t, u, v0, w, n1=0.45, foot=True):
+		# a stud from the jetty beam to the rafters' underside: its foot's rivet on the beam, its head's on the rafter
+		# (item 24: on the middle line of the timber that runs on); the king post has its own
 		member(t["Beam"], (u, v0), (u, ridge + 2), w, -0.1, n1, under_rafters())
-		rivet(t, u, v0 + 0.4, n1)
-		rivet(t, u, ru - pitch * (abs(u) + w / 2) - 0.4, n1)
+		if u:
+			rivet(t, u, raf - pitch * abs(u))
+		if foot:
+			rivet(t, u, JM)
 
 	def barge(t, s):
 		inner = hw - 0.5  # (the corner post's inner face)
-		member(t["Beam"], (-s * 1.5, raf + pitch * 1.5), (s * (inner + 2), raf - pitch * (inner + 2)), 1.1, -0.175, 0.575,
+		member(t["Beam"], (-s * 1.5, raf + pitch * 1.5), (s * (inner + 2), raf - pitch * (inner + 2)), 1.1, -0.175, FM,
 			[cut_u(0, s), cut_u(s * inner, -s)])
-		rivet(t, s * (inner - 0.5), raf - pitch * (inner - 0.5), 0.575)
+		rivet(t, s * (inner - 0.5), raf - pitch * (inner - 0.5))
 		# the last nave tiles stop short of the wall line: the barge's end grows up to the catslide's underside, run on
 		# inwards, so no plaster shows between it, the corner post and the tiles
 		top_i, cat_i = raf + hr - pitch * inner, ya_u(hw) - 0.02 + ap * (hw - inner)
 		u0 = inner - (cat_i - top_i) / (pitch - ap)
-		plate(t["Beam"], [(s * u0, raf + hr - pitch * u0), (s * inner, top_i), (s * inner, cat_i)], -0.175, 0.575)
+		plate(t["Beam"], [(s * u0, raf + hr - pitch * u0), (s * inner, top_i), (s * inner, cat_i)], -0.175, FM)
 
 	def corner_post(t, s, v0):
 		# where the nave's slope meets the catslide: up to the catslide's underside, its line run on inwards (the nave's
-		# slab ends short of the wall line at the gable, so a post cut to the nave's underside left a notch of plaster)
+		# slab ends short of the wall line at the gable, so a post cut to the nave's underside left a notch of plaster);
+		# one post a corner, no rivet on it (item 24)
 		member(t["Beam"], (s * hw, v0), (s * hw, ridge), 1.0, -0.1, 0.45, [cut_line((s * hw, ya_u(hw) - 0.02), -s * ap, -1)])
-		rivet(t, s * hw, v0 + 0.4, 0.45)
 
 	def cat_rafter(t, s, end, v0):
 		cv = cat_top - hc
-		member(t["Beam"], (s * (hw - 1), cv + ap), (end + s * 3, cv - ap * (abs(end) - hw + 3)), 0.8, -0.1, 0.5,
+		member(t["Beam"], (s * (hw - 1), cv + ap), (end + s * 3, cv - ap * (abs(end) - hw + 3)), 0.8, -0.1, FM,
 			[cut_u(s * (hw + 0.5), s), cut_u(end, -s), cut_v(v0, 1)])
-		rivet(t, s * (hw + 0.95), cv - ap * 0.95, 0.5)
+		rivet(t, s * (hw + 0.95), cv - ap * 0.95)
 		# (its foot's rivet: by its end, or where it still stands deep on the jetty beam when it runs on to a corner post
 		# and thins out along the beam's top: the owner, 2026-11-19, the rafter to meet the beam)
 		uj = hw + (cv - hc - v0) / ap
 		uf = min(abs(end) - 0.6, uj + 0.35)
-		rivet(t, s * uf, max(v0 + 0.36, cv - ap * (uf - hw)), 0.5)
+		rivet(t, s * uf, max(v0 + 0.36, cv - ap * (uf - hw)))
 
 	def cat_post(t, u, v0, w):
+		# a stud under the catslide's rafter: its foot's rivet on the jetty beam, its head's on the rafter
 		s = 1 if u > 0 else -1
 		bot = cat_top - 2 * hc  # (the catslide rafter's underside at the wall line)
 		member(t["Beam"], (u, v0), (u, ridge), w, -0.1, 0.45, [cut_line((s * hw, bot), -s * ap, -1)])
-		rivet(t, u, v0 + 0.35, 0.45)
+		rivet(t, u, JM)
+		rivet(t, u, cat_mid(u))
 
 	def brace(t, a, b, w, cuts):
+		# the thinnest rank, set the deepest; its rivets are on the timbers it meets (item 24), not on it
 		du, dv = b[0] - a[0], b[1] - a[1]
-		member(t["Beam"], (a[0] - du * 0.3, a[1] - dv * 0.3), (b[0] + du * 0.3, b[1] + dv * 0.3), w, -0.09, 0.38, cuts)
-		k = 0.9 / math.hypot(du, dv)
-		for f in (k, 1 - k):
-			rivet(t, a[0] + du * f, a[1] + dv * f, 0.38)
+		member(t["Beam"], (a[0] - du * 0.3, a[1] - dv * 0.3), (b[0] + du * 0.3, b[1] + dv * 0.3), w, -0.09, FB, cuts)
 
 	body, tur = mk(), mk()
 
@@ -4684,32 +4701,33 @@ def kitchen3():
 	# far corners: Roblox fans each face from its first vertex, and a fan from a point on the curve spikes past it
 	for s, end in ((1, XL + 0.3), (-1, XR + 0.7)):
 		curve = [(s * ring_u(jetty - (jetty - stone) * i / 6), jetty - (jetty - stone) * i / 6) for i in range(7)]
-		plate(t["Beam"], [(end, jetty)] + curve + [(end, stone)], -0.1, P1)
-		a, b = sorted((s * ring_u((stone + jetty) / 2), end))
-		bolts(t, a, b, (stone + jetty) / 2)  # (the first one by the arch: a bolt on that joint too)
+		plate(t["Beam"], [(end, jetty)] + curve + [(end, stone)], -0.1, FM)
+		rivet(t, s * (ring_u(JM) + 0.8), JM)  # (a bolt by the arch: on that joint too)
 	G.prism(t["Wall"], [(-hw, jetty), (hw, jetty), (hw, raf_y(hw)), (0, raf), (-hw, raf_y(hw))], -T, 0)
 	oy, orx, ory, ow = OVAL
 	for a0 in (0.0, math.pi):
 		G.sweep(t["Beam"], [[((orx + g) * math.cos(a), nn, oy + (ory + g) * math.sin(a))
-			for g, nn in ((-ow / 2, -0.1), (ow / 2, -0.1), (ow / 2, P1), (-ow / 2, P1))]
+			for g, nn in ((-ow / 2, -0.1), (ow / 2, -0.1), (ow / 2, FM), (-ow / 2, FM))]
 			for a in (a0 + math.pi * j / 16 for j in range(17))])
 	G.prism(t["Board"], [((orx - 0.2) * math.cos(a), oy + (ory - 0.2) * math.sin(a)) for a in
 		(G.TAU * j / 32 for j in range(32))], -0.05, 0.1)
-	gable_post(t, 0, oy + ory + ow / 2 - 0.1, 1.0, 0.4)  # the king post on the oval frame (the frame proud of it)
-	rivet(t, 0, raf, 0.575)
+	k0 = oy + ory + ow / 2 - 0.1
+	gable_post(t, 0, k0, 1.0, 0.4, foot=False)  # the king post on the oval frame (the frame proud of it)
+	rivet(t, 0, k0 + 0.4, 0.4)  # (its foot, on the frame)
+	rivet(t, 0, raf)  # (the apex)
 	for s in (-1, 1):
 		barge(t, s)
 		corner_post(t, s, jetty)
 		gable_post(t, s * 10.2, jetty, 1.0)
 		gable_post(t, s * 12.7, jetty, 0.8)
-		k_timber(t, s * (orx + 0.3), s * 9.7, oy - 0.4, oy + 0.4)
-		rivet(t, s * (orx + 0.8), oy, 0.4)
-		rivet(t, s * 9.25, oy, 0.4)
+		k_timber(t, s * (orx + 0.3), s * 9.7, oy - 0.4, oy + 0.4, -0.1, FR)
+		rivet(t, s * (orx + 0.8), oy, FR - 0.02)  # (the rail's end on the oval; its other end meets the stud's head)
 		# the brace from the post's foot to the oval frame, its top end along the frame's middle line (under the frame)
 		a, b = (s * 9.7, jetty), (s * 5.9, oy - ory * 0.62)
 		ea = math.atan2((b[1] - oy) / ory, abs(b[0]) / orx)
 		e, en = (s * orx * math.cos(ea), oy + ory * math.sin(ea)), (s * math.cos(ea) / orx, math.sin(ea) / ory)
 		brace(t, a, b, 0.8, [cut_v(jetty, 1), cut_u(s * 9.7, -s), (e, en)])
+		rivet(t, e[0], e[1])  # (the brace's head, on the oval's frame)
 	xr_ = hw + (ya_u(hw) - jetty) / ap  # (where the right catslide's slab comes down to the jetty's top)
 	G.prism(t["Wall"], [(hw, jetty), (XL, jetty), (XL, ya_u(XL)), (hw, ya_u(hw))], -T, 0)
 	G.prism(t["Wall"], [(-hw, jetty), (-hw, ya_u(hw)), (-xr_, jetty)], -T, 0)
@@ -4722,8 +4740,6 @@ def kitchen3():
 	# catslide's rafter, as the back's left corner, the beam lapping the corner over it
 	member(t["Beam"], (XR + 0.25, 1.0), (XR + 0.25, ridge), 0.9, -0.1, 0.45, [cut_line((-hw, ya_u(hw) - 0.02), ap, -1)])
 	member(t["Beam"], (XL - 0.45, 1.0), (XL - 0.45, ridge), 0.9, -0.1, 0.45, [cut_line((hw, cat_top - 2 * hc), -ap, -1)])
-	for u in (XR + 0.25, XL - 0.45):
-		rivet(t, u, (stone + jetty) / 2, 0.45)
 	Face(0, 0, -z0).put(body, t)
 
 	# THE LEFT ROOM'S OUTER WALL: stone (behind the tower only its core), two stone rings (the module's windows), the
@@ -4735,7 +4751,7 @@ def kitchen3():
 	lbox(t["Lower"], uz(z0), uz(z1), 0, jetty, -T, 0)
 	for a, b in ((uz(z0), uz(T_Z0)), (uz(T_Z1), uz(z1))):
 		stone_rows(t, a, b)
-		k_timber(t, a - (0.3 if a == uz(z0) else 0.0), b + (0.3 if b == uz(z1) else 0.0), stone, jetty, -0.1, P1)
+		k_timber(t, a - (0.3 if a == uz(z0) else 0.0), b + (0.3 if b == uz(z1) else 0.0), stone, jetty, -0.1, FM)
 	lbox(t["Wall"], uz(z0), uz(z1), jetty, ya_u(XL) + 0.05, -T, 0)
 	for k in range(15):
 		u = uz(z0) + 1.2 + k * (d - 2.4) / 14
@@ -4762,23 +4778,22 @@ def kitchen3():
 	uc, hw_ = ur(w_zc), 0.45 * wsl
 	wv = w_ridge - w_th * wsl - 0.03 - 2 * hw_  # (the verge rafters' underside over the ridge line)
 	w_under = [cut_line((uc, wv), w_pch, -1), cut_line((uc, wv), -w_pch, -1)]
-	member(t["Beam"], (uc - 12, stone + 0.3), (uc + 12, stone + 0.3), 0.6, -0.1, P1, w_under)
+	member(t["Beam"], (uc - 12, stone + 0.3), (uc + 12, stone + 0.3), 0.6, -0.1, FM, w_under)
 	member(t["Beam"], (uc, stone + 0.6), (uc, w_ridge + 2), 0.9, -0.1, 0.45, w_under)
-	rivet(t, uc, stone + 1.0, 0.45)
-	rivet(t, uc, wv - w_pch * 0.45 - 0.4, 0.45)
-	rivet(t, uc, wv + hw_, 0.5)
+	vc = wv + hw_  # (the verge rafters' middle line over the apex)
+	rivet(t, uc, stone + 0.3)  # (the king post's foot, on the tie)
+	rivet(t, uc, vc)  # (the apex)
 	for sg in (-1, 1):
 		u = ur(w_zc + sg * 4.6)
 		member(t["Beam"], (u, stone + 0.6), (u, w_ridge + 2), 0.8, -0.1, 0.45, w_under)
-		rivet(t, u, stone + 0.95, 0.45)
-		rivet(t, u, wv - w_pch * (4.6 + 0.4) - 0.4, 0.45)
+		rivet(t, u, stone + 0.3)  # (the stud's foot, on the tie)
+		rivet(t, u, vc - w_pch * 4.6)  # (its head, on the rafter)
 		brace(t, (u + sg * 0.4, stone + 0.6), (uc - sg * 0.45, yw_u(w_zc) - 2.0), 0.7,
 			[cut_v(stone + 0.6, 1), cut_u(u + sg * 0.4, sg), cut_u(uc - sg * 0.45, -sg)])
 		ue = ur(w_zc + sg * (w_zc - W_Z0 + 0.3))
-		vc = wv + hw_
-		member(t["Beam"], (uc + sg * 1.5, vc + w_pch * 1.5), (ue - sg * 2, vc - w_pch * (abs(ue - uc) + 2)), 0.9, -0.1, 0.5,
+		member(t["Beam"], (uc + sg * 1.5, vc + w_pch * 1.5), (ue - sg * 2, vc - w_pch * (abs(ue - uc) + 2)), 0.9, -0.1, FM,
 			[cut_u(uc, -sg), cut_u(ue, sg), cut_v(stone, 1)])
-		rivet(t, ue + sg * 0.7, max(stone + 0.45, vc - w_pch * (abs(ue - uc) - 0.7)), 0.5)
+		rivet(t, ue + sg * 0.7, max(stone + 0.45, vc - w_pch * (abs(ue - uc) - 0.7)))
 	Face(math.pi / 2, XR, -L_ZC).put(body, t)
 
 	# THE NAVE'S SIDE WALLS: stone to the jetty's foot, plaster up to the catslides; in the loggia (the right one)
@@ -4790,7 +4805,7 @@ def kitchen3():
 	lbox(t["Lower"], un(z1 - T), un(z0 + T), 0, stone, -T, 0)
 	lbox(t["Wall"], un(z1 - T), un(z0 + T), stone, ya_u(hw) + 0.1, -T, 0)
 	stone_rows(t, un(W_Z0), un(z0 + T))
-	k_timber(t, un(W_Z0), un(z0 + T), stone, jetty, -0.1, P1)
+	k_timber(t, un(W_Z0), un(z0 + T), stone, jetty, -0.1, FM)
 	Face(math.pi / 2, -hw, -zc).put(body, t)
 	t = mk()
 	lbox(t["Lower"], uz(z0 + T), uz(z1 - T), 0, stone, -T, 0)
@@ -4801,7 +4816,7 @@ def kitchen3():
 	t = mk()
 	lbox(t["Lower"], XR + T, -hw, 0, stone, -T, 0)
 	stone_rows(t, XR + T, -hw)
-	k_timber(t, -21.0, -hw, stone, jetty, -0.1, P1)
+	k_timber(t, -21.0, -hw, stone, jetty, -0.1, FM)
 	G.prism(t["Wall"], [(-hw, stone), (-hw, ya_u(hw)), (XR + T, ya_u(XR + T)), (XR + T, stone)], -T, 0)
 	Face(0, 0, -W_Z0).put(body, t)
 
@@ -4814,11 +4829,8 @@ def kitchen3():
 	voussoirs(t["Frame"], 0, D_HALF, D_SPRING, D_HALF, 0.0, D_RING, -T - 0.05, 0.35, 9, 0.4)
 	member(t["Beam"], (-XL + 0.45, 1.0), (-XL + 0.45, ridge), 0.9, -0.1, 0.45,
 		[cut_line((-hw, cat_top - 2 * hc), ap, -1)])  # (the left room's corner post, up to the catslide's rafter)
-	rivet(t, -XL + 0.45, (stone + jetty) / 2, 0.45)
 	k_post(t, -XR - 0.45, 1.0, yw_u(z1) - 0.15, 0.9)
-	rivet(t, -XR - 0.45, (stone + jetty) / 2, 0.45)
-	k_timber(t, -XL - 0.3, -XR - 0.9, stone, jetty, -0.1, P1)  # (on to the wing's corner post)
-	bolts(t, -XL, -XR - 0.9, (stone + jetty) / 2)
+	k_timber(t, -XL - 0.3, -XR - 0.9, stone, jetty, -0.1, FM)  # (on to the wing's corner post)
 	bd = t["Board"]  # the door, shut: boards up to the arch, two iron straps with nails, a ring
 	for i in range(6):
 		ua, ub = -D_HALF + i * D_HALF / 3, -D_HALF + (i + 1) * D_HALF / 3
@@ -4826,9 +4838,9 @@ def kitchen3():
 		top_v = D_SPRING + math.sqrt(max(0.0, D_HALF * D_HALF - u_in * u_in))
 		lbox(bd, ua + 0.03, ub - 0.03, 0.24, top_v, -0.5, -0.2 + (0.05 if i % 2 else 0.0))
 	for v in (1.8, 5.0):
-		lbox(t["Cap"], -D_HALF + 0.15, D_HALF - 0.15, v - 0.2, v + 0.2, -0.22, -0.1, 0.03)
-		for u in (-1.8, -0.6, 0.6, 1.8):
-			G.stud(t["Cap"], (u, -0.1, v), (0, 1, 0), 0.1)
+		lbox(t["Cap"], -D_HALF + 0.15, D_HALF - 0.15, v - 0.3, v + 0.3, -0.22, -0.1, 0.03)
+		for u in (-1.6, 0.0, 1.6):
+			rivet(t, u, v, -0.12, 0.22)  # (a strap's nails: the same iron head as the frame's, one size)
 	ring(t["Cap"], (-1.3, -0.05, 3.6), 0.4, 0.08)
 	G.prism(t["Wall"], [(-hw, jetty), (hw, jetty), (hw, raf_y(hw)), (0, raf), (-hw, raf_y(hw))], -T, 0)
 	G.prism(t["Wall"], [(-XL, jetty), (-hw, jetty), (-hw, ya_u(hw)), (-XL, ya_u(XL))], -T, 0)
@@ -4836,19 +4848,21 @@ def kitchen3():
 	gy, gs = 20.0, 1.3  # (the module's gable window: its middle, its size)
 	gw, gh = 1.446 * gs + 0.6, 1.5 * gs
 	sv = gy - gh  # (the sill rail's top)
-	member(t["Beam"], (-hw, sv - 0.4), (hw, sv - 0.4), 0.8, -0.1, 0.4, under_rafters())  # the sill rail, across
-	k_timber(t, -gw - 0.45, gw + 0.45, gy + gh, gy + gh + 0.8)
-	gable_post(t, 0, gy + gh + 0.8, 1.0)
-	rivet(t, 0, raf, 0.575)
+	member(t["Beam"], (-hw, sv - 0.4), (hw, sv - 0.4), 0.8, -0.1, FR, under_rafters())  # the sill rail, across
+	k_timber(t, -gw - 0.45, gw + 0.45, gy + gh, gy + gh + 0.8, -0.1, FR)
+	gable_post(t, 0, gy + gh + 0.8, 1.0, foot=False)
+	rivet(t, 0, gy + gh + 0.4, FR - 0.02)  # (the king post's foot, on the head rail)
+	rivet(t, 0, raf)  # (the apex)
 	for s in (-1, 1):
 		barge(t, s)
 		corner_post(t, s, jetty)
 		k_post(t, s * gw, jetty, gy + gh, 0.9)
-		for v in (jetty + 0.4, sv - 0.4, gy + gh + 0.4):
-			rivet(t, s * gw, v, 0.45)
+		rivet(t, s * gw, JM)  # (the window post's foot, on the beam)
+		rivet(t, s * gw, sv - 0.4, FR - 0.02)  # (the sill rail, over the post)
+		rivet(t, s * gw, gy + gh + 0.4, FR - 0.02)  # (the head rail, over it)
 		gable_post(t, s * 7.5, jetty, 1.0)
 		gable_post(t, s * 11.4, jetty, 0.8)
-		rivet(t, s * 7.5, sv - 0.4, 0.45)  # (at 11.4 the post's own top rivet sits on the crossing: one, not two)
+		rivet(t, s * 7.5, sv - 0.4, FR - 0.02)  # (the sill rail, over the stud)
 		brace(t, (s * (gw + 0.45), jetty), (s * 7.0, sv - 0.8), 0.8,
 			[cut_v(jetty, 1), cut_v(sv - 0.8, -1), cut_u(s * (gw + 0.45), s), cut_u(s * 7.0, -s)])
 		brace(t, (s * 8.0, jetty), (s * 11.0, sv - 0.8), 0.7,
@@ -4860,25 +4874,38 @@ def kitchen3():
 	# THE ROOF: the nave's two slopes from the catslides' heads to the ridge, the catslides (the right one stops at the
 	# wing's valleys, before it and behind it), the wing's cross gable running in to the nave; verge tiles, ridge rolls
 	rf = body["Roof"]
+	# (landmark-build 27, 2026-11-20: every slope is the one TILE through `tile_roof`, `verge_tiles`, `ridge_rolls`; each
+	# slope stops on its valley with the crossed tiles shortened; every roll sits at its slab's apex + RO)
 	for s in (-1, 1):
-		tile_slope(rf, "z", (s * hw, line), (0, ridge), z0 - verge, z1 + verge, 6, TH, 2.9, 0.5)
+		tile_roof(rf, "z", (s * hw, line), (0, ridge), z0 - verge, z1 + verge, TH)
 		for z in (z0 - verge + 0.45, z1 + verge - 0.45):
-			verge_tiles(rf, (s * (hw + 0.15), line, z), (0, ridge, z), 7, 1.1, 2.0, (s * pitch * 0.3 / slant, 0.3 / slant, 0))
-	ridge_rolls(rf, (0, ridge + 0.25, z0 - verge - 0.3), (0, ridge + 0.25, z1 + verge + 0.3), 0.8)
+			verge_tiles(rf, (s * (hw + 0.15), line, z), (0, ridge, z), off=(s * pitch * 0.3 / slant, 0.3 / slant, 0))
+	ridge_rolls(rf, (0, ridge + RO, z0 - verge - 0.3), (0, ridge + RO, z1 + verge + 0.3))
 	exl, exr = XL + 1.0, XR - 1.0
-	tile_slope(rf, "z", (exl, ya(exl)), (hw, line), z0 - verge, z1 + verge, 3, ATH, 2.7, 0.35)
-	tile_slope(rf, "z", (exr, ya(exr)), (-hw, line), z0 - verge, 0.0, 4, ATH, 2.7, 0.35, cut=lambda x: aisle_cut(x, -1))
-	tile_slope(rf, "z", (exr, ya(exr)), (-hw, line), 0.0, z1 + verge, 4, ATH, 2.7, 0.35, cut0=lambda x: aisle_cut(x, 1))
-	for ex, k in ((exl, 3), (exr, 4)):
+	tile_roof(rf, "z", (exl, ya(exl)), (hw, line), z0 - verge, z1 + verge, ATH)
+	tile_roof(rf, "z", (exr, ya(exr)), (-hw, line), z0 - verge, 0.0, ATH, cut=lambda x: aisle_cut(x, -1))
+	tile_roof(rf, "z", (exr, ya(exr)), (-hw, line), 0.0, z1 + verge, ATH, cut0=lambda x: aisle_cut(x, 1))
+	for ex in (exl, exr):
 		s = 1 if ex > 0 else -1
 		for z in (z0 - verge + 0.4, z1 + verge - 0.4):
-			verge_tiles(rf, (ex + s * 0.1, ya(ex), z), (s * hw, line, z), k, 0.9, 1.4, (s * ap * 0.3 / aslant, 0.3 / aslant, 0))
+			verge_tiles(rf, (ex + s * 0.1, ya(ex), z), (s * hw, line, z), off=(s * ap * 0.3 / aslant, 0.3 / aslant, 0))
+	# (the wing's slope meets the right catslide below the line where its top passes the nave's eave line, and the nave's
+	# slope above it: two valleys, each a straight line in plan, but a slab has two sections only, so the slope is split
+	# on a course line at the kink (the Granary's era 3, `a_v`): the lower piece is cut by the catslide, the upper one,
+	# started up the slope with `a_from` so the courses run on, by the nave)
+	w_run = math.hypot(w_zc - (W_Z0 - 1.0), w_ridge - w_eave)
+	w_ch = w_run / max(1, rnd(w_run / (TILE["course"] / TILE["scale"])))  # (a course along the slope)
+	a_k = (line - w_eave) / w_pch * wsl  # (the slope's length to the height of the nave's eave line)
+	a_v = rnd(a_k / w_ch) * w_ch
 	for eave_z, sz in ((W_Z0 - 1.0, 1), (z1 + 1.0, -1)):
-		tile_slope(rf, "x", (eave_z, w_eave), (w_zc, w_ridge), exr, 0.0, 4, w_th, 2.6, 0.3, cut=lambda p: -wing_valley(p))
-		verge_tiles(rf, (exr + 0.1, w_eave, eave_z), (exr + 0.1, w_ridge, w_zc), 4, 0.8, 1.2,
-			(0, 0.4 / wsl, -sz * w_pch * 0.4 / wsl))
-	ridge_rolls(rf, (exr - 0.3, w_ridge + 0.05, w_zc), (-(ridge - w_ridge) + 0.3, w_ridge + 0.05, w_zc), 0.5)
-	k_dormers(body, mk, ridge, pitch, 0.0)
+		top_v = (eave_z + sz * a_v / wsl, w_eave + w_pch * a_v / wsl)
+		tile_roof(rf, "x", (eave_z, w_eave), top_v, exr, 0.0, w_th, cut=lambda p: -(hw + (line - yw(p)) / ap))
+		tile_roof(rf, "x", (eave_z, w_eave), (w_zc, w_ridge), exr, 0.0, w_th, cut=lambda p: -(ridge - yw(p)), a_from=a_v)
+		verge_tiles(rf, (exr + 0.1, w_eave, eave_z), (exr + 0.1, w_ridge, w_zc), off=(0, 0.4 / wsl, -sz * w_pch * 0.4 / wsl))
+	# (the wing's roll runs on until the nave's slope has swallowed it, as the Granary's gablet's: ended short it stopped
+	# in the air before the slope)
+	ridge_rolls(rf, (exr - 0.3, w_ridge + RO, w_zc), (-(ridge - w_ridge) / pitch + 0.45, w_ridge + RO, w_zc))
+	k_dormers(body, mk, ridge, pitch, 0.0, rivet)
 
 	# THE TOWER outside the left room: its foot of cut stone, a string course, the shaft to ridge + 1.1, two cap courses
 	# and a round pot (the module's flue and smoke stand on its rim, 3.7 over the ridge)
