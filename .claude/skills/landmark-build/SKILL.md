@@ -569,7 +569,16 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     On a house already built (the Granary, Kitchen and Garden's era 1, 2026-11-19): when its corner posts already
     stand at what will be the post depth, set the main to that face / 0.62 and let the plates, ties and sills grow
     OUT past the posts (Granary main 0.48, Kitchen 0.56, Garden 0.32): no outline moves, no post needs a new joint,
-    the rivets keep their (u, v) and only move onto their timber's new face. Era 1 of every house but the Dock has them.
+    the rivets keep their (u, v) and only move onto their timber's new face. Era 1 of all six houses has them.
+26. **One straw for every thatch of an era** (the owner, 2026-11-19: "kết cấu mái rạ cho tất cả các nhà era 1 không
+    hoàn toàn giống nhau": the Granary and Kitchen had `thatch()` courses, the Garden thin tiers, the others fat
+    tiers of three bulges). Every era-1 straw roof and lean-to is `straw_tier` / `straw_lean` in
+    `landmark_bodies.py` with the shared `STRAW` (bulge 2.0, `tuft` 2.0 GAME studs, thick 0.6) and `STRAW_FACE`;
+    a house differs only in what its sheet draws (tier count, heights, widths, gable cut). The tuft is in game studs:
+    the module step is `tuft / HouseScale` (set per body by `audited`), or the same number gives a 2.6-stud tuft on
+    the Garden and a 1.45 on the Kitchen. A steep roof needs p of at least 1.3, or its tiers read as one plane. Budget:
+    about 12 triangles a tuft at a tier's foot; straw at most about 3,500 a house (the Granary's 3,346 is the biggest);
+    widen `tuft` for all rather than thin one house. `thatch()` stays for the later eras that use it.
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.

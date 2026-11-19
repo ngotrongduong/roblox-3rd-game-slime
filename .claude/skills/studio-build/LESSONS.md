@@ -932,6 +932,15 @@ the frame too thin, proportions off, the silo bare, the thatch rolled, his windo
   of `raise` before its windows are read. `window_openings.luau` keys by the body's first word (`Breeding1`, as
   `window_cut` reads `BreedingBody1`), and `merge_openings.py` takes only the remodelled era into `openings.json`.
 
+### One straw for the era (2026-11-19, all six houses' era 1; landmark-build item 26)
+
+- Wrong: three kinds of thatch in one era (sawtooth `thatch()` courses on the Granary and Kitchen, thin tiers on the
+  Garden, fat tiers of 2.0 and 2.2 bulge elsewhere); the owner saw it at once. Also wrong, the first try at one
+  kind: a 6-point section and a step in MODULE units (the Breeding's tiers became flat folded slabs, and the tufts
+  still differed by HouseScale between houses).
+- Right: `STRAW` with the tuft in game studs (module step = tuft / scale), an 8-point section, p >= 1.3 on steep
+  roofs. The straw fell from 5.5-9.6k triangles a house to 1.8-3.4k (`review/straw-era1-*-play.jpg`).
+
 ### Timbers by rank (2026-11-19, the Breeding House's era 1; landmark-build item 25)
 
 - Wrong: every timber's face flush at one depth (the era-1 "flush" standard read too far). The owner, on the open

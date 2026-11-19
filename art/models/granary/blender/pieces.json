@@ -1038,22 +1038,22 @@
    },
    "GranaryBody1_Thatch": {
     "size_studs_xyz": [
-     29.08,
-     13.184,
-     21.458
+     27.93,
+     12.755,
+     21.68
     ],
     "centre_studs_xyz": [
-     -3.08,
-     9.983,
-     9.029
+     -3.175,
+     10.072,
+     9.0
     ],
-    "triangles": 5552,
+    "triangles": 3346,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 1162.72
+    "signed_volume": 384.507
    },
    "GranaryBody1_Planks": {
     "size_studs_xyz": [
@@ -1094,7 +1094,7 @@
     "signed_volume": 1.291
    }
   },
-  "triangles": 16608
+  "triangles": 14402
  },
  "GranaryBody2": {
   "objects": {
@@ -1747,22 +1747,22 @@
    },
    "KitchenBody1_Roof": {
     "size_studs_xyz": [
-     37.43,
-     17.558,
-     34.355
+     35.458,
+     16.128,
+     34.38
     ],
     "centre_studs_xyz": [
      0.0,
-     24.547,
-     8.657
+     25.056,
+     8.65
     ],
-    "triangles": 7624,
+    "triangles": 3416,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 4422.963
+    "signed_volume": 1068.438
    },
    "KitchenBody1_Chimney": {
     "size_studs_xyz": [
@@ -1803,7 +1803,7 @@
     "signed_volume": 0.401
    }
   },
-  "triangles": 28390
+  "triangles": 24182
  },
  "KitchenBody2": {
   "objects": {
@@ -2680,22 +2680,22 @@
    },
    "GardenBody1_Roof": {
     "size_studs_xyz": [
-     13.5,
-     6.75,
-     12.7
+     13.98,
+     6.713,
+     13.18
     ],
     "centre_studs_xyz": [
      0.0,
-     8.405,
+     8.423,
      23.5
     ],
-    "triangles": 8368,
+    "triangles": 2544,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 146.355
+    "signed_volume": 159.904
    },
    "GardenBody1_Iron": {
     "size_studs_xyz": [
@@ -2717,7 +2717,7 @@
     "signed_volume": 0.027
    }
   },
-  "triangles": 10900
+  "triangles": 5076
  },
  "GardenBody2": {
   "objects": {
@@ -3323,25 +3323,25 @@
    },
    "GardenLean1_Roof": {
     "size_studs_xyz": [
-     5.539,
-     2.618,
-     9.7
+     5.088,
+     2.446,
+     9.4
     ],
     "centre_studs_xyz": [
-     -7.913,
-     4.439,
+     -7.646,
+     4.477,
      23.8
     ],
-    "triangles": 352,
+    "triangles": 178,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 50.284
+    "signed_volume": 36.803
    }
   },
-  "triangles": 484
+  "triangles": 310
  },
  "GardenRoof3": {
   "objects": {
@@ -3623,22 +3623,22 @@
    },
    "BreedingBody1_Roof": {
     "size_studs_xyz": [
-     18.776,
+     18.68,
      6.07,
-     13.818
+     13.726
     ],
     "centre_studs_xyz": [
      0.0,
      10.415,
      25.5
     ],
-    "triangles": 9648,
+    "triangles": 2528,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 167.412
+    "signed_volume": 159.677
    },
    "BreedingBody1_Iron": {
     "size_studs_xyz": [
@@ -3660,7 +3660,7 @@
     "signed_volume": 0.017
    }
   },
-  "triangles": 12760
+  "triangles": 5640
  },
  "BreedingBody2": {
   "objects": {
@@ -4456,25 +4456,25 @@
    },
    "BreedingLean1_Roof": {
     "size_studs_xyz": [
-     8.196,
-     3.242,
-     10.8
+     7.698,
+     3.084,
+     10.5
     ],
     "centre_studs_xyz": [
-     10.94,
-     6.006,
+     10.691,
+     6.039,
      25.85
     ],
-    "triangles": 400,
+    "triangles": 178,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 93.027
+    "signed_volume": 62.887
    }
   },
-  "triangles": 1568
+  "triangles": 1346
  },
  "BreedingChimney1": {
   "objects": {
@@ -4919,21 +4919,21 @@
    "TrainingBody1_Roof": {
     "size_studs_xyz": [
      23.08,
-     9.22,
+     9.287,
      15.831
     ],
     "centre_studs_xyz": [
      0.0,
-     11.09,
+     11.056,
      24.0
     ],
-    "triangles": 8480,
+    "triangles": 1800,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 404.381
+    "signed_volume": 396.762
    },
    "TrainingBody1_Iron": {
     "size_studs_xyz": [
@@ -4955,7 +4955,7 @@
     "signed_volume": 0.029
    }
   },
-  "triangles": 12422
+  "triangles": 5742
  },
  "TrainingBody2": {
   "objects": {
@@ -5643,21 +5643,21 @@
    "TrainingCabin1_Roof": {
     "size_studs_xyz": [
      8.98,
-     3.92,
+     3.987,
      8.98
     ],
     "centre_studs_xyz": [
      -14.6,
-     18.14,
+     18.106,
      20.7
     ],
-    "triangles": 3088,
+    "triangles": 672,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 25.181
+    "signed_volume": 41.858
    },
    "TrainingCabin1_Glass": {
     "size_studs_xyz": [
@@ -5679,7 +5679,7 @@
     "signed_volume": 3.179
    }
   },
-  "triangles": 3584
+  "triangles": 1168
  },
  "TrainingTower2": {
   "objects": {
@@ -6648,21 +6648,21 @@
    "DockBody1_Roof": {
     "size_studs_xyz": [
      19.42,
-     8.32,
+     8.3,
      13.958
     ],
     "centre_studs_xyz": [
      -2.0,
-     9.24,
+     9.25,
      33.8
     ],
-    "triangles": 8024,
+    "triangles": 2232,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 180.657
+    "signed_volume": 176.696
    },
    "DockBody1_Iron": {
     "size_studs_xyz": [
@@ -6684,7 +6684,7 @@
     "signed_volume": 0.007
    }
   },
-  "triangles": 11464
+  "triangles": 5672
  },
  "DockBody2": {
   "objects": {
@@ -8248,25 +8248,25 @@
    },
    "KitchenLean1_Roof": {
     "size_studs_xyz": [
-     14.583,
-     7.485,
-     15.835
+     13.908,
+     7.037,
+     15.0
     ],
     "centre_studs_xyz": [
-     -21.089,
-     11.657,
-     2.416
+     -20.886,
+     11.832,
+     2.4
     ],
-    "triangles": 768,
+    "triangles": 150,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 325.098
+    "signed_volume": 173.94
    }
   },
-  "triangles": 1444
+  "triangles": 826
  },
  "GranarySilo1": {
   "objects": {

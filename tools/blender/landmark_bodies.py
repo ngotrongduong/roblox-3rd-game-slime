@@ -422,13 +422,23 @@ def granary1():
 
 	# THE ROOF: six courses of straw a slope, each hanging its fringe over the one below, the verge's ends ragged (no
 	# rolls: the owner, "phần mép của mái rơm không phồng lên như một hình trụ"), a short saddle of straw over the ridge
+	# (2026-11-19, the owner: "kết cấu mái rạ cho tất cả các nhà era 1 không hoàn toàn giống nhau": the straw of every
+	# era-1 house is `straw_tier`'s. Four tiers up the straw's top line (16.2 over the ridge, 0.8 a stud across), the
+	# lower three open over the gable down to the rafters, the top one closing over the ridge; the verge stands out 1.3
+	# at the foot and steps in a little a tier)
 	th = out["Thatch"]
-	eave_x = hw + over
-	eave_y = ridge - pitch * eave_x
-	for s in (-1, 1):
-		thatch(th, (s * eave_x, eave_y), (0, ridge), -verge, d + verge, 6, TH, 0.6, 0.35)
-		thatch(th, (s * 1.3, ridge + 0.32 - pitch * 1.3), (0, ridge + 0.32), -verge - 0.1, d + verge + 0.1, 1, 0.5, 0.4,
-			0.2)
+
+	def line(y):
+		return (ridge - y) / pitch
+
+	def gable_cut(y):
+		return max(0.0, (raf + 0.4 - y) / pitch)
+
+	tiers = ((8.0, 10.9), (10.6, 13.0), (12.7, 14.7), (14.4, 16.0))
+	for k, (y0, y1) in enumerate(tiers):
+		c0 = d / 2 + verge - 0.3 * k
+		straw_tier(th, d / 2, y0, y1, (line(y0), line(y1)), (c0, c0 - 0.15), 1.4,
+			cut=None if k == 3 else gable_cut, crown=ridge + 0.25 if k == 3 else None)
 
 	# THE CLOCK TOWER: on tie beams across the hall, its legs through the roof; the cap, the clock and the flag are
 	# the game's (the dial 3.2 across over the ridge, the shaft's top at 20.2, as the sheet has them)
@@ -465,7 +475,7 @@ def granary1():
 	# 7.6 high at the wall)
 	z0, z1, lean_out, lean_hi, slope = 4.4, 18.2, 7.6, 7.6, 0.42
 	run = lean_out + 0.5
-	thatch(th, (-hw - run, lean_hi - slope * run), (-hw - 0.4, lean_hi - slope * 0.4), z0 - 0.5, z1 + 0.5, 3, 0.8, 0.5, 0.25)
+	straw_lean(th, -hw - run, lean_hi - slope * run, -hw - 0.4, lean_hi - slope * 0.4, z0 - 0.5, z1 + 0.5)
 	px = -(hw + lean_out - 0.3)
 	beam_y = lean_hi - slope * (lean_out - 0.3) - 0.8 * math.hypot(1, slope) - 0.3
 	mbox(timber, -hw - 0.35, -hw, lean_hi - 1.45, lean_hi - 0.9, z0 - 0.3, z1 + 0.3, 0.05)
@@ -3502,12 +3512,22 @@ def kitchen1():
 
 	# THE ROOF: six courses of straw a slope, each hanging its fringe over the one below, the verges ragged, a saddle
 	# over the ridge (no rolls: the owner on the Granary's); a timber block at each end of the ridge (the finial's)
+	# (2026-11-19, the owner: "kết cấu mái rạ cho tất cả các nhà era 1 không hoàn toàn giống nhau": the straw of every
+	# era-1 house is `straw_tier`'s. Four tiers up the straw's top line (32.87 over the ridge, 0.9 a stud across), the
+	# lower three open over the gable down to the straw's old underside, the top one closing over the ridge)
 	th = body["Roof"]
-	ex = hw + over
-	for s in (-1, 1):
-		thatch(th, (s * ex, ridge - pitch * ex), (0, ridge), z0 - verge, z1 + verge, 6, TH, 1.0, 0.4)
-		thatch(th, (s * 1.6, ridge + 0.4 - pitch * 1.6), (0, ridge + 0.4), z0 - verge - 0.1, z1 + verge + 0.1, 1, 0.6,
-			0.45, 0.25)
+
+	def line(y):
+		return (ridge - y) / pitch
+
+	def gable_cut(y):
+		return max(0.0, (under - y) / pitch)
+
+	tiers = ((17.4, 22.3), (21.9, 26.6), (26.2, 29.9), (29.5, 32.5))
+	for k, (y0, y1) in enumerate(tiers):
+		c0 = d / 2 + verge - 0.4 * k
+		straw_tier(th, zc, y0, y1, (line(y0), line(y1)), (c0, c0 - 0.2), 1.4,
+			cut=None if k == 3 else gable_cut, crown=ridge + 0.25 if k == 3 else None)
 	for za, zb in ((z0 - verge + 0.4, z0 - verge + 2.8), (z1 + verge - 2.8, z1 + verge - 0.4)):
 		mbox(beam, -1.4, 1.4, ridge - 0.5, ridge + 1.15, za, zb, 0.12)
 
@@ -3580,8 +3600,7 @@ def kitchen1():
 	# courses on a flatter pitch from under the hall's eave, four rafters on two purlins, four posts on stone pads with
 	# knee braces both ways, a ledger on the wall
 	tz0, tz1, hi, sl, out_ = -4.6, 9.4, 15.3, 0.5, 13.0  # (its top 15 under the hall's eave fringe there)
-	thatch(lean["Roof"], (-(hw + out_), hi - sl * out_), (-hw + 0.1, hi + sl * 0.1), tz0 - 0.5, tz1 + 0.5, 3, 0.9, 0.6,
-		0.3)
+	straw_lean(lean["Roof"], -(hw + out_), hi - sl * out_, -hw + 0.1, hi + sl * 0.1, tz0 - 0.5, tz1 + 0.5)
 	slant2 = math.hypot(1, sl)
 
 	def lu(x):
@@ -5571,24 +5590,70 @@ def rr_from(x, a, c, r):
 	return a - r + r * math.asin(min(1.0, (x - (a - r)) / r))
 
 
-def straw_tier(m, zc, y0, y1, a, c, p=2.0, thick=0.6, cut=None, crown=None, step=0.28, bulge=1.0):
+# The ONE straw of every era-1 roof (the owner, 2026-11-19: "kết cấu mái rạ cho tất cả các nhà era 1 không hoàn toàn
+# giống nhau"): the fat tiers of `straw_tier` and the lean-tos' `straw_lean` all cut their section from these. What may
+# differ per house is what its sheet draws (tier count, heights, widths, the gable cut). `tuft` is one tuft's width along
+# the fringe in GAME studs (every other one hangs lower): the module's step is tuft / the house's HouseScale (`scale`,
+# set per body by `audited`), so the six roofs show one tuft size in the game. It sets the triangles: about 16 a tuft
+# round a tier's foot. The hang is 0.32 at the Breeding House's scale 2.3 and keeps its game length on the others.
+STRAW = dict(bulge=2.0, tuft=2.0, thick=0.6, scale=2.3)
+STRAW_FACE = ((0.15, 0.22), (0.35, 0.15), (0.6, 0.07), (1.0, 0.0))
+
+
+def straw_step():
+	return STRAW["tuft"] / STRAW["scale"]
+
+
+def straw_hang():
+	return 0.32 * 2.3 / STRAW["scale"]
+
+
+def straw_prof(crown=False):
+	# the section as (t, out, rise): round the fringe and up the face, then back down inside (the face's rows close
+	# where a high `p` turns it in under the next tier). `bulge` swells the fringe and the face out of the line: at 1 the
+	# tiers read as thin slabs beside the sheets
+	b, thick = STRAW["bulge"], STRAW["thick"]
+	tip = (0.0, 0.24 * b, 0.1)
+	face = [(t, o * b, 0.0) for t, o in STRAW_FACE]
+	inside = (0.06, -thick * 0.7, 0.22)
+	return tip, [inside, tip] + face if crown else [tip] + face + [(1.0, -thick * 0.6, 0.0), (0.5, -thick, 0.0), inside]
+
+
+def straw_lean(m, xo, yo, xi, yi, z0, z1):
+	# A lean-to's straw: ONE slope of the same tier, from the eave (xo, yo) up to the wall (xi, yi), z0..z1 along it: the
+	# same section (a fringe of tufts, every other one hanging lower, the face swelling then lying down on the line, the
+	# thickness `thick` under it), swept along z and closed at both ends
+	b, thick = STRAW["bulge"], STRAW["thick"]
+	run = math.hypot(xi - xo, yi - yo)
+	dx, dy = (xi - xo) / run, (yi - yo) / run
+	nx, ny = (-dy, dx) if dx > 0 else (dy, -dx)  # the slope's normal, the one that points up
+	away = 1.0 if xo > xi else -1.0  # outward, off the wall
+	prof = [(0.0, 0.0, 0.24 * b, 0.1)] + [(t, o * b, 0.0, 0.0) for t, o in STRAW_FACE] + [
+		(1.0, -thick, 0.0, 0.0), (0.0, -thick, 0.0, 0.05)]
+	hg = straw_hang()
+
+	def section(z, hang):
+		return [(xo + (xi - xo) * t + nx * n + away * (out + (0.06 if hang and k == 0 else 0.0)), -z,
+			yo + (yi - yo) * t + ny * n + rise - (hg if hang and k == 0 else 0.0)) for k, (t, n, out, rise) in enumerate(prof)]
+
+	n = max(2, 2 * round((z1 - z0) / straw_step() / 2))
+	G.sweep(m, [section(z0 + (z1 - z0) * j / n, j % 2 == 0) for j in range(n + 1)])
+
+
+def straw_tier(m, zc, y0, y1, a, c, p=2.0, cut=None, crown=None):
 	# One tier of a beehive thatch (the Garden's era 1): a band of straw round the house from y0 up to y1, where the
 	# tier above hides it; `a` and `c` its half width across and along (at its foot, at its top), drawn in faster
 	# towards the top as `p` grows; its foot one fringe of tufts, every other one hanging lower. `cut(y)`: the half
 	# width it leaves open over each gable, and it is two halves, front to back round each side; `crown` (a height):
-	# it closes over the top in a low cap instead of tucking under a tier. `bulge` swells the fringe and the face out
-	# of that line (the Breeding House's fat rolls of straw: at 1 its tiers read as thin slabs beside the sheet)
+	# it closes over the top in a low cap instead of tucking under a tier. Its section is `straw_prof`'s.
+	step, hg = straw_step(), straw_hang()
+
 	def size(t):
 		f = t**p
 		aa, cc = a[0] - (a[0] - a[1]) * f, c[0] - (c[0] - c[1]) * f
 		return aa, cc, min(1.3, 0.45 * aa, 0.45 * cc)
 
-	# the section as (t, out, rise): round the fringe and up the face, then back down inside (the face's rows close
-	# where a high `p` turns it in under the next tier)
-	tip = (0.0, 0.24 * bulge, 0.1)
-	face = [(t, o * bulge, 0.0) for t, o in ((0.15, 0.22), (0.35, 0.15), (0.55, 0.09), (0.72, 0.05), (0.86, 0.02), (1.0, 0.0))]
-	inside = (0.06, -thick * 0.7, 0.22)
-	prof = [inside, tip] + face if crown else [tip] + face + [(1.0, -thick * 0.6, 0.0), (0.5, -thick, 0.0), inside]
+	tip, prof = straw_prof(crown)
 
 	def point(u, side, t, out, rise):
 		y = y0 + (y1 - y0) * t + rise
@@ -5599,7 +5664,7 @@ def straw_tier(m, zc, y0, y1, a, c, p=2.0, thick=0.6, cut=None, crown=None, step
 
 	def section(u, side, j):
 		hang = j % 2 == 0
-		return [point(u, side, t, out + 0.06, rise - 0.32) if (t, out, rise) == tip and hang else
+		return [point(u, side, t, out + 0.06, rise - hg) if (t, out, rise) == tip and hang else
 			point(u, side, t, out, rise) for t, out, rise in prof]
 
 	aa, cc, r = size(0.0)
@@ -5820,8 +5885,7 @@ def garden_set(era):
 		# the wall's window (its frame's top is 4.94, half a stud out): two posts and the plate on them, flush on the
 		# open side (no rivets: it is wall, not gable)
 		ln = parts["lean"]
-		thatch(ln["Roof"], (-hw - 4.25, GF + 3.55), (-hw + 0.05, GF + 5.5), Z0 + 0.6, Z1, 2, 0.5, 0.55)
-		roll(ln["Roof"], (-hw - 4.2, -Z0 - 0.5, GF + 3.27), (-hw - 4.2, -Z1 - 0.1, GF + 3.27), 0.34)
+		straw_lean(ln["Roof"], -hw - 4.25, GF + 3.55, -hw + 0.05, GF + 5.5, Z0 + 0.6, Z1)
 		for z in (Z0 + 1, Z1 - 0.4):
 			mbox(ln["Beam"], -hw - 3.89, -hw - 3.31, GF, GF + 3.15, z - 0.22, z + 0.22, 0.05)  # (posts)
 		# (the plate on them, a main timber: proud of the posts' open face by FM - G1F)
@@ -6459,10 +6523,10 @@ def breeding_set(era):
 		# fringe stands 0.2 to 0.3 proud of it; the lower two stop at the gables' rafters, the third runs on across the
 		# gables, the fourth closes round the crown where the game's nest and egg sit)
 		roof = body["Roof"]
-		straw_tier(roof, ZC, BF + 7.2, BF + 9.5, (8.8, 6.44), (e + 0.9, e), 1.3, cut=gable_cut, bulge=2.2)
-		straw_tier(roof, ZC, BF + 9.1, BF + 11.3, (7.28, 4.72), (e + 0.4, e + 0.1), 1.3, cut=gable_cut, bulge=2.2)
-		straw_tier(roof, ZC, BF + 10.9, BF + 12.4, (5.6, 3.52), (e + 0.5, e - 1.58), 1.5, bulge=2.2)
-		straw_tier(roof, ZC, BF + 12.0, BF + 12.8, (4.6, 3.0), (e - 0.5, e - 1.6), 2.0, crown=BF + 13.05, bulge=2.0)
+		straw_tier(roof, ZC, BF + 7.2, BF + 9.5, (8.8, 6.44), (e + 0.9, e), 1.3, cut=gable_cut)
+		straw_tier(roof, ZC, BF + 9.1, BF + 11.3, (7.28, 4.72), (e + 0.4, e + 0.1), 1.3, cut=gable_cut)
+		straw_tier(roof, ZC, BF + 10.9, BF + 12.4, (5.6, 3.52), (e + 0.5, e - 1.58), 1.5)
+		straw_tier(roof, ZC, BF + 12.0, BF + 12.8, (4.6, 3.0), (e - 0.5, e - 1.6), 2.0, crown=BF + 13.05)
 		# the open truss of the first levels (its king post on the tie beam), then the plaster gable that closes it (the
 		# heart hangs on it)
 		t = mk()
@@ -6510,8 +6574,7 @@ def breeding_set(era):
 		mu = 25.4 - rzm
 		lbox(t["Beam"], mu - 0.4, mu + 0.4, BF + 0.4, LP0, -0.62, B1F, 0.05)
 		F1.put(ln, t)
-		thatch(ln["Roof"], (x2 + 0.6, lroof(x2 + 0.6)), (x1 + 0.05, lroof(x1 + 0.05)), rz0 - 0.6, rz1 + 0.6, 2, 0.6, 0.55)
-		roll(ln["Roof"], (x2 + 0.5, -(rz0 - 0.7), lroof(x2 + 0.6) - 0.3), (x2 + 0.5, -(rz1 + 0.7), lroof(x2 + 0.6) - 0.3), 0.32)
+		straw_lean(ln["Roof"], x2 + 0.6, lroof(x2 + 0.6), x1 + 0.05, lroof(x1 + 0.05), rz0 - 0.6, rz1 + 0.6)
 		# the fieldstone chimney through that roof, stepped in as drawn, an iron pot on its cap stone
 		ch = parts["chimney"]
 		cx = hw + 3.9
@@ -7150,9 +7213,9 @@ def training_set(era):
 		# (each tier fitted to the sheet's outline, front and side, each fringe standing proud of the tier under it; the
 		# lower two stop at the gables' rafters, the third runs on across the gables and closes in the ridge)
 		roof = body["Roof"]
-		straw_tier(roof, ZC, TF + 6.3, TF + 10.6, (11.0, 8.7), (e + 1.2, e + 0.3), 1.3, cut=gable_cut, bulge=2.0)
-		straw_tier(roof, ZC, TF + 10.4, TF + 12.8, (9.0, 6.6), (e + 0.6, e + 0.1), 1.3, cut=gable_cut, bulge=2.0)
-		straw_tier(roof, ZC, TF + 12.6, TF + 14.6, (6.9, 2.0), (e + 0.4, e - 0.8), 1.5, crown=TF + 15.3, bulge=2.0)
+		straw_tier(roof, ZC, TF + 6.3, TF + 10.6, (11.0, 8.7), (e + 1.2, e + 0.3), 1.3, cut=gable_cut)
+		straw_tier(roof, ZC, TF + 10.4, TF + 12.8, (9.0, 6.6), (e + 0.6, e + 0.1), 1.3, cut=gable_cut)
+		straw_tier(roof, ZC, TF + 12.6, TF + 14.6, (6.9, 2.0), (e + 0.4, e - 0.8), 1.5, crown=TF + 15.3)
 		# the open truss of the first levels (its king post on the tie beam), then the plank gable that closes it (the
 		# shield hangs on it)
 		t = mk()
@@ -7205,8 +7268,8 @@ def training_set(era):
 		mbox(cb["Beam"], tx - 0.9, tx + 0.9, ym - 0.07, ym + 0.07, tz - 0.9, tz + 0.9)
 		mbox(cb["Beam"], tx - 2.65, tx + 2.65, RB, RB + 0.4, tz - 2.65, tz + 2.65, 0.05)
 		cap = M()
-		straw_tier(cap, tz, RB + 0.2, TF + 18.6, (3.95, 2.0), (3.95, 2.0), 1.0, bulge=2.0)
-		straw_tier(cap, tz, TF + 18.2, TF + 19.2, (2.2, 0.9), (2.2, 0.9), 1.0, crown=TF + 19.7, bulge=1.6)
+		straw_tier(cap, tz, RB + 0.2, TF + 18.6, (3.95, 2.0), (3.95, 2.0), 1.0)
+		straw_tier(cap, tz, TF + 18.2, TF + 19.2, (2.2, 0.9), (2.2, 0.9), 1.0, crown=TF + 19.7)
 		i0 = len(cb["Roof"].v)
 		cb["Roof"].v.extend((x + tx, y, z) for x, y, z in cap.v)
 		cb["Roof"].f.extend(tuple(i0 + j for j in f) for f in cap.f)
@@ -7876,10 +7939,10 @@ def dock_set(era):
 		# (each tier fitted to the sheet's outline, front and side, each fringe standing proud of the tier under it; the
 		# lower three stop at the gables' rafters, the top one runs on across the gables and closes in the crown)
 		roof = body["Roof"]
-		straw_tier(roof, ZC, DF + 4.9, DF + 7.6, (9.17, 7.3), (e + 1.45, e + 0.4), 1.3, cut=gable_cut, bulge=2.0)
-		straw_tier(roof, ZC, DF + 7.4, DF + 9.6, (7.39, 5.1), (e + 0.95, e + 0.25), 1.3, cut=gable_cut, bulge=2.0)
-		straw_tier(roof, ZC, DF + 9.4, DF + 11.3, (5.23, 3.0), (e + 0.6, e + 0.1), 1.3, cut=gable_cut, bulge=2.0)
-		straw_tier(roof, ZC, DF + 11.05, DF + 12.3, (3.08, 1.8), (e + 0.4, e - 0.5), 1.5, crown=DF + 13.0, bulge=2.0)
+		straw_tier(roof, ZC, DF + 4.9, DF + 7.6, (9.17, 7.3), (e + 1.45, e + 0.4), 1.3, cut=gable_cut)
+		straw_tier(roof, ZC, DF + 7.4, DF + 9.6, (7.39, 5.1), (e + 0.95, e + 0.25), 1.3, cut=gable_cut)
+		straw_tier(roof, ZC, DF + 9.4, DF + 11.3, (5.23, 3.0), (e + 0.6, e + 0.1), 1.3, cut=gable_cut)
+		straw_tier(roof, ZC, DF + 11.05, DF + 12.3, (3.08, 1.8), (e + 0.4, e - 0.5), 1.5, crown=DF + 13.0)
 		# the open truss of the first levels (its king post on the tie beam), then the plank gable that closes it (the
 		# fish hangs on it)
 		t = mk()
@@ -8261,8 +8324,9 @@ def heads(m):
 
 def audited(name, fn):
 	def run():
-		parts = list(fn())
 		scale = SCALE[HOUSE[next(k for k in HOUSE if name.startswith(k))]]
+		STRAW["scale"] = scale  # (the straw's tuft is in game studs)
+		parts = list(fn())
 		lo, hi = [1e9] * 3, [-1e9] * 3  # (the model's box, Blender axes)
 		for _, m, loc, _, _ in parts:
 			for i in range(3):

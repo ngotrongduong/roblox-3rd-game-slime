@@ -26,6 +26,9 @@
   timbers by rank, rivets to the standard, our `Window_Lashed` seen through (8 open; `b.finish()` added). `DockBody1`,
   `DockTruss1`, `DockGable1` uploaded; Play at 1 and 10, walked in (`review/dock-era1-*-play.jpg`). Not seen: a
   phone. Era 1 of all six houses is now to one standard.
+- **The owner's notes on the result**:
+  - "kết cấu mái rạ cho tất cả các nhà era 1 không hoàn toàn giống nhau". Done: one straw for every era-1 roof and lean-to (`STRAW` in `landmark_bodies.py`, landmark-build item 26). The Granary and the Kitchen moved from `thatch()` courses to straw tiers. The tuft is 2 game studs on every house. The straw is now 1.8-3.4k triangles a house, from 5.5-9.6k. Ten bodies re-uploaded and seen in Play (`review/straw-era1-*-play.jpg`), no errors.
+  - The gables stay an open truss at the first levels and close at level 6 (Dock) or 7 (the others), as the ladders say. The owner chose "Giữ như hiện tại" when asked.
 - **Next (the owner's order)**: era 2 of all six, each remodelled from its sheet first. The bodies are about 12k triangles (the
   straw 8.5-9.6k of it) against a building's 1,500-4,000: thin the straw for phones in that round.
 
