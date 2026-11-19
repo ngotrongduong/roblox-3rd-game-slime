@@ -466,6 +466,15 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
       its bay lying over the posts (scale it to the bay); a diagonal ending in the plaster past another (run it on
       to a member or the roof). Where a gable has no rafters, the roof's underside is what the studs are cut on, and
       no rivet goes there.
+    - **A gable over walls of arches or squares gets a round window** (the owner, 2026-11-19, era 2's cross gable and
+      era 3's back: "cho cái cửa sổ hình tròn để nó đỡ nhàm", "bỏ 2 cái cửa sổ nhỏ bên trên và thay cái ở giữa bằng
+      cửa sổ tròn"): one `Window_Round` sized to its bay (its ring is 3.0 at scale 1; leave about 0.5 each side), and a
+      timbered storey's small side windows go when the middle one is the feature. Change its `openings.json` entry
+      (window, place, scale) with it and rebuild the body, or the old hole's corners show round the ring.
+    - **Two traps the era-3 audit hit**: a rivet on a member that stands proud of the plaster (a sill 0.1 out) is put
+      at that member's face, not the plaster's, or it is buried; a Python lambda helper `lambda u, v, s=s, n=k` called
+      `f(u, v, x)` binds `x` to `s`, not `n` (rivets flew off the clock tower): put the defaulted parameter you pass
+      positionally first, and trace stray studs by wrapping `G.stud` and printing the high ones.
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.

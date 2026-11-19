@@ -156,6 +156,23 @@ corners, the gablet's rafters from the plates to the king post, the collar's end
 joint. 22 open, 2 dark (`openings.json`, "Granary3"). Seen in Play at level 30, close and whole
 (`review/granary-era3-front-timbers.jpg`, `review/granary-era3-front-whole.jpg`).
 
+The back, the sides and the towers, item 22 (2026-11-19). The back gable: the corner posts rise from the sill to the
+roof, cut on it; the tie runs from the stud to the corner post, its end cut along the roof; a rafter each side from the
+tie to the king post; the king post on the head rail, cut on the roof; a brace from each corner post to the sill. The
+owner's mark there ("bỏ 2 cái cửa sổ nhỏ bên trên và thay cái ở giữa bằng cửa sổ tròn"): the timbered storey's two
+small windows went and the middle bay (4.2 square between the studs, 10.4 to 14.6) holds `Window_Round` at 1.05. The
+left: the plate cut on the wing's roof, braces cut into the posts. The right: plates and tie meet the wall gable's posts,
+three braces cut on posts, the gable's rafters mitred at the apex. The wing: braces cut on the posts and the plate, the
+end gable's plate cut on its rafters (the king post went: it stood in the window). The two gables' windows are round
+ones (the owner's round one in era 2's cross gable, "để nó đỡ nhàm"): `Window_Round` at 0.65 in the right's wall
+gable, 0.6 in the wing's. The clock tower's X bars run post to post, cut on the posts, the string course and the roof,
+rivets near their ends and the crossing; the porch's knee braces cut under the beam, its rafters lined up with the
+posts. A rivet on every joint; the sill's stand 0.1 proud (at the plaster's line they were buried in the sill). 15 open,
+5 dark (the turret's, which is its own piece). Seen in Play at level 30: the back close and whole, the right, the left
+and wing, the tower (`review/granary-era3-back-round-window.jpg`, `review/granary-era3-back.jpg`,
+`review/granary-era3-joints-right.jpg`, `review/granary-era3-joints-left.jpg`, `review/granary-era3-joints-tower.jpg`).
+Not seen: a phone; the silos' frames and the corner turret, their own pieces, are not audited yet.
+
 ## Era 4 (level 40)
 
 The sheet: a glasshouse hall, a tall brick storey under a band of glass in a riveted iron frame, a low slate roof with

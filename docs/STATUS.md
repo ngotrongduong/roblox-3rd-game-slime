@@ -22,8 +22,16 @@
   plaster in each), the gables' studs and king posts cut along the roof, head rails for the king posts over the gable
   windows, the counter braces to the roof, a rivet on every joint; four module windows resized to fit their bays
   (`granary-remodel.md`, "Era 2"). `GranaryBody2` re-uploaded. Seen in Play at 20 (`review/granary-era2-joints-*.jpg`).
-- **Next**: the joint audit with item 22 on the Granary's eras 3 (back and sides), 4 and 5, then the Kitchen's eras 4
-  and 5, then the Garden, Breeding House, Training Hall and Dock, then the emblems.
+  The owner's mark after it: a round window in the wing's cross gable in place of the square one
+  (`review/granary-era2-round-window*.jpg`).
+- **Done, the Granary's era-3 back, sides and towers (item 22)**: corner posts to the roof, ties and plates cut on the
+  roof and the posts, rafters to the king posts, braces cut into their corners, the clock tower's X bars post to post, a
+  rivet on every joint (the sill's stand proud). The owner's mark on the back: its two small upper windows went, a round
+  window in the middle bay; the two gables (right wall, wing end) round ones too, as era 2's. `GranaryBody3` rebuilt and
+  re-uploaded, 15 open. Seen in Play at 30 (`review/granary-era3-back*.jpg`, `review/granary-era3-joints-*.jpg`).
+  Not audited yet: the silos' stilt frames and the corner turret (their own pieces).
+- **Next**: the joint audit with item 22 on the Granary's eras 4 and 5 (and era 3's silo frames), then the Kitchen's
+  eras 4 and 5, then the Garden, Breeding House, Training Hall and Dock, then the emblems.
 
 ## 2026-11-19 — the Kitchen's era 3: beams, diagonals, square and round windows (the owner's notes)
 

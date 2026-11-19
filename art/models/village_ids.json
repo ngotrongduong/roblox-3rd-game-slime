@@ -1651,20 +1651,6 @@
 			"KitchenBody3_Wall": 121446789301021
 		}
 	},
-	"GranaryBody3": {
-		"model": 123576344845816,
-		"texture": 0,
-		"pieces": {
-			"GranaryBody3_Band": 117618866425596,
-			"GranaryBody3_Beam": 136410067144989,
-			"GranaryBody3_Door": 122180940843956,
-			"GranaryBody3_Lower": 136913041994819,
-			"GranaryBody3_Roof": 94409201817552,
-			"GranaryBody3_Stone": 102137715770670,
-			"GranaryBody3_Surround": 102495379352700,
-			"GranaryBody3_Wall": 99361020832488
-		}
-	},
 	"GranaryBody1": {
 		"model": 139051174173429,
 		"texture": 0,
@@ -1690,6 +1676,20 @@
 			"GranaryBody2_Surround": 135504733337625,
 			"GranaryBody2_TowerCap": 84710922560438,
 			"GranaryBody2_Wall": 95190213733100
+		}
+	},
+	"GranaryBody3": {
+		"model": 104011136590608,
+		"texture": 0,
+		"pieces": {
+			"GranaryBody3_Band": 79028500548364,
+			"GranaryBody3_Beam": 111069597045088,
+			"GranaryBody3_Door": 122180940843956,
+			"GranaryBody3_Lower": 136913041994819,
+			"GranaryBody3_Roof": 94409201817552,
+			"GranaryBody3_Stone": 102137715770670,
+			"GranaryBody3_Surround": 102495379352700,
+			"GranaryBody3_Wall": 118623139070865
 		}
 	}
 }

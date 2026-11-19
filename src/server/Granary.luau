@@ -1168,25 +1168,28 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	elseif era == 3 and W then
 		leanHi = LEAN_3[4]
 		-- the town's (his stone arch): one each side of the door in the stone storey (the timbered one's two small ones
-		-- went, 2026-11-19: their bays are timber); three in the back's timbered storey and one each side of its door;
-		-- one a storey on the left wall behind the wing; two under the right's wall gable and one in it; one in each of
-		-- the wing's walls and its gable (the front gable's is with the gable)
+		-- went, 2026-11-19: their bays are timber); one each side of the back's door and a round one in the timber over
+		-- it, between the two studs under the king post (the owner, 2026-11-19: "bỏ 2 cái cửa sổ nhỏ bên trên và thay
+		-- cái ở giữa bằng cửa sổ tròn"); one a storey on the left wall behind the wing; two under the right's wall gable
+		-- and one in it; one in each of the wing's walls and its gable (the front gable's is with the gable). The two
+		-- gables' are round ones in the era's timber under the body's rafters (the owner's round one in era 2's cross
+		-- gable, 2026-11-19: "để nó đỡ nhàm", the walls under them all arches)
 		local back = Vector3.new(0, 0, 1)
 		local wx, wc = hw + W.out, (WING_Z0 + wz1) / 2
 		for _, s in { -1, 1 } do
 			painted("Window_StoneArch", b.face(s * 8.8, 3.9, 0, FRONT), 0.85)
 			painted("Window_StoneArch", b.face(s * 5.8, 4.2, d, back), 0.9)
-			painted("Window_StoneArch", b.face(s * 5.4, 11.85, d, back), 0.75)
 			painted("Window_StoneArch", b.face(-hw, 11.6, ZT_3 + s * 2.3, RIGHT), 0.72)
 		end
-		painted("Window_StoneArch", b.face(0, 12.45, d, back), 1.15)
+		-- (the bay between the studs is 4.2 square: 10.4 to 14.6 high, so a 3.15 ring sits in its middle)
+		piece("Window_Round", b.face(0, 12.5, d, back), 1.05, 1.05, 1.05, L.beam)
 		painted("Window_StoneArch", b.face(hw, 4.6, 16.3, LEFT), 0.85)
 		painted("Window_StoneArch", b.face(hw, 11.35, 16.3, LEFT), 0.7)
-		painted("Window_StoneArch", b.face(-hw, 16, ZT_3, RIGHT), 0.6)
+		piece("Window_Round", b.face(-hw, 15.55, ZT_3, RIGHT), 0.65, 0.65, 0.65, L.beam)
 		painted("Window_StoneArch", b.face(hw + W.out / 2, 4.6, WING_Z0, FRONT), 0.8)
 		painted("Window_StoneArch", b.face(hw + W.out / 2, 4.6, wz1, back), 0.8)
 		painted("Window_StoneArch", b.face(wx, 4.4, wc, LEFT), 0.85)
-		painted("Window_StoneArch", b.face(wx, 9.9, wc, LEFT), 0.55)
+		piece("Window_Round", b.face(wx, 9.75, wc, LEFT), 0.6, 0.6, 0.6, L.beam)
 	elseif era == 4 and bodied then
 		leanHi = LEAN_4[4]
 		-- the glasshouse's (his Window_Iron), in its brick storey: two each side of the back door between the iron
