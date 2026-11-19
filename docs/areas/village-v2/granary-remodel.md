@@ -110,6 +110,9 @@ over each gable window that has a king post on it (the front's at 16.2, the back
 post meets a rail or a plate, on every stud's foot and every head rail's end, on the porch's beam, braces' feet and
 heads, the tower's string course and top band. The module's back windows (0.94) and the wing's upper ones (15, 0.74)
 now fit their bays instead of lying over the posts and rails. Seen in Play at 20 (`review/granary-era2-joints-*.jpg`).
+The owner's note the same day ("cho cái cửa sổ hình tròn để nó đỡ nhàm", the wall under it all square windows): the
+cross gable's window is the round `Window_Round` in the era's timber (0.55 at 18.4), its opening in `openings.json`
+re-cut round in GranaryBody2 (`review/granary-era2-round-window*.jpg`).
 
 ## Era 3 (level 30)
 

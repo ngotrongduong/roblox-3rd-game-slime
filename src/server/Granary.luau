@@ -1162,7 +1162,9 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		painted("Window_Green", b.face(0, 13.6, d, back), 1.1)
 		painted("Window_Green", b.face(hw + W.out / 2, 15, WING_Z0, FRONT), 0.74)
 		painted("Window_Green", b.face(hw + W.out / 2, 15, wz1, back), 0.74)
-		painted("Window_Green", b.face(wx, 18.4, wc, LEFT), 0.62)
+		-- (the cross gable's a round one in the era's timber, the owner's, 2026-11-19: "cho cái cửa sổ hình tròn để nó
+		-- đỡ nhàm", the wall under it all square ones; tools/blender/window_framed.py)
+		piece("Window_Round", b.face(wx, 18.38, wc, LEFT), 0.55, 0.55, 0.55, L.beam)
 	elseif era == 3 and W then
 		leanHi = LEAN_3[4]
 		-- the town's (his stone arch): one each side of the door in the stone storey (the timbered one's two small ones

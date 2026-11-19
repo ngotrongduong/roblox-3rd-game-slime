@@ -1678,7 +1678,7 @@
 		}
 	},
 	"GranaryBody2": {
-		"model": 117266033231904,
+		"model": 73768247835998,
 		"texture": 0,
 		"pieces": {
 			"GranaryBody2_Band": 75984697479549,
@@ -1689,7 +1689,7 @@
 			"GranaryBody2_Stone": 80359183446912,
 			"GranaryBody2_Surround": 135504733337625,
 			"GranaryBody2_TowerCap": 84710922560438,
-			"GranaryBody2_Wall": 117063757529012
+			"GranaryBody2_Wall": 95190213733100
 		}
 	}
 }
