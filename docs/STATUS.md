@@ -1,5 +1,28 @@
 # Status
 
+## 2026-11-19 — era 2: the Granary and the Kitchen to the standard, one roof
+
+- **Done, the Granary's and the Kitchen's era 2 to era 1's standard**: timbers by rank (item 25), rivets to item 24,
+  no window shut. One tile for every era-2 roof (`TILE`, `tile_roof` in `landmark_bodies.py`, landmark-build item 27).
+  `GranaryBody2`, `GranarySilo2`, `KitchenBody2`, `KitchenLean2`, `KitchenAwning2`, `KitchenWing2`, `KitchenDormer2`
+  rebuilt and re-uploaded.
+- **The owner's note** "chú ý textture và cấu trúc của mái nhà cần phải đồng bộ". Done, in three parts:
+  - The Granary's era-2 roof wears SmoothPlastic like the Kitchen's. Its ClayRoofTiles drew a second tile and made it
+    darker.
+  - The tile is a round clay tile (dome 1.1, lip 1.2, the crown kept to its top end), not a slate plate.
+  - The Granary's valleys are cut, so the cross roof, the hall's slope and the wing's own roof no longer run through
+    each other. A tile a valley crosses is shortened, not dropped.
+  - Every era-2 roof of both houses is now c6463a SmoothPlastic, checked in Play. Shots are
+    `review/granary-era2-roof-*.jpg` and `review/kitchen-era2-roof-*.jpg`.
+- **Next**: era 2 of the Garden, the Breeding House, the Training Hall and the Dock, one at a time. Each is remodelled
+  from `views/<house>_views_era2.webp` on a grid, with `tile_roof` / `TILE` and the valleys cut as `granary2` does.
+  Each module's era-2 `roof` becomes `M.SmoothPlastic` (Garden.luau, BreedingHouse.luau, TrainingHall.luau and
+  Boathouse.luau still have ClayRoofTiles). Then ranks, rivets and windows seen through.
+- **Not verified**:
+  - A phone view.
+  - The Granary's dormers on the right slope are the module's part boxes, not modelled tiles.
+  - `KitchenBody2` is 13.3k triangles (its chimney 5.2k) and `GranaryBody2` 21.6k.
+
 ## 2026-11-19 — timbers by rank; the Training Hall's era 1
 
 - **The owner's rule** (landmark-build item 25, LESSONS "Timbers by rank"): timbers are never one thickness; "xà

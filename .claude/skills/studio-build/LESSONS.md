@@ -322,6 +322,22 @@ was left there (this game has none); read it there if a cave is ever wanted.
 - 2026-10-28. Free Creator Store decals give the texture through `game:GetObjects("rbxassetid://<decal>")[1].Texture`
   (the image id differs from the decal id); look at the thumbnails first (thumbnails.roblox.com in the browser pane).
 
+## One tile for era 2 (2026-11-19, tools/blender/landmark_bodies.py)
+
+- Wrong way: every roof its own tile numbers (the Granary's tiles went to 8,300 triangles when sized from one
+  sheet crop, the Kitchen's looked different). Right way: ONE `TILE` dict, one mould, sizes in GAME studs divided by the
+  house's HouseScale, tuned on the biggest roof against the budget (open-bottom 7-triangle tile, 6-sided ridge
+  rolls, wider tile), then every house reads the same.
+- Wrong way: the same tile on every house, but one house's roof painted ClayRoofTiles and the other's smooth (the
+  owner: "textture và cấu trúc của mái nhà cần phải đồng bộ"). Right way: modelled tiles wear SmoothPlastic on every
+  house of the era; the light on the domes gives the texture.
+- Wrong way: dome 0.4 with a flat top end: the tiles read as slate plates in Play. Right way: dome 1.1 over a lip of
+  1.2, half the crown kept up to the top end.
+- Wrong way: crossing roofs each tiled whole, so their tiles ran through each other in the valleys (the Granary's
+  cross roof over its hall and its wing). Right way: each slope cut at the line where the two roof planes meet
+  (`cut` / `cut0`), and a tile the cut crosses shortened, not dropped (dropping left bare slab along the valley).
+  Seen only from above: shoot every roof junction from over the roof once.
+
 ## References
 
 - 2026-10-21. THE OWNER CAUGHT ME SKIPPING THE REFERENCE: asked for "a huge, huge ancient tree", I generated two

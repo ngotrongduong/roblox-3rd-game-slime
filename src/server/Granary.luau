@@ -253,7 +253,10 @@ local LOOKS: { Look } = {
 			stone = M.Cobblestone,
 			beam = M.Wood,
 			board = M.Wood,
-			roof = M.ClayRoofTiles,
+			-- (era 2's tiles are modelled one by one, TILE in landmark_bodies.py: smooth, as the Kitchen's, so every
+			-- house of the era wears one roof; ClayRoofTiles drew a second, smaller tile pattern over them. The owner,
+			-- 2026-11-19: "textture và cấu trúc của mái nhà cần phải đồng bộ")
+			roof = M.SmoothPlastic,
 			accent = M.ClayRoofTiles,
 			door = M.WoodPlanks,
 			gold = M.Foil,

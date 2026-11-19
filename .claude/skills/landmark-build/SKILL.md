@@ -579,6 +579,28 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     the Garden and a 1.45 on the Kitchen. A steep roof needs p of at least 1.3, or its tiers read as one plane. Budget:
     about 12 triangles a tuft at a tier's foot; straw at most about 3,500 a house (the Granary's 3,346 is the biggest);
     widen `tuft` for all rather than thin one house. `thatch()` stays for the later eras that use it.
+27. **One tile for every tiled roof of an era 2** (the same rule as 26, for the tiles): every era-2 roof, ridge roll
+    and verge tile is `tile_roof` / `ridge_rolls` / `verge_tiles` in `landmark_bodies.py` with the shared `TILE`
+    (w 5.6, course 5.0, lip 1.2, dome 1.1, ridge 1.0, verge 1.5 x 2.0, in GAME studs; the module step is
+    `size / HouseScale`, set per body by `audited`). One mould (`tile_slope` with a 7-triangle open-bottom tile, 6-sided
+    rolls): a house differs only in its run, pitch and cuts. Sized from the sheet (a tile about 2.9 x 3.0 game studs, 8
+    to 9 courses on the Granary's hall slope), then widened until the Granary, the biggest roof, fits about 4,000
+    triangles of tiles (3,400 with its valleys cut); the Kitchen's come to about 2,300. Widen for all rather than thin
+    one house. Tower caps and silo caps are not tiles. Era 2 also wears timbers by rank (25) and rivets by 24: one a
+    spot, none on corner posts, tie-beam ends or sills.
+    The owner, 2026-11-19: "textture và cấu trúc của mái nhà cần phải đồng bộ". The same roof means three things:
+    - **The material**: the module's era-2 `mats.roof` is `M.SmoothPlastic` (Granary, Kitchen; Garden, BreedingHouse,
+      TrainingHall and Boathouse at their remodel). The tiles are modelled; ClayRoofTiles painted a second, smaller
+      tile over them and made the Granary's roof darker than the Kitchen's. Colour C(198,70,58) on every house.
+    - **The tile's shape**: round clay tiles, not plates: dome 1.1 over a lip of 1.2, and the crown kept (half its
+      height) up to the tile's top end. At dome 0.4 with a flat top end they read as slate in Play.
+    - **The valleys**: where one roof meets another (a cross roof over a hall's slope, two gables crossing over a
+      wing), each slope's tiles stop at the line where the two planes meet: `cut` (the far side) or `cut0` (the near
+      side) as a function of the slope's own coordinate, from the two roofs' plane equations (the Granary's hall,
+      cross roof and wing roof in `granary2` are the worked example). No slope runs on under another. A tile the cut
+      crosses within its course is shortened to where it still has its width (`tile_slope`, `light`), never dropped:
+      dropping left a strip of bare slab along every valley. Look at a junction from above in Play, not only from the
+      front: the jumble showed only from above.
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.

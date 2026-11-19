@@ -1191,17 +1191,6 @@
 			"GranarySilo1_Timber": 102612896962262
 		}
 	},
-	"GranarySilo2": {
-		"model": 93855668180611,
-		"texture": 0,
-		"pieces": {
-			"GranarySilo2_Iron": 117268916789776,
-			"GranarySilo2_Planks": 124221633964848,
-			"GranarySilo2_Rivet": 114087685314850,
-			"GranarySilo2_Stone": 75400572573394,
-			"GranarySilo2_Timber": 122231530511521
-		}
-	},
 	"GranarySilo3": {
 		"model": 125249357396135,
 		"texture": 0,
@@ -1239,14 +1228,6 @@
 			"GranarySilo5_Iron": 108550478879229,
 			"GranarySilo5_Planks": 86490665067389,
 			"GranarySilo5_Stone": 89496869941819
-		}
-	},
-	"KitchenAwning2": {
-		"model": 74270412065037,
-		"texture": 0,
-		"pieces": {
-			"KitchenAwning2_Cap": 111122202312161,
-			"KitchenAwning2_Roof": 139977493233478
 		}
 	},
 	"glass": {
@@ -1305,51 +1286,6 @@
 			"Window_Round": 137497244221252
 		}
 	},
-	"KitchenBody2": {
-		"model": 138357037505102,
-		"texture": 0,
-		"pieces": {
-			"KitchenBody2_Beam": 110033872126414,
-			"KitchenBody2_Cap": 139558790385126,
-			"KitchenBody2_Chimney": 138098306348465,
-			"KitchenBody2_Lower": 114356772239682,
-			"KitchenBody2_Roof": 73263992190065,
-			"KitchenBody2_Shutters": 84804256804287,
-			"KitchenBody2_Stone": 80488242027713,
-			"KitchenBody2_Wall": 92113048302326
-		}
-	},
-	"KitchenDormer2": {
-		"model": 96201615810796,
-		"texture": 0,
-		"pieces": {
-			"KitchenDormer2_Beam": 131982079715193,
-			"KitchenDormer2_Roof": 78243336628452,
-			"KitchenDormer2_Shutters": 92629947314919,
-			"KitchenDormer2_Wall": 106963641772226
-		}
-	},
-	"KitchenLean2": {
-		"model": 119892905210403,
-		"texture": 0,
-		"pieces": {
-			"KitchenLean2_Lower": 79926311102430,
-			"KitchenLean2_Roof": 123184061973931,
-			"KitchenLean2_Shutters": 80869534811830,
-			"KitchenLean2_Stone": 85436743655321
-		}
-	},
-	"KitchenWing2": {
-		"model": 101632972744475,
-		"texture": 0,
-		"pieces": {
-			"KitchenWing2_Beam": 140148066872649,
-			"KitchenWing2_Roof": 114372102065061,
-			"KitchenWing2_Shutters": 104641342519330,
-			"KitchenWing2_Stone": 85870494536569,
-			"KitchenWing2_Wall": 85156172683168
-		}
-	},
 	"ours": {
 		"model": 122613454292071,
 		"texture": 0,
@@ -1389,21 +1325,6 @@
 			"KitchenBody3_Roof": 139555242204045,
 			"KitchenBody3_Stone": 102834215705425,
 			"KitchenBody3_Wall": 121446789301021
-		}
-	},
-	"GranaryBody2": {
-		"model": 73768247835998,
-		"texture": 0,
-		"pieces": {
-			"GranaryBody2_Band": 75984697479549,
-			"GranaryBody2_Beam": 75040320127832,
-			"GranaryBody2_Board": 99428608963191,
-			"GranaryBody2_Door": 85759246444264,
-			"GranaryBody2_Roof": 104881862592601,
-			"GranaryBody2_Stone": 80359183446912,
-			"GranaryBody2_Surround": 135504733337625,
-			"GranaryBody2_TowerCap": 84710922560438,
-			"GranaryBody2_Wall": 95190213733100
 		}
 	},
 	"GranaryBody3": {
@@ -1690,6 +1611,85 @@
 			"TrainingCabin1_Beam": 84711991198147,
 			"TrainingCabin1_Glass": 129867353679448,
 			"TrainingCabin1_Roof": 101976357518122
+		}
+	},
+	"GranarySilo2": {
+		"model": 81179081902199,
+		"texture": 0,
+		"pieces": {
+			"GranarySilo2_Iron": 117268916789776,
+			"GranarySilo2_Planks": 124221633964848,
+			"GranarySilo2_Rivet": 114087685314850,
+			"GranarySilo2_Stone": 75400572573394,
+			"GranarySilo2_Timber": 122231530511521
+		}
+	},
+	"KitchenAwning2": {
+		"model": 72296310285577,
+		"texture": 0,
+		"pieces": {
+			"KitchenAwning2_Cap": 111122202312161,
+			"KitchenAwning2_Roof": 139977493233478
+		}
+	},
+	"KitchenBody2": {
+		"model": 99424354100390,
+		"texture": 0,
+		"pieces": {
+			"KitchenBody2_Beam": 118663388458526,
+			"KitchenBody2_Cap": 139558790385126,
+			"KitchenBody2_Chimney": 138098306348465,
+			"KitchenBody2_Lower": 114356772239682,
+			"KitchenBody2_Roof": 86824351469600,
+			"KitchenBody2_Shutters": 93808763912086,
+			"KitchenBody2_Stone": 80488242027713,
+			"KitchenBody2_Wall": 92113048302326
+		}
+	},
+	"KitchenLean2": {
+		"model": 74192541212539,
+		"texture": 0,
+		"pieces": {
+			"KitchenLean2_Lower": 79926311102430,
+			"KitchenLean2_Roof": 132868166416875,
+			"KitchenLean2_Shutters": 106396950314487,
+			"KitchenLean2_Stone": 85436743655321
+		}
+	},
+	"KitchenWing2": {
+		"model": 71401578792970,
+		"texture": 0,
+		"pieces": {
+			"KitchenWing2_Beam": 100818802184397,
+			"KitchenWing2_Roof": 82905880105115,
+			"KitchenWing2_Shutters": 98280305839505,
+			"KitchenWing2_Stone": 85870494536569,
+			"KitchenWing2_Wall": 85156172683168
+		}
+	},
+	"GranaryBody2": {
+		"model": 131243746879615,
+		"texture": 0,
+		"pieces": {
+			"GranaryBody2_Band": 88143826602447,
+			"GranaryBody2_Beam": 80729179876923,
+			"GranaryBody2_Board": 99428608963191,
+			"GranaryBody2_Door": 85759246444264,
+			"GranaryBody2_Roof": 96293629091077,
+			"GranaryBody2_Stone": 80359183446912,
+			"GranaryBody2_Surround": 81593616764709,
+			"GranaryBody2_TowerCap": 84710922560438,
+			"GranaryBody2_Wall": 95190213733100
+		}
+	},
+	"KitchenDormer2": {
+		"model": 94706257331013,
+		"texture": 0,
+		"pieces": {
+			"KitchenDormer2_Beam": 135926876088725,
+			"KitchenDormer2_Roof": 94301917260532,
+			"KitchenDormer2_Shutters": 139442173855237,
+			"KitchenDormer2_Wall": 106963641772226
 		}
 	}
 }

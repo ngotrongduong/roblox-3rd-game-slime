@@ -169,6 +169,10 @@ rope reads as rope only in SmoothPlastic (Fabric drew it near black).
 Era 2's joints (the same rules, item 22): the front's teal frame, the wing's side and the back's V and Λ braces cut to
 the members they meet, a rivet on each; seen in Play at level 20.
 
+2026-11-19 (items 24, 25, 27): era 2's roofs are the shared `TILE` (about 2,300 triangles of tiles over body, lean-to,
+wing and dormers), its timbers stand by rank, and rivets are one a spot (gable framing, the V meetings, one a lean-to
+post), none on corner posts, tie ends or sills; audit clean, no STILL SHUT.
+
 Era 4's joints (item 22): the front fan's spokes floated 0.48 behind the vault's end rib and stopped at its inner line,
 unriveted. They are deep bars now (`n` -0.32 to 0.4) that meet the rib from behind and run on under it, a rivet on the
 rib over each spoke; the half ring is flush with their faces, a rivet at each crossing. On the vault, a rivet on each

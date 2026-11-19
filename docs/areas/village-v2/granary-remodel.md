@@ -97,6 +97,12 @@ their first, greyer colour) and the front in one play test at level 20, daylight
 Play the great door walks in, the right wall stops from inside and out, and the wing opens into the hall as before.
 Not seen: a phone, the other levels of era 2, the porch and the back in Play.
 
+2026-11-19 (items 24, 25, 27): era 2's roofs are the shared `TILE`, its timbers stand by rank, and its rivets are gable
+framing, X crossings, one a porch post and the tower's (audit clean, bar the silo's hoop bolts). The owner's note on the
+roofs ("textture và cấu trúc của mái nhà cần phải đồng bộ"): the roof is SmoothPlastic as the Kitchen's, and the
+valleys are cut (the hall's left slope, the cross roof and the wing's own roof stop where their planes meet; 3,407
+triangles of roof).
+
 The joint audit (SKILL item 22, 2026-11-19). Faults found: every X panel's diagonals ended square 0.12 short of the
 bay's corners (a plaster notch in each); the hall gables' studs and king posts ended square under the slope (a wedge
 of plaster over each), and both king posts stood on nothing over the window; the front gable's counter brace ended in
