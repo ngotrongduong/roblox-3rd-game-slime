@@ -458,6 +458,14 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     - **No roof across a gable's face**: a hip's or a pent's eave stops at a gable's verges (the Granary's era 3 ran
       across its gablet's window); behind the gable the slope starts a little up from the wall (`tiled`'s `a_from`),
       not at its face, or the first course's lip shows through the plaster as a line.
+    - **What the audit of older bodies keeps finding** (the Granary's eras 1 and 2, 2026-11-19): an X panel's
+      diagonals drawn as bars ending short of the bay's corners (a plaster notch in each: clip each diagonal to the
+      bay with `cut_u`/`cut_v`, lap one under the other, a rivet near each end and on the crossing); studs and king
+      posts as boxes ending square under a sloped verge (a wedge of plaster: `member` cut on the roof's underside);
+      a king post standing on a window (give it a head rail between the window's posts); a module window wider than
+      its bay lying over the posts (scale it to the bay); a diagonal ending in the plaster past another (run it on
+      to a member or the roof). Where a gable has no rafters, the roof's underside is what the studs are cut on, and
+      no rivet goes there.
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.

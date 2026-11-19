@@ -97,6 +97,20 @@ their first, greyer colour) and the front in one play test at level 20, daylight
 Play the great door walks in, the right wall stops from inside and out, and the wing opens into the hall as before.
 Not seen: a phone, the other levels of era 2, the porch and the back in Play.
 
+The joint audit (SKILL item 22, 2026-11-19). Faults found: every X panel's diagonals ended square 0.12 short of the
+bay's corners (a plaster notch in each); the hall gables' studs and king posts ended square under the slope (a wedge
+of plaster over each), and both king posts stood on nothing over the window; the front gable's counter brace ended in
+the plaster past the strut; the back gable's struts ended square; the wing gables' king posts stopped short of the
+apex; the cross gable's king post floated on its window and its collar ran into the tiles; the red X before the porch
+stopped 0.3 short of the corner post; no rivets but on the tie beams and the wing's plates. Now: `xpanel` cuts each
+diagonal on the posts and rails, laps one under the other, a rivet near each end and on the crossing; studs, king
+posts and the cross gable's posts and collar cut along the roof's underside (`roof_cut`, `wcut`, `ccut`); a head rail
+over each gable window that has a king post on it (the front's at 16.2, the back's at 15.15, the cross gable's at
+19.26, its window lowered to 18.4 and 0.62 to fit under it); the counter brace runs to the roof; a rivet where every
+post meets a rail or a plate, on every stud's foot and every head rail's end, on the porch's beam, braces' feet and
+heads, the tower's string course and top band. The module's back windows (0.94) and the wing's upper ones (15, 0.74)
+now fit their bays instead of lying over the posts and rails. Seen in Play at 20 (`review/granary-era2-joints-*.jpg`).
+
 ## Era 3 (level 30)
 
 The sheet: a stone ground storey under a half-timbered one, a steep front gable with a smaller gable over it, a clock

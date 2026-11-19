@@ -1149,19 +1149,20 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		leanHi = LEAN_2[4]
 		-- the village's (his Window_Green): either side of the back door, three in the back gable, one in each upper
 		-- storey of the wing's front and back, two a storey on its outer wall, one in its cross gable (the front gable's
-		-- is with the gable)
+		-- is with the gable). Each fits its bay between the body's posts and rails (item 22: nothing over a timber); the
+		-- cross gable's under a head rail
 		local back = Vector3.new(0, 0, 1)
 		local wx, wc = hw + W.out, (WING_Z0 + wz1) / 2
 		for _, s in { -1, 1 } do
-			painted("Window_Green", b.face(s * 5.6, 4.9, d, back), 1)
+			painted("Window_Green", b.face(s * 5.6, 4.9, d, back), 0.94)
 			painted("Window_Green", b.face(s * 5, 12.9, d, back), 0.7)
 			painted("Window_Green", b.face(wx, 5.8, wc + s * 2.6, LEFT), 1)
 			painted("Window_Green", b.face(wx, 13, wc + s * 2.6, LEFT), 0.9)
 		end
 		painted("Window_Green", b.face(0, 13.6, d, back), 1.1)
-		painted("Window_Green", b.face(hw + W.out / 2, 14.8, WING_Z0, FRONT), 0.8)
-		painted("Window_Green", b.face(hw + W.out / 2, 14.8, wz1, back), 0.8)
-		painted("Window_Green", b.face(wx, 18.55, wc, LEFT), 0.65)
+		painted("Window_Green", b.face(hw + W.out / 2, 15, WING_Z0, FRONT), 0.74)
+		painted("Window_Green", b.face(hw + W.out / 2, 15, wz1, back), 0.74)
+		painted("Window_Green", b.face(wx, 18.4, wc, LEFT), 0.62)
 	elseif era == 3 and W then
 		leanHi = LEAN_3[4]
 		-- the town's (his stone arch): one each side of the door in the stone storey (the timbered one's two small ones

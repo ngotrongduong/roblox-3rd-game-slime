@@ -1500,21 +1500,6 @@
 			"Window_Green": 71594518990669
 		}
 	},
-	"GranaryBody2": {
-		"model": 127343688969295,
-		"texture": 0,
-		"pieces": {
-			"GranaryBody2_Band": 88405293945507,
-			"GranaryBody2_Beam": 88208605901620,
-			"GranaryBody2_Board": 99428608963191,
-			"GranaryBody2_Door": 85759246444264,
-			"GranaryBody2_Roof": 104881862592601,
-			"GranaryBody2_Stone": 80359183446912,
-			"GranaryBody2_Surround": 121018461112828,
-			"GranaryBody2_TowerCap": 84710922560438,
-			"GranaryBody2_Wall": 117063757529012
-		}
-	},
 	"GranaryBody5": {
 		"model": 93061291954728,
 		"texture": 0,
@@ -1690,6 +1675,21 @@
 			"GranaryBody1_Stone": 96844837701596,
 			"GranaryBody1_Thatch": 138781564603132,
 			"GranaryBody1_Timber": 84841212527382
+		}
+	},
+	"GranaryBody2": {
+		"model": 117266033231904,
+		"texture": 0,
+		"pieces": {
+			"GranaryBody2_Band": 75984697479549,
+			"GranaryBody2_Beam": 75040320127832,
+			"GranaryBody2_Board": 99428608963191,
+			"GranaryBody2_Door": 85759246444264,
+			"GranaryBody2_Roof": 104881862592601,
+			"GranaryBody2_Stone": 80359183446912,
+			"GranaryBody2_Surround": 135504733337625,
+			"GranaryBody2_TowerCap": 84710922560438,
+			"GranaryBody2_Wall": 117063757529012
 		}
 	}
 }

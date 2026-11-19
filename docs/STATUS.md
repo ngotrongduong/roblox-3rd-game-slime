@@ -18,7 +18,11 @@
   king posts' heads and feet, the vent's sill, the arch's feet and crown, the back door's head, the sill rails at the
   corner posts, the lean-to's beam, rails and braces, the clock tower's string course and top beam). Only
   `GranaryBody1_Iron` changed and was re-uploaded. Seen in Play at 10 (`review/granary-era1-joints-*.jpg`).
-- **Next**: the joint audit with item 22 on the Granary's eras 2, 3 (back and sides), 4 and 5, then the Kitchen's eras 4
+- **Done, the Granary's era-2 joints**: the X panels' diagonals cut into their corners (they stopped short, a notch of
+  plaster in each), the gables' studs and king posts cut along the roof, head rails for the king posts over the gable
+  windows, the counter braces to the roof, a rivet on every joint; four module windows resized to fit their bays
+  (`granary-remodel.md`, "Era 2"). `GranaryBody2` re-uploaded. Seen in Play at 20 (`review/granary-era2-joints-*.jpg`).
+- **Next**: the joint audit with item 22 on the Granary's eras 3 (back and sides), 4 and 5, then the Kitchen's eras 4
   and 5, then the Garden, Breeding House, Training Hall and Dock, then the emblems.
 
 ## 2026-11-19 — the Kitchen's era 3: beams, diagonals, square and round windows (the owner's notes)

@@ -1128,27 +1128,39 @@ def granary2():
 		own = {k: M() for k in FIELDS if k not in alias}
 		return {k: own[alias.get(k, k)] for k in FIELDS}
 
-	def under(u):
-		# the hall roof's underside over a gable, `u` from the ridge line
-		return ridge - pitch * abs(u) - drop
-
 	def post(t, u, v0, v1, w=0.8, slot="Beam"):
 		lbox(t[slot], u - w / 2, u + w / 2, v0, v1, P0, P1, 0.06)
 
 	def rail(t, u0, u1, v0, v1, slot="Beam"):
 		lbox(t[slot], u0, u1, v0, v1, P0, P1 - 0.04, 0.06)
 
-	def brace(t, a, b, slot="Beam", w=0.5):
-		n = (P0 + P1) / 2 - 0.02
-		G.bar(t[slot], (a[0], n, a[1]), (b[0], n, b[1]), P1 - P0 - 0.06, w)
+	def rivet(t, u, v, r=0.14, n=P1 - 0.02):
+		# a rivet head on a joint (the owner's rule, 2026-11-19: one at every joint), its foot just in the face at n
+		G.stud(t["Band"], (u, n, v), (0, 1, 0), r)
+
+	UP, LOW = P1 - 0.06, P1 - 0.09  # (a diagonal's face; the one lapped under it at a crossing)
+
+	def strut(t, a, b, cuts, slot="Beam", w=0.45, n1=UP, heads=0.0):
+		# a diagonal from a to b (u, v), both on the faces it meets, its ends cut on them (`cuts`: no gap in a corner,
+		# nothing past it); with `heads`, a rivet that far in from each end
+		du, dv = b[0] - a[0], b[1] - a[1]
+		member(t[slot], (a[0] - du * 0.3, a[1] - dv * 0.3), (b[0] + du * 0.3, b[1] + dv * 0.3), w, P0 + 0.01, n1, cuts)
+		if heads:
+			k = heads / math.hypot(du, dv)
+			for f in (k, 1 - k):
+				rivet(t, a[0] + du * f, a[1] + dv * f, 0.12, n1 - 0.01)
 
 	def xpanel(t, u0, u1, v0, v1, slot="Beam", w=0.45):
-		# an X between two posts' inner edges u0..u1 and two rails' v0..v1
-		brace(t, (u0 + 0.12, v0 + 0.12), (u1 - 0.12, v1 - 0.12), slot, w)
-		brace(t, (u0 + 0.12, v1 - 0.12), (u1 - 0.12, v0 + 0.12), slot, w)
+		# an X filling a bay between two posts' inner edges u0..u1 and two rails' faces v0..v1, each diagonal cut on
+		# the posts and the rails, the second lapped under the first; a rivet near each end and one on the crossing
+		box = (cut_u(u0, 1), cut_u(u1, -1), cut_v(v0, 1), cut_v(v1, -1))
+		strut(t, (u0, v0), (u1, v1), box, slot, w, UP, 0.6)
+		strut(t, (u0, v1), (u1, v0), box, slot, w, LOW, 0.6)
+		rivet(t, (u0 + u1) / 2, (v0 + v1) / 2, 0.12, UP - 0.01)
 
-	def rivet(t, u, v, r=0.14):
-		G.stud(t["Band"], (u, P1 - 0.02, v), (0, 1, 0), r)
+	def roof_cut(s):
+		# the hall roof's underside over a gable, on the s side: a timber's head cut along it
+		return cut_line((0, ridge - drop), -s * pitch, -1)
 
 	def foot_courses(t, u0, u1):
 		courses(t["Stone"], u0, u1, 0, foot, -0.35, 0.3, 2, 1.7)
@@ -1208,16 +1220,27 @@ def granary2():
 		u0, u1 = sorted((s * 6.7, s * 9.2))
 		for v0, v1 in ((2.2, 2.7), (5.4, 5.9), (8.4, 8.9)):
 			rail(t, u0, u1, v0, v1, "Surround")
+			for u in (6.3, 9.6):
+				rivet(t, s * u, (v0 + v1) / 2)
 		xpanel(t, u0, u1, 2.7, 5.4, "Surround")
 		xpanel(t, u0, u1, 8.9, tie[0], "Surround")
 	gable_wall(t)
+	# (the owner's item 22: the studs and the king post cut along the roof's underside, the king post on a head rail
+	# over the module's window (12.6 to 16.2), the strut from the tie to a stud's side, the counter brace from the stud's
+	# foot to the roof, a rivet on every joint)
+	head = 16.2
+	rail(t, -2.5, 2.5, head, head + 0.45)
 	for s in (-1, 1):
-		post(t, s * 2.9, tie[1], under(3.3) - 0.15)
-		brace(t, (s * 7.9, tie[1] + 0.05), (s * 3.3, 15.6))
-		brace(t, (s * 3.3, tie[1] + 0.05), (s * 6.3, 13.6), w=0.42)
-		for u in (9.0, 6.3, 2.9):
+		member(t["Beam"], (s * 2.9, tie[1]), (s * 2.9, ridge), 0.8, P0, P1, [roof_cut(s)])
+		strut(t, (s * 7.9, tie[1]), (s * 3.3, 15.6), [cut_v(tie[1], 1), cut_u(s * 3.3, s)], heads=0.6)
+		strut(t, (s * 3.3, tie[1]), (s * 6.65, 13.82), [cut_v(tie[1], 1), cut_u(s * 3.3, s), roof_cut(s)], w=0.42, n1=LOW)
+		rivet(t, s * 3.81, tie[1] + 0.32, 0.12, LOW - 0.01)  # (the counter brace's foot)
+		rivet(t, s * 5.93, 13.37, 0.12, UP - 0.01)  # (where it crosses the strut)
+		for u in (9.6, 6.3, 2.9):
 			rivet(t, s * u, (tie[0] + tie[1]) / 2)
-	post(t, 0, 16.45, under(0.4) - 0.1)
+		rivet(t, s * 2.9, head + 0.22)  # (the head rail on the stud)
+	member(t["Beam"], (0, head + 0.45), (0, ridge), 0.8, P0, P1, [roof_cut(-1), roof_cut(1)])
+	rivet(t, 0, head + 0.85)
 	F[0].put(out, t)
 
 	# the great door's ring of brick: legs of courses, an impost, thirteen voussoirs with a joint between each, a keystone
@@ -1278,6 +1301,12 @@ def granary2():
 		u0, u1 = sorted((s * 8.0, s * 9.4))
 		rail(t, u0, u1, 6.0, 6.4, "Surround")
 		xpanel(t, u0, u1, 2.7, 6.0, "Surround", 0.4)
+		for u in (9.7, 7.65, 3.6, door_w / 2 + 0.3):
+			rivet(t, s * u, 2.45)  # (the sill rail)
+			rivet(t, s * u, 7.65)  # (the rail across)
+		for u in (9.7, 7.65):
+			rivet(t, s * u, 6.2)  # (the red rail over the X)
+		rivet(t, s * (door_w / 2 + 0.3), BASE + door_h + 0.25)  # (the door's head rail)
 	rail(t, -9.4, 9.4, 7.4, 7.9)
 	rail(t, -door_w / 2 - 0.6, door_w / 2 + 0.6, BASE + door_h, BASE + door_h + 0.5)
 	lbox(t["Stone"], -door_w / 2 - 0.6, door_w / 2 + 0.6, 0, BASE, -0.35, 0.3, 0.06)
@@ -1293,13 +1322,22 @@ def granary2():
 		# the hood's two brackets
 		G.bar(t["Beam"], (s * 2.4, 0.2, 5.9), (s * 2.4, 1.2, 6.65), 0.3, 0.3)
 	gable_wall(t)
+	# (item 22: the studs and the king post cut along the roof's underside, the king post on a head rail over the
+	# module's middle window (12.1 to 15.1), the struts from the head rail by the studs to the king post's sides)
+	head = 15.15
+	rail(t, -2.2, 2.2, head, head + 0.45)
 	for s in (-1, 1):
-		post(t, s * 2.6, tie[1], under(3.0) - 0.15)
-		post(t, s * 6.75, tie[1], under(7.05) - 0.1, 0.6)
-		brace(t, (s * 2.25, 15.6), (s * 0.4, 17.6), w=0.4)
+		member(t["Beam"], (s * 2.6, tie[1]), (s * 2.6, ridge), 0.8, P0, P1, [roof_cut(s)])
+		member(t["Beam"], (s * 6.75, tie[1]), (s * 6.75, ridge), 0.6, P0, P1, [roof_cut(s)])
+		strut(t, (s * 2.2, head + 0.45), (s * 0.4, head + 2.45), [cut_v(head + 0.45, 1), cut_u(s * 2.2, -s), cut_u(s * 0.4, s)],
+			w=0.4, heads=0.5)
 		for u in (9.7, 7.65, 3.6):
 			rivet(t, s * u, (tie[0] + tie[1]) / 2)
-	post(t, 0, 15.35, under(0.4) - 0.1)
+		for u in (2.6, 6.75):
+			rivet(t, s * u, tie[1] + 0.35)  # (the stud on the tie)
+		rivet(t, s * 2.6, head + 0.22)  # (the head rail on the stud)
+	member(t["Beam"], (0, head + 0.45), (0, ridge), 0.8, P0, P1, [roof_cut(-1), roof_cut(1)])
+	rivet(t, 0, head + 0.85)
 	F[1].put(out, t)
 	tiled(roof, "x", (d + 1.6, 6.85), (d, 7.95), -2.8, 2.8, 3, 0.3)
 
@@ -1322,9 +1360,17 @@ def granary2():
 	for z in lean_z:
 		if z < d - 0.8:
 			post(t, d / 2 - z, 2.7, 9.5)
-	u0, u1 = sorted((d / 2 - 0.8, d / 2 - 3.9))
+			rivet(t, d / 2 - z, 2.45)
+			rivet(t, d / 2 - z, 9.85)
+	for u in (-d / 2 + 0.23, d / 2 - 0.23):  # (the corner posts: the sill rail and the plate on them)
+		rivet(t, u, 2.45)
+		rivet(t, u, 9.85, 0.14, P1 + 0.02)
+	# the red X before the porch, from the first post to the corner post's inner face (it stopped 0.3 short of it)
+	u0, u1 = d / 2 - 3.9, d / 2 - 0.5
 	rail(t, u0, u1, 5.4, 5.9, "Surround")
 	xpanel(t, u0, u1, 2.7, 5.4, "Surround", 0.4)
+	for u in (u0 - 0.4, u1 + 0.27):
+		rivet(t, u, 5.65)
 	F[3].put(out, t)
 
 	# the hall's corner posts, through the corner (behind the front's red ones)
@@ -1366,31 +1412,57 @@ def granary2():
 		for v0, v1 in ((2.2, 2.7), (4.6, 5.1), (9.4, 10.0), (13.4, 13.9)):
 			a, b = sorted((sg * 10.8, sg * 18.7))
 			rail(t, a, b, v0, v1)
+			for x in (10.4, 13.0, 16.5, 19.1):
+				rivet(t, sg * x, (v0 + v1) / 2)
 		a, b = sorted((sg * 10.3, sg * 19.2))
 		lbox(t["Beam"], a, b, 16.1, 16.7, P0, P1 + 0.04, 0.07)
 		for x0, x2 in ((10.8, 12.6), (16.9, 18.7)):
 			a, b = sorted((sg * x0, sg * x2))
 			xpanel(t, a, b, 5.1, 9.4)
-		post(t, sg * wxc, 16.7, w_h + w_rise - wdrop - 0.6, 0.7)
+		# its gable (item 22): the king post and the struts on the plate, cut along the roof's underside and on the
+		# king post's sides, a rivet on every joint
+
+		def wcut(side):
+			return cut_line((sg * wxc, w_h + w_rise - wdrop), -side * sg * wp, -1)
+
+		member(t["Beam"], (sg * wxc, 16.7), (sg * wxc, w_h + w_rise), 0.7, P0, P1, [wcut(-1), wcut(1)])
+		rivet(t, sg * wxc, 17.1)
 		for x in (11.4, 18.1):
-			brace(t, (sg * x, 16.9), (sg * (wxc + (0.4 if x > wxc else -0.4)), 19.6), w=0.42)
+			side = 1 if x > wxc else -1
+			hx = sg * (wxc + side * 0.35)
+			strut(t, (sg * x, 16.7), (hx, 19.6), [cut_v(16.7, 1), cut_u(hx, sg * side), wcut(side)], w=0.42, heads=0.5)
 		for x in (10.4, 13.0, 16.5, 19.1):
-			rivet(t, sg * x, 16.4)
+			rivet(t, sg * x, 16.4, 0.14, P1 + 0.02)
 		face.put(out, t)
 	t = mk()
 	wall(t["Wall"], -w_len / 2 + T, w_len / 2 - T, foot, w_h)
 	G.prism(t["Wall"], [(-4.8 + cdrop, w_h), (4.8 - cdrop, w_h), (0, ridge - cdrop)], -T, 0)
 	for u in (-9.1, -4.8, 0, 4.8, 9.1):
 		post(t, u, foot, 15.1)
+		for v in (2.45, 9.7):
+			rivet(t, u, v)
+		rivet(t, u, 15.4, 0.14, P1 + 0.02)
 	for v0, v1 in ((2.2, 2.7), (9.4, 10.0)):
 		rail(t, -8.7, 8.7, v0, v1)
 	lbox(t["Beam"], -w_len / 2 - 0.3, w_len / 2 + 0.3, 15.1, 15.7, P0, P1 + 0.04, 0.06)
 	for s in (-1, 1):
 		a, b = sorted((s * 5.2, s * 8.7))
 		xpanel(t, a, b, 2.7, 9.4)
-		post(t, s * 1.5, 17.5, ridge - 1.75 - cdrop - 0.1, 0.5)
-	lbox(t["Beam"], -4.0, 4.0, 16.9, 17.5, P0, P1 + 0.04, 0.06)
-	post(t, 0, 19.6, ridge - 0.3 - cdrop - 0.1, 0.5)
+	# the cross roof's gable (item 22): a collar cut along the roof's underside, posts on it beside the module's
+	# window (17.56 to 19.24) cut along the roof, a head rail over the window, the king post on it to the apex
+
+	def ccut(s):
+		return cut_line((0, ridge - cdrop), -s, -1)
+
+	member(t["Beam"], (-5.0, 17.2), (5.0, 17.2), 0.6, P0, P1 + 0.04, [ccut(-1), ccut(1)])
+	c_head = 19.26
+	lbox(t["Beam"], -1.25, 1.25, c_head, c_head + 0.3, P0, P1 - 0.04, 0.04)
+	for s in (-1, 1):
+		member(t["Beam"], (s * 1.5, 17.5), (s * 1.5, ridge), 0.5, P0, P1, [ccut(s)])
+		rivet(t, s * 1.5, 17.8, 0.12)
+		rivet(t, s * 1.5, c_head + 0.15, 0.12)
+	member(t["Beam"], (0, c_head + 0.3), (0, ridge), 0.5, P0, P1, [ccut(-1), ccut(1)])
+	rivet(t, 0, c_head + 0.15, 0.12, P1 - 0.06)
 	wo.put(out, t)
 	# its inner wall over the hall's eave, a plate under the wing's own eave
 	mbox(out["Wall"], hw, hw + T, wall_h - 0.3, w_h, wz0 + T, wz1 - T)
@@ -1435,11 +1507,16 @@ def granary2():
 	raf = hi - 0.41  # the rafters' middle line at the wall
 	mbox(wood, -hw - 0.3, -hw, raf - 0.6, raf - 0.16, z0 - 0.3, z1 + 0.3, 0.05)
 	mbox(wood, px - 0.25, px + 0.25, beam_y - 0.25, beam_y + 0.25, z0 - 0.3, z1 + 0.3, 0.05)
+	band = out["Band"]
 	for i, z in enumerate(lean_z):
 		mbox(stone, px - 0.55, px + 0.55, FLOOR - 0.4, FLOOR + 0.3, z - 0.55, z + 0.55, 0.08)
 		mbox(wood, px - 0.3, px + 0.3, FLOOR + 0.3, beam_y - 0.25, z - 0.3, z + 0.3, 0.07)
+		# rivets on the open side (item 22): the beam on the post, the braces' feet on it, each brace's head on the beam
+		mrivet(band, (px - 0.23, beam_y, z), (-1, 0, 0), 0.14)
+		mrivet(band, (px - 0.28, beam_y - 1.45, z), (-1, 0, 0), 0.13)
 		for dz in ((1.4,) if i == 0 else (-1.4,) if i == 5 else (-1.4, 1.4)):
 			mbar(wood, (px, beam_y - 1.7, z), (px, beam_y - 0.15, z + dz), 0.3, 0.32)
+			mrivet(band, (px - 0.23, beam_y - 0.1, z + dz * 0.92), (-1, 0, 0), 0.13)
 		mbar(wood, (px, beam_y - 1.2, z), (px + 1.3, raf - slope * (lo_out - 1.6) - 0.2, z), 0.3, 0.32)
 		mbar(wood, (-hw - run + 0.3, raf - slope * (run - 0.3), z), (-hw, raf, z), 0.3, 0.32)
 
@@ -1462,6 +1539,14 @@ def granary2():
 	for grow, y0, y1, ch in ((0.3, string_y - 0.25, string_y + 0.25, 0.06), (0.5, shaft_top, top, 0.1)):
 		mbox(board, -tw / 2 - grow, tw / 2 + grow, y0, y1, zt - tw / 2 - grow, zt + tw / 2 + grow, ch)
 	mbox(board, -tw / 2 - 0.85, tw / 2 + 0.85, top, top + 0.3, zt - tw / 2 - 0.85, zt + tw / 2 + 0.85, 0.08)
+	# a rivet where the string course and the top band cross each corner post, on every face (item 22)
+	for y, o in ((string_y, tw / 2 + 0.28), ((shaft_top + top) / 2, tw / 2 + 0.48)):
+		for k in (-1, 1):
+			a = k * (tw / 2 - 0.125)
+			mrivet(out["Band"], (a, y, zt - o), (0, 0, -1), 0.15)
+			mrivet(out["Band"], (a, y, zt + o), (0, 0, 1), 0.15)
+			mrivet(out["Band"], (o, y, zt + a), (1, 0, 0), 0.15)
+			mrivet(out["Band"], (-o, y, zt + a), (-1, 0, 0), 0.15)
 	# its cap: a flared pyramid of tile courses, each over the one below
 	hb, y0, n, prof = (tw + 1.8) / 2, top + 0.3, 7, []
 	for k in range(n):
