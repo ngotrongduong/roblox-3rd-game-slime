@@ -6747,22 +6747,22 @@
    },
    "DockBody2_Gold": {
     "size_studs_xyz": [
-     16.245,
-     4.47,
-     11.274
+     0.44,
+     0.44,
+     0.418
     ],
     "centre_studs_xyz": [
-     -2.0,
-     4.615,
-     33.772
+     -0.96,
+     2.6,
+     39.2
     ],
-    "triangles": 332,
+    "triangles": 100,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 0.832
+    "signed_volume": 0.039
    },
    "DockBody2_Board": {
     "size_studs_xyz": [
@@ -6786,12 +6786,12 @@
    "DockBody2_Roof": {
     "size_studs_xyz": [
      19.939,
-     7.952,
+     7.702,
      12.2
     ],
     "centre_studs_xyz": [
      -2.0,
-     10.892,
+     10.767,
      33.8
     ],
     "triangles": 1926,
@@ -6822,7 +6822,7 @@
     "signed_volume": 0.023
    }
   },
-  "triangles": 4738
+  "triangles": 4506
  },
  "DockBody3": {
   "objects": {

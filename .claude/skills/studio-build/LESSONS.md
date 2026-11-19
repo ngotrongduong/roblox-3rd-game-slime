@@ -390,8 +390,11 @@ was left there (this game has none); read it there if a cave is ever wanted.
   symmetric features; trust front and back for heights, judge a side by outline only.
 - Wrong way: a side feature (the middle post) placed at the sheet's stud distance although the module's house is 10.4
   deep and the sheet's about 17. Right way: place it as a fraction of the length (0.42 of the way back).
-- Wrong way: the ridge roll copied at the mould's height while the sheet's stood a stud higher. Right way: after the
-  overlay, lift the roll alone (here RID + 0.45); the pitch and the eave stay.
+- Wrong way: the ridge roll lifted alone to the sheet's height (RID + 0.45, its radius 0.34): its underside stood over
+  the top course and the sky showed under it from the side; the owner saw it at once ("hàng ngói trên cùng sao nó lại
+  lơ lửng thế kia?", 2026-11-20). Right way: the roll seated as every house's (RID + 0.2, its underside under the
+  apex); a ridge the sheet draws higher is a steeper pitch, not a lifted roll. Shoot every ridge once from the side at
+  its own height.
 - Wrong way: a corner post and the front's jamb sharing one pad drawn as two thin boxes in the shell. Right way: one
   `Post` ghost each in the module (corner and jamb), under the new body, so the front stays walkable.
 - Wrong way: a remodelled body uploaded over its old rows: `rows_to_config` sets only rows that exist (`MISSING` for a

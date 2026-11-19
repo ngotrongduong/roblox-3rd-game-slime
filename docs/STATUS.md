@@ -35,7 +35,8 @@
   door, two arched windows and one in the gable (`Window_Arch`, 6 open, 0 dark), the new `TILE`, rafters by item 28,
   ranks, rivets, roof SmoothPlastic. Fixed in Play: the net hung behind a back window (now on the side wall) and the
   old body's frame, glass and shutter rows were left in the config (taken out). Seen at levels 11 and 20 and walked
-  into, `review/dock-era2-*.jpg`.
+  into, `review/dock-era2-*.jpg`. The owner's notes, done and seen in Play: the ridge roll floated over the top course
+  (it was lifted 0.25 over every house's; now seated as theirs), and the two gold knee braces on the front are gone.
 - **Done: era 2 of all six houses.** Next, when the owner sets it: era 3 of the six the same way, one at a time.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).

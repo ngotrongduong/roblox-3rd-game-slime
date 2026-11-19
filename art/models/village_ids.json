@@ -1668,19 +1668,6 @@
 			"TrainingBody2_Wall": 119509567029464
 		}
 	},
-	"DockBody2": {
-		"model": 124241239614969,
-		"texture": 0,
-		"pieces": {
-			"DockBody2_Beam": 93134607470908,
-			"DockBody2_Board": 83063522187771,
-			"DockBody2_Gold": 91710454242309,
-			"DockBody2_Iron": 86414416652378,
-			"DockBody2_Roof": 138427062899777,
-			"DockBody2_Stone": 71377794617614,
-			"DockBody2_Wall": 129825541059672
-		}
-	},
 	"DockLight2": {
 		"model": 137580304884013,
 		"texture": 0,
@@ -1699,6 +1686,19 @@
 			"DockTall2_Red": 76628018186178,
 			"DockTall2_Stone": 101383843333748,
 			"DockTall2_White": 101558919991893
+		}
+	},
+	"DockBody2": {
+		"model": 85854710592887,
+		"texture": 0,
+		"pieces": {
+			"DockBody2_Beam": 93134607470908,
+			"DockBody2_Board": 83063522187771,
+			"DockBody2_Gold": 140326582111429,
+			"DockBody2_Iron": 86414416652378,
+			"DockBody2_Roof": 81940434700609,
+			"DockBody2_Stone": 71377794617614,
+			"DockBody2_Wall": 129825541059672
 		}
 	}
 }

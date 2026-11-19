@@ -109,3 +109,9 @@ back, side, top: the roof whole, no shell through it, both back windows seen thr
 inside, the side walls stop the player at 17.7 across from inside and at 20.0 from outside, the back wall at 23.6 deep.
 No Dock errors in the console. Shots: `review/dock-era2-l20-front.jpg`, `-l20-back.jpg`, `-l20-side.jpg`,
 `-l20-top.jpg`, `-l11.jpg`. Not seen: a phone; era 1's net still hangs behind its back window at x +4.2 (left as it was).
+
+The owner's notes (2026-11-20): "hàng ngói trên cùng sao nó lại lơ lửng thế kia?": round 1's lift of the ridge roll
+(RID + 0.45) is undone, the roll sits at RID + 0.2 as on every house, on the top course; "bỏ 2 thanh màu vàng ở 2 bên
+nhà cá đi": the sheet's two gold knee braces and their balls on the front are gone (the blue haunch braces stay; the
+`Gold` mesh is the back door's knob only). `DockBody2` re-uploaded, seen in Play at level 20 from the side at the
+ridge's height and from the front: `review/dock-era2-ridge-seated.jpg`, `review/dock-era2-front-no-gold.jpg`.

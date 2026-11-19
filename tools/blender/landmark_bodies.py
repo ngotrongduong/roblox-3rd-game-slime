@@ -8202,7 +8202,9 @@ def dock_set(era):
 			for sz in (-1, 1):
 				zf = lambda x, sz=sz: (Z0 - flare(x) + 0.3) if sz < 0 else (Z1 + flare(x) - 0.3)
 				verge_tiles(roof, (s * (XE + 0.05), EY, zf(XE)), (0, RID, zf(0)), off=(s * P * 0.3 / hy, 0.3 / hy, 0))
-		ridge_rolls(roof, (0, RID + 0.45, Z0 - 0.4), (0, RID + 0.45, Z1 + 0.4))  # (round 1: the sheet's roll stands higher)
+		# (seated as every house's, 0.2 over the apex: lifted to the sheet's 0.45 it floated over the top course in Play,
+		# the owner, 2026-11-20: "hàng ngói trên cùng sao nó lại lơ lửng thế kia?")
+		ridge_rolls(roof, (0, RID + 0.2, Z0 - 0.4), (0, RID + 0.2, Z1 + 0.4))
 
 		def pad(s, xa, xb, za, zb):
 			# a blue pad on a thin stone foot
@@ -8247,7 +8249,8 @@ def dock_set(era):
 				# the sill under the gable's window
 				lbox(bm, -1.45, 1.45, DF + 8.5, DF + 8.68, -0.06, 0.3, 0.03)
 
-		# the front: the lintel on its haunch braces, the gold knee braces, a strip of plaster by each jamb
+		# the front: the lintel on its haunch braces, a strip of plaster by each jamb (the sheet's gold knee braces and their
+		# balls left out: the owner, 2026-11-20, "bỏ 2 thanh màu vàng ở 2 bên nhà cá đi")
 		t = mk()
 		bm = t["Beam"]
 		gable(t, True)
@@ -8255,9 +8258,7 @@ def dock_set(era):
 		for s in (-1, 1):
 			member(bm, (s * 6.75, DF + 3.9), (s * 5.1, top - TIE + 0.1), 0.9, -0.06, FR,
 				(cut_v(top - TIE, -1), cut_u(s * JB, -s)))
-			member(t["Gold"], (s * 8.0, DF + 5.2), (s * 5.6, top - TIE + 0.1), 0.5, -0.06, FB, (cut_v(top - TIE, -1),))
-			G.ball(t["Gold"], (s * 7.5, FB, DF + 5.0), 0.32)
-			# (the plaster by the jamb and over it, behind the haunch and the gold brace)
+			# (the plaster by the jamb and over it, behind the haunch)
 			lbox(t["Wall"], s * JB, s * PX0, PAD, DF + 4.4, -T, 0)
 			plate(t["Wall"], [(s * 5.0, DF + 4.4), (s * PX0, DF + 4.4), (s * PX0, top - TIE), (s * 5.0, top - TIE)], -T, 0)
 		front.put(body, t)
