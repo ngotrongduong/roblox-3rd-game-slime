@@ -506,6 +506,20 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     rise, a back wall ghost as thin as its door) and walk in to look back at each wall. `window_cut.py` never cuts an
     open truss (its king post stands before the gable's window comes). An add-on's roof (a lean-to) is read against
     every wall window on the side overlay.
+24. **Where a rivet goes, and one post a corner** (the owner, 2026-11-19, the Garden's era 1, after three tries:
+    "đinh gắn ở vị trí giao nhau ở giữa chứ không phải ở chỗ 2 thanh chạm vào nhau", then "ok, đúng thế"; LESSONS
+    "The Garden's era 1: rivets and corners"). Items 21 and 22 say a rivet on every joint; this is WHERE:
+    - Each joint has a timber that runs on (post, beam, rail, tie) and one that stops on it. The rivet sits on the
+      running timber's middle line, straight across from where the stopping timber's middle line meets it. Timbers
+      crossing square: where the middle lines cross. NOT on the seam where the two touch, NOT on the diagonal's
+      middle line run on to the running timber (a shallow brace's lands far off).
+    - One rivet a spot: two joints at one place (a knee brace's head and a rafter's foot on the tie; a rail and a
+      brace's foot on a corner post) share one. Dark iron, the era's `Iron` slot, as on the Granary; never gold.
+    - ONE post at each wall corner, both walls' timbers running into it (plate, ties, rails, braces), its faces flush
+      with theirs; one stone pad under it. Never a post per wall.
+    - Nothing hangs over a rivet: a lantern or a sign goes between a post's rivets.
+    - Before building, list each face's rivets as (u, v) with the joint each serves; check doubles and covers; then
+      build once. The Granary's era 1 is the model to look at first.
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.

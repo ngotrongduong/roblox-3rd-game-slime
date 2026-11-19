@@ -1,5 +1,18 @@
 # Status
 
+## 2026-11-19 — the Garden's era 1 rivets and corners: PAUSED, code not committed
+
+- **The owner's rule, settled** (landmark-build item 24, LESSONS "The Garden's era 1: rivets and corners"): a rivet
+  sits on the running timber's middle line, straight across from where the stopping timber's middle line meets it
+  (the middle of the crossing, not the seam where they touch); one rivet a spot; dark iron (`Iron` slot); one post a
+  wall corner shared by both walls; no lantern over a rivet.
+- **Not committed, not built**: `tools/blender/landmark_bodies.py` (era 1's crossing rivets, one post a corner) and
+  `src/server/Garden.luau` (the `Iron` slot, era 1's part shell). `ConfigMeshyKit.luau` and `village_ids.json` hold the
+  previous upload (rivets on the seams). The exact rivet numbers and steps to finish (build, re-upload, preview every
+  joint, Play level 10, checks, commit) are in the hand-over note
+  `C:\Users\ngotr\AppData\Roaming\Claude\side-session-notes\local_5c4baaf2-8309-43cd-9a97-39fe2ca24ef0\landmark-joints-windows-handover.md`.
+- **Not verified**: none of the crossing version has been seen in Studio.
+
 ## 2026-11-19 — the Garden's era 1 remodelled from its four-side sheet
 
 - **The owner's order**: a house not yet rebuilt to its sheet is rebuilt first, measured on a grid ("Nếu toà nhà chưa

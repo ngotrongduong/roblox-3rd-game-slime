@@ -861,6 +861,26 @@ the frame too thin, proportions off, the silo bare, the thatch rolled, his windo
   `ServerStorage.VillageEvents.AreaLevelChanged:Fire(player, "garden", level)`; shoot with a scriptable camera on
   RenderStepped (`_G.ShotCF`).
 
+**The Garden's era 1: rivets and corners, three tries (2026-11-19, `garden_set` era 1; landmark-build item 24)**:
+- **Wrong 1, gold studs where they looked nice**: gold rivets off the joints, two posts at a corner (one a wall),
+  several rivets at one spot. The owner: dark iron as on the Granary, a rivet only where timbers meet, one at a spot,
+  braces truly meeting their posts and beams, ONE post a corner shared by both walls.
+- **Wrong 2, the rivet on the seam**: I put each rivet on the line where the two timbers touch (the brace's end on the
+  post's edge). He: "đinh gắn ở vị trí giao nhau ở giữa chứ không phải ở chỗ 2 thanh chạm vào nhau". A rivet on a seam
+  sits half on each timber and reads as loose.
+- **Wrong 3 (caught before building), the diagonal's axis run on**: extending a shallow diagonal's middle line to the
+  running timber's middle line lands far along it (a strut foot under a stud). Project straight across instead.
+- **Right (he: "ok, đúng thế")**: each joint has a timber that RUNS ON (post, beam, rail, tie) and one that STOPS on
+  it. The rivet sits on the running timber's middle line, straight across from where the stopping timber's middle line
+  meets it: the middle of the crossing. Two timbers crossing square: where their middle lines cross. Two joints at one
+  spot (a knee brace's head and a rafter's foot on the tie; a rail and a brace foot on a corner post) share ONE rivet
+  between them. Rivets in the era's `Iron` slot (`IRON`, the Granary's colour), at the timber's face (G1F 0.2).
+- **Fittings off the rivets**: the porch lantern hid the post's two rivets; it hangs between them now (FLOOR + 3.24,
+  scale 0.9). Before a build, list every rivet of a face with its (u, v) and look for coincident pairs and anything
+  that covers one.
+- **Work by the joint's logic, the Granary's era 1 as the model**: I lost two rounds placing rivets by eye. Reason
+  per joint (which timber runs, which stops, where the middle lines are), write the numbers, then build once.
+
 **The owner's fences and gates round the yards (2026-11-18, `src/server/YardKit.luau`)**:
 - **Where a section's posts stand**: a fence GLB with the half turn has its +x end at the section's START in the
   game. A section with its start post cut (`tools/blender/fence_open.py`, `<key>_open.glb`) keeps one post at its
