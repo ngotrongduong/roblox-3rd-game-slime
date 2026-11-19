@@ -59,3 +59,55 @@ Still different from the sheet: the tower stands 5.5 further out than drawn (the
 corner, which its other views contradict; out here its legs clear the straw); the straw is a smooth face with a
 sawtooth fringe, not strands; the house is 13.2 deep against the side view's 21.3 (the owner's depth); the sheet's gold
 bolts everywhere are not our standard.
+
+## Era 2 (levels 11 to 20), 2026-11-20
+
+Sheet `docs/areas/village-v2/views/training_views_era2.webp` (2x2: front, left / back, right). Measured with
+`tools/map/sheet_compare.py` overlays and pixel grids (front 0.0417 stud a pixel, ground 568, centre x 297; the back's
+own centre is 1.7 studs off the front's: the door's and the windows' mean; the side is drawn longer than the owner's
+13.2 depth, so side positions are fractions of its length). Builder: `training_set(2)` in
+`tools/blender/landmark_bodies.py` (`TrainingBody2`, `TrainingTower2`, `TrainingTall2`).
+
+Measured: wall top 7.5 (wallH 7.1, was 6.8), ridge roll 14.7, eave tip 7.6 at x 11.5, tie 7.1 to 7.95, rails 5.4 to
+6.1, side posts at +-2.3 and corners, side windows 1.65 wide and 3.2 high from y 2.0, three a side at +-4.4; back door
+2.8 wide and 4.4 high, windows at +-5.8 (1.7 wide, 2.8 high), gable window at y 9.9, posts at +-3.3; tower band 13.2 to
+14.1, lantern storey to 16.2, eave 16.4, apex 19, finial 21.2.
+
+| What | Drawing | Game before | New |
+|---|---|---|---|
+| Roof | red barrel tiles, pitch 0.62 | clay tiles part roof | `tile_roof` / `verge_tiles` / `ridge_rolls` (TILE), ridge 14.7 |
+| Front | wide arch, jamb posts, ring, tie | two posts under a tie | arch 7.2 half wide to 6.8, blue ring, jambs on pads, tie |
+| Gables | rafters, studs, crest | closed boards | two main rafters flush, studs cut on them, 5 front and 7 back iron rivets |
+| Sides | three arched windows, rail, posts | boards, 2 windows | plaster, plate, sill, rail, posts at +-2.3, three `Window_Arch` (0.61 x 1.2) |
+| Back | arched plank door, two windows, gable window | plank door | plank door in a blue ring (4.4 high), `Window_Arch` at +-5.8 and in the gable |
+| Tower | tapering square tower, lit windows, tiled pyramid | cone / pyramid, H 11.2 / 14.2 | frustum shaft, legs, rail, band, lantern storey, tiled pyramid; H 13.7 / 16.7 |
+
+Module (`src/server/TrainingHall.luau`): era 2 `wallH` 7.1, `rise` 7.0, roof SmoothPlastic; under the body the ghost
+gable is 2.6 high (over 0.5), `FrontWall` colliders at the piers (7.2 to hw), lanterns at x +-8.5, crest centre at
+top + 2.3; `archWin` / `archBoth` (`Window_Arch`, sash `L.board`, frame `L.beam`, trim gold): sides 0.61 x 1.2 x 0.61
+at y 3.6 and z +-4.4 (not the right wall's first bay: the tower stands there), back 0.65 x 1.05 at +-5.8, gable 0.63 x
+0.85 at y 9.86; tower: a set of one 0.6 x 0.78 and two slits 0.25 x 0.72 at H - 1.6 on the front, and from level 19
+(with the gallery) on the outer side, the hall side and the back too; a lower one 0.55 x 0.8 at y 5.4 on the outer face;
+`ConeRoof_Finial` at the apex; the body wears the tiles, so no cone or pyramid is built.
+
+Triangles: body 4,9xx, tower 1,268, tall tower 1,268 (the Breeding House's body is 8,347). Rivets (audit `ok`): front
+(0, 13.88) (+-3.8, 11.52) (+-3.8, 7.53); back (0, 13.88) (0, 13.28) (0, 11.10) (+-3.3, 11.83) (+-3.3, 7.30).
+
+Rounds: 1 front and tower overlays (outline of the roof, tie and arch meet the sheet; tower band and eave within 0.3);
+2 back overlay (the door, windows and posts re-fitted after finding the back's centre). Not measured: a numeric IoU.
+
+Still different from the sheet: the tower stands 2 studs further out than drawn (the sheet puts it over the hall's
+right corner); the great door is open, the sheet draws two closed wooden leaves; the sheet's tile courses are rounder;
+the pyramid's hips are plain rolls; the side's length against the owner's 13.2 depth.
+
+### In the game (2026-11-20)
+
+The three bodies uploaded FIRST (their rows were `mesh = 0`, so `bodied` was false and the openings run placed no
+window), then the openings read at level 20 (`openings.json` `Training2`: 29 windows), the bodies re-cut and uploaded
+again. Fixed in Play: the sash was Neon glass (now `L.board`, the glass is `Window_Arch_Glass`); the frames in the
+stone colour read as masonry (now the era's blue timber, as the sheet); the tower's lit windows faced the hall and
+were hidden behind it (now the front set, and at level 19 every face, plus the lower one on the outer face). The
+hall's side, back and gable windows are seen through; the tower's stand on its solid mass and stay dark by design.
+Seen at levels 11 and 20 (front, side, back, top: the roof whole, no shell through it) and walked in from 26 out to 12
+inside; the walls stop the player at 18.5 across from inside, at 20.6 from outside, the back wall at 23.5 deep. Shots:
+`review/training-era2-l20-front.jpg`, `-l20-side.jpg`, `-l20-back.jpg`, `-l20-top.jpg`, `-l11.jpg`. Not seen: a phone.

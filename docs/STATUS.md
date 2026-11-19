@@ -24,8 +24,13 @@
   ranks, rivets, `Window_Square` windows seen through (8 open, 0 dark). Fixed in Play: the back gable's windows under
   the rafters and their flowers (moved in), the stove room's collider standing through its lean roof (lowered). Seen
   at levels 11 and 20 and walked into, `review/breeding-era2-*.jpg`.
-- **Next**: era 2 of the Training Hall and the Dock, one at a time, with item 28 and the new `TILE` (their era-2
-  roofs are still ClayRoofTiles).
+- **The Training Hall's era 2** (its agent remodelled it from `views/training_views_era2.webp`; `docs/areas/
+  village-v2/training-remodel.md`): plaster and royal-blue timber, the wide front arch under the crossed-swords ring,
+  three arched windows a side, a plank back door, the tapering tower with its lantern storey and a tiled pyramid (a
+  storey taller at level 20), the new `TILE`, rafters by item 28, ranks, rivets, `Window_Arch` windows (29 in
+  `openings.json`). Fixed in Play: the sash was Neon, the frames read as stone (now the blue timber), the tower's
+  windows faced the hall (now every seen face). Seen at levels 11 and 20 and walked into, `review/training-era2-*.jpg`.
+- **Next**: era 2 of the Dock, with item 28 and the new `TILE` (its era-2 roof is still ClayRoofTiles).
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 

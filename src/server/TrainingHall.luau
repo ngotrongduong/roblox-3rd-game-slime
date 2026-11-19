@@ -126,8 +126,8 @@ local LOOKS: { Look } = {
 	{ -- 2 painted
 		hw = 10.6,
 		depth = 13.2,
-		wallH = 6.8,
-		rise = 6.4,
+		wallH = 7.1, -- (era 2 remodelled on its four-side sheet: docs/areas/village-v2/training-remodel.md, "Era 2")
+		rise = 7.0,
 		wall = C(248, 226, 208),
 		lower = C(226, 214, 190),
 		stone = C(214, 206, 188),
@@ -146,7 +146,7 @@ local LOOKS: { Look } = {
 			stone = M.Limestone,
 			beam = M.Wood,
 			board = M.Wood,
-			roof = M.ClayRoofTiles,
+			roof = M.SmoothPlastic, -- (the body's tiles are modelled; the other houses' era 2 wear the same)
 			frame = M.WoodPlanks,
 			gold = M.Foil,
 			accent = M.Wood,
@@ -381,6 +381,19 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 	local function oursBoth(x: number, y: number, z: number, out: Vector3, s: number)
 		ours(b.face(x, y, z, out), s)
 		ours(b.face(x - out.X * T, y, z - out.Z * T, -out), s)
+	end
+	-- the village's arched window (the Garden's and Kitchen's prop) at `sx` x `sy` x `sz` times its size: its sash in
+	-- the board, its glass the kit's (Config.WindowGlass), seen through where the wall behind is opened
+	local function archWin(cf: CFrame, sx: number, sy: number, sz: number)
+		if piece("Window_Arch", cf, sx, sy, sz, L.board) then
+			-- (the frame in the era's blue timber, as the sheet: in the stone frame colour it read as masonry)
+			piece("Window_Arch_Frame", cf, sx, sy, sz, L.beam)
+			piece("Window_Arch_Trim", cf, sx, sy, sz, L.gold)
+		end
+	end
+	local function archBoth(x: number, y: number, z: number, out: Vector3, sx: number, sy: number)
+		archWin(b.face(x, y, z, out), sx, sy, sx)
+		archWin(b.face(x - out.X * T, y, z - out.Z * T, -out), sx, sy, sx)
 	end
 	local function worn(model: string)
 		for _, slot in slots do
@@ -1199,7 +1212,36 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		local open = f < 2
 		local over = 1
 		local pitch = rise / hw
-		frontGable(0, hw, top, HZ, zb, rise, over, L.wall, if open then -1 else nil)
+		-- (under the village's body the ghost gable stays inside its roof, as era 1's)
+		local bodied2 = bodied and era == 2
+		frontGable(
+			0,
+			hw,
+			top,
+			HZ,
+			zb,
+			if bodied2 then 2.6 else rise,
+			if bodied2 then 0.5 else over,
+			L.wall,
+			if open then -1 else nil
+		)
+		if bodied2 then
+			-- the great arch's piers stand in the front: a collider behind each
+			for _, s in { -1, 1 } do
+				slab("FrontWall", s * 7.2, s * hw, FLOOR, top, HZ, HZ + 0.8, L.wall)
+			end
+			-- our arched windows: three a side (the tower stands in front of the right wall's first), two at the back,
+			-- one in the back gable
+			for _, s in { -1, 1 } do
+				for _, d in { -1, 0, 1 } do
+					if not (s == -1 and d == -1) then
+						archBoth(s * hw, FLOOR + 3.2, zc + d * 4.4, V(s, 0, 0), 0.61, 1.2)
+					end
+				end
+				archBoth(s * 5.8, FLOOR + 3.0, zb, BACK, 0.65, 1.05)
+			end
+			archBoth(0, FLOOR + 9.46, zb, BACK, 0.63, 0.85)
+		end
 		if open then
 			for _, s in { -1, 1 } do
 				b.beam("Rafter", 0.5, 0.5, V(s * hw, top, HZ + 0.3), V(0, top + rise - 0.35, HZ + 0.3), L.beam)
@@ -1244,10 +1286,16 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 					b.face(s * hw * 0.4, top + 0.4 + ph / 2, HZ, FRONT) * CFrame.new(0, 0, -0.1),
 					L.beam
 				)
-				lamp(b.face(s * (hw - 0.45), FLOOR + 3.9, HZ, FRONT), 1, true)
+				if bodied2 then
+					lamp(b.face(s * 8.5, FLOOR + 3.9, HZ - 0.1, FRONT), 1, true)
+				else
+					lamp(b.face(s * (hw - 0.45), FLOOR + 3.9, HZ, FRONT), 1, true)
+				end
 			end
 		end
-		shieldFace = b.face(0, top + rise * 0.46, HZ - 0.3, FRONT)
+		shieldFace = if bodied2
+			then b.face(0, top + 2.3, HZ - 0.3, FRONT)
+			else b.face(0, top + rise * 0.46, HZ - 0.3, FRONT)
 		interior(hw - T, zb - T, FLOOR + 0.2, top - 1.2)
 	elseif era == 3 then
 		-- A STONE HALL with one great arch between two shoulders; 14 a half-timbered storey under a higher roof
@@ -1592,7 +1640,8 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		end
 	elseif era == 2 then
 		-- a watchtower boarded in cream between blue beams; 10 a storey taller under a tall cone of red tiles
-		local H = FLOOR + (if f >= 10 then 14.2 else 11.2)
+		-- (the village's body stands 2 higher: the sheet's lantern storey and banner)
+		local H = FLOOR + (if bodied then (if f >= 10 then 16.3 else 13.3) else (if f >= 10 then 14.2 else 11.2))
 		local yG = H - 3.2
 		slab("TowerFoot", tx - tr - 0.25, tx + tr + 0.25, FLOOR, FLOOR + 0.9, tz - tr - 0.25, tz + tr + 0.25, L.stone)
 		slab("Tower", tx - tr, tx + tr, FLOOR + 0.9, H, tz - tr, tz + tr, L.wall)
@@ -1617,19 +1666,46 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 			b.beam("TowerBrace", 0.3, 0.3, V(tx - s * e, ya, zf), V(tx + s * e, yb, zf), L.beam)
 			b.beam("TowerBrace", 0.3, 0.3, V(xs, ya, tz - s * e), V(xs, yb, tz + s * e), L.beam)
 		end
-		towerWindow(FLOOR + 5.4, true)
-		towerWindow(yG + 1.6, false)
-		if f >= 9 then
-			-- 9 a railed blue gallery round the tower under its cap, with lit windows
-			gallery(yG, false, L.board, L.beam, nil)
-			towerWindow(yG + 1.6, true)
-		end
-		if f >= 10 then
-			coneRoof(b.at(tx, H, tz), tr * 1.5, 5, L.roof, true)
-			capTop = H + 5
+		if bodied then
+			-- our arched windows in the body's lantern storey: a lit one with a slit each side, on the front and (9) the
+			-- other three faces (seen over the hall's roof, as the sheet's four views); a lower one on the outer side (the
+			-- body's shaft is half a stud wider at its foot, tapering; toward the hall it faced the wall)
+			local function topSet(out: Vector3)
+				local along = if out.X == 0 then V(1, 0, 0) else V(0, 0, 1)
+				for _, w in { { 0, 0.6, 0.78 }, { -1.35, 0.25, 0.72 }, { 1.35, 0.25, 0.72 } } do
+					local p = V(tx, H - 1.6, tz) + out * (tr + 0.03) + along * w[1]
+					archWin(b.face(p.X, p.Y, p.Z, out), w[2], w[3], w[2])
+				end
+			end
+			topSet(FRONT)
+			if f >= 9 then
+				gallery(yG, false, L.board, L.beam, nil)
+				topSet(SIDE)
+				topSet(-SIDE)
+				topSet(BACK)
+			end
+			local yShaft = yG - 0.3
+			local half = tr + 0.45 - 0.3 * (FLOOR + 5.4 - FLOOR - 0.9) / (yShaft - FLOOR - 0.9)
+			archWin(b.face(tx - half, FLOOR + 5.4, tz, -SIDE), 0.55, 0.8, 0.55)
+			-- the body wears its own tiles: only the finial's stand here, on the pyramid's apex
+			local apex = H + 0.25 + 2.4
+			piece("ConeRoof_Finial", b.at(tx, apex - 0.1, tz), 6, 6, 6, L.gold)
+			capTop = apex + 1.2
 		else
-			b.pyramid(b.at(tx, H, tz), tr * 2 + 1.4, tr * 2 + 1.4, 2.2, L.roof)
-			capTop = H + 2.2
+			towerWindow(FLOOR + 5.4, true)
+			towerWindow(yG + 1.6, false)
+			if f >= 9 then
+				-- 9 a railed blue gallery round the tower under its cap, with lit windows
+				gallery(yG, false, L.board, L.beam, nil)
+				towerWindow(yG + 1.6, true)
+			end
+			if f >= 10 then
+				coneRoof(b.at(tx, H, tz), tr * 1.5, 5, L.roof, true)
+				capTop = H + 5
+			else
+				b.pyramid(b.at(tx, H, tz), tr * 2 + 1.4, tr * 2 + 1.4, 2.2, L.roof)
+				capTop = H + 2.2
+			end
 		end
 		bannerTop = yG - 0.5
 	elseif era == 3 then

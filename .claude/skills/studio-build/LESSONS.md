@@ -361,6 +361,29 @@ was left there (this game has none); read it there if a cave is ever wanted.
   tiles at the outer wall): seen from above, its outer edge stood through as a brick stripe. Right way: the block under
   the lean roof's LOW end (4.3). And gable windows set by the old wall's share (`hw * 0.56`) stood under the rafters,
   their flowers over the glass: near the middle stud (`hw * 0.28`), the box low on the tie.
+- Training Hall era 2 (2026-11-20). Wrong way: a builder branch edited out in chunks left its first lines behind
+  (`elif era <= 2:` with posts and a tie), which caught era 2 before the new `elif era == 2:` and built a bare frame; the
+  rivet audit said "none" and the file was 24 KB. Right way: Grep the branch headers after a deletion and read the
+  first render before judging anything.
+- Wrong way: a part's mesh written straight into `body["Shutters"]` inside a face block (a back door) landed at the
+  origin, not on the back face. Right way: draw into the face's own dict `t[...]` and `F.put` it.
+- Wrong way: placing the back's windows and door from the sheet's centre guessed from the hall's front. Right way: find
+  each view's own centre from its symmetric features (door centre, the two windows' mean) and set it in
+  `sheet_compare` before reading any offsets; the back view was 1.7 studs off the front's centre, and its windows and
+  door were then fitted in one round.
+- Wrong way: dropping `Stone` from a body (every field a pad used) turned the module's `bodied` test (`_Stone` row)
+  off, so the whole body fell back to parts. Right way: keep a real stone plinth under the corner pads.
+- A body's windows are the module's `Window_Arch` set (glass, frame, trim) at a non-uniform scale (width and height
+  fitted to the sheet's windows; depth the width); the body's wall stays whole behind them.
+- Wrong way: the openings run while the new bodies' rows were still `mesh = 0`: `bodied` (`_Stone` row with a mesh) was
+  false, the module built the old era's parts and `openings.json` got 0 windows. Right way: upload the bodies first,
+  then the openings run, then `window_cut`, forget and upload again.
+- Wrong way: `Window_Arch` painted the glass colour (Neon) as its sash, and its frame the stone colour: in Play it read
+  as a glowing blob in masonry. Right way: the sash `L.board`, the frame the era's timber (`L.beam`), the glass the
+  automatic `_Glass` piece.
+- Wrong way: the tower's lit windows on the face toward the hall, where the hall's roof hid them. Right way: windows on
+  the faces a player sees (the front, the outer side, the back, and all four once the tower clears the roof); shoot the
+  tower from each side once.
 
 ## References
 

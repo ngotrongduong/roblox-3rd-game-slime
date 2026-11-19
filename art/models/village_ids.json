@@ -397,20 +397,6 @@
 			"BreedingStorey3_Wall": 106759835972231
 		}
 	},
-	"TrainingBody2": {
-		"model": 94258980464646,
-		"texture": 0,
-		"pieces": {
-			"TrainingBody2_Beam": 131481405579382,
-			"TrainingBody2_Board": 109727748799860,
-			"TrainingBody2_Frame": 125037196312989,
-			"TrainingBody2_Glass": 132971251501808,
-			"TrainingBody2_Roof": 90580683309450,
-			"TrainingBody2_Shutters": 115101683513326,
-			"TrainingBody2_Stone": 91063657740464,
-			"TrainingBody2_Wall": 75357246278726
-		}
-	},
 	"TrainingBody3": {
 		"model": 107423406699100,
 		"texture": 0,
@@ -481,16 +467,6 @@
 			"TrainingStorey3_Wall": 98283419208301
 		}
 	},
-	"TrainingTall2": {
-		"model": 90667607085197,
-		"texture": 0,
-		"pieces": {
-			"TrainingTall2_Beam": 140395789857965,
-			"TrainingTall2_Board": 94956330478221,
-			"TrainingTall2_Stone": 85103607610119,
-			"TrainingTall2_Wall": 115946865423951
-		}
-	},
 	"TrainingTall3": {
 		"model": 105456852336746,
 		"texture": 0,
@@ -508,16 +484,6 @@
 			"TrainingTall4_Gold": 128760072309758,
 			"TrainingTall4_Lower": 90072828685909,
 			"TrainingTall4_Stone": 103525950219326
-		}
-	},
-	"TrainingTower2": {
-		"model": 84997371906573,
-		"texture": 0,
-		"pieces": {
-			"TrainingTower2_Beam": 104824906775427,
-			"TrainingTower2_Board": 94956330478221,
-			"TrainingTower2_Stone": 85103607610119,
-			"TrainingTower2_Wall": 83845840240441
 		}
 	},
 	"TrainingTower3": {
@@ -1700,6 +1666,41 @@
 			"BreedingBody2_Shutters": 121009877870223,
 			"BreedingBody2_Stone": 109372288813575,
 			"BreedingBody2_Wall": 107075949492767
+		}
+	},
+	"TrainingTall2": {
+		"model": 122606371519532,
+		"texture": 0,
+		"pieces": {
+			"TrainingTall2_Beam": 96332456831602,
+			"TrainingTall2_Board": 131711114664121,
+			"TrainingTall2_Roof": 91246777887089,
+			"TrainingTall2_Stone": 130211640245822,
+			"TrainingTall2_Wall": 99197202874527
+		}
+	},
+	"TrainingTower2": {
+		"model": 82107839089998,
+		"texture": 0,
+		"pieces": {
+			"TrainingTower2_Beam": 75698980557048,
+			"TrainingTower2_Board": 116399910278704,
+			"TrainingTower2_Roof": 112819910532487,
+			"TrainingTower2_Stone": 130211640245822,
+			"TrainingTower2_Wall": 120497275847214
+		}
+	},
+	"TrainingBody2": {
+		"model": 106740846187825,
+		"texture": 0,
+		"pieces": {
+			"TrainingBody2_Beam": 139167697550726,
+			"TrainingBody2_Gold": 133174974951399,
+			"TrainingBody2_Iron": 124675747701974,
+			"TrainingBody2_Roof": 75415180273011,
+			"TrainingBody2_Shutters": 116233100339604,
+			"TrainingBody2_Stone": 97475346118305,
+			"TrainingBody2_Wall": 119509567029464
 		}
 	}
 }
