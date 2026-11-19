@@ -975,6 +975,12 @@ Config.LibraryKit = {
 			Window_Marble = true,
 			Window_Square = true, -- (and the two plain ones in the era's timber: tools/blender/window_framed.py)
 			Window_Round = true,
+			-- (his five remade by us in timber, stone, iron, rope and gold: the same file)
+			Window_Lashed = true,
+			Window_Painted = true,
+			Window_Arch = true,
+			Window_Riveted = true,
+			Window_Palace = true,
 		},
 		Clear = { Colour = { 200, 228, 245 }, Transparency = 0.5, Reflectance = 0.3 },
 		Blind = { Colour = { 60, 80, 100 }, Transparency = 0.15, Reflectance = 0.4 },

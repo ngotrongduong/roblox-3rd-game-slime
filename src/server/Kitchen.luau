@@ -22,6 +22,7 @@ local Kitchen = {}
 local C = Color3.fromRGB
 local M = Enum.Material
 local IRON = C(60, 60, 66)
+local ROPE = C(196, 164, 110) -- (the hamlet's window's lashings)
 local DARK = C(42, 34, 30)
 local SOOT = C(36, 34, 38) -- the cauldron
 local WHITE = C(250, 248, 240)
@@ -455,9 +456,37 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		local src = LibraryKit.find(name)
 		return if src then b.mesh(src, cf, Vector3.new(sx, sy, sz), colour, material) else nil
 	end
-	-- THE OWNER'S MESHY PIECES wear their own picture: unpainted, at `s` times their size in Config.LibraryKit
+	-- OUR WINDOWS take the place of his five (the owner, 2026-11-19: "thay cho toàn bộ những khung cửa sổ cũ tôi đưa cho
+	-- bạn bằng khung bạn dựng đi"; tools/blender/window_framed.py), at his window's place and scale: ours, its surround
+	-- and its rope or gold, painted the era's colours
+	local function ours(name: string): (string?, Color3?, Color3?)
+		if name == "Window_Log" then
+			return "Window_Lashed", L.beam, ROPE
+		elseif name == "Window_Green" then
+			return "Window_Painted", L.frame, L.gold
+		elseif name == "Window_StoneArch" then
+			return "Window_Arch", L.frame, L.gold
+		elseif name == "Window_Iron" then
+			return "Window_Riveted", L.beam, L.gold
+		elseif name == "Window_Marble" then
+			return "Window_Palace", L.stone, L.gold
+		end
+		return nil, nil, nil
+	end
+	-- THE OWNER'S MESHY PIECES wear their own picture: unpainted, at `s` times their size in Config.LibraryKit (his
+	-- windows: ours instead, his while ours is not there)
 	local function painted(name: string, cf: CFrame, s: number, deep: number?): BasePart?
-		return piece(name, cf, s, s, deep or s, Color3.new(1, 1, 1), M.SmoothPlastic)
+		local sz = deep or s
+		local own, surround, trim = ours(name)
+		if own and surround and trim then
+			local window = piece(own, cf, s, s, sz, L.board)
+			if window then
+				piece(own .. "_Frame", cf, s, s, sz, surround)
+				piece(own .. "_Trim", cf, s, s, sz, trim, if trim == ROPE then M.SmoothPlastic else nil)
+				return window
+			end
+		end
+		return piece(name, cf, s, s, sz, Color3.new(1, 1, 1), M.SmoothPlastic)
 	end
 	-- the plain windows in the era's own timber (tools/blender/window_framed.py: Window_Square, Window_Round) where an
 	-- arch reads wrong, in a square timber frame (the owner, 2026-11-19), on both faces of a wall `T` thick
@@ -681,7 +710,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		end
 	elseif town then
 		-- the body's stone storey stops a player either side of the great arch. Its side bays' openings are cut for the
-		-- owner's Window_StoneArch (13, on both faces); until then the ghost wall inside the body (a solid part, in the
+		-- town's stone-arched window (13, on both faces); until then the ghost wall inside the body (a solid part, in the
 		-- darker stone) shows in each as a blind recess. A flower box under each (6), an iron lantern on the stones
 		-- beside the arch (1).
 		for _, s in { -1, 1 } do
@@ -851,8 +880,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	end
 	if town then
 		-- the body's other walls stop a player (ghosts): the left room's outer wall, the loggia's piers either side of
-		-- its arch, the wing's gable and its front; the floors where the pad does not reach. The owner's
-		-- Window_StoneArch on both faces of the walls, where the sheet has them: either side of the back door, the
+		-- its arch, the wing's gable and its front; the floors where the pad does not reach. The town's
+		-- stone-arched window on both faces of the walls, where the sheet has them: either side of the back door, the
 		-- left room's two, the two from the hall into the loggia, the wing's gable; a round one in the back gable's
 		-- square timber frame under the king post (the owner, 2026-11-19: an arch there reads wrong)
 		slab("SideWall", TOWN_XL - T, TOWN_XL, 0, 14.5, Z0, Z1, L.lower)
@@ -1500,6 +1529,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		-- tiles; 8 the striped awning in place of its tiles (KitchenAwning2). Its four posts stop a player.
 		piece("KitchenLean2_Stone", b.at(0, 0, 0), 1, 1, 1, L.stone)
 		piece("KitchenLean2_Lower", b.at(0, 0, 0), 1, 1, 1, L.lower)
+		piece("KitchenLean2_Shutters", b.at(0, 0, 0), 1, 1, 1, L.shutters or L.frame) -- (the rivets on its joints)
 		if f >= 8 then
 			-- (smooth, not Fabric: Fabric's dark weave greys the white stripes)
 			piece("KitchenAwning2_Roof", b.at(0, 0, 0), 1, 1, 1, AWN_RED, M.SmoothPlastic)
@@ -1583,6 +1613,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		piece("KitchenWing2_Wall", b.at(0, 0, 0), 1, 1, 1, L.wall)
 		piece("KitchenWing2_Beam", b.at(0, 0, 0), 1, 1, 1, L.beam)
 		piece("KitchenWing2_Roof", b.at(0, 0, 0), 1, 1, 1, L.roof)
+		piece("KitchenWing2_Shutters", b.at(0, 0, 0), 1, 1, 1, L.shutters or L.frame) -- (the rivets on its joints)
 		for _, y in { 10.6, 17.5 } do
 			painted("Window_Green", b.face(-19.9, y, 10.4, FRONT), 1.4)
 			painted("Window_Green", b.face(-23.3, y, 18, RIGHT), 1.4)
@@ -1699,6 +1730,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		piece("KitchenDormer2_Wall", b.at(0, 0, 0), 1, 1, 1, L.wall)
 		piece("KitchenDormer2_Beam", b.at(0, 0, 0), 1, 1, 1, L.beam)
 		piece("KitchenDormer2_Roof", b.at(0, 0, 0), 1, 1, 1, L.roof)
+		piece("KitchenDormer2_Shutters", b.at(0, 0, 0), 1, 1, 1, L.shutters or L.frame) -- (the rivets on its joints)
 		for _, s in { -1, 1 } do
 			painted("Window_Green", b.face(s * 10, 24.85, 3.4, Vector3.new(s, 0, 0)), 0.85)
 		end

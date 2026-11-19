@@ -730,6 +730,70 @@ return {
 		Window_Round_Glass = {
 			{ mesh = 114403857812270, tex = "", size = { 2.260, 2.260, 0.020 }, at = { 0.000, 0.000, -0.180 } },
 		},
+		-- OUR WINDOWS: his five era windows remade by us (the owner, 2026-11-19: "thay cho toàn bộ những khung cửa sổ cũ
+		-- tôi đưa cho bạn bằng khung bạn dựng đi"), each the window itself, its _Frame, its _Trim (rope or gold) and its
+		-- _Glass, painted by the module; each keeps his window's opening, so it takes his place at his scale.
+		-- tools/blender/window_framed.py
+		Window_Lashed = {
+			{ mesh = 114046425215959, tex = "", size = { 1.900, 1.430, 0.200 }, at = { 0.000, 0.045, -0.100 } },
+		},
+		Window_Lashed_Frame = {
+			{ mesh = 79170762275672, tex = "", size = { 3.320, 2.520, 0.519 }, at = { 0.000, 0.040, -0.275 } },
+		},
+		Window_Lashed_Trim = {
+			{ mesh = 129484402080962, tex = "", size = { 2.870, 2.420, 0.425 }, at = { 0.000, 0.035, -0.400 } },
+		},
+		Window_Lashed_Glass = {
+			{ mesh = 84957567199202, tex = "", size = { 1.760, 1.290, 0.020 }, at = { 0.000, 0.045, -0.100 } },
+		},
+		Window_Painted = {
+			{ mesh = 131568812639634, tex = "", size = { 1.800, 1.450, 0.200 }, at = { 0.000, 0.075, -0.100 } },
+		},
+		Window_Painted_Frame = {
+			{ mesh = 122209642389574, tex = "", size = { 3.600, 2.720, 0.560 }, at = { 0.000, 0.000, -0.280 } },
+		},
+		Window_Painted_Trim = {
+			{ mesh = 73155614708806, tex = "", size = { 2.881, 2.301, 0.200 }, at = { 0.000, 0.090, -0.340 } },
+		},
+		Window_Painted_Glass = {
+			{ mesh = 135691977074095, tex = "", size = { 1.660, 1.310, 0.020 }, at = { 0.000, 0.075, -0.100 } },
+		},
+		Window_Arch = {
+			{ mesh = 122442667393088, tex = "", size = { 1.400, 1.690, 0.240 }, at = { 0.000, -0.185, -0.140 } },
+		},
+		Window_Arch_Frame = {
+			{ mesh = 86376527431033, tex = "", size = { 2.720, 2.630, 0.620 }, at = { 0.000, -0.015, -0.310 } },
+		},
+		Window_Arch_Trim = {
+			{ mesh = 110401395450806, tex = "", size = { 1.347, 2.113, 0.530 }, at = { 0.000, 0.053, -0.465 } },
+		},
+		Window_Arch_Glass = {
+			{ mesh = 92274662957994, tex = "", size = { 1.240, 1.530, 0.020 }, at = { 0.000, -0.185, -0.130 } },
+		},
+		Window_Riveted = {
+			{ mesh = 94902535473843, tex = "", size = { 1.480, 1.320, 0.200 }, at = { 0.000, -0.310, -0.100 } },
+		},
+		Window_Riveted_Frame = {
+			{ mesh = 95151926365366, tex = "", size = { 2.640, 2.060, 0.420 }, at = { 0.000, -0.260, -0.210 } },
+		},
+		Window_Riveted_Trim = {
+			{ mesh = 105016348577484, tex = "", size = { 2.085, 2.541, 0.370 }, at = { 0.000, 0.098, -0.285 } },
+		},
+		Window_Riveted_Glass = {
+			{ mesh = 71911357466259, tex = "", size = { 1.360, 1.200, 0.020 }, at = { 0.000, -0.310, -0.100 } },
+		},
+		Window_Palace = {
+			{ mesh = 85558764013806, tex = "", size = { 1.360, 1.630, 0.200 }, at = { 0.000, -0.215, -0.100 } },
+		},
+		Window_Palace_Frame = {
+			{ mesh = 111970113279738, tex = "", size = { 3.200, 2.990, 0.500 }, at = { 0.000, 0.045, -0.250 } },
+		},
+		Window_Palace_Trim = {
+			{ mesh = 118392791007455, tex = "", size = { 3.080, 2.570, 0.480 }, at = { 0.000, 0.255, -0.240 } },
+		},
+		Window_Palace_Glass = {
+			{ mesh = 128430853504469, tex = "", size = { 1.240, 1.510, 0.020 }, at = { 0.000, -0.215, -0.100 } },
+		},
 		-- THE LANDMARKS' BODIES FROM BLENDER (the owner, 2026-11-17: every building rebuilt in Blender): an era's whole
 		-- shell, one mesh a material, painted by the game. tools/blender/landmark_bodies.py prints these rows; they are
 		-- here because this list, not Config's, is the one with room to grow. Held by the middle of the front wall's foot.
@@ -924,16 +988,16 @@ return {
 			{ mesh = 92113048302326, tex = "", size = { 30.05, 29.608, 33.7 }, at = { 0.725, 15.044, 11.5 } },
 		},
 		KitchenBody2_Lower = {
-			{ mesh = 117192888449652, tex = "", size = { 27.806, 30.26, 34.8 }, at = { 0, 15.37, 11.5 } },
+			{ mesh = 114356772239682, tex = "", size = { 27.5, 30.351, 34.8 }, at = { 0, 15.416, 11.5 } },
 		},
 		KitchenBody2_Beam = {
-			{ mesh = 98293501165317, tex = "", size = { 30.136, 30.257, 34.15 }, at = { 0, 15.129, 11.5 } },
+			{ mesh = 110033872126414, tex = "", size = { 29.5, 30.588, 34.15 }, at = { 0, 15.294, 11.5 } },
 		},
 		KitchenBody2_Roof = {
 			{ mesh = 73263992190065, tex = "", size = { 33.009, 16.026, 39.417 }, at = { 0, 25.307, 11.5 } },
 		},
 		KitchenBody2_Shutters = {
-			{ mesh = 84892001264671, tex = "", size = { 22.4, 15.21, 34.32 }, at = { 0, 10.485, 11.5 } },
+			{ mesh = 84804256804287, tex = "", size = { 29.74, 27.834, 34.39 }, at = { 0, 16.074, 11.5 } },
 		},
 		KitchenBody2_Chimney = {
 			{ mesh = 138098306348465, tex = "", size = { 6.579, 37.25, 7.579 }, at = { 18.9, 18.675, 7.3 } },
@@ -945,10 +1009,13 @@ return {
 			{ mesh = 85436743655321, tex = "", size = { 12.3, 0.6, 16.8 }, at = { -21.05, 0.3, 1 } },
 		},
 		KitchenLean2_Lower = {
-			{ mesh = 95774076830306, tex = "", size = { 14.204, 14.972, 16 }, at = { -21.402, 8.086, 1 } },
+			{ mesh = 79926311102430, tex = "", size = { 14.204, 14.972, 16 }, at = { -21.402, 8.086, 1 } },
 		},
 		KitchenLean2_Roof = {
 			{ mesh = 123184061973931, tex = "", size = { 14.946, 5.861, 16.4 }, at = { -21.595, 14.103, 1 } },
+		},
+		KitchenLean2_Shutters = {
+			{ mesh = 80869534811830, tex = "", size = { 11.133, 6.59, 15.637 }, at = { -21.353, 11.614, 0.731 } },
 		},
 		KitchenAwning2_Roof = {
 			{ mesh = 139977493233478, tex = "", size = { 14.56, 5.2, 17.12 }, at = { -21.58, 14, 1 } },
@@ -963,17 +1030,23 @@ return {
 			{ mesh = 85156172683168, tex = "", size = { 9.225, 24.082, 15.6 }, at = { -18.8, 13.841, 17.9 } },
 		},
 		KitchenWing2_Beam = {
-			{ mesh = 77882102990227, tex = "", size = { 10.22, 24.408, 16.3 }, at = { -18.8, 14.004, 17.9 } },
+			{ mesh = 140148066872649, tex = "", size = { 10.532, 24.703, 16.3 }, at = { -18.8, 14.151, 17.9 } },
 		},
 		KitchenWing2_Roof = {
 			{ mesh = 114372102065061, tex = "", size = { 11.178, 6.543, 17.226 }, at = { -19.301, 25.004, 17.9 } },
 		},
+		KitchenWing2_Shutters = {
+			{ mesh = 104641342519330, tex = "", size = { 9.102, 18.898, 16.224 }, at = { -19.311, 16.566, 17.9 } },
+		},
 		KitchenDormer2_Wall = { { mesh = 106963641772226, tex = "", size = { 20, 6.553, 7 }, at = { 0, 25.476, 3.4 } } },
 		KitchenDormer2_Beam = {
-			{ mesh = 82669137765725, tex = "", size = { 20.9, 6.106, 8.482 }, at = { 0, 25.953, 3.4 } },
+			{ mesh = 131982079715193, tex = "", size = { 20.9, 6.335, 8 }, at = { 0, 26.068, 3.4 } },
 		},
 		KitchenDormer2_Roof = {
 			{ mesh = 78243336628452, tex = "", size = { 21.3, 4.887, 9.124 }, at = { 0, 27.973, 3.4 } },
+		},
+		KitchenDormer2_Shutters = {
+			{ mesh = 92629947314919, tex = "", size = { 21.092, 5.031, 6.54 }, at = { 0, 26.351, 3.4 } },
 		},
 		KitchenBody3_Stone = {
 			{ mesh = 102834215705425, tex = "", size = { 43.1, 0.24, 34.4 }, at = { -1.85, 0.12, 12.2 } },
@@ -994,7 +1067,7 @@ return {
 			{ mesh = 139555242204045, tex = "", size = { 47.112, 21.068, 38.621 }, at = { -1.844, 23.816, 12.5 } },
 		},
 		KitchenBody3_Frame = {
-			{ mesh = 133147843167619, tex = "", size = { 45.3, 12.343, 36.017 }, at = { -1.85, 9.922, 12.492 } },
+			{ mesh = 95584859417626, tex = "", size = { 36.72, 9.853, 36 }, at = { -6.06, 11.167, 12.483 } },
 		},
 		KitchenBody3_Chimney = {
 			{ mesh = 99507600432329, tex = "", size = { 6.95, 37.3, 9.6 }, at = { 23.625, 18.65, 7.4 } },

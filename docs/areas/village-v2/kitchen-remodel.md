@@ -131,3 +131,27 @@ Beams and diagonals, the owner's second round (2026-11-19, approved as the stand
   curve ("tôi thích cách giải quyết thế này hơn"). Its outline starts and ends at the far corners (Roblox fans a face
   from its first vertex; one starting on the curve threw a spike).
 Seen in Play at level 30 in daylight, front, back and both arch joints close (`review/kitchen-era3-beams-play.jpg`).
+
+## Our windows in place of his five (the owner, 2026-11-19)
+
+"tôi thích cái khung cửa sổ bạn dựng đấy, rất đẹp. thay cho toàn bộ những khung cửa sổ cũ tôi đưa cho bạn bằng khung
+bạn dựng đi. rà soát lại từ những công trình trước đó nữa", and "1 khung cửa sổ thì chỉ có 1 khung vòm đá thôi".
+`tools/blender/window_framed.py` builds five windows (`ours_pieces.glb`, `ours_check.png`), each a window in the era's
+boards, a surround (`_Frame`) and its trim (`_Trim`), with glass, at his window's place, scale and opening (a hair
+inside his outline, so the walls already cut still fit):
+
+| His | Ours | Surround, trim |
+|-----|------|----------------|
+| `Window_Log` | `Window_Lashed`: logs crossed at the corners, rope lashings | the era's beam, rope |
+| `Window_Green` | `Window_Painted`: a board frame, moulding, raised side panels, a sill | the era's frame, gold studs |
+| `Window_StoneArch` | `Window_Arch`: a timber arched window in dressed stones, a gold boss | stone (the Kitchen's frame colour), gold |
+| `Window_Iron` | `Window_Riveted`: an iron plate with rims and rivets, a sill, a gear | the era's beam, gold |
+| `Window_Marble` | `Window_Palace`: an archivolt on columns, entablature blocks, a medallion | stone, gold |
+
+`painted(name, ...)` in `Kitchen.luau` and `Granary.luau` puts ours wherever his was named (his only while ours is not
+uploaded). Era 3's body lost its own ring of stones round each window (`win_ring`): one ring a window, the window's.
+Seen in Play: the Kitchen at 10, 20, 30 and the Granary at 10 to 50, close and whole (`review/windows-ours-*.jpg`). The
+rope reads as rope only in SmoothPlastic (Fabric drew it near black).
+
+Era 2's joints (the same rules, item 22): the front's teal frame, the wing's side and the back's V and Λ braces cut to
+the members they meet, a rivet on each; seen in Play at level 20.

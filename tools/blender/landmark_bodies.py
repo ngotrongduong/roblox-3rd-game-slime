@@ -3452,18 +3452,18 @@ def plate(m, poly, n0, n1):
 	G.prism(m, poly if area > 0 else poly[::-1], n0, n1)
 
 
-def rivet(t, u, v, n, r=0.17):
-	# a round iron head on a joint, on the face at depth n
-	G.stud(t["Cap"], (u, n, v), (0, 1, 0), r)
+def rivet(t, u, v, n, r=0.17, slot="Cap"):
+	# a round iron head on a joint, on the face at depth n (in the era's iron slot: Cap, or Shutters where Cap is not)
+	G.stud(t[slot], (u, n, v), (0, 1, 0), r)
 
 
-def tbrace(t, a, b, w, n0, n1, cuts, inset=0.8):
+def tbrace(t, a, b, w, n0, n1, cuts, inset=0.8, slot="Cap"):
 	# a brace in a face from a to b (u, v), on the faces it meets, its ends cut by `cuts`, a rivet near each end
 	du, dv = b[0] - a[0], b[1] - a[1]
 	member(t["Beam"], (a[0] - du * 0.3, a[1] - dv * 0.3), (b[0] + du * 0.3, b[1] + dv * 0.3), w, n0, n1, cuts)
 	k = inset / math.hypot(du, dv)
 	for f in (k, 1 - k):
-		rivet(t, a[0] + du * f, a[1] + dv * f, n1)
+		rivet(t, a[0] + du * f, a[1] + dv * f, n1, 0.17, slot)
 
 
 def mrivet(m, p, d, r=0.17):
@@ -3616,20 +3616,6 @@ def voussoirs(m, uc, half, spring, rise, g0, g1, n0, n1, k, key=0.0, gap=0.08):
 		G.sweep(m, secs)
 
 
-def win_ring(t, uc, vc, sc, slot="Frame"):
-	# a ring of cut stones round the owner's Window_StoneArch at `sc` times its size (2.892 wide, 3 tall, its head a
-	# half circle) with its middle at (uc, vc) on a face: voussoirs over the head, two jamb stones a side, a sill
-	half = 1.446 * sc + 0.08
-	v0 = vc - 1.5 * sc
-	spring = v0 + 1.554 * sc
-	voussoirs(t[slot], uc, half, spring, half, 0.0, 0.85, -0.05, 0.28, 7, 0.3)
-	mid = (v0 + spring) / 2
-	for s in (-1, 1):
-		for va, vb, w in ((v0, mid, 0.95), (mid, spring, 0.7)):
-			lbox(t[slot], uc + s * half, uc + s * (half + w), va + 0.04, vb - 0.04, -0.05, 0.28, 0.06)
-	lbox(t[slot], uc - half - 0.75, uc + half + 0.75, v0 - 0.55, v0 + 0.02, -0.12, 0.5, 0.06)
-
-
 def block_tower(out, mk, slot, x0, x1, z0, z1, y0, y1, row=1.1, length=2.2, faces="flbr", core=True):
 	# a shaft of cut stone x0..x1, z0..z1 (the Kitchen's town tower): a core, then courses of chamfered blocks on the
 	# faces named (f the front, l the +x side, b the back, r the -x side), every other course half a block on; the
@@ -3691,9 +3677,15 @@ def kitchen2():
 	def timber(t, u0, u1, v0, v1, n0=P0, n1=P1 - 0.05):
 		lbox(t["Beam"], u0, u1, v0, v1, n0, n1, 0.08)
 
-	def brace(t, a, b, w=0.9):
-		n = (P0 + P1) / 2 - 0.03
-		G.bar(t["Beam"], (a[0], n, a[1]), (b[0], n, b[1]), P1 - P0 - 0.08, w)
+	def brace(t, a, b, w, cuts):
+		# a brace cut on the faces it meets (`cuts`), an iron rivet near each end (the owner's joints, 2026-11-19)
+		tbrace(t, a, b, w, P0 + 0.01, P1 - 0.07, cuts, 0.8, "Shutters")
+
+	def framed_brace(t, a, b, w=0.9):
+		# a brace from a post's face to another's (a and b on the faces in u, 0.05 off the rails' or the plate's faces
+		# in v): cut plumb on both posts and level on both rails
+		su, sv = (1 if b[0] > a[0] else -1), (1 if b[1] > a[1] else -1)
+		brace(t, a, b, w, [cut_u(a[0], su), cut_u(b[0], -su), cut_v(a[1] - 0.05 * sv, sv), cut_v(b[1] + 0.05 * sv, -sv)])
 
 	def bolt(t, u, v, n=P1 + 0.05, r=0.2):
 		G.stud(t["Shutters"], (u, n, v), (0, 1, 0), r)
@@ -3703,21 +3695,37 @@ def kitchen2():
 			for s in (-1, 1):
 				bolt(t, s * u, (tie[0] + tie[1]) / 2)
 
+	r_hv = 0.55 * slant  # (the gable rafters' half depth, upright: 1.1 wide)
+
+	def under_r(s):
+		return cut_line((0, raf - r_hv), -s * pitch, -1)
+
 	def gable(t, wy, wh, ww):
-		# a gable over its tie beam: plaster to the rafters, the rafters under the verge, queen studs, a post either
-		# side of the owner's window (the module's: its middle at wy, wh tall, ww wide) under a head rail, a king post
-		# to the apex, diagonals from the window posts' feet to the studs' heads, short struts outside the studs
+		# a gable over its tie beam: plaster to the rafters, the rafters under the verge (mitred at the apex, seated on
+		# the tie beam), queen studs and a king post cut to their undersides, a post either side of the owner's window
+		# (the module's: its middle at wy, wh tall, ww wide) under a head rail, diagonals from the window posts' feet to
+		# the studs' heads, short struts outside the studs up to the rafters; a rivet on every joint
 		xt = (raf - tie[1]) / pitch
 		G.prism(t["Wall"], [(-xt, tie[1]), (xt, tie[1]), (0, raf)], -T, 0)
 		head, wp = wy + wh / 2, ww / 2 + 0.5
+		r_foot = (raf - r_hv - tie[1]) / pitch
 		for s in (-1, 1):
-			G.bar(t["Beam"], (s * (hw + 0.4), 0.2, raf_y(hw + 0.4)), (0, 0.2, raf), 0.75, 1.1)
-			post(t, s * 7.5, tie[1], raf_y(7.5) - 0.3)
+			member(t["Beam"], (-s * 1.0, raf + pitch), (s * (hw + 2), raf_y(hw + 2)), 1.1, -0.175, 0.575,
+				[cut_u(0, s), cut_v(tie[1], 1)])
+			bolt(t, s * (r_foot - 0.3), raf_y(r_foot - 0.3), 0.575, 0.15)
+			member(t["Beam"], (s * 7.5, tie[1]), (s * 7.5, raf + 1), 1.1, P0, P1, [under_r(s)])
+			bolt(t, s * 7.5, tie[1] + 0.4, P1, 0.15)
+			bolt(t, s * 7.5, raf_y(7.5) - r_hv - 0.45, P1, 0.15)
 			post(t, s * wp, tie[1], head, 1.0)
-			brace(t, (s * (wp + 0.5), tie[1] + 0.1), (s * 6.95, raf_y(6.95) - 1.0), 0.8)
-			brace(t, (s * 8.05, tie[1] + 0.1), (s * 10.6, raf_y(10.6) - 0.6), 0.7)
+			bolt(t, s * wp, tie[1] + 0.4, P1, 0.15)
+			bolt(t, s * wp, head + 0.5, P1, 0.15)  # (the head rail on the post)
+			brace(t, (s * (wp + 0.5), tie[1]), (s * 6.95, raf_y(6.95) - r_hv), 0.8,
+				[cut_v(tie[1], 1), cut_u(s * (wp + 0.5), s), cut_u(s * 6.95, -s), under_r(s)])
+			brace(t, (s * 8.05, tie[1]), (s * 10.6, raf_y(10.6) - r_hv), 0.7, [cut_v(tie[1], 1), cut_u(s * 8.05, s), under_r(s)])
+		bolt(t, 0, raf, 0.575, 0.15)  # (the apex)
 		timber(t, -wp - 0.5, wp + 0.5, head, head + 1.0)
-		post(t, 0, head + 1.0, raf - 0.6, 1.0)
+		member(t["Beam"], (0, head + 1.0), (0, raf + 1), 1.0, P0, P1, [under_r(-1), under_r(1)])
+		bolt(t, 0, head + 1.4, P1, 0.15)
 
 	# THE FRONT: the bolted tie beam, the great curved braces from the corner posts with plaster behind them, the gable
 	t = mk()
@@ -3757,18 +3765,27 @@ def kitchen2():
 		wall(t["Wall"], -e, e, plinth, plate[0])
 		wall(t["Wall"], -e - 0.35, e + 0.35, plate[1], line - TH * slant + 0.1)
 		timber(t, -e - 0.35, e + 0.35, plate[0], plate[1], -T - 0.1, P1)
+		runs = [sorted((s * (za - zc), s * (zb - zc))) for za, zb in rails]
 		for za, zb in posts:
-			post(t, s * ((za + zb) / 2 - zc), plinth, plate[0], zb - za)
-		for za, zb in rails:
-			u0, u1 = sorted((s * (za - zc), s * (zb - zc)))
+			pu = s * ((za + zb) / 2 - zc)
+			post(t, pu, plinth, plate[0], zb - za)
+			bolt(t, pu, plate[0] - 0.4, P1, 0.15)  # (its head under the plate)
+			if any(u0 < pu < u1 for u0, u1 in runs):
+				bolt(t, pu, sum(rail) / 2, P1, 0.15)  # (the rail behind it)
+		for u0, u1 in runs:
 			timber(t, u0, u1, rail[0], rail[1])
+			for u in (u0 + 0.4, u1 - 0.4):  # (its ends on the posts)
+				bolt(t, u, sum(rail) / 2, P1 - 0.05, 0.15)
 		u0, u1 = sorted((s * (15.3 - zc), s * (20.7 - zc)))
 		timber(t, u0, u1, 13.2, 14.3)
+		for u in (u0 + 0.4, u1 - 0.4):
+			bolt(t, u, 13.75, P1 - 0.05, 0.15)
 		for za, zb in braces:
-			brace(t, (s * (za - zc), plate[0] - 0.05), (s * (zb - zc), 11.0))
+			framed_brace(t, (s * (za - zc), plate[0] - 0.05), (s * (zb - zc), 11.0))
 		if x_under:
-			brace(t, (u0 + 0.1, plinth + 0.1), (u1 - 0.1, rail[0] - 0.1), 0.8)
-			brace(t, (u0 + 0.1, rail[0] - 0.1), (u1 - 0.1, plinth + 0.1), 0.8)
+			framed_brace(t, (u0, plinth + 0.05), (u1, rail[0] - 0.05), 0.8)
+			framed_brace(t, (u0, rail[0] - 0.05), (u1, plinth + 0.05), 0.8)
+			bolt(t, (u0 + u1) / 2, (plinth + rail[0]) / 2, P1 - 0.07, 0.15)  # (where the X crosses)
 		face.put(body, t)
 
 	# THE BACK: the plinth to the door's jambs, the brown plank door with two iron straps and a ring, a window bay
@@ -3786,11 +3803,20 @@ def kitchen2():
 		post(t, s * 2.75, 0, tie[0])
 		for u in (6.05, 10.45):
 			post(t, s * u, plinth, tie[0])
+		for u in (2.75, 6.05, 10.45):  # (each post under the tie beam and across the head rail)
+			bolt(t, s * u, tie[0] - 0.4, P1, 0.15)
+			bolt(t, s * u, 12.8, P1, 0.15)
 		a, b = sorted((s * 6.6, s * 9.9))
 		timber(t, a, b, 6.8, 7.5)
+		for u in (a + 0.4, b - 0.4):  # (the sill rail's ends on the posts)
+			bolt(t, u, 7.15, P1 - 0.05, 0.15)
+		# the V under the window and the strut pair over it, cut on the posts, the rails and each other (mitred where
+		# they meet at 8.25), a rivet at the meeting
 		for ua, va, vb in ((6.6, 6.75, plinth + 0.05), (9.9, 6.75, plinth + 0.05), (6.6, 13.45, tie[0] - 0.05),
 				(9.9, 13.45, tie[0] - 0.05)):
-			brace(t, (s * ua, va), (s * 8.25, vb), 0.8)
+			framed_brace(t, (s * ua, va), (s * 8.25, vb), 0.8)
+		bolt(t, s * 8.25, plinth + 0.5, P1 - 0.07, 0.15)
+		bolt(t, s * 8.25, tie[0] - 0.5, P1 - 0.07, 0.15)
 	dr = t["Lower"]
 	for k in range(5):
 		for n0, n1 in ((-0.02, 0.2), (-T - 0.22, -T + 0.02)):
@@ -3820,13 +3846,34 @@ def kitchen2():
 	# the floor where the yard's pad does not reach (the module's HallFloor is its collision), two trusses, the ridge
 	# beam whose ends show under both verges
 	mbox(body["Stone"], -hw + T, hw - T, 0, 0.24, z0, z1 - T)
+	# (as the hamlet's: rafters mitred at the apex and seated on the tie, the king post's head and the struts cut to
+	# their undersides, a rivet on both faces of every joint)
 	raf_in = under - 0.5 * slant
+	kr = (raf_in - plate[1] - 0.4) / (hw - 0.7)
+	ku = raf_in - 0.45 * math.hypot(1, kr)
+	wi = hw - T + 0.05
+
+	def truss_rivets(x, y, zt, half):
+		for sz in (-1, 1):
+			mrivet(body["Shutters"], (x, y, zt + sz * half), (0, 0, sz), 0.15)
+
 	for zt in (z0 + d / 3, z0 + 2 * d / 3):
-		mbox(lw, -hw + T - 0.05, hw - T + 0.05, plate[0], plate[1], zt - 0.45, zt + 0.45, 0.08)
-		mbox(lw, -0.45, 0.45, plate[1], raf_in - 0.6, zt - 0.45, zt + 0.45, 0.06)
+		mbox(lw, -wi, wi, plate[0], plate[1], zt - 0.45, zt + 0.45, 0.08)
+		G.prism(lw, [(-0.45, plate[1]), (0.45, plate[1]), (0.45, ku - kr * 0.45), (0, ku), (-0.45, ku - kr * 0.45)],
+			-zt - 0.45, -zt + 0.45)
+		truss_rivets(0, plate[1] + 0.45, zt, 0.45)
 		for s in (-1, 1):
-			mbar(lw, (s * (hw - 0.7), plate[1] + 0.4, zt), (0, raf_in, zt), 0.8, 0.9)
-			mbar(lw, (s * 0.4, plate[1] + 1.6, zt), (s * 6.5, raf_in - pitch * 6.5 - 0.55, zt), 0.6, 0.6)
+			f = (s * (hw - 0.7), plate[1] + 0.4)
+			mbar_cut(lw, (f[0] + s * 1.0, f[1] - kr * 1.0, zt), (-s * 0.5, raf_in + kr * 0.5, zt), 0.8, 0.9,
+				[((0, plate[1], zt), (0, 1, 0)), ((s * wi, 0, zt), (-s, 0, 0)), ((0, 0, zt), (s, 0, 0))])
+			truss_rivets(s * (hw - 1.2), raf_in - kr * (hw - 1.2), zt, 0.4)
+			truss_rivets(s * 0.6, raf_in - kr * 0.6, zt, 0.4)
+			a, b = (s * 0.45, plate[1] + 1.6), (s * 6.5, ku - kr * 6.5 - 0.3)
+			du, dv = b[0] - a[0], b[1] - a[1]
+			mbar_cut(lw, (a[0] - du * 0.2, a[1] - dv * 0.2, zt), (b[0] + du * 0.2, b[1] + dv * 0.2, zt), 0.6, 0.6,
+				[((s * 0.45, 0, zt), (s, 0, 0)), ((0, ku, zt), (-s * kr, -1, 0))])
+			truss_rivets(a[0] + du * 0.12, a[1] + dv * 0.12, zt, 0.3)
+			truss_rivets(a[0] + du * 0.88, a[1] + dv * 0.88, zt, 0.3)
 	mbox(lw, -0.85, 0.85, 28.6, 30.5, z0 - 0.9, z1 + 0.9, 0.08)
 
 	# THE ROOF: six courses of separate tiles a slope, verge tiles along both gables, a ridge of rolls
@@ -3888,19 +3935,29 @@ def kitchen2():
 	for z in (lz0 + 0.4, lz1 - 0.4):
 		verge_tiles(lean["Roof"], (l_out - 0.1, l_ey, z), (-hw - 0.1, l_hi, z), 6, 0.8, 0.7,
 			(-l_sl * 0.45 / ls, 0.45 / ls, 0))
-	lb = lean["Lower"]
+	lb, li = lean["Lower"], lean["Shutters"]
 	mbox(lb, -hw - 0.6, -hw, lu(-hw) - 1.0, lu(-hw) - 0.1, lz0 + 0.3, lz1 - 0.3, 0.05)
-	for k in range(6):
-		z = lz0 + 0.5 + k * (lz1 - lz0 - 1.0) / 5
+	rz = [lz0 + 0.5 + k * (lz1 - lz0 - 1.0) / 5 for k in range(6)]
+	for z in rz:
 		mbar(lb, (-hw - 0.3, lu(-hw - 0.3) - 0.4, z), (l_out + 0.4, lu(l_out + 0.4) - 0.4, z), 0.55, 0.7)
+	# the posts' knee braces cut on the post's side and the beam's underside, a rivet near each end; a rivet where each
+	# rafter sits on a beam and on each post's head (the owner's joints, 2026-11-19)
 	for px in (-15.9, -26.2):
 		top_p = lu(px) - 1.75  # under the rafters
 		mbox(lb, px - 0.5, px + 0.5, top_p, top_p + 1.0, lz0 + 0.2, lz1 - 0.2, 0.06)
+		for z in rz:
+			mrivet(li, (px, lu(px) - 0.4, z - 0.275), (0, 0, -1), 0.14)
 		for pz in (-6.4, 8.4):
 			mbox(lean["Stone"], px - 1.0, px + 1.0, 0, 0.6, pz - 1.0, pz + 1.0, 0.08)
 			mbox(lb, px - 0.6, px + 0.6, 0.6, top_p, pz - 0.6, pz + 0.6, 0.07)
+			mrivet(li, (px - 0.6, top_p - 0.4, pz), (-1, 0, 0), 0.15)
 			dz = 1 if pz < 1 else -1
-			mbar(lb, (px, top_p - 2.6, pz), (px, top_p + 0.1, pz + dz * 2.4), 0.45, 0.55)
+			p, q = (top_p - 2.6, pz), (top_p + 0.1, pz + dz * 2.4)
+			dv, dw = q[0] - p[0], q[1] - p[1]
+			mbar_cut(lb, (px, p[0] - dv * 0.2, p[1] - dw * 0.2), (px, q[0] + dv * 0.2, q[1] + dw * 0.2), 0.45, 0.55,
+				[((px, 0, pz + dz * 0.6), (0, 0, dz)), ((px, top_p, pz), (0, -1, 0))])
+			for f in (0.3, 0.85):
+				mrivet(li, (px - 0.225, p[0] + dv * f, p[1] + dw * f), (-1, 0, 0), 0.13)
 
 	# THE AWNING over the lean-to (feature 8, in place of its tiles): thirteen red and white stripes sagging a little
 	# from the hall's eave to the outer row, a scalloped valance along the outer edge and down both ends
@@ -3947,16 +4004,27 @@ def kitchen2():
 	def w_raf_y(u):
 		return w_raf - wpch * abs(u)
 
+	w_hv = 0.45 * wsl  # (the wing's gable rafters' half depth, upright)
+
 	def wing_gable(t, uc):
+		# its rafters mitred at the apex and seated on the plate, the king post and the struts cut to their undersides
 		xt = (w_raf - w_pl[1]) / wpch
 		G.prism(t["Wall"], [(uc - xt, w_pl[1]), (uc + xt, w_pl[1]), (uc, w_raf)], -T, 0)
-		for s in (-1, 1):
-			G.bar(t["Beam"], (uc + s * (whw + 0.3), 0.2, w_raf_y(whw + 0.3)), (uc, 0.2, w_raf), 0.6, 0.9)
-			brace(t, (uc + s * 0.45, w_pl[1] + 0.1), (uc + s * 2.6, w_raf_y(2.6) - 0.6), 0.6)
-		post(t, uc, w_pl[1], w_raf - 0.5, 0.9)
+		under_w = [cut_line((uc, w_raf - w_hv), -s * wpch, -1) for s in (-1, 1)]
+		for s, cut_s in zip((-1, 1), under_w):
+			member(t["Beam"], (uc - s * 1.0, w_raf + wpch), (uc + s * (whw + 2), w_raf_y(whw + 2)), 0.9, -0.1, 0.5,
+				[cut_u(uc, s), cut_v(w_pl[1], 1)])
+			foot = (w_raf - w_hv - w_pl[1]) / wpch
+			bolt(t, uc + s * (foot - 0.3), w_raf_y(foot - 0.3), 0.5, 0.14)
+			brace(t, (uc + s * 0.45, w_pl[1]), (uc + s * 2.6, w_raf_y(2.6) - w_hv), 0.6,
+				[cut_u(uc + s * 0.45, s), cut_v(w_pl[1], 1), cut_s])
+		member(t["Beam"], (uc, w_pl[1]), (uc, w_raf + 1), 0.9, P0, P1, under_w)
+		bolt(t, uc, w_pl[1] + 0.4, P1, 0.14)
+		bolt(t, uc, w_raf, 0.5, 0.14)  # (the apex)
 
 	def storeys(t, u0, u1, posts, braces):
-		# a wall of the wing from u0 to u1: plinth, plaster, mid rail, head rail, plate, posts and braces (u, v, u, v)
+		# a wall of the wing from u0 to u1: plinth, plaster, mid rail, head rail, plate, posts and braces (u, v, u, v),
+		# a rivet where each post meets the rails and the plate
 		courses(t["Stone"], u0 + 0.6, u1 - 0.6, 0, plinth, -T - 0.3, 0.3, 1, 3.0)
 		wall(t["Wall"], u0, u1, plinth, w_pl[0])
 		for v0, v1 in (rail, (13.2, 14.3)):
@@ -3964,8 +4032,10 @@ def kitchen2():
 		timber(t, u0 - 0.3, u1 + 0.3, w_pl[0], w_pl[1], -T - 0.1, P1)
 		for u, w in posts:
 			post(t, u, plinth, w_pl[0], w)
+			for v in (sum(rail) / 2, 13.75, w_pl[0] - 0.4):
+				bolt(t, u, v, P1, 0.14)
 		for a, b in braces:
-			brace(t, a, b, 0.8)
+			framed_brace(t, a, b, 0.8)
 
 	t = mk()  # (its windows at x -19.9, between the corner post and the post at -17, clear of the hall's eave)
 	storeys(t, wx1, -hw, ((wx1 + 0.3, 1.3), (-17.0, 1.0), (-hw - 0.6, 1.2)), ())
@@ -4012,17 +4082,26 @@ def kitchen2():
 		# where the dormer's roof at the height y meets the hall's
 		return (ridge - y) / pitch
 
+	d_hv = 0.35 * dsl  # (the dormer's rafters' half depth, upright)
+	under_d = [cut_line((0, d_raf - d_hv), -sg * dpch, -1) for sg in (-1, 1)]
 	for s in (-1, 1):
 		t = mk()
 		wall(t["Wall"], -dhw, dhw, 22.2, d_line)
 		xt = (d_raf - d_line + 0.6) / dpch
 		G.prism(t["Wall"], [(-xt, d_line - 0.6), (xt, d_line - 0.6), (0, d_raf)], -T, 0)
 		timber(t, -dhw - 0.3, dhw + 0.3, 22.9, 23.55, P0, P1)
+		# its rafters mitred at the apex and cut plumb at the tiles' edge, the king post cut to their undersides, a
+		# rivet on every joint (the owner's, 2026-11-19; the era-3 dormers' way)
 		for sg in (-1, 1):
 			post(t, sg * (dhw - 0.35), 23.55, 25.9, 0.7)
-			G.bar(t["Beam"], (sg * (dhw + 0.5), 0.2, d_raf - dpch * (dhw + 0.5)), (0, 0.2, d_raf), 0.5, 0.7)
+			for v in (23.95, 25.5):
+				bolt(t, sg * (dhw - 0.35), v, P1, 0.12)
+			member(t["Beam"], (-sg * 0.6, d_raf + dpch * 0.6), (sg * (dhw + 1.5), d_raf - dpch * (dhw + 1.5)), 0.7, -0.05,
+				0.45, [cut_u(0, sg), cut_u(sg * (dhw + 0.5), -sg)])
 		timber(t, -dhw + 0.2, dhw - 0.2, 25.9, 26.4)
-		post(t, 0, 26.4, d_raf - 0.35, 0.6)
+		member(t["Beam"], (0, 26.4), (0, d_raf + 1), 0.6, P0, P1, under_d)
+		bolt(t, 0, 26.75, P1, 0.12)
+		bolt(t, 0, d_raf, 0.45, 0.12)  # (the apex)
 		(Face(-math.pi / 2, dxf, -dzc) if s > 0 else Face(math.pi / 2, -dxf, -dzc)).put(dormer, t)
 		for zf, f, su in ((dz0, Face(0, 0, -dz0), s), (dz1, Face(math.pi, 0, -dz1), -s)):
 			t = mk()
@@ -4088,7 +4167,8 @@ def kitchen3():
 	tcx, tcz = (XL + S_X1) / 2, (S_Z0 + S_Z1) / 2  # (the module's CX, CZ: the pot, its flue and the smoke)
 	t_top = ridge + 1.1
 	OVAL = (20.4, 6.9, 4.0, 0.8)  # the emblem's frame: its middle's height, its half width and height, the timber
-	WIN = 7.0  # the stone storey's windows' middles (the module's Window_StoneArch)
+	# (the stone storey's windows bring their own ring of stones: the module's Window_Arch. The owner, 2026-11-19: one
+	# ring a window; the body's rings round them went)
 
 	def mk():
 		return {k: M() for k in K_FIELDS}
@@ -4210,8 +4290,6 @@ def kitchen3():
 	stone_rows(t, XR, XL + 0.12, arch_gap(A_HALF, A_SPRING, A_RISE, A_RING))
 	voussoirs(t["Frame"], 0, A_HALF, A_SPRING, A_RISE, 0.0, A_RING, -T - 0.05, 0.35, 11, 0.5)
 	impost(t, A_HALF, A_RING, A_SPRING)
-	for x in (16.9, -18.0):
-		win_ring(t, x, WIN, 1.6)
 	ring_x = (A_HALF + A_RING) * math.sqrt(1 - ((stone - A_SPRING) / (A_RISE + A_RING)) ** 2)  # (at the jetty's foot)
 
 	def ring_u(v):
@@ -4278,8 +4356,6 @@ def kitchen3():
 	for a, b in ((uz(z0), uz(T_Z0)), (uz(T_Z1), uz(z1))):
 		stone_rows(t, a, b)
 		k_timber(t, a - (0.3 if a == uz(z0) else 0.0), b + (0.3 if b == uz(z1) else 0.0), stone, jetty, -0.1, P1)
-	for z in (16.0, 24.5):
-		win_ring(t, uz(z), WIN, 1.8)
 	lbox(t["Wall"], uz(z0), uz(z1), jetty, ya_u(XL) + 0.05, -T, 0)
 	for k in range(15):
 		u = uz(z0) + 1.2 + k * (d - 2.4) / 14
@@ -4299,7 +4375,6 @@ def kitchen3():
 	stone_rows(t, ur(z1), ur(z0) + 0.12, arch_gap(L_HALF, L_SPRING, L_RISE, L_RING))
 	voussoirs(t["Frame"], 0, L_HALF, L_SPRING, L_RISE, 0.0, L_RING, -T - 0.05, 0.3, 9, 0.35)
 	impost(t, L_HALF, L_RING, L_SPRING)
-	win_ring(t, ur(w_zc), WIN, 1.8)
 	G.prism(t["Wall"], [(ur(W_Z0), stone), (ur(z1), stone), (ur(z1), yw_u(z1)), (ur(w_zc), yw_u(w_zc)),
 		(ur(W_Z0), yw_u(W_Z0))], -T, 0)
 	# (its timbers tight as the gables': the verge rafters mitred at the apex and seated on the stone storey's head, the
@@ -4335,8 +4410,6 @@ def kitchen3():
 	lbox(t["Lower"], un(z1 - T), un(z0 + T), 0, stone, -T, 0)
 	lbox(t["Wall"], un(z1 - T), un(z0 + T), stone, ya_u(hw) + 0.1, -T, 0)
 	stone_rows(t, un(W_Z0), un(z0 + T))
-	for z in (1.6, 9.0):
-		win_ring(t, un(z), WIN, 1.7)
 	k_timber(t, un(W_Z0), un(z0 + T), stone, jetty, -0.1, P1)
 	Face(math.pi / 2, -hw, -zc).put(body, t)
 	t = mk()
@@ -4359,8 +4432,6 @@ def kitchen3():
 	arch_core(t["Lower"], 0, D_HALF, D_SPRING, D_HALF, -XL, -XR, 0, jetty)
 	stone_rows(t, -XL - 0.12, -XR + 0.12, arch_gap(D_HALF, D_SPRING, D_HALF, D_RING))
 	voussoirs(t["Frame"], 0, D_HALF, D_SPRING, D_HALF, 0.0, D_RING, -T - 0.05, 0.35, 9, 0.4)
-	for x in (11.0, -11.0):  # (the sheet's are at 13.5: these stay in the hall, clear of its side walls)
-		win_ring(t, -x, WIN, 1.7)
 	member(t["Beam"], (-XL + 0.45, 1.0), (-XL + 0.45, ridge), 0.9, -0.1, 0.45,
 		[cut_line((-hw, cat_top - 2 * hc), ap, -1)])  # (the left room's corner post, up to the catslide's rafter)
 	rivet(t, -XL + 0.45, (stone + jetty) / 2, 0.45)

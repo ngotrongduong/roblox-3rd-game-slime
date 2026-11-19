@@ -447,6 +447,14 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
       use the plain timber windows `Window_Square` and `Window_Round` (`tools/blender/window_framed.py`, see-through
       like the owner's; `framed(name, x, y, z, out, sx, sy)` in `Kitchen.luau` puts one on both faces of a wall). The
       owner, 2026-11-19: "ở những vị trí như thế này thì làm cửa sổ hình vuông hoặc tròn sẽ đẹp hơn".
+    - **Every window is ours, built in Blender** (the owner, 2026-11-19: "thay cho toàn bộ những khung cửa sổ cũ tôi
+      đưa cho bạn bằng khung bạn dựng đi"): his five Meshy windows are replaced by `Window_Lashed`, `_Painted`,
+      `_Arch`, `_Riveted`, `_Palace` (`window_framed.py`, `ours_pieces.glb`): window, `_Frame` (surround) and `_Trim`
+      painted the era's colours by `painted()` at his window's place and scale. A new window keeps the old opening or
+      the walls must be cut again. **One ring of stones a window**: the window brings its own; a body never adds a
+      ring round it ("1 khung cửa sổ thì chỉ có 1 khung vòm đá thôi"). Our pieces in Play are named `<piece>Part`.
+      He approved them as the standard ("khung cửa sổ rất đẹp, cứ như vậy mà làm"): a new house's windows are ours
+      from the start, each layer a real bevelled piece, colours from the era, checked close in Play.
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.

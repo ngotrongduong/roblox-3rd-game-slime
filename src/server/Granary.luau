@@ -23,6 +23,7 @@ local Granary = {}
 local C = Color3.fromRGB
 local M = Enum.Material
 local IRON = C(60, 60, 66)
+local ROPE = C(196, 164, 110) -- (the hamlet's window's lashings)
 local DARK = C(42, 34, 30)
 local WHITE = C(250, 248, 240)
 local PLANK = C(176, 128, 78) -- floors, crates, barrels
@@ -587,9 +588,37 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		local src = LibraryKit.find(name)
 		return if src then b.mesh(src, cf, Vector3.new(sx, sy, sz), colour, material) else nil
 	end
-	-- THE OWNER'S MESHY PIECES wear their own picture: unpainted, stretched from their size in Config.LibraryKit
+	-- OUR WINDOWS take the place of his five (the owner, 2026-11-19: "thay cho toàn bộ những khung cửa sổ cũ tôi đưa cho
+	-- bạn bằng khung bạn dựng đi"; tools/blender/window_framed.py), at his window's place and scale: ours, its surround
+	-- and its rope or gold, painted the era's colours
+	local function ours(name: string): (string?, Color3?, Color3?)
+		if name == "Window_Log" then
+			return "Window_Lashed", L.beam, ROPE
+		elseif name == "Window_Green" then
+			return "Window_Painted", L.frame, L.gold
+		elseif name == "Window_StoneArch" then
+			return "Window_Arch", L.stone, L.gold
+		elseif name == "Window_Iron" then
+			return "Window_Riveted", L.beam, L.gold
+		elseif name == "Window_Marble" then
+			return "Window_Palace", L.stone, L.gold
+		end
+		return nil, nil, nil
+	end
+	-- THE OWNER'S MESHY PIECES wear their own picture: unpainted, stretched from their size in Config.LibraryKit (his
+	-- windows: ours instead, his while ours is not there)
 	local function painted(name: string, cf: CFrame, sx: number, sy: number?, sz: number?): BasePart?
-		return piece(name, cf, sx, sy or sx, sz or sx, Color3.new(1, 1, 1), M.SmoothPlastic)
+		local y, z = sy or sx, sz or sx
+		local own, surround, trim = ours(name)
+		if own and surround and trim then
+			local window = piece(own, cf, sx, y, z, L.board)
+			if window then
+				piece(own .. "_Frame", cf, sx, y, z, surround)
+				piece(own .. "_Trim", cf, sx, y, z, trim, if trim == ROPE then M.SmoothPlastic else nil)
+				return window
+			end
+		end
+		return piece(name, cf, sx, y, z, Color3.new(1, 1, 1), M.SmoothPlastic)
 	end
 	-- the crowned golden slime, `r` half its width, its foot at `cf`: the owner's statue on its plinth, and until it
 	-- comes the game's own slime (under a crown of parts `crownR` round)
@@ -1134,9 +1163,10 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		painted("Window_Green", b.face(wx, 18.55, wc, LEFT), 0.65)
 	elseif era == 3 and W then
 		leanHi = LEAN_3[4]
-		-- the town's (his Window_StoneArch): one a storey each side of the door; three in the back's timbered storey and
-		-- one each side of its door; one a storey on the left wall behind the wing; two under the right's wall gable and
-		-- one in it; one in each of the wing's walls and its gable (the front gable's is with the gable)
+		-- the town's (his stone arch): one a storey each side of the door; three in the back's
+		-- timbered storey and one each side of its door; one a storey on the left wall behind the wing; two under the
+		-- right's wall gable and one in it; one in each of the wing's walls and its gable (the front gable's is with the
+		-- gable)
 		local back = Vector3.new(0, 0, 1)
 		local wx, wc = hw + W.out, (WING_Z0 + wz1) / 2
 		for _, s in { -1, 1 } do
