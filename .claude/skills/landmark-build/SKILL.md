@@ -180,6 +180,11 @@ worked example of one builder for several eras (`granary(era)`, `SHELL_LATER`, `
   or a crate that reaches the edge of an opening is seen through the glass. New windows' frames go through
   `tools/blender/window_glass.py` first (the opened frame, the `<name>_Glass` piece, `meshy/panes.json`); a frame
   uploaded again is copied into its `Window_*` row by hand (the upload script's regex does not reach those rows).
+  Ours replace every old window of a bodied era, the game's part `b.window`s and the body's own frames too (the body's
+  wall left whole for `window_cut`); grep `b.window` in the module for the ones a remodel missed (the Kitchen's eras 4
+  and 5 still had them at the back, the piers, the side bays, the wing and the dormers). Size each to its wall in Play,
+  not to the old one's place: at scale 1 ours stood lost on a 28 by 19 back wall (1.5 then); over a flower box the sill
+  stands over the flowers; between columns or pilasters the frame is narrower than the gap.
 - **The great door stands open** at every era, leaves swung about 100 degrees against the wall outside, and the
   floor inside is clear enough to walk in. Prove it in Play: `Humanoid:MoveTo` from 26 studs out to 14 inside, then
   at a side wall from inside and from outside; print the positions in the area's frame.

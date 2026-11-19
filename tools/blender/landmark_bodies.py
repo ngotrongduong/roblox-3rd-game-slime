@@ -4898,12 +4898,6 @@ def kitchen_set(era):
 		own = {k: M() for k in K_FIELDS if k not in alias}
 		return {k: own[alias.get(k, k)] for k in K_FIELDS}
 
-	def win(t, u, y, w, h):
-		if era >= 3:
-			window(t, u, y + w / 4, w, h + w / 2, w / 2, 0.24, "Frame", "Glass")
-		else:
-			window(t, u, y, w, h, 0.3, 0.24, "Frame", "Glass")
-
 	body, truss, gable, stack = mk(), mk(), mk(), mk()
 	front, back = Face(0, 0, -Z0), Face(math.pi, 0, -Z1)
 	sides = ((1, Face(-math.pi / 2, HW, -ZC)), (-1, Face(math.pi / 2, -HW, -ZC)))  # (a side's u is s * (z - ZC))
@@ -5027,15 +5021,14 @@ def kitchen_set(era):
 	front.put(body, t)
 
 	# THE WALLS ----------------------------------------------------------------------------------------------------
-	# the back wall: two lit windows either side of the stove, a plank door drawn on it (the stove stands inside)
+	# the back wall, a plank door drawn on it (the stove stands inside; the game's windows either side, cut through it
+	# by window_cut)
 	t = mk()
 	wall(t["Lower" if era in (3, 4) else "Wall"], -HW, HW, 0.3, wall_h)
 	if era <= 2:
 		timbers(t["Beam"], -HW + 0.15, HW - 0.15, FLOOR, wall_h - 0.1)
 	else:
 		courses(t["Stone"], -HW - 0.2, HW + 0.2, 0, 1.0, -0.1, 0.2, 1, 2.0)
-	for x in (-6, 6):
-		win(t, x, 5.6, 2.0, 2.2)
 	door = {1: "Lower", 2: "Shutters", 3: "Beam", 4: "Board", 5: "Cap"}[era]
 	for k in range(4):
 		lbox(t[door], -1.3 + k * 0.65 + 0.02, -1.3 + (k + 1) * 0.65 - 0.02, FLOOR, FLOOR + 4.6, -0.02, 0.14)
@@ -5105,15 +5098,7 @@ def kitchen_set(era):
 				lbox(t["Wall"], -LEN / 2 - 0.05, LEN / 2 + 0.05, wall_h - 1.2, wall_h + 0.02, -0.05, 0.52, 0.05)
 				lbox(t["Wall"], -LEN / 2 - 0.05, LEN / 2 + 0.05, wall_h - 0.28, wall_h + 0.04, 0.4, 0.72, 0.04)
 				lbox(t["Gold"], -LEN / 2 - 0.05, LEN / 2 + 0.05, wall_h - 1.34, wall_h - 1.16, -0.02, 0.6, 0.04)
-			# (on the left the chimney and the oven take the middle; on the right the terrace is the front half)
-			for i in ((1, 5) if s > 0 else (1, 3)):
-				uc = -bays[i - 1]
-				win(t, uc, 4, 1.8, 2.2)
-				if era == 2:
-					for d in (-1, 1):
-						lbox(t["Shutters"], uc + d * 1.2, uc + d * 2.05, 2.9, 5.1, 0.2, 0.34, 0.03)
-						for v in (3.3, 4.0, 4.7):
-							lbox(t["Shutters"], uc + d * 1.27, uc + d * 1.98, v - 0.12, v + 0.12, 0.3, 0.4, 0.03)
+			# (the game's windows in the bays, cut through by window_cut)
 		face.put(body, t)
 
 	# THE ROOF -----------------------------------------------------------------------------------------------------

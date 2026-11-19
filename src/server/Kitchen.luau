@@ -488,6 +488,13 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		end
 		return piece(name, cf, s, s, sz, Color3.new(1, 1, 1), M.SmoothPlastic)
 	end
+	-- the glasshouse's and the capital's window (his Window_Iron, Window_Marble: ours, riveted and palace) where their
+	-- old part windows were (the owner, 2026-11-19: ours in place of every old window); on both faces of a wall `T` thick
+	local own = if era == 4 then "Window_Iron" elseif era == 5 then "Window_Marble" else nil
+	local function ownBoth(x: number, y: number, z: number, out: Vector3, s: number)
+		painted(own :: string, b.face(x, y, z, out), s)
+		painted(own :: string, b.face(x - out.X * T, y, z - out.Z * T, -out), s)
+	end
 	-- the plain windows in the era's own timber (tools/blender/window_framed.py: Window_Square, Window_Round) where an
 	-- arch reads wrong, in a square timber frame (the owner, 2026-11-19), on both faces of a wall `T` thick
 	local function framed(name: string, x: number, y: number, z: number, out: Vector3, sx: number, sy: number)
@@ -831,7 +838,10 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			-- the side bay: a blank arched recess, then (13) a lit arched window; a flower box under it (6)
 			local wy = if era == 5 then 4 else 3.2
 			local face = b.face(s * bayX, wy, Z0, FRONT)
-			if f >= 13 then
+			if f >= 13 and own then
+				-- (0.8 higher: the box's flowers stood over its sill; the capital's narrower, between its columns)
+				ownBoth(s * bayX, wy + 0.8, Z0, FRONT, if era == 4 then 1.2 else 0.75)
+			elseif f >= 13 then
 				shell(false) -- (a feature: the game's own window on the body's pier)
 				b.window(face, 1.8, 2.4, L.frame, L.glass, { arch = true, glow = true })
 				shell(true)
@@ -947,7 +957,19 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			b.timber(b.face(0, (FLOOR + wallH) / 2, Z1 - T, FRONT), HW * 2 - T * 2, wallH - FLOOR, L.beam)
 		end
 		for _, x in { -6, 6 } do
-			b.window(b.face(x, 5.6, Z1, BACK), 2, 2.2, L.frame, L.glass, { glow = true, through = T, arch = era >= 3 })
+			if own then
+				-- (sized for the back wall: at 1, ours stood lost on its 28 by 19 of brick)
+				ownBoth(x, 6, Z1, BACK, if era == 4 then 1.5 else 1.2)
+			else
+				b.window(
+					b.face(x, 5.6, Z1, BACK),
+					2,
+					2.2,
+					L.frame,
+					L.glass,
+					{ glow = true, through = T, arch = era >= 3 }
+				)
+			end
 		end
 	end
 	-- the side walls
@@ -1002,14 +1024,19 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			-- (on the left the chimney and the oven take the middle; on the right the terrace is the front half)
 			local at: { number } = if s > 0 then { 1, 5 } else { 1, 3 }
 			for _, i in at do
-				b.window(
-					b.face(s * HW, 4, zm - s * bays[i], out),
-					1.8,
-					2.2,
-					L.frame,
-					L.glass,
-					{ shutters = L.shutters, arch = era >= 3, glow = true, through = T }
-				)
+				if own then
+					-- (0.64: its frame between the pilasters, 2.14 apart)
+					ownBoth(s * HW, 5.6, zm - s * bays[i], out, 0.64)
+				else
+					b.window(
+						b.face(s * HW, 4, zm - s * bays[i], out),
+						1.8,
+						2.2,
+						L.frame,
+						L.glass,
+						{ shutters = L.shutters, arch = era >= 3, glow = true, through = T }
+					)
+				end
 			end
 		end
 	end
@@ -1648,14 +1675,18 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		elseif era == 5 then
 			b.trim("WingLine", wide + 0.4, 0.25, 0.4, b.at(wx, wh, WING_Z - 0.1), L.gold)
 		end
-		b.window(
-			b.face(wx, 3.9, WING_Z, FRONT),
-			2.2,
-			2.4,
-			L.frame,
-			L.glass,
-			{ shutters = L.shutters, arch = era >= 3, glow = true }
-		)
+		if own then
+			painted(own, b.face(wx, 3.9, WING_Z, FRONT), if era == 4 then 1.2 else 0.9)
+		else
+			b.window(
+				b.face(wx, 3.9, WING_Z, FRONT),
+				2.2,
+				2.4,
+				L.frame,
+				L.glass,
+				{ shutters = L.shutters, arch = era >= 3, glow = true }
+			)
+		end
 		local rose = b.face(wx, wh + 1.5, WING_Z, FRONT) * CFrame.new(0, 0, -0.15)
 		b.disc("WingRose", 0.8, 0.3, rose, L.frame)
 		b.disc("WingRoseGlass", 0.6, 0.34, rose, L.glass, M.Neon)
@@ -1779,7 +1810,11 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			local out = Vector3.new(s, 0, 0)
 			b.box("Dormer", run, h, w, b.at(s * (uF - run / 2), y0 + h / 2, z), L.wall)
 			b.gable(b.at(s * (uF - run / 2), y0 + h, z), run, w, 1.5, 0.3, L.roof, L.wall, L.board)
-			b.window(b.face(s * uF, y0 + h * 0.52, z, out), 1.8, 1.6, L.frame, L.glass, { glow = true })
+			if own then
+				painted(own, b.face(s * uF, y0 + h * 0.5, z, out), if era == 4 then 0.7 else 0.55)
+			else
+				b.window(b.face(s * uF, y0 + h * 0.52, z, out), 1.8, 1.6, L.frame, L.glass, { glow = true })
+			end
 		end
 	end
 	-- (17, the cooking line's flue over the roof into the chimney, is built with the hoods' duct)

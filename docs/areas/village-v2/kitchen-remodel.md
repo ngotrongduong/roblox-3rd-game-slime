@@ -177,3 +177,13 @@ pediment roof and stopped on it); at 20 the two kettles each had a pipe into the
   corbel above 13.3 caps it); its pipes are 0.2 to 0.26 of a kettle's glass wide, so `r` 0.3 stays.
 `pipe()` in `Kitchen.luau` ends in a flange (`PipeFlange`), balls only at the bends. Seen in Play at 40 and 50
 (`review/kitchen-era4-*.jpg`, `review/kitchen-era5-*.jpg`).
+
+The windows of eras 4 and 5 (the owner, 2026-11-19: ours in place of every old window): their old part windows (the
+game's `b.window`, white arched glass, and the body's own arched frames behind them) are ours now, the glasshouse's
+riveted one (his `Window_Iron`) and the capital's palace one (his `Window_Marble`), on both faces of each wall
+(`ownBoth`): two either side of the back door (era 4 at 1.5 and era 5 at 1.2, 6 high: at 1 they stood lost on 28 by 19
+of brick), the front piers' lit windows (era 4 at 1.2, era 5 at 0.75 to stand clear between its columns; both 0.8
+higher than the old ones, over the flower box), the capital's four side bays (0.64: the frame between pilasters 2.14
+apart), the wing's front and the dormers (one face). The body's arched windows are gone; `window_cut` opens its walls
+behind ours. 11 open, 0 dark at era 4; 17 open, 2 dark (the capital's dormers) at era 5, the same in Play as in
+`openings.json`. Seen in Play at 40 and 50 (`review/kitchen-era4-windows-*.jpg`, `review/kitchen-era5-windows-*.jpg`).

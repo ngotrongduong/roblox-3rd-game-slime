@@ -43,6 +43,11 @@
   20 the two kettles' risers into one main into the chimney; flanges where pipes end (`kitchen-remodel.md`, era 4).
   Era 5 masonry: nothing to change. Seen in Play at 40 and 50 (`review/kitchen-era4-*.jpg`, `review/kitchen-era5-*.jpg`).
   CHECK OK, TYPES OK.
+- **Done, the Kitchen's eras 4 and 5 windows** ("làm lại cửa sổ"): every old part window and the bodies' own arched
+  frames gave way to ours (riveted at 4, palace at 5) on both faces: back, front piers, the capital's side bays, the
+  wing, the dormers; sized to their walls; `KitchenBody4`, `KitchenBody5` cut by `window_cut` and re-uploaded. 11 open
+  at 4, 17 open and 2 dark at 5, as in `openings.json`. Seen in Play at 40 and 50 (`review/kitchen-era*-windows-*.jpg`).
+  CHECK OK, TYPES OK.
 - **Next**: the silo frames of the Granary's eras 3 and 4 (their own pieces), then the Garden, Breeding House,
   Training Hall and Dock (their `pipe()` helpers are the Kitchen's old one: balls at both ends, check every pipe joins
   two things), then the emblems.
