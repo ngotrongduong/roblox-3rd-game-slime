@@ -30,7 +30,13 @@
   storey taller at level 20), the new `TILE`, rafters by item 28, ranks, rivets, `Window_Arch` windows (29 in
   `openings.json`). Fixed in Play: the sash was Neon, the frames read as stone (now the blue timber), the tower's
   windows faced the hall (now every seen face). Seen at levels 11 and 20 and walked into, `review/training-era2-*.jpg`.
-- **Next**: era 2 of the Dock, with item 28 and the new `TILE` (its era-2 roof is still ClayRoofTiles).
+- **The Dock's era 2** (its agent remodelled it from `views/dock_views_era2.webp`; `docs/areas/village-v2/
+  dock-remodel.md`): plaster and royal-blue timber, the front open to the water under the fish, a back with its plank
+  door, two arched windows and one in the gable (`Window_Arch`, 6 open, 0 dark), the new `TILE`, rafters by item 28,
+  ranks, rivets, roof SmoothPlastic. Fixed in Play: the net hung behind a back window (now on the side wall) and the
+  old body's frame, glass and shutter rows were left in the config (taken out). Seen at levels 11 and 20 and walked
+  into, `review/dock-era2-*.jpg`.
+- **Done: era 2 of all six houses.** Next, when the owner sets it: era 3 of the six the same way, one at a time.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 

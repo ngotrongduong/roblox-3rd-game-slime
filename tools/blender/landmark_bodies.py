@@ -7906,7 +7906,7 @@ def training(era, part="body"):
 D_FIELDS = ("Stone", "Wall", "Lower", "Beam", "Gold", "Board", "Roof", "Frame", "Glass", "Shutters", "White", "Red", "Iron")
 DF, D_X, D_Z0, D_Z1 = 0.4, -2.0, 28.6, 39.0  # the module's FLOOR, BX, HZ and zb
 D_LX, D_LZ = 12.0, 32.5  # the lighthouse's middle
-D_LOOK = {1: (7.6, 5.1, 5.4), 2: (8.0, 6.0, 5.6), 3: (8.2, 6.8, 5.4), 4: (8.4, 7.0, 8.4), 5: (8.4, 11.0, 5.0)}  # hw, wallH, rise
+D_LOOK = {1: (7.6, 5.1, 5.4), 2: (8.0, 7.4, 5.9), 3: (8.2, 6.8, 5.4), 4: (8.4, 7.0, 8.4), 5: (8.4, 11.0, 5.0)}  # hw, wallH, rise
 D_GROWN = {1: (1, 1), 2: (1, 2), 3: (2, 3), 4: (3, 4), 5: (4, 5)}  # how far the lighthouse has grown: "light", "tall"
 D_SAME = dict(Glass=rgb(238, 158, 60), Shutters=rgb(176, 128, 78), White=rgb(244, 240, 230), Red=rgb(204, 62, 54),
 	Iron=rgb(60, 60, 66))  # (the rivets in the hamlet's gables, dark as the Granary's)
@@ -8157,69 +8157,142 @@ def dock_set(era):
 		t1_gable(t, True)
 		front.put(parts["gable"], t)
 	elif era == 2:
-		# A TIMBER BOATHOUSE: four posts down into the water under a header, the whole front open, its gable to the
-		# front; plaster on blue beams under tiles at the village. A plank door between two windows at its back.
-		sill = DF + 1.4
-		hz = Z0 + (0.2 if era == 1 else 0.25)
-		for x in posts:
-			if era == 1:
-				G.lat(beam, [(0.37, -3.0), (0.37, top - 0.2)], 12, x, -hz)
+		# A HALF-TIMBERED BOATHOUSE UNDER ONE TILED GABLE, measured on dock_views_era2.webp with a pixel grid (docs/areas/
+		# village-v2/dock-remodel.md, "Era 2"; the front's 452 px between the corner posts' outer faces are hw * 2 + 0.9,
+		# 0.0374 stud a pixel, the back 0.039, each view its own centre): the whole front open between two blue legs
+		# (a corner post and a jamb on one pad) under a lintel on haunch braces, a tie beam and the great gable with the
+		# gold-ringed fish; plaster walls between blue posts and rails, no window on a side; the back's arched plank door
+		# between two arched windows, a round-headed window in its gable. The standard of the Granary, Kitchen, Garden,
+		# Breeding House and Training Hall (landmark-build items 22, 24, 25, 27, 28): `tile_roof` / `verge_tiles` /
+		# `ridge_rolls` (TILE), timbers by rank, one post a corner, dark iron rivets on the gables' joints (the running
+		# timber's middle line), each gable's two main rafters flush under the slab, every stud cut on their underside.
+		roof, stone = body["Roof"], body["Stone"]
+		P, TH, RW, XE = 0.72, 0.4, 0.9, 9.6  # the roof's pitch (the front's rafters), its slab, a rafter, the eave
+		FM = 0.5  # the main timbers' face; rail, post and brace faces by RANK_FACE
+		FR, FP, FB = FM * RANK_FACE["rail"], FM * RANK_FACE["post"], FM * RANK_FACE["brace"]
+		hy = math.hypot(1, P)
+		A = top + 0.1 + P * hw  # the slab's underside at the ridge
+		RID = A + TH * hy
+		EY = RID - P * XE
+		DA = RW * hy  # a rafter's depth, plumb
+		UE = XE - 0.05
+		PAD = DF + 1.3  # the blue pads under the posts
+		TIE = 0.95  # the tie beam's height (the lintel under it on the front)
+		PL = 0.65  # a side plate's
+		PX0, PX1 = hw - 0.3, hw + 0.45  # a corner post's x (a side's face is hw)
+		JA, JB = 6.3, 7.2  # the front's jamb posts
+		SG, SG2, BG = 3.4, 5.4, 2.9  # the front gable's studs, its small ones; the back's
+		DW, DSP, DR = 1.5, DF + 4.0, 0.45  # the back door: half its width, where it arches, its ring
+		DPX = 2.36  # the back's posts beside the door
+		ZM = Z0 + 0.55 + 0.42 * (Z1 - Z0 - 1.1)  # the sides' middle post (the sheet's, 0.42 of the way back)
+
+		def bx(m, x0, x1, y0, y1, z0, z1, ch=0.0):
+			mbox(m, min(x0, x1), max(x0, x1), y0, y1, min(z0, z1), max(z0, z1), ch)
+
+		def flare(x):
+			# how far a verge stands out of its gable: 0.15 at the ridge, 0.9 at the eave
+			return 0.15 + 0.75 * min(1.0, abs(x) / XE)
+
+		def rm(u):
+			return A - DA / 2 - P * abs(u)  # the rafter's middle line: the rivets' height
+
+		for s in (-1, 1):
+			tile_roof(roof, "z", (s * XE, EY), (0, RID), Z0 - 1.0, Z1 + 1.0, TH, cut=lambda x: Z1 + flare(x),
+				cut0=lambda x: Z0 - flare(x))
+			for sz in (-1, 1):
+				zf = lambda x, sz=sz: (Z0 - flare(x) + 0.3) if sz < 0 else (Z1 + flare(x) - 0.3)
+				verge_tiles(roof, (s * (XE + 0.05), EY, zf(XE)), (0, RID, zf(0)), off=(s * P * 0.3 / hy, 0.3 / hy, 0))
+		ridge_rolls(roof, (0, RID + 0.45, Z0 - 0.4), (0, RID + 0.45, Z1 + 0.4))  # (round 1: the sheet's roll stands higher)
+
+		def pad(s, xa, xb, za, zb):
+			# a blue pad on a thin stone foot
+			bx(stone, s * (xa - 0.08), s * (xb + 0.08), DF - 0.05, DF + 0.2, za - 0.08, zb + 0.08, 0.04)
+			bx(beam, s * xa, s * xb, DF + 0.2, PAD, za, zb, 0.06)
+
+		for s in (-1, 1):
+			pad(s, JA - 0.15, hw + 0.55, Z0 - 0.45, Z0 + 1.35)  # (one pad under the front's corner post and its jamb)
+			pad(s, hw - 0.75, hw + 0.55, Z1 - 1.35, Z1 + 0.45)
+			pad(s, hw - 0.75, hw + 0.55, ZM - 0.65, ZM + 0.65)
+			# the corner posts (ONE a corner, proud of both walls), to the rafters
+			bx(beam, s * PX0, s * PX1, PAD, top - 0.4, Z0 - FP, Z0 + 0.9, 0.05)
+			bx(beam, s * PX0, s * PX1, PAD, top - 0.4, Z1 - 0.9, Z1 + FP, 0.05)
+			# the jamb of the open front
+			bx(beam, s * JA, s * JB, PAD, DF + 4.2, Z0 - FP, Z0 + 0.9, 0.05)
+
+		def gable(t, front):
+			# the plaster under the roof, its two main rafters, the tie, the studs cut on the rafters' underside, an iron head
+			# on each joint
+			bm, wl = t["Beam"], t["Wall"]
+			v0 = top - TIE if front else top
+			plate(wl, [(-hw, v0), (hw, v0), (hw, top + 0.1), (0, A), (-hw, top + 0.1)], -T, 0)
+			for s in (-1, 1):
+				plate(bm, [(0, A), (s * UE, A - P * UE), (s * UE, A - P * UE - DA), (0, A - DA)], -0.06, FM)
+			under = (cut_line((0, A - DA), -P, -1), cut_line((0, A - DA), P, -1))
+			bolt = lambda u, v: rivet(t, u, v, FM - 0.01, 0.127, "Iron")
+			tm = top - TIE / 2
+			member(bm, (-hw - 1.5, tm), (hw + 1.5, tm), TIE, -0.06, FM, under)
+			bolt(0, rm(0))  # (the apex)
+			if front:
+				for s in (-1, 1):
+					member(bm, (s * SG, top - 0.2), (s * SG, A - 1.0), 0.6, -0.06, FP, (cut_v(top - 0.2, 1),) + under)
+					member(bm, (s * SG2, top - 0.2), (s * SG2, A - 1.0), 0.45, -0.06, FP, (cut_v(top - 0.2, 1),) + under)
+					bolt(s * SG, rm(SG))
+					bolt(s * SG, tm)
+				member(bm, (0, DF + 11.4), (0, A), 0.75, -0.06, FP, (cut_v(DF + 11.4, 1),) + under)
 			else:
-				mbox(beam, x - 0.38, x + 0.38, -3.0, top - 0.2, hz - 0.36, hz + 0.38, 0.04)
-			for d in (-1, 1):
-				if abs(x + d * 1.5) < hw:  # (a knee brace to the header, on the sides that have one)
-					mbar(board if era == 1 else gold, (x + d * 0.3, top - 2.1, hz), (x + d * 1.5, top - 0.55, hz), 0.26, 0.26)
-		# (the header ends inside the end posts and a hair under the eaves: a longer one stands out of the roof)
-		mbox(board, -hw + 0.05, hw - 0.05, top - 0.62, top - 0.02, hz - 0.33, hz + 0.33, 0.06)
-		pitch, drop, ridge = gable_roof(body, mk, 0, hw, top, Z0, Z1, rise, 1 if era == 1 else 0.8, thatched=era == 1)
+				for s in (-1, 1):
+					member(bm, (s * BG, top - 0.2), (s * BG, A - 1.0), 0.75, -0.06, FP, (cut_v(top - 0.2, 1),) + under)
+					bolt(s * BG, rm(BG))  # (the stud's head on the rafter)
+					bolt(s * BG, tm)  # (its foot on the tie)
+				# the sill under the gable's window
+				lbox(bm, -1.45, 1.45, DF + 8.5, DF + 8.68, -0.06, 0.3, 0.03)
+
+		# the front: the lintel on its haunch braces, the gold knee braces, a strip of plaster by each jamb
+		t = mk()
+		bm = t["Beam"]
+		gable(t, True)
+		lbox(bm, -4.97, 4.97, top - TIE - 0.6, top - TIE, -0.06, FR, 0.03)
+		for s in (-1, 1):
+			member(bm, (s * 6.75, DF + 3.9), (s * 5.1, top - TIE + 0.1), 0.9, -0.06, FR,
+				(cut_v(top - TIE, -1), cut_u(s * JB, -s)))
+			member(t["Gold"], (s * 8.0, DF + 5.2), (s * 5.6, top - TIE + 0.1), 0.5, -0.06, FB, (cut_v(top - TIE, -1),))
+			G.ball(t["Gold"], (s * 7.5, FB, DF + 5.0), 0.32)
+			# (the plaster by the jamb and over it, behind the haunch and the gold brace)
+			lbox(t["Wall"], s * JB, s * PX0, PAD, DF + 4.4, -T, 0)
+			plate(t["Wall"], [(s * 5.0, DF + 4.4), (s * PX0, DF + 4.4), (s * PX0, top - TIE), (s * 5.0, top - TIE)], -T, 0)
+		front.put(body, t)
+		# the sides: plaster, the plate and the sill, a rail between the posts, the middle post (no window: the sheet has
+		# none on a side)
 		for s, F in sides:
 			t = mk()
-			if era == 1:
-				planks(t["Lower"], -e, e, DF, sill)
-				planks(t["Wall"], -e, e, sill, top)
-				lbox(t["Beam"], -e, e, sill - 0.18, sill + 0.18, -0.06, 0.26, 0.05)
-				window(t, 0, DF + 3.9, 1.3, 1.6, 0.12, 0.2, "Frame", "Glass")
-			else:
-				wall(t["Wall"], -e, e, DF, top)
-			timbers(t["Beam"], -e, e, DF, top - 0.3)
-			footing(t, -e, e)
+			bm = t["Beam"]
+			um = s * (ZM - ZC)
+			wall(t["Wall"], -e, e, DF, top)
+			lbox(bm, -e - FP, e + FP, top - PL, top, -0.08, FM, 0.04)
+			lbox(bm, -e, e, DF + 0.2, DF + 1.1, -0.08, FM, 0.04)
+			lbox(bm, -(e - 0.5), e - 0.5, DF + 4.3, DF + 4.95, -0.08, FR, 0.04)
+			lbox(bm, um - 0.4, um + 0.4, PAD, top - PL, -0.08, FP, 0.04)
 			F.put(body, t)
+		# the back: plaster, the rails, a post each side of the door, the door a segmental arch of planks in a blue ring
+		# with a gold knob (the two windows and the gable's are the kit's)
 		t = mk()
-		if era == 1:
-			for u0, u1 in ((-hw, -1.3), (1.3, hw)):
-				planks(t["Lower"], u0, u1, DF, sill)
-				lbox(t["Beam"], u0, u1, sill - 0.18, sill + 0.18, -0.06, 0.26, 0.05)
-			lbox(t["Wall"], -1.3, 1.3, DF, sill, -T, 0)
-			planks(t["Wall"], -hw, hw, sill, top)
-		else:
-			wall(t["Wall"], -hw, hw, DF, top)
-		timbers(t["Beam"], -hw + 0.15, hw - 0.15, DF, top - 0.1, braces=False, gap=(-1.4, 1.4))
-		plank_door(t, 1.0, 3.4, DF, "Beam" if era == 1 else "Board")
-		for u in bay_centres(hw * 2 - 0.3):
-			if 2 < abs(u) < 4.5:
-				if era == 1:
-					window(t, u, DF + 3.9, 1.3, 1.6, 0.12, 0.2, "Frame", "Glass")
-				else:
-					window(t, u, DF + 3.9, 1.3, 2.0, 0.6, 0.22, "Frame", "Glass")
-		gable_wall(t, hw, top, pitch, drop, ridge)
-		footing(t, -hw - 0.2, hw + 0.2)
+		bm = t["Beam"]
+		wall(t["Wall"], -hw, hw, DF, top)
+		gable(t, False)
+		for s in (-1, 1):
+			lbox(bm, s * (DPX + 0.375), s * (PX0 + 0.1), DF + 1.7, DF + 2.3, -0.08, FR, 0.04)
+			lbox(bm, s * (DPX - 0.375), s * (DPX + 0.375), DF, top - TIE, -0.08, FP, 0.04)
+			lbox(bm, s * (DW + 0.01), s * (DW + DR), DF, DSP, -0.06, FR, 0.03)
+			lbox(bm, s * 5.0 - 1.3, s * 5.0 + 1.3, DF + 2.98, DF + 3.18, -0.06, 0.3, 0.03)  # (the windows' sills)
+		arc = seg(DW * 2, DSP, 0.7)
+		poly = [(-DW, DF), (DW, DF)] + arc
+		G.prism(t["Board"], poly, -0.1, 0.06)
+		for u in (-0.9, -0.3, 0.3, 0.9):
+			lbox(t["Board"], u - 0.03, u + 0.03, DF + 0.1, DSP + 0.5, 0.05, 0.12)
+		outer = seg(DW * 2 + DR * 2, DSP, 0.7 + DR)
+		plate(bm, arc + outer[::-1], -0.06, FR)
+		G.ball(t["Gold"], (-1.04, 0.2, DF + 2.2), 0.22)
 		back.put(body, t)
-		if era == 1:
-			# the open truss of the first level: a king post, two rafters under the thatch, two struts
-			t = mk()
-			rafter_pair(t["Board"], pitch, top - 0.45, ridge, drop, -0.3, 0.45, 0.45, 0.36)
-			lbox(t["Board"], -0.25, 0.25, top - 0.02, ridge - 0.67, -0.55, -0.05, 0.05)
-			for s in (-1, 1):
-				G.bar(t["Board"], (s * 0.3, -0.3, top + 0.2), (s * hw * 0.5, -0.3, top + rise * 0.5 - 0.75), 0.32, 0.32)
-			front.put(parts["truss"], t)
-			# the plank gable that closes it (the fish hangs on it)
-			t = mk()
-			gable_wall(t, hw, top, pitch, drop, ridge)
-			front.put(parts["gable"], t)
-		else:
-			t = mk()
-			gable_wall(t, hw, top, pitch, drop, ridge)
-			front.put(body, t)
 	elif era == 3:
 		# A STONE BOATHOUSE: ONE boat arch of two-tone voussoirs under a keystone between two square shoulders of
 		# coursed stone, a string course. Its roof is a model of its own: at the era's last levels a half-timbered

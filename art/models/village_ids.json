@@ -515,21 +515,6 @@
 			"TrainingVault5_Wall": 115752264773303
 		}
 	},
-	"DockBody2": {
-		"model": 78036360746769,
-		"texture": 0,
-		"pieces": {
-			"DockBody2_Beam": 118674349098260,
-			"DockBody2_Board": 81357870842951,
-			"DockBody2_Frame": 134463878326611,
-			"DockBody2_Glass": 83451425143235,
-			"DockBody2_Gold": 116340084795846,
-			"DockBody2_Roof": 71281774975643,
-			"DockBody2_Shutters": 116827104770758,
-			"DockBody2_Stone": 78766630181472,
-			"DockBody2_Wall": 113997247544217
-		}
-	},
 	"DockBody3": {
 		"model": 75150896272652,
 		"texture": 0,
@@ -573,16 +558,6 @@
 			"DockLight1_Red": 101396714478634,
 			"DockLight1_Stone": 101383843333748,
 			"DockLight1_White": 116611253694933
-		}
-	},
-	"DockLight2": {
-		"model": 111982387056160,
-		"texture": 0,
-		"pieces": {
-			"DockLight2_Frame": 94270040683109,
-			"DockLight2_Red": 101396714478634,
-			"DockLight2_Stone": 101383843333748,
-			"DockLight2_White": 116611253694933
 		}
 	},
 	"DockLight3": {
@@ -639,16 +614,6 @@
 			"DockStorey3_Board": 121275647000318,
 			"DockStorey3_Roof": 98070737751230,
 			"DockStorey3_Wall": 70906384354269
-		}
-	},
-	"DockTall2": {
-		"model": 137643380669741,
-		"texture": 0,
-		"pieces": {
-			"DockTall2_Frame": 94270040683109,
-			"DockTall2_Red": 76628018186178,
-			"DockTall2_Stone": 101383843333748,
-			"DockTall2_White": 101558919991893
 		}
 	},
 	"DockTall3": {
@@ -1701,6 +1666,39 @@
 			"TrainingBody2_Shutters": 116233100339604,
 			"TrainingBody2_Stone": 97475346118305,
 			"TrainingBody2_Wall": 119509567029464
+		}
+	},
+	"DockBody2": {
+		"model": 124241239614969,
+		"texture": 0,
+		"pieces": {
+			"DockBody2_Beam": 93134607470908,
+			"DockBody2_Board": 83063522187771,
+			"DockBody2_Gold": 91710454242309,
+			"DockBody2_Iron": 86414416652378,
+			"DockBody2_Roof": 138427062899777,
+			"DockBody2_Stone": 71377794617614,
+			"DockBody2_Wall": 129825541059672
+		}
+	},
+	"DockLight2": {
+		"model": 137580304884013,
+		"texture": 0,
+		"pieces": {
+			"DockLight2_Frame": 94270040683109,
+			"DockLight2_Red": 101396714478634,
+			"DockLight2_Stone": 101383843333748,
+			"DockLight2_White": 116611253694933
+		}
+	},
+	"DockTall2": {
+		"model": 118737930882126,
+		"texture": 0,
+		"pieces": {
+			"DockTall2_Frame": 94270040683109,
+			"DockTall2_Red": 76628018186178,
+			"DockTall2_Stone": 101383843333748,
+			"DockTall2_White": 101558919991893
 		}
 	}
 }

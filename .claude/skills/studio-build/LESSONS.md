@@ -384,6 +384,23 @@ was left there (this game has none); read it there if a cave is ever wanted.
 - Wrong way: the tower's lit windows on the face toward the hall, where the hall's roof hid them. Right way: windows on
   the faces a player sees (the front, the outer side, the back, and all four once the tower clears the roof); shoot the
   tower from each side once.
+- Dock (era 2). Wrong way: one scale for the whole 2x2 sheet; the front, back and side views were drawn at different
+  scales (0.0374, 0.039, about 0.043 stud a pixel) and the roof landed a stud off on one of them. Right way: derive each
+  view's scale from a feature of known size (the corner posts' outer faces, 16.9 studs) and its own centre from
+  symmetric features; trust front and back for heights, judge a side by outline only.
+- Wrong way: a side feature (the middle post) placed at the sheet's stud distance although the module's house is 10.4
+  deep and the sheet's about 17. Right way: place it as a fraction of the length (0.42 of the way back).
+- Wrong way: the ridge roll copied at the mould's height while the sheet's stood a stud higher. Right way: after the
+  overlay, lift the roll alone (here RID + 0.45); the pitch and the eave stay.
+- Wrong way: a corner post and the front's jamb sharing one pad drawn as two thin boxes in the shell. Right way: one
+  `Post` ghost each in the module (corner and jamb), under the new body, so the front stays walkable.
+- Wrong way: a remodelled body uploaded over its old rows: `rows_to_config` sets only rows that exist (`MISSING` for a
+  new field, `STALE` for a dropped one), so the new `Iron` had no row and the old `Frame`, `Glass`, `Shutters` kept
+  their meshes and would have hung the old window frames on the new house. Right way: read its MISSING and STALE lines
+  after every upload; add the missing rows with the ids from `village_ids.json` and delete the stale ones.
+- Wrong way: the hall's inside dressing kept at its old spot when the remodel put a window in that wall (the Dock's net
+  behind the back window, its floats filling the glass). Right way: look through every new window from outside in
+  Play, and move what stands behind it to a wall without one.
 
 ## References
 

@@ -137,8 +137,8 @@ local LOOKS: { Look } = {
 	{ -- 2 painted
 		hw = 8,
 		depth = 10.4,
-		wallH = 6,
-		rise = 5.6,
+		wallH = 7.4, -- (the sheet's tie beam at 7.4 over the floor: the Blender body's wall)
+		rise = 5.9,
 		wall = C(248, 226, 208),
 		lower = C(226, 214, 190),
 		stone = C(214, 206, 188),
@@ -157,7 +157,7 @@ local LOOKS: { Look } = {
 			stone = M.Limestone,
 			beam = M.Wood,
 			board = M.Wood,
-			roof = M.ClayRoofTiles,
+			roof = M.SmoothPlastic, -- (the village's tiled roofs: the mesh is the tiles)
 			frame = M.WoodPlanks,
 			gold = M.Foil,
 			accent = M.Wood,
@@ -388,6 +388,17 @@ local function raise(m: Instance, area: CFrame, level: number)
 	local function oursBoth(x: number, y: number, z: number, out: Vector3, s: number)
 		ours(b.face(x, y, z, out), s)
 		ours(b.face(x - out.X * T, y, z - out.Z * T, -out), s)
+	end
+	-- the village's arched window (the Training Hall's): sash in the board, frame in the beam, trim in gold
+	local function archWin(cf: CFrame, sx: number, sy: number)
+		if piece("Window_Arch", cf, sx, sy, sx, L.board) then
+			piece("Window_Arch_Frame", cf, sx, sy, sx, L.beam)
+			piece("Window_Arch_Trim", cf, sx, sy, sx, L.gold)
+		end
+	end
+	local function archBoth(x: number, y: number, z: number, out: Vector3, sx: number, sy: number)
+		archWin(b.face(x, y, z, out), sx, sy)
+		archWin(b.face(x - out.X * T, y, z - out.Z * T, -out), sx, sy)
 	end
 	local function worn(model: string)
 		for _, slot in slots do
@@ -982,6 +993,29 @@ local function raise(m: Instance, area: CFrame, level: number)
 				)
 			end
 		end
+	elseif era == 2 and bodied then
+		-- A HALF-TIMBERED BOATHOUSE UNDER ONE TILED GABLE (dock-remodel.md, "Era 2"): the front open between a corner post
+		-- and a jamb each side, plaster walls (no window on a side), the back's arched door between two arched windows
+		-- and a round-headed one in its gable. Every ghost below stays inside the model
+		walls(FLOOR, top, L.wall)
+		for _, s in { -1, 1 } do
+			-- (ONE corner post a corner, and the front's jamb on its pad: colliders, the model draws them)
+			b.box(
+				"Post",
+				0.75,
+				top - 0.4 - FLOOR,
+				1.1,
+				b.at(BX + s * (hw + 0.075), (FLOOR + top - 0.4) / 2, HZ + 0.3),
+				L.beam
+			)
+			b.box("Post", 0.9, 4.2, 1.1, b.at(BX + s * 6.75, FLOOR + 2.1, HZ + 0.3), L.beam)
+			-- the two windows by the door, seen from both sides
+			archBoth(BX + s * 5.0, FLOOR + 4.55, zb, V(0, 0, 1), 0.86, 1.03)
+		end
+		archBoth(BX, FLOOR + 10.0, zb, V(0, 0, 1), 0.88, 1.1)
+		-- (a low gable ghost, under the rafters; the front end is the model's)
+		frontGable(BX, hw, top, HZ, zb, 2, 0.4, L.wall, -1)
+		fishY, fishZ, fishR, frontZ, lampX = FLOOR + 9.22, HZ - 0.1, 2.2, HZ - 0.35, hw
 	elseif era == 2 then
 		walls(FLOOR, top, L.wall)
 		for _, s in { -1, 1 } do
@@ -1160,7 +1194,12 @@ local function raise(m: Instance, area: CFrame, level: number)
 	local glow = b.trim("InsideGlow", 0.4, 0.4, 0.4, b.at(BX, FLOOR + math.min(wallH, 7) - 0.8, zc), AMBER, M.Neon)
 	glow.Transparency = 1
 	light(glow, C(255, 214, 150), 18, 0.7)
-	net(b.face(BX + hw * 0.5, FLOOR + 4.6, zb - T - 0.15, FRONT), 4.6, 3)
+	if era == 2 and bodied then
+		-- (era 2's back window stands behind the back wall's net: it hangs on the windowless side wall, past the barrels)
+		net(b.face(x1 - T - 0.15, FLOOR + 4.6, zc + 2, V(-1, 0, 0)), 4.6, 3)
+	else
+		net(b.face(BX + hw * 0.5, FLOOR + 4.6, zb - T - 0.15, FRONT), 4.6, 3)
+	end
 	rack(b.at(BX - hw * 0.52, FLOOR, zb - T - 0.9), 0.95)
 	barrel(x1 - 1.7, FLOOR, HZ + 2.2, 0.6)
 	barrel(x1 - 1.9, FLOOR, HZ + 4.2, 0.6)

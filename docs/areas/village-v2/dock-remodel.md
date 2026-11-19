@@ -57,3 +57,55 @@ Still different from the sheet: the side views are 16.3 long on the sheet agains
 side straw overhang and braces are steeper; the sheet's left view has its window off centre and a second brace hidden
 by the lighthouse, the right view is symmetric and is used for both sides; the lighthouse stands 3 studs further from
 the house than drawn (module); the sheet's gold bolts on posts and deck are not our standard.
+
+## Era 2 (levels 11 to 20), 2026-11-20
+
+Sheet `docs/areas/village-v2/views/dock_views_era2.webp` (front, left / back, right). Builder `dock_set(2)` in
+`tools/blender/landmark_bodies.py`; models DockBody2, DockLight2, DockTall2 (the lighthouse is unchanged and module-owned).
+
+Measured (studs, over the floor; each view its own scale: front 0.0374 a pixel, back 0.039, sides about 0.043):
+- Front: corner posts' outer faces 16.9 apart (hw 8 + 0.45); tie beam top 7.39, lower edge 5.95; eave tips u +-9.6 at
+  about 7.15; ridge roll centre 14.06, top 14.8; fish ring centre 9.22, gold outer radius about 2.4; gable studs at
+  +-3.4 and +-5.4 and a king stub; pads 1.3 tall; jambs u 6.3 to 7.2; pitch about 0.72.
+- Back: tie 6.63 to 7.53; plank door half-width 1.58 in a ring, knob at u 1.04, v 2.2; arched windows at u +-5.0, outer
+  2.34 x 2.7, v 3.18 to 5.9; gable window 2.4 x 2.9, v 8.55 to 11.4; door posts +-2.36; lower rails v 1.7 to 2.3.
+- Sides: no window; middle post 0.42 of the way back; sill 0.2 to 1.1; mid rail about 4.4.
+
+| What | Drawing | Game before | New |
+|---|---|---|---|
+| wall height | tie at 7.4 | 6.0 | 7.4 (`LOOKS[2].wallH`), rise 5.9 |
+| roof | tiled gable, rolls | clay tiles part | `tile_roof` / `verge_tiles` / `ridge_rolls`, valley cut, `roof = SmoothPlastic` |
+| gable | two rafters, tie, studs, king stub, rivets | king post and braces parts | rafters flush under the slab, studs cut on them, iron rivets (item 24, 28) |
+| front | open between corner post and jamb on a pad, lintel, haunch and gold knee braces | four posts and a header | ONE post a corner, jambs, lintel, braces |
+| sides | plaster, plate, sill, rail, middle post | timber face and a window | same as drawn, no window |
+| back | arched plank door, two arched windows, gable window | plain wall and side windows | door in the body; windows are kit `Window_Arch` pieces (2 low at x +-5.0, 1 in the gable), both faces |
+
+Module (`src/server/Boathouse.luau`, era 2 only): `LOOKS[2]` wallH 7.4, rise 5.9, roof SmoothPlastic; new
+`elseif era == 2 and bodied` branch (ghost walls, `Post` colliders for corner posts and jambs, the three arched
+windows, a low front gable ghost, fish centre 9.22 over the floor at radius 2.2, lamps on the posts); `archWin` /
+`archBoth` helpers. The old branch stays for an unbodied build.
+
+Triangles: DockBody2 4510 (Roof 1930, Beam 1580, Gold 332, Stone 264, Iron 200, Wall 116, Board 88), over the 4,000
+budget because the shared tile mould is the sheet's size; DockLight2 500, DockTall2 540. Rivets: front 5 and back 5
+heads, r 0.127 (game 0.31), audit `ok`.
+
+Rounds (overlay with `tools/map/sheet_compare.py`):
+1. Silhouette matched on front and back; the ridge roll stood about 1 stud under the sheet's. Fixed by lifting the roll.
+2. Front and back ridge, eave tips, tie and posts line up within about 0.3 stud; the side overlay differs in depth only.
+
+Still different from the sheet: the sides are 17 long on the sheet against 10.4 here (the module's depth); the ridge roll
+is the shared mould's size; the fish's ring and its f13 riveted ring are the module's; the lighthouse stands 3 studs
+further out and has one arched window where the sheet has two, and its shaft is white rather than peach cream (module).
+
+### In the game (2026-11-20)
+
+The three bodies uploaded first, then the openings read at level 20 (`openings.json` `Dock2`: the three windows, both
+faces, 6 open, 0 dark), `window_cut` opened 6 of 6 and the bodies went up again (`DockBody2` 4,738 triangles after the
+cut). The old body's `Frame`, `Glass` and `Shutters` rows were taken out of `ConfigMeshyKit` (the new body has none, and
+they would have worn the old pieces), the new `Iron` row put in by hand (`rows_to_config` only sets rows that exist).
+Fixed in Play: the net on the back wall hung right behind the back window at x +5 and filled it with its floats; at era
+2 it hangs on the windowless side wall inside, past the barrels (`Boathouse.luau`). Seen at levels 11 and 20 (front,
+back, side, top: the roof whole, no shell through it, both back windows seen through); walked in from the landing to 11
+inside, the side walls stop the player at 17.7 across from inside and at 20.0 from outside, the back wall at 23.6 deep.
+No Dock errors in the console. Shots: `review/dock-era2-l20-front.jpg`, `-l20-back.jpg`, `-l20-side.jpg`,
+`-l20-top.jpg`, `-l11.jpg`. Not seen: a phone; era 1's net still hangs behind its back window at x +4.2 (left as it was).
