@@ -54,3 +54,22 @@ Seen: the four sides in the Edit preview beside the sheet (`review/garden-era1-s
 - Seen in Play at levels 1 and 10, front and back, daylight (`review/garden-era1-rivets-l1-play.jpg`, `-l10-play.jpg`,
   `-l10-back-play.jpg`); no Garden errors. Not seen: a phone; the sides from the yard (only the Edit preview, before the
   marks).
+
+## Era 2 (levels 11 to 20), remodelled 2026-11-19 to `views/garden_views_era2.webp`
+
+Measured on a pixel grid, every view with its own scale (the AI-drawn sheet is a little in perspective, so the views
+disagree by about 0.3 stud): front 38.5 px a stud (the wall's 64-565 px = `hw * 2` = 13 studs), back 36.5, the sides
+35.5 (10 studs deep: the owner's depth rule from era 1). Heights are over the floor; the module's y is +0.2.
+
+| What | Drawing | Game before | New |
+|------|---------|-------------|-----|
+| walls | plate top 6.7-7.0 over the floor, plaster on teal timber, a plinth sill 0-0.8 | `wallH` 6.8 | `wallH` 6.55 (the roof's lower underside must clear the plate), `G_LOOK[2]` and `LOOKS[2]` together |
+| roof | a steep verge (pitch about 1.0) to a kink at x 4.2-4.4, then a flared shallow slope (0.4) to the eave at 7.35, its tips at 6.5-7.5; the ridge's surface about 12.1, a block 1.8 x 1.15 on each gable's apex up to 13.1 | ridge 11.8, ClayRoofTiles, one gold roll | ridge 12.3 (module), kink x 4.4 / pitch 0.94 / 0.42, `tile_roof` + `verge_tiles` + `ridge_rolls` on the shared `TILE`, the blocks to 13.3; `mats.roof` SmoothPlastic, colour (198, 70, 58) |
+| front arch | open, a teal ring 0.6 thick, half width 3.63, spring 4.45, crown 5.82, a keystone, posts 135-166 px wide on pads 0.78 tall | half width 3.4, spring 3.9, R 1.9 | `AW` 3.64, spring 4.45, rise 1.4 (module and body); posts 0.73 on 0.96 pads |
+| front gable | a tie band 6.67-7.35 over the arch, studs at +-2.09 each side of a square window (casing about 2.0, glass 1.17 x 1.3, middle 8.9 high, 0.07 off centre), a head rail, a king post; a box 2.9 wide under it (middle 7.4) | `Window_Round`, a flower box 2.6 | `Window_Square` 0.7 at 9.1, the box 2.9 at 7.6; the rafters flush under the slab from the apex to the eave's end, the studs and the king post cut on their underside |
+| lanterns | on the front posts at x 4.5-4.8, 4.1 high | at x 5.0 | x 4.7 (the kit's, not modelled) |
+| sides | posts at the thirds of the depth (about 0.7 wide), a rail 4.7-5.2, two braces from the corner posts to the plate, plaster panels with NO window | one window in the left wall | no window; posts at +-1.67; the main timbers FM 0.40, rail 0.32, post 0.25, brace 0.13 (item 25) |
+| back | a closed gable, a plank door (4 panes, gold knob) between two square windows with broad teal frames; mid posts at +-2.2, the plate 0.4 wider than the posts, a mid rail 4.7-5.3, two braces to the tie | as before | as drawn; the windows are the game's `Window_Painted` 0.6 at x +-4.1; rivets only in the gable, iron |
+| dormer | on the +x slope, about 2.0 toward the front of the middle, 1.2 wide on its face, 2.0 tall, its own small tiled gable | a front-facing window | the body piece `GardenDormer2` (never built before: now in `BODIES`), its roof cut on the main slope's plane, a rafter flush under its slab, the window facing +x |
+| cold frame | glass lean-to on a plank base (to 1.05) at the front corner of the -x wall, covering about 65% of the depth; a sloped glass roof, a lantern on the corner post | foot, glass, bars | the base, posts and bars are the body's (`ColdFrameFoot` and `ColdFrameBar` joined the part shell); the module's glass and foot follow them |
+| rivets | not drawn as heads | gold, 60 of them | dark iron (60, 60, 66), only in the gable framing: the apex, the studs' heads on the rafters, their feet on the tie, the king post's foot (6 front, 4 back, 1 a dormer) |

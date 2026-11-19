@@ -1153,12 +1153,12 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		-- the village's (his Window_Green): either side of the back door, three in the back gable, one in each upper
 		-- storey of the wing's front and back, two a storey on its outer wall, one in its cross gable (the front gable's
 		-- is with the gable). Each fits its bay between the body's posts and rails (item 22: nothing over a timber); the
-		-- cross gable's under a head rail
+		-- back gable's small ones under its rafters (the owner, 2026-11-19: the rafters lie under the roof to its end)
 		local back = Vector3.new(0, 0, 1)
 		local wx, wc = hw + W.out, (WING_Z0 + wz1) / 2
 		for _, s in { -1, 1 } do
 			painted("Window_Green", b.face(s * 5.6, 4.9, d, back), 0.94)
-			painted("Window_Green", b.face(s * 5, 12.9, d, back), 0.7)
+			painted("Window_Green", b.face(s * 4.3, 12.75, d, back), 0.62)
 			painted("Window_Green", b.face(wx, 5.8, wc + s * 2.6, LEFT), 1)
 			painted("Window_Green", b.face(wx, 13, wc + s * 2.6, LEFT), 0.9)
 		end

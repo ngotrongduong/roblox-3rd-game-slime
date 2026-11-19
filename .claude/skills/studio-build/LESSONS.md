@@ -337,6 +337,16 @@ was left there (this game has none); read it there if a cave is ever wanted.
   cross roof over its hall and its wing). Right way: each slope cut at the line where the two roof planes meet
   (`cut` / `cut0`), and a tile the cut crosses shortened, not dropped (dropping left bare slab along the valley).
   Seen only from above: shoot every roof junction from over the roof once.
+- Wrong way: the tile widened to 5.6 x 5.0 to keep the Granary's roof under 4,000 triangles; the owner saw it at once
+  ("mỗi viên ngói vừa thô vừa to", 2026-11-20). Right way: the sheet's size (3.2 x 3.0, lip 0.6, dome 0.55, verges
+  and ridge rolls scaled with it): the Granary's roof 7,600 triangles, and it reads as a clay roof. A size the budget
+  forces past the reference is shown to the owner as a choice, not shipped.
+- Wrong way: the Granary's gables framed with struts set below the roof, a strip of plaster between them and the slab.
+  Right way: the Kitchen's: two rafters flush under the slab from the apex (mitred, a rivet) to the roof's end, the
+  studs, king post, tie and corner posts all stopping on their underside (landmark-build item 28).
+- Wrong way: a part shell left with the old era's roof shape (side gables) under a body remodelled to one front gable:
+  the shell's gable walls stood through the new slopes as white spikes. Right way: under the body, only the shell's
+  pieces that fit inside it.
 
 ## References
 

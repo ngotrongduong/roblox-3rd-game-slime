@@ -581,13 +581,13 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     widen `tuft` for all rather than thin one house. `thatch()` stays for the later eras that use it.
 27. **One tile for every tiled roof of an era 2** (the same rule as 26, for the tiles): every era-2 roof, ridge roll
     and verge tile is `tile_roof` / `ridge_rolls` / `verge_tiles` in `landmark_bodies.py` with the shared `TILE`
-    (w 5.6, course 5.0, lip 1.2, dome 1.1, ridge 1.0, verge 1.5 x 2.0, in GAME studs; the module step is
+    (w 3.2, course 3.0, lip 0.6, dome 0.55, ridge 0.75, verge 1.1 x 1.4, in GAME studs; the module step is
     `size / HouseScale`, set per body by `audited`). One mould (`tile_slope` with a 7-triangle open-bottom tile, 6-sided
-    rolls): a house differs only in its run, pitch and cuts. Sized from the sheet (a tile about 2.9 x 3.0 game studs, 8
-    to 9 courses on the Granary's hall slope), then widened until the Granary, the biggest roof, fits about 4,000
-    triangles of tiles (3,400 with its valleys cut); the Kitchen's come to about 2,300. Widen for all rather than thin
-    one house. Tower caps and silo caps are not tiles. Era 2 also wears timbers by rank (25) and rivets by 24: one a
-    spot, none on corner posts, tie-beam ends or sills.
+    rolls): a house differs only in its run, pitch and cuts. The tile is the SHEET's size (about 2.9 x 3.0 game
+    studs), never widened for the budget: widened to 5.6 x 5.0 the owner saw it at once (2026-11-20, "mỗi viên ngói
+    vừa thô vừa to"). At the sheet's size the Granary's tiles are 7,600 triangles, the Kitchen's 3,500, the Garden's
+    1,900. Tower caps and silo caps are not tiles. Era 2 also wears timbers by rank (25) and rivets by 24: one a spot,
+    none on corner posts, tie-beam ends or sills.
     The owner, 2026-11-19: "textture và cấu trúc của mái nhà cần phải đồng bộ". The same roof means three things:
     - **The material**: the module's era-2 `mats.roof` is `M.SmoothPlastic` (Granary, Kitchen; Garden, BreedingHouse,
       TrainingHall and Boathouse at their remodel). The tiles are modelled; ClayRoofTiles painted a second, smaller
@@ -601,9 +601,23 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
       crosses within its course is shortened to where it still has its width (`tile_slope`, `light`), never dropped:
       dropping left a strip of bare slab along every valley. Look at a junction from above in Play, not only from the
       front: the jumble showed only from above.
+28. **Every gable has its two rafters, flush under the roof, from the apex to the roof's end** (the owner,
+    2026-11-19, the Kitchen's right and the Granary's wrong: "cái thanh xà gỗ chéo nằm bên dưới các mái chéo phải làm
+    giống như của cái nhà bếp", "nó phải nằm sát vào bên dưới mái nhà", "kéo dài từ đỉnh nhọn tam giác cho tới hết
+    phần mái"). A main timber each side, its top on the slab's underside, mitred at the apex with a rivet on the mitre,
+    cut plumb where the roof ends (past the wall corner to the eave; where another roof meets the gable's end, as the
+    Granary's porch, at the wall's corner); a cross gable's rafters stop where the other roof takes over and sit on
+    the plate. Struts set lower with a strip of plaster between them and the roof are wrong. Everything under the
+    rafters stops on their underside: studs, king post, tie beam, corner posts, an X panel's top, a plate; a rivet
+    where each ends, on the rafter's middle line. `granary2`'s `rafters()` / `under_line()` / `meet()` are the worked
+    example (the Kitchen's `gable()` and the Garden's in `garden_set` the same rule). A window in a gable fits under
+    the rafters' underside, not the roof's: check the small side ones (the Granary's back moved in to 4.3, 0.62).
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
-of the grow split at the Granary, Kitchen and Garden; the Garden's flower box over its cross-gable window.
+of the grow split at the Granary, Kitchen and Garden. (The Garden's flower box over its gable window: fixed at era 2,
+2026-11-20, a smaller box on the tie, the window 0.6 under the head rail.) A part shell of a different roof shape than
+its body (a side-gabled shell under a front-gabled body) shows its gable walls through the slopes as spikes: under a
+body keep only the shell pieces that fit inside it (the Garden's `tiledRoof`).
 
 ## 4. Least time, least tokens
 

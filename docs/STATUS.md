@@ -1,5 +1,28 @@
 # Status
 
+## 2026-11-20 — era 2: gable rafters, the smaller tile, the Garden's era 2
+
+- **The owner's notes, done and seen in Play at level 20**:
+  - The rafters, "phải làm giống như của cái nhà bếp ... nằm sát vào bên dưới mái nhà ... từ đỉnh nhọn tam giác cho
+    tới hết phần mái": every Granary era-2 gable (the hall's front and back, the wing's front and back, the cross
+    gable) has two rafters flush under the slab from the apex to the roof's end, and everything under them stops on
+    their underside (`granary2` `rafters()`, landmark-build item 28). The back gable's two small windows moved in
+    under the rafters (`Granary.luau`, `openings.json`). Shots: `review/granary-era2-rafters-*.jpg`.
+  - The tile, "mỗi viên ngói vừa thô vừa to": `TILE` is the sheet's size now (3.2 x 3.0 game studs, lip 0.6, dome
+    0.55, verges and ridge rolls scaled with it). Seven bodies rebuilt and re-uploaded (`GranaryBody2`, the Kitchen's
+    four tiled ones, the Garden's two). Roof triangles: Granary 7,573, Kitchen 3,472, Garden 1,885. Shots:
+    `review/era2-tile-small-*.jpg`.
+- **The Garden's era 2** (its agent remodelled it from `views/garden_views_era2.webp`; `docs/areas/village-v2/
+  garden-remodel.md`): a front-gabled cottage with a flared tiled roof, rafters by item 28, ranks, iron rivets, the
+  dormer now worn (`GardenDormer2` was never in `BODIES`), roof SmoothPlastic. Fixed in Play: the part shell's side
+  gables stood through the new roof as white spikes (only its front gable stays under the body), and the gable window
+  hid behind the flower box (window 0.6 under the head rail, a 2-wide box on the tie). Seen at levels 11 and 20,
+  `review/garden-era2-*.jpg`.
+- **Next**: era 2 of the Breeding House, the Training Hall and the Dock, one at a time, with item 28 and the new
+  `TILE` (their era-2 roofs are still ClayRoofTiles).
+- **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
+  teal where the sheet's back door and cold-frame base are brown (left as the module's).
+
 ## 2026-11-19 — era 2: the Granary and the Kitchen to the standard, one roof
 
 - **Done, the Granary's and the Kitchen's era 2 to era 1's standard**: timbers by rank (item 25), rivets to item 24,

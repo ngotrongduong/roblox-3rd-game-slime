@@ -1173,17 +1173,48 @@ def granary2():
 		du, dv = b[0] - a[0], b[1] - a[1]
 		member(t[slot], (a[0] - du * 0.3, a[1] - dv * 0.3), (b[0] + du * 0.3, b[1] + dv * 0.3), w, P0 + 0.01, n1, cuts)
 
-	def xpanel(t, u0, u1, v0, v1, slot="Beam", w=0.45):
+	def xpanel(t, u0, u1, v0, v1, slot="Beam", w=0.45, more=()):
 		# an X filling a bay between two posts' inner edges u0..u1 and two rails' faces v0..v1, each diagonal cut on
-		# the posts and the rails, the second lapped under the first; one rivet on the crossing
-		box = (cut_u(u0, 1), cut_u(u1, -1), cut_v(v0, 1), cut_v(v1, -1))
+		# the posts and the rails (and `more`: a rafter over the bay), the second lapped under the first; one rivet on
+		# the crossing
+		box = (cut_u(u0, 1), cut_u(u1, -1), cut_v(v0, 1), cut_v(v1, -1)) + tuple(more)
 		strut(t, (u0, v0), (u1, v1), box, slot, w, UP)
 		strut(t, (u0, v1), (u1, v0), box, slot, w, LOW)
 		rivet(t, (u0 + u1) / 2, (v0 + v1) / 2, UP - 0.01)
 
-	def roof_cut(s):
-		# the hall roof's underside over a gable, on the s side: a timber's head cut along it
-		return cut_line((0, ridge - drop), -s * pitch, -1)
+	# THE GABLES' RAFTERS (the owner, 2026-11-19, on this era: "cái thanh xà gỗ chéo nằm bên dưới các mái chéo phải làm
+	# giống như của cái nhà bếp mới đúng", "nó phải nằm sát vào bên dưới mái nhà", "kéo dài từ đỉnh nhọn tam giác cho tới
+	# hết phần mái"): a main timber each side of every gable, flush under the slab, mitred at the apex, down to the
+	# roof's end, as the Kitchen's; every timber under it is cut on its underside. (The struts that stood lower, a strip
+	# of plaster between them and the roof, are gone.)
+	R_W = 0.75  # (a rafter's width across: the Kitchen's 1.1 at its HouseScale 1.45, in this house's studs)
+	W_W, C_W = 0.65, 0.6  # (the wing's gables' and the cross gable's, smaller gables)
+
+	def under_line(apex, p, w=R_W):
+		# the rafters' underside on the s side of a gable whose slab's underside passes through `apex` at pitch p
+		hv = w / 2 * math.hypot(1, p)
+		return lambda s: cut_line((apex[0], apex[1] - 2 * hv), -s * p, -1)
+
+	def rafters(t, apex, p, ends, w=R_W, foot=None):
+		# the two rafters: ends[0] / ends[1] how far each runs out from the apex on the -u / +u side, cut plumb there (the
+		# roof's end), with `foot` also seated (cut level) on a plate at that height; mitred at the apex, a rivet on it
+		au, av = apex
+		hv = w / 2 * math.hypot(1, p)
+		mid = av - hv
+		for i, s in enumerate((-1, 1)):
+			run = ends[i]
+			cuts = [cut_u(au, s), cut_u(au + s * run, -s)] + ([cut_v(foot, 1)] if foot is not None else [])
+			member(t["Beam"], (au - s * 1.0, mid + p * 1.0), (au + s * (run + 1.0), mid - p * (run + 1.0)), w, P0, FM, cuts)
+		rivet(t, au, mid)
+
+	def meet(a, b, mid0, p):
+		# where the line a -> b (u, v, on the +u side) crosses a rafter's middle line v = mid0 - p * u: a rivet's spot
+		du, dv = b[0] - a[0], b[1] - a[1]
+		k = (mid0 - p * a[0] - a[1]) / (dv + p * du)
+		return a[0] + k * du, a[1] + k * dv
+
+	hall_under = under_line((0, ridge - drop), pitch)
+	h_mid = ridge - drop - R_W / 2 * math.hypot(1, pitch)  # (the hall's rafters' middle line at the apex)
 
 	def foot_courses(t, u0, u1):
 		courses(t["Stone"], u0, u1, 0, foot, -0.35, 0.3, 2, 1.7)
@@ -1219,41 +1250,49 @@ def granary2():
 	for i in range(3):
 		mbox(stone, -sw + i * sw * 2 / 3, -sw + (i + 1) * sw * 2 / 3, 0, 0.8, -dock_d - 1.2, -dock_d, 0.08)
 
-	def gable_wall(t):
+	def gable_wall(t, ends=(hw + over, hw + over)):
+		# the plaster triangle, the rafters to the roof's end, the tie beam between them cut along their underside (a
+		# rivet where each end stops, on the rafter)
 		G.prism(t["Wall"], [(-hw + drop / pitch, wall_h), (hw - drop / pitch, wall_h), (0, ridge - drop)], -T, 0)
-		lbox(t["Beam"], -9.4, 9.4, tie[0], tie[1], P0, FM, 0.07)  # (its ends under the verge's line)
+		rafters(t, (0, ridge - drop), pitch, ends)
+		tm = (tie[0] + tie[1]) / 2
+		member(t["Beam"], (-hw, tm), (hw, tm), tie[1] - tie[0], P0, FM, [hall_under(-1), hall_under(1)])
+		for s in (-1, 1):
+			rivet(t, s * (h_mid - tm) / pitch, tm)
 
 	# THE FRONT: red corner and door posts, in each side bay three red rails with a red X under and over the lantern
 	# (the module's), a green tie beam; the great door's brick ring on legs down to the ground, a keystone. The gable:
-	# a stud each side of the owner's window, a king post over it, a strut and a counter brace crossing in each corner.
+	# the rafters, a stud each side of the owner's window, a king post over it, a brace from each stud's foot up to the
+	# rafter. (The corner posts and the upper X stop on the rafter's underside where it comes down past the tie.)
 	t = mk()
 	wall(t["Wall"], -hw, hw, foot, wall_h, [(-dw / 2, dw / 2, 0, door_top)])
 	for s in (-1, 1):
 		G.prism(t["Wall"], [(s * x, y) for x, y in (arch(0), (dw / 2, door_top), arch(3), arch(2), arch(1))], -T, 0)
-		post(t, s * 9.6, foot, tie[0], 0.8, "Surround")
+		member(t["Surround"], (s * 9.6, foot), (s * 9.6, tie[0]), 0.8, P0, P1, [hall_under(s)])
 		post(t, s * 6.3, foot, tie[0], 0.8, "Surround")
 		foot_courses(t, s * (dw / 2 + jw), s * (hw + 0.3))
 		u0, u1 = sorted((s * 6.7, s * 9.2))
 		for v0, v1 in ((2.2, 2.7), (5.4, 5.9), (8.4, 8.9)):
 			rail(t, u0, u1, v0, v1, "Surround", FM if v0 == 2.2 else None)  # (the sill is a main timber)
 		xpanel(t, u0, u1, 2.7, 5.4, "Surround")
-		xpanel(t, u0, u1, 8.9, tie[0], "Surround")
+		xpanel(t, u0, u1, 8.9, tie[0], "Surround", more=(hall_under(s),))
 	gable_wall(t)
-	# (the owner's item 22: the studs and the king post cut along the roof's underside, the king post on a head rail
-	# over the module's window (12.6 to 16.2), the strut from the tie to a stud's side, the counter brace from the stud's
-	# foot to the roof. Rivets, the gable's framing only (item 24): each stud's foot and the strut's foot on the tie, the
-	# strut's head and the head rail's end on the stud, the crossing, the king post's foot on the head rail)
+	# (the owner's item 22: the studs and the king post cut along the rafters' underside, the king post on a head rail
+	# over the module's window (12.6 to 16.2), the brace from the stud's foot to the rafter. Rivets, the gable's framing
+	# only (item 24): each stud's foot on the tie and its head on the rafter, the brace's head on the rafter, the head
+	# rail's end on the stud, the king post's foot on the head rail)
 	head = 16.2
 	rail(t, -2.5, 2.5, head, head + 0.45)
 	for s in (-1, 1):
-		member(t["Beam"], (s * 2.9, tie[1]), (s * 2.9, ridge), 0.8, P0, P1, [roof_cut(s)])
-		strut(t, (s * 7.9, tie[1]), (s * 3.3, 15.6), [cut_v(tie[1], 1), cut_u(s * 3.3, s)])
-		strut(t, (s * 3.3, tie[1]), (s * 6.65, 13.82), [cut_v(tie[1], 1), cut_u(s * 3.3, s), roof_cut(s)], w=0.42, n1=LOW)
-		rivet(t, s * 5.93, 13.37, UP - 0.01)  # (where the counter brace crosses the strut)
-		for u in (2.9, 7.9):
-			rivet(t, s * u, (tie[0] + tie[1]) / 2)
-		rivet(t, s * 2.9, 16.0, P1 - 0.02)  # (the strut's head and the head rail's end, on the stud)
-	member(t["Beam"], (0, head + 0.45), (0, ridge), 0.8, P0, P1, [roof_cut(-1), roof_cut(1)])
+		member(t["Beam"], (s * 2.9, tie[1]), (s * 2.9, ridge), 0.8, P0, P1, [hall_under(s)])
+		a, b = (3.3, tie[1]), (6.65, 13.82)
+		strut(t, (s * a[0], a[1]), (s * b[0], b[1]), [cut_v(tie[1], 1), cut_u(s * 3.3, s), hall_under(s)], w=0.42)
+		hu, hv_ = meet(a, b, h_mid, pitch)
+		rivet(t, s * hu, hv_)  # (the brace's head, on the rafter)
+		rivet(t, s * 2.9, (tie[0] + tie[1]) / 2)
+		rivet(t, s * 2.9, h_mid - pitch * 2.9)  # (the stud's head, on the rafter)
+		rivet(t, s * 2.9, head + 0.22, P1 - 0.02)  # (the head rail's end, on the stud)
+	member(t["Beam"], (0, head + 0.45), (0, ridge), 0.8, P0, P1, [hall_under(-1), hall_under(1)])
 	rivet(t, 0, head + 0.22, FR - 0.02)
 	F[0].put(out, t)
 
@@ -1306,7 +1345,7 @@ def granary2():
 	door_w, door_h = 3.4, 5.0
 	for s in (-1, 1):
 		foot_courses(t, s * (door_w / 2 + 0.6), s * (hw + 0.3))
-		post(t, s * 9.7, foot, tie[0], 0.6)
+		member(t["Beam"], (s * 9.7, foot), (s * 9.7, tie[0]), 0.6, P0, P1, [hall_under(s)])
 		post(t, s * 7.65, foot, tie[0], 0.7)
 		post(t, s * 3.6, foot, tie[0], 0.6)
 		post(t, s * (door_w / 2 + 0.3), BASE, tie[0], 0.6)
@@ -1329,20 +1368,21 @@ def granary2():
 	for s in (-1, 1):
 		# the hood's two brackets
 		G.bar(t["Beam"], (s * 2.4, 0.2, 5.9), (s * 2.4, 1.2, 6.65), 0.3, 0.3)
-	gable_wall(t)
-	# (item 22: the studs and the king post cut along the roof's underside, the king post on a head rail over the
-	# module's middle window (12.1 to 15.1), the struts from the head rail by the studs to the king post's sides)
+	# (the porch's roof meets this gable's right end: its rafter stops at the wall's corner over it)
+	gable_wall(t, (hw + over, hw))
+	# (item 22: the studs and the king post cut along the rafters' underside, the king post on a head rail over the
+	# module's middle window (12.1 to 15.1), the struts from the head rail by the studs to the king post's sides; the
+	# module's small windows outside the studs, under the rafters)
 	head = 15.15
 	rail(t, -2.2, 2.2, head, head + 0.45)
 	for s in (-1, 1):
-		member(t["Beam"], (s * 2.6, tie[1]), (s * 2.6, ridge), 0.8, P0, P1, [roof_cut(s)])
-		member(t["Beam"], (s * 6.75, tie[1]), (s * 6.75, ridge), 0.6, P0, P1, [roof_cut(s)])
+		member(t["Beam"], (s * 2.6, tie[1]), (s * 2.6, ridge), 0.8, P0, P1, [hall_under(s)])
 		strut(t, (s * 2.2, head + 0.45), (s * 0.4, head + 2.45), [cut_v(head + 0.45, 1), cut_u(s * 2.2, -s), cut_u(s * 0.4, s)],
 			w=0.4)
-		for u in (2.6, 6.75):
-			rivet(t, s * u, (tie[0] + tie[1]) / 2)  # (each stud's foot, on the tie)
+		rivet(t, s * 2.6, (tie[0] + tie[1]) / 2)  # (the stud's foot, on the tie)
+		rivet(t, s * 2.6, h_mid - pitch * 2.6)  # (its head, on the rafter)
 		rivet(t, s * 2.6, head + 0.22, P1 - 0.02)  # (the head rail's end, on the stud)
-	member(t["Beam"], (0, head + 0.45), (0, ridge), 0.8, P0, P1, [roof_cut(-1), roof_cut(1)])
+	member(t["Beam"], (0, head + 0.45), (0, ridge), 0.8, P0, P1, [hall_under(-1), hall_under(1)])
 	rivet(t, 0, head + 0.22, FR - 0.02)  # (the king post's foot, on the head rail)
 	rivet(t, 0, head + 2.9, P1 - 0.02)  # (the struts' heads, on the king post)
 	F[1].put(out, t)
@@ -1409,31 +1449,29 @@ def granary2():
 		wall(t["Wall"], a, b, foot, w_h)
 		G.prism(t["Wall"], [(sg * (hw + wdrop / wp), w_h), (sg * (x1 - wdrop / wp), w_h), (sg * wxc, w_h + w_rise - wdrop)],
 			-T, 0)
-		for x in (10.4, 13.0, 16.5, 19.1):
+		# its gable (item 22): the rafters from the apex to the wing roof's two ends (over the hall's roof and past the
+		# outer wall), the plate and the corner posts stopping on their underside, the king post on the plate. Rivets
+		# (item 24): the king post's foot on the plate, each end of the plate on its rafter
+		apex = (sg * wxc, w_h + w_rise - wdrop)
+		wu = under_line(apex, wp, W_W)
+		inner, outer = wxc - (hw - 0.6), x1 + 0.9 - wxc
+		rafters(t, apex, wp, (inner, outer) if sg > 0 else (outer, inner), W_W)
+		for x in (13.0, 16.5):
 			post(t, sg * x, foot, 16.1)
+		for x in (10.4, 19.1):
+			member(t["Beam"], (sg * x, foot), (sg * x, 16.1), 0.8, P0, P1, [wu(-1), wu(1)])
 		for v0, v1 in ((2.2, 2.7), (4.6, 5.1), (9.4, 10.0), (13.4, 13.9)):
 			a, b = sorted((sg * 10.8, sg * 18.7))
 			rail(t, a, b, v0, v1, "Beam", FM if v0 in (2.2, 9.4) else None)  # (the sill and the storey beam are main)
-		a, b = sorted((sg * 10.3, sg * 19.2))
-		lbox(t["Beam"], a, b, 16.1, 16.7, P0, FM, 0.07)
+		member(t["Beam"], (sg * 10.3, 16.4), (sg * 19.2, 16.4), 0.6, P0, FM, [wu(-1), wu(1)])
 		for x0, x2 in ((10.8, 12.6), (16.9, 18.7)):
 			a, b = sorted((sg * x0, sg * x2))
 			xpanel(t, a, b, 5.1, 9.4)
-		# its gable (item 22): the king post and the struts on the plate, cut along the roof's underside and on the
-		# king post's sides. Rivets (item 24): the king post's foot and each strut's foot on the plate, the struts' heads
-		# on the king post
-
-		def wcut(side):
-			return cut_line((sg * wxc, w_h + w_rise - wdrop), -side * sg * wp, -1)
-
-		member(t["Beam"], (sg * wxc, 16.7), (sg * wxc, w_h + w_rise), 0.7, P0, P1, [wcut(-1), wcut(1)])
+		member(t["Beam"], (sg * wxc, 16.7), (sg * wxc, w_h + w_rise), 0.7, P0, P1, [wu(-1), wu(1)])
 		rivet(t, sg * wxc, 16.4)
-		rivet(t, sg * wxc, 19.75, P1 - 0.02)
-		for x in (11.4, 18.1):
-			side = 1 if x > wxc else -1
-			hx = sg * (wxc + side * 0.35)
-			strut(t, (sg * x, 16.7), (hx, 19.6), [cut_v(16.7, 1), cut_u(hx, sg * side), wcut(side)], w=0.42)
-			rivet(t, sg * x, 16.4)
+		w_mid = apex[1] - W_W / 2 * math.hypot(1, wp)
+		for side in (-1, 1):
+			rivet(t, sg * (wxc + side * (w_mid - 16.4) / wp), 16.4)  # (the plate's end, on the rafter)
 		face.put(out, t)
 	t = mk()
 	wall(t["Wall"], -w_len / 2 + T, w_len / 2 - T, foot, w_h)
@@ -1446,21 +1484,19 @@ def granary2():
 	for s in (-1, 1):
 		a, b = sorted((s * 5.2, s * 8.7))
 		xpanel(t, a, b, 2.7, 9.4)
-	# the cross roof's gable (item 22): a collar cut along the roof's underside, posts on it beside the module's
-	# window (17.56 to 19.24) cut along the roof, a head rail over the window, the king post on it to the apex
-
-	def ccut(s):
-		return cut_line((0, ridge - cdrop), -s, -1)
-
-	member(t["Beam"], (-5.0, 17.2), (5.0, 17.2), 0.6, P0, FR, [ccut(-1), ccut(1)])  # (the collar: a rail)
-	c_head = 19.26
-	lbox(t["Beam"], -1.25, 1.25, c_head, c_head + 0.3, P0, FR, 0.04)
+	# the cross roof's gable (item 22): the rafters from the apex to the roof's end at the wall (where the wing's own
+	# roof takes over), seated on the plate; a collar between them, posts on it beside the module's round window (17.56
+	# to 19.24) up to them. Rivets: each post's foot on the collar and head on its rafter, the collar's ends on them
+	c_apex = (0, ridge - cdrop)
+	cu = under_line(c_apex, 1.0, C_W)
+	c_mid = c_apex[1] - C_W / 2 * SQ2
+	rafters(t, c_apex, 1.0, (4.8, 4.8), C_W, foot=15.7)
+	member(t["Beam"], (-5.0, 17.2), (5.0, 17.2), 0.6, P0, FR, [cu(-1), cu(1)])  # (the collar: a rail)
 	for s in (-1, 1):
-		member(t["Beam"], (s * 1.5, 17.5), (s * 1.5, ridge), 0.5, P0, P1, [ccut(s)])
+		member(t["Beam"], (s * 1.5, 17.5), (s * 1.5, ridge), 0.5, P0, P1, [cu(-1), cu(1)])
 		rivet(t, s * 1.5, 17.2, FR - 0.02)  # (the post's foot, on the collar)
-		rivet(t, s * 1.5, c_head + 0.15, P1 - 0.02)  # (the head rail's end, on the post)
-	member(t["Beam"], (0, c_head + 0.3), (0, ridge), 0.5, P0, P1, [ccut(-1), ccut(1)])
-	rivet(t, 0, c_head + 0.15, FR - 0.02)  # (the king post's foot, on the head rail)
+		rivet(t, s * 1.5, c_mid - 1.5)  # (its head, on the rafter)
+		rivet(t, s * (c_mid - 17.2), 17.2)  # (the collar's end, on the rafter)
 	wo.put(out, t)
 	# its inner wall over the hall's eave, a plate under the wing's own eave
 	mbox(out["Wall"], hw, hw + T, wall_h - 0.3, w_h, wz0 + T, wz1 - T)
@@ -5550,7 +5586,7 @@ def box_room(out, mk, xa, xb, za, zb, v0, v1, slot, faces="fob", n0=-T):
 
 G_FIELDS = ("Stone", "Wall", "Lower", "Beam", "Gold", "Board", "Roof", "Frame", "Glass", "Shutters", "Iron")
 GF, G_Z0, G_Z1 = 0.2, 18.5, 28.5  # the module's FLOOR, HZ and zb: its floor, its front wall and its back wall
-G_LOOK = {1: (5.4, 6.41, 4.2), 2: (6.5, 6.45, 5.15), 3: (7.2, 6.8, 4.6), 4: (5.4, 9.4, 5.4), 5: (5.5, 9.0, 3.2)}  # hw, wallH, rise
+G_LOOK = {1: (5.4, 6.41, 4.2), 2: (6.5, 6.55, 5.55), 3: (7.2, 6.8, 4.6), 4: (5.4, 9.4, 5.4), 5: (5.5, 9.0, 3.2)}  # hw, wallH, rise
 # (Iron: the rivets on the timbers' joints, dark as the Granary's, every era; the owner, 2026-11-19)
 G_PAINT = {
 	1: dict(Stone=rgb(150, 146, 138), Wall=rgb(240, 212, 178), Lower=rgb(182, 106, 50), Beam=rgb(172, 98, 42),
@@ -5617,11 +5653,13 @@ STRAW_FACE = ((0.15, 0.22), (0.35, 0.15), (0.6, 0.07), (1.0, 0.0))
 # The ONE tile of every era-2 roof (landmark-build item 27, the owner's order 2026-11-19: era 2 of the six houses to one
 # standard): `tile_roof`, `verge_tiles` and `ridge_rolls` cut their sizes from these, in GAME studs; the module's value is
 # the game's / the house's HouseScale (`scale`, set per body by `audited`), so the six roofs show one tile. The sheets draw
-# a tile about 3 studs across and 3 down; the budget (tiles at most about 4,000 triangles a house, 11 a tile) widens it
-# for all houses rather than thinning one. `w` along the ridge, `course` up the slope, `lip` the foot's height over the
-# course below, `dome` the crown's rise over the tile's edges, `ridge` the ridge roll's radius, `verge_w` and `verge_t`
-# the verge tile's width and its thickness out of the slope. `tiled()` stays for eras 3 to 5.
-TILE = dict(w=5.6, course=5.0, lip=1.2, dome=1.1, ridge=1.0, verge_w=1.5, verge_t=2.0, scale=2.2)
+# a tile about 3 studs across and 3 down, and that is its size (the owner, 2026-11-20, on the first one, widened to 5.6 by
+# 5.0 to keep a house's tiles under 4,000 triangles: "mỗi viên ngói vừa thô vừa to"); its relief and the verges and
+# ridge rolls shrink with it. The Granary's tiles come to about 10,000 triangles, 7 a tile. `w` along the ridge, `course`
+# up the slope, `lip` the foot's height over the course below, `dome` the crown's rise over the tile's edges, `ridge`
+# the ridge roll's radius, `verge_w` and `verge_t` the verge tile's width and its thickness out of the slope. `tiled()`
+# stays for eras 3 to 5.
+TILE = dict(w=3.2, course=3.0, lip=0.6, dome=0.55, ridge=0.75, verge_w=1.1, verge_t=1.4, scale=2.2)
 
 
 def straw_step():
@@ -5920,8 +5958,15 @@ def garden_set(era):
 		# arch open in the front, a plank door between two windows at the back, and a front gable of red tiles whose
 		# eaves kick out over the side walls (0.85 to the kink, 0.42 beyond it), the verges flaring at their foot; the
 		# dormer on the left slope (the game's 7) and the glass cold frame along the right wall
-		gold, roof = body["Gold"], body["Roof"]
-		RID, KX, KP, LP, XE, TH, RW = 11.8, 4.4, 0.85, 0.42, 7.25, 0.4, 0.42
+		# Remodelled 2026-11-19 to the era-2 standard of the Granary and the Kitchen: the roof is `tile_roof` /
+		# `verge_tiles` / `ridge_rolls` (TILE), the timbers stand by rank (item 25: plates, ties, sills, the arch ring and
+		# the gables' rafters FM the proudest, rails, posts, braces the deepest), rivets are dark iron and only in the
+		# gables' framing (item 24), and every gable has a main rafter FLUSH under the slab from the apex to the eave's
+		# end (the owner, 2026-11-19; the Kitchen's way), each stud, post and brace cut on its underside.
+		roof = body["Roof"]
+		RID, KX, KP, LP, XE, TH, RW = 12.3, 4.4, 0.94, 0.42, 7.35, 0.4, 0.42
+		FM = 0.40  # the main timbers' face; rail, post and brace faces by RANK_FACE
+		FR, FP, FB = FM * RANK_FACE["rail"], FM * RANK_FACE["post"], FM * RANK_FACE["brace"]
 		KY = RID - KP * KX  # the kink's top
 		EY = KY - LP * (XE - KX)  # the eave's
 		A, B = RID - TH * math.hypot(1, KP), KY - TH * math.hypot(1, LP)  # the slab's underside at the ridge, the kink
@@ -5940,18 +5985,24 @@ def garden_set(era):
 
 		# the roof: two pitches a side (the lower one runs on under the upper's first course), a ridge roll between
 		# two end blocks
+		sl_u, sl_l = math.hypot(1, KP), math.hypot(1, LP)
 		for s in (-1, 1):
-			for eave, tip, rows in (((s * XE, EY), (s * (KX - 0.3), KY + LP * 0.3), 2), ((s * KX, KY), (0, RID), 4)):
-				tiled(roof, "z", eave, tip, Z0 - 0.9, Z1 + 0.9, rows, TH, 0.16, cut=lambda x: Z1 + flare(x),
+			for eave, tip in (((s * XE, EY), (s * (KX - 0.3), KY + LP * 0.3)), ((s * KX, KY), (0, RID))):
+				tile_roof(roof, "z", eave, tip, Z0 - 1.0, Z1 + 1.0, TH, cut=lambda x: Z1 + flare(x),
 					cut0=lambda x: Z0 - flare(x))
-		roll(roof, (0, -(Z0 - 0.15), RID + 0.05), (0, -(Z1 + 0.15), RID + 0.05), 0.3)
-		for za, zb in ((Z0 - 0.25, Z0 + 0.8), (Z1 - 0.8, Z1 + 0.25)):
-			mbox(roof, -0.78, 0.78, RID - 0.2, RID + 0.8, za, zb, 0.08)
+			for sz in (-1, 1):
+				zf = lambda x, sz=sz: (Z0 - flare(x) + 0.3) if sz < 0 else (Z1 + flare(x) - 0.3)
+				verge_tiles(roof, (s * (XE + 0.05), EY, zf(XE)), (s * KX, KY, zf(KX)),
+					off=(s * LP * 0.3 / sl_l, 0.3 / sl_l, 0))
+				verge_tiles(roof, (s * KX, KY, zf(KX)), (0, RID, zf(0)), off=(s * KP * 0.3 / sl_u, 0.3 / sl_u, 0))
+		ridge_rolls(roof, (0, RID + 0.2, Z0 - 0.4), (0, RID + 0.2, Z1 + 0.4))
+		for za, zb in ((Z0 - 0.35, Z0 + 0.8), (Z1 - 0.8, Z1 + 0.35)):
+			mbox(roof, -0.9, 0.9, RID - 0.2, RID + 1.0, za, zb, 0.08)
 		# the corners: a post on its pad, proud of both walls
 		for s in (-1, 1):
 			for zf, d in ((Z0, 1), (Z1, -1)):
 				mbox(beam, s * 5.55, s * 6.9, GF, PAD, zf - d * 0.4, zf + d * 1.0, 0.06)
-				mbox(beam, s * 5.7, s * 6.75, PAD, top - 0.5, zf - d * 0.25, zf + d * 0.85, 0.05)
+				mbox(beam, s * 5.7, s * 6.75, PAD, top - 0.5, zf - d * FP, zf + d * 0.85, 0.05)
 
 		def gable(t, front):
 			# the plaster under the roof, a rafter a pitch along its underside, a king post; the front's studs, tie beam
@@ -5959,46 +6010,45 @@ def garden_set(era):
 			bm, wl = t["Beam"], t["Wall"]
 			yj = A - KP * UJ
 			plate(wl, [(-UJ, top), (UJ, top), (UJ, yj), (0, A), (-UJ, yj)], -T, 0)
+			ue = XE - 0.05  # (the rafters run to the eave's end)
 			for s in (-1, 1):
 				plate(wl, [(s * UJ, top), (s * hw, top), (s * hw, low(hw)), (s * UJ, yj)], -T, 0)
-				plate(bm, [(0, A), (s * UJ, yj), (s * UB, A - DA - KP * UB), (0, A - DA)], -0.06, 0.22)
-				ue = hw + 0.25
-				plate(bm, [(s * UJ, yj), (s * ue, low(ue)), (s * ue, low(ue) - DB), (s * UB, A - DA - KP * UB)], -0.06, 0.22)
+				plate(bm, [(0, A), (s * UJ, yj), (s * UB, A - DA - KP * UB), (0, A - DA)], -0.06, FM)
+				plate(bm, [(s * UJ, yj), (s * ue, low(ue)), (s * ue, low(ue) - DB), (s * UB, A - DA - KP * UB)], -0.06, FM)
 			under = (cut_line((0, A - DA), -KP, -1), cut_line((0, A - DA), KP, -1))
+			rm = lambda u: A - DA / 2 - KP * abs(u)  # (the rafter's middle line: the rivets' height)
+			bolt = lambda u, v, n: rivet(t, u, v, n - 0.01, 0.12, "Iron")
+			bolt(0, rm(0), FM)  # (the apex)
 			if front:
-				member(bm, (-5, 7.325), (5, 7.325), 0.35, -0.06, 0.3, under)
-				member(bm, (-2, 9.975), (2, 9.975), 0.35, -0.06, 0.2, (cut_u(-1.85, 1), cut_u(1.85, -1)))
-				member(bm, (0, 9.9), (0, 11.5), 0.5, -0.06, 0.2, (cut_v(10.15, 1),) + under)
-				rivet(t, 0, 10.4, 0.2, 0.1, "Gold")
+				# the tie beam over the wall plate, its top flush on the rafters' lower edges
+				tb0, tb1 = top - 0.05, A - DA - KP * UB
+				ex = 5.0
+				ey = low(ex) - DB
+				plate(bm, [(-ex, tb0), (ex, tb0), (ex, ey), (UB, tb1), (-UB, tb1), (-ex, ey)], -0.06, FM)
+				member(bm, (-2, 9.975), (2, 9.975), 0.35, -0.06, FR, (cut_u(-1.85, 1), cut_u(1.85, -1)))
+				member(bm, (0, 9.9), (0, 11.5), 0.5, -0.06, FP, (cut_v(10.15, 1),) + under)
+				bolt(0, 10.1, FR)  # (the king post's foot on the head rail)
 				for s in (-1, 1):
-					member(bm, (s * 2.09, 6.0), (s * 2.09, 10.5), 0.48, -0.06, 0.2, (cut_v(6.3, 1),) + under)
-					rivet(t, s * 3.85, 7.325, 0.3, 0.11, "Gold")
-					rivet(t, s * 2.09, 7.325, 0.3, 0.1, "Gold")
-					rivet(t, s * 2.09, 9.975, 0.2, 0.1, "Gold")
-					rivet(t, s * 2.09, A - DA - KP * 2.09 - 0.3, 0.2, 0.1, "Gold")
+					member(bm, (s * 2.09, 6.0), (s * 2.09, 10.5), 0.48, -0.06, FP, (cut_v(tb1, 1),) + under)
+					bolt(s * 2.09, rm(2.09), FM)  # (the stud's head on the rafter)
+					bolt(s * 2.09, (tb0 + tb1) / 2, FM)  # (its foot on the tie beam)
 			else:
-				member(bm, (-2, 8.33), (2, 8.33), 0.46, -0.06, 0.24, (cut_u(-1.85, 1), cut_u(1.85, -1)))
-				member(bm, (0, top - 0.3), (0, 11.5), 0.56, -0.06, 0.2, (cut_v(top, 1),) + under)
-				rivet(t, 0, 8.33, 0.24, 0.12, "Gold")
+				member(bm, (-2, 8.33), (2, 8.33), 0.46, -0.06, FR, (cut_u(-1.85, 1), cut_u(1.85, -1)))
+				member(bm, (0, top - 0.3), (0, 11.5), 0.56, -0.06, FP, (cut_v(top, 1),) + under)
+				bolt(0, 8.33, FR)  # (the king post's foot on the collar)
 				for s in (-1, 1):
-					rivet(t, s * 2.15, 8.33, 0.25, 0.1, "Gold")
-					rivet(t, s * 2.15, A - DA - KP * 2.15 - 0.3, 0.25, 0.1, "Gold")
+					bolt(s * 2.15, rm(2.15), FM)  # (the stud's head on the rafter)
 
 		# the front: the arch's posts on pads, its ring with three gold studs, the plate from post to corner
 		t = mk()
 		bm = t["Beam"]
 		arch_wall(t["Wall"], AW, hw, SPR, AR, GF, top)
-		ring_band(bm, AW, SPR, AR, -0.05, 0.6, -0.1, 0.32)
+		ring_band(bm, AW, SPR, AR, -0.05, 0.6, -0.1, FM)
 		for s in (-1, 1):
-			lbox(bm, s * (AW - 0.09), s * (AW + 0.96), GF, PAD, -0.14, 0.36, 0.05)
-			lbox(bm, s * AW, s * (AW + 0.73), PAD, top - 0.5, -0.1, 0.25, 0.04)
-			lbox(bm, s * AW, s * (hw + 0.25), top - 0.5, top, -0.1, 0.27, 0.04)
-			rivet(t, s * (AW + 0.365), 5.3, 0.25, 0.12, "Gold")
-			rivet(t, s * (AW + 0.365), top - 0.25, 0.27, 0.1, "Gold")
-			rivet(t, s * 6.12, top - 0.25, 0.27, 0.1, "Gold")
-			rivet(t, s * 2.0, 6.09, 0.32, 0.11, "Gold")
-		lbox(bm, -0.35, 0.35, 5.95, 6.6, 0.3, 0.42, 0.03)
-		rivet(t, 0, 6.27, 0.42, 0.13, "Gold")
+			lbox(bm, s * (AW - 0.09), s * (AW + 0.96), GF, PAD, -0.14, FM, 0.05)  # (the pad: a sill, a main timber)
+			lbox(bm, s * AW, s * (AW + 0.73), PAD, top - 0.5, -0.1, FP, 0.04)
+			lbox(bm, s * AW, s * (hw + 0.25), top - 0.5, top, -0.1, FM, 0.04)
+		lbox(bm, -0.35, 0.35, 5.95, 6.6, FM - 0.02, FM + 0.1, 0.03)  # (the keystone)
 		gable(t, True)
 		front.put(body, t)
 		# the sides: a sill, a rail and the plate between the corner posts, two posts, braces from the corners
@@ -6007,36 +6057,31 @@ def garden_set(era):
 			bm = t["Beam"]
 			wall(t["Wall"], -e, e, GF, top)
 			ua, ub = -(e - 0.85), e - 0.85
-			lbox(bm, ua, ub, GF, 0.8, -0.08, 0.2, 0.04)
-			lbox(bm, ua, ub, 4.15, 4.6, -0.08, 0.22, 0.04)
-			lbox(bm, -e - 0.25, e + 0.25, top - 0.5, top, -0.1, 0.27, 0.04)
-			for u in (-1.25, 1.25):
-				lbox(bm, u - 0.37, u + 0.37, 0.8, top - 0.5, -0.08, 0.25, 0.04)
-				for v, n in ((0.5, 0.2), (4.375, 0.25), (top - 0.25, 0.27)):
-					rivet(t, u, v, n, 0.1, "Gold")
+			lbox(bm, ua, ub, GF, 0.8, -0.08, FM, 0.04)
+			lbox(bm, ua, ub, 4.15, 4.6, -0.08, FR, 0.04)
+			lbox(bm, -e - 0.25, e + 0.25, top - 0.5, top, -0.1, FM, 0.04)
+			for u in (-1.67, 1.67):
+				lbox(bm, u - 0.37, u + 0.37, 0.8, 4.15, -0.08, FP, 0.04)
+				lbox(bm, u - 0.37, u + 0.37, 4.6, top - 0.5, -0.08, FP, 0.04)
 			for d, u in ((1, ua), (-1, ub)):
-				tbrace(t, (u, 4.6), (u + d * 1.7, top - 0.5), 0.4, -0.08, 0.2,
-					(cut_u(u, d), cut_v(4.6, 1), cut_v(top - 0.5, -1)), 0.5, "Gold")
-				rivet(t, u - d * 0.42, top - 0.25, 0.27, 0.1, "Gold")
+				tbrace(t, (u, 4.6), (u + d * 1.7, top - 0.5), 0.4, -0.08, FB,
+					(cut_u(u, d), cut_v(4.6, 1), cut_v(top - 0.5, -1)), 0.5, "Shutters", False)
 			F.put(body, t)
 		# the back: studs from the sill to the rafters beside the door, its posts and head, the rail, braces; the plank
 		# door with a lit window of four panes and a gold knob (the two windows are the game's)
 		t = mk()
 		bm, bd = t["Beam"], t["Board"]
 		wall(t["Wall"], -hw, hw, GF, top)
-		lbox(bm, -(hw - 0.8), hw - 0.8, 4.15, 4.6, -0.08, 0.22, 0.04)
-		lbox(bm, -(hw + 0.25), hw + 0.25, top - 0.5, top, -0.1, 0.27, 0.04)
-		lbox(bm, -1.85, 1.85, 3.42, 3.8, -0.08, 0.24, 0.04)
+		lbox(bm, -(hw - 0.8), hw - 0.8, 4.15, 4.6, -0.08, FR, 0.04)
+		lbox(bm, -(hw + 0.25), hw + 0.25, top - 0.5, top, -0.1, FM, 0.04)
+		lbox(bm, -1.85, 1.85, 3.42, 3.8, -0.08, FR, 0.04)
 		for s in (-1, 1):
-			lbox(bm, s * (hw - 0.8), s * 1.4, GF, 0.8, -0.08, 0.2, 0.04)
-			lbox(bm, s * 0.85, s * 1.4, GF, 3.42, -0.08, 0.22, 0.04)
-			member(bm, (s * 2.15, 0.6), (s * 2.15, 10.5), 0.6, -0.08, 0.25,
+			lbox(bm, s * (hw - 0.8), s * 1.4, GF, 0.8, -0.08, FM, 0.04)
+			lbox(bm, s * 0.85, s * 1.4, GF, 3.42, -0.08, FP, 0.04)
+			member(bm, (s * 2.15, 0.6), (s * 2.15, 10.5), 0.6, -0.08, FP,
 				(cut_v(0.8, 1), cut_line((0, A - DA), -s * KP, -1)))
-			tbrace(t, (s * (hw - 0.8), 4.6), (s * (hw - 2.8), top - 0.5), 0.42, -0.08, 0.2,
-				(cut_u(s * (hw - 0.8), -s), cut_v(4.6, 1), cut_v(top - 0.5, -1)), 0.5, "Gold")
-			for u, v, n in ((2.15, 4.375, 0.25), (2.15, top - 0.25, 0.27), (1.12, 3.61, 0.24), (6.12, top - 0.25, 0.27),
-				(2.15, 0.5, 0.2)):
-				rivet(t, s * u, v, n, 0.1, "Gold")
+			tbrace(t, (s * (hw - 0.8), 4.6), (s * (hw - 2.8), top - 0.5), 0.42, -0.08, FB,
+				(cut_u(s * (hw - 0.8), -s), cut_v(4.6, 1), cut_v(top - 0.5, -1)), 0.5, "Shutters", False)
 		lbox(bd, -0.85, 0.85, GF, 3.26, -0.1, 0.02)
 		for i in range(4):
 			lbox(bd, -0.85 + i * 0.425 + 0.02, -0.85 + (i + 1) * 0.425 - 0.02, GF + 0.04, 3.22, 0.0, 0.08)
@@ -6045,7 +6090,7 @@ def garden_set(era):
 		for u0, u1, v0, v1 in ((-0.55, 0.55, 2.1, 2.2), (-0.55, 0.55, 3.0, 3.1), (-0.55, -0.45, 2.1, 3.1), (0.45, 0.55, 2.1, 3.1),
 			(-0.04, 0.04, 2.2, 3.0), (-0.45, 0.45, 2.56, 2.64)):
 			lbox(bd, u0, u1, v0, v1, 0.06, 0.16, 0.02)
-		rivet(t, -0.55, 1.7, 0.08, 0.13, "Gold")
+		lbox(t["Gold"], -0.64, -0.46, 1.62, 1.8, 0.06, 0.2, 0.04)  # (the knob)
 		gable(t, False)
 		back.put(body, t)
 		# the cold frame along the right wall (-x), its front a little before the house's: boards to 1.05, glass walls in
@@ -6076,17 +6121,41 @@ def garden_set(era):
 		# the dormer (the game's 7) on the left slope, a little before the middle: teal from its sill on the roof to a
 		# gable over the window (the game's), going back into the roof; a little tiled roof with a cap on its front
 		dr, DZ, DX, DE, DT = parts["dormer"], ZC - 2.06, 4.72, 9.35, 10.44
+		DHW, DTH, DRD = 0.95, 0.25, 0.3  # the face's half width, the slab's thickness, a rafter's depth (plumb: * slant)
+		dpch = (DT - DE) / 1.45
+		dsl = math.hypot(1, dpch)
+		d_under = DT - DTH * dsl  # the slab's underside over the ridge
+		d_rd = DRD * dsl
+
+		def d_edge(u):
+			# the rafters' lower edge at |u| (the plaster's top)
+			return d_under - d_rd - dpch * abs(u)
+
+		def valley(y):
+			# where the dormer's roof at the height y meets the main roof's upper plane
+			return (RID - y) / KP
+
 		t = mk()
-		G.prism(t["Beam"], [(-0.85, 7.4), (0.85, 7.4), (0.85, DE), (0, DT - 0.3), (-0.85, DE)], -3.2, 0)
-		lbox(t["Beam"], -0.95, 0.95, 8.05, 8.25, 0.0, 0.22, 0.03)
+		HD = 8.75
+		G.prism(t["Beam"], [(-DHW, 7.4), (DHW, 7.4), (DHW, HD), (-DHW, HD)], -3.2, 0)
+		G.prism(t["Wall"], [(-DHW, HD), (DHW, HD), (DHW, d_edge(DHW)), (0, d_edge(0)), (-DHW, d_edge(DHW))], -3.2, 0)
+		lbox(t["Beam"], -DHW - 0.1, DHW + 0.1, 8.05, 8.25, 0.0, FM, 0.03)  # (the sill, a main timber)
 		lbox(t["Glass"], -0.62, 0.62, 8.3, 9.25, -0.3, -0.24)
 		for s in (-1, 1):
-			rivet(t, s * 0.75, 8.15, 0.22, 0.08, "Gold")
+			# the main rafter flush under the slab from the apex to the eave's end, mitred at the apex
+			member(t["Beam"], (-s * 0.3, d_under - d_rd / 2 + dpch * 0.3), (s * 1.45, d_under - d_rd / 2 - dpch * 1.45), DRD,
+				-0.05, FM, (cut_u(0, s), cut_u(s * 1.4, -s)))
+		rivet(t, 0, d_under - d_rd / 2, FM - 0.01, 0.12, "Iron")  # (the apex)
 		Face(-math.pi / 2, DX, -DZ).put(dr, t)
-		for s in (-1, 1):
-			tiled(dr["Roof"], "x", (DZ + s * 1.45, DE), (DZ, DT), DX - 3.2, DX + 0.3, 2, 0.25)
-		roll(dr["Roof"], (DX - 3.0, -DZ, DT + 0.03), (DX + 0.35, -DZ, DT + 0.03), 0.2)
-		mbox(dr["Roof"], DX + 0.05, DX + 0.5, DT - 0.2, DT + 0.3, DZ - 0.25, DZ + 0.25, 0.04)
+		for eave_z, sz in ((DZ - 1.45, 1), (DZ + 1.45, -1)):
+
+			def yd(p, eave_z=eave_z):
+				return DE + dpch * abs(p - eave_z)
+
+			tile_roof(dr["Roof"], "x", (eave_z, DE), (DZ, DT), 0.0, DX + 0.5, DTH,
+				cut0=lambda p, yd=yd: valley(yd(p)))
+			verge_tiles(dr["Roof"], (DX + 0.3, DE, eave_z), (DX + 0.3, DT, DZ), off=(0, 0.3 / dsl, -sz * dpch * 0.3 / dsl))
+		ridge_rolls(dr["Roof"], (valley(DT) - 0.3, DT + 0.05, DZ), (DX + 0.4, DT + 0.05, DZ))
 	elif era == 3:
 		# AN ORANGERY: pale stone, ONE wide arch of two-tone voussoirs, quoins, a cornice; a bay on the left wall.
 		# Its roof is a model of its own: at the era's last level a jettied timber storey lifts it.
@@ -8285,6 +8354,7 @@ BODIES += [(f"Kitchen{p.capitalize()}2", lambda p=p: kitchen(2, p)) for p in ("l
 BODIES += [("KitchenTurret3", lambda: kitchen(3, "turret"))]
 BODIES += [(f"GardenBody{e}", lambda e=e: garden(e)) for e in (1, 2, 3, 4, 5)]
 BODIES += [(f"Garden{p.capitalize()}1", lambda p=p: garden(1, p)) for p in ("truss", "gable", "lean")]
+BODIES += [("GardenDormer2", lambda: garden(2, "dormer"))]
 BODIES += [(f"Garden{p.capitalize()}3", lambda p=p: garden(3, p)) for p in ("roof", "storey")]
 BODIES += [(f"BreedingBody{e}", lambda e=e: breeding(e)) for e in (1, 2, 3, 4, 5)]
 BODIES += [(f"Breeding{p.capitalize()}1", lambda p=p: breeding(1, p)) for p in ("truss", "gable", "lean", "chimney")]

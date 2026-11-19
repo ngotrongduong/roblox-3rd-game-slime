@@ -63,7 +63,7 @@ for name in
 			.. "FrameRail GablePost Quoin Plinth Keystone Cornice BayWall BayRoof Bressummer JettyBracket UpperWall "
 			.. "PlinthCap SteelPost NavePlate AislePlate AisleRoof AisleRib Bracket Vault Purlin VaultRib FanBar "
 			.. "FanHub VaultRidge Stylobate WingWall WingRoof WingCornice WingPlinth Pilaster ArchGold Entablature "
-			.. "Frieze",
+			.. "Frieze ColdFrameFoot ColdFrameBar",
 		"%a+"
 	)
 do
@@ -132,8 +132,8 @@ local LOOKS: { Look } = {
 	{ -- 2 painted
 		hw = 6.5,
 		depth = 10,
-		wallH = 6.8,
-		rise = 4.8,
+		wallH = 6.55,
+		rise = 5.55, -- (the ridge's top 12.3, as the body's: tools/blender/landmark_bodies.py G_LOOK[2])
 		-- (the sheet's timber is a green teal, not a blue one, its window frames the same; the plaster cream)
 		wall = C(244, 224, 194),
 		lower = C(190, 92, 66),
@@ -155,7 +155,7 @@ local LOOKS: { Look } = {
 			stone = M.Limestone,
 			beam = M.Wood,
 			board = M.Wood,
-			roof = M.ClayRoofTiles,
+			roof = M.SmoothPlastic, -- (the Blender tiles carry the colour; the era-2 standard of the Granary and Kitchen)
 			frame = M.WoodPlanks,
 			shutters = M.WoodPlanks,
 			gold = M.Foil,
@@ -1132,17 +1132,31 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		crossUp: number
 	)
 		local mid = (z0 + z1) / 2
-		b.gable(b.at(0, y, mid), half * 2, z1 - z0, up, 0.9, L.roof, L.wall, L.board)
-		for _, s in { -1, 1 } do
-			local face = b.face(s * half, y, mid, Vector3.new(s, 0, 0)) * CFrame.new(0, 0, -0.1)
-			b.trim("GablePost", 0.4, up - 1, 0.2, face * CFrame.new(0, (up - 1) / 2, 0), L.beam)
-			b.trim("GableRail", (z1 - z0) * 0.5, 0.35, 0.2, face * CFrame.new(0, up * 0.42, 0), L.beam)
+		-- (era 2's body is one gable to the front: the side gables of this roof stood out of its slopes as white
+		-- spikes, Play 2026-11-20, so under the body only the front cross gable stays)
+		if not (era == 2 and bodied) then
+			b.gable(b.at(0, y, mid), half * 2, z1 - z0, up, 0.9, L.roof, L.wall, L.board)
+			for _, s in { -1, 1 } do
+				local face = b.face(s * half, y, mid, Vector3.new(s, 0, 0)) * CFrame.new(0, 0, -0.1)
+				b.trim("GablePost", 0.4, up - 1, 0.2, face * CFrame.new(0, (up - 1) / 2, 0), L.beam)
+				b.trim("GableRail", (z1 - z0) * 0.5, 0.35, 0.2, face * CFrame.new(0, up * 0.42, 0), L.beam)
+			end
 		end
 		local len = (z1 - z0) / 2 + 0.3
 		b.gable(b.at(0, y, z0 + len / 2) * turn, len, cross, crossUp, 0.6, L.roof, L.wall, L.board, nil, nil, 1)
 		local face = b.face(0, y, z0, FRONT)
 		b.trim("GableRail", cross, 0.45, 0.25, face * CFrame.new(0, 0.05, -0.1), L.beam)
 		-- (round, in the gable's point: its sill over the flower box)
+		if era == 2 then
+			-- (the cottage's: a square window in its gable between the body's studs, under its head rail (9.8), and the
+			-- box on the tie beam under it, its flowers just over the sill as the sheet's; at 0.7 and a 2.9 box the
+			-- flowers hid the window, Play 2026-11-20)
+			ours(face * CFrame.new(0, 2.1, 0), 0.6, "Window_Square")
+			if f >= 6 then
+				flowerBox(face * CFrame.new(0, 0.45, 0), 2, true)
+			end
+			return
+		end
 		ours(face * CFrame.new(0, crossUp * 0.6, 0), crossUp * 0.13, "Window_Round")
 		if f >= 6 then
 			flowerBox(face * CFrame.new(0, 0.5, 0), 2.6, true)
@@ -1337,7 +1351,7 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		interior(hw - T, zb - T, FLOOR + 0.2, top + 0.4, 1.5) -- (the back's plank door)
 	elseif era == 2 then
 		-- A COTTAGE: cream plaster on teal beams under red tiles, one wide arch in its front
-		local aw, spring, R = 3.4, FLOOR + 3.9, 1.9
+		local aw, spring, R = 3.64, FLOOR + 4.45, 1.4 -- (measured on the sheet: the body's arch)
 		local zf = HZ + T / 2
 		slab("HouseFloor", -hw - 0.3, hw + 0.3, FLOOR, FLOOR + 0.2, HZ - 0.8, zb + 0.2, L.stone)
 		for _, s in { -1, 1 } do
@@ -1354,42 +1368,45 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 				front * CFrame.new(-s * (aw + 0.22), (FLOOR + spring) / 2, 0),
 				L.beam
 			)
-			lamp(b.face(s * (aw + 1.6), FLOOR + 3.9, HZ, FRONT), 1, true)
+			lamp(b.face(s * 4.7, FLOOR + 3.9, HZ, FRONT), 1, true)
 		end
 		archWall("FrontWall", aw, spring, R, top, zf, T, L.wall)
 		archRing("ArchRing", aw + 0.2, spring, R + 0.2, HZ - 0.1, 0.3, 0.45, L.beam)
 		b.trim("FrameRail", hw * 2, 0.5, 0.25, b.face(0, top - 0.25, HZ, FRONT) * CFrame.new(0, 0, -0.1), L.beam)
 		slab("BackWall", -hw, hw, FLOOR, top, zb - T, zb, L.wall)
 		b.timber(b.face(0, (FLOOR + top) / 2, zb, BACK), hw * 2, wallH, L.beam)
-		-- our windows: one in the left wall, two in the back (the Blender body's own frames are gone)
-		oursBoth(hw, FLOOR + 3.6, zc + 1.75, LEFT, 0.6)
+		-- our windows: two in the back (the sheet's sides have none; the Blender body's own frames are gone)
 		for _, s in { -1, 1 } do
 			oursBoth(s * 4.1, FLOOR + 3.7, zb, BACK, 0.6)
 		end
 		tiledRoof(top, hw, HZ, zb, rise, 5.6, 3.3)
 		if f >= 7 then
-			dormer(4.5, top, HZ, rise / (depth / 2))
+			if bodied then
+				-- (the dormer's window in the body piece's face, looking out along +x)
+				ours(b.face(4.74, 8.78, zc - 2.06, LEFT), 0.45)
+			else
+				dormer(4.5, top, HZ, rise / (depth / 2))
+			end
 		end
-		-- the lean-to is a glass cold frame now: a brick foot, panes sloping from the wall
-		local x1, x2 = -hw, -hw - 3.2
-		local cz0, cz1 = HZ + 1, zb - 0.6
+		-- the lean-to is a glass cold frame now: planks to the sill, panes sloping from the wall (the body's frame stands
+		-- round them: its foot and bars are the model's, these two keep only the glass and the collision)
+		local x1, x2 = -hw, -hw - 2.6
+		local cz0, cz1 = HZ - 0.2, zc + 0.85
 		local czc = (cz0 + cz1) / 2
-		slab("ColdFrameFoot", x2, x1, FLOOR, FLOOR + 0.9, cz0, cz1, L.lower)
+		slab("ColdFrameFoot", x2, x1, FLOOR, FLOOR + 1.05, cz0, cz1, L.lower)
 		b.beam(
 			"ColdFrameGlass",
 			cz1 - cz0,
 			0.12,
-			Vector3.new(x1, FLOOR + 4, czc),
-			Vector3.new(x2, FLOOR + 2.1, czc),
+			Vector3.new(x1, 4.8, czc),
+			Vector3.new(x2 + 0.1, 2.9, czc),
 			GLAZE,
 			M.Glass
 		)
-		b.trim("ColdFrameGlass", 0.12, 1.2, cz1 - cz0, b.at(x2 + 0.06, FLOOR + 1.5, czc), GLAZE, M.Glass)
+		b.trim("ColdFrameGlass", 0.12, 1.55, cz1 - cz0, b.at(x2 + 0.06, 1.98, czc), GLAZE, M.Glass)
 		for _, z in { cz0, czc, cz1 } do
-			b.beam("ColdFrameBar", 0.2, 0.2, Vector3.new(x1, FLOOR + 4.05, z), Vector3.new(x2, FLOOR + 2.15, z), L.beam)
-			b.trim("ColdFrameBar", 0.2, 1.2, 0.2, b.at(x2 + 0.06, FLOOR + 1.5, z), L.beam)
+			b.beam("ColdFrameBar", 0.2, 0.2, Vector3.new(x1, 4.85, z), Vector3.new(x2, 2.9, z), L.beam)
 		end
-		b.trim("ColdFrameBar", 0.2, 0.2, cz1 - cz0, b.at(x2 + 0.06, FLOOR + 2.15, czc), L.beam)
 		for k = 0, 2 do
 			b.ball(
 				"PotPlant",

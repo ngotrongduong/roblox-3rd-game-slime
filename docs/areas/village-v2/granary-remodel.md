@@ -97,6 +97,10 @@ their first, greyer colour) and the front in one play test at level 20, daylight
 Play the great door walks in, the right wall stops from inside and out, and the wing opens into the hall as before.
 Not seen: a phone, the other levels of era 2, the porch and the back in Play.
 
+2026-11-20 (item 28, the owner's note on the gables): every era-2 gable has two rafters flush under the roof from the
+apex to its end, the Kitchen's way; the struts set lower and the plaster strip under the roof are gone, the back gable's
+small windows moved in under the rafters (4.3, 0.62). The tile is the sheet's size (item 27, "vừa thô vừa to").
+
 2026-11-19 (items 24, 25, 27): era 2's roofs are the shared `TILE`, its timbers stand by rank, and its rivets are gable
 framing, X crossings, one a porch post and the tower's (audit clean, bar the silo's hoop bolts). The owner's note on the
 roofs ("textture và cấu trúc của mái nhà cần phải đồng bộ"): the roof is SmoothPlastic as the Kitchen's, and the
