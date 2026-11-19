@@ -17,7 +17,10 @@ Read `C:\Roblox 3rd game\CLAUDE.md` and `docs\DESIGN.md` §3-4 first if they are
 rules and hard limits apply to you. Then read the skill `blender-image-to-3d`
 (`C:\Users\ngotr\.claude\skills\blender-image-to-3d\SKILL.md`) and, before it, its `ROBLOX.md`: HOW you work (brief,
 calibration, blockout, forms, rig, export, the judge loop) and what a Roblox model must be. For a model that moves, also
-the skills `roblox-creature-rigging` and `roblox-creature-animation`.
+the skills `roblox-creature-rigging` and `roblox-creature-animation`. When a model must match a reference sheet, the
+project skills `reference-to-3d`, `orthographic-registration` and `multiview-fit-loop` (measure, register the views,
+compare and fix), and before an upload `asset-optimization` and `qa-review`; their `bpy` advice goes into our headless
+scripts, and CLAUDE.md's note on the Blender packs says what wins over them.
 
 The owner's rules for this game's models:
 

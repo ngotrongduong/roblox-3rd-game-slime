@@ -79,6 +79,19 @@ a script file, run with one command.
   live-ops-designer, performance-analyst, security-engineer, accessibility-specialist; skills balance-check, security-audit,
   perf-profile, launch-checklist, scope-check, patch-notes, ux-review, asset-audit; their `.claude/docs` and `project.yaml`
   (`modes.automation: autonomous`). Its hooks, settings and CLAUDE.md are deliberately left out. This guide wins.
+  Also two Blender skill packs (installed 2026-11-19 at the owner's request, MIT, licence in each folder, only the
+  parts that fit a cozy low-poly Roblox game): from github.com/arjun988/blender-skills (commit 904f095) prop-artist,
+  creature-artist, environment-artist, cartoon-style, stylized-style, cozy-wholesome-mood, fantasy-worlds,
+  asset-optimization, retopology, procedural-modeling, qa-review; from github.com/RobLe3/cc-blender-skill (commit
+  a2634b5) the reference-matching stack reference-to-3d, reference-analysis-validator, orthographic-registration,
+  multiview-fit-loop, multiview-constraint-solver, fit-repair-optimizer, landmark-fit-repair, contour-to-mesh, with
+  blender-modeling, blender-export, blender-pro-workflow and `text-to-blender/references` (no router SKILL.md). Left out:
+  horror, retro and other styles, renders, cinematics, sims, Unity/Unreal/Godot export, the MCP routers and the
+  self-publishing loop. They are written for a Blender MCP; here Blender runs headless by script
+  (`tools/blender/*.ps1`), and their `bpy` advice applies inside those scripts. Never use an MCP provider's download
+  or generation tools (Poly Haven, Sketchfab, Hyper3D, Hunyuan): models come from our scripts, our kit or the owner's
+  Meshy. Their triangle tiers are for PC games; this game's budgets win (`landmark-build`, phones). This guide,
+  `landmark-build`, `slime-wear` and `model-artist` win over them.
 
 ## Rules of the code
 
