@@ -669,7 +669,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			{ "Chimney", L.chimney },
 			{ "Cap", L.cap },
 			{ "Gold", L.gold, bigGold },
-			{ "Iron", IRON }, -- (the rivets on the timbers' joints, dark as the Granary's: era 1 so far)
+			-- (the rivets on the joints: dark iron on timber; gold on era 4's steel frame, the owner, 2026-11-23)
+			{ "Iron", if era == 4 then L.gold else IRON, if era == 4 then M.Metal else nil },
 		}
 		for _, slot in slots do
 			piece(body .. "_" .. slot[1], b.at(0, 0, 0), 1, 1, 1, slot[2], slot[3])

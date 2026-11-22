@@ -1029,7 +1029,8 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		{ "Frame", L.frame },
 		{ "Glass", L.glass, M.Neon },
 		{ "Shutters", L.shutters },
-		{ "Iron", IRON }, -- (the rivets on the timbers' joints, dark as the Granary's)
+		-- (the rivets on the joints: dark iron on timber; gold on era 4's steel frame, the owner, 2026-11-23)
+		{ "Iron", if era == 4 then L.gold else IRON, if era == 4 then M.Metal else nil },
 		{ "Copper", L.accent }, -- (era 4's two pipes over the vault)
 	}
 	local function worn(model: string)

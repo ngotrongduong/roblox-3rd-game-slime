@@ -537,7 +537,23 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
       crossing square: where the middle lines cross. NOT on the seam where the two touch, NOT on the diagonal's
       middle line run on to the running timber (a shallow brace's lands far off).
     - One rivet a spot: two joints at one place (a knee brace's head and a rafter's foot on the tie; a rail and a
-      brace's foot on a corner post) share one. Dark iron, the era's `Iron` slot, as on the Granary; never gold.
+      brace's foot on a corner post) share one. Dark iron, the era's `Iron` slot, as on the Granary; never gold on
+      timber. **On a steel frame (era 4's glasshouses) the rivets are GOLD** (the owner, 2026-11-23: "với khung sắt thép
+      kiểu này ta có thể chọn đinh tán màu vàng hoặc màu đồng"; gold chosen for all, the sheets draw gold): the same
+      rivet slot (`Iron`, the Granary's `Band`) painted the era's `gold` in `M.Metal`. The same note again: "nên nhớ ghi
+      chú về kích thước khác nhau của các thanh dầm và việc chúng phải giao với nhau, đồng thời chú ý về vị trí đinh tán
+      ở những chỗ giao nhau": steel is ranked as timber is (25: eave and head beams, arch rings and end ribs the main;
+      posts set back; vault ribs the middle; purlins and glazing bars thinner; braces thinnest), every member lands on
+      the one it meets (22), and each rivet sits at the crossing's middle by this item, now that gold shows it.
+    - **Copper pipes join like a plumber's run** (the owner, 2026-11-23: "vị trí kích thước các ống đồng liên kết giữa
+      các kiến trúc của toàn bộ hệ thống mỗi căn nhà cần phải sắp xếp hợp lý và khoa học. ví dụ các ống đồng phải kết
+      nối trực tiếp vào đỉnh hoặc thân của silo thay vì chỉ chạm vào đỉnh nhọn của silo. các vị trí kết nối khác với
+      nhà hoặc mái nhà hoặc các công trình phụ trợ khác cũng vậy"). Each pipe runs from one real port to another: a
+      flange on a silo's or tank's body or flat crown, a boiler's or chimney's body, a dome's base ring, a wall or a roof
+      through a collar. Never to a pointed finial, a cap's tip, the edge of a curve or a pane. It ends INTO the body with
+      a collar ring, never touching or floating; runs straight with square elbows, on brackets or saddles along a roof;
+      the main run thickest, a branch thinner, one size through a run's elbows; and has a reason (tank to dome, boiler
+      to hall, flue up the chimney), no decorative arcs. Each pipe's two ends and run are written in the remodel file.
     - ONE post at each wall corner, both walls' timbers running into it (plate, ties, rails, braces), its faces flush
       with theirs; one stone pad under it. Never a post per wall.
     - Nothing hangs over a rivet: a lantern or a sign goes between a post's rivets.
@@ -608,7 +624,7 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     course 3.2, lip 0.35, dome 0.1 game studs, flat lapped slates) through `tile_roof(..., mould=SLATE)`, `verge_tiles`
     and `ridge_rolls` with `mould=SLATE`; every era-4 slate roof, porch and hood uses it (a house differs only in run,
     pitch and cuts, valleys cut as above), the module's era-4 `mats.roof` is `M.SmoothPlastic`, iron barge boards and
-    ridges are not slates, and its rivets are dark iron (a `Band` slot darker than the frame), never gold.
+    ridges are not slates, and its rivets are in their own `Band` slot (gold on the steel frame since 2026-11-23, 24).
     The owner, 2026-11-19: "textture và cấu trúc của mái nhà cần phải đồng bộ". The same roof means three things:
     - **The material**: the module's era-2 `mats.roof` is `M.SmoothPlastic` (Granary, Kitchen; Garden, BreedingHouse,
       TrainingHall and Boathouse at their remodel). The tiles are modelled; ClayRoofTiles painted a second, smaller

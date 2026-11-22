@@ -352,7 +352,7 @@ local LOOKS: { Look } = {
 		roof = C(66, 108, 186), -- (blue slate over the glass, as the reference has it)
 		roof2 = C(66, 108, 186),
 		door = C(150, 94, 54),
-		band = C(38, 40, 46), -- (the rivet heads: dark iron, GranaryBody4_Band; the frame's own iron is beam)
+		band = C(224, 170, 70), -- (the rivet heads, GranaryBody4_Band: gold on the steel frame, the owner, 2026-11-23)
 		frame = C(66, 72, 80),
 		glass = C(255, 212, 120),
 		glow = true,
@@ -698,7 +698,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			{ "Frame", L.frame },
 			{ "Roof", L.roof },
 			{ "Door", L.door },
-			{ "Band", L.band },
+			{ "Band", L.band, if era == 4 then M.Metal else nil },
 			{ "Glass", L.glass, glowMat },
 			{ "TowerWall", L.towerWall },
 			{ "TowerCap", L.towerCap },
