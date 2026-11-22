@@ -168,6 +168,54 @@ Masses, measurements and windows kept; only the roof, timbers and rivets changed
   `-l21.jpg`. Not seen: a phone. Until level 28 the front's two windows are the blind recesses of the ladder (the
   window is that level's step).
 
+## Era 4 (level 40)
+
+Built as a building from `views/kitchen_views_era4.webp` (`kitchen4()` in `tools/blender/landmark_bodies.py`; one
+sheet scale of about 13.2 px a stud, the front hall 380 px for 28.6). The slime-tech glasshouse: a red brick hall 28.6
+wide and 36 deep (`back` 31), its head 13.4, in a steel frame; ONE great front arch (9.5 half, springing 8, rising 4.2)
+ringed in steel; a glass barrel vault over the hall (spring 13.4, rise 6.8) in ribs and purlins, its two ends glass in
+a grid of steel; a raised clerestory on the crown (half 4.3, warm lamp panes in mullions, arched end glass) under a
+faceted roof of blue slate (the shared `SLATE`, three-and-a-bit facets a side) to a crest of 26.7; the grey stone tower
+outside the left wall (7.5 by 6.4 at the foot, tapering to 5.5 by 4.7, gold band, top 29.3); the back's plank door in
+a ring of pale stones between two windows. Depth 36, head 13.4, the vault's rise and the clerestory's size are
+inferred from the sheet's scale (the four views do not share one).
+
+| What | Drawing | Game before | New |
+|------|---------|-------------|-----|
+| frame | corner posts, a heavy beam at the head, a rail at 10.3, an inverted V in each bay, a steel ring on the arch | part posts, a few trims | in the body (`Beam`), by rank (25): head beam and arch ring main, rail, posts, V braces thinnest and deepest |
+| brick | red courses, pale plinth blocks, arched windows | `Lower` part slabs | `Lower`: one flat core with a proud band every 1.2 (not a block each: 33k triangles of masonry at era 3), `Frame` plinth blocks; the windows are the module's `Window_Iron` |
+| vault | glass vault with ribs; the front end a glass wall under the steel arch | part panes and a fan of spokes | `Wall` (mint glass, 0.4 transparency in the game), five ribs, seven purlins a side; both ends a grid (mullions every 3.6, two rails, a rivet on each crossing). The old fan of spokes is gone: the sheet's ends are grids |
+| clerestory | lamp panes in a dark frame, an arched end glass, a slate roof | none (the dormers) | `Glass` (neon) between mullions, `Wall` ends in a steel ring, `Roof` slates by `tile_roof(..., mould=SLATE)`, verge tiles, ridge rolls |
+| tower | grey stone, tapering, a gold band, smoking | part tiers | `Chimney` (one tapered core in courses, a `pblock` foot), `Cap`, `Gold`; the module's flue and smoke stand on its pot (3 over the ridge as the other eras) |
+| back | a shut plank door in a pale stone ring between two windows | part wall | brick round the door's arch, voussoirs, brown boards (`Shutters`, recoloured from the old frame field) with two straps and nails |
+| kettles, flue, gear, banners, lanterns, canopy | on the sheet | module | module; kettles moved to the left wall between the front and the tower (the sheet's left view; `KETTLES_GLASS`), the flue rises through the glass at x 9.5 and runs over it into the tower |
+
+Module (`Kitchen.luau`, `hall = era == 4 and bodied`): `LOOKS[4]` is now back 31, wallH 13.4, rise 6.8 plus a new
+`crest` 6.5 (ridge 26.7), spring 8, archR 4.2, stack 2.6, centre of the tower (16.5, 16), brown `shutters`, slates and
+the tower's stone as materials. The old vault, tympanum, tie beam and fan are not built under the body; the side walls
+are ghost colliders; the wing and the dormers are not built under it (the sheet has neither: the clerestory is the
+dormers' step, from the first level). Windows: left wall z 26.35, right wall z 17.45 and 26.35, back x +-9.1 at y 6.4,
+scale 1.7, the front piers' two as before.
+
+Absurd points of the sheet (item 29) and what a builder does: the back view is drawn about 1.3 times as wide as the
+front, so the front's width wins; the rivets are gold on the sheet, dark iron by rule (24); the glass arcs over the
+vault and the pipes' decorative arcs are a drawing's habit, only the module's one flue is kept; the porch's back wall
+is not drawn, none built; the kettles stand at the front corner in the front view and mid-side in the left view, the
+left view wins (it is the longer wall); the vault's rounded corner in the side view is the barrel's end, built as the
+barrel.
+
+Triangles: body 13,292 (Beam 5,400, Iron 2,020, Roof 1,504, Lower 1,444, Chimney 960, Frame 892, Wall 624, Cap 208).
+Audit: every face `ok`, the smallest area a head 113 sq studs (back); `tiles turned up: 32` is the slate's.
+
+Still differs: the brick has courses as bands, not bricks; the sheet's pipes over the roof are only the module's one
+flue; the clerestory's ends (-3 and 29) and its roof's facets are read from small views; the porch is 17.5 long (the
+sheet's about 22) because the canopy is the module's.
+
+- In the game (2026-11-23): `KitchenBody4` uploaded, its windows read once the body was on (14, `openings.json`
+  `Kitchen4`), the body cut and uploaded again; seen in Play at level 40, front, close and the terrace side
+  (`review/kitchen-era4-l40-*.jpg`). The clerestory's twenty lamp panes were C(255,226,150) and glared white under
+  Neon: now amber C(232,180,76). Not seen: a phone; levels 31-39 one by one.
+
 ## Our windows in place of his five (the owner, 2026-11-19)
 
 "tôi thích cái khung cửa sổ bạn dựng đấy, rất đẹp. thay cho toàn bộ những khung cửa sổ cũ tôi đưa cho bạn bằng khung

@@ -48,6 +48,8 @@ local WING_X, WING_Z = -22.3, 6.2 -- the wing's outer wall and its front
 -- reach further back"): two more parasol tables stand there
 local TERRACE_BACK = 17.5
 local KETTLES = { { 22.4, -1 }, { 20.8, 3.4 } }
+-- (the glasshouse's, on its left side between the front and the tower: the sheet's left view)
+local KETTLES_GLASS = { { 22.6, 3.5 }, { 21.2, 9 } }
 -- the town's body (era 3): the left room's outer wall, the loggia's arcade and the wing's gable, the wing's front
 local TOWN_XL, TOWN_XR, TOWN_WING = 20.3, -24, 13
 -- THE SHELL AN ERA'S BLENDER BODY STANDS FOR (see `raise`): these parts become ghosts under it. Nothing a level
@@ -74,6 +76,7 @@ type Look = {
 	cz: number,
 	wallH: number, -- the eaves
 	rise: number, -- the roof over them
+	crest: number?, -- (the glasshouse: its clerestory's roof over the vault's crown)
 	over: number, -- its overhang
 	thick: number, -- how deep a roof slab is
 	stack: number, -- how far the grown chimney stands over the ridge (the sheets: 3 to 4, a broad stack, not a pipe)
@@ -246,26 +249,30 @@ local LOOKS: { Look } = {
 		},
 	},
 	{
-		back = 12.3,
+		-- (the glasshouse's body, kitchen4, is measured on its four-side sheet: a brick hall 36 deep under a glass vault
+		-- from 13.4 and a clerestory to 26.7, the great arch springing at 8 and rising 4.2, the tower 16 back)
+		back = 31,
 		cx = 16.5,
-		cz = 6.2,
-		wallH = 9.6,
-		rise = 9.4,
+		cz = 16,
+		wallH = 13.4,
+		rise = 6.8,
+		crest = 6.5,
 		over = 0.8,
 		thick = 0.2,
-		stack = 4,
-		spring = 5,
-		archR = 3.4,
-		emblemY = 4.4,
+		stack = 2.6,
+		spring = 8,
+		archR = 4.2,
+		emblemY = 3.7,
 		winY = 0,
 		wall = C(120, 232, 204), -- (the sheet's glass is mint)
 		lower = C(198, 112, 74),
 		stone = C(74, 80, 92),
+		shutters = C(150, 98, 56), -- (the back's plank door)
 		beam = C(72, 74, 78), -- (its iron a neutral grey, lighter than black)
 		board = C(58, 60, 64),
 		roof = C(66, 108, 186), -- (the owner, 2026-11-17: one roof an era for every landmark, the Granary's)
 		frame = C(214, 208, 196),
-		glass = C(255, 226, 150),
+		glass = C(232, 180, 76), -- (the clerestory's twenty lamp panes: a paler tone glared white under Neon in Play)
 		chimney = C(124, 122, 120),
 		cap = C(84, 86, 92),
 		oven = C(190, 100, 70),
@@ -279,9 +286,10 @@ local LOOKS: { Look } = {
 			stone = M.Slate,
 			beam = M.Metal,
 			board = M.Metal,
-			roof = M.RoofShingles,
+			roof = M.SmoothPlastic, -- (and its slates)
+			shutters = M.WoodPlanks,
 			frame = M.Limestone,
-			chimney = M.Brick,
+			chimney = M.Cobblestone, -- (the tower's grey stones)
 			cap = M.Slate,
 			oven = M.Brick,
 			gold = M.Metal,
@@ -360,6 +368,7 @@ function Kitchen.footprint(level: number): (number, number, number, number)
 		then 28
 		elseif era == 2 then 32
 		elseif era == 3 then 32.2
+		elseif era == 4 then 33 -- (the glasshouse's body, 36 deep, its back wall at 31)
 		elseif f >= 12 then TERRACE_BACK + 0.7
 		else 13.6
 	return Architecture.grownBox("Kitchen", SPLIT_Z, PIVOT_X, PIVOT_Z, x0, x1, -7, z1)
@@ -409,7 +418,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	local vault = era == 4
 	local half = if era == 5 then AISLE else HW -- half the main roof's span
 	local pitch = rise / half
-	local ridge = wallH + rise
+	local ridge = wallH + rise + (L.crest or 0)
 	local zf = Z0 + T / 2 -- the middle of the front wall
 	local turn = CFrame.Angles(0, math.pi / 2, 0) -- (a roof whose ridge runs front to back)
 	local bigGold = if era >= 4 then M.Metal else nil
@@ -687,6 +696,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	local hamlet = era == 1 and bodied
 	local cottage = era == 2 and bodied
 	local town = era == 3 and bodied
+	-- (the glasshouse's body, kitchen4: the vault, the clerestory under its slates, the tower and the frame are all its)
+	local hall = era == 4 and bodied
 	shell(true)
 
 	-- THE FRONT ------------------------------------------------------------------------------------------------
@@ -957,10 +968,12 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		if era <= 2 then
 			b.timber(b.face(0, (FLOOR + wallH) / 2, Z1 - T, FRONT), HW * 2 - T * 2, wallH - FLOOR, L.beam)
 		end
-		for _, x in { -6, 6 } do
+		local backXs: { number } = if hall then { -9.1, 9.1 } else { -6, 6 }
+		for _, x in backXs do
 			if own then
-				-- (sized for the back wall: at 1, ours stood lost on its 28 by 19 of brick)
-				ownBoth(x, 6, Z1, BACK, if era == 4 then 1.5 else 1.2)
+				-- (sized for the back wall: at 1, ours stood lost on its 28 by 19 of brick; the glasshouse's two stand in
+				-- its bays either side of the plank door, 1.7 over the sheet's brick)
+				ownBoth(x, if hall then 6.4 else 6, Z1, BACK, if hall then 1.7 elseif era == 4 then 1.5 else 1.2)
 			else
 				b.window(
 					b.face(x, 5.6, Z1, BACK),
@@ -992,6 +1005,14 @@ local function raise(m: Instance, frame: CFrame, level: number)
 				b.box("SidePost", 0.7, wallH - FLOOR, 0.7, b.at(s * (HW - 0.4), (FLOOR + wallH) / 2, z), L.beam)
 			end
 			b.box("WallPlate", 0.8, 0.6, LEN, b.at(s * (HW - 0.4), wallH - 0.3, ZC), L.beam)
+		elseif hall then
+			-- the body's brick walls stop a player (ghosts); the sheet's arched windows: one in the left wall's back bay,
+			-- two in the right wall's, on both faces
+			slab("SideWall", s * (HW - T), s * HW, FLOOR, wallH, Z0 + T, Z1 - T, L.lower)
+			local sideZs: { number } = if s > 0 then { 26.35 } else { 17.45, 26.35 }
+			for _, z in sideZs do
+				ownBoth(s * HW, 6.4, z, out, 1.7)
+			end
 		elseif vault then
 			-- a brick foot under glass in a steel frame
 			slab("SideWall", s * (HW - T), s * HW, FLOOR, 4.4, Z0 + T, Z1 - T, L.lower)
@@ -1169,7 +1190,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 				b.trim("Corbel", 0.6, 0.7, 0.9, b.at(x, wallH - 1.15, Z0 - 0.2), L.beam)
 			end
 		end
-	elseif vault then
+	elseif vault and not hall then -- (the glasshouse's vault, its ends, clerestory and slates are the body's)
 		-- a glass vault: six flat panes a side between steel ribs, purlins where the panes meet
 		local function vaultAt(k: number, grow: number): (number, number) -- its point `k` (0 the eave, 6 the crown)
 			local t = math.rad(k * 15)
@@ -1304,6 +1325,9 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	elseif town then
 		-- (the town's tower, its foot 6.7 by 9.4 out of the left room's wall, up to its pot)
 		b.box("ChimneyFoot", 6.7, 13.4, 9.4, b.at(TOWN_XL + 3.35, 6.7, 7.4), L.chimney)
+	elseif hall then
+		-- (the glasshouse's tower, its foot 6.8 by 7.6 out of the left wall under the body's tapering shaft)
+		b.box("ChimneyFoot", 6.8, 13.4, 7.6, b.at(17, 6.7, CZ), L.chimney)
 	else
 		tier("ChimneyFoot", 5.3, 0, 5, L.chimney)
 		tier("ChimneyShoulder", 4.8, 5, 5.6, L.cap)
@@ -1321,7 +1345,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		tier("ChimneyBand", 3.65, midTop + 4, midTop + 4.4, L.frame)
 	end
 	if tall then
-		if not cottage and not town then -- (the cottage's and the town's pots are their bodies': the flue stands on the rim)
+		if not cottage and not town and not hall then -- (the cottage's, the town's and the glasshouse's pots are their bodies': the flue stands on the rim)
 			tier("ChimneyCap", 4.3, top, top + 0.7, L.cap)
 		end
 		local flue = b.cyl("Flue", 0.85, 0.9, b.at(CX, top + 1.15, CZ), DARK, nil, false)
@@ -1400,7 +1424,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		-- (the owner's Meshy ovens: the red brick one, then the stone one from the town era on)
 		-- (the cottage's against its chimney's front face, at the sheet's size)
 		-- (the town's against its tower's front face)
-		local ox, oz = CX, if cottage then 0.3 elseif town then 0.45 else 2
+		-- (the glasshouse's against its tower's front face, beside the wall)
+		local ox, oz = CX, if cottage then 0.3 elseif town then 0.45 elseif hall then 10 else 2
 		local brick = era == 2
 		local size = if cottage then 1.5 elseif brick then 1 else 0.85
 		if not painted(if brick then "Oven_Brick" else "Oven_Stone", b.at(ox, 0, oz), size) then
@@ -1419,7 +1444,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		-- 20 two kettles of glowing goo beside the chimney, their stills on its flue: a riser out of each dome's top
 		-- (a brass collar where the finial was) into ONE main that runs level over the second and into the chimney's face
 		-- (the owner, 2026-11-19: a pipe joins two things; it was two pipes side by side)
-		for _, k in KETTLES do
+		local kettles: { { number } } = if era == 4 and bodied then KETTLES_GLASS else KETTLES
+		for _, k in kettles do
 			local kx, kz = k[1], k[2]
 			b.cyl("KettleBase", 2, 1.4, b.at(kx, 0.7, kz), if era == 5 then L.stone else L.lower)
 			b.silo(kx, 1.4, kz, 1.5, 3.2, L.wall, L.gold, "none", IRON, L.goo)
@@ -1431,8 +1457,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			end
 			b.cyl("PipeCollar", 0.5, 0.3, b.at(kx, 6.95, kz), L.gold, bigGold, false)
 		end
-		local ax, az = KETTLES[1][1], KETTLES[1][2]
-		local bx, bz = KETTLES[2][1], KETTLES[2][2]
+		local ax, az = kettles[1][1], kettles[1][2]
+		local bx, bz = kettles[2][1], kettles[2][2]
 		local y = 11.5 -- (the sheet's run 10.6 to 13.2 high, measured on its grid; under the turret's corbel)
 		local face = CX + (if era == 5 then 2.35 else 2.1) -- (the chimney's middle shaft: round in the capital)
 		pipe({
@@ -1659,7 +1685,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			painted("Window_Green", b.face(-23.3, y, 18, RIGHT), 1.4)
 		end
 		b.box("WingWall", 9, 21.5, 15, b.at(-18.8, 10.75, 17.9), L.wall).Transparency = 1
-	elseif f >= 7 and not town then -- (the town's wing is its body's)
+	elseif f >= 7 and not town and not hall then -- (the town's wing is its body's; the glasshouse has none)
 		-- 7 a small gabled wing at the right back, its gable and its lit window to the front
 		local wh, wr = 7, 4.2
 		local wx = (WING_X - HW) / 2
@@ -1700,7 +1726,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		for _, s in { -1, 1 } do
 			-- (the town's from its front truss's tie: 16.4 high, as the cottage's)
 			local x, z = s * 7.8, if cottage then 6 else 4.4
-			local y = if cottage or town then 11.5 else 8.2
+			local y = if cottage or town or hall then 11.5 else 8.2
 			local hook = if cottage or town then 16.4 else roofY(x) - L.thick - 0.2
 			b.rod("LanternChain", 0.06, Vector3.new(x, y, z), Vector3.new(x, hook, z), IRON)
 			lantern(b.at(x, y, z), true)
@@ -1741,8 +1767,9 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			-- level into the chimney's face (the vault's between two ribs and two purlins; the capital's through the flat
 			-- aisle roof, clear of the nave's eaves). It replaced copper arcs over the vault and a pipe down to the badge
 			-- that joined nothing (the owner, 2026-11-19: a pipe joins two things).
-			local xr = if vault then 9 else 12.5
-			local yr = if vault then 18.4 else wallH + 1.6 -- (the vault's between the chimney's two lower bands)
+			-- (the glasshouse's rises through the glass at 9.5 and runs over it into the tower's face)
+			local xr = if hall then 9.5 elseif vault then 9 else 12.5
+			local yr = if hall then 19.4 elseif vault then 18.4 else wallH + 1.6 -- (the vault's between the chimney's two lower bands)
 			pipe({
 				Vector3.new(-5.2, y + 3.5, z),
 				Vector3.new(xr, y + 3.5, z),
@@ -1750,12 +1777,20 @@ local function raise(m: Instance, frame: CFrame, level: number)
 				Vector3.new(xr, yr, CZ),
 				Vector3.new(CX - (if vault then 1.75 else 2.35), yr, CZ),
 			}, 0.45, L.accent)
-			b.cyl("FlueBoot", 0.75, 0.5, b.at(xr, if vault then 17.25 else wallH + 0.35, CZ), L.gold, bigGold, false)
+			b.cyl(
+				"FlueBoot",
+				0.75,
+				0.5,
+				b.at(xr, if hall then 18.6 elseif vault then 17.25 else wallH + 0.35, CZ),
+				L.gold,
+				bigGold,
+				false
+			)
 		else
 			b.rod("HoodDuct", 0.45, Vector3.new(-5.2, y + 3.5, z), Vector3.new(HW - 0.3, y + 3.5, z), L.accent)
 		end
 		-- a pot rack on chains from the roof, over the back of the right side (the owner's Meshy piece)
-		local rx, rz, ry = -9.1, 8.2, 8.4
+		local rx, rz, ry = -9.1, 8.2, if hall then 11.8 else 8.4
 		for _, s in { -1.9, 1.9 } do
 			local hook = Vector3.new(rx + s, roofY(rx + s) - L.thick - 0.1, rz)
 			b.rod("RackChain", 0.07, Vector3.new(rx + s, ry - 0.2, rz), hook, IRON)
@@ -1801,7 +1836,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		for _, s in { -1, 1 } do
 			framed("Window_Square", s * 10, 24.75, 3.4, Vector3.new(s, 0, 0), 0.85, 0.75)
 		end
-	elseif f >= 9 then
+	elseif f >= 9 and not hall then -- (the glasshouse's clerestory is its body's, from the first level)
 		-- 9 a dormer on each slope (towards the front, clear of the capital's dome)
 		local uF = half * (if vault then 0.85 else 0.6)
 		local h, w, z = 2.6, 3.4, -2.6
@@ -1831,6 +1866,9 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		elseif cottage then Vector3.new(0, ridge + 1.05, Z0 - 2) -- (on the body's ridge rolls, near the verge)
 		elseif town then Vector3.new(0, ridge + 1.05, Z0 - 0.9)
 		elseif era <= 3 then Vector3.new(0, ridge + 0.3, Z0 - L.over + 0.7)
+		elseif
+			hall
+		then Vector3.new(0, ridge + 0.5, Z0 + 2.2) -- (on the clerestory roof's ridge rolls, at its front end)
 		elseif vault then Vector3.new(0, ridge + 0.2, Z0 + 0.3)
 		else Vector3.new(0, ridge + 0.3, Z0 - 0.1)
 	if f >= 25 then

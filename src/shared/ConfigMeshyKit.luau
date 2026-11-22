@@ -1093,28 +1093,37 @@ return {
 		KitchenTurret3_Gold = {
 			{ mesh = 112640124475150, tex = "", size = { 8.136, 16.47, 8.136 }, at = { 27, 27.565, 3.3 } },
 		},
-		KitchenBody4_Stone = { { mesh = 92118390732206, tex = "", size = { 29, 1, 17.7 }, at = { 0, 0.5, 3.65 } } },
-		KitchenBody4_Lower = { { mesh = 125474451103185, tex = "", size = { 28.6, 9.6, 17.3 }, at = { 0, 4.8, 3.65 } } },
+		-- (kitchen4's rebuild, 2026-11-23: every slot is new, uploaded by the owner)
+		KitchenBody4_Stone = {
+			{ mesh = 101757044120709, tex = "", size = { 27.4, 0.24, 35.4 }, at = { 0, 0.12, 12.7 } },
+		},
+		KitchenBody4_Wall = {
+			{ mesh = 139164483292992, tex = "", size = { 28.6, 13.3, 34.5 }, at = { 0, 20.05, 13.15 } },
+		},
+		KitchenBody4_Lower = { { mesh = 84788976372726, tex = "", size = { 28.8, 13.4, 36.2 }, at = { 0, 6.7, 13 } } },
 		KitchenBody4_Beam = {
-			{ mesh = 115991512251575, tex = "", size = { 29.7, 15.292, 19.196 }, at = { 0, 12.026, 3.602 } },
+			{ mesh = 90732764944812, tex = "", size = { 30.052, 27.1, 37.452 }, at = { 0, 13.55, 13 } },
 		},
-		KitchenBody4_Board = {
-			{ mesh = 108732556187827, tex = "", size = { 2.56, 4.6, 0.16 }, at = { 0, 2.7, 12.36 } },
-		},
+		KitchenBody4_Board = { { mesh = 91636761466613, tex = "", size = { 3.9, 3.8, 0.12 }, at = { 0, 3.4, 30.84 } } },
 		KitchenBody4_Roof = {
-			{ mesh = 110578137527894, tex = "", size = { 29.2, 9.57, 18.9 }, at = { 0, 14.385, 3.65 } },
+			{ mesh = 127954031329561, tex = "", size = { 9.839, 4.207, 33.275 }, at = { 0, 25.215, 13 } },
 		},
 		KitchenBody4_Frame = {
-			{ mesh = 114349072799915, tex = "", size = { 21.6, 4.96, 17.83 }, at = { 0, 2.88, 3.695 } },
+			{ mesh = 133331009369165, tex = "", size = { 29.2, 10.145, 36.717 }, at = { 0, 5.073, 13.058 } },
 		},
-		KitchenBody4_Chimney = {
-			{ mesh = 98313997422383, tex = "", size = { 5.4, 23, 5.4 }, at = { 16.5, 11.5, 6.2 } },
+		KitchenBody4_Glass = { { mesh = 109911593058643, tex = "", size = { 8.6, 2.9, 32 }, at = { 0, 21.35, 13 } } },
+		KitchenBody4_Shutters = {
+			{ mesh = 80075386532766, tex = "", size = { 4.2, 8.56, 0.36 }, at = { 0, 4.52, 30.68 } },
 		},
+		KitchenBody4_Chimney = { { mesh = 73135700522509, tex = "", size = { 7, 30, 7.8 }, at = { 17, 15, 16 } } },
 		KitchenBody4_Cap = {
-			{ mesh = 137303451425995, tex = "", size = { 4.9, 18.7, 4.9 }, at = { 16.5, 14.35, 6.2 } },
+			{ mesh = 99047252479352, tex = "", size = { 20.18, 26.057, 19.019 }, at = { 10.61, 16.172, 21.51 } },
 		},
 		KitchenBody4_Gold = {
-			{ mesh = 131043452890171, tex = "", size = { 19.893, 14.28, 14.15 }, at = { 8.803, 15.34, 1.375 } },
+			{ mesh = 80664886424117, tex = "", size = { 5.25, 0.6, 6.1 }, at = { 16.625, 28.1, 16 } },
+		},
+		KitchenBody4_Iron = {
+			{ mesh = 77675352328717, tex = "", size = { 30.388, 25.283, 37.788 }, at = { 0, 14.232, 13 } },
 		},
 		KitchenBody5_Stone = {
 			{ mesh = 79338205898858, tex = "", size = { 29.52, 12.22, 17.7 }, at = { 0, 6.11, 3.65 } },

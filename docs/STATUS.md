@@ -95,6 +95,10 @@
     `SLATE` mould next to `TILE` for every era-4 slate roof (the hall, the porch, the back hood), roof SmoothPlastic,
     gable rafters flush, ranks, dark iron rivets in a `Band` slot (audit ok on 15 faces). `GranaryBody4` uploaded, seen
     at level 40 (front, both slopes, back), `review/granary-era4-std-*.jpg`. Not seen: a phone.
+  - The Kitchen's era 4 built as a building from its four-side sheet (`kitchen-remodel.md`, "Era 4"): `kitchen4()`, a
+    red brick hall in a steel frame by rank, one great arch ringed in steel, a glass barrel vault, a lamp-lit clerestory
+    under `SLATE`, the stone chimney tower outside the left wall; wing and dormers gone under it. `KitchenBody4`
+    uploaded, 14 windows open, seen at level 40 (`review/kitchen-era4-l40-*.jpg`). Not seen: a phone.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 

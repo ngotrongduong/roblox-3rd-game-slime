@@ -3331,7 +3331,7 @@ K_PAINT = {
 		Iron=rgb(60, 60, 66)),
 	4: dict(Stone=rgb(74, 80, 92), Wall=rgb(120, 232, 204), Lower=rgb(198, 112, 74), Beam=rgb(72, 74, 78),
 		Board=rgb(58, 60, 64), Roof=rgb(66, 108, 186), Frame=rgb(214, 208, 196), Glass=rgb(255, 226, 150),
-		Shutters=rgb(214, 208, 196), Chimney=rgb(124, 122, 120), Cap=rgb(84, 86, 92), Gold=rgb(224, 170, 70),
+		Shutters=rgb(150, 98, 56), Chimney=rgb(124, 122, 120), Cap=rgb(84, 86, 92), Gold=rgb(224, 170, 70),
 		Iron=rgb(60, 60, 66)),
 	5: dict(Stone=rgb(214, 208, 196), Wall=rgb(250, 249, 245), Lower=rgb(250, 249, 245), Beam=rgb(228, 222, 210),
 		Board=rgb(236, 192, 76), Roof=rgb(44, 84, 170), Frame=rgb(236, 192, 76), Glass=rgb(255, 230, 160),
@@ -5028,6 +5028,267 @@ def kitchen3():
 	return dict(body=rows("KitchenBody3", body), turret=rows("KitchenTurret3", tur))
 
 
+def kitchen4():
+	# era 4, the slime-tech hall (LOOKS[4] of Kitchen.luau), remodelled 2026-11-23 on views/kitchen_views_era4.webp
+	# (about 13.2 px a stud, the front hall 380 px for 28.6 studs; docs/areas/village-v2/kitchen-remodel.md, "Era 4"): a
+	# red brick hall 28.6 wide and 36 deep, its head 13.4, in a steel frame (corner posts, a heavy beam at the head, a rail
+	# at 10.3, an inverted V in each bay); ONE great front arch ringed in steel; a glass barrel vault over it (spring 13.4,
+	# rise 6.8) in steel ribs and purlins, a raised clerestory on the crown (warm lamp panes, arched end glass in
+	# mullions) under a faceted roof of blue slate (crest 26.7); the grey stone tower outside the left wall with its gold
+	# band, the flue and smoke the module's; the back's plank door in a ring of pale stones between two windows. Depth,
+	# head, rise and the clerestory's size are INFERRED from the sheet's scale. Windows, lanterns, kettles, the oven, the
+	# canopy, the gear, the banners and the flag are the module's.
+	hw, z0, z1 = 14.3, -5.0, 31.0
+	zc = (z0 + z1) / 2
+	wall, spring, rise = 13.4, 13.4, 6.8
+	P1 = 0.45
+	FM = P1 / RANK_FACE["post"]
+	FR, FB = FM * RANK_FACE["rail"], FM * RANK_FACE["brace"]
+	A_HALF, A_SPRING, A_RISE, A_RING = 9.5, 8.0, 4.2, 0.9  # the great arch (the module's BAY)
+	D_HALF, D_SPRING, D_RING = 2.1, 6.7, 1.0  # the back door's
+	BEAM, RAIL = (12.8, 14.0), (9.9, 10.7)
+	BM, RM = sum(BEAM) / 2, sum(RAIL) / 2
+	CH_X, CH_Z = 16.5, 16.0  # the tower (the module's CX, CZ)
+	cz0, cz1 = -3.0, 29.0  # the clerestory's ends
+	RH, CS, CR = 4.3, 23.2, 3.5  # its half width, its roof's spring and rise
+	crest = CS + CR
+	ridge = crest
+
+	def mk():
+		return {k: M() for k in K_FIELDS}
+
+	def rivet(t, u, v, n=None, r=0.235):
+		G.stud(t["Iron"], (u, FM - 0.02 if n is None else n, v), (0, 1, 0), r)
+
+	def post(t, u, v0, v1, w=0.9):
+		lbox(t["Beam"], u - w / 2, u + w / 2, v0, v1, -0.1, P1, 0.08)
+
+	def brace(t, a, b, w, cuts):
+		du, dv = b[0] - a[0], b[1] - a[1]
+		member(t["Beam"], (a[0] - du * 0.3, a[1] - dv * 0.3), (b[0] + du * 0.3, b[1] + dv * 0.3), w, -0.09, FB, cuts)
+
+	def arch_gap(half, sp, rs, ring):
+		def gap(v):
+			if v <= sp:
+				return half
+			q = (v - sp) / (rs + ring)
+			return (half + ring) * math.sqrt(max(0.0, 1 - q * q))
+		return gap
+
+	def belts(t, u0, u1, v0, v1, gap=None):
+		# the brick's courses: proud bands, every 1.2 (the wall stays one flat core)
+		k = 0
+		v = v0
+		while v + 0.12 < v1:
+			g = max(gap(v), gap(v + 0.12)) if gap else 0.0
+			for a, b in (((u0, -g), (g, u1)) if g > 0 else ((u0, u1),)):
+				if b - a > 0.4:
+					lbox(t["Lower"], a, b, v, v + 0.12, -0.05, 0.1)
+			v += 1.2
+
+	def plinth(t, u0, u1, gap=None):
+		block_rows(t["Frame"], u0, u1, 0, 1.0, -0.05, 0.3, 1, 3.2, gap, blk=pblock)
+
+	def head(t, u0, u1):
+		# the heavy beam at the head, its ends on the corner posts
+		lbox(t["Beam"], u0, u1, BEAM[0], BEAM[1], -0.1, FM, 0.08)
+
+	def rail(t, u0, u1):
+		lbox(t["Beam"], u0, u1, RAIL[0], RAIL[1], -0.1, FR, 0.08)
+
+	def bays(t, ps):
+		# posts between the corners, the inverted V in each bay, a rivet on each joint (item 24: on the timber that runs)
+		for u in ps[1:-1]:
+			post(t, u, 1.0, BEAM[0])
+			rivet(t, u, BM)
+			rivet(t, u, RM, FR - 0.02)
+		for ua, ub in zip(ps, ps[1:]):
+			uc = (ua + ub) / 2
+			a, b = (ua + 0.45, RAIL[1]), (ub - 0.45, RAIL[1])
+			brace(t, a, (uc, BEAM[0]), 0.7, [cut_v(RAIL[1], 1), cut_v(BEAM[0], -1), cut_u(a[0], 1), cut_u(b[0], -1)])
+			brace(t, b, (uc, BEAM[0]), 0.7, [cut_v(RAIL[1], 1), cut_v(BEAM[0], -1), cut_u(a[0], 1), cut_u(b[0], -1)])
+			rivet(t, uc, BM)
+
+	def vault_end(t):
+		# a vault's end glass in a grid of steel (the sheet: mullions every 3.6, two rails): the rails run in front of
+		# the mullions, a rivet on each crossing
+		pts = [ell(hw, spring, rise, math.pi * k / 24) for k in range(25)]
+		G.prism(t["Wall"], pts, -0.15, 0)
+		for v in (16.2, 18.8):
+			x = hw * math.sqrt(1 - ((v - spring) / rise) ** 2) - 0.2
+			lbox(t["Beam"], -x, x, v - 0.2, v + 0.2, -0.1, FR, 0.0)
+			for u in ((-2, 0, 2) if v < 17 else (-1, 1)):
+				if abs(u * 3.6) < x - 0.3:
+					rivet(t, u * 3.6, v, FR - 0.02)
+		for u in range(-3, 4):
+			top = spring + rise * math.sqrt(max(0.0, 1 - (u * 3.6 / hw) ** 2)) - 0.3
+			lbox(t["Beam"], u * 3.6 - 0.2, u * 3.6 + 0.2, spring + 0.5, top, -0.1, P1)
+
+	body, tur = mk(), mk()
+
+	# THE FRONT: brick piers round the great arch, plinth blocks, the steel ring, the head beam on both corner posts,
+	# the rail over each pier, the glass behind the arch under the vault (a steel fan on it, the module's emblem hub)
+	t = mk()
+	arch_core(t["Lower"], 0, A_HALF, A_SPRING, A_RISE, -hw, hw, 0, wall)
+	gap = arch_gap(A_HALF, A_SPRING, A_RISE, A_RING)
+	belts(t, -hw, hw, 1.0, wall, gap)
+	plinth(t, -hw, hw, lambda v: A_HALF + 0.3)
+	ring_band(t["Beam"], A_HALF, A_SPRING, A_RISE, 0.0, A_RING, -T - 0.05, FM)
+	head(t, -hw - 0.5, hw + 0.5)
+	for s in (-1, 1):
+		post(t, s * hw, 0, BEAM[1], 1.0)
+		rivet(t, s * hw, BM)
+		rail(t, min(s * 9.3, s * (hw + 0.5)), max(s * 9.3, s * (hw + 0.5)))
+		rivet(t, s * hw, RM, FR - 0.02)
+		rivet(t, s * 3.5, BEAM[0] + 0.2)  # (the ring on the beam)
+	Face(0, 0, -z0).put(body, t)
+
+	# the glass behind the arch's head under the vault: its end at z0 + 0.9, a fan of steel on it
+	t = mk()
+	zg = z0 + 0.9
+	vault_end(t)
+	Face(0, 0, -zg).put(body, t)
+
+	# THE SIDES (left +x u = z - zc, right -x u = zc - z): brick, plinth, the steel frame, the tower's foot behind it
+	ps = [-18.0 + 9.0 * k for k in range(5)]
+	for ang, ox in ((-math.pi / 2, hw), (math.pi / 2, -hw)):
+		t = mk()
+		lbox(t["Lower"], -18.0 + T, 18.0 - T, 0, wall, -T, 0)
+		belts(t, -18.0, 18.0, 1.0, wall)
+		plinth(t, -18.0, 18.0)
+		head(t, -18.3, 18.3)
+		rail(t, -18.3, 18.3)
+		bays(t, ps)
+		Face(ang, ox, -zc).put(body, t)
+
+	# THE BACK: brick round the plank door's arch, its ring of pale stones, plinth, posts, beam and rail, the V braces
+	t = mk()
+	arch_core(t["Lower"], 0, D_HALF, D_SPRING, D_HALF, -hw, hw, 0, wall)
+	belts(t, -hw, hw, 1.0, wall, arch_gap(D_HALF, D_SPRING, D_HALF, D_RING))
+	plinth(t, -hw, hw, lambda v: D_HALF + 0.6)
+	voussoirs(t["Frame"], 0, D_HALF, D_SPRING, D_HALF, 0.0, D_RING, -T - 0.05, 0.3, 9, 0.35)
+	head(t, -hw - 0.5, hw + 0.5)
+	rail(t, -hw - 0.5, hw + 0.5)
+	bd = t["Board"]
+	for i in range(6):
+		ua, ub = -D_HALF + i * D_HALF / 3, -D_HALF + (i + 1) * D_HALF / 3
+		u_in = ua if abs(ua) < abs(ub) else ub
+		top_v = D_SPRING + math.sqrt(max(0.0, D_HALF * D_HALF - u_in * u_in))
+		lbox(t["Shutters"], ua, ub, 0.24, top_v, -0.5, -0.2 + (0.06 if i % 2 else 0.0))
+	for v in (1.8, 5.0):
+		lbox(bd, -D_HALF + 0.15, D_HALF - 0.15, v - 0.3, v + 0.3, -0.22, -0.1, 0.03)
+		for u in (-1.2, 1.2):
+			G.stud(t["Iron"], (u, -0.12, v), (0, 1, 0), 0.22)
+	ring(t["Cap"], (-1.0, -0.05, 3.6), 0.4, 0.08)
+	for s in (-1, 1):
+		post(t, s * hw, 0, BEAM[1], 1.0)
+		rivet(t, s * hw, BM)
+		rivet(t, s * hw, RM, FR - 0.02)
+		post(t, s * 4.5, 1.0, BEAM[0])
+		rivet(t, s * 4.5, BM)
+		rivet(t, s * 4.5, RM, FR - 0.02)
+	for ua, ub in ((-hw, -4.5), (-4.5, 4.5), (4.5, hw)):
+		ca, cb = (ua + (0.5 if ua == -hw else 0.45), ub - (0.5 if ub == hw else 0.45))
+		uc = (ua + ub) / 2
+		for end in (ca, cb):
+			brace(t, (end, RAIL[1]), (uc, BEAM[0]), 0.7, [cut_v(RAIL[1], 1), cut_v(BEAM[0], -1), cut_u(ca, 1), cut_u(cb, -1)])
+		rivet(t, uc, BM)
+	Face(math.pi, 0, -z1).put(body, t)
+
+	# THE VAULT: a glass shell on the walls' heads from the front glass to the back wall, steel ribs and purlins; the
+	# back end is brick
+	n = 24
+	for k in range(n):
+		a0, a1 = math.pi * k / n, math.pi * (k + 1) / n
+		lo, hi = (a0, a1) if k < n // 2 else (a1, a0)
+		sec = [ell(hw, spring, rise, lo, -0.12), ell(hw, spring, rise, lo, 0.0), ell(hw, spring, rise, hi, 0.0),
+			ell(hw, spring, rise, hi, -0.12)]
+		G.sweep(body["Wall"], [[(x, -z, y) for x, y in sec] for z in (zg, z1 - T)])
+	for z in (zg + 0.2, 4.1, 13.0, 21.9, z1 - T - 0.2):
+		secs = []
+		for k in range(n + 1):
+			(x0, y0), (x1, y1) = (ell(hw, spring, rise, math.pi * k / n, g) for g in (-0.1, 0.55))
+			secs.append([(x0, -(z - 0.2), y0), (x1, -(z - 0.2), y1), (x1, -(z + 0.2), y1), (x0, -(z + 0.2), y0)])
+		G.sweep(body["Beam"], secs)
+	for k in range(1, 8):
+		x, y = ell(hw, spring, rise, math.pi * k / 8, 0.45)
+		roll(body["Beam"], (x, -zg, y), (x, -(z1 - T), y), 0.12, 6)
+	t = mk()
+	vault_end(t)
+	Face(math.pi, 0, -(z1 - T)).put(body, t)
+
+	# THE CLERESTORY on the crown: warm lamp panes between steel mullions along both sides, the arched end glass with
+	# its mullions and ring, then the roof of slate
+	for ang, ox in ((-math.pi / 2, RH), (math.pi / 2, -RH)):
+		t = mk()
+		ua, ub = (cz0 - zc), (cz1 - zc)
+		lbox(t["Glass"], ua, ub, 19.9, CS - 0.4, -0.3, 0.0)
+		lbox(t["Beam"], ua, ub, 19.5, 20.1, -0.1, FM, 0.05)
+		lbox(t["Beam"], ua, ub, CS - 0.6, CS, -0.1, FM, 0.05)
+		for k in range(int((ub - ua) / 2.0) + 1):
+			u = ua + 0.2 + k * (ub - ua - 0.4) / int((ub - ua) / 2.0)
+			lbox(t["Beam"], u - 0.18, u + 0.18, 20.1, CS - 0.6, -0.1, P1, 0.03)
+			rivet(t, u, 19.8)
+		Face(ang, ox, -zc).put(body, t)
+	for zE, ang in ((cz0, 0.0), (cz1, math.pi)):
+		t = mk()
+		pts = [ell(RH, CS, CR, math.pi * k / 16) for k in range(17)]
+		G.prism(t["Wall"], [(-RH, 19.5), (RH, 19.5)] + pts, -0.2, 0)
+		lbox(t["Beam"], -RH - 0.2, RH + 0.2, 19.5, 20.1, -0.2, FM, 0.05)
+		ring_band(t["Beam"], RH, CS, CR, 0.0, 0.4, -0.2, FR)
+		for u in (-RH, -RH / 2, 0.0, RH / 2, RH):
+			top = CS + CR * math.sqrt(max(0.0, 1 - (u / RH) ** 2))
+			lbox(t["Beam"], u - 0.18, u + 0.18, 20.1, top - 0.1, -0.2, P1, 0.03)
+			rivet(t, u, 19.8)
+			if abs(u) < RH:
+				rivet(t, u, top - 0.05, FR - 0.02)
+		Face(ang, 0, -zE).put(body, t)
+	rf = body["Roof"]
+	zA, zB = cz0 - 0.5, cz1 + 0.5
+	for k in range(4):
+		(px, py), (qx, qy) = (ell(RH + 0.3, CS, CR, math.radians(22.5 * j)) for j in (k, k + 1))
+		for s in (-1, 1):
+			tile_roof(rf, "z", (s * px, py), (s * qx, qy), zA, zB, 0.35, mould=SLATE)
+			for z in (zA + 0.3, zB - 0.3):
+				verge_tiles(rf, (s * px, py, z), (s * qx, qy, z), mould=SLATE)
+	ridge_rolls(rf, (0, crest + 0.2, zA - 0.2), (0, crest + 0.2, zB + 0.2), mould=SLATE)
+
+	# THE TOWER outside the left wall: a foot of grey stone, a shoulder, a narrower shaft, a gold band, two cap courses
+	# and a short pot under the module's flue
+	# (the sheet's tower tapers from 7.5 to 5.5 across, 6.4 to 4.7 out; the shaft is one tapered core in courses)
+	top = ridge + 2.6
+	ya, yb = wall + 0.6, top - 1.5
+
+	def sz(y):
+		k = (y - ya) / (yb - ya)
+		return 20.2 - 1.2 * k, 3.7 - 0.9 * k  # (the outer face's x, the half width in z)
+
+	block_tower(body, mk, "Chimney", hw - 0.7, 20.4, CH_Z - 3.8, CH_Z + 3.8, 0, wall, 2.7, 3.0, "flb")
+	mbox(body["Cap"], hw - 0.7, 20.7, wall, ya, CH_Z - 4.0, CH_Z + 4.0, 0.1)
+	secs = []
+	for y in (ya, yb):
+		x1, h = sz(y)
+		secs.append([(hw - 0.2, -(CH_Z - h), y), (x1, -(CH_Z - h), y), (x1, -(CH_Z + h), y), (hw - 0.2, -(CH_Z + h), y)])
+	G.sweep(body["Chimney"], secs)
+	y = ya + 1.6
+	while y < yb - 0.3:
+		x1, h = sz(y)
+		mbox(body["Chimney"], hw - 0.2, x1 + 0.08, y, y + 0.16, CH_Z - h - 0.08, CH_Z + h + 0.08)
+		y += 2.0
+	x1, h = sz(yb)
+	mbox(body["Gold"], hw - 0.3, x1 + 0.25, yb, yb + 0.6, CH_Z - h - 0.25, CH_Z + h + 0.25, 0.08)
+	mbox(body["Cap"], hw - 0.4, x1 + 0.4, yb + 0.6, top - 0.1, CH_Z - h - 0.4, CH_Z + h + 0.4, 0.1)
+	mbox(body["Chimney"], hw - 0.1, x1 - 0.2, top - 0.1, top + 0.7, CH_Z - 1.8, CH_Z + 1.8, 0.1)
+
+	# the floor where the pad does not reach, and the Stone plinth under the steel's feet
+	mbox(body["Stone"], -hw + T, hw - T, 0, 0.24, z0, z1 - T)
+
+	def rows(name, dd):
+		return [(f"{name}_{k}", dd[k], (0, 0, 0), k, 35) for k in K_FIELDS if dd[k].v]
+
+	return dict(body=rows("KitchenBody4", body))
+
+
 def kitchen_set(era):
 	# every model of one era: {"body": rows, "truss": rows, "gable": rows, "stack": rows} (era 1 is kitchen1's, era 2
 	# kitchen2's; this shared builder's era-1 and era-2 branches go once eras 3-5 have theirs)
@@ -5042,6 +5303,9 @@ def kitchen_set(era):
 	if era == 3:
 		KITCHEN[3] = kitchen3()
 		return KITCHEN[3]
+	if era == 4:
+		KITCHEN[4] = kitchen4()
+		return KITCHEN[4]
 	L = K_LOOK[era]
 	HW, Z0, Z1, BAY, CX, CZ = K_HW, K_Z0, K_Z1, K_BAY, K_CX, K_CZ
 	ZC, LEN = (Z0 + Z1) / 2, Z1 - Z0
