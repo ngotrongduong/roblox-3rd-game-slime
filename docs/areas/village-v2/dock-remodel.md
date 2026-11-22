@@ -184,3 +184,14 @@ only on the piers, the fish inside its gable, every window in the middle of its 
 middle. No Dock errors in the console. The storey's square windows at the back stand at x +-3.7 over the stone's arched
 ones at +-4.6 (each in the middle of its own bay or panel; not lined up). Shots `review/dock-era3-*.jpg`. Not seen: a
 phone.
+
+### The owner's note (2026-11-23): no front piers
+
+"2 cột vuông ở phía trước của nhà cá có thể bỏ đi". The two square piers in front of the arch are gone, with their
+upper stage, cap and the level-26 merlons (point a above and the "front piers" row no longer hold). The front wall's
+courses now run to the corners between quoins (front corners as the back ones, the sides' courses stop short of both),
+its plinth and cornice to +-(hw + 0.25 / 0.35); only `DockBody3` was rebuilt (the gables' ties still end at hw + 0.4, as
+the back's). Module: no `Shoulder` colliders, the lanterns on the wall at x +-6.4 (between the ring and the quoins), and
+level 26's step is now the village's blue banner (`Banner_SlimeBlue`, 1.1 x 1.8) over each lantern, under the cornice.
+Seen in Play at 26 and 30 (`review/dock-era3-l26-front.jpg`, `-l26-close.jpg`, `-l30-front.jpg`); the 21, 30-back and
+30-corner shots are from before the note.

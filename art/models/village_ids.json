@@ -1651,17 +1651,6 @@
 			"TrainingTower3_Stone": 128110646828359
 		}
 	},
-	"DockBody3": {
-		"model": 104528468561960,
-		"texture": 0,
-		"pieces": {
-			"DockBody3_Board": 72544108307979,
-			"DockBody3_Frame": 137444916293187,
-			"DockBody3_Iron": 101454321109575,
-			"DockBody3_Lower": 70670919091985,
-			"DockBody3_Stone": 86688734960612
-		}
-	},
 	"DockLight3": {
 		"model": 87249301626111,
 		"texture": 0,
@@ -1698,6 +1687,17 @@
 			"DockTall3_Frame": 100877594127135,
 			"DockTall3_Lower": 128085346985041,
 			"DockTall3_Stone": 100250067344264
+		}
+	},
+	"DockBody3": {
+		"model": 137581082415263,
+		"texture": 0,
+		"pieces": {
+			"DockBody3_Board": 72544108307979,
+			"DockBody3_Frame": 130612753584099,
+			"DockBody3_Iron": 101454321109575,
+			"DockBody3_Lower": 139736877672652,
+			"DockBody3_Stone": 122748204145643
 		}
 	}
 }

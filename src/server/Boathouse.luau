@@ -1023,27 +1023,22 @@ local function raise(m: Instance, area: CFrame, level: number)
 		frontGable(BX, hw, top, HZ, zb, 2, 0.4, L.wall, -1)
 		fishY, fishZ, fishR, frontZ, lampX = FLOOR + 9.22, HZ - 0.1, 2.2, HZ - 0.35, hw
 	elseif era == 3 and bodied then
-		-- A STONE BOATHOUSE WITH ONE BOAT ARCH between two square piers (remodelled on its four-side sheet:
-		-- docs/areas/village-v2/dock-remodel.md, "Era 3"): masonry on all four sides, timber only in the gables and, from
-		-- f14, in the half-timbered storey under a higher roof. Under the body every solid part below stays inside it, as
-		-- the wall a player walks against
+		-- A STONE BOATHOUSE WITH ONE BOAT ARCH in its front wall (remodelled on its four-side sheet:
+		-- docs/areas/village-v2/dock-remodel.md, "Era 3"; the owner took out the two square piers in front of it,
+		-- 2026-11-23): masonry on all four sides, timber only in the gables and, from f14, in the half-timbered storey
+		-- under a higher roof. Under the body every solid part below stays inside it, as the wall a player walks against
 		local AW, spring, AR = 5, FLOOR + 3.5, 1.7 -- the boat arch: half width, spring, rise (the body's)
-		local px0, px1, pz0, pz1 = 6.3, hw + 0.4, HZ - 1.9, HZ - 0.5 -- the front piers: x, front z, the upper stage's back
-		local capTop = base + 1.15 -- the upper stage's cap
+		local lx = 6.4 -- the middle of the plain wall between the arch's ring and the corner's quoins (from 7.2)
 		walls(FLOOR, base, L.lower)
 		for _, s in { -1, 1 } do
 			slab("FrontPier", BX + s * AW, BX + s * hw, FLOOR, base, HZ, HZ + T, L.lower)
-			slab("Shoulder", BX + s * px0, BX + s * px1, FLOOR, base - 0.1, pz0, HZ, L.lower)
-			slab("Shoulder", BX + s * px0, BX + s * px1, base - 0.1, capTop, pz0, pz1, L.lower)
 			if f >= 11 then
-				-- f11: battlements on the piers' upper stage, which stands in front of the roof's verge: two merlons on its
-				-- front, one on each side (none on the roof)
-				local x = BX + s * (px0 + px1) / 2
-				for _, k in { -1, 1 } do
-					b.trim("Merlon", 0.62, 0.85, 0.55, b.at(x + k * 0.6, capTop + 0.425, pz0 + 0.2), L.lower)
-				end
-				for _, mx in { px0 + 0.2, px1 - 0.2 } do
-					b.trim("Merlon", 0.55, 0.85, 0.62, b.at(BX + s * mx, capTop + 0.425, pz1 - 0.45), L.lower)
+				-- f11: the village's blue banner each side of the arch, under the cornice and over the lantern
+				local h = 1.8
+				local at = b.face(BX + s * lx, base - 0.6 - h / 2, HZ - 0.02, FRONT)
+				-- (1.1 wide, narrower than the kit's, to stay clear of the ring and the quoins)
+				if not painted("Banner_SlimeBlue", at, 1.1 / 3.618, h / 5, h / 5) then
+					b.banner(at * CFrame.new(0, h / 2, 0), 1.1, h, L.cloth, L.gold)
 				end
 			end
 			-- our arched windows in their stone surrounds, each in the middle of its panel: two in each side wall, two
@@ -1067,9 +1062,10 @@ local function raise(m: Instance, area: CFrame, level: number)
 		end
 		-- (a low gable ghost, under the rafters; the front end is the model's)
 		frontGable(BX, hw, top, HZ, zb, 2, 0.4, L.wall, -1)
-		-- (the lanterns hang on the piers' fronts; the fish on the gable's king post, its riveted ring clear of the
-		-- rafters and the tie: at r 1.25 the f13 ring stood 0.2 under the rafters in Play; 1.1 lower down leaves a hand)
-		lampX, frontZ = (px0 + px1) / 2, pz0
+		-- (the lanterns hang on the wall each side of the arch, under the banners; the fish on the gable's king post, its
+		-- riveted ring clear of the rafters and the tie: at r 1.25 the f13 ring stood 0.2 under the rafters in Play; 1.1
+		-- lower down leaves a hand)
+		lampX, frontZ = lx, HZ
 		fishY, fishZ, fishR = top + 2.4, HZ - 0.45, 1.1
 	elseif era == 2 then
 		walls(FLOOR, top, L.wall)

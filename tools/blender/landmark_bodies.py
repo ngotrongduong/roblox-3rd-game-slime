@@ -9165,21 +9165,19 @@ def dock_set(era):
 		# 0.034 stud a pixel in the front, heights over the floor) and built as a building, not as the sheet
 		# (landmark-build item 29), as the Training Hall's era 3: the ground storey is masonry on all four sides (one
 		# plinth course in the plinth tone, block courses as geometry in one stone, a cornice in the dressing at its
-		# top), the boat arch a ring of voussoirs between two square piers, each pier's upper stage standing clear in
-		# front of the roof's verge (its merlons are the module's, level 26, on that stage's cap and nowhere else). Timber
-		# only in the gables (each on its tie on the cornice) and, at levels 29-30, in the half-timbered storey on a sill
-		# on the cornice: no timber lies on or runs down over stone, no merlon stands on the roof. The windows are the
-		# module's (`Window_Arch`, `Window_Square`): the blocks leave their glass clear
+		# top), the boat arch a ring of voussoirs in the front wall, quoins at all four corners (the owner, 2026-11-23,
+		# took out the two square piers that stood in front of it: "2 cột vuông ở phía trước của nhà cá có thể bỏ đi").
+		# Timber only in the gables (each on its tie on the cornice) and, at levels 29-30, in the half-timbered storey on a
+		# sill on the cornice: no timber lies on or runs down over stone. The windows are the module's (`Window_Arch`,
+		# `Window_Square`): the blocks leave their glass clear
 		FM = 0.40  # the main timbers' face; post and brace faces by RANK_FACE
 		FP, FB = FM * RANK_FACE["post"], FM * RANK_FACE["brace"]
-		lwr, dress = body["Lower"], body["Frame"]
+		dress = body["Frame"]
 		PLH = DF + 1.0  # the plinth course's top
 		CB0, CB1 = top - 0.5, top - 0.1  # the cornice (its top under the slab's line, top + 0.1)
 		ROWS, BL = 6, 2.3  # the walls' courses between the plinth and the cornice, a block's length
 		AW, SPR, AR, RG = 5.0, DF + 3.5, 1.7, 0.9  # the boat arch: half width, spring, rise, its ring (outer crown 6.1)
-		PX0, PX1, PZ0, PZ1 = 6.3, hw + 0.4, Z0 - 1.9, Z0 - 0.5  # the front piers: x; front z; the back of the upper stage
-		PT0 = CB1 + (CB1 - PLH) / ROWS  # the upper stage's top (one course over the cornice), its cap 0.3 over it
-		PT1 = PT0 + 0.3
+		PX1 = hw + 0.4  # where the gables' ties end, a hand past the cornice
 		WY, WX, WS = DF + 3.85, 0.95, 1.15  # the hall's windows (the module's Window_Arch): centre, scale across and up
 		SIDE_Z, BACK_U = (Z0 + 2.4, Z0 + 7.2), 4.6  # (each in the middle of its panel)
 		DW, DSP, DR, JW = 1.15, DF + 2.9, 0.5, 0.45  # the back door: half width, spring (a round arch), ring, a jamb
@@ -9203,11 +9201,13 @@ def dock_set(era):
 				return 0.0 if v >= ar + g else (half + g) * math.sqrt(1 - (v / (ar + g)) ** 2) + 0.02
 			return f
 
-		# ---- the front: the wall round the arch in courses between the piers, the ring, the keystone, the cornice
+		# ---- the front: the wall round the arch in courses between the quoins, the ring, the keystone, the cornice
 		t = mk()
 		arch_wall(t["Lower"], AW, hw, SPR, AR, DF, CB1)
-		stone_course(t["Lower"], -PX0, PX0, PLH, CB0, ROWS, BL, gap=ring_gap(AW, SPR, AR, RG, 0.6))
-		stone_course(t["Stone"], -PX0, PX0, DF, PLH, 1, 2.2, gap=lambda va, vb: AW, pp=0.25)
+		bl = lambda r: 1.0 if r % 2 == 0 else 0.6
+		stone_course(t["Lower"], -hw, hw, PLH, CB0, ROWS, BL, gap=ring_gap(AW, SPR, AR, RG, 0.6),
+			ends=lambda r: (-hw + bl(r), hw - bl(r)))
+		stone_course(t["Stone"], -hw - 0.25, hw + 0.25, DF, PLH, 1, 2.2, gap=lambda va, vb: AW, pp=0.25)
 		for s in (-1, 1):
 			for k in range(2):  # (each jamb's two big dressed blocks on the plinth)
 				v0 = PLH + k * (SPR - PLH) / 2
@@ -9218,42 +9218,16 @@ def dock_set(era):
 			ring_band(t["Frame"], AW, SPR, AR, -0.05, RG if big else RG - 0.12, -T - 0.1, 0.3 if big else 0.22,
 				math.pi * i / 13 + 0.012, math.pi * (i + 1) / 13 - 0.012, 3)
 		plate(t["Frame"], [(-0.34, SPR + AR - 0.05), (0.34, SPR + AR - 0.05), (0.5, CB0), (-0.5, CB0)], -T - 0.1, 0.42)
-		lbox(t["Frame"], -PX0, PX0, CB0, CB1, -0.1, 0.35, 0.04)
+		lbox(t["Frame"], -hw - 0.35, hw + 0.35, CB0, CB1, -0.1, 0.35, 0.04)
 		front.put(body, t)
-		# ---- the two front piers: a core, the plinth course, block courses to the cornice the whole depth, then one
-		# course more only in front of the roof's verge (the upper stage) under a cap; a dressed ledge where the verge
-		# passes over the lower stage
-		for s in (-1, 1):
-			xa, xb = sorted((s * PX0, s * PX1))
-			xc, hx = (xa + xb) / 2, (xb - xa) / 2
-			zl, hl = (PZ0 + Z0) / 2, (Z0 - PZ0) / 2
-			mbox(lwr, xa + 0.1, xb - 0.1, DF, CB1, PZ0 + 0.1, Z0)
-			mbox(lwr, xa + 0.1, xb - 0.1, CB1 - 0.1, PT0, PZ0 + 0.1, PZ1 - 0.1)
-			t = mk()
-			stone_course(t["Stone"], -hx - 0.25, hx + 0.25, DF, PLH, 1, 2.2, pp=0.25)
-			stone_course(t["Lower"], -hx - 0.12, hx + 0.12, PLH, PT0, ROWS + 1, 1.6)
-			Face(0, xc, -PZ0).put(body, t)
-			for ang, xf, k in ((-math.pi / 2, xb, 1), (math.pi / 2, xa, -1)):
-				# (u = k * (z - zl): the front end at -k * hl)
-				t = mk()
-				stone_course(t["Stone"], *((-hl - 0.25, hl) if k > 0 else (-hl, hl + 0.25)), DF, PLH, 1, 2.2, pp=0.25)
-				stone_course(t["Lower"], -hl, hl, PLH, CB1, ROWS, 1.6)
-				stone_course(t["Lower"], *((-hl, PZ1 - zl) if k > 0 else (zl - PZ1, hl)), CB1, PT0, 1, 1.6)
-				Face(ang, xf, -zl).put(body, t)
-			t = mk()
-			stone_course(t["Lower"], -hx, hx, CB1, PT0, 1, 1.6)
-			Face(math.pi, xc, -PZ1).put(body, t)
-			mbox(dress, xa - 0.12, xb + 0.12, CB1 - 0.35, CB1, PZ1, Z0, 0.04)
-			mbox(dress, xa - 0.12, xb + 0.12, PT0, PT1, PZ0 - 0.12, PZ1 + 0.12, 0.04)
-		# ---- the sides: plinth, courses round the two windows, quoins at the back corner, the cornice
+		# ---- the sides: plinth, courses round the two windows, quoins at both corners, the cornice
 		for s, F in sides:
 			t = mk()
 			wall(t["Lower"], -e, e, DF, CB1)
 			stone_course(t["Stone"], -e, e, DF, PLH, 1, 2.2, pp=0.25)
 			holes = [glass(s * (z - ZC), WY, WX, WS) for z in SIDE_Z]
 			ql = lambda r: 0.6 if r % 2 == 0 else 1.0
-			stone_course(t["Lower"], -e, e, PLH, CB0, ROWS, BL, holes,
-				ends=lambda r, s=s: (-e, e - ql(r)) if s > 0 else (-e + ql(r), e))
+			stone_course(t["Lower"], -e, e, PLH, CB0, ROWS, BL, holes, ends=lambda r: (-e + ql(r), e - ql(r)))
 			lbox(t["Frame"], -e - 0.35, e + 0.35, CB0, CB1, -0.1, 0.35, 0.04)
 			F.put(body, t)
 		hq = (CB0 - PLH) / ROWS
@@ -9261,7 +9235,9 @@ def dock_set(era):
 			for r in range(ROWS):
 				y = PLH + r * hq
 				lx, lz = (1.0, 0.6) if r % 2 == 0 else (0.6, 1.0)
-				mbox(dress, *sorted((s * (hw - lx), s * (hw + 0.14))), y + 0.03, y + hq - 0.03, Z1 - lz, Z1 + 0.14)
+				xs = sorted((s * (hw - lx), s * (hw + 0.14)))
+				mbox(dress, *xs, y + 0.03, y + hq - 0.03, Z1 - lz, Z1 + 0.14)
+				mbox(dress, *xs, y + 0.03, y + hq - 0.03, Z0 - 0.14, Z0 + lz)
 		# ---- the back: an arched plank door in a ring of voussoirs on two dressed jambs, two windows, quoins, the cornice
 		t = mk()
 		arch_wall(t["Lower"], DW, hw, DSP, DW, DF, CB1)

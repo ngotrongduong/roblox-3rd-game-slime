@@ -88,7 +88,7 @@ for the next one.
 | 23 | | U | The pier's lamps: iron lanterns on stone piers |
 | 24 | | S | The boat: a sailing dinghy, its mast up and a cream sail furled on the boom |
 | 25 | | N | The fish cooler by the jetty |
-| 26 | 11 | N | Battlements on the house's stone shoulders, either side of the roof |
+| 26 | 11 | N | The village's blue banner each side of the boat arch, over its lantern (the owner took out the front piers and their battlements, 2026-11-23) |
 | 27 | 12 | S | The plank landing becomes a stone quay apron with steps down to the water and iron mooring rings |
 | 28 | 13 | U | The fish in a great riveted iron ring |
 | 29 | 14 | N | A half-timbered gable storey on the house under a higher blue slate roof: the house stands a floor taller |

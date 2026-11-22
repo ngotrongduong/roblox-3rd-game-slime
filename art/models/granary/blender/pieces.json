@@ -6771,41 +6771,41 @@
   "objects": {
    "DockBody3_Stone": {
     "size_studs_xyz": [
-     17.7,
+     16.9,
      0.94,
-     12.8
+     10.9
     ],
     "centre_studs_xyz": [
      -2.0,
      0.9,
-     32.85
+     33.8
     ],
-    "triangles": 480,
+    "triangles": 400,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 16.06
+    "signed_volume": 12.946
    },
    "DockBody3_Lower": {
     "size_studs_xyz": [
-     17.44,
-     7.65,
-     12.54
+     16.64,
+     6.7,
+     10.64
     ],
     "centre_studs_xyz": [
      -2.0,
-     4.225,
-     32.85
+     3.75,
+     33.8
     ],
-    "triangles": 4036,
+    "triangles": 2788,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 269.114
+    "signed_volume": 197.29
    },
    "DockBody3_Board": {
     "size_studs_xyz": [
@@ -6828,22 +6828,22 @@
    },
    "DockBody3_Frame": {
     "size_studs_xyz": [
-     17.44,
-     7.92,
-     12.77
+     17.1,
+     6.67,
+     11.17
     ],
     "centre_studs_xyz": [
      -2.0,
-     4.39,
-     32.965
+     3.765,
+     33.765
     ],
-    "triangles": 1228,
+    "triangles": 1196,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 34.688
+    "signed_volume": 40.479
    },
    "DockBody3_Iron": {
     "size_studs_xyz": [
@@ -6865,7 +6865,7 @@
     "signed_volume": 0.097
    }
   },
-  "triangles": 6040
+  "triangles": 4680
  },
  "DockBody4": {
   "objects": {
