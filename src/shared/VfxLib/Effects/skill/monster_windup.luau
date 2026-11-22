@@ -101,6 +101,108 @@ local function light(color, range)
 end
 
 local variants = {
+	-- THE FOUR NEW REGULARS (2026-11-22), one wind-up of about 1.2 s each, the telegraph of their role
+	-- BRISTLEGOOP (meadow splitter)
+	-- bristle_divide: its thorns bristling up out of the ground round it, olive sap globs drawn in as its two lobes
+	-- swell, a thorned ring closing
+	bristle_divide = {
+		pieces = {
+			rising("thorns", "spikes_up", { { 110, 70, 40 }, { 70, 45, 30 } }, {
+				radius = 2.4,
+				orientation = "FacingCameraWorldUp",
+				speed = { 1, 2 },
+				size = { { 0, 0.5 }, { 0.4, 2.2 }, { 1, 1.6 } },
+				rotation = { -12, 12 },
+				stream = { from = 0.05, to = 1.15, rate = { 6, 20 }, ease = "in" },
+			}),
+			pulled("sap", "dot_round", { { 165, 185, 45 }, { 110, 140, 35 } }, {
+				radius = 2.6,
+				size = { { 0, 0.8 }, { 1, 0.2 } },
+				stream = { from = 0.1, to = 1.15, rate = { 6, 18 }, ease = "in" },
+			}),
+			closing("ring", "ring_thorned", { 105, 70, 38 }, 6),
+			swell("lobes", { 170, 195, 50 }, 3.6),
+		},
+	},
+	-- SPOREPOP (grove bomber)
+	-- spore_burst_rush: teal spores leaking out of its sacs and its belly pulsing faster and faster, a bubble ring
+	-- closing on the ground
+	spore_burst_rush = {
+		pieces = {
+			rising("spores", "spore", nil, {
+				role = "keep",
+				at = "body",
+				shape = "Sphere",
+				shapeInOut = "Outward",
+				radius = 1.6,
+				speed = { 1.5, 3 },
+				size = { { 0, 0.5 }, { 0.4, 0.9 }, { 1, 0.3 } },
+				rotation = { 0, 359 },
+				rotSpeed = { -90, 90 },
+				stream = { from = 0.05, to = 1.15, rate = { 4, 22 }, ease = "in" },
+			}),
+			swell("belly", { 90, 225, 205 }, 4.4, {
+				life = { 0.4, 0.4 },
+				size = { { 0, 1.6 }, { 0.4, 4.4 }, { 1, 2.4 } },
+				transparency = { { 0, 0.8 }, { 0.3, 0.4 }, { 1, 1 } },
+				count = false,
+				bursts = { { 0.05, 1 }, { 0.4, 1 }, { 0.65, 1 }, { 0.85, 1 }, { 1, 1 }, { 1.1, 1 } },
+			}),
+			closing("ring", "ring_bubble", { 150, 240, 110 }, 10),
+		},
+	},
+	-- CINDERGOB (lava bomber)
+	-- cinder_rush: its cracks flaring white-hot, embers pouring up, black ash pulled in, a ring of heat closing
+	cinder_rush = {
+		light = light({ 255, 140, 50 }, 8),
+		pieces = {
+			rising("embers", "embers_fly", { { 255, 210, 100 }, { 255, 110, 30 } }, {
+				radius = 2,
+				speed = { 5, 8 },
+				accel = { 0, 6, 0 },
+				life = { 0.5, 0.8 },
+				size = { { 0, 0 }, { 0.2, 0.45 }, { 1, 0 } },
+				transparency = { { 0, 0 }, { 1, 0.3 } },
+				rotation = { -180, 180 },
+				lightEmission = 1,
+				brightness = 3,
+				stream = { from = 0.05, to = 1.15, rate = { 8, 30 }, ease = "in" },
+			}),
+			pulled("ash", "ash_cloud", { 70, 62, 66 }, {
+				radius = 3,
+				size = { { 0, 1.8 }, { 1, 0.6 } },
+				transparency = { { 0, 0.6 }, { 0.3, 0.2 }, { 1, 0.5 } },
+				rotation = { 0, 359 },
+				stream = { from = 0.1, to = 1.15, rate = { 4, 12 }, ease = "in" },
+			}),
+			closing("heat", "ring_fringed", { 255, 120, 30 }, 8, { lightEmission = 0.4 }),
+			swell("core", { 255, 130, 30 }, 3.8),
+		},
+	},
+	-- SLEETGRIP (ice binder)
+	-- ice_slick: sleet and frost crystals drawn into its hooked crest, the crest glowing cold, a cracked ring closing
+	ice_slick = {
+		pieces = {
+			pulled("flakes", "snow_crystals_flip", { 100, 170, 255 }, {
+				at = "head",
+				radius = 3.4,
+				size = { { 0, 1 }, { 1, 0.3 } },
+				flipbook = FLAKES,
+				lightEmission = 0.1,
+				stream = { from = 0.05, to = 1.15, rate = { 8, 24 }, ease = "in" },
+			}),
+			pulled("shards", "ice_shards_flip", { { 95, 170, 245 }, { 55, 125, 230 } }, {
+				at = "head",
+				radius = 3,
+				size = { { 0, 1.3 }, { 1, 0.3 } },
+				flipbook = FOUR,
+				lightEmission = 0.15,
+				stream = { from = 0.1, to = 1.15, rate = { 4, 12 }, ease = "in" },
+			}),
+			closing("frost", "ring_cracked", { 60, 140, 240 }, 8),
+			swell("crest", { 90, 160, 250 }, 3.6, { at = "head", lightEmission = 0.2 }),
+		},
+	},
 	-- ROTBLOOM (meadow mini-boss)
 	-- root_snare: roots and leaves curling up off the ground round it, earth specks pulled in, a green ring closing
 	root_snare = {

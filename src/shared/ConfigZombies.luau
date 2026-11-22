@@ -411,6 +411,7 @@ return {
 					variants = {
 						acid_splash = "acid",
 						root_grasp = "roots",
+						ice_slick = "frost",
 						icicle_bite = "frost",
 						crystal_burst = "frost",
 						frost_breath = "frost",

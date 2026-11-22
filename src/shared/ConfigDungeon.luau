@@ -2467,6 +2467,70 @@ return {
 					},
 				},
 			},
+			-- THE FOUR NEW REGULARS (2026-11-22; no model yet, so in no wave): each its own blow, fall and special in its own
+			-- colours. A special's `reach` is the studs from its centre it covers (the mark under it, and a split's pop):
+			-- a bomber's and a binder's circle is drawn by the server's "burst" and "puddle" events, as wide as they say.
+			-- Sunny Meadow: Bristlegoop splits (the pop where it stands, its copies a step either side)
+			green_bristle = {
+				blow = "hit.green_bristle",
+				fall = "hit.green_bristle",
+				element = "meadow",
+				skills = {
+					bristle_divide = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						at = "caster",
+						variant = "bristle_divide",
+						reach = 3,
+					},
+				},
+			},
+			-- Mushroom Grove: Sporepop rushes its target and bursts (5 studs)
+			dark_sporepop = {
+				blow = "hit.dark_sporepop",
+				fall = "hit.dark_sporepop",
+				element = "grove",
+				skills = {
+					spore_burst_rush = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						at = "target",
+						variant = "spore_burst_rush",
+						reach = 5,
+					},
+				},
+			},
+			-- Ember Lava: Cindergob rushes its target and bursts (4 studs)
+			lava_cinder = {
+				blow = "hit.lava_cinder",
+				fall = "hit.lava_cinder",
+				element = "lava",
+				skills = {
+					cinder_rush = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						at = "target",
+						variant = "cinder_rush",
+						reach = 4,
+					},
+				},
+			},
+			-- Frozen Ice: Sleetgrip shoots and leaves a slowing puddle under its target (Binder.radius, Binder.seconds)
+			ice_sleet = {
+				blow = "hit.ice_sleet",
+				shot = true,
+				fall = "hit.ice_sleet",
+				element = "ice",
+				skills = {
+					ice_slick = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						at = "target",
+						variant = "ice_slick",
+						reach = 4,
+					},
+				},
+			},
 			-- Mushroom: spores, toxic, violet arcane
 			dark_hare = { blow = "hit.dark_hare", fall = "hit.dark_hare", element = "grove" },
 			dark_bat = { blow = "hit.dark_bat", fall = "hit.dark_bat", element = "grove" },

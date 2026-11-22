@@ -112,6 +112,130 @@ local FROST_CLOUD = { { 150, 200, 255 }, { 95, 160, 245 } }
 local LIME = { { 215, 255, 60 }, { 160, 240, 40 } }
 
 local variants = {
+	-- THE FOUR NEW REGULARS (2026-11-22): the rings are 10 studs across on a 5-stud box, the game scales them to the studs
+	-- the special reaches (Config.Dungeon.Fx `reach`)
+	-- bristle_divide: Bristlegoop pops into its two copies: an olive sap splat, sap globs thrown out to both sides, thorns
+	-- flying, a brown ring
+	bristle_divide = {
+		pieces = {
+			pop("sap", "splat_white_flip", { { 150, 170, 45 }, { 90, 120, 32 } }, 9, {
+				flipbook = FOUR,
+				life = { 0.4, 0.4 },
+			}),
+			fling("globs", "dot_round", { { 165, 185, 45 }, { 110, 140, 35 } }, 10, { 6, 11 }, {
+				spread = { 80, 80 },
+				size = { { 0, 1 }, { 1, 0.4 } },
+			}),
+			fling("thorns", "shard_flat", { { 110, 70, 40 }, { 60, 38, 25 } }, 8, { 8, 14 }, {
+				accel = { 0, -18, 0 },
+				size = { { 0, 1.2 }, { 1, 0.4 } },
+			}),
+			wave("ring", "ring_rough", { 125, 90, 45 }, 10),
+		},
+	},
+	-- spore_burst_rush: Sporepop bursts: a violet splat, a cloud of teal spore smoke, glossy bubbles and the owner's spores
+	-- thrown, a lime bubble ring racing out to the edge of the circle
+	spore_burst_rush = {
+		pieces = {
+			pop("splat", "impact_splat", { 190, 100, 240 }, 8, { life = { 0.35, 0.35 } }),
+			fling("cloud", "smoke_blobs_flip", { { 120, 225, 200 }, { 90, 190, 180 } }, 5, { 2, 6 }, {
+				at = "ground",
+				life = { 0.7, 1 },
+				size = { { 0, 3 }, { 1, 7 } },
+				transparency = { { 0, 0.3 }, { 0.2, 0.15 }, { 1, 1 } },
+				accel = { 0, 0, 0 },
+				flipbook = FOUR,
+				lightEmission = 0.2,
+			}),
+			fling("bubbles", "bubble_gloss", { 90, 225, 205 }, 10, { 3, 8 }, {
+				accel = { 0, 3, 0 },
+				life = { 0.5, 0.9 },
+				size = { { 0, 0.2 }, { 0.5, 1 }, { 0.85, 1.2 }, { 1, 0 } },
+				transparency = { { 0, 0 }, { 1, 0 } },
+				lightEmission = 0.3,
+			}),
+			fling("spores", "spore", nil, 10, { 4, 9 }, {
+				role = "keep",
+				spread = { 180, 180 },
+				accel = { 0, -3, 0 },
+				size = { { 0, 0.8 }, { 1, 0.3 } },
+			}),
+			wave("ring", "ring_bubble", { 140, 240, 110 }, 10, { lightEmission = 0.3 }),
+		},
+	},
+	-- cinder_rush: Cindergob bursts: a fire pop, embers thrown up, black ash, a ring of fire to the edge of the circle, a
+	-- scorched crack web left a moment on the ground
+	cinder_rush = {
+		pieces = {
+			pop(
+				"blast",
+				"hit_pop_b_flip",
+				{ 255, 190, 80 },
+				8,
+				{ flipbook = FOUR, life = { 0.35, 0.35 }, lightEmission = 0.5 }
+			),
+			fling("embers", "embers_fly", { { 255, 215, 100 }, { 255, 110, 30 } }, 14, { 8, 15 }, {
+				spread = { 180, 180 },
+				accel = { 0, -6, 0 },
+				size = { { 0, 0.7 }, { 1, 0 } },
+				lightEmission = 1,
+				brightness = 3,
+			}),
+			fling("ash", "ash_cloud", { 70, 62, 66 }, 3, { 2, 5 }, {
+				at = "ground",
+				accel = { 0, 1.5, 0 },
+				life = { 0.7, 1 },
+				size = { { 0, 2 }, { 1, 5 } },
+				transparency = { { 0, 0.4 }, { 0.2, 0.2 }, { 1, 1 } },
+			}),
+			wave("ring", "ring_burst_b_flip", { 255, 120, 40 }, 10, { flipbook = FOUR, lightEmission = 0.6 }),
+			wave("scorch", "crack_web", { 255, 160, 40 }, 8, {
+				life = { 0.9, 0.9 },
+				size = { { 0, 3 }, { 0.2, 8 }, { 1, 8.5 } },
+				transparency = { { 0, 0.05 }, { 0.5, 0.3 }, { 1, 1 } },
+				lightEmission = 0.4,
+			}),
+		},
+	},
+	-- ice_slick: Sleetgrip's sleet pools under its target and stays as long as the slow does (Config.Dungeon.Binder.seconds):
+	-- a deep blue cracked slick across the circle, a faint rim, frost lifting off it all along; shards splash up as it lands
+	ice_slick = {
+		duration = 3.2,
+		pieces = {
+			wave("slick", "ring_cracked", { 50, 120, 235 }, 10, {
+				life = { 3, 3 },
+				size = { { 0, 2 }, { 0.06, 9 }, { 1, 9.4 } },
+				transparency = { { 0, 0.3 }, { 0.08, 0.1 }, { 0.85, 0.25 }, { 1, 1 } },
+				lightEmission = 0,
+			}),
+			wave("rim", "ring_wave", { 90, 160, 250 }, 10, {
+				life = { 3, 3 },
+				size = { { 0, 4 }, { 0.06, 10 }, { 1, 10 } },
+				transparency = { { 0, 0.4 }, { 0.1, 0.5 }, { 0.85, 0.6 }, { 1, 1 } },
+				delay = 0.1,
+			}),
+			fling("flakes", "snow_crystals_flip", { 100, 170, 255 }, 0, { 0.5, 1.5 }, {
+				at = "ground",
+				shape = "Disc",
+				shapeStyle = "Surface",
+				radius = 3.6,
+				count = false,
+				spread = { 20, 20 },
+				accel = { 0, 0.8, 0 },
+				drag = 0.6,
+				life = { 0.9, 1.3 },
+				flipbook = FLAKES,
+				size = { { 0, 0.3 }, { 0.3, 0.9 }, { 1, 0.4 } },
+				stream = { from = 0.2, to = 2.9, rate = { 5, 5 } },
+				lightEmission = 0.1,
+			}),
+			fling("shards", "shard_crystal", { { 100, 175, 255 }, { 55, 125, 235 } }, 8, { 6, 11 }, {
+				size = { { 0, 1.2 }, { 1, 0.4 } },
+				accel = { 0, -14, 0 },
+				lightEmission = 0.1,
+			}),
+		},
+	},
 	-- ROTBLOOM (meadow mini-boss)
 	-- root_snare: roots and vines bursting up under the target and wrapping, clods and leaves thrown, a brown-green ring
 	root_snare = {

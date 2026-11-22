@@ -77,6 +77,67 @@ local function lifting(name, texture, color, radius, over)
 end
 
 local variants = {
+	-- THE FOUR NEW REGULARS (2026-11-22): a circle 10 studs across on a 5-stud box, the game scales it to the studs the
+	-- special reaches (Config.Dungeon.Fx `reach`); each in its creature's colours, never its map's boss mark
+	-- bristle_divide (Bristlegoop's split, under itself): a ring of thorns in soil brown, rough rings closing, thorns lifting
+	bristle_divide = {
+		pieces = {
+			seal("seal", "ring_thorned", { 105, 70, 38 }, 10, { lightEmission = 0.1 }),
+			closing("rings", "ring_rough", { 150, 105, 55 }, 10),
+			lifting("thorns", "spikes_up", { { 110, 70, 40 }, { 70, 45, 30 } }, 2, {
+				orientation = "FacingCameraWorldUp",
+				speed = { 1, 2 },
+				size = { { 0, 0.3 }, { 0.3, 1 }, { 1, 0.4 } },
+			}),
+		},
+	},
+	-- spore_burst_rush (Sporepop's burst, under its target): a lime bubble ring, violet rings closing, spores and glossy
+	-- teal bubbles lifting
+	spore_burst_rush = {
+		pieces = {
+			seal("seal", "ring_bubble", { 120, 235, 110 }, 10, { lightEmission = 0.3 }),
+			closing("rings", "ring_double", { 175, 110, 245 }, 10, { lightEmission = 0.3 }),
+			lifting("spores", "spore", nil, 2.2, { role = "keep", size = { { 0, 0.3 }, { 0.3, 0.9 }, { 1, 0.3 } } }),
+			lifting("bubbles", "bubble_gloss", { 90, 225, 205 }, 2.4, {
+				accel = { 0, 1.5, 0 },
+				transparency = { { 0, 0 }, { 1, 0.1 } },
+				size = { { 0, 0.2 }, { 0.5, 0.8 }, { 1, 0 } },
+			}),
+		},
+	},
+	-- cinder_rush (Cindergob's burst, under its target): a fringed ring of fire, a white-hot crack web inside it, embers
+	-- lifting
+	cinder_rush = {
+		pieces = {
+			seal("ring", "ring_fringed", { 255, 120, 30 }, 10, { lightEmission = 0.5, rotSpeed = { -40, -40 } }),
+			seal(
+				"cracks",
+				"crack_web",
+				{ 255, 205, 70 },
+				6,
+				{ rotSpeed = { 0, 0 }, rotation = { 0, 359 }, lightEmission = 0.6 }
+			),
+			lifting("embers", "embers_fly", { { 255, 210, 100 }, { 255, 110, 30 } }, 2.2, {
+				accel = { 0, 3, 0 },
+				size = { { 0, 0.5 }, { 1, 0 } },
+				lightEmission = 1,
+				brightness = 3,
+				stream = { from = 0.05, to = 1.2, rate = { 6, 22 }, ease = "in" },
+			}),
+		},
+	},
+	-- ice_slick (Sleetgrip's slick, under its target): a deep blue cracked ring, wave rings closing, snow lifting
+	ice_slick = {
+		pieces = {
+			seal("slick", "ring_cracked", { 50, 120, 235 }, 10, { rotSpeed = { 0, 0 }, lightEmission = 0 }),
+			closing("rings", "ring_wave", { 80, 155, 250 }, 10, { lightEmission = 0.1 }),
+			lifting("flakes", "snow_crystals_flip", { 100, 170, 255 }, 2, {
+				accel = { 0, 1, 0 },
+				flipbook = FLAKES,
+				lightEmission = 0.1,
+			}),
+		},
+	},
 	-- the Meadow (Rotbloom, Bramblehorn): a thorned seal of amber and gold, gold spiky rings closing, leaves and pollen
 	-- lifting (green would vanish on the green floor, and brown read as its shadow)
 	meadow = {

@@ -183,6 +183,146 @@ local function whirl(name, path)
 end
 
 local variants = {
+	-- THE FOUR NEW REGULARS (2026-11-22). Their models are being made: each look's `fx` names the bone and the spot when
+	-- its rig is there; until then nothing wears these.
+	-- SUNNY MEADOW
+	-- Bristlegoop: glossy olive sap bubbles swelling and popping on its lobes, a drop of sap falling off its belly
+	bristlegoop = {
+		refHeight = 2.4,
+		pieces = {
+			{
+				name = "bubbles",
+				texture = "bubble_gloss",
+				color = { { 170, 190, 50 }, { 120, 150, 40 } },
+				at = "body",
+				radius = 1.1,
+				shape = "Sphere",
+				shapeStyle = "Surface",
+				shapePartial = 0.6,
+				direction = "Top",
+				speed = { 0, 0.05 },
+				rate = 3,
+				life = { 1, 1.4 },
+				size = { { 0, 0 }, { 0.7, 0.55 }, { 0.88, 0.65 }, { 1, 0 } },
+				transparency = { { 0, 0 }, { 1, 0 } },
+				rotation = { -180, 180 },
+				lightEmission = 0.2,
+				locked = true,
+			},
+			second({
+				name = "drip",
+				texture = "droplet_gloss",
+				color = { { 160, 180, 45 }, { 110, 140, 35 } },
+				at = "waist",
+				box = { 0.7, 0.1, 0.4 },
+				direction = "Bottom",
+				speed = { 0, 0.2 },
+				accel = { 0, -8, 0 },
+				rate = 1,
+				life = { 0.5, 0.7 },
+				size = { { 0, 0 }, { 0.2, 0.4 }, { 1, 0.3 } },
+				transparency = { { 0, 0 }, { 0.8, 0 }, { 1, 1 } },
+				rotation = { 0, 0 },
+				orientation = "FacingCameraWorldUp",
+				locked = false,
+			}),
+		},
+	},
+	-- MUSHROOM GROVE
+	-- Sporepop: the owner's spores leaking out of its three violet sacs, teal wisps curling off its cracks
+	sporepop = {
+		refHeight = 3.5,
+		pieces = {
+			motes("spores", "spore", nil, {
+				role = "keep",
+				radius = 1.9,
+				shapeStyle = "Surface",
+				speed = { 0.3, 0.7 },
+				rate = 4,
+				life = { 1.6, 2.4 },
+				size = { { 0, 0 }, { 0.3, 0.6 }, { 0.7, 0.6 }, { 1, 0 } },
+				lightEmission = 0.3,
+			}),
+			second(fumes("wisps", "smoke_wisp_flip", { { 120, 230, 205 }, { 90, 195, 185 } }, {
+				box = { 0.8, 0, 0.8 },
+				speed = { 0.4, 0.7 },
+				accel = { 0, 0.3, 0 },
+				rate = 2,
+				life = { 1.4, 1.9 },
+				size = { { 0, 0.8 }, { 1, 2 } },
+				transparency = { { 0, 1 }, { 0.15, 0.2 }, { 0.65, 0.4 }, { 1, 1 } },
+				flipbook = FOUR,
+				lightEmission = 0.2,
+			})),
+		},
+	},
+	-- EMBER LAVA
+	-- Cindergob: the cracks of its core glowing and breathing, embers rising off its back crest, thin black ash after them
+	cindergob = {
+		refHeight = 3,
+		light = { color = { 255, 130, 40 }, brightness = 1, range = 7 },
+		pieces = {
+			glow({ 255, 120, 30 }, {
+				rate = 1.5,
+				life = { 0.9, 1.2 },
+				size = { { 0, 2.2 }, { 0.5, 2.7 }, { 1, 2.2 } },
+			}),
+			embers(EMBER, {
+				box = { 0.6, 0.1, 0.8 },
+				lift = 0.9,
+				speed = { 1, 2 },
+				accel = { 0, 1.2, 0 },
+				rate = 3,
+				life = { 0.9, 1.3 },
+				size = { { 0, 0 }, { 0.2, 0.2 }, { 1, 0 } },
+			}),
+			second(fumes("ash", "ash_cloud", { 75, 66, 70 }, {
+				box = { 0.6, 0, 0.8 },
+				lift = 1,
+				speed = { 0.5, 1 },
+				accel = { 0, 0.5, 0 },
+				rate = 1.5,
+				life = { 1.2, 1.7 },
+				size = { { 0, 0.6 }, { 1, 1.8 } },
+				transparency = { { 0, 1 }, { 0.15, 0.3 }, { 0.7, 0.5 }, { 1, 1 } },
+			})),
+		},
+	},
+	-- FROZEN ICE
+	-- Sleetgrip: ice glitter and flakes sifting down off the hook of its crest, a cold glow held on it
+	sleetgrip = {
+		refHeight = 3,
+		pieces = {
+			{
+				name = "sift",
+				texture = "fx_snowflakes",
+				color = { 110, 175, 255 },
+				at = "head",
+				box = { 0.5, 0, 0.3 },
+				direction = "Bottom",
+				speed = { 0.2, 0.6 },
+				spread = { 30, 30 },
+				accel = { 0, -1, 0 },
+				drag = 1,
+				rate = 4,
+				life = { 1.2, 1.7 },
+				size = { { 0, 0 }, { 0.15, 0.3 }, { 0.85, 0.28 }, { 1, 0 } },
+				transparency = { { 0, 0 }, { 0.85, 0.05 }, { 1, 1 } },
+				rotation = { -180, 180 },
+				rotSpeed = { -60, 60 },
+				flipbook = SMALL_FLAKES,
+				lightEmission = 0.5,
+				locked = false,
+			},
+			second(glow({ 90, 165, 255 }, {
+				at = "head",
+				rate = 1.5,
+				life = { 0.9, 1.2 },
+				size = { { 0, 1.4 }, { 0.5, 1.7 }, { 1, 1.4 } },
+				lightEmission = 0.5,
+			})),
+		},
+	},
 	-- EMBER LAVA
 	-- Wickling: a small candle flame flickering on its wick's tip, a warm halo, now and then an ember
 	wickling = {

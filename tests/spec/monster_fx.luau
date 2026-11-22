@@ -234,7 +234,9 @@ return function(T)
 					local fx = D.Fx.Monsters[monster.id]
 					local art = fx and fx.skills and fx.skills[key]
 					T.ok(s.windup ~= nil, `{monster.id}'s {key} has a windup time`)
-					T.ok(art == nil or art.windup == nil, `{monster.id}'s {key} pops, it has no wind-up art`)
+					-- (the new roles are drawn like a boss's burst: a wind-up, a mark; the old specials pop)
+					local burst = s.kind == "split" or s.kind == "bomb" or s.kind == "puddle"
+					T.eq(art ~= nil and art.windup ~= nil, burst, `{monster.id}'s {key} is a burst, not a pop`)
 					T.ok(fx and fx.element ~= nil, `{monster.id} has an element`)
 					if fx and fx.element then
 						T.ok(pop.variants[fx.element] ~= nil, `hit.monster_pop has {fx.element}`)
@@ -243,6 +245,48 @@ return function(T)
 			end
 		end
 	end)
+
+	-- (the four new regulars: each special is drawn as wide as the server says it reaches, in colours of its own)
+	T.test(
+		"the new regulars' specials reach what the server reaches, with a mark, a wind-up and a release of their own",
+		function()
+			local mark = require("../../src/shared/VfxLib/Effects/skill/monster_mark")
+			local windup = require("../../src/shared/VfxLib/Effects/skill/monster_windup")
+			local special = require("../../src/shared/VfxLib/Effects/skill/monster_special")
+			local seen = 0
+			for id, fx in D.Fx.Monsters do
+				for key, art in fx.skills or {} do
+					if not art.reach then
+						continue
+					end
+					seen += 1
+					local s = (Config.Combat.Skills :: any)[key]
+					if s.kind == "bomb" then
+						T.eq(art.reach, s.radius, `{id}.{key} reaches its burst's radius`)
+					elseif s.kind == "puddle" then
+						T.eq(art.reach, D.Binder.radius, `{id}.{key} reaches the puddle's radius`)
+						local life = special.variants[art.variant].duration or 0
+						T.ok(life >= D.Binder.seconds, `{id}.{key}'s puddle lasts the slow's {D.Binder.seconds} s`)
+						local slowed = (Config.Zombies.View.Status.Looks :: any).slowed.variants
+						T.ok(slowed[key] ~= nil, `{key}'s slow wears its own look`)
+					else
+						T.eq(s.kind, "split", `{id}.{key} is a split`)
+						T.ok(art.reach >= D.Split.apart, `{id}.{key} covers where its copies stand`)
+					end
+					T.ok(mark.variants[art.variant] ~= nil, `{id}.{key} has its own mark`)
+					T.ok(windup.variants[art.variant] ~= nil, `{id}.{key} has its own wind-up`)
+					T.ok(special.variants[art.variant] ~= nil, `{id}.{key} has its own release`)
+					T.ok(art.windup ~= nil and fx.element ~= nil, `{id}.{key} is drawn as a burst`)
+				end
+			end
+			T.eq(seen, 4, "all four new regulars have a special with a reach")
+			-- (a body effect of their own, waiting for their rigs)
+			local signature = require("../../src/shared/VfxLib/Effects/aura/monster_signature")
+			for _, name in { "bristlegoop", "sporepop", "cindergob", "sleetgrip" } do
+				T.ok(signature.variants[name] ~= nil, `aura.monster_signature has {name}`)
+			end
+		end
+	)
 
 	T.test("a monster's special art is for one of its own specials", function()
 		local skillsOf: { [string]: { [string]: boolean } } = {}

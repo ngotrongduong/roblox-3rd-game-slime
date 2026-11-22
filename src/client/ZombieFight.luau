@@ -1096,20 +1096,22 @@ local function onAim(event: { [string]: any })
 	end
 	if burst and special then
 		-- a boss's burst: the ground marked where it comes down (as wide as its release there)
-		local scale = fxScale(event.from)
+		-- (a new regular's special names its `reach` in studs and its own mark: drawn that wide, in its own colours)
+		local scale = if special.reach then special.reach / 5 else fxScale(event.from)
 		local wide = 5 * scale
+		local markVariant = if special.reach then special.variant else burst
 		if special.at == "target" then
 			local tall = target.body.Size.Y
 			marks[event.from] = vfx("skill.monster_mark", to + Vector3.new(0, tall * 0.5, 0), {
-				variant = burst,
+				variant = markVariant,
 				scale = scale,
 				size = Vector3.new(wide, tall, wide),
 			})
 		else
 			local tall = attacker.body.Size.Y
 			marks[event.from] = vfx("skill.monster_mark", from + Vector3.new(0, tall * 0.5, 0), {
-				variant = burst,
-				scale = scale * DFx.Burst.MarkWide,
+				variant = markVariant,
+				scale = if special.reach then scale else scale * DFx.Burst.MarkWide,
 				size = Vector3.new(wide, tall, wide),
 			})
 		end
@@ -1401,15 +1403,20 @@ local function release(event: { [string]: any }, centre: Vector3?): boolean
 		return false
 	end
 	endCharge(event.from, true)
+	local s = skillOf(event)
+	-- (a bomber's burst and a binder's puddle are drawn where the server says, by onZone)
+	if s and (s.kind == "bomb" or s.kind == "puddle") then
+		return true
+	end
 	local caster, from = find(event.from)
 	local target, to = find(event.to)
 	if not caster or not from then
 		return true
 	end
-	local scale = fxScale(event.from)
+	local scale = if skill.reach then skill.reach / 5 else fxScale(event.from)
 	local opts: { [string]: any } = { scale = scale, variant = skill.variant }
 	-- (a boss's burst flares and marks the ground under its release: skill.monster_impact, DFx.Burst)
-	local burst = burstOf(event)
+	local burst = if skill.reach then nil else burstOf(event)
 	-- (its box is the body it lands on, standing on the floor: its `ground` pieces lie on the floor and its `body` ones
 	-- at that body's middle; a box of the effect's own size, as tall as a boss, put the rings under the floor)
 	local wide = 5 * scale
@@ -1513,6 +1520,9 @@ local function deliver(event: { [string]: any }, style: FightFx.Style, first: bo
 				end)
 				land()
 			end)
+		elseif s and s.kind == "bomb" then
+			-- (the burst's other hits land with the first: the bomber lunges once)
+			task.delay(contactSeconds(style), land)
 		else
 			strike(event, style, land)
 		end
@@ -2082,6 +2092,10 @@ end
 
 -- A fall shows when the blow that caused it lands (after the lunge or the spit), not before.
 local function onFallen(event: { [string]: any })
+	-- (a splitter did not die: its pop and its going were drawn with its "split")
+	if event.split == true then
+		return
+	end
 	-- (as deliver lands a skill's blows)
 	task.delay(blowLanding(event) + V.HitStopSeconds, function()
 		safe("fall", function()
@@ -2192,6 +2206,50 @@ local function onHome(payload: { [string]: any }, event: { [string]: any })
 	)
 end
 
+-- A bomber's burst and a binder's puddle (the "burst" and "puddle" events): drawn where the server says, `radius` studs
+-- wide, as the blow lands, in the monster's own colours (its special's art). A burst with no art (a Volatile elite's)
+-- is left to its hits.
+local function onZone(event: { [string]: any })
+	local special = specialOf(fxOf(event.from), event)
+	local caster = find(event.from)
+	if
+		not special
+		or not caster
+		or not arena
+		or type(event.x) ~= "number"
+		or type(event.z) ~= "number"
+		or type(event.radius) ~= "number"
+	then
+		return
+	end
+	local wide: number, tall = event.radius, caster.body.Size.Y
+	local at = arena.centre + Vector3.new(event.x, tall * 0.5, event.z)
+	task.delay(blowLanding(event), function()
+		safe("zone", function()
+			vfx(special.release, at, {
+				scale = wide / 5,
+				variant = special.variant,
+				size = Vector3.new(wide, tall, wide),
+			})
+		end)
+	end)
+end
+
+-- A splitter divides ("split"): its pop plays where it stands and its body goes; its copies came in with the Dungeon's
+-- "spawn" events, before this batch was drawn, and its "fallen" (split = true) draws nothing.
+local function onSplit(event: { [string]: any })
+	local monster = extras[event.from]
+	if not monster then
+		return
+	end
+	release(event, nil)
+	monster.dead = true
+	dropBar(event.from)
+	if monster.gone then
+		monster.gone()
+	end
+end
+
 local function onEvents(payload: any)
 	if type(payload) ~= "table" or type(payload.team) ~= "number" or type(payload.events) ~= "table" then
 		return
@@ -2252,6 +2310,10 @@ local function onEvents(payload: any)
 				onTaunt(event)
 			elseif kind == "status" then
 				onStatus(event)
+			elseif kind == "split" then
+				onSplit(event)
+			elseif kind == "burst" or kind == "puddle" then
+				onZone(event)
 			elseif kind == "move" then
 				onMove(payload.team, event)
 			elseif kind == "end" then
