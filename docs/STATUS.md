@@ -73,8 +73,16 @@
     with a battered foot and the chimney out through its cone, a gabled wing; every stone surface in blocks, one stone;
     the back door in a voussoir ring; ivy only on the front corners beside the arch. `BreedingBody3`, `BreedingRoof3`,
     `BreedingStorey3` uploaded, seen at 21 and 30 (front, back), walked into, `review/breeding-era3-*.jpg`. Not seen:
-    a phone.
-  - Next: the Training Hall (in progress), then the Dock, remodelled from `views/<house>_views_era3.webp`.
+    a phone. Then the owner's note "căn chỉnh lại vị trí các cửa sổ và emblem cho cân đối": every window on the
+    middle of its panel, one size a storey, the storey front in three equal bays a side, the heart inside the gablet
+    (`breeding-remodel.md`, "The owner's note"), seen at 21 and 30.
+  - The Training Hall's era 3 remodelled on `views/training_views_era3.webp` (`training-remodel.md`, "Era 3" and "In
+    the game"): a masonry storey in blocks on one plinth course with a stone cornice, timber only in the gables (a
+    half-timbered storey on a sill at 29-30), an open stone arch with a voussoir ring, merlons only on the corner
+    towers (26) and the turret (30), the shield in the gable clear of the arch, the round turret engaged on the right
+    wall. Five bodies uploaded, seen at 21 and 30 (front, back, side, corner), walked into,
+    `review/training-era3-*.jpg`. Not seen: a phone.
+  - Next: the Dock, remodelled from `views/dock_views_era3.webp`.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 

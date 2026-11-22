@@ -330,17 +330,6 @@
 			"BreedingBody5_Wall": 127339976695914
 		}
 	},
-	"TrainingBody3": {
-		"model": 107423406699100,
-		"texture": 0,
-		"pieces": {
-			"TrainingBody3_Frame": 76173795716451,
-			"TrainingBody3_Glass": 93589270316258,
-			"TrainingBody3_Lower": 96969834392903,
-			"TrainingBody3_Shutters": 90788353142637,
-			"TrainingBody3_Stone": 97507536286480
-		}
-	},
 	"TrainingBody4": {
 		"model": 89843676993995,
 		"texture": 0,
@@ -365,19 +354,6 @@
 			"TrainingBody5_Wall": 83111030341305
 		}
 	},
-	"TrainingRoof3": {
-		"model": 137084205921167,
-		"texture": 0,
-		"pieces": {
-			"TrainingRoof3_Beam": 103585244163691,
-			"TrainingRoof3_Board": 87000167915391,
-			"TrainingRoof3_Frame": 101143769003167,
-			"TrainingRoof3_Lower": 138406635204090,
-			"TrainingRoof3_Roof": 88378826666298,
-			"TrainingRoof3_Stone": 97586312782333,
-			"TrainingRoof3_Wall": 126252867623244
-		}
-	},
 	"TrainingRoof5": {
 		"model": 112843960630926,
 		"texture": 0,
@@ -385,28 +361,6 @@
 			"TrainingRoof5_Gold": 117817968473605,
 			"TrainingRoof5_Roof": 128353454688045,
 			"TrainingRoof5_Wall": 92410567546789
-		}
-	},
-	"TrainingStorey3": {
-		"model": 139141872610489,
-		"texture": 0,
-		"pieces": {
-			"TrainingStorey3_Beam": 85521614873553,
-			"TrainingStorey3_Board": 132733024710713,
-			"TrainingStorey3_Frame": 96968738013460,
-			"TrainingStorey3_Lower": 99494976129853,
-			"TrainingStorey3_Roof": 81332638468369,
-			"TrainingStorey3_Stone": 97586312782333,
-			"TrainingStorey3_Wall": 98283419208301
-		}
-	},
-	"TrainingTall3": {
-		"model": 105456852336746,
-		"texture": 0,
-		"pieces": {
-			"TrainingTall3_Frame": 110095325855893,
-			"TrainingTall3_Lower": 126843206893301,
-			"TrainingTall3_Stone": 83209612760320
 		}
 	},
 	"TrainingTall4": {
@@ -417,15 +371,6 @@
 			"TrainingTall4_Gold": 128760072309758,
 			"TrainingTall4_Lower": 90072828685909,
 			"TrainingTall4_Stone": 103525950219326
-		}
-	},
-	"TrainingTower3": {
-		"model": 94422427016561,
-		"texture": 0,
-		"pieces": {
-			"TrainingTower3_Frame": 70418966044280,
-			"TrainingTower3_Lower": 122036641288399,
-			"TrainingTower3_Stone": 83209612760320
 		}
 	},
 	"TrainingTower4": {
@@ -1702,6 +1647,55 @@
 			"BreedingStorey3_Iron": 106696418490943,
 			"BreedingStorey3_Roof": 118624946284300,
 			"BreedingStorey3_Wall": 74984127114820
+		}
+	},
+	"TrainingBody3": {
+		"model": 136240749982360,
+		"texture": 0,
+		"pieces": {
+			"TrainingBody3_Board": 100464906508366,
+			"TrainingBody3_Frame": 95909718286360,
+			"TrainingBody3_Iron": 96411518470588,
+			"TrainingBody3_Lower": 123945048150196,
+			"TrainingBody3_Stone": 110306374393720
+		}
+	},
+	"TrainingRoof3": {
+		"model": 113256629346131,
+		"texture": 0,
+		"pieces": {
+			"TrainingRoof3_Beam": 90315710814253,
+			"TrainingRoof3_Iron": 130043020365603,
+			"TrainingRoof3_Roof": 107095873879202,
+			"TrainingRoof3_Wall": 120655327566197
+		}
+	},
+	"TrainingStorey3": {
+		"model": 110227720864725,
+		"texture": 0,
+		"pieces": {
+			"TrainingStorey3_Beam": 110193886468370,
+			"TrainingStorey3_Iron": 137152932414171,
+			"TrainingStorey3_Roof": 80899835421887,
+			"TrainingStorey3_Wall": 118054201013845
+		}
+	},
+	"TrainingTall3": {
+		"model": 92080306436145,
+		"texture": 0,
+		"pieces": {
+			"TrainingTall3_Frame": 93347238380836,
+			"TrainingTall3_Lower": 81000737256081,
+			"TrainingTall3_Stone": 128110646828359
+		}
+	},
+	"TrainingTower3": {
+		"model": 78650166788098,
+		"texture": 0,
+		"pieces": {
+			"TrainingTower3_Frame": 105194631772493,
+			"TrainingTower3_Lower": 80792394563608,
+			"TrainingTower3_Stone": 128110646828359
 		}
 	}
 }

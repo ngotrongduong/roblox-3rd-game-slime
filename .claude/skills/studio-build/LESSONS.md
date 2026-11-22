@@ -462,6 +462,12 @@ was left there (this game has none); read it there if a cave is ever wanted.
   numbers, put each window on the middle of its bay at its panel's half height, one scale a storey, a stud more where
   a bay is wider than its neighbours, and an emblem that fits its triangle with a hand's clearance under the rafters;
   then one straight shot a face at FOV 22 and a close one at FOV 9 to check.
+- The Training Hall's era 3 (2026-11-23). Right way: the same road as the Breeding House's (openings at 28 and 30,
+  `union_openings2.py` once for the roof pair and once more for the tower pair, build, upload, the rows by hand from
+  the MISSING/STALE lines). Tool notes: StudioTest died twice more at about 7 GB with three Studios open (the game
+  in Play alone holds 6.9 GB); it is the machine's memory, not the house. In a walk-in test `MoveToFinished:Wait()`
+  held the MCP call past its timeout: move, then `task.wait(6)`, then read the position. The camera's front is the
+  area model's look vector (`TrainingL1`), not the side the body's door board stands on (that is the back door).
 
 ## References
 

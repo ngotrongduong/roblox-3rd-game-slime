@@ -111,3 +111,69 @@ hall's side, back and gable windows are seen through; the tower's stand on its s
 Seen at levels 11 and 20 (front, side, back, top: the roof whole, no shell through it) and walked in from 26 out to 12
 inside; the walls stop the player at 18.5 across from inside, at 20.6 from outside, the back wall at 23.5 deep. Shots:
 `review/training-era2-l20-front.jpg`, `-l20-side.jpg`, `-l20-back.jpg`, `-l20-top.jpg`, `-l11.jpg`. Not seen: a phone.
+
+## Era 3 (levels 21 to 30), 2026-11-23
+
+Sheet `docs/areas/village-v2/views/training_views_era3.webp` (2x2: front, left / back, right), lined every 10 px with
+`tools/map/sheet_grid.py`. Front: ground y 465, centre x 408, 27.5 px a stud (the corner blocks' outer faces, 87 and 725,
+are the hall's 2 x 11.6); the back's ground is 979 and its centre 468; the sides are drawn at the front's scale (plinth
+28 px). Heights below are over the floor (module y = 0.4 + h). Builder: the `era == 3` branch of `training_set` in
+`tools/blender/landmark_bodies.py`; pieces `TrainingBody3` (the stone storey, levels 21-30), `TrainingRoof3` (the roof
+on it, 21-28), `TrainingStorey3` (a timber storey under the same roof, 29-30), `TrainingTower3` / `TrainingTall3`.
+
+Built as a building, not as the sheet (landmark-build item 29). The sheet's absurd points and what is built instead:
+
+- (a) timber posts run down through the side and back stone to the plinth, rails lie across stone: the ground storey is
+  masonry on all four sides (block courses as geometry over one plinth course, a stone cornice at its top); at levels
+  21-28 the timber is only in the two gables, each standing on its tie on the cornice; at 29-30 (the ladder's "a floor
+  taller") the sheet's timber band becomes a real half-timbered storey on a sill on the cornice: posts on the sill,
+  rails and braces between posts, the plate as its head. Chosen because the ladder already lifts the roof by a storey at
+  29, and the stone-to-the-eaves storey of 21-28 reads as the sheet's mass from every side.
+- (b) merlons stand on and behind the roof slopes and ridge: none there. Crenellations only on the two corner towers
+  (the module's level-26 battlements, on a real parapet over corbels) and on the round turret's parapet (level 30).
+- (c) the shield overlaps the arch's crown: it stays in the gable, centred 2.6 over the tie, clear of the ring.
+- (d) the round turret: block courses from its plinth course up, corbels, a parapet; its windows in their own surrounds
+  on its own front, outer and back faces (the old ones faced the hall wall). It stands against the right side wall (gap
+  0, was 0.6), engaged as the sheet's right view draws it; the sheet's front puts it over the hall's corner, which its
+  other views contradict (as at eras 1 and 2).
+- (e) one plinth course of the same stone all round, the corner towers and the turret too.
+- the sheet's timber posts inside the arch and on its piers: none (the arch stays open stone).
+
+| What | Drawing | Game before | New |
+|------|---------|-------------|-----|
+| plinth | one course of big blocks, 0 to 1.0 | a course at the back only | one course 1.0 high, 0.25 proud, `Stone` (the plinth tone) all round |
+| walls | coursed blocks to 5.4 (sides), timber band to 7.2 | smooth wall, quoins, string course | block courses (`Lower`) 1.0 to 6.9 in 6 rows, cornice (`Frame`) 6.9 to 7.3, back quoins |
+| arch | inner half 5.5, spring 4.3, inner crown 5.9, ring to 7.1 | half 8.1, spring 3.4, rise 3.2 | half 5.4, spring 4.0, rise 1.9, a ring of 13 voussoirs 1.0 deep (outer crown 6.9), keystone; piers of big blocks to the towers |
+| corner towers | x 7.3 to 11.6, 2.4 deep, corbels 5.4-5.9, parapet 6.0-6.9, merlons to 7.7 | shoulders 2 wide, cap at wallH + 0.5 | x 7.3 to 11.6, z HZ - 1.8 to HZ, blocks to 5.4, corbels 5.4-5.9, parapet 5.9-6.85; merlons 6.85-7.7 from 26 (module) |
+| corner tower windows | arched, x 9.0, 2.1 to 4.4 | none | `Window_Arch` 0.8 x 0.95 at x 9.45, y 3.3, front face only (solid mass: dark) |
+| side windows | arched, 1.7 wide, sill 2.0, top 4.3, stone surround | the body's own | `Window_Arch` 0.95 x 1.15 at zc +-3.3, y 3.4, both faces (the right wall's front one is behind the turret) |
+| back | arched plank door 2.4 wide to 4.0, ring to 4.8; windows at +-4.9 | plank door, four body windows | door half 1.15, spring 2.9, ring 0.5; `Window_Arch` 0.95 x 1.15 at x +-5.6, y 3.4 |
+| roof | red tiles, ridge 12.9, eave 7.6, pitch about 0.53 | `gable_roof` slabs | TILE (`tile_roof`, `verge_tiles`, `ridge_rolls`), rise 4.95 / 11 (round 3: 5.6 stood 0.9 over the sheet), eave 0.5 out; the front slope stops at the corner towers' backs; shield radius 1.8 (was 2) to fit under the rafters |
+| gables | tie 7.0-7.3, posts +-3.4, king post, rail, braces, shield | `gable_wall` | tie on the cornice, two rafters flush under the slab, king post, posts at +-3.8, a rail 2.2 up, a brace each side from the tie to the post; rivets at the gable joints only |
+| storey (29-30) | (the timber band of the sides) | plaster storey, `timbers()` | 3.4 high: sill on the cornice, plate, a post every bay, `Window_Square` 0.6 in the window bays, braces in the others |
+| turret | r 2.45, corbels 11.0-11.7, parapet 11.9-13.2, cone to 15.7 | courses, gallery | r 2.7, blocks, corbels H - 1.5 to H - 0.9, parapet to H + 0.45 (H 12.6, tall 16.2), merlons at 30, the module's cone standing on the core inside the parapet (base H + 0.45, 3.0 up, tall 4.2; no neck) |
+| colours | stone 205 185 188, dressing, plinth darker | Cobblestone | the Look's colours; `lower`, `stone`, `frame` Limestone (the blocks are modelled) |
+
+Triangles: TrainingBody3 6,468 (was 5,168), TrainingRoof3 2,060 (916), TrainingStorey3 3,404 (2,528), TrainingTower3
+2,328 (352), TrainingTall3 3,028 (1,512). Eras 1, 2, 4, 5 unchanged.
+
+Rounds (orthographic renders at 30 px a stud over the sheet, silhouette IoU after the best shift of up to 30 px; set L =
+Body3 + Roof3 + Tower3, set H = Body3 + Storey3 + Tall3; self-judged, no fresh judge agent was available):
+1 first draft, body 8,276 and tower 3,272 triangles: chamfers off corbels and quoins, blocks 2.3 long. 2 window holes
+and ring gaps fitted. 3 L mean 0.658: roof 0.9 too high, rise 5.6 to 4.95. 4 cone on the parapet: L front 0.655, left
+0.747, back 0.640, right 0.638, mean 0.670; H mean 0.598 (the extra storey and the tall turret are not drawn). What
+still differs: the turret stands against the right wall (the sheet's front draws it over the corner, its side views
+against the wall); the sheet's back and sides are drawn at other widths, which caps the IoU there.
+
+### In the game (2026-11-23)
+
+Openings read at levels 28 (`TrainingRoof3`, `TrainingTower3`: 16) and 30 (`TrainingStorey3`, `TrainingTall3`: 31),
+35 in the union under `Training3`; the bodies cut through them (Body3 14, Storey3 12; the corner towers and the turret
+are solid masses, their windows dark), no window STILL SHUT. The five bodies uploaded; the config rows follow the
+build (Body3 gained `Board` and `Iron`, lost `Glass` and `Shutters`; Roof3 and Storey3 are `Wall`, `Beam`, `Roof`,
+`Iron`). Seen in Play at level 21 (front, back) and 30 (front, back, the side, the front corner): the arch open stone,
+the shield in the gable clear of the arch and the rafters, merlons only on the towers and the turret, the storey's
+square windows in the middle of their bays. Walked in from 40 out to the hall's middle, then stopped at the turret
+wall's inner face (19.3 from the middle). From straight at the right side the storey's middle window stands half
+behind the turret (the sheet's turret against that wall), hidden from the front corner where players stand. Shots
+`review/training-era3-*.jpg`.

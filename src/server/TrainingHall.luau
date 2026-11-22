@@ -156,7 +156,7 @@ local LOOKS: { Look } = {
 		hw = 11,
 		depth = 13.2,
 		wallH = 7.4,
-		rise = 5.6,
+		rise = 4.95, -- (era 3 remodelled on its four-side sheet: docs/areas/village-v2/training-remodel.md, "Era 3")
 		wall = C(248, 228, 220),
 		lower = C(206, 186, 190), -- (the sheet's pink-grey stone)
 		stone = C(170, 152, 158),
@@ -171,11 +171,12 @@ local LOOKS: { Look } = {
 		fence = C(160, 88, 48),
 		mats = {
 			wall = M.Plaster,
-			lower = M.Cobblestone,
-			stone = M.Cobblestone,
+			-- (the body's blocks are modelled: one plain stone, never a second pattern of cobbles painted over them)
+			lower = M.Limestone,
+			stone = M.Limestone,
 			beam = M.Wood,
 			board = M.Wood,
-			roof = M.ClayRoofTiles,
+			roof = M.SmoothPlastic, -- (the body's tiles are modelled, as every remodelled era's)
 			frame = M.Limestone,
 			gold = M.Foil,
 		},
@@ -386,14 +387,21 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 	-- the board, its glass the kit's (Config.WindowGlass), seen through where the wall behind is opened
 	local function archWin(cf: CFrame, sx: number, sy: number, sz: number)
 		if piece("Window_Arch", cf, sx, sy, sz, L.board) then
-			-- (the frame in the era's blue timber, as the sheet: in the stone frame colour it read as masonry)
-			piece("Window_Arch_Frame", cf, sx, sy, sz, L.beam)
+			-- (the frame in the era's blue timber, as the sheet: in the stone frame colour it read as masonry; at the
+			-- stone era it IS masonry, a dressed surround as the sheet draws it)
+			piece("Window_Arch_Frame", cf, sx, sy, sz, if era == 3 then L.frame else L.beam)
 			piece("Window_Arch_Trim", cf, sx, sy, sz, L.gold)
 		end
 	end
 	local function archBoth(x: number, y: number, z: number, out: Vector3, sx: number, sy: number)
 		archWin(b.face(x, y, z, out), sx, sy, sx)
 		archWin(b.face(x - out.X * T, y, z - out.Z * T, -out), sx, sy, sx)
+	end
+	-- the plain square window in the era's timber (tools/blender/window_framed.py, as the Kitchen's `framed`), in a
+	-- timber storey's bay, on both faces of a wall `T` thick
+	local function squareBoth(x: number, y: number, z: number, out: Vector3, s: number)
+		piece("Window_Square", b.face(x, y, z, out), s, s, s, L.beam)
+		piece("Window_Square", b.face(x - out.X * T, y, z - out.Z * T, -out), s, s, s, L.beam)
 	end
 	local function worn(model: string)
 		for _, slot in slots do
@@ -1298,46 +1306,74 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 			else b.face(0, top + rise * 0.46, HZ - 0.3, FRONT)
 		interior(hw - T, zb - T, FLOOR + 0.2, top - 1.2)
 	elseif era == 3 then
-		-- A STONE HALL with one great arch between two shoulders; 14 a half-timbered storey under a higher roof
-		local ow, spring, R = hw - 2.9, FLOOR + 3.4, 3.2
+		-- A STONE HALL with one great arch between two square corner towers, the round turret against its right
+		-- wall (remodelled on its four-side sheet: docs/areas/village-v2/training-remodel.md, "Era 3"); 14 a
+		-- half-timbered storey under a higher roof. Under the body every solid part below stays inside it, as the
+		-- wall a player walks against
+		local ow, spring, R = 5.4, FLOOR + 4, 1.9 -- the great arch: half width, spring, rise (the body's)
+		local cx0, cx1, cz0 = 7.3, hw + 0.6, HZ - 1.8 -- the corner towers: inner and outer x, front z
+		local cap = FLOOR + 6.85 -- their parapet's cap
 		slab("HallFloor", -hw - 0.3, hw + 0.3, FLOOR, FLOOR + 0.2, HZ - 0.8, zb + 0.2, hallFloor)
 		for _, s in { -1, 1 } do
 			slab("SideWall", s * (hw - T), s * hw, FLOOR, top, HZ, zb, L.lower)
-			slab("FrontWall", s * ow, s * hw, FLOOR, top, HZ, HZ + 0.8, L.lower)
+			slab("FrontWall", s * ow, s * hw, FLOOR, top, HZ, HZ + T, L.lower)
 		end
 		slab("BackWall", -hw, hw, FLOOR, top, zb - T, zb, L.lower)
 		if not bodied then -- (the body's plinth stops at its back door)
 			slab("Plinth", -hw - 0.2, hw + 0.2, FLOOR, FLOOR + 0.7, zb - 0.1, zb + 0.2, L.stone)
 		end
-		archWall("FrontWall", 0, ow, spring, R, top, HZ + 0.4, 0.8, L.lower)
-		-- (proud voussoirs in two stones, a keystone)
-		archRing("ArchStone", 0, ow + 0.45, spring, R + 0.45, HZ + 0.15, 1.3, 0.9, L.frame, nil, L.stone)
-		b.trim("Keystone", 1.1, 1.3, 1.5, b.at(0, spring + R + 0.35, HZ + 0.15), L.frame)
-		b.trim("StringCourse", hw * 2 - 3, 0.4, 0.5, b.at(0, top - 0.2, HZ - 0.1), L.frame)
+		archWall("FrontWall", 0, ow, spring, R, top, HZ + T / 2, T, L.lower)
+		-- (proud voussoirs, a keystone)
+		archRing("ArchStone", 0, ow + 0.5, spring, R + 0.5, HZ - 0.1, 1, 0.8, L.frame)
+		b.trim("Keystone", 1, 1.2, 1.4, b.at(0, spring + R + 0.6, HZ - 0.1), L.frame)
+		b.trim("StringCourse", hw * 2, 0.4, 0.45, b.at(0, top - 0.3, HZ - 0.12), L.frame)
+		-- our arched windows in their stone surrounds: two in each side wall (the turret stands before the right
+		-- wall's first), two at the back either side of the door, one on each corner tower's front (a solid mass:
+		-- lit, not seen through)
+		for _, s in { -1, 1 } do
+			for _, d in { -1, 1 } do
+				if not (s == -1 and d == -1) then
+					archBoth(s * hw, FLOOR + 3.4, zc + d * 3.3, V(s, 0, 0), 0.95, 1.15)
+				end
+			end
+			archBoth(s * 5.6, FLOOR + 3.4, zb, BACK, 0.95, 1.15)
+			archWin(b.face(s * (cx0 + cx1) / 2, FLOOR + 3.3, cz0, FRONT), 0.8, 0.95, 0.8)
+		end
 		local y2 = top
 		if f >= 14 then
 			local st = 3.4
 			y2 = top + st
-			slab("StoreyBeam", -hw - 0.1, hw + 0.1, top, top + 0.4, HZ + 0.1, zb + 0.1, L.beam)
-			slab("UpperWall", -hw, hw, top + 0.4, y2, HZ + 0.2, HZ + 0.7, L.wall)
-			slab("UpperWall", -hw, hw, top + 0.4, y2, zb - 0.5, zb, L.wall)
+			slab("StoreyBeam", -hw - 0.1, hw + 0.1, top, top + 0.35, HZ + 0.1, zb - 0.1, L.beam)
+			slab("UpperWall", -hw, hw, top + 0.4, y2, HZ, HZ + T, L.wall)
+			slab("UpperWall", -hw, hw, top + 0.4, y2, zb - T, zb, L.wall)
 			b.timber(b.face(0, top + 0.4 + (st - 0.4) / 2, HZ + 0.2, FRONT), (hw - 1.5) * 2, st - 0.4, L.beam)
+			-- our square windows in the body's window bays (an arch reads wrong in a square timber frame): two in the
+			-- front and the back, one in each side's middle bay
 			for _, s in { -1, 1 } do
-				slab("UpperWall", s * (hw - 0.5), s * hw, top + 0.4, y2, HZ + 0.7, zb - 0.5, L.wall)
+				slab("UpperWall", s * (hw - T), s * hw, top + 0.4, y2, HZ + T, zb - T, L.wall)
 				b.timber(b.face(s * hw, top + 0.4 + (st - 0.4) / 2, (HZ + zb) / 2, V(s, 0, 0)), depth, st - 0.4, L.beam)
-				b.window(b.face(s * 3.3, top + 2, HZ + 0.2, FRONT), 1.5, 1.7, L.frame, L.glass, { glow = true })
+				squareBoth(s * 5.55, top + 1.65, HZ, FRONT, 0.6)
+				squareBoth(s * 5.55, top + 1.65, zb, BACK, 0.6)
+				squareBoth(s * hw, top + 1.54, zc, V(s, 0, 0), 0.6)
 			end
 		end
-		-- the shoulders: a stone pier at each front corner, taller than the eaves
+		-- the corner towers: stone either side of the arch, a parapet on corbels (the body's); no lamp, the sheet
+		-- has a window there
 		for _, s in { -1, 1 } do
-			local x, ph = s * (hw - 0.5), y2 + 0.5
-			slab("Shoulder", x - 1, x + 1, FLOOR, ph, HZ - 1.5, HZ - 0.3, L.lower)
-			b.trim("ShoulderFoot", 2.4, 0.8, 1.6, b.at(x, FLOOR + 0.4, HZ - 0.9), L.stone)
-			b.trim("ShoulderCap", 2.4, 0.3, 1.6, b.at(x, ph + 0.15, HZ - 0.9), L.frame)
-			lamp(b.face(x, FLOOR + 3.9, HZ - 1.5, FRONT), 0.8, true)
+			local xa, xb = math.min(s * cx0, s * cx1), math.max(s * cx0, s * cx1)
+			local x = s * (cx0 + cx1) / 2
+			slab("Shoulder", xa + 0.1, xb - 0.1, FLOOR, cap - 0.15, cz0 + 0.1, HZ, L.lower)
+			b.trim("ShoulderFoot", xb - xa + 0.5, 1, HZ - cz0 + 0.25, b.at(x, FLOOR + 0.5, (cz0 + HZ) / 2), L.stone)
+			b.trim("ShoulderCap", xb - xa + 0.76, 0.15, HZ - cz0 + 0.38, b.at(x, cap - 0.075, (cz0 + HZ) / 2), L.frame)
 			if f >= 11 then
-				-- 11 battlements on the hall's stone shoulders
-				battlement(x, ph + 0.3, HZ - 0.9, 2, 1.2, L.lower)
+				-- 11 battlements on the corner towers' parapets: three merlons on the front, one on each side, clear
+				-- of the roof's verge
+				for k = -1, 1 do
+					b.trim("Merlon", 0.8, 0.85, 0.5, b.at(x + k * 1.75, cap + 0.425, cz0 - 0.13), L.lower)
+				end
+				for _, mx in { xa - 0.13, xb + 0.13 } do
+					b.trim("Merlon", 0.5, 0.85, 0.8, b.at(mx, cap + 0.425, HZ - 1), L.lower)
+				end
 			end
 		end
 		frontGable(0, hw, y2, HZ + 0.2, zb, rise, 0.5, L.wall)
@@ -1368,7 +1404,8 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 				L.beam
 			)
 		end
-		shieldFace = b.face(0, y2 + rise * 0.46, HZ + 0.1, FRONT)
+		-- (in the gable on its tie, clear of the arch: the tie's top is the cornice's + 0.45, or the storey's plate)
+		shieldFace = b.face(0, (if f >= 14 then y2 else top + 0.35) + 1.95, HZ - 0.35, FRONT)
 		interior(hw - T, zb - T, FLOOR + 0.2, top - 1.4)
 	elseif era == 4 then
 		-- A STEEL AND TEAL GLASS VAULT on steel piers, open to the front under a lunette of steel struts
@@ -1526,7 +1563,7 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 
 	-- THE SHIELD over the open front: 2 it comes with the closed gable, and stays
 	if f >= 2 then
-		local sr = ({ 2.2, 2.4, 2, 2.8, 2 })[era]
+		local sr = ({ 2.2, 2.4, 1.8, 2.8, 2 })[era] -- (era 3's fits its gable between the tie and the rafters)
 		-- the capital's disc is the squad's blue: steel blades do not read on a gold one
 		local disc = ({ PLANK, L.cloth, C(126, 130, 140), C(108, 116, 128), L.cloth })[era]
 		local discMat = ({ M.WoodPlanks, M.SmoothPlastic, M.Metal, M.Metal, M.SmoothPlastic })[era]
@@ -1567,7 +1604,8 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 
 	-- THE TOWER at the hall's right end (-x) ---------------------------------------------------------------------
 	local tr = ({ 2.8, 2.3, 2.7, 2.7, 2.8 })[era] -- half its width
-	local tx = -((if era == 5 then hw + 3.2 else hw) + tr + ({ 1.8, 1.2, 0.6, 0.5, 0.3 })[era])
+	-- (its gap to the hall: era 3's round turret is built against the wall)
+	local tx = -((if era == 5 then hw + 3.2 else hw) + tr + ({ 1.8, 1.2, 0, 0.5, 0.3 })[era])
 	local tz = HZ + 3.3
 	local capTop: number? -- the top of its cap, where the banner's mast stands
 	local function towerWindow(y: number, side: boolean)
@@ -1709,34 +1747,58 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		end
 		bannerTop = yG - 0.5
 	elseif era == 3 then
-		-- a round stone keep under a blue slate cone; 15 a floor taller with a crown of battlements on corbels
+		-- a round stone turret against the hall's right wall under a cone of red tiles (its block courses, corbels and
+		-- parapet are the body's); 15 a floor taller with a crown of battlements and lit windows all the way up
 		local H = FLOOR + (if f >= 15 then 16.2 else 12.6)
 		b.cyl("TowerFoot", tr + 0.3, 1, b.at(tx, FLOOR + 0.5, tz), L.stone)
 		b.cyl("Tower", tr, H - FLOOR - 1, b.at(tx, (FLOOR + 1 + H) / 2, tz), L.lower)
-		for y = FLOOR + 5, H - 2, 4 do
-			b.cyl("TowerCourse", tr + 0.12, 0.35, b.at(tx, y, tz), L.frame, nil, false)
+		if bodied then
+			-- our arched windows in their stone surrounds on the turret's own faces (none toward the hall): the front's
+			-- over the banner, the outer side's and the back's lower down
+			local sets: { { any } } = if f >= 15
+				then { { FRONT, { 4, 13.5 } }, { -SIDE, { 4, 8.6, 13.5 } }, { BACK, { 4, 8.6 } } }
+				else { { FRONT, { 9.8 } }, { -SIDE, { 4, 9.8 } }, { BACK, { 4 } } }
+			for _, set in sets do
+				local out = set[1] :: Vector3
+				for _, y in set[2] :: { number } do
+					archWin(b.face(tx + out.X * tr, FLOOR + y, tz + out.Z * tr, out), 0.7, 0.85, 0.7)
+				end
+			end
+		else
+			for y = FLOOR + 5, H - 2, 4 do
+				b.cyl("TowerCourse", tr + 0.12, 0.35, b.at(tx, y, tz), L.frame, nil, false)
+			end
+			for y = FLOOR + 3.2, H - 1.5, 3.7 do
+				towerWindow(y, true)
+			end
+			towerWindow(H - 2, false)
 		end
-		for y = FLOOR + 3.2, H - 1.5, 3.7 do
-			towerWindow(y, true)
+		-- (the body's cone stands on the turret's top inside its parapet, as the sheet's; the parts' on a neck)
+		local coneY = if bodied then H + 0.45 else H + 1.7
+		if not bodied then
+			b.cyl("TowerNeck", tr - 0.5, 1.7, b.at(tx, H + 0.85, tz), L.lower)
 		end
-		towerWindow(H - 2, false)
-		b.cyl("TowerNeck", tr - 0.5, 1.7, b.at(tx, H + 0.85, tz), L.lower)
 		if f >= 15 then
 			for k = 0, 11 do
 				local out = b.at(tx, H - 1.1, tz) * CFrame.Angles(0, k * math.pi / 6, 0)
 				b.trim("Corbel", 0.5, 0.7, 0.7, out * CFrame.new(0, 0, -(tr + 0.3)), L.frame)
 			end
-			b.cyl("TowerCrown", tr + 0.8, 1.1, b.at(tx, H - 0.2, tz), L.lower)
+			-- (under the body the crown's collider stays inside its parapet)
+			b.cyl("TowerCrown", if bodied then tr else tr + 0.8, 1.1, b.at(tx, H - 0.2, tz), L.lower)
 			for k = 0, 9 do
 				local out = b.at(tx, H + 0.8, tz) * CFrame.Angles(0, k * math.pi / 5, 0)
 				b.trim("TowerMerlon", 0.95, 0.9, 0.6, out * CFrame.new(0, 0, -(tr + 0.48)), L.lower)
 			end
-			coneRoof(b.at(tx, H + 1.7, tz), tr + 0.1, 4.8, L.roof, true)
-			capTop = H + 1.7 + 4.8
+			local up = if bodied then 4.2 else 4.8
+			coneRoof(b.at(tx, coneY, tz), tr + 0.1, up, L.roof, true)
+			capTop = coneY + up
 		else
-			gallery(H - 0.2, true, L.frame, L.beam, nil)
-			coneRoof(b.at(tx, H + 1.7, tz), tr + 0.2, 3.8, L.roof, true)
-			capTop = H + 1.7 + 3.8
+			if not bodied then -- (the body's parapet on corbels stands there)
+				gallery(H - 0.2, true, L.frame, L.beam, nil)
+			end
+			local up = if bodied then 3 else 3.8
+			coneRoof(b.at(tx, coneY, tz), tr + 0.2, up, L.roof, true)
+			capTop = coneY + up
 		end
 		bannerTop = H - 4
 	elseif era == 4 then

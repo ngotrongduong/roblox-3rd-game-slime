@@ -7796,8 +7796,8 @@ def breeding(era, part="body"):
 # the galleries, the caps and the kit's pieces stay the module's)
 T_FIELDS = ("Stone", "Wall", "Lower", "Beam", "Gold", "Board", "Roof", "Frame", "Glass", "Shutters", "Iron")
 TF, T_Z0, T_Z1 = 0.4, 17.4, 30.6  # the module's FLOOR, HZ and zb
-T_LOOK = {1: (10.0, 6.4, 6.0), 2: (10.6, 7.1, 7.0), 3: (11.0, 7.4, 5.6), 4: (11.4, 6.0, 8.4), 5: (9.2, 9.5, 3.9)}  # hw, wallH, rise
-T_TOWER = {1: (2.8, 1.8), 2: (2.3, 1.2), 3: (2.7, 0.6), 4: (2.7, 0.5), 5: (2.8, 0.3)}  # half its width, its gap to the hall
+T_LOOK = {1: (10.0, 6.4, 6.0), 2: (10.6, 7.1, 7.0), 3: (11.0, 7.4, 4.95), 4: (11.4, 6.0, 8.4), 5: (9.2, 9.5, 3.9)}  # hw, wallH, rise
+T_TOWER = {1: (2.8, 1.8), 2: (2.3, 1.2), 3: (2.7, 0.0), 4: (2.7, 0.5), 5: (2.8, 0.3)}  # half its width, its gap to the hall (era 3's built against it)
 T_PAINT = {
 	1: dict(Stone=rgb(150, 146, 138), Wall=rgb(204, 120, 62), Lower=rgb(176, 96, 46), Beam=rgb(150, 78, 34),
 		Gold=rgb(236, 190, 70), Board=rgb(118, 60, 26), Roof=rgb(238, 172, 60), Frame=rgb(160, 86, 36),
@@ -7828,6 +7828,65 @@ def tfrustum(m, cx, cz, y0, y1, h0, h1):
 	for i in range(4):
 		j = (i + 1) % 4
 		m.f.append((i0 + i, i0 + j, i0 + 4 + j, i0 + 4 + i))
+
+
+def stone_course(m, u0, u1, v0, v1, rows, length, holes=(), gap=None, ends=None, pp=0.12, ch=0.07):
+	# courses of facing blocks (`pblock`, 20 triangles) on a face from u0 to u1, every other course half a block on, a
+	# groove between blocks; no block stands over a hole (u0, u1, v0, v1: a window's glass) or nearer u = 0 than
+	# gap(va, vb) (an arch's ring or jamb); ends(r) gives a course its own ends (quoins at a corner)
+	h = (v1 - v0) / rows
+	for r in range(rows):
+		va, vb = v0 + r * h, v0 + (r + 1) * h
+		a0, a1 = ends(r) if ends else (u0, u1)
+		g = gap(va, vb) if gap else 0.0
+		spans = [(a0, -g), (g, a1)] if g > 0 else [(a0, a1)]
+		for h0, h1, w0, w1 in holes:
+			if w1 <= va or w0 >= vb:
+				continue
+			cut = []
+			for a, b in spans:
+				if h1 <= a or h0 >= b:
+					cut.append((a, b))
+					continue
+				if h0 > a:
+					cut.append((a, h0))
+				if h1 < b:
+					cut.append((h1, b))
+			spans = cut
+		for a, b in spans:
+			if b - a < 0.3:
+				continue
+			n = max(1, round((b - a) / length))
+			step = (b - a) / n
+			cuts = [a + step * k for k in range(n + 1)]
+			if r % 2 and n > 1:
+				cuts = [a] + [a + step * (k + 0.5) for k in range(n)] + [b]
+			for c0, c1 in zip(cuts, cuts[1:]):
+				pblock(m, c0 + 0.03, c1 - 0.03, va + 0.03, vb - 0.03, -0.1, pp, ch)
+
+
+def ring_blocks(m, cx, cz, y0, y1, rf, rows, nseg, odd0=0, holes=(), xmax=1e9):
+	# courses of cut blocks round a round tower whose middle is (cx, cz) in the module's axes: flat faces tangent to the
+	# circle of radius rf at each block's middle, a block reaching 0.3 into the core, a groove between blocks (12
+	# triangles each); none where a hole (angle, half angle, y0, y1: a window; angle 0 is +x, pi / 2 the back) is, nor
+	# whose face stands at x over xmax (inside a wall it is built against)
+	da = 2 * math.pi / nseg
+	hh = (y1 - y0) / rows
+	for r in range(rows):
+		ya, yb = y0 + r * hh + 0.035, y0 + (r + 1) * hh - 0.035
+		for k in range(nseg):
+			ac = (k + 0.5 * ((r + odd0) % 2)) * da
+			if cx + rf * math.cos(ac) > xmax:
+				continue
+			if any(abs((ac - a + math.pi) % (2 * math.pi) - math.pi) < ha and yb > w0 and ya < w1 for a, ha, w0, w1 in holes):
+				continue
+			h = da / 2 - 0.035 / rf
+			k_ = 1.0 / math.cos(h)
+			secs = []
+			for a in (ac - h, ac + h):
+				secs.append([(cx + rr * math.cos(a), -(cz + rr * math.sin(a)), yy)
+					for rr, yy in ((rf - 0.3, ya), (rf * k_, ya), (rf * k_, yb), (rf - 0.3, yb))])
+			G.sweep(m, secs)
 
 
 def training_set(era):
@@ -8258,116 +8317,249 @@ def training_set(era):
 		tower_body(parts["tower"], TF + 13.3)
 		tower_body(parts["tall"], TF + 16.3)
 	elif era == 3:
-		# A STONE HALL: ONE great arch of two-tone voussoirs under a keystone between two square shoulders, a string
-		# course; the round keep at its right end. Its roof is a model of its own (with the shoulders, which stand as
-		# high as it does): at the era's last levels a half-timbered storey lifts it.
-		ow, spring, R = hw - 2.9, TF + 3.4, 3.2
-		stone, frame = body["Stone"], body["Frame"]
-		cy0, cy1 = top - 0.85, top - 0.4  # the side walls' cornice, under the eaves' line
-		zf = Z0 + 0.2  # the gable's face, and the storey's
+		# A STONE HALL WITH ONE GREAT ARCH, remodelled 2026-11-23 on training_views_era3.webp (training-remodel.md, "Era
+		# 3"; 27.5 px a stud in the front, heights over the floor) and built as a building, not as the sheet
+		# (landmark-build item 29): the ground storey is masonry on all four sides (one plinth course in the plinth tone,
+		# block courses as geometry in one stone, a cornice in the dressing at its top), the open arch a ring of
+		# voussoirs on piers between two square corner towers whose parapets stand on corbels (their merlons are the
+		# module's, level 26), the round turret against the right wall in block courses from its plinth up. Timber only
+		# in the gables (each on its tie on the cornice) and, at levels 29-30, in the half-timbered storey that stands on
+		# a sill on the cornice: no timber lies on stone, no merlon stands on the roof. The windows are the module's
+		# (`Window_Arch`, `Window_Square`): the blocks leave their glass clear
+		FM = 0.40  # the main timbers' face; rail, post and brace faces by RANK_FACE
+		FR, FP, FB = FM * RANK_FACE["rail"], FM * RANK_FACE["post"], FM * RANK_FACE["brace"]
+		stn, lwr, dress = body["Stone"], body["Lower"], body["Frame"]
+		PLH = TF + 1.0  # the plinth course's top
+		CB0, CB1 = top - 0.5, top - 0.1  # the cornice (its top under the slab's line, top + 0.1)
+		ROWS, BL = 6, 2.3  # the walls' courses between the plinth and the cornice, a block's length
+		AW, SPR, AR, RG = 5.4, TF + 4.0, 1.9, 1.0  # the great arch: half width, spring, rise, its ring (sheet 5.5, 4.3, 1.6, 1.2)
+		TX0, TX1, TZA = 7.3, hw + 0.6, Z0 - 1.8  # the corner towers: inner and outer x, front z
+		CT0, CT1, PT0, PT1 = TF + 5.4, TF + 5.9, TF + 6.7, TF + 6.85  # their corbels, parapet, cap
+		WY, WX, WS = TF + 3.4, 0.95, 1.15  # the hall's windows (the module's Window_Arch): centre, scale across and up
+		DW, DSP, DR, JW = 1.15, TF + 2.9, 0.5, 0.45  # the back door: half width, spring (a round arch), ring, a jamb
+		P, TH, OV = rise / hw, 0.4, 0.5  # the roof's pitch, slab, verge overhang
+		hy = math.hypot(1, P)
+		XE = hw + 0.5
+		DA = 0.5 * hy  # a rafter's depth, plumb
+
+		def glass(uc, vc, sx, sy):
+			# where a Window_Arch's glass stands at that scale (its piece is 1.24 x 1.53, its middle 0.185 under the frame's)
+			c = vc - 0.185 * sy
+			return (uc - 0.62 * sx - 0.06, uc + 0.62 * sx + 0.06, c - 0.765 * sy - 0.06, c + 0.765 * sy + 0.06)
+
+		def ring_gap(half, spr, ar, g, jamb):
+			# how near the middle a course of blocks may come round an arch of that ring: the jamb under the spring, the
+			# ring's outer curve over it, nothing over its crown
+			def f(va, vb):
+				if vb <= spr:
+					return half + jamb
+				v = max(va, spr) - spr
+				return 0.0 if v >= ar + g else (half + g) * math.sqrt(1 - (v / (ar + g)) ** 2) + 0.02
+			return f
+
+		# ---- the front: the arch's piers and the wall over it in courses, the ring, the keystone, the cornice
 		t = mk()
-		arch_wall(t["Lower"], ow, hw, spring, R, TF, top, -0.8, 0.0)
+		arch_wall(t["Lower"], AW, hw, SPR, AR, TF, CB1)
+		stone_course(t["Lower"], -TX0, TX0, PLH, CB0, ROWS, BL, gap=ring_gap(AW, SPR, AR, RG, 0.6))
+		stone_course(t["Stone"], -TX0, TX0, TF, PLH, 1, 2.2, gap=lambda va, vb: AW, pp=0.25)
+		for s in (-1, 1):
+			for k in range(2):  # (each jamb's two big dressed blocks on the plinth)
+				v0 = PLH + k * (SPR - PLH) / 2
+				pblock(t["Frame"], *sorted((s * AW, s * (AW + (0.6 if k % 2 else 0.9)))), v0 + 0.03, v0 + (SPR - PLH) / 2 - 0.03,
+					-0.1, 0.22)
 		for i in range(13):
 			big = i % 2 == 0
-			ring_band(t["Frame" if big else "Stone"], ow, spring, R, -0.05, 0.9 if big else 0.8, -0.85,
-				0.5 if big else 0.4, math.pi * i / 13 + 0.01, math.pi * (i + 1) / 13 - 0.01, 3)
-		G.prism(t["Frame"], [(-0.45, spring + R - 0.35), (0.45, spring + R - 0.35), (0.65, top - 0.4), (-0.65, top - 0.4)],
-			-0.85, 0.72)
-		for s in (-1, 1):
-			lbox(t["Frame"], s * (ow - 0.12), s * (ow + 1.05), spring - 0.3, spring + 0.1, -0.86, 0.56, 0.05)
-			u0, u1 = sorted((s * (ow + 0.02), s * (hw - 1.4)))
-			courses(t["Stone"], u0, u1, TF, TF + 0.8, -0.82, 0.18, 1, 1.4)
-		lbox(t["Frame"], -hw + 1.4, hw - 1.4, top - 0.42, top - 0.02, 0, 0.35, 0.05)
+			ring_band(t["Frame"], AW, SPR, AR, -0.05, RG if big else RG - 0.12, -T - 0.1, 0.3 if big else 0.22,
+				math.pi * i / 13 + 0.012, math.pi * (i + 1) / 13 - 0.012, 3)
+		plate(t["Frame"], [(-0.34, SPR + AR - 0.05), (0.34, SPR + AR - 0.05), (0.5, CB0), (-0.5, CB0)], -T - 0.1, 0.42)
+		lbox(t["Frame"], -hw - 0.35, hw + 0.35, CB0, CB1, -0.1, 0.35, 0.04)
 		front.put(body, t)
+		# ---- the corner towers either side of the arch: a core, the plinth course, block courses, corbels, a parapet
+		# course standing out on them and a cap (the front's window is the module's; its merlons are level 26's)
 		for s in (-1, 1):
-			for i in range(7):
-				long, y = i % 2 == 0, TF + 0.86 + i * 0.78
-				mbox(frame, s * (hw - (1.0 if long else 0.65)), s * (hw + 0.12), y, y + 0.64, Z1 - (0.65 if long else 1.0),
-					Z1 + 0.12, 0.06)
+			xa, xb = sorted((s * TX0, s * TX1))
+			xc, hx, zc_, hz = (xa + xb) / 2, (xb - xa) / 2, (TZA + Z0) / 2, (Z0 - TZA) / 2
+			mbox(lwr, xa + 0.1, xb - 0.1, TF, PT0, TZA + 0.1, Z0)
+			for F, half, front_ in ((Face(0, xc, -TZA), hx, True), (Face(-math.pi / 2, xb, -zc_), hz, False),
+					(Face(math.pi / 2, xa, -zc_), hz, False)):
+				# (the front's courses run over the sides' front ends, so a corner is whole; each side's back end runs into the
+				# hall's wall)
+				t = mk()
+				w = half + (0.12 if front_ else 0.0)
+				holes = (glass(0.0, TF + 3.3, 0.8, 0.95),) if front_ else ()
+				stone_course(t["Stone"], -half - 0.25, half + 0.25, TF, PLH, 1, 2.2, pp=0.25)
+				stone_course(t["Lower"], -w, w, PLH, CT0, 5, 1.6, holes)
+				ks = (-1.6, -0.55, 0.55, 1.6) if front_ else (-0.45, 0.45)
+				for u in ks:
+					lbox(t["Frame"], u - 0.2, u + 0.2, CT0, CT0 + 0.25, -0.1, 0.15)
+					lbox(t["Frame"], u - 0.2, u + 0.2, CT0 + 0.25, CT1, -0.1, 0.3)
+				stone_course(t["Lower"], -half - 0.3, half + 0.3, CT1, PT0, 1, 1.2, pp=0.3)
+				F.put(body, t)
+			mbox(dress, xa - 0.38, xb + 0.38, PT0, PT1, TZA - 0.38, Z0, 0.04)
+		# ---- the sides: plinth, courses round the windows, quoins at the back corner, the cornice
 		for s, F in sides:
 			t = mk()
-			wall(t["Lower"], -e, e, TF, top)
-			courses(t["Stone"], -e - 0.18, e + 0.18, TF, TF + 0.8, -0.05, 0.18, 1, 1.7)
-			lbox(t["Frame"], -e - 0.3, e + 0.3, cy0, cy1, 0, 0.3, 0.05)
-			for d in (-1, 1):
-				if not (s == -1 and d == 1):  # (the keep stands in front of that one)
-					window(t, d * 3.3, TF + 3.7, 1.4, 2.4, 0.7, 0.24, "Frame", "Glass")
+			wall(t["Lower"], -e, e, TF, CB1)
+			stone_course(t["Stone"], -e, e, TF, PLH, 1, 2.2, pp=0.25)
+			holes = [glass(d * 3.3, WY, WX, WS) for d in (-1, 1) if not (s == -1 and d == 1)]  # (the turret hides that one)
+			ql = lambda r: 0.6 if r % 2 == 0 else 1.0
+			stone_course(t["Lower"], -e, e, PLH, CB0, ROWS, BL, holes,
+				ends=lambda r, s=s: (-e, e - ql(r)) if s > 0 else (-e + ql(r), e))
+			lbox(t["Frame"], -e - 0.35, e + 0.35, CB0, CB1, -0.1, 0.35, 0.04)
 			F.put(body, t)
-		t = mk()
-		wall(t["Lower"], -hw, hw, TF, top)
+		hq = (CB0 - PLH) / ROWS
 		for s in (-1, 1):
-			u0, u1 = sorted((s * 1.3, s * (hw + 0.18)))
-			courses(t["Stone"], u0, u1, TF, TF + 0.8, -0.05, 0.18, 1, 1.6)
-			for u in (4.2, 7.8):
-				window(t, s * u, TF + 3.7, 1.4, 2.4, 0.7, 0.24, "Frame", "Glass")
-		lbox(t["Frame"], -hw - 0.3, hw + 0.3, cy0, cy1, 0, 0.3, 0.05)
-		plank_door(t, 1.0, 3.6, TF, "Frame")
+			for r in range(ROWS):
+				y = PLH + r * hq
+				lx, lz = (1.0, 0.6) if r % 2 == 0 else (0.6, 1.0)
+				mbox(dress, *sorted((s * (hw - lx), s * (hw + 0.14))), y + 0.03, y + hq - 0.03, Z1 - lz, Z1 + 0.14)
+		# ---- the back: an arched plank door in a ring of voussoirs on two dressed jambs, two windows, quoins, the cornice
+		t = mk()
+		arch_wall(t["Lower"], DW, hw, DSP, DW, TF, CB1)
+		bl = lambda r: 1.0 if r % 2 == 0 else 0.6
+		stone_course(t["Lower"], -hw, hw, PLH, CB0, ROWS, BL, [glass(u, WY, WX, WS) for u in (-5.6, 5.6)],
+			ring_gap(DW, DSP, DW, DR, JW), ends=lambda r: (-hw + bl(r), hw - bl(r)))
+		stone_course(t["Stone"], -hw - 0.25, hw + 0.25, TF, PLH, 1, 2.2, gap=lambda va, vb: DW + JW, pp=0.25)
+		for s in (-1, 1):
+			for k in range(2):
+				v0 = TF + k * (DSP - TF) / 2
+				pblock(t["Frame"], *sorted((s * DW, s * (DW + (JW if k % 2 else JW + 0.15)))), v0 + 0.03, v0 + (DSP - TF) / 2 - 0.03,
+					-0.1, 0.2)
+		for i in range(7):
+			big = i % 2 == 0
+			ring_band(t["Frame"], DW, DSP, DW, -0.03, DR if big else DR - 0.08, -T - 0.1, 0.22 if big else 0.16,
+				math.pi * i / 7 + 0.02, math.pi * (i + 1) / 7 - 0.02, 3)
+		rd = DW - 0.03
+		bd = t["Board"]
+		G.prism(bd, [(rd, TF)] + [arch_at(rd, DSP, rd, math.pi * k / 8) for k in range(9)] + [(-rd, TF)], -0.1, 0.04)
+		for i in range(4):
+			ua, ub = -rd + i * rd / 2 + 0.03, -rd + (i + 1) * rd / 2 - 0.03
+			um = max(abs(ua), abs(ub))
+			lbox(bd, ua, ub, TF + 0.04, DSP + math.sqrt(max(0.0, rd * rd - um * um)) - 0.04, 0.0, 0.1)
+		for v in (TF + 0.55, DSP - 0.2):
+			lbox(t["Iron"], -rd + 0.06, rd - 0.06, v, v + 0.22, 0.05, 0.15, 0.02)
+		ring(t["Iron"], (-0.55, 0.14, TF + 1.6), 0.2, 0.05)
+		lbox(t["Frame"], -hw - 0.35, hw + 0.35, CB0, CB1, -0.1, 0.35, 0.04)
 		back.put(body, t)
 
-		def shoulders(dst, ph):
-			# the two square shoulders of the arch: stone on a foot under a cap, the string course carried round
+		def t_roof(out, yl):
+			# the hall's tiled gable (the TILE standard, item 27), its slab's underside meeting the walls' line at yl
+			A = yl + P * hw
+			RID = A + TH * hy
+			EY = RID - P * XE
+			roof = out["Roof"]
 			for s in (-1, 1):
-				x = s * (hw - 0.5)
-				mbox(dst["Lower"], x - 1.03, x + 1.03, TF, ph, Z0 - 1.52, Z0 + 0.02, 0.06)
-				mbox(dst["Stone"], x - 1.22, x + 1.22, TF, TF + 0.82, Z0 - 1.72, Z0 - 0.08, 0.08)
-				mbox(dst["Frame"], x - 1.22, x + 1.22, ph - 0.02, ph + 0.32, Z0 - 1.72, Z0 - 0.08, 0.06)
-				mbox(dst["Frame"], x - 1.12, x + 1.12, top - 0.42, top - 0.02, Z0 - 1.62, Z0 - 0.1, 0.05)
+				tile_roof(roof, "z", (s * XE, EY), (0, RID), Z0 - OV, Z1 + OV, TH)
+				for zv in (Z0 - OV + 0.3, Z1 + OV - 0.3):
+					verge_tiles(roof, (s * (XE + 0.05), EY, zv), (0, RID, zv), off=(s * P * 0.3 / hy, 0.3 / hy, 0))
+			ridge_rolls(roof, (0, RID + 0.2, Z0 - OV - 0.1), (0, RID + 0.2, Z1 + OV + 0.1))
 
-		# the roof on the stone hall (levels 21 to 28)
+		def t_gable(t, yl, t0, t1, tie=True):
+			# a gable on its tie (t0..t1): plaster up to the slab's underside, the two main rafters flush under it mitred
+			# at the apex (item 28), a king post, two posts, a rail between them, a brace each side from the tie up to its
+			# post; a dark rivet where a post or the king post stops on the tie or a rafter, and at the apex (item 24)
+			A = yl + P * hw
+			bm = t["Beam"]
+			plate(t["Wall"], [(-hw, t0), (hw, t0), (hw, yl), (0, A), (-hw, yl)], -0.75, 0)
+			for s in (-1, 1):
+				ue = XE - 0.05
+				plate(bm, [(0, A), (s * ue, A - P * ue), (s * ue, A - P * ue - DA), (0, A - DA)], -0.06, FM)
+			under = (cut_line((0, A - DA), -P, -1), cut_line((0, A - DA), P, -1))
+			rm = lambda u: A - DA / 2 - P * abs(u)
+			bolt = lambda u, v: rivet(t, u, v, FM - 0.01, 0.163, "Iron")
+			tm = (t0 + t1) / 2
+			if tie:
+				member(bm, (-hw - 1, tm), (hw + 1, tm), t1 - t0, -0.06, FM, under)
+			PX, RV = 3.8, t1 + 2.0
+			for s in (-1, 1):
+				member(bm, (s * PX, t1 - 0.2), (s * PX, A), 0.5, -0.06, FP, (cut_v(t1, 1),) + under)
+				bolt(s * PX, rm(PX))
+				bolt(s * PX, tm)
+				a, b_ = (s * 6.6, t1), (s * (PX + 0.25), RV - 0.1)
+				du, dv = b_[0] - a[0], b_[1] - a[1]
+				member(bm, (a[0] - du * 0.3, a[1] - dv * 0.3), (b_[0] + du * 0.3, b_[1] + dv * 0.3), 0.36, -0.06, FB,
+					(cut_v(t1, 1), cut_u(s * (PX + 0.25), s)))
+			member(bm, (-PX, RV), (PX, RV), 0.4, -0.06, FR, (cut_u(-PX + 0.25, 1), cut_u(PX - 0.25, -1)))
+			member(bm, (0, t1 - 0.2), (0, RV), 0.5, -0.06, FP, (cut_v(t1, 1), cut_v(RV - 0.2, -1)))
+			member(bm, (0, RV), (0, A), 0.5, -0.06, FP, (cut_v(RV + 0.2, 1),) + under)
+			bolt(0, rm(0))
+			bolt(0, tm)
+
+		# ---- the roof on the stone hall (levels 21 to 28): its gables' ties on the cornice
 		rf = parts["roof"]
-		p, d, r = gable_roof(rf, mk, 0, hw, top, zf, Z1, rise, 0.5)
-		for F in (Face(0, 0, -zf), back):
+		t_roof(rf, top + 0.1)
+		for F in (front, back):
 			t = mk()
-			gable_wall(t, hw, top, p, d, r)
+			t_gable(t, top + 0.1, CB1, top + 0.35)
 			F.put(rf, t)
-		shoulders(rf, top + 0.5)
-		# the half-timbered upper storey of levels 29 and 30, under the same roof
+		# ---- the half-timbered storey of levels 29 and 30 under the same roof one storey higher: a sill on the cornice,
+		# ONE post a corner, posts between the bays, the plate as its head (front and back: the gable's tie), plaster
+		# between; a brace in each bay without a window, from a post's foot to the next post's head (the windows,
+		# Window_Square, are the module's)
 		st = parts["storey"]
-		y2, zc2, e2 = top + 3.4, (zf + Z1) / 2, (Z1 - zf) / 2
-		mbox(st["Beam"], -hw - 0.14, hw + 0.14, top - 0.03, top + 0.44, zf - 0.14, Z1 + 0.14, 0.06)
-		t = mk()
-		bm = t["Beam"]
-		wall(t["Wall"], -hw, hw, top + 0.4, y2, n0=-0.5)
-		lbox(bm, -hw + 1.4, hw - 1.4, top + 0.4, top + 0.8, -0.06, 0.22, 0.05)
-		lbox(bm, -hw + 1.4, hw - 1.4, y2 - 0.42, y2 - 0.02, -0.06, 0.24, 0.05)
-		for u in (-hw + 1.7, -5.4, -1.9, 1.9, 5.4, hw - 1.7):  # (between the game's two windows and the shoulders)
-			lbox(bm, u - 0.2, u + 0.2, top + 0.8, y2 - 0.42, -0.06, 0.22, 0.05)
+		y2 = top + 3.4
+		SL1, PL0 = top + 0.35, y2 - 0.45
+		PS0, PS1 = y2 - 0.67, y2 - 0.22  # the sides' plates, under the eave's slab
 		for s in (-1, 1):
-			G.bar(bm, (s * 5.7, 0.06, top + 0.8), (s * (hw - 2.0), 0.06, y2 - 0.42), 0.2, 0.32)
-		Face(0, 0, -zf).put(st, t)
-		t = mk()
-		wall(t["Wall"], -hw, hw, top + 0.4, y2, n0=-0.5)
-		timbers(t["Beam"], -hw + 0.3, hw - 0.3, top + 0.4, y2 - 0.02)
-		back.put(st, t)
-		for s in (-1, 1):
+			for zf, d in ((Z0, 1), (Z1, -1)):
+				mbox(st["Beam"], *sorted((s * (hw - 0.6), s * (hw + FP))), SL1, PL0, *sorted((zf - d * FP, zf + d * 0.6)), 0.05)
+
+		def s_face(t, H, posts, braces, plate_v, gable):
+			# one face of the storey between its corner posts; `gable`: the plate is the gable's tie (t_gable draws it), and
+			# the front's and back's sill runs on over the sides' ends to close the corner
+			bm = t["Beam"]
+			ext = FM if gable else 0.0
+			lbox(bm, -H - ext, H + ext, CB1, SL1, -0.1, FM, 0.04)
+			wall(t["Wall"], -H, H, SL1, plate_v[0] if gable else plate_v[1] + 0.22, n0=-0.75)
+			if not gable:
+				lbox(bm, -H, H, *plate_v, -0.1, FM, 0.04)
+			for u in posts:
+				lbox(bm, u - 0.25, u + 0.25, SL1, plate_v[0], -0.1, FP, 0.04)
+			for fu, hu in braces:
+				k = 1 if hu > fu else -1
+				a, b_ = (fu, SL1), (hu, plate_v[0])
+				du, dv = b_[0] - a[0], b_[1] - a[1]
+				member(bm, (a[0] - du * 0.3, a[1] - dv * 0.3), (b_[0] + du * 0.3, b_[1] + dv * 0.3), 0.36, -0.06, FB,
+					(cut_u(fu, k), cut_u(hu, -k), cut_v(SL1, 1), cut_v(plate_v[0], -1)))
+
+		for F in (front, back):
 			t = mk()
-			wall(t["Wall"], -e2, e2, top + 0.4, y2, n0=-0.5)
-			timbers(t["Beam"], -e2 + 0.3, e2 - 0.3, top + 0.4, y2 - 0.3)
-			Face(-s * math.pi / 2, s * hw, -zc2).put(st, t)
-			mbox(st["Beam"], s * (hw - 0.5), s * (hw + 0.1), top + 0.4, y2 - 0.3, Z1 - 0.5, Z1 + 0.1, 0.05)
-		p, d, r = gable_roof(st, mk, 0, hw, y2, zf, Z1, rise, 0.5)
-		for F in (Face(0, 0, -zf), back):
-			t = mk()
-			gable_wall(t, hw, y2, p, d, r)
+			s_face(t, hw, (-7.3, -3.8, 0.0, 3.8, 7.3), ((0.25, 3.55), (-0.25, -3.55), (hw - 0.6, 7.55), (-hw + 0.6, -7.55)),
+				(PL0, y2), True)
+			t_gable(t, y2, PL0, y2)
 			F.put(st, t)
-		shoulders(st, y2 + 0.5)
-		# the round keep at its two heights: courses of pale stone, a neck under its cone (the kit's); the taller one
-		# wears a crown of battlements on corbels
+		for s, F in sides:
+			t = mk()
+			s_face(t, e, (-2.2, 2.2), ((-e + 0.6, -2.45), (e - 0.6, 2.45)), (PS0, PS1), False)
+			F.put(st, t)
+		t_roof(st, y2)
+		# ---- THE ROUND TURRET against the right wall at its two heights (level 30 a floor taller, its parapet
+		# crenellated): a core, one plinth course, block courses from it up leaving the module's windows clear, corbels,
+		# a parapet course on them under a cap, the neck the kit's cone stands on
 		for key, H in (("tower", TF + 12.6), ("tall", TF + 16.2)):
 			tw = parts[key]
-			round_tower(tw, "Lower", H)
-			y = TF + 5
-			while y <= H - 2 + 1e-6:
-				hoop(tw["Frame"], y, 0.18, tr, tr + 0.14)
-				y += 4
-			G.lat(tw["Lower"], [(tr - 0.46, H - 0.1), (tr - 0.46, H + 1.72)], 16, tx, -tz, cap_top=True)
-			if key == "tall":
-				G.lat(tw["Lower"], [(tr - 0.2, H - 0.78), (tr + 0.84, H - 0.78), (tr + 0.84, H + 0.38), (tr - 0.6, H + 0.38)],
-					16, tx, -tz)
-				for k in range(12):
-					spoke(tw, "Frame", k * math.pi / 6, 0.25, H - 1.45, H - 0.75, tr - 0.05, tr + 0.65)
-				for k in range(10):
-					spoke(tw, "Lower", k * math.pi / 5, 0.48, H + 0.34, H + 1.25, tr + 0.18, tr + 0.8, 0.06)
+			tall = key == "tall"
+			wins = [(-math.pi / 2, TF + 9.8), (math.pi, TF + 4.0), (math.pi, TF + 9.8), (math.pi / 2, TF + 4.0)]
+			if tall:
+				wins = [(a, TF + y) for a, ys in ((-math.pi / 2, (4.0, 13.5)), (math.pi, (4.0, 8.6, 13.5)),
+					(math.pi / 2, (4.0, 8.6))) for y in ys]
+			holes = [(a, 0.3, y - 1.0, y + 0.85) for a, y in wins]
+			G.lat(tw["Lower"], [(tr + 0.02, TF), (tr + 0.02, H - 0.9), (tr + 0.4, H - 0.9), (tr + 0.4, H + 0.33)], 16, tx, -tz,
+				cap_top=True)
+			ring_blocks(tw["Stone"], tx, tz, TF, TF + 1.0, tr + 0.38, 1, 14, 0, xmax=-hw - 0.05)
+			nr = max(1, round((H - 1.5 - TF - 1.0) / 0.95))
+			ring_blocks(tw["Lower"], tx, tz, TF + 1.0, H - 1.5, tr + 0.2, nr, 14, 1, holes, xmax=-hw - 0.05)
+			for k in range(14):
+				a = (k + 0.5) * 2 * math.pi / 14
+				spoke(tw, "Frame", a, 0.2, H - 1.5, H - 1.2, tr, tr + 0.4, 0.0)
+				spoke(tw, "Frame", a, 0.2, H - 1.2, H - 0.9, tr, tr + 0.66, 0.0)
+			ring_blocks(tw["Lower"], tx, tz, H - 0.9, H + 0.3, tr + 0.66, 1, 16, 0)
+			G.lat(tw["Frame"], [(tr + 0.3, H + 0.3), (tr + 0.74, H + 0.3), (tr + 0.74, H + 0.45), (tr + 0.3, H + 0.45)], 16,
+				tx, -tz, loop=True)
+			# (no neck: the kit's cone stands on the core's top inside the parapet, as the sheet's does)
+			if tall:
+				for k in range(8):
+					spoke(tw, "Lower", k * math.pi / 4 + math.pi / 8, 0.42, H + 0.45, H + 1.3, tr + 0.3, tr + 0.7, 0.05)
 	elif era == 4:
 		# A STEEL AND GLASS VAULT (the glass is the game's): steel foot walls under a cap, riveted posts and rails, a
 		# shingled barrel vault under ribs, a heavy two-tone ring between two riveted piers round the open front; the
