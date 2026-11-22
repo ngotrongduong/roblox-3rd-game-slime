@@ -182,6 +182,19 @@ Market. Prizes are a title or name-plate frame only, never power.
 **Later season.** Abyssglob, the Drowned Sovereign: the sea and flooded ruins, timed tide lanes across the arena (flat moving
 water planes, no water physics), 19,000 base HP, four phases, two drowned minions at most, a new `tide_shard`.
 
+**Later regions, models made ahead (2026-11-23, the last Tripo MegaJam credits).** Three more regions have their whole
+roster as concept pictures (`art/concepts/monster_slimes/v2/<name>.png`) and Tripo models
+(`art/models/monster_slimes/v2/tripo/<Name>.glb`); their rules, numbers and maps are not designed yet. Each has 4 regulars,
+2 Mini Bosses, 2 Local Bosses, a World Boss and its court of 3 summons (Crystal Hollows: 1).
+
+| Region | Regulars | Mini Bosses | Local Bosses | World Boss | Court |
+|---|---|---|---|---|---|
+| Drowned Reef | Barnaclump (tank), Inkspurt (ranged), Driftglow (caster), Coralcrag (bruiser) | Kelpgorge, Pearlmaw | Wreckhulk, Whirlgut | Abyssglob, the Drowned Sovereign | Drownling, Bubblewarden, Tidecaller |
+| Storm Peaks | Gustling (skirmisher), Voltblot (ranged), Cragmote (tank), Hailnip (bomber) | Thunderhorn, Galeshroud | Spirebrute, Cyclongut | Tempestglob, the Storm Tyrant | Sparkguard, Rodbearer, Cloudherald |
+| Crystal Hollows | Shardling (biter), Lanternmite (caster), Geodebulk (tank), Glintgrub (splitter) | Prismjaw, Minecrusher | Veinmaw, Lumenhusk | Prismglob, the Crystal Emperor | Gemwarden |
+
+The Heart Raid court (Royal Lancer, Gemstone Golem, Ring Keeper) also got its own Tripo models from the owner's paintings.
+
 ## 7. Numbers for Config (first values; `tools/balance` fits them before release)
 
 `Config.Dungeon` keeps its present `RoleFactor`, `RoleHp`, `PowerCurve`, `WaveGrowth`, budget and costs. New keys:
