@@ -448,6 +448,14 @@ was left there (this game has none); read it there if a cave is ever wanted.
   look at every slope in Play, and a scan of every exported `_Roof` for open islands facing down. The scan found four
   more roofs; rebuilt with the same triangle counts.
   Wrong way: a garland of code leaves and white balls over the arch; he took it out.
+- The Breeding House's era 3 (2026-11-23; landmark-build item 29). Wrong way: stone drawn as smooth fields (turret,
+  portal spandrels, a back panel) and timber walls straight on the ground: in Play they read as plaster and as a shed.
+  Right way: blocks as geometry on every stone surface, one stone, a two-course plinth with the sill on it, a back door
+  in its own voussoir ring, a battered turret foot with a string course. Wrong way: an oven mouth with a pink hood at
+  the turret foot and a finial beside the chimney; both gone. Tool notes: a crashed Studio shows as a window titled
+  "Error" and the MCP lists its id with no mode; stop that process by its command line (`StudioTest.rbxl`) and open
+  it again, the id changes. A Blender render that "cannot save" a png was a passing file lock; the same build again
+  went through.
 
 ## References
 

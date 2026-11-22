@@ -77,13 +77,13 @@ material moved on, S a part swapped for the next one.
 | 18 | 8 | N | A tiled bay on the hall's right side with a round lit window: the right wing |
 | 19 | 9 | N | Two dormers with lit windows on the hall's roof, one each side of the egg |
 | 20 | 10 | U | **The egg grows half again as big, in a taller tile collar with a painted rim** (as built: on a drum this egg read tall and thin; the drums start at era 3) |
-| 21 | | M S | Era 3: a low stone wall with timber rails, a stone gate arch, the hall in stone with one great arch, the stove room a round stone turret under a red cone roof, the right wing half-timbered, copper incubators; a third incubator |
+| 21 | | M S | Era 3: a low stone wall with timber rails, a stone gate arch, the hall half-timbered on a stone plinth with one great stone portal, the stove room a round stone turret under a red cone roof, the right wing half-timbered, copper incubators; a third incubator |
 | 22 | | U | Grain feeder |
 | 23 | | U | Egg cart |
 | 24 | | U | Trampoline |
 | 25 | | U | Warming stove |
 | 26 | 11 | N | Lavender banners with a gold egg on the gate's two pillars and on the turret |
-| 27 | 12 | N | Ivy with white flowers climbs over the hall's great arch |
+| 27 | 12 | N | The owner's Meshy ivy climbs the hall's two front corners beside the great arch (never over it: his veto, 2026-11-22) |
 | 28 | 13 | N | Glowing globe lamps on the wall's corner pillars |
 | 29 | 14 | N | A jettied half-timbered storey on the hall under a higher red roof with a front gable: the hall stands a floor taller |
 | 30 | 15 | U | **The egg rises on a tall round stone drum with lit windows, bigger again** |

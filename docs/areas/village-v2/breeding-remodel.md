@@ -84,3 +84,71 @@ gable's windows stood under the rafters and behind their flowers (moved in to `h
 the stove room's collider block (flat at 5.2) stood through its lean roof's low end as a brick stripe (4.3 under the
 body). Walked in through the arch 13 studs and stopped by both side walls from inside. The level-19 dormers (the owner's
 `Dormer_RedRoof`, ladder row 9) stay: from the front and the back they show edge-on as small red shapes.
+
+## Era 3 (levels 21 to 30), 2026-11-22
+
+Measured on `views/breeding_views_era3.webp` (2x2: front, left / back, right; `tools/map/sheet_grid.py`, about 26-28 px
+a stud in the front). The owner's note: the sheet "has many nonsense points", so it is built as a building, the way the
+Garden's era 3 was (masonry all round, one stone a wall, timber only where the frame is timber and every member
+lands on another, windows inside their panels). Build: the `era == 3` branch of `breeding_set`; pieces
+`BreedingBody3`, `BreedingRoof3` (levels 21-28), `BreedingStorey3` (29-30). Depth stays the owner's 20..31.
+
+| What | Drawing | Game before | New |
+|------|---------|-------------|-----|
+| hall | stone plinth, half-timbered wall, big tiled hip roof, one front gablet, one back twin | era 2 hall | `hw` 8.2 on a Limestone plinth, timber frame above, rise 4.2 (`B_LOOK[3]`), TILE roof (`tile_roof`/`verge_tiles`/`ridge_rolls`) |
+| front | wide stone portal, timber frame butts against it | era 2 arch | masonry portal from the ground: inner half 3.8 (sheet 4.1, taken 0.3 narrower so each bay keeps a window panel), spring 4.4, rise 2.5, outer 5.7; block courses stop 0.2 under the roof line |
+| great door | leaves | open at every era | open; leaves not built (the sheet has none, open leaves would cover the front windows); floor inside clear |
+| turret (+x) | round tower, cone apex level with the hall ridge, chimney | none | eave 10.1 over the floor (first draft was 40 percent too high), cone `tr + 0.8` by 3.2, band, chimney 1.4 moved INSIDE the turret and out through the cone, arched window, banner at 6.4 |
+| wing (-x) | gabled lean room, steeper than the hall | lean-to | 5.6 wide, wall 6.0, pitch 1.1, own gable with `Window_Round`, outer wall windows |
+| front gablet | heart in the gable | | heart scale 1.1 (the sheet's is larger and crowds the frame) |
+| dormers | generic dormers | generic | the body's own hip dormers (`Window_Square` 0.33 on the hip faces); the generic ones are off at era 3 |
+| ivy | over the arch (sheet) | balls and flowers on the arch | none over the arch (the owner's veto): `Ivy_Corner` 0.42 on the hall's two front corners beside it; ladder row 27 fixed |
+
+Window positions (module units, scale): front `oursBoth(+-6.5, FLOOR+2.8, front, 0.65)`; back `(+-3.6, ..., 0.7)` and
+`(+-6.4, ..., 0.7)`; hall side `(hw, FLOOR+2.8, zc+3.225, 0.75)`; turret arched windows at FLOOR+8 (front and +x);
+wing ends `FLOOR+2.6` scale 0.8 and `FLOOR+6.9` round 0.4, outer wall `dz +-2.2` scale 0.8; storey Window_Square 0.5 at
+top+2.3 (front x +-2.4 and +-6.45, back x +-5.25 and 0); back gablet `Window_Round` 0.4. Frame Limestone, roof
+SmoothPlastic (the era-3 fence shares the colour fields, so it turns Limestone too).
+
+Triangles: body 6,028, roof 3,750, storey 5,248. Rivets (dark iron r 0.135, gable and dormer framing only): every
+RIVETS line "ok", no SIZE, DOUBLE or DENSE flag; foot rivets are dropped where they would double the head ones.
+
+Fit (silhouette IoU after the best scale and shift, building mass under the ridge): front 0.900, left 0.805, back 0.904,
+right 0.816, mean 0.856. The sheet's left and right views are about 18 px a stud against the front's 22, so those two
+are limited by the sheet itself.
+
+Rounds: (1) first draft 0.894 / 0.805 / 0.895 / 0.816; turret too tall, portal too narrow, wing too low, rivets
+flagged SIZE and DOUBLE. (2) turret to the sheet scale, AW 3.8, wing pitch and wall, chimney inside the turret, rivets
+0.135 and no duplicates: 0.900 / 0.805 / 0.904 / 0.816, renders seen (no gap or poke-through at the wing, turret or
+portal). Judge: a fresh subagent could not be started (no Agent tool), so both rounds were self-judged.
+
+Still different from the sheet: the sheet's arch sits off-centre toward the wing and its right bay is 1.4 wide, ours is
+symmetric (inferred); no door leaves; heart smaller; the hall is a half-timbered hall on a stone plinth with a stone
+portal (ladder row 21 said "the hall in stone").
+
+### In the game (2026-11-23)
+
+First Play round (levels 21 and 30, daylight) showed five faults, all fixed in the body and the module:
+
+- the turret, the portal's surround and the back panel read as smooth plaster: every stone surface now shows its
+  blocks as geometry (portal piers and spandrels in 7 courses over the crown, the turret, the chimney);
+- no real plinth under the timber: a plinth of two block courses, 1.6 high on the hall and 1.3 on the wing (the side
+  window frames start at 1.8), 0.25 proud with a sloped weathered cap, the 0.2 timber sill standing on it;
+- a wide smooth panel from the ground to the back gablet: gone; the back door is an arched plank door in a 7-stone
+  voussoir ring on two stone jambs, between two posts under a rail; the back gablet narrowed to 2.05 half-width and the
+  mid rail raised to FLOOR+4.85 on every wall to clear the keystone;
+- an oven mouth (pink hood) at the turret's foot: removed; the turret now has a battered foot (face radius 3.56 at the
+  floor, 3.40 under a string course at FLOOR+3.8 to 4.18, 3.04 above) with a lower arched window in it
+  (`ours(b.face(tx, FLOOR + 2.6, tz - 3.45, FRONT), 0.7)`);
+- a finial on the cone clashing with the chimney: no finial, the chimney is the cone's top.
+
+One stone for the whole house: plinth, portal, turret and chimney share the `Lower` field (Limestone); `Frame` dresses
+voussoirs, string courses and bands; the old mauve `Stone` field is not built at era 3 (its row taken out of
+`ConfigMeshyKit`).
+
+Openings re-read at levels 28 and 30 (`openings.json` `Breeding3` 36, `BreedingRoof3` 26, `BreedingStorey3` 33); the
+bodies re-cut (no `STILL SHUT`) and uploaded: `BreedingBody3` 11,354 triangles, `BreedingRoof3` 6,154, `BreedingStorey3`
+7,991. Play at 21 and 30: every piece present, no Breeding error in the console. Walked in from 28 out (front wall at
+13) to 1.2 inside; the side wall stops the player from inside at 18.3 across, the back wall from outside at 13.1 deep.
+Shots: `review/breeding-era3-l21-front.jpg`, `-l21-back.jpg`, `-l30-front.jpg`. Not seen: a phone; the egg drum on the
+roof at level 30 is the shared part-built one of every era (not remodelled here).

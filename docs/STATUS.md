@@ -67,8 +67,14 @@
     `GardenDormer2` (7 of 14 tiles), `GranaryBody2` (7), `GranaryBody3` (3), `KitchenBody3` (4). All four were rebuilt
     and uploaded with identical triangle counts; the Garden's era-2 dormer was seen in Play at 20. The Granary's and
     the Kitchen's were proved by the file scan only, not seen in Play.
-  - Next: the Breeding House, the Training Hall and the Dock remodelled from `views/<house>_views_era3.webp`, one at a
-    time.
+  - The Breeding House's era 3 remodelled on `views/breeding_views_era3.webp` (`breeding-remodel.md`, "Era 3" and "In
+    the game"), as a building, not as the sheet (the owner: "làm tiếp các căn tiếp theo đi"): a half-timbered hall on
+    a two-course stone plinth under a TILE hip roof with a front gablet and a back twin; a stone portal, a round turret
+    with a battered foot and the chimney out through its cone, a gabled wing; every stone surface in blocks, one stone;
+    the back door in a voussoir ring; ivy only on the front corners beside the arch. `BreedingBody3`, `BreedingRoof3`,
+    `BreedingStorey3` uploaded, seen at 21 and 30 (front, back), walked into, `review/breeding-era3-*.jpg`. Not seen:
+    a phone.
+  - Next: the Training Hall (in progress), then the Dock, remodelled from `views/<house>_views_era3.webp`.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 

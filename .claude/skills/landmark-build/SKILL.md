@@ -640,6 +640,13 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     - Eave rows stop at a raised wall. A hip's tiles run in to a gablet's cheeks.
     - A back twin's dormers are the front's turned half way round, so their windows go at -x.
     - Nothing garlanded over an arch: he took out a code-drawn ivy band with white balls, as he did the rose arch.
+    - (The Breeding House's era 3, 2026-11-23, found in its first Play round.) Every stone surface shows its blocks
+      as geometry: a smooth stone field (turret, portal spandrels, a back panel) reads as plaster in the game's light.
+      A timber frame stands on a real plinth (two block courses, proud, a weathered cap, the sill ON it), its height
+      under the lowest window frame. A wide smooth panel is not a wall: a back door gets its own voussoir ring
+      between two posts under a rail. A round turret's foot is battered with a string course, its windows on the
+      batter's faces (`ours` at the face radius of that height). No code-drawn oven mouth or hood on a stone foot,
+      and no finial where a chimney comes out of a cone.
     **Look at every slope in Play, not only on the elevations:** an open tile (`tile_solid`, no bottom) can come out
     of `recalc_face_normals` wound inward. Blender draws both sides; Roblox draws one, so the slope shows its bare
     slab ("phẳng lỳ"). `granary_pieces.build` now turns every open island of a `_Roof` object to face up

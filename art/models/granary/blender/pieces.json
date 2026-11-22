@@ -3897,179 +3897,160 @@
  },
  "BreedingBody3": {
   "objects": {
-   "BreedingBody3_Stone": {
-    "size_studs_xyz": [
-     29.7,
-     15.5,
-     11.58
-    ],
-    "centre_studs_xyz": [
-     0.47,
-     8.15,
-     25.39
-    ],
-    "triangles": 2124,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 74.536
-   },
    "BreedingBody3_Wall": {
     "size_studs_xyz": [
-     5.6,
-     5.252,
-     9.3
-    ],
-    "centre_studs_xyz": [
-     -11.4,
-     6.226,
-     25.85
-    ],
-    "triangles": 52,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 45.304
-   },
-   "BreedingBody3_Lower": {
-    "size_studs_xyz": [
-     29.24,
-     12.0,
+     22.8,
+     8.634,
      11.0
     ],
     "centre_studs_xyz": [
-     0.42,
-     6.4,
+     -2.8,
+     4.717,
      25.5
     ],
-    "triangles": 240,
+    "triangles": 1420,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 624.04
+    "signed_volume": 176.042
+   },
+   "BreedingBody3_Lower": {
+    "size_studs_xyz": [
+     29.447,
+     14.4,
+     11.56
+    ],
+    "centre_studs_xyz": [
+     0.243,
+     7.6,
+     25.5
+    ],
+    "triangles": 5176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 410.098
    },
    "BreedingBody3_Beam": {
     "size_studs_xyz": [
-     5.74,
-     5.104,
-     9.78
+     23.65,
+     7.334,
+     11.8
     ],
     "centre_studs_xyz": [
-     -11.57,
-     6.152,
-     25.85
+     -2.825,
+     5.367,
+     25.5
     ],
-    "triangles": 664,
+    "triangles": 2356,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 7.26
+    "signed_volume": 73.184
+   },
+   "BreedingBody3_Gold": {
+    "size_studs_xyz": [
+     0.18,
+     0.18,
+     0.14
+    ],
+    "centre_studs_xyz": [
+     -0.54,
+     1.99,
+     31.13
+    ],
+    "triangles": 44,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
    },
    "BreedingBody3_Board": {
     "size_studs_xyz": [
-     7.189,
-     3.347,
-     10.84
+     2.04,
+     4.12,
+     0.26
     ],
     "centre_studs_xyz": [
-     -11.4,
-     7.571,
-     25.85
+     0.0,
+     2.46,
+     31.03
     ],
-    "triangles": 48,
+    "triangles": 176,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 3.213
+    "signed_volume": 1.855
    },
    "BreedingBody3_Roof": {
     "size_studs_xyz": [
-     6.768,
-     3.395,
-     10.8
+     6.986,
+     4.449,
+     10.478
     ],
     "centre_studs_xyz": [
      -11.4,
-     7.882,
+     7.738,
      25.85
     ],
-    "triangles": 148,
+    "triangles": 794,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 35.585
+    "signed_volume": 269.346
    },
    "BreedingBody3_Frame": {
     "size_studs_xyz": [
-     30.04,
-     15.92,
-     12.14
+     20.32,
+     13.19,
+     11.74
     ],
     "centre_studs_xyz": [
-     0.4,
-     8.36,
-     25.35
+     4.76,
+     8.625,
+     25.45
     ],
-    "triangles": 2976,
+    "triangles": 1268,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 75.937
+    "signed_volume": 21.388
    },
-   "BreedingBody3_Glass": {
+   "BreedingBody3_Iron": {
     "size_studs_xyz": [
-     19.61,
-     2.9,
-     5.86
+     5.51,
+     3.139,
+     10.296
     ],
     "centre_studs_xyz": [
-     -4.455,
-     4.8,
-     28.13
+     -11.4,
+     7.37,
+     25.85
     ],
-    "triangles": 240,
+    "triangles": 120,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 1.213
-   },
-   "BreedingBody3_Shutters": {
-    "size_studs_xyz": [
-     2.0,
-     3.6,
-     0.18
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     2.2,
-     31.07
-    ],
-    "triangles": 148,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 1.221
+    "signed_volume": 0.017
    }
   },
-  "triangles": 6640
+  "triangles": 11354
  },
  "BreedingBody4": {
   "objects": {
@@ -4680,163 +4661,182 @@
   "objects": {
    "BreedingRoof3_Wall": {
     "size_studs_xyz": [
-     14.738,
-     4.113,
+     15.2,
+     3.617,
      11.0
     ],
     "centre_studs_xyz": [
      0.0,
-     10.456,
+     10.208,
      25.5
     ],
-    "triangles": 16,
+    "triangles": 302,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 36.369
+    "signed_volume": 20.234
    },
    "BreedingRoof3_Beam": {
     "size_studs_xyz": [
-     15.4,
-     4.008,
-     11.52
+     16.0,
+     4.733,
+     11.8
     ],
     "centre_studs_xyz": [
      0.0,
-     10.384,
+     9.651,
      25.5
     ],
-    "triangles": 184,
+    "triangles": 324,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 7.413
-   },
-   "BreedingRoof3_Board": {
-    "size_studs_xyz": [
-     19.663,
-     6.188,
-     13.34
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     10.177,
-     25.5
-    ],
-    "triangles": 48,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 12.533
+    "signed_volume": 9.263
    },
    "BreedingRoof3_Roof": {
     "size_studs_xyz": [
-     19.127,
-     6.226,
-     13.3
+     18.348,
+     5.462,
+     12.373
     ],
     "centre_studs_xyz": [
      0.0,
-     10.487,
+     10.352,
      25.5
     ],
-    "triangles": 268,
+    "triangles": 5168,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 203.816
+    "signed_volume": 1392.968
+   },
+   "BreedingRoof3_Iron": {
+    "size_studs_xyz": [
+     16.196,
+     3.419,
+     11.996
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.191,
+     25.5
+    ],
+    "triangles": 360,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.05
    }
   },
-  "triangles": 516
+  "triangles": 6154
  },
  "BreedingStorey3": {
   "objects": {
    "BreedingStorey3_Wall": {
     "size_studs_xyz": [
      17.8,
-     7.518,
+     7.317,
      11.8
     ],
     "centre_studs_xyz": [
      0.0,
-     12.559,
+     12.558,
      25.3
     ],
-    "triangles": 64,
+    "triangles": 494,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 138.377
+    "signed_volume": 147.883
    },
    "BreedingStorey3_Beam": {
     "size_studs_xyz": [
-     18.28,
-     7.824,
-     12.32
+     18.6,
+     8.717,
+     12.6
     ],
     "centre_studs_xyz": [
      0.0,
-     12.282,
+     11.858,
      25.3
     ],
-    "triangles": 1708,
+    "triangles": 1576,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 135.484
+    "signed_volume": 100.451
    },
    "BreedingStorey3_Board": {
     "size_studs_xyz": [
-     20.251,
-     9.893,
-     13.94
+     17.6,
+     1.312,
+     0.734
     ],
     "centre_studs_xyz": [
      0.0,
-     12.131,
-     25.2
+     7.0,
+     19.775
     ],
-    "triangles": 120,
+    "triangles": 24,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 13.992
+    "signed_volume": 0.4
    },
    "BreedingStorey3_Roof": {
     "size_studs_xyz": [
-     19.723,
-     6.213,
-     13.9
+     18.916,
+     5.446,
+     13.156
     ],
     "centre_studs_xyz": [
      0.0,
-     14.293,
-     25.2
+     14.56,
+     25.3
     ],
-    "triangles": 292,
+    "triangles": 5537,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 217.312
+    "signed_volume": 1781.225
+   },
+   "BreedingStorey3_Iron": {
+    "size_studs_xyz": [
+     16.796,
+     3.419,
+     12.796
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     14.391,
+     25.3
+    ],
+    "triangles": 360,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.05
    }
   },
-  "triangles": 2184
+  "triangles": 7991
  },
  "TrainingBody1": {
   "objects": {

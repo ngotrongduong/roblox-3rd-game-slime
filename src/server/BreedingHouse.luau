@@ -30,7 +30,6 @@ local DARK = C(42, 34, 30)
 local PLANK = C(176, 128, 78)
 local BOX = C(128, 84, 50)
 local LEAF = C(86, 160, 70)
-local IVY = C(124, 190, 92)
 local STRAW = C(204, 156, 62) -- the darker course half way up a thatch
 local HAY = C(236, 204, 104)
 local GOO = C(96, 232, 70)
@@ -175,7 +174,7 @@ local LOOKS: { Look } = {
 		hw = 8.6,
 		depth = 11,
 		wallH = 8,
-		rise = 4.8,
+		rise = 4.2, -- (the body's hip roof: rise over the half depth of 5.5, ridge along x)
 		-- (the sheet's stone towers and plinth a grey mauve with a pink cast, its timber a warm mid-brown, its
 		-- plaster cream)
 		wall = C(250, 228, 214),
@@ -193,11 +192,11 @@ local LOOKS: { Look } = {
 		fence = C(164, 96, 52),
 		mats = {
 			wall = M.Plaster,
-			lower = M.Cobblestone,
-			stone = M.Cobblestone,
+			lower = M.Limestone, -- (one stone finish: the body's blocks, its dressing and its plinth, as the Garden's)
+			stone = M.Limestone,
 			beam = M.Wood,
 			board = M.Wood,
-			roof = M.ClayRoofTiles,
+			roof = M.SmoothPlastic, -- (the body's tiles)
 			frame = M.Limestone,
 			shutters = M.WoodPlanks,
 			gold = M.Foil,
@@ -376,9 +375,16 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 	-- OUR WINDOWS (tools/blender/window_framed.py; the owner, 2026-11-19, as the Garden's): the hamlet's lashed one at
 	-- `cf`, `s` times its size, its surround in the timber, its lashings in rope
 	-- (`kind`, the village's square window (Window_Square), in the era's brown timber: era 2's, from the sheet)
-	local function ours(cf: CFrame, s: number, kind: string?)
+	local function ours(cf: CFrame, s: number, kind: string?, sy: number?)
 		if kind then
-			piece(kind, cf, s, s, s, L.shutters)
+			-- (era 3, as the Garden's: in the frame's brown timber; `sy` the height's scale between posts)
+			piece(kind, cf, s, sy or s, s, if era == 3 then L.beam else L.shutters)
+		elseif era == 3 then
+			-- (the arched window of the Garden's era 3, its surround in the dressing and its trim in gold)
+			if piece("Window_Arch", cf, s, s, s, L.board) then
+				piece("Window_Arch_Frame", cf, s, s, s, L.frame)
+				piece("Window_Arch_Trim", cf, s, s, s, L.gold)
+			end
 		elseif piece("Window_Lashed", cf, s, s, s, L.board) then
 			piece("Window_Lashed_Frame", cf, s, s, s, L.beam)
 			piece("Window_Lashed_Trim", cf, s, s, s, ROPE, M.SmoothPlastic)
@@ -1086,6 +1092,7 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 
 	local crest = top + rise -- the hall roof's top
 	local roofHalf = hw -- half the roof's width at its eaves
+	local ridgeZ = zc -- the z of the roof's ridge (era 3: its ridge runs along x, the slopes fall front and back)
 	-- the roof's height `x` out from its middle line
 	local function roofAt(x: number): number
 		if era == 4 then
@@ -1263,87 +1270,60 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		end
 		interior(hw - T, zb - T, FLOOR + 0.2, top - 1.2)
 	elseif era == 3 then
-		-- A STONE HALL with one great arch; 14 a jettied half-timbered storey under a higher roof
-		local ow, spring, R = hw - 2.8, FLOOR + 3.6, 3.3
+		-- A HALF-TIMBERED HALL on a stone plinth with ONE great stone portal, its ridge along x under a hip roof with a
+		-- gablet at the front and the back (remodelled on its four-side sheet: docs/areas/village-v2/breeding-remodel.md);
+		-- 14 a jettied storey under the same roof, one storey higher. Under the model every part here is a ghost: the
+		-- colliders of its walls with the great door open, the model's own openings cut through them.
+		local AW, spring, AR = 3.8, FLOOR + 4.4, 2.5 -- (the portal's half width, spring and rise: the body's)
 		slab("HallFloor", -hw - 0.3, hw + 0.3, FLOOR, FLOOR + 0.2, HZ - 0.8, zb + 0.2, hallFloor)
 		for _, s in { -1, 1 } do
 			slab("SideWall", s * (hw - T), s * hw, FLOOR, top, HZ, zb, L.lower)
-			slab("FrontWall", s * ow, s * hw, FLOOR, top, HZ, HZ + 0.8, L.lower)
-			-- (quoins at the corners, a lantern on each pier)
-			for k = 0, 4 do
-				b.trim(
-					"Quoin",
-					1.1 - (k % 2) * 0.3,
-					0.8,
-					1.1,
-					b.at(s * (hw - 0.3), FLOOR + 0.6 + k * 1.6, HZ + 0.3),
-					L.frame
-				)
-			end
-			lamp(b.face(s * (ow + 1.5), FLOOR + 3.9, HZ, FRONT), 0.8, true)
+			slab("FrontWall", s * AW, s * hw, FLOOR, top, HZ, HZ + 0.8, L.lower)
+			-- (a lantern on each jamb of the portal)
+			lamp(b.face(s * (AW + 0.75), FLOOR + 3.9, HZ - 0.15, FRONT), 0.8, true)
+			-- our windows, one in each panel: the front bays beside the portal, the back's two bays each side of its
+			-- little door, the right wall's one clear bay behind the turret
+			oursBoth(s * 6.5, FLOOR + 2.8, HZ, FRONT, 0.65)
+			oursBoth(s * 3.6, FLOOR + 2.8, zb, BACK, 0.7)
+			oursBoth(s * 6.4, FLOOR + 2.8, zb, BACK, 0.7)
 		end
+		oursBoth(hw, FLOOR + 2.8, zc + 3.225, V(1, 0, 0), 0.75)
 		slab("BackWall", -hw, hw, FLOOR, top, zb - T, zb, L.lower)
-		slab("Plinth", -hw - 0.2, hw + 0.2, FLOOR, FLOOR + 0.7, zb - 0.1, zb + 0.2, L.stone)
-		archWall("FrontWall", 0, ow, spring, R, top, HZ + 0.4, 0.8, L.lower)
-		-- (proud voussoirs in two stones, a keystone)
-		archRing("ArchStone", 0, ow + 0.45, spring, R + 0.45, HZ + 0.15, 1.3, 0.9, L.frame, nil, L.stone)
-		b.trim("Keystone", 1.1, 1.3, 1.5, b.at(0, spring + R + 0.35, HZ + 0.15), L.frame)
-		b.trim("StringCourse", hw * 2 + 0.5, 0.4, 0.5, b.at(0, top - 0.2, HZ - 0.1), L.frame)
+		archWall("FrontWall", 0, AW, spring, AR, top, HZ + 0.4, 0.8, L.lower)
 		if f >= 12 then
-			-- 12 ivy with white flowers climbs over the great arch (the owner's Meshy ivy at the two haunches)
+			-- 12 the owner's Meshy ivy climbs the hall's two front corners beside the portal (he took the ivy and its
+			-- white flowers off the arch, 2026-11-22: the portal stays clear stone)
 			for _, s in { -1, 1 } do
-				painted("Ivy_Corner", b.face(s * (ow + 0.9), top - 1.7, HZ - 0.05, FRONT), 0.5, 0.2)
-			end
-			for k = 1, 7 do
-				local ax, ay = arc(ow + 0.6, spring, R + 0.6, k)
-				-- (small light clumps: big balls of the leaf green read as dark blobs on the pale stones)
-				b.ball("Ivy", 0.46 - (k % 2) * 0.1, b.at(ax, ay + 0.2, HZ - 0.55), IVY)
-				b.ball("IvyFlower", 0.24, b.at(ax + 0.3, ay + 0.4, HZ - 0.95), WHITE, M.SmoothPlastic)
-				b.ball("IvyFlower", 0.2, b.at(ax - 0.28, ay - 0.05, HZ - 0.95), WHITE, M.SmoothPlastic)
+				painted("Ivy_Corner", b.face(s * (hw - 0.7), FLOOR + 3.3, HZ - 0.25, FRONT), 0.42, 0.14)
 			end
 		end
-		local y2, half2, z2 = top, hw, HZ
+		local y2, half2, z2, zbk = top, hw, HZ, zb
 		if f >= 14 then
-			local st = 3.8
-			y2, half2, z2 = top + st, hw + 0.3, HZ - 0.6
-			slab("Jetty", -half2 - 0.1, half2 + 0.1, top, top + 0.4, z2 - 0.1, zb + 0.2, L.beam)
-			for k = -3, 3 do
-				if k ~= 0 then
-					b.trim("JettyBracket", 0.4, 0.5, 0.7, b.at(k * (hw - 0.6) / 3, top - 0.65, HZ - 0.35), L.board)
-				end
-			end
-			slab("UpperWall", -half2, half2, top + 0.4, y2, z2, z2 + 0.5, L.wall)
-			slab("UpperWall", -half2, half2, top + 0.4, y2, zb - 0.3, zb + 0.2, L.wall)
-			b.timber(b.face(0, top + 0.4 + (st - 0.4) / 2, z2, FRONT), half2 * 2, st - 0.4, L.beam)
+			-- 14 the jettied storey: 4.2 high, 0.6 out in front and 0.2 out behind, its roof the hall's, one storey up
+			y2, half2, z2, zbk, ridgeZ = top + 4.2, hw + 0.3, HZ - 0.6, zb + 0.2, (HZ - 0.6 + zb + 0.2) / 2
+			slab("Jetty", -half2 - 0.1, half2 + 0.1, top - 0.9, top + 0.5, z2 - 0.05, zbk + 0.05, L.beam)
+			slab("UpperWall", -half2, half2, top + 0.5, y2, z2, z2 + 0.5, L.wall)
+			slab("UpperWall", -half2, half2, top + 0.5, y2, zbk - 0.5, zbk, L.wall)
 			for _, s in { -1, 1 } do
-				slab("UpperWall", s * (half2 - 0.5), s * half2, top + 0.4, y2, z2, zb + 0.2, L.wall)
-				b.timber(
-					b.face(s * half2, top + 0.4 + (st - 0.4) / 2, (z2 + zb) / 2, V(s, 0, 0)),
-					zb - z2,
-					st - 0.4,
-					L.beam
-				)
-				local window = b.face(s * 3.9, top + 2.2, z2, FRONT)
-				if not painted("Window_Shutters", window, 0.6, 0.3) then
-					b.window(window, 1.5, 1.7, L.frame, L.glass, { shutters = L.shutters, glow = true })
+				slab("UpperWall", s * (half2 - 0.5), s * half2, top + 0.5, y2, z2, zbk, L.wall)
+				-- (a square window in each front bay beside the middle stud, two in the back's outer bays)
+				for _, x in { 2.4, 6.45 } do
+					ours(b.face(s * x, top + 2.3, z2, FRONT), 0.5, "Window_Square")
 				end
-				flowerBox(window * CFrame.new(0, -1.25, 0), 2.6, s > 0)
+				ours(b.face(s * 5.25, top + 2.3, zbk, BACK), 0.5, "Window_Square")
 			end
+			ours(b.face(0, top + 2.3, zbk, BACK), 0.5, "Window_Square")
 		end
-		frontGable(0, half2, y2, z2, zb, rise, 0.9, L.wall)
-		b.trim("GableRail", half2 * 2 - 0.4, 0.4, 0.25, b.face(0, y2 + 0.2, z2, FRONT) * CFrame.new(0, 0, -0.1), L.beam)
+		-- the roof's mass for the camera: a ridge of the length of the model's, a gable's end wedges at its two ends
+		b.gable(b.at(0, y2, ridgeZ), 2 * (hw - 3.5), zbk - z2, rise, 0.2, L.roof, L.wall, L.board)
+		-- the two hip dormers on the roof's ends, on the back half of the ridge (the model's: face 1 in from the eave)
 		for _, s in { -1, 1 } do
-			b.beam(
-				"GableStrut",
-				0.3,
-				0.3,
-				V(s * half2 * 0.62, y2 + 0.3, z2 - 0.1),
-				V(s * half2 * 0.3, y2 + rise * 0.66, z2 - 0.1),
-				L.beam
-			)
+			ours(b.face(s * (half2 - 1.0), y2 + 2.05, ridgeZ + 2.2, V(s, 0, 0)), 0.33, "Window_Square", 0.42)
 		end
-		crest, roofHalf = y2 + rise, half2
-		heartFace = b.face(0, y2 + rise * 0.48, z2 - 0.3, FRONT)
+		-- a round window in the back gablet
+		ours(b.face(0, y2 + 1.7, zbk, BACK), 0.4, "Window_Round")
+		crest, roofHalf = y2 + rise, (zbk - z2) / 2
+		heartFace = b.face(0, y2 + 1.9, z2 - 0.1, FRONT)
 		interior(hw - T, zb - T, FLOOR + 0.2, top - 1.4)
 	elseif era == 4 then
 		-- A STEEL AND TEAL GLASS VAULT on brick, its brick-and-steel arch open to the front under a glass lunette
@@ -1438,12 +1418,14 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 
 	-- THE HEART over the open front: 2 it comes with the closed gable, and stays
 	if f >= 2 then
-		local s = ({ 1.5, 1.5, 1.5, 1.55, 1.2 })[era]
+		-- (era 3: on the front gablet's face, narrower than the gablet's middle)
+		local s = ({ 1.5, 1.5, 1.1, 1.55, 1.2 })[era]
 		emblem(heartFace, s, if era == 5 then L.gold else ROSE, if era == 5 then M.Metal else nil)
 	end
 
-	-- 9 two dormers with lit windows on the hall's roof, one each side of the egg
-	if f >= 9 then
+	-- 9 two dormers with lit windows on the hall's roof, one each side of the egg (era 3's are the body's, from its first
+	-- level: their windows are in the hall's block)
+	if f >= 9 and era ~= 3 then
 		for _, s in { -1, 1 } do
 			if era == 4 then
 				dormer(s, hw * 0.92, hw * 0.74, top + rise * 0.38, zc)
@@ -1464,7 +1446,7 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		local r = EGG_R[stage]
 		local rw, rt = r * EGG_WIDE, r * EGG_TALL -- the egg as worn
 		local rd = r + 0.25 -- its drum
-		local ze = if stage == 1 then HZ + depth * 0.45 else zc
+		local ze = if era == 3 then ridgeZ elseif stage == 1 then HZ + depth * 0.45 else zc
 		local foot = roofAt(rd) - 0.2 -- (the drum goes down into the roof)
 		local drumTop = crest + ({ 0.9, 1.5, 3.6, 3.6, 6 })[stage]
 		if era == 5 and stage == 4 then
@@ -1749,24 +1731,36 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		end
 	elseif era == 3 then
 		-- a round stone turret under a red cone roof, its chimney behind; the right wing half-timbered
-		local tx, tz, tr = hw + 3.4, HZ + 3.8, 3
-		local th = FLOOR + 12
+		local tx, tz, tr = hw + 2.8, HZ + 3.8, 3.04 -- (the body's turret: set into the hall's end wall)
+		local th = FLOOR + 10.1 -- (the sheet's scale: the cone's eave at 10.5, its apex level with the hall's ridge)
 		b.cyl("Turret", tr, th - FLOOR, b.at(tx, (FLOOR + th) / 2, tz), L.lower)
 		b.cyl("TurretPlinth", tr + 0.25, 0.8, b.at(tx, FLOOR + 0.4, tz), L.stone, nil, false)
 		b.cyl("TurretCornice", tr + 0.35, 0.45, b.at(tx, th - 0.2, tz), L.frame, nil, false)
-		coneRoof(b.at(tx, th, tz), tr + 0.8, 4.4, L.roof, true)
-		chimney(tx + 1.9, tz + 2.6, FLOOR + 15.5, 1.4, L.stone)
-		fireMouth(b.face(tx, FLOOR, tz - tr + 0.35, FRONT), L.frame, L.roof)
-		b.window(b.face(tx, FLOOR + 6.2, tz - tr, FRONT), 1.1, 1.7, L.frame, L.glass, { arch = true, glow = true })
-		b.window(b.face(tx + tr, FLOOR + 7.2, tz, V(1, 0, 0)), 1.1, 1.7, L.frame, L.glass, { arch = true, glow = true })
+		-- (no finial: the chimney is the cone's top, as the sheet draws it)
+		coneRoof(b.at(tx, th, tz), tr + 0.8, 3.2, L.roof, false)
+		-- (the chimney stands in the turret and comes out through its cone)
+		chimney(tx, tz + 1.2, FLOOR + 14.4, 1.4, L.stone)
+		-- (our arched windows, as the hall's: the body's turret is opened behind them; the sheet's lower one in its
+		-- battered foot where the oven mouth was, an upper one in front and on the outer side)
+		ours(b.face(tx, FLOOR + 2.6, tz - 3.45, FRONT), 0.7) -- (the battered foot's face at this height: 3.56 at the floor, 3.40 under the string course)
+		ours(b.face(tx, FLOOR + 8, tz - tr, FRONT), 0.7)
+		ours(b.face(tx + tr, FLOOR + 8, tz, V(1, 0, 0)), 0.7)
 		if f >= 11 then
-			banner(b.face(tx, FLOOR + 11.2, tz - tr - 0.05, FRONT), 1.4, 2.2)
+			banner(b.face(tx, FLOOR + 6.4, tz - tr - 0.05, FRONT), 1.4, 2.2)
 		end
+		-- the wing: walls 6 high under its own gabled roof (the body's), an arched window in the front, the back and
+		-- twice in its outer wall, a round one in each gable
 		local xa, xb = -hw - 5.6, -hw
-		sideRoom(xa, xb, z0, z1, 6.4, L.lower, L.wall)
-		roundWindow(b.face((xa + xb) / 2, FLOOR + 5, z0, FRONT), 0.95)
-		b.window(b.face((xa + xb) / 2, FLOOR + 2, z0, FRONT), 1.6, 1.4, L.frame, L.glass, { glow = true })
-		flowerBox(b.face((xa + xb) / 2, FLOOR + 0.9, z0, FRONT), 2.6)
+		local wx = (xa + xb) / 2
+		sideRoom(xa, xb, z0, z1, 6, L.lower, L.lower)
+		for _, end_ in { 0, 1 } do
+			local wz, out = if end_ == 0 then z0 else z1, if end_ == 0 then FRONT else BACK
+			ours(b.face(wx, FLOOR + 2.6, wz, out), 0.8)
+			ours(b.face(wx, FLOOR + 6.9, wz, out), 0.4, "Window_Round")
+		end
+		for _, dz in { -2.2, 2.2 } do
+			ours(b.face(xa, FLOOR + 2.6, zm + dz, V(-1, 0, 0)), 0.8)
+		end
 	else
 		-- eras 4 and 5: a wing on each side (a glass side vault, then marble with tall windows), and beyond the
 		-- left one the goo boiler with its steel stack, then the marble tower
