@@ -152,3 +152,27 @@ bodies re-cut (no `STILL SHUT`) and uploaded: `BreedingBody3` 11,354 triangles, 
 13) to 1.2 inside; the side wall stops the player from inside at 18.3 across, the back wall from outside at 13.1 deep.
 Shots: `review/breeding-era3-l21-front.jpg`, `-l21-back.jpg`, `-l30-front.jpg`. Not seen: a phone; the egg drum on the
 roof at level 30 is the shared part-built one of every era (not remodelled here).
+
+### The owner's note: windows and the heart balanced (2026-11-23)
+
+"nhà ấp trứng phải căn chỉnh lại vị trí các cửa sổ và emblem cho cân đối". Measured on straight shots in Play (FOV 22
+from 150 out, 9 for the gable) against the body's own numbers:
+
+- Every arched window of the ground storey stood low, its frame on the sill (y FLOOR+2.8 in a panel from the sill's
+  top, FLOOR+1.8, to the mid rail, FLOOR+4.85), and the front two leaned on their corner posts (x 6.5 in a bay from the
+  portal's masonry, 5.3, to the corner post, 7.3). Now each is in the middle of its panel, all one size (0.62): front
+  x 6.3, back 3.375 and 6.25 (bays 2.05 to 4.7 and 5.2 to 7.3), the right wall's at zc + 3.225, all at FLOOR+3.3; the
+  wing's at FLOOR+3.0 (its panel 1.5 to 4.55 over the floor) and its outer wall's at dz 2.1 (bays 0.25 to 3.95).
+- The storey's front had two bays of 4.8 and two of 2.2 (its posts stand under the gablet's at 5.2), and its windows
+  at top+2.3 ran into the lintel (top+2.9). A stud each side at 2.6 now makes three equal bays of 2.2 a side, a window
+  in the middle of each (x 1.3, 3.9, 6.5, y top+1.85); the back's at 0 and 4.8 (its outer bays 2.0 to 7.6).
+- The heart (scale 1.1, centre 1.9 over the gablet's tie) was wider than the gablet at its own top: its lobes lay over
+  the rafters. Now scale 0.9, centre 1.6 over the wall's top: its tip 0.35 over the tie, its lobes 0.26 inside the
+  rafters.
+- The back gablet's round window sat under its apex; now at the middle of the circle its tie and rafters hold (y2 +
+  1.35).
+
+Openings read again (`Breeding3` 38, `BreedingStorey3` 35), the bodies re-cut (no `STILL SHUT`; storey 8,117
+triangles) and uploaded. Seen in Play at 21 (front, back) and 30 (front, the gable close): every window in the middle
+of its panel, the heart inside the gablet. No Breeding error in the console. Shots: `review/breeding-era3-l21-front.jpg`,
+`-l21-back.jpg`, `-l30-front.jpg`, `-l30-gable.jpg`.

@@ -7597,6 +7597,10 @@ def breeding_set(era):
 			lbox(bm, -(gw - 0.45), gw - 0.45, hsp3 - PW, hsp3, -0.06, FR, 0.04)
 			if sg < 0:
 				lbox(bm, -0.2, 0.2, SLL, hsp3 - PW, -0.06, FP, 0.04)
+				# (a stud each side halfway between the middle one and the gablet's post: three equal bays a side, 2.2
+				# wide, a window in the middle of each; the owner, 2026-11-23: the windows "cân đối")
+				for s in (-1, 1):
+					lbox(bm, *sorted((s * 2.4, s * 2.8)), SLL, hsp3 - PW, -0.06, FP, 0.04)
 			F.put(st, t)
 		for s in (-1, 1):
 			t = mk()

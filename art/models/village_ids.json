@@ -1670,7 +1670,7 @@
 		}
 	},
 	"BreedingBody3": {
-		"model": 111287612100720,
+		"model": 87900089992379,
 		"texture": 0,
 		"pieces": {
 			"BreedingBody3_Beam": 133923749964582,
@@ -1680,28 +1680,28 @@
 			"BreedingBody3_Iron": 93147912024772,
 			"BreedingBody3_Lower": 71265712208653,
 			"BreedingBody3_Roof": 101563494201663,
-			"BreedingBody3_Wall": 118685799387618
+			"BreedingBody3_Wall": 139594208382566
 		}
 	},
 	"BreedingRoof3": {
-		"model": 137824527674581,
+		"model": 99735792521246,
 		"texture": 0,
 		"pieces": {
 			"BreedingRoof3_Beam": 73270256786481,
 			"BreedingRoof3_Iron": 80855262809074,
-			"BreedingRoof3_Roof": 107154128441156,
-			"BreedingRoof3_Wall": 71861584167569
+			"BreedingRoof3_Roof": 94185409615078,
+			"BreedingRoof3_Wall": 82213934177070
 		}
 	},
 	"BreedingStorey3": {
-		"model": 80447282504901,
+		"model": 102118983475638,
 		"texture": 0,
 		"pieces": {
-			"BreedingStorey3_Beam": 113558633788516,
+			"BreedingStorey3_Beam": 112095830566815,
 			"BreedingStorey3_Board": 111144998936055,
 			"BreedingStorey3_Iron": 106696418490943,
-			"BreedingStorey3_Roof": 70475893087054,
-			"BreedingStorey3_Wall": 103238637831466
+			"BreedingStorey3_Roof": 118624946284300,
+			"BreedingStorey3_Wall": 74984127114820
 		}
 	}
 }

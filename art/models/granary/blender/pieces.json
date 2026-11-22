@@ -3914,7 +3914,7 @@
      0.0,
      0.0
     ],
-    "signed_volume": 176.042
+    "signed_volume": 178.261
    },
    "BreedingBody3_Lower": {
     "size_studs_xyz": [
@@ -4670,7 +4670,7 @@
      10.208,
      25.5
     ],
-    "triangles": 302,
+    "triangles": 300,
     "origin_location_blender": [
      0.0,
      0.0,
@@ -4736,7 +4736,7 @@
     "signed_volume": 0.05
    }
   },
-  "triangles": 6154
+  "triangles": 6152
  },
  "BreedingStorey3": {
   "objects": {
@@ -4751,13 +4751,13 @@
      12.558,
      25.3
     ],
-    "triangles": 494,
+    "triangles": 532,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 147.883
+    "signed_volume": 146.8
    },
    "BreedingStorey3_Beam": {
     "size_studs_xyz": [
@@ -4770,13 +4770,13 @@
      11.858,
      25.3
     ],
-    "triangles": 1576,
+    "triangles": 1664,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 100.451
+    "signed_volume": 100.952
    },
    "BreedingStorey3_Board": {
     "size_studs_xyz": [
@@ -4836,7 +4836,7 @@
     "signed_volume": 0.05
    }
   },
-  "triangles": 7991
+  "triangles": 8117
  },
  "TrainingBody1": {
   "objects": {

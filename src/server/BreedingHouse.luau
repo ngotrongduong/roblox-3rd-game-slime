@@ -1281,13 +1281,15 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 			slab("FrontWall", s * AW, s * hw, FLOOR, top, HZ, HZ + 0.8, L.lower)
 			-- (a lantern on each jamb of the portal)
 			lamp(b.face(s * (AW + 0.75), FLOOR + 3.9, HZ - 0.15, FRONT), 0.8, true)
-			-- our windows, one in each panel: the front bays beside the portal, the back's two bays each side of its
-			-- little door, the right wall's one clear bay behind the turret
-			oursBoth(s * 6.5, FLOOR + 2.8, HZ, FRONT, 0.65)
-			oursBoth(s * 3.6, FLOOR + 2.8, zb, BACK, 0.7)
-			oursBoth(s * 6.4, FLOOR + 2.8, zb, BACK, 0.7)
+			-- our windows, one in the middle of each panel (the owner, 2026-11-23: "căn chỉnh lại vị trí các cửa sổ ...
+			-- cho cân đối"), all one size: the panel between the sill (FLOOR + 1.8) and the mid rail (FLOOR + 4.85), the
+			-- front bays between the portal's masonry (5.3) and the corner post (7.3), the back's two bays each side of
+			-- its little door (2.05 to 4.7 and 5.2 to 7.3), the right wall's one clear bay behind the turret
+			oursBoth(s * 6.3, FLOOR + 3.3, HZ, FRONT, 0.62)
+			oursBoth(s * 3.375, FLOOR + 3.3, zb, BACK, 0.62)
+			oursBoth(s * 6.25, FLOOR + 3.3, zb, BACK, 0.62)
 		end
-		oursBoth(hw, FLOOR + 2.8, zc + 3.225, V(1, 0, 0), 0.75)
+		oursBoth(hw, FLOOR + 3.3, zc + 3.225, V(1, 0, 0), 0.62)
 		slab("BackWall", -hw, hw, FLOOR, top, zb - T, zb, L.lower)
 		archWall("FrontWall", 0, AW, spring, AR, top, HZ + 0.4, 0.8, L.lower)
 		if f >= 12 then
@@ -1306,13 +1308,15 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 			slab("UpperWall", -half2, half2, top + 0.5, y2, zbk - 0.5, zbk, L.wall)
 			for _, s in { -1, 1 } do
 				slab("UpperWall", s * (half2 - 0.5), s * half2, top + 0.5, y2, z2, zbk, L.wall)
-				-- (a square window in each front bay beside the middle stud, two in the back's outer bays)
-				for _, x in { 2.4, 6.45 } do
-					ours(b.face(s * x, top + 2.3, z2, FRONT), 0.5, "Window_Square")
+				-- (a square window in the middle of each panel, between the sill rail (top + 0.8) and the lintel (top + 2.9):
+				-- the front's three equal bays a side (the middle stud, the studs at 2.6, the gablet's post at 5.2, the corner
+				-- post), the back's middle bay and its two outer ones)
+				for _, x in { 1.3, 3.9, 6.5 } do
+					ours(b.face(s * x, top + 1.85, z2, FRONT), 0.5, "Window_Square")
 				end
-				ours(b.face(s * 5.25, top + 2.3, zbk, BACK), 0.5, "Window_Square")
+				ours(b.face(s * 4.8, top + 1.85, zbk, BACK), 0.5, "Window_Square")
 			end
-			ours(b.face(0, top + 2.3, zbk, BACK), 0.5, "Window_Square")
+			ours(b.face(0, top + 1.85, zbk, BACK), 0.5, "Window_Square")
 		end
 		-- the roof's mass for the camera: a ridge of the length of the model's, a gable's end wedges at its two ends
 		b.gable(b.at(0, y2, ridgeZ), 2 * (hw - 3.5), zbk - z2, rise, 0.2, L.roof, L.wall, L.board)
@@ -1320,10 +1324,11 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		for _, s in { -1, 1 } do
 			ours(b.face(s * (half2 - 1.0), y2 + 2.05, ridgeZ + 2.2, V(s, 0, 0)), 0.33, "Window_Square", 0.42)
 		end
-		-- a round window in the back gablet
-		ours(b.face(0, y2 + 1.7, zbk, BACK), 0.4, "Window_Round")
+		-- a round window in the back gablet, at the middle of the circle its tie and rafters hold
+		ours(b.face(0, y2 + 1.35, zbk, BACK), 0.4, "Window_Round")
 		crest, roofHalf = y2 + rise, (zbk - z2) / 2
-		heartFace = b.face(0, y2 + 1.9, z2 - 0.1, FRONT)
+		-- (the heart inside the front gablet's plaster: its tip 0.35 over the tie, its lobes clear of the rafters)
+		heartFace = b.face(0, y2 + 1.6, z2 - 0.1, FRONT)
 		interior(hw - T, zb - T, FLOOR + 0.2, top - 1.4)
 	elseif era == 4 then
 		-- A STEEL AND TEAL GLASS VAULT on brick, its brick-and-steel arch open to the front under a glass lunette
@@ -1418,8 +1423,8 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 
 	-- THE HEART over the open front: 2 it comes with the closed gable, and stays
 	if f >= 2 then
-		-- (era 3: on the front gablet's face, narrower than the gablet's middle)
-		local s = ({ 1.5, 1.5, 1.1, 1.55, 1.2 })[era]
+		-- (era 3: inside the front gablet's plaster, clear of its rafters and tie)
+		local s = ({ 1.5, 1.5, 0.9, 1.55, 1.2 })[era]
 		emblem(heartFace, s, if era == 5 then L.gold else ROSE, if era == 5 then M.Metal else nil)
 	end
 
@@ -1755,11 +1760,12 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		sideRoom(xa, xb, z0, z1, 6, L.lower, L.lower)
 		for _, end_ in { 0, 1 } do
 			local wz, out = if end_ == 0 then z0 else z1, if end_ == 0 then FRONT else BACK
-			ours(b.face(wx, FLOOR + 2.6, wz, out), 0.8)
+			-- (in the middle of the panel between its sill, FLOOR + 1.5, and its plate, FLOOR + 4.55; the hall's size)
+			ours(b.face(wx, FLOOR + 3.0, wz, out), 0.62)
 			ours(b.face(wx, FLOOR + 6.9, wz, out), 0.4, "Window_Round")
 		end
-		for _, dz in { -2.2, 2.2 } do
-			ours(b.face(xa, FLOOR + 2.6, zm + dz, V(-1, 0, 0)), 0.8)
+		for _, dz in { -2.1, 2.1 } do
+			ours(b.face(xa, FLOOR + 3.0, zm + dz, V(-1, 0, 0)), 0.62)
 		end
 	else
 		-- eras 4 and 5: a wing on each side (a glass side vault, then marble with tall windows), and beyond the

@@ -456,6 +456,12 @@ was left there (this game has none); read it there if a cave is ever wanted.
   "Error" and the MCP lists its id with no mode; stop that process by its command line (`StudioTest.rbxl`) and open
   it again, the id changes. A Blender render that "cannot save" a png was a passing file lock; the same build again
   went through.
+  The owner's note after it ("căn chỉnh lại vị trí các cửa sổ và emblem cho cân đối"). Wrong way: windows placed by
+  eye on the old ones' spots (off their panels by up to a stud, three sizes on one front), storey studs leaving bays
+  of 2.2 and 3.4, a heart wider than the gablet's triangle. Right way: read every bay's two edges off the body's
+  numbers, put each window on the middle of its bay at its panel's half height, one scale a storey, a stud more where
+  a bay is wider than its neighbours, and an emblem that fits its triangle with a hand's clearance under the rafters;
+  then one straight shot a face at FOV 22 and a close one at FOV 9 to check.
 
 ## References
 
