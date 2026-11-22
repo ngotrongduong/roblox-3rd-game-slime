@@ -135,3 +135,52 @@ storey 9583. Proved in Play (StudioTest, levels 21 and 30, front and back, a clo
 no flecks, every window in its panel and open, no error in the console. Also seen: the windmill tower wears the
 same limestone (its colour field is the body's `lower`). The shots above were replaced by this round's, plus
 `review/garden-era3-std-l30-roof.jpg` (the front roof close).
+
+## Era 4 (level 40)
+
+Built as a building from `views/garden_views_era4.webp` (`garden4()` in `tools/blender/landmark_bodies.py`, called from
+`garden_set(4)`; the Kitchen's era 4 is its worked example). Measured on the front with a pixel grid: the 600 px of the
+hall are 18 studs (33.5 px a stud); the plinth 30 px (1.0), the glass to 285 (5.5 over the floor), the head beam to 258
+(6.4), the vault's crown 150 (9.6, so rise 3.2), the great arch 215 px wide (half 3.2, springing 3.9, its top meeting the
+beam at 5.5), the gable ring 300 px (half 4.4, crown about 9.9), the clerestory 200 px (half 3.0, crown 11.4), the
+finial's top 13.6, the pipes level at 11.0 and out to x 5.2, the lanterns at x 4.2 (a gold plate over each). A glass
+barrel vault over glass walls in a steel grid (cells about 1.1), ONE great open arch in the front, a double door in the
+back, the sides in four bays (end bays braced, the middle two arched). Footprint kept: 18 wide (the old aisles' outer
+walls) and 10 deep (`HZ` to `zb`); the nave (hw 5.4) and its aisles are one hall now, `hw` 9. The sheet's side views are
+about 16 deep, so the sides read shorter: INFERRED, the plot ends at the fence behind (`zb` 28.5, the tower beside it).
+
+| What | Drawing | Game before | New |
+|------|---------|-------------|-----|
+| hall | glass walls in a grid, a head beam all round with gold plates, posts at the corners and every 2.5 on the sides | a nave (hw 5.4, wall 9.4) between two aisles, part walls, a glass nave clerestory | one hall: `Wall` glass 1.0 to 5.5, `Beam` posts (corners 0.9, bays 0.5), the head beam 5.5 to 6.4, sill and middle rails in front of the posts, rivets one a joint |
+| plinth | dark steel blocks, a proud block under each corner post | brick `Lower` slabs and a `Frame` cap | `Stone` (the module's slate; `Lower` is the gate piers' brick) in `pblock`s 1.0 high |
+| front | one great open arch ringed in steel under the raised gable ring, lanterns beside it | open nave, a fan of bars, a tie beam | `arch_core` glass piers round the open arch, a steel ring 0.5 wide and jamb posts, the gable ring (half 4.4) with its mullions and a gold boss, the vault's end glass and rib; the lanterns hang on arms at x 4.2 (the module's) |
+| back | double door under the same gable | a glass wall | `Board` leaves in a steel arch (half 1.7, top 4.2), two glass panes, a seam, gold handles and a gold keystone; the plinth stops under it |
+| vault | barrel in ribs and purlins | tiled/glass vault of parts | `Wall` shell (24 sections), seven ribs, nine purlins, a rivet where the crown's purlin crosses each rib |
+| clerestory | glass box on the crown, arched ends, gold finial | a lantern vault of parts | `Wall` glass between mullions (the lit panes are the glass, no neon), arched ends in a ring, a glass barrel with three ribs and a gold ridge, the gold finial (a lathe, top 14.0) |
+| pipes | two copper pipes bending over the roof | none (a pipe from the tower at 18) | `Copper` (new field): out of the clerestory roof at 11.0 to x +-5.2, an elbow, plumb into the vault, a flange at each end, at z 24.3 (the side views put them in the back third) |
+| side lanterns | one at each side's front corner | module | the same two front lanterns seen from the side (they hang in front of the face); nothing added |
+
+Module (`Garden.luau`): `LOOKS[4]` hw 9, wallH 6.4, rise 3.2; `GlassWall` joins `SHELL` (the ghost colliders: the back,
+the sides, the front piers and the lintel over the arch; nothing else of the old nave, aisles, vault or fans is built);
+`bodied` also reads `_Beam` (the greenhouse has no roof field); `Copper` is a slot (`L.accent`, Metal); the lanterns
+moved from x 2.6 to 4.2 on arms from the head beam; the ivy trellis (13) stands on each front pier (x 6.3) and the two
+pots by each side wall inside the hall (they were outside the old nave); the tower's pipe (18) ends on the plinth's
+face (x 9.3); the shelves keep clear of the back door (2.05); the old `fan` helper went with its only user. No windows:
+the era's walls are glass, none of its `ours(` or `b.window` calls were in this branch (so no `openings.json` key).
+
+Absurd points of the sheet (item 29) and what a builder does: the rivets are gold on the sheet, dark iron by rule
+(24), and fewer (the audit's density); the sheet's depth (16) against the 10 the plot gives, kept at 10; the vault's
+front end shows concentric arcs of bars, built as one end rib and the gable ring; the front and back are two views of
+the same two pipes, so they are one pair; the side views' lantern at the front corner is the front's own.
+
+Glass seen from outside (2026-11-23, in Play): the vault's near slope looked empty. A script count found no face wound inward (every island of the Wall has a positive signed volume, the Kitchen's too), and the shell is closed (0.12 thick), so both sides already show. A second look: the slope is tinted but see-through, as a glasshouse is; nothing changed.
+
+Triangles: body 10,072 (Beam 6,360, Wall 1,224, Gold 844, Stone 560, Iron 540, Copper 488, Board 56). Audit: every face
+`ok`, the smallest area 192 sq studs a head (sides).
+
+Still differs: the glass is one thin pane a wall (the game's transparency), not panes in cells; the sheet's gold rivets
+along the head beam and ribs are four or six dark ones a face; the vault's end shows no concentric bars; the sheet's
+plinth blocks are taller and chunkier; the building is 10 deep (sheet about 16); the interior is the module's (shelves,
+bench). Not seen: Studio or a phone (the four elevations and the iso only: `GardenBody4_*.png`). Slots to upload:
+`GardenBody4_Stone`, `_Wall`, `_Beam`, `_Gold`, `_Board`, `_Iron`, `_Copper` (`mesh = 0` until then, the old five are
+gone from `village_ids.json`).

@@ -294,17 +294,6 @@
 			"GardenBody5_Wall": 134326055838864
 		}
 	},
-	"GardenBody4": {
-		"model": 80370374610995,
-		"texture": 0,
-		"pieces": {
-			"GardenBody4_Beam": 133160732620682,
-			"GardenBody4_Frame": 139971063054883,
-			"GardenBody4_Gold": 134751628633975,
-			"GardenBody4_Lower": 106917024323738,
-			"GardenBody4_Roof": 75460222071413
-		}
-	},
 	"BreedingBody4": {
 		"model": 76042546549266,
 		"texture": 0,
@@ -1702,6 +1691,19 @@
 			"KitchenBody4_Shutters": 80075386532766,
 			"KitchenBody4_Stone": 101757044120709,
 			"KitchenBody4_Wall": 139164483292992
+		}
+	},
+	"GardenBody4": {
+		"model": 113224224490363,
+		"texture": 0,
+		"pieces": {
+			"GardenBody4_Beam": 82507686149400,
+			"GardenBody4_Board": 90163460597004,
+			"GardenBody4_Copper": 135083013290530,
+			"GardenBody4_Gold": 107710355559248,
+			"GardenBody4_Iron": 132378470114501,
+			"GardenBody4_Stone": 135764652125517,
+			"GardenBody4_Wall": 106462204922340
 		}
 	}
 }

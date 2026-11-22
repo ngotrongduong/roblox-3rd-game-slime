@@ -99,6 +99,11 @@
     red brick hall in a steel frame by rank, one great arch ringed in steel, a glass barrel vault, a lamp-lit clerestory
     under `SLATE`, the stone chimney tower outside the left wall; wing and dormers gone under it. `KitchenBody4`
     uploaded, 14 windows open, seen at level 40 (`review/kitchen-era4-l40-*.jpg`). Not seen: a phone.
+  - The Garden's era 4 built as a building from its four-side sheet (`garden-remodel.md`, "Era 4"): one steel-and-glass
+    hall 18 by 10 (the nave and aisles of parts gone) under a glass barrel vault, a glass clerestory with a gold finial,
+    two copper pipes (a new `Copper` slot), ONE open front arch under a raised gable ring, a double door at the back,
+    rivets dark iron. `GardenBody4` uploaded, no windows (the walls are glass), seen at level 40
+    (`review/garden-era4-l40-*.jpg`). Not seen: a phone.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 

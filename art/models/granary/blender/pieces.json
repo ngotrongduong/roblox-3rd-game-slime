@@ -3073,103 +3073,141 @@
  },
  "GardenBody4": {
   "objects": {
-   "GardenBody4_Lower": {
+   "GardenBody4_Stone": {
     "size_studs_xyz": [
-     18.0,
-     1.3,
-     9.1
+     19.4,
+     1.1,
+     11.0
     ],
     "centre_studs_xyz": [
      0.0,
-     0.85,
-     23.95
+     0.75,
+     23.5
     ],
-    "triangles": 60,
+    "triangles": 560,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 31.98
+    "signed_volume": 19.88
+   },
+   "GardenBody4_Wall": {
+    "size_studs_xyz": [
+     18.0,
+     10.4,
+     10.02
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     6.4,
+     23.56
+    ],
+    "triangles": 1224,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 93.716
    },
    "GardenBody4_Beam": {
     "size_studs_xyz": [
-     18.73,
-     16.53,
-     10.74
+     19.452,
+     11.7,
+     11.452
     ],
     "centre_studs_xyz": [
      0.0,
-     8.465,
-     23.46
+     6.05,
+     23.5
     ],
-    "triangles": 3544,
+    "triangles": 6360,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 97.697
+    "signed_volume": 168.59
    },
    "GardenBody4_Gold": {
     "size_studs_xyz": [
-     0.892,
-     7.452,
-     9.3
+     19.652,
+     12.55,
+     12.151
     ],
     "centre_studs_xyz": [
      0.0,
-     13.18,
-     22.45
+     7.975,
+     23.5
     ],
-    "triangles": 224,
+    "triangles": 844,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 0.53
+    "signed_volume": 3.958
    },
-   "GardenBody4_Roof": {
+   "GardenBody4_Board": {
     "size_studs_xyz": [
-     18.674,
-     11.774,
-     10.05
+     3.4,
+     4.2,
+     0.25
     ],
     "centre_studs_xyz": [
      0.0,
-     10.678,
-     23.525
+     2.3,
+     28.375
     ],
-    "triangles": 480,
+    "triangles": 56,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 83.924
+    "signed_volume": 3.342
    },
-   "GardenBody4_Frame": {
+   "GardenBody4_Iron": {
     "size_studs_xyz": [
-     18.2,
-     0.2,
-     9.3
+     19.62,
+     7.128,
+     11.62
     ],
     "centre_studs_xyz": [
      0.0,
-     1.6,
-     23.95
+     6.89,
+     23.5
     ],
-    "triangles": 220,
+    "triangles": 540,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 6.572
+    "signed_volume": 0.066
+   },
+   "GardenBody4_Copper": {
+    "size_studs_xyz": [
+     11.731,
+     2.747,
+     1.4
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.473,
+     24.3
+    ],
+    "triangles": 488,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 8.001
    }
   },
-  "triangles": 4528
+  "triangles": 10072
  },
  "GardenBody5": {
   "objects": {

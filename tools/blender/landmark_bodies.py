@@ -5911,9 +5911,9 @@ def box_room(out, mk, xa, xb, za, zb, v0, v1, slot, faces="fob", n0=-T):
 # (only the house across the back of the garden: fence, gate, beds, water tower, the glass and the kit's pieces stay
 # the module's)
 
-G_FIELDS = ("Stone", "Wall", "Lower", "Beam", "Gold", "Board", "Roof", "Frame", "Glass", "Shutters", "Iron")
+G_FIELDS = ("Stone", "Wall", "Lower", "Beam", "Gold", "Board", "Roof", "Frame", "Glass", "Shutters", "Iron", "Copper")
 GF, G_Z0, G_Z1 = 0.2, 18.5, 28.5  # the module's FLOOR, HZ and zb: its floor, its front wall and its back wall
-G_LOOK = {1: (5.4, 6.41, 4.2), 2: (6.5, 6.55, 5.55), 3: (7.2, 4.5, 4.7), 4: (5.4, 9.4, 5.4), 5: (5.5, 9.0, 3.2)}  # hw, wallH, rise
+G_LOOK = {1: (5.4, 6.41, 4.2), 2: (6.5, 6.55, 5.55), 3: (7.2, 4.5, 4.7), 4: (9.0, 6.4, 3.2), 5: (5.5, 9.0, 3.2)}  # hw, wallH, rise
 # (Iron: the rivets on the timbers' joints, dark as the Granary's, every era; the owner, 2026-11-19)
 G_PAINT = {
 	1: dict(Stone=rgb(150, 146, 138), Wall=rgb(240, 212, 178), Lower=rgb(182, 106, 50), Beam=rgb(172, 98, 42),
@@ -5932,6 +5932,8 @@ G_PAINT = {
 		Gold=rgb(236, 192, 76), Board=rgb(236, 192, 76), Roof=rgb(44, 84, 170), Frame=rgb(236, 192, 76),
 		Glass=rgb(250, 204, 112), Shutters=rgb(236, 192, 76), Iron=IRON),
 }
+for _p in G_PAINT.values():
+	_p["Copper"] = rgb(226, 132, 78)  # (the era-4 greenhouse's pipes; no other era writes it, so it has no mesh there)
 G_NAMES = dict(body="GardenBody{}", truss="GardenTruss1", gable="GardenGable1", lean="GardenLean1", roof="GardenRoof3",
 	storey="GardenStorey3", dormer="GardenDormer2")
 GARDEN = {}
@@ -6093,6 +6095,221 @@ def straw_tier(m, zc, y0, y1, a, c, p=2.0, cut=None, crown=None):
 		m.f.append((rows[i][-1], rows[j][-1], mid[j], mid[i]))
 		m.f.append((mid[i], mid[j], cap))
 		m.f.append((rows[j][0], rows[i][0], low))
+
+
+def garden4(body, mk, hw, Z0, Z1):
+	# era 4, the slime-tech GREENHOUSE (LOOKS[4] of Garden.luau), remodelled 2026-11-23 on views/garden_views_era4.webp
+	# (the front's 600 px are the hall's 18 studs: 33.5 px a stud; docs/areas/village-v2/garden-remodel.md, "Era 4"): an
+	# all-glass hall 18 wide and 10 deep in a steel frame on a dark plinth of blocks: glass walls in a grid under a head
+	# beam, ONE great open arch in the front ringed in steel, a double door in the back, a glass barrel vault (spring 6.4,
+	# rise 3.2) in ribs and purlins with a raised arched gable ring at each end, a raised glass clerestory on the crown
+	# with a gold finial, two copper pipes bending over the roof. The sheet's depth (about 16) is INFERRED shorter: the
+	# module's plot is 10 deep. Heights above the floor are `h`, in the module's y `Y(h)`. Lanterns, the interior, the
+	# pipe from the tower and the colliders are the module's.
+	ZC, e = (Z0 + Z1) / 2, (Z1 - Z0) / 2
+	PL, GL, BT = 1.0, 5.5, 6.4  # the plinth's top, the glass's top (the head beam's foot), the head beam's top
+	MID = 3.25  # the rail across the glass
+	RISE = 3.2
+	P1 = 0.45
+	FM = P1 / RANK_FACE["post"]
+	FR = FM * RANK_FACE["rail"]
+	FB = FM * RANK_FACE["brace"]
+	RR = 0.13  # a rivet's radius (0.34 in the game at the Garden's 2.6)
+
+	def Y(h):
+		return GF + h
+
+	spring = Y(BT)
+	A_HALF, A_SPRING, A_RISE, A_RING = 3.2, 3.9, 1.6, 0.5  # the great arch (its top meets the head beam)
+	G_HALF, G_RISE, G_RING = 4.4, 3.0, 0.5  # the raised gable ring over each end
+	D_HALF, D_SPRING, D_RISE, D_RING = 1.7, 3.0, 1.2, 0.35  # the back door
+	C_HALF, C_SPRING, C_RISE = 3.0, Y(10.2), 1.2  # the clerestory
+	cz0, cz1 = Z0 + 2.6, Z1 - 2.6
+	PIPE_Z = Z1 - 4.2
+
+	def rivet(t, u, v, n=None):
+		G.stud(t["Iron"], (u, FM - 0.02 if n is None else n, v), (0, 1, 0), RR)
+
+	def post(t, u, v0, v1, w):
+		lbox(t["Beam"], u - w / 2, u + w / 2, v0, v1, -0.1, P1, 0.08)
+
+	def head(t, u0, u1):
+		lbox(t["Beam"], u0, u1, Y(GL), Y(BT), -0.1, FM, 0.08)
+
+	def rails(t, u0, u1):
+		# the sill rail over the plinth, the middle rail (it runs in front of the posts)
+		lbox(t["Beam"], u0, u1, Y(PL), Y(PL) + 0.25, -0.1, FR)
+		lbox(t["Beam"], u0, u1, Y(MID) - 0.14, Y(MID) + 0.14, -0.1, FR)
+
+	def glaze(t, u0, u1, v0, v1, cells, rows, mid=False):
+		# the grid of a glass panel: mullions, and rails (the middle one is `rails`')
+		for k in range(1, cells):
+			u = u0 + (u1 - u0) * k / cells
+			lbox(t["Beam"], u - 0.07, u + 0.07, v0, v1, -0.2, 0.1)
+		for j in range(1, rows):
+			v = v0 + (v1 - v0) * j / rows
+			if not (mid and abs(v - Y(MID)) < 0.3):
+				lbox(t["Beam"], u0, u1, v - 0.07, v + 0.07, -0.2, 0.14)
+
+	def at_u(m, du, fn):
+		i0 = len(m.v)
+		fn()
+		for i in range(i0, len(m.v)):
+			x, y, z = m.v[i]
+			m.v[i] = (x + du, y, z)
+
+	def brace(t, a, b, cuts):
+		du, dv = b[0] - a[0], b[1] - a[1]
+		member(t["Beam"], (a[0] - du * 0.3, a[1] - dv * 0.3), (b[0] + du * 0.3, b[1] + dv * 0.3), 0.45, -0.09, FB, cuts)
+
+	def shell(m, half, sp, rise, z0, z1, thick, n):
+		# a barrel of glass from z0 to z1 (one closed sweep along the arch)
+		secs = []
+		for k in range(n + 1):
+			(xi, yi), (xo, yo) = ell(half, sp, rise, math.pi * k / n, -thick), ell(half, sp, rise, math.pi * k / n)
+			secs.append([(xi, -z0, yi), (xo, -z0, yo), (xo, -z1, yo), (xi, -z1, yi)])
+		G.sweep(m, secs)
+
+	def arch_rib(m, half, sp, rise, z, w, g0, g1, n):
+		secs = []
+		for k in range(n + 1):
+			(x0, y0), (x1, y1) = (ell(half, sp, rise, math.pi * k / n, g) for g in (g0, g1))
+			secs.append([(x0, -(z - w / 2), y0), (x1, -(z - w / 2), y1), (x1, -(z + w / 2), y1), (x0, -(z + w / 2), y0)])
+		G.sweep(m, secs)
+
+	def end_face(t, back):
+		# a gable end: glass walls in the grid, the posts, the head beam and gold plates, the vault's end glass in its
+		# rib, the raised ring with its grid and gold boss, the plinth blocks
+		if back:
+			arch_core(t["Wall"], 0, D_HALF, Y(D_SPRING), D_RISE, -hw + 0.1, hw - 0.1, Y(PL), Y(GL), -0.3, -0.1)
+		else:
+			arch_core(t["Wall"], 0, A_HALF, Y(A_SPRING), A_RISE, -hw + 0.1, hw - 0.1, Y(PL), Y(GL), -0.3, -0.1)
+		gap = (D_HALF + D_RING) if back else A_HALF
+		block_rows(t["Stone"], -hw - 0.45, hw + 0.45, Y(0), Y(PL), -0.05, 0.3, 1, 2.0, lambda v: gap, blk=pblock)
+		inner = (D_HALF + D_RING) if back else (A_HALF + 0.6)
+		for s in (-1, 1):
+			pblock(t["Stone"], min(s * (hw - 0.8), s * (hw + 0.7)), max(s * (hw - 0.8), s * (hw + 0.7)), Y(0), Y(PL) + 0.1,
+				-0.1, 0.5)
+			post(t, s * hw, Y(0), Y(BT), 0.9)
+			rivet(t, s * hw, Y((GL + BT) / 2))
+			rivet(t, s * hw, Y(MID), FR - 0.02)
+			a, b = sorted((s * inner, s * (hw - 0.45)))
+			rails(t, a, b)
+			glaze(t, a, b, Y(PL), Y(GL), max(2, round((b - a) / 1.1)), 4, True)
+			lbox(t["Gold"], s * 4.2 - 0.6, s * 4.2 + 0.6, Y(5.6), Y(6.3), FM, FM + 0.1, 0.03)
+		head(t, -hw - 0.5, hw + 0.5)
+		if back:
+			ring_band(t["Beam"], D_HALF, Y(D_SPRING), D_RISE, 0.0, D_RING, -0.35, FR)
+			for s in (-1, 1):
+				lbox(t["Beam"], min(s * D_HALF, s * (D_HALF + D_RING)), max(s * D_HALF, s * (D_HALF + D_RING)), Y(0),
+					Y(D_SPRING), -0.35, FR, 0.04)
+			dpts = [(-D_HALF, Y(0)), (D_HALF, Y(0))] + [ell(D_HALF, Y(D_SPRING), D_RISE, math.pi * k / 12) for k in range(13)]
+			G.prism(t["Board"], dpts, -0.25, 0.0)
+			lbox(t["Beam"], -0.05, 0.05, Y(0), Y(D_SPRING + D_RISE), -0.25, 0.1)
+			for s in (-1, 1):
+				ua, ub = sorted((s * 0.2, s * 1.45))
+				pp = [(ua, Y(2.1)), (ub, Y(2.1))] + [ell((ub - ua) / 2, Y(3.2), 0.5, math.pi * k / 8) for k in range(9)]
+				G.prism(t["Wall"], [(x + (ua + ub) / 2 if i > 1 else x, v) for i, (x, v) in enumerate(pp)], 0.0, 0.07)
+				lbox(t["Gold"], s * 0.14 - 0.06, s * 0.14 + 0.06, Y(1.5), Y(2.2), 0.0, 0.22, 0.02)
+			lbox(t["Gold"], -0.5, 0.5, Y(D_SPRING + D_RISE + 0.1), Y(D_SPRING + D_RISE + 0.6), FR, FR + 0.1, 0.03)
+		else:
+			ring_band(t["Beam"], A_HALF, Y(A_SPRING), A_RISE, 0.0, A_RING, -0.35, FM)
+			for s in (-1, 1):
+				lbox(t["Beam"], min(s * A_HALF, s * 3.8), max(s * A_HALF, s * 3.8), Y(PL), Y(A_SPRING), -0.35, P1, 0.08)
+		pts = [ell(hw, spring, RISE, math.pi * k / 24) for k in range(25)]
+		G.prism(t["Wall"], pts, -0.3, -0.1)
+		ring_band(t["Beam"], hw, spring, RISE, 0.0, 0.3, -0.3, FR)
+		ring_band(t["Beam"], G_HALF, spring, G_RISE, 0.0, G_RING, -0.3, FM)
+		for u in (-2.2, 0.0, 2.2):
+			lbox(t["Beam"], u - 0.08, u + 0.08, spring, spring + G_RISE * math.sqrt(1 - (u / G_HALF) ** 2), -0.2, FR)
+		lbox(t["Beam"], -3.8, 3.8, spring + 1.4, spring + 1.55, -0.2, FR)
+		G.ball(t["Gold"], (0, FM - 0.05, spring + G_RISE + G_RING / 2), 0.42)
+
+	front, back = Face(0, 0, -Z0), Face(math.pi, 0, -Z1)
+	t = mk()
+	end_face(t, False)
+	front.put(body, t)
+	t = mk()
+	end_face(t, True)
+	back.put(body, t)
+
+	# THE SIDES (u = s * (z - ZC): the front is at -s * e): plinth blocks, the glass, the posts every 2.5, the end bays
+	# braced, the middle two arched, the gold plate at the front end of the head beam
+	for s, F in ((1, Face(-math.pi / 2, hw, -ZC)), (-1, Face(math.pi / 2, -hw, -ZC))):
+		t = mk()
+		block_rows(t["Stone"], -e, e, Y(0), Y(PL), -0.05, 0.3, 1, 2.0, blk=pblock)
+		lbox(t["Wall"], -e + 0.05, e - 0.05, Y(PL), Y(GL), -0.3, -0.1)
+		head(t, -e - 0.3, e + 0.3)
+		rails(t, -e, e)
+		for u in (-2.5, 0.0, 2.5):
+			post(t, u, Y(PL), Y(GL), 0.5)
+			rivet(t, u, Y((GL + BT) / 2))
+			rivet(t, u, Y(MID), FR - 0.02)
+		for ua, ub in ((-e + 0.25, -2.75), (2.75, e - 0.25)):
+			uc = (ua + ub) / 2
+			glaze(t, ua, ub, Y(PL), Y(GL), 2, 4, True)
+			a1, a2, b = (ua, Y(3.9)), (ub, Y(3.9)), (uc, Y(GL))
+			brace(t, a1, b, [cut_v(Y(GL), -1), cut_u(a1[0], 1), cut_u(b[0], -1)])
+			brace(t, a2, b, [cut_v(Y(GL), -1), cut_u(a2[0], -1), cut_u(b[0], 1)])
+		for uc in (-1.25, 1.25):
+			def bay(uc=uc):
+				ring_band(t["Beam"], 1.0, Y(4.4), 1.1, 0.0, 0.16, -0.2, 0.12)
+				lbox(t["Beam"], -0.07, 0.07, Y(4.4), Y(5.5), -0.2, 0.1)
+			glaze(t, uc - 1.0, uc + 1.0, Y(PL), Y(4.4), 2, 3, True)
+			at_u(t["Beam"], uc, bay)
+		fu = -s * e
+		lbox(t["Gold"], fu + s * 0.4 - 0.55, fu + s * 0.4 + 0.55, Y(5.6), Y(6.3), FM, FM + 0.1, 0.03)
+		F.put(body, t)
+
+	# THE VAULT: a glass barrel from the front's end glass to the back's, seven ribs between, nine purlins over them
+	# (a rivet where the crown's purlin crosses each rib)
+	shell(body["Wall"], hw, spring, RISE, Z0 + 0.1, Z1 - 0.1, 0.12, 24)
+	for k in range(-3, 4):
+		arch_rib(body["Beam"], hw, spring, RISE, ZC + k * 1.25, 0.34, -0.1, 0.4, 24)
+	for k in range(1, 10):
+		x, y = ell(hw, spring, RISE, math.pi * k / 10, 0.45)
+		roll(body["Beam"], (x, -(Z0 + 0.1), y), (x, -(Z1 - 0.1), y), 0.1, 6)
+	for k in range(-3, 4):
+		G.stud(body["Iron"], (0, -(ZC + k * 1.25), spring + RISE + 0.55), (0, 0, 1), RR)
+
+	# THE CLERESTORY on the crown: lit glass between steel mullions along both sides, an arched glass end with its ring, the
+	# glass barrel over it in two ribs and a ridge of gold, the gold finial
+	for ang, ox in ((-math.pi / 2, C_HALF), (math.pi / 2, -C_HALF)):
+		t = mk()
+		ua, ub = cz0 - ZC, cz1 - ZC
+		lbox(t["Wall"], ua, ub, Y(9.3), C_SPRING, -0.25, -0.05)
+		lbox(t["Beam"], ua, ub, Y(9.2), Y(9.6), -0.1, FR)
+		lbox(t["Beam"], ua, ub, C_SPRING - 0.2, C_SPRING + 0.2, -0.1, FR)
+		for k in range(7):
+			u = ua + 0.1 + k * (ub - ua - 0.2) / 6
+			lbox(t["Beam"], u - 0.08, u + 0.08, Y(9.6), C_SPRING - 0.2, -0.1, P1 * 0.7)
+		Face(ang, ox, -ZC).put(body, t)
+	for zE, ang in ((cz0, 0.0), (cz1, math.pi)):
+		t = mk()
+		pts = [(-C_HALF, Y(9.2)), (C_HALF, Y(9.2))] + [ell(C_HALF, C_SPRING, C_RISE, math.pi * k / 16) for k in range(17)]
+		G.prism(t["Wall"], pts, -0.25, 0.0)
+		lbox(t["Beam"], -C_HALF - 0.2, C_HALF + 0.2, Y(9.2), Y(9.6), -0.25, FR)
+		ring_band(t["Beam"], C_HALF, C_SPRING, C_RISE, 0.0, 0.3, -0.25, FR)
+		for u in (-1.5, 0.0, 1.5):
+			lbox(t["Beam"], u - 0.08, u + 0.08, Y(9.6), C_SPRING + C_RISE * math.sqrt(1 - (u / C_HALF) ** 2), -0.2, P1 * 0.7)
+		Face(ang, 0, -zE).put(body, t)
+	shell(body["Wall"], C_HALF, C_SPRING, C_RISE, cz0, cz1, 0.1, 16)
+	for z in (cz0 + 0.17, ZC, cz1 - 0.17):
+		arch_rib(body["Beam"], C_HALF, C_SPRING, C_RISE, z, 0.34, -0.08, 0.3, 16)
+	roll(body["Gold"], (0, -(cz0 - 0.1), C_SPRING + C_RISE + 0.28), (0, -(cz1 + 0.1), C_SPRING + C_RISE + 0.28), 0.14)
+	G.lat(body["Gold"], [(r, GF + h) for r, h in ((0.0, 11.15), (0.9, 11.15), (0.9, 11.35), (0.7, 11.55), (0.7, 11.75),
+		(0.55, 12.0), (0.3, 12.35), (0.3, 12.8), (0.5, 13.05), (0.6, 13.4), (0.5, 13.75), (0.22, 14.0), (0.0, 14.05))],
+		10, 0, -ZC)
+
+	# THE COPPER PIPES: out of the clerestory's roof level over to x 5.2, an elbow, and plumb down into the vault, a
+	# flange at each end (a pipe joins two things)
+	for s in (-1, 1):
+		a, b, c = (s * 2.0, -PIPE_Z, Y(11.0)), (s * 5.2, -PIPE_Z, Y(11.0)), (s * 5.2, -PIPE_Z, Y(8.9))
+		roll(body["Copper"], a, b, 0.42, 10)
+		roll(body["Copper"], b, c, 0.42, 10)
+		G.ball(body["Copper"], b, 0.6)
+		roll(body["Copper"], (s * 2.3, -PIPE_Z, Y(11.0)), (s * 2.45, -PIPE_Z, Y(11.0)), 0.68, 10)
+		roll(body["Copper"], (s * 5.2, -PIPE_Z, Y(9.42)), (s * 5.2, -PIPE_Z, Y(9.24)), 0.7, 10)
 
 
 def garden_set(era):
@@ -6846,78 +7063,7 @@ def garden_set(era):
 				mbox(st["Beam"], s * (half - 0.5), s * (half + 0.1), top + 0.5, hfb, zf - d * 0.1, zf + d * 0.5, 0.05)
 		g3_roof(st, ry, half, z0, z1, True)
 	elif era == 4:
-		# A GREENHOUSE: riveted black steel on brick plinths (the glass is the game's), a shingled barrel vault over
-		# the nave with a raised lantern vault, a lower roof over each aisle
-		ax, spring, R, eave, az = 9.0, top, rise, GF + 4.6, Z0 + 0.9
-		low, cap, roof = body["Lower"], body["Frame"], body["Roof"]
-
-		def plinth(xa, xb, za, zb):
-			mbox(low, xa, xb, GF, GF + 1.3, za, zb)
-			mbox(cap, xa - 0.1, xb + 0.1, GF + 1.3, GF + 1.5, za - 0.1, zb + 0.1, 0.04)
-			mbox(beam, xa - 0.07, xb + 0.07, GF, GF + 0.24, za - 0.07, zb + 0.07, 0.03)
-
-		plinth(-ax, ax, Z1 - T, Z1)
-		zg = Z1 - T / 2  # the back wall's glass
-		for k in range(1, 8):
-			x = -ax + k * ax / 4
-			mbox(beam, x - 0.13, x + 0.13, GF + 1.5, eave - 0.2, zg - 0.18, zg + 0.18)
-		mbox(beam, -ax, ax, GF + 2.92, GF + 3.18, zg - 0.16, zg + 0.16)
-		mbox(beam, -hw, hw, eave - 0.18, eave + 0.18, zg - 0.2, zg + 0.2)
-		for x in (-2.7, 0, 2.7):
-			mbox(beam, x - 0.13, x + 0.13, eave + 0.18, spring, zg - 0.18, zg + 0.18)
-		mbox(beam, -hw, hw, GF + 6.9, GF + 7.16, zg - 0.16, zg + 0.16)
-		for s in (-1, 1):
-			x = s * hw
-			# the nave's posts to the vault, a riveted web from the front one back to the aisle, the plate on them
-			for z in (Z0, Z1):
-				mbox(beam, x - 0.33, x + 0.33, GF, top, z - 0.33, z + 0.33, 0.04)
-			for k in range(8):
-				G.stud(beam, (x, -Z0 + 0.33, GF + 0.7 + k * 1.2), (0, 1, 0), 0.1)
-			mbox(beam, x - 0.12, x + 0.12, GF, top - 0.5, Z0, az + 0.1)
-			mbox(beam, x - 0.28, x + 0.28, spring - 0.53, spring + 0.03, Z0, Z1, 0.04)
-			mbox(beam, x - 0.23, x + 0.23, GF + 6.9, spring - 0.5, ZC - 0.23, ZC + 0.23)
-			mbar(beam, (x, spring - 2.2, Z0), (s * (hw - 2), spring - 0.3, Z0), 0.4, 0.4)
-			# the aisle: plinths, corner posts, plates at its eaves, its roof under five ribs
-			plinth(min(x, s * ax), max(x, s * ax), az, az + T)
-			plinth(min(s * (ax - T), s * ax), max(s * (ax - T), s * ax), az + T, Z1 - T)
-			for z in (az, Z1):
-				mbox(beam, s * ax - 0.26, s * ax + 0.26, GF, eave + 0.2, z - 0.26, z + 0.26, 0.04)
-				mbox(beam, x, s * ax, eave - 0.23, eave + 0.23, z - 0.23, z + 0.23, 0.04)
-			mbox(beam, s * ax - 0.23, s * ax + 0.23, eave - 0.23, eave + 0.23, az, Z1, 0.04)
-			tiled(roof, "z", (s * (ax + 0.3), eave + 0.15), (x, GF + 6.8), az, Z1, 3, 0.18, 0.08)
-			for i in range(5):
-				z = az + i * (Z1 - az) / 4
-				mbar(beam, (x, GF + 6.88, z), (s * (ax + 0.3), eave + 0.23, z), 0.25, 0.28)
-			# glazing bars: the aisle's outer wall, the clerestory over the aisle's roof
-			zf, xm = az + T / 2, s * (hw + ax) / 2  # (the aisle's front)
-			mbox(beam, xm - 0.13, xm + 0.13, GF + 1.5, eave - 0.2, zf - 0.18, zf + 0.18)
-			mbox(beam, x, s * ax, GF + 2.92, GF + 3.18, zf - 0.16, zf + 0.16)
-			xg = s * (ax - T / 2)
-			for k in (1, 2, 3):
-				z = az + T + k * (Z1 - az - T * 2) / 4
-				mbox(beam, xg - 0.18, xg + 0.18, GF + 1.5, eave - 0.2, z - 0.13, z + 0.13)
-			mbox(beam, xg - 0.16, xg + 0.16, GF + 2.92, GF + 3.18, az + T, Z1 - T)
-			mbox(beam, x - 0.2, x + 0.2, GF + 6.65, GF + 6.95, az, Z1)
-			for k in (1, 2, 4, 5):
-				z = az + k * (Z1 - az) / 6
-				mbox(beam, x - 0.18, x + 0.18, GF + 6.95, spring - 0.5, z - 0.13, z + 0.13)
-		# the tie beam across the front, riveted; the vault; the fans' bars and a gold hub
-		mbox(beam, -hw - 0.35, hw + 0.35, spring - 0.28, spring + 0.28, Z0 - 0.28, Z0 + 0.28, 0.05)
-		for k in range(-5, 6):
-			G.stud(beam, (k * 1.0, -Z0 + 0.28, spring), (0, 1, 0), 0.1)
-		barrel(roof, beam, hw, spring, R, Z0, Z1, [(Z0 + i * (Z1 - Z0) / 4, 0.18) for i in range(5)], 0.2, (-0.25, 0.45), 7)
-		for z in (Z0 - 0.08, Z1 + 0.08):
-			for k in range(1, 8):
-				x, y = arch_at(hw - 0.15, spring, R - 0.15, math.radians(k * 22.5))
-				mbar(beam, (0, spring + 0.3, z), (x, y, z), 0.14, 0.14)
-		t = mk()
-		G.cog(t["Gold"], 0, spring + 0.3, 0.45, 0.28, 0.5, 8)
-		front.put(body, t)
-		r2 = 2.0
-		s2 = spring + math.sqrt(R * R - r2 * r2) - 0.15
-		lz0, lz1 = Z0 + 1.6, Z1 - 1.6
-		barrel(roof, beam, r2, s2, r2, lz0, lz1, [(lz0, 0.15), (ZC, 0.12), (lz1, 0.15)], 0.14, (-0.12, 0.26), 3)
-		roll(body["Gold"], (0, -lz0 + 0.2, s2 + r2 + 0.3), (0, -lz1 - 0.2, s2 + r2 + 0.3), 0.14)
+		garden4(body, mk, hw, Z0, Z1)
 	else:
 		# A PALM HOUSE: a marble hall behind a pediment, a gold-ringed portal, an entablature all round, a wing each side
 		aw, spring, R = 2.6, GF + 5, 2.4

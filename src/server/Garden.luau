@@ -63,7 +63,7 @@ for name in
 			.. "FrameRail GablePost Quoin Plinth Keystone Cornice BayWall BayRoof Bressummer JettyBracket UpperWall "
 			.. "PlinthCap SteelPost NavePlate AislePlate AisleRoof AisleRib Bracket Vault Purlin VaultRib FanBar "
 			.. "FanHub VaultRidge Stylobate WingWall WingRoof WingCornice WingPlinth Pilaster ArchGold Entablature "
-			.. "Frieze ColdFrameFoot ColdFrameBar",
+			.. "Frieze ColdFrameFoot ColdFrameBar GlassWall",
 		"%a+"
 	)
 do
@@ -71,7 +71,7 @@ do
 end
 
 type Look = {
-	hw: number, -- half the house's width (its nave at era 4, its hall at era 5)
+	hw: number, -- half the house's width (its hall at eras 4 and 5)
 	depth: number,
 	wallH: number, -- the walls' height over the floor (where the vault springs at era 4)
 	rise: number, -- the roof's height over the walls
@@ -198,10 +198,10 @@ local LOOKS: { Look } = {
 		},
 	},
 	{ -- 4 slime tech
-		hw = 5.4,
+		hw = 9, -- (the greenhouse hall, measured on the four-side sheet: docs/areas/village-v2/garden-remodel.md, "Era 4")
 		depth = 10,
-		wallH = 9.4,
-		rise = 5.4,
+		wallH = 6.4, -- (the head beam's top, where the glass vault springs)
+		rise = 3.2,
 		wall = C(100, 230, 200), -- (the sheet's glass is a saturated mint)
 		lower = C(198, 112, 74),
 		stone = C(92, 94, 100),
@@ -634,31 +634,6 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 			end
 		end
 	end
-	-- the filling under an arch, from `spring` up to the arch: a glass fan
-	local function fan(half: number, spring: number, R: number, z: number, colour: Color3, material: Enum.Material?)
-		for _, s in { -1, 1 } do
-			for k = 0, 3 do
-				local px, py = arc(half, spring, R, k)
-				local qx, qy = arc(half, spring, R, k + 1)
-				slab("Fan", s * qx, s * px, spring, py, z - 0.08, z + 0.08, colour, material)
-				b.wedge(
-					"Fan",
-					0.16,
-					qy - py,
-					px - qx,
-					frame
-						* CFrame.fromMatrix(
-							Vector3.new(s * (px + qx) / 2, (py + qy) / 2, z),
-							Vector3.new(0, 0, s),
-							Vector3.new(0, 1, 0),
-							Vector3.new(-s, 0, 0)
-						),
-					colour,
-					material
-				)
-			end
-		end
-	end
 	-- the ring of an arch: eight bars `deep` through the wall and `thick` across, every other one `colour2`
 	local function archRing(
 		name: string,
@@ -1037,7 +1012,8 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 	-- has come, the shell below is still built but as a ghost (Architecture's `b.ghost`): its solid parts are the
 	-- collision inside the model, its trim is left out. The glass, the lanterns and every feature stay.
 	local bodyName = "GardenBody" .. era
-	local bodied = LibraryKit.find(bodyName .. "_Roof") ~= nil
+	-- (era 4's greenhouse has no roof field: its vault is glass in the Wall and Beam meshes)
+	local bodied = LibraryKit.find(bodyName .. "_Roof") ~= nil or LibraryKit.find(bodyName .. "_Beam") ~= nil
 	local function shell(on: boolean)
 		b.ghost(if on and bodied then SHELL else nil)
 	end
@@ -1054,6 +1030,7 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		{ "Glass", L.glass, M.Neon },
 		{ "Shutters", L.shutters },
 		{ "Iron", IRON }, -- (the rivets on the timbers' joints, dark as the Granary's)
+		{ "Copper", L.accent }, -- (era 4's two pipes over the vault)
 	}
 	local function worn(model: string)
 		for _, slot in slots do
@@ -1544,148 +1521,43 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		end
 		interior(hw - T, zb - T, FLOOR + 0.2, top - 0.9)
 	elseif era == 4 then
-		-- A GREENHOUSE: a nave under a glass vault between two glass aisles, black steel on a brick plinth
-		local ax = 9 -- the aisles' outer walls
-		local spring, R = top, rise
-		local eave = FLOOR + 4.6 -- the aisles' eaves
-		local az = HZ + 0.9 -- the aisles' front
-		slab("HouseFloor", -ax - 0.3, ax + 0.3, FLOOR, FLOOR + 0.2, HZ - 0.8, zb + 0.2, L.stone)
-		-- the walls: a brick plinth, glass over it
-		local function glassWall(xa: number, xb: number, z0: number, z1: number, y1: number)
-			slab("Plinth", xa, xb, FLOOR, FLOOR + 1.3, z0, z1, L.lower)
-			slab("PlinthCap", xa - 0.1, xb + 0.1, FLOOR + 1.3, FLOOR + 1.5, z0 - 0.1, z1 + 0.1, L.frame)
-			local thin = 0.2
-			if xb - xa > z1 - z0 then
-				slab("GlassWall", xa, xb, FLOOR + 1.5, y1, (z0 + z1) / 2 - thin / 2, (z0 + z1) / 2 + thin / 2, L.wall)
-			else
-				slab("GlassWall", (xa + xb) / 2 - thin / 2, (xa + xb) / 2 + thin / 2, FLOOR + 1.5, y1, z0, z1, L.wall)
-			end
-		end
-		glassWall(-ax, ax, zb - T, zb, eave)
-		slab("GlassWall", -hw, hw, eave, spring, zb - 0.4, zb - 0.2, L.wall)
+		-- A GREENHOUSE: an all-glass hall in a steel frame, the body from Blender (tools/blender/landmark_bodies.py
+		-- `garden4`, measured on views/garden_views_era4.webp): glass walls in a grid on a dark plinth, ONE great arch open
+		-- in the front, a double door in the back, a glass barrel vault with a raised clerestory, two copper pipes over
+		-- it. What stands here is the floor, the colliders the player stops at (ghosts under the body), the lanterns and
+		-- the ladder's features.
+		local aw = 3.2 -- the great arch's half width (the sheet's, its top meets the head beam at 5.5)
+		slab("HouseFloor", -hw - 0.3, hw + 0.3, FLOOR, FLOOR + 0.2, HZ - 0.8, zb + 0.2, L.stone)
+		slab("GlassWall", -hw, hw, FLOOR, top, zb - 0.3, zb, L.wall)
+		slab("GlassWall", -aw, aw, FLOOR + 5.5, top, HZ, HZ + 0.3, L.wall)
 		for _, s in { -1, 1 } do
-			local xa, xb = math.min(s * hw, s * ax), math.max(s * hw, s * ax)
-			glassWall(xa, xb, az, az + T, eave)
-			glassWall(math.min(s * (ax - T), s * ax), math.max(s * (ax - T), s * ax), az + T, zb - T, eave)
-			-- steel posts: the nave's four to the vault, the aisles' to their eaves
-			for _, z in { HZ, zb } do
-				b.box("SteelPost", 0.6, wallH, 0.6, b.at(s * hw, FLOOR + wallH / 2, z), L.beam)
-			end
-			for _, z in { az, zb } do
-				b.box("SteelPost", 0.45, eave - FLOOR, 0.45, b.at(s * ax, (FLOOR + eave) / 2, z), L.beam)
-			end
-			b.box("NavePlate", 0.5, 0.5, depth, b.at(s * hw, spring - 0.25, zc), L.beam)
-			-- the clerestory: the nave's glass between the aisle's roof and the vault
-			slab("GlassWall", s * hw - 0.1, s * hw + 0.1, FLOOR + 6.9, spring - 0.5, az, zb, L.wall)
-			b.box(
-				"SteelPost",
-				0.4,
-				spring - FLOOR - 7.4,
-				0.4,
-				b.at(s * hw, (FLOOR + 6.9 + spring - 0.5) / 2, zc),
-				L.beam
-			)
-			b.box("AislePlate", 0.4, 0.4, zb - az, b.at(s * ax, eave, (az + zb) / 2), L.beam)
-			b.box("AislePlate", ax - hw, 0.4, 0.4, b.at(s * (ax + hw) / 2, eave, az), L.beam)
-			-- an aisle's roof: glass, high at the nave and low at its eave
-			local amid = (az + zb) / 2
-			b.beam(
-				"AisleRoof",
-				zb - az,
-				0.15,
-				Vector3.new(s * hw, FLOOR + 6.7, amid),
-				Vector3.new(s * (ax + 0.3), eave + 0.05, amid),
-				L.roof
-			)
-			for _, z in { az, amid, zb } do
-				b.beam(
-					"AisleRib",
-					0.25,
-					0.25,
-					Vector3.new(s * hw, FLOOR + 6.8, z),
-					Vector3.new(s * (ax + 0.3), eave + 0.15, z),
-					L.beam
-				)
-			end
-			-- brackets under the tie beam, a lantern hanging each side of the opening
-			b.beam(
-				"Bracket",
-				0.4,
-				0.4,
-				Vector3.new(s * hw, spring - 2.2, HZ),
-				Vector3.new(s * (hw - 2), spring - 0.3, HZ),
-				L.beam
-			)
-			lantern(b.at(s * 2.6, spring - 0.25, HZ), true)
-			-- (13, in glass and steel: the owner's Meshy trellis of ivy on each aisle's front)
-			painted("Trellis_Ivy", b.face(s * (ax + hw) / 2, FLOOR + 2.7, az, FRONT), 0.68, 0.3)
+			slab("GlassWall", s * (hw - 0.3), s * hw, FLOOR, top, HZ, zb, L.wall)
+			slab("GlassWall", s * aw, s * hw, FLOOR, top, HZ, HZ + 0.3, L.wall)
+			-- a lantern hangs on an arm from the head beam under each gold plate, beside the arch (the sheet's)
+			b.trim("LanternArm", 0.22, 0.22, 0.9, b.at(s * 4.2, FLOOR + 5.35, HZ - 0.95), L.beam)
+			lantern(b.at(s * 4.2, FLOOR + 5.2, HZ - 1.4), true)
+			-- (13, in glass and steel: the owner's Meshy trellis of ivy on each front pier, over its glass)
+			painted("Trellis_Ivy", b.face(s * 6.3, FLOOR + 2.7, HZ - 0.15, FRONT), 0.68, 0.3)
 			for k = 0, 1 do
-				b.cyl("Pot", 0.5, 0.7, b.at(s * (hw + 1.4 + k * 1.6), FLOOR + 0.55, az + 2 + k * 2.2), POT, nil, false)
-				b.ball("PotPlant", 0.8, b.at(s * (hw + 1.4 + k * 1.6), FLOOR + 1.5, az + 2 + k * 2.2), LEAF)
+				b.cyl("Pot", 0.5, 0.7, b.at(s * (hw - 1.4 - k * 1.6), FLOOR + 0.55, HZ + 2 + k * 2.2), POT, nil, false)
+				b.ball("PotPlant", 0.8, b.at(s * (hw - 1.4 - k * 1.6), FLOOR + 1.5, HZ + 2 + k * 2.2), LEAF)
 			end
 		end
-		b.box("TieBeam", hw * 2 + 0.6, 0.5, 0.5, b.at(0, spring, HZ), L.beam)
-		-- the vault: flat panes between steel ribs, a glass fan in each end
-		for k = 0, 7 do
-			local px, py = arc(hw, spring, R, k)
-			local qx, qy = arc(hw, spring, R, k + 1)
-			b.beam("Vault", depth, 0.15, Vector3.new(px, py, zc), Vector3.new(qx, qy, zc), L.roof)
-			if k > 0 then
-				b.rod("Purlin", 0.1, Vector3.new(px, py + 0.05, HZ), Vector3.new(px, py + 0.05, zb), L.beam)
-			end
-		end
-		for _, z in { HZ, zc, zb } do
-			archRing("VaultRib", hw, spring, R, z, 0.35, 0.3, L.beam)
-		end
-		for _, z in { HZ + 0.1, zb - 0.1 } do
-			fan(hw - 0.1, spring + 0.25, R - 0.1, z, L.wall)
-		end
-		for k = 1, 7 do
-			local x, y = arc(hw - 0.15, spring, R - 0.15, k)
-			b.rod("FanBar", 0.08, Vector3.new(0, spring + 0.3, HZ), Vector3.new(x, y, HZ), L.beam)
-		end
-		b.disc("FanHub", 0.7, 0.3, b.face(0, spring + 0.3, HZ, FRONT), L.gold, M.Metal)
-		-- (7, in glass: a raised lantern vault along the ridge)
-		local r2 = 2
-		local s2 = spring + math.sqrt(R * R - r2 * r2) - 0.15
-		local lz0, lz1 = HZ + 1.6, zb - 1.6
-		for k = 0, 7 do
-			local px, py = arc(r2, s2, r2, k)
-			local qx, qy = arc(r2, s2, r2, k + 1)
-			b.beam("Vault", lz1 - lz0, 0.12, Vector3.new(px, py, zc), Vector3.new(qx, qy, zc), L.roof)
-		end
-		for _, z in { lz0, lz1 } do
-			archRing("VaultRib", r2, s2, r2, z, 0.3, 0.25, L.beam)
-			fan(r2 - 0.1, s2, r2 - 0.1, z, L.wall)
-		end
-		b.rod(
-			"VaultRidge",
-			0.14,
-			Vector3.new(0, s2 + r2 + 0.1, lz0 - 0.2),
-			Vector3.new(0, s2 + r2 + 0.1, lz1 + 0.2),
-			L.gold,
-			M.Metal
-		)
 		if f >= 18 then
 			-- 18 a copper pipe from the tower to the greenhouse: out of the tower's foot through a valve, level over to
-			-- the aisle, down plumb and into its brick plinth (a pipe joins two things: the owner, 2026-11-19)
+			-- the hall, down plumb and into its plinth's face (a pipe joins two things: the owner, 2026-11-19)
 			local pz = TZ + 1.2
+			local wallX = hw + 0.3 -- (the plinth blocks' face)
 			pipe({
 				Vector3.new(TX - 2.6, FLOOR + 4.2, pz),
-				Vector3.new(ax + 0.6, FLOOR + 4.2, pz),
-				Vector3.new(ax + 0.6, FLOOR + 0.8, pz),
-				Vector3.new(ax, FLOOR + 0.8, pz),
+				Vector3.new(wallX + 0.6, FLOOR + 4.2, pz),
+				Vector3.new(wallX + 0.6, FLOOR + 0.8, pz),
+				Vector3.new(wallX, FLOOR + 0.8, pz),
 			}, 0.3, L.accent)
 			painted("PipeValve_Copper", b.face(TX - 2.6, FLOOR + 4.2, pz, RIGHT), 0.55)
 		end
-		interior(hw - 0.4, zb - T, FLOOR + 0.2, spring - 1.4)
-		-- (the glass walls and fans less see-through than the game's 0.4: over the dark hall they read navy, the
-		-- sheet's are mint; the goo tank keeps 0.4 so its goo shows)
-		for _, p in m:GetDescendants() do
-			if p:IsA("BasePart") and (p.Name == "GlassWall" or p.Name == "Fan") and p.Material == M.Glass then
-				p.Transparency = 0.15
-			end
-		end
+		-- (the back door's half width 2.05 stays clear of the shelves)
+		interior(hw - 0.4, zb - T, FLOOR + 0.2, top - 1.2, 2.05)
 	else
 		-- A PALM HOUSE: a marble hall behind four columns and a pediment, a wing each side under a balustrade
 		local aw, spring, R = 2.6, FLOOR + 5, 2.4
