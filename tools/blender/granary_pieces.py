@@ -1030,6 +1030,35 @@ def to_object(name, m, loc, slot, angle):
 	return ob
 
 
+def tiles_up(ob):
+	# An open tile (`landmark_bodies.tile_solid`: a domed back and a foot, no bottom) has no inside for
+	# `recalc_face_normals` to find, and some came out wound inward: Roblox draws one side only, so a whole slope showed
+	# its bare slab (the Garden's era-3 front hips, 31 of 39 tiles; the owner 2026-11-22: "phẳng lỳ"). Every open island
+	# of a roof is turned to face up; returns how many were turned
+	bm = bmesh.new()
+	bm.from_mesh(ob.data)
+	seen, turned = set(), 0
+	for f in bm.faces:
+		if f.index in seen:
+			continue
+		isl, stack = [], [f]
+		seen.add(f.index)
+		while stack:
+			g = stack.pop()
+			isl.append(g)
+			for e in g.edges:
+				for h in e.link_faces:
+					if h.index not in seen:
+						seen.add(h.index)
+						stack.append(h)
+		if any(e.is_boundary for g in isl for e in g.edges) and sum(g.normal.z * g.calc_area() for g in isl) < 0:
+			bmesh.ops.reverse_faces(bm, faces=isl)
+			turned += 1
+	bm.to_mesh(ob.data)
+	bm.free()
+	return turned
+
+
 def volume(ob):
 	return sum(p.center.dot(p.normal) * p.area for p in ob.data.polygons) / 3.0
 
@@ -1147,6 +1176,11 @@ def build(pieces, views=None, merge=False, cut=None):
 		objs = [to_object(n, m, loc, slot, ang) for n, m, loc, slot, ang in fn()]
 		if cut:
 			cut(pname, objs)
+		for ob in objs:
+			if ob.name.endswith("_Roof"):
+				turned = tiles_up(ob)
+				if turned:
+					print("[granary_pieces] tiles turned up:", ob.name, turned)
 		info = {}
 		for ob in objs:
 			mm = [ob.matrix_world @ v.co for v in ob.data.vertices]

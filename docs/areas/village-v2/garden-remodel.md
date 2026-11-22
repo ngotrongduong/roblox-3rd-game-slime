@@ -99,3 +99,39 @@ player inside walked out through the side window (its sill 2 studs over the floo
 makes every opened pane solid, and the side and both front windows stop him; the arch lets him in. Body 5302, roof
 9901, storey 11609 triangles after the cuts (the exact boolean re-triangulates every tile island a cutter's box
 touches). Shots: `review/garden-era3-std-l21-front.jpg`, `-l21-back.jpg`, `-l30-front.jpg`, `-l30-back.jpg`.
+
+### The owner's notes on era 3 (2026-11-22): built as a building, not as the sheet
+
+His words: the sheet "có nhiều điểm vô lý trong thiết kế", so weigh architecture and structure; windows too big for
+their walls; horizontals and braces that meet nothing, a timber lying on a stone wall; patches of different stones;
+tiles missing in front. What changed:
+- **One masonry storey.** Front, sides and back are limestone ashlar on every face: the side walls' plaster and
+  timber framing are gone, and the plinth, quoins, voussoirs and backing are one stone (`mats` era 3: `lower` and
+  `stone` both `Limestone`; was brick and cobblestone). No timber touches the stone: the long-eave plates over the
+  stone walls became a stone cornice (`GardenRoof3_Frame`, painted as the frame stone); only the storey (30) keeps
+  its plates. Block courses and quoins stop 0.2 under the eave (`QT`): they poked through the tiles as white flecks.
+- **Windows inside their panels.** Ground floor 0.8 (the back's middle pair 0.5, the bay 0.5), each between a quoin
+  and the arch's ring with a margin; storey windows 0.48 between the studs, centred between the sill rail and the
+  lintel; dormer windows 0.33 x 0.42 inside their cheeks; side dormers 0.28 x 0.34; the gablet's round window 0.5.
+  The back's dormers are the front's turned half way round, so their windows are at -x (at +x they hung 0.7 off
+  their faces, already wrong in the first remodel).
+- **The storey frame lands on itself.** A sole beam all round on the stone wall's top, a sill rail, posts at the
+  corners and under the gablet's cheeks from sill to plate, studs at 3.36 and 5.34 from sill to lintel, one lintel
+  line across, the plates under the eave line (`hfb`, `hsb` measured from the roof's own pitch). No member floats.
+- **The roof closed in front.** The hip's tile courses run to the gablet's cheeks (`xv_`): the hole up to its eave
+  is shut; the eave rows stop at the raised arch wall (`CR`) instead of crossing in front of it.
+- **The arch's ivy** (13): the top blooms stood on the storey's wall above its sole beam. Then the owner, on the
+  shots: "phần vòm cửa màu xanh và mấy quả cầu màu trắng có thể bỏ đi": the green band over the arch and all its
+  white blooms are gone; the Meshy ivy up the two front corners stays as level 28's step.
+- **The front hips' tiles were inside out** (his next note, on a close shot of level 30: "tại sao phần này không có
+  mái ngói và nó phẳng lỳ như thế"; most likely what "phần mái ngói phía trước mặt bị thiếu" meant too). The
+  elevations showed tiles, but 31 of the 39 open tiles on the front hip (`GardenRoof3`; 36 of 47 on `GardenStorey3`)
+  were wound inward. Roblox draws one side only, so the slope showed its bare slab. An open tile (`tile_solid`, no
+  bottom) gives `recalc_face_normals` no inside to find. Now `granary_pieces.build` turns every open island of a
+  `_Roof` object to face up after the window cut (`tiles_up`, printed as `tiles turned up: <object> <n>`: 38 and
+  48 here). Checked in the exported FBX files, every region of both roofs up, then in Play at 21 and 30.
+Openings: `Garden3` 37 (levels 21 and 30), `GardenRoof3` 23, `GardenStorey3` 29. Triangles: body 5678, roof 8074,
+storey 9583. Proved in Play (StudioTest, levels 21 and 30, front and back, a close look at the jetty): one stone,
+no flecks, every window in its panel and open, no error in the console. Also seen: the windmill tower wears the
+same limestone (its colour field is the body's `lower`). The shots above were replaced by this round's, plus
+`review/garden-era3-std-l30-roof.jpg` (the front roof close).

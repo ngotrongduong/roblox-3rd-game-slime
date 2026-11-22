@@ -628,6 +628,24 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     where each ends, on the rafter's middle line. `granary2`'s `rafters()` / `under_line()` / `meet()` are the worked
     example (the Kitchen's `gable()` and the Garden's in `garden_set` the same rule). A window in a gable fits under
     the rafters' underside, not the roof's: check the small side ones (the Granary's back moved in to 4.3, 0.62).
+29. **Built as a building, not as the sheet** (the owner, 2026-11-22, the Garden's era 3: the sheet "có nhiều điểm
+    vô lý"; LESSONS "The Garden's era 3: the owner's notes"). The ChatGPT sheet is a picture and can be wrong, so check
+    it like an architect before and after building:
+    - A masonry storey is masonry on all four sides: no timber rails or plates on stone, a stone cornice under its
+      eaves, one stone (the backing the blocks' own, one dressing tone, one plinth tone).
+    - Timber only where the frame is timber, each member landing on another: posts on a sill, studs from sill to
+      lintel, plates as the frame's head under the eave line.
+    - Each window inside its panel with a margin (between quoins and rings, between studs, under the eave line).
+    - Block courses and quoins stop 0.2 under the roof's line (they poked through the tiles as white flecks).
+    - Eave rows stop at a raised wall. A hip's tiles run in to a gablet's cheeks.
+    - A back twin's dormers are the front's turned half way round, so their windows go at -x.
+    - Nothing garlanded over an arch: he took out a code-drawn ivy band with white balls, as he did the rose arch.
+    **Look at every slope in Play, not only on the elevations:** an open tile (`tile_solid`, no bottom) can come out
+    of `recalc_face_normals` wound inward. Blender draws both sides; Roblox draws one, so the slope shows its bare
+    slab ("phẳng lỳ"). `granary_pieces.build` now turns every open island of a `_Roof` object to face up
+    (`tiles_up`, printed `tiles turned up: <object> <n>`). The scratchpad check over every exported roof found it on
+    the Garden's era-3 hips (31 of 39) and on four others: GardenDormer2 (7 of 14), GranaryBody2 (7), GranaryBody3
+    (3) and KitchenBody3 (4). All four were rebuilt and uploaded with identical triangle counts.
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden. (The Garden's flower box over its gable window: fixed at era 2,
@@ -732,7 +750,8 @@ it is flat on top, so under a lean roof it stays under the roof's LOW end (the B
 - No ornament across a building's best face, and no big cartoon piece in front of a finished entrance (the owner
   took the Meshy rose arch out of the Garden, 2026-11-17: "trông nó không hợp với khu vườn này"; it also hid the
   arch stones and pilasters the reviewer then asked for). A sheet piece is worn only where it suits the building's
-  own style; ornaments stand beside a door, never over it.
+  own style; ornaments stand beside a door, never over it. The same for a garland drawn in code: the Garden's era-3
+  ivy band and white balls over its arch went too (2026-11-22, "có thể bỏ đi"); an arch stays clear stone.
 - No review point taken against a standing rule of his (a new floor an era against the stud look): drop it and
   name it in the report.
 - No text, numbers or signs on a building unasked; no baked highlights; nothing copied from another game.

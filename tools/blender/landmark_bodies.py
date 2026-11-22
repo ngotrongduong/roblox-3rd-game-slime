@@ -6208,9 +6208,15 @@ def garden_set(era):
 		# the front under a timbered GABLET with its window, two dormers on the front slope and two on the back (a gabled
 		# one and one with a hipped front, turned half way round on the back), a dormer on each side slope, the quoins
 		# full height, one wide round arch open in the front between two big arched windows (the module's), the back's
-		# arched plank door between two small windows and two big ones, a plaster and timber band over the stone on the
-		# sides. The module's stone bay stays on the left wall (the cold frame's upgrade), under a lean-to of the TILE.
-		# At the era's last level a jettied timber storey lifts the same roof.
+		# arched plank door between two small windows and two big ones. The module's stone bay stays on the left wall (the
+		# cold frame's upgrade), under a lean-to of the TILE. At the era's last level a jettied timber storey lifts the
+		# same roof.
+		# Built as a building, not as the sheet (the owner, 2026-11-22: the sheet has "nhiều điểm vô lý"; windows too big
+		# for their walls, timbers on stone, rails and braces that meet nothing, walls in several stones, tiles missing by
+		# the gablet): the ground storey is masonry on all four sides, one stone (its backing the blocks' own, the
+		# dressings one paler tone, the plinth one darker) under a stone cornice where the eaves sit on it; timber only
+		# where the frame is timber (the gablet, the dormers, the storey), each member landing on another; the hips'
+		# tiles run in under the gablet's eave to its cheeks.
 		# The roof is the era-2 standard: `tile_roof` / `verge_tiles` / `ridge_rolls` of TILE, valleys cut, ridge rolls
 		# seated at the slab's apex + 0.2, a plate under every tiled eave with its top at the foot of the first course, a
 		# rafter flush under every gable's slab mitred at the apex, timbers by rank (item 25), dark rivets only in gable
@@ -6220,7 +6226,7 @@ def garden_set(era):
 		AW, SPR, AR, PL = 2.35, GF + 2.2, 2.35, 0.63  # the front arch's half width, spring and rise; the plinth's height
 		CR, RAISE = 3.1, GF + 5.4  # the raised stone wall over the arch: half its width, its top
 		DWH, DSP = 0.85, GF + 2.15  # the back door's half width and spring (its crown is 3.4 over the floor)
-		SILL = GF + 2.2  # where the sides' stone ends and the plaster begins
+		QT = top - 0.2  # the block courses' and quoins' top: under the roof's line at the wall (they stood through the tiles)
 		OVER, PH, TR, OVG = 0.5, 1.2, 0.5, 0.5  # the eaves out of the walls, the hips' pitch, the slab, the gablet's verge
 		GW, GE, GBY = 1.75, 2.95, 2.9  # the gablet: half its plaster face, half its eave tip, the eave's height over the wall
 		RO, TD, PW = 0.2, 0.3, 0.42  # a ridge roll over the slab's apex, a dormer's slab, a plate's depth
@@ -6283,17 +6289,25 @@ def garden_set(era):
 				tile_roof(roof, "z", (s * eave_x, eave_y), (0, rg), zf, zbk, TR, cut0=lambda p: zf + hip_z(p),
 					cut=lambda p: zbk - hip_z(p) + 0.1)
 			ridge_rolls(roof, (0, rg + RO, zf - OVG + 0.3), (0, rg + RO, zbk + OVG - 0.3))
-			# the plates under the long eaves, their top at the foot of the first course
+			# the plates under the long eaves, their top at the foot of the first course: timber on the timbered storey,
+			# a stone cornice on the stone walls (no timber lies on masonry)
+			pl = "Beam" if storey else "Frame"
 			h_s = yb - OVER * pitch - (0.2 * pitch + TR) / sl
 			for s, F in ((1, Face(-math.pi / 2, hh, -zc)), (-1, Face(math.pi / 2, -hh, -zc))):
 				t = mk()
-				lbox(t["Beam"], -e2 - 0.25, e2 + 0.25, h_s - PW, h_s, -0.05, FM, 0.04)
+				lbox(t[pl], -e2 - 0.25, e2 + 0.25, h_s - PW, h_s, -0.05, FM, 0.04)
 				F.put(out, t)
 			# THE FRONT HALF
 			fr = mk()
 			fb = fr["Roof"]
 			xe_ = lambda p: (rise - PH * (p - zf)) / pitch + 0.05  # (where a hip meets the long slope)
-			xv_ = lambda p: min(GE, max(0.0, (rg - yb - PH * (p - zf)) / gp))  # (where it meets the gablet's slope)
+			# (where it meets the gablet: under the gablet's eave it runs in to the gablet's cheek, over that it stops on the
+			# gablet's slope; it stopped at the eave's tip, and the front showed a hole up to the eave, the owner 2026-11-22)
+			# (on the stone walls the eave's courses in front of the raised wall stop at its sides: the wall rises through
+			# the eave, the tiles do not cross its face)
+			xv_ = lambda p: (CR if not storey and p < zf + T
+				else GW - 0.05 if yb + PH * (p - zf) < rg - gp * GW - TR * sg
+				else min(GE, max(0.0, (rg - yb - PH * (p - zf)) / gp)))
 			h_eave = (zf - over_f, yb - over_f * PH)
 			tile_roof(fb, "x", h_eave, (zf + z_h, rg), -eave_x, 0.0, TR, cut=lambda p: -xv_(p), cut0=lambda p: -xe_(p))
 			tile_roof(fb, "x", h_eave, (zf + z_h, rg), 0.0, eave_x, TR, cut=xe_, cut0=xv_)
@@ -6306,11 +6320,12 @@ def garden_set(era):
 					cut=lambda p: zf + (rg - gp * abs(p) - yb) / PH)
 				verge_tiles(fb, (s * (GE + 0.05), gby, zf - OVG + 0.15), (0, rg, zf - OVG + 0.15),
 					off=(-0.12 * s * gp / sg, -0.12 / sg, 0.0))
-			# the plates under the hips' eaves, from the stone's raised wall (or the gablet) to the corner
+			# the plates under the hips' eaves, from the stone's raised wall (or the storey's post under the gablet's) to
+			# the corner: the storey frame's head, or the stone walls' cornice
 			h_f = yb - OVER * pitch - (0.2 * PH + TR) / math.hypot(1, PH)
 			t = mk()
 			for s in (-1, 1):
-				lbox(t["Beam"], s * (GE if storey else CR), s * (hh + 0.25), h_f - PW, h_f, -0.05, FM, 0.04)
+				lbox(t[pl], s * (GW - 0.05 if storey else CR), s * (hh + 0.25), h_f - PW, h_f, -0.05, FM, 0.04)
 			Face(0, 0, -zf).put(fr, t)
 			# the gablet's face: plaster from its base to the slab's underside, a tie, two posts, a main rafter flush
 			# under the slab each side mitred at the apex, a rivet where each timber stops on another
@@ -6414,11 +6429,13 @@ def garden_set(era):
 		# ---- the front: the raised stone wall with its arch, quoins, plinth, the ring of voussoirs
 		t = mk()
 		stn, lw, frm = t["Stone"], t["Lower"], t["Frame"]
-		arch_wall(stn, AW, CR, SPR, AR, GF, RAISE)
+		# (the wall's core in the blocks' own stone: where no block covers it, the spandrels and the raised wall, it reads
+		# as the same wall; a darker core there made patches, the owner 2026-11-22)
+		arch_wall(lw, AW, CR, SPR, AR, GF, RAISE)
 		for s in (-1, 1):
-			lbox(stn, s * CR, s * hw, GF, top, -T, 0)
+			lbox(lw, s * CR, s * hw, GF, top, -T, 0)
 			u0, u1 = sorted((s * (AW + 0.6), s * (hw - 1.0)))
-			courses(lw, u0, u1, GF + PL, top, -0.1, 0.1, 4, 1.65, 0.05, pblock)
+			courses(lw, u0, u1, GF + PL, QT, -0.1, 0.1, 4, 1.65, 0.05, pblock)
 			u0, u1 = sorted((s * (AW + 0.02), s * (hw + 0.18)))
 			courses(stn, u0, u1, GF, GF + PL, -0.1, 0.2, 1, 1.8, 0.07, pblock)
 			for k in range(2):  # (the jamb's big blocks, down to the plinth)
@@ -6427,7 +6444,7 @@ def garden_set(era):
 					-0.1, 0.22)
 		for i in range(11):
 			big = i % 2 == 0
-			ring_band(t["Frame" if big else "Stone"], AW, SPR, AR, -0.05, 0.55 if big else 0.48, -T - 0.1,
+			ring_band(frm, AW, SPR, AR, -0.05, 0.55 if big else 0.48, -T - 0.1,
 				0.25 if big else 0.18, math.pi * i / 11 + 0.012, math.pi * (i + 1) / 11 - 0.012, 3)
 		G.prism(frm, [(-0.32, SPR + AR + 0.3), (0.32, SPR + AR + 0.3), (0.48, SPR + AR + 0.7), (-0.48, SPR + AR + 0.7)], -T - 0.1, 0.42)
 		lbox(frm, -CR - 0.1, CR + 0.1, RAISE - 0.22, RAISE, -0.05, 0.3, 0.04)  # (the raised wall's coping)
@@ -6436,31 +6453,24 @@ def garden_set(era):
 		for s in (-1, 1):
 			for zf, d in ((Z0, 1), (Z1, -1)):
 				for i in range(5):
-					long, y = i % 2 == 0, GF + PL + i * (top - GF - PL) / 5
-					mbox(body["Frame"], s * (hw - (1.0 if long else 0.65)), s * (hw + 0.12), y, y + (top - GF - PL) / 5 - 0.05,
+					long, y = i % 2 == 0, GF + PL + i * (QT - GF - PL) / 5
+					mbox(body["Frame"], s * (hw - (1.0 if long else 0.65)), s * (hw + 0.12), y, y + (QT - GF - PL) / 5 - 0.05,
 						zf - d * 0.12, zf + d * (0.65 if long else 1.0))
-		# ---- the sides: stone to the sill, plaster over it in a frame of timber, two braces rising inward to the plate
+		# ---- the sides: the front's stone all the way up, its courses between the quoins (the sheet's plaster band with a
+		# sill and braces on the stone was timber on masonry, and its braces met nothing once the storey stood on it)
 		for s, F in sides:
 			t = mk()
-			bm = t["Beam"]
-			wall(t["Stone"], -e, e, GF, SILL)
-			wall(t["Wall"], -e, e, SILL, top)
-			courses(t["Lower"], -(e - 1.0), e - 1.0, GF + PL, SILL, -0.1, 0.1, 2, 2.0, 0.05, pblock)
+			wall(t["Lower"], -e, e, GF, top)
+			courses(t["Lower"], -(e - 1.0), e - 1.0, GF + PL, QT, -0.1, 0.1, 4, 2.0, 0.05, pblock)
 			courses(t["Stone"], -e - 0.18, e + 0.18, GF, GF + PL, -0.1, 0.2, 1, 2.0, 0.07, pblock)
-			lbox(bm, -(e - 0.95), e - 0.95, SILL, SILL + 0.3, -0.08, FM, 0.04)
-			h_s = top - OVER * rise / hw - (0.2 * rise / hw + TR) / math.hypot(1, rise / hw)
-			for d in (-1, 1):
-				u = d * (e - 0.95)
-				tbrace(t, (u, SILL + 0.3), (d * 1.2, h_s - PW), 0.42, -0.08, FB,
-					(cut_u(u, -d), cut_v(SILL + 0.3, 1), cut_v(h_s - PW, -1)), 0.5, "Iron", False)
 			F.put(body, t)
 		# ---- the back: stone with the arched plank door in a ring of voussoirs
 		t = mk()
 		stn, lw, frm, bd = t["Stone"], t["Lower"], t["Frame"], t["Board"]
-		arch_wall(stn, DWH, hw, DSP, DWH, GF, top)
+		arch_wall(lw, DWH, hw, DSP, DWH, GF, top)
 		for s in (-1, 1):
 			u0, u1 = sorted((s * (DWH + 0.5), s * (hw - 1.0)))
-			courses(lw, u0, u1, GF + PL, top, -0.1, 0.1, 4, 2.3, 0.05, pblock)
+			courses(lw, u0, u1, GF + PL, QT, -0.1, 0.1, 4, 2.3, 0.05, pblock)
 			u0, u1 = sorted((s * (DWH + 0.02), s * (hw + 0.18)))
 			courses(stn, u0, u1, GF, GF + PL, -0.1, 0.2, 1, 1.8, 0.07, pblock)
 			for k in range(2):
@@ -6469,7 +6479,7 @@ def garden_set(era):
 					-0.1, 0.2)
 		for i in range(7):
 			big = i % 2 == 0
-			ring_band(t["Frame" if big else "Stone"], DWH, DSP, DWH, -0.03, 0.42 if big else 0.36, -T - 0.1,
+			ring_band(frm, DWH, DSP, DWH, -0.03, 0.42 if big else 0.36, -T - 0.1,
 				0.2 if big else 0.14, math.pi * i / 7 + 0.02, math.pi * (i + 1) / 7 - 0.02, 3)
 		G.prism(frm, [(-0.25, DSP + DWH + 0.2), (0.25, DSP + DWH + 0.2), (0.36, DSP + DWH + 0.5), (-0.36, DSP + DWH + 0.5)],
 			-T - 0.1, 0.32)
@@ -6485,7 +6495,7 @@ def garden_set(era):
 		lbox(t["Gold"], 0.45, 0.63, GF + 1.5, GF + 1.68, 0.06, 0.2, 0.04)  # (the knob)
 		# the back's gablet is the front's turned round, its foot at the raised wall's top: the same raised stone and
 		# coping under it here, or the hall shows through between the eaves (the first play test, 2026-11-22)
-		lbox(stn, -CR, CR, top - 0.05, RAISE, -T, 0)
+		lbox(lw, -CR, CR, top - 0.05, RAISE, -T, 0)
 		lbox(frm, -CR - 0.1, CR + 0.1, RAISE - 0.22, RAISE, -0.05, 0.3, 0.04)
 		back.put(body, t)
 		# ---- the bay on the left wall (-x): stone walls on a plinth course, a lean-to of the TILE
@@ -6508,28 +6518,41 @@ def garden_set(era):
 		st = parts["storey"]
 		sh, half, z0, z1 = 3.8, hw + 0.3, Z0 - 0.6, Z1 + 0.2
 		ry, zc2, e2 = top + sh, (z0 + z1) / 2, (z1 - z0) / 2
-		mbox(st["Beam"], -half - 0.15, half + 0.15, top - 0.03, top + 0.53, z0 - 0.05, z0 + 0.65, 0.06)
+		# its frame lands member on member (the owner, 2026-11-22: a top rail floated over the eave plate, studs and
+		# braces met nothing): a sole beam all round on the stone walls' top (the front's on brackets, jettied 0.6), a
+		# sill rail on it, the roof's eave plates as the head, a post at each corner up to the plate, a post up to the tie
+		# under each of the gablet's posts with a lintel between them in the plate's line, a stud either side of each
+		# window; the back the front's twin with the game's three windows too; the sides posts and rails
+		pch = rise / half
+		hfb = ry - OVER * pch - (0.2 * PH + TR) / math.hypot(1, PH) - PW  # (the hips' plate's foot: the front's head)
+		hsb = ry - OVER * pch - (0.2 * pch + TR) / math.hypot(1, pch) - PW  # (the long eaves' plate's foot)
+		sill = top + 0.9
+		sole = (top - 0.03, top + 0.53)
+		G3_STUDS = (3.36, 5.34)  # (either side of the game's window at 4.35: Window_Square at 0.48 is 1.49 wide)
+		mbox(st["Beam"], -half - 0.15, half + 0.15, *sole, z0 - 0.05, z0 + 0.65, 0.06)
+		mbox(st["Beam"], -half - 0.15, half + 0.15, *sole, z1 - 0.65, z1 + 0.05, 0.06)
+		for s in (-1, 1):
+			mbox(st["Beam"], *sorted((s * (half - 0.65), s * (half + 0.05))), *sole, z0 + 0.65, z1 - 0.65, 0.06)
 		for x in (-half + 0.3, -AW - 0.5, AW + 0.5, half - 0.3):
 			mbar(st["Board"], (x, top - 1.1, Z0 - 0.05), (x, top + 0.05, z0 + 0.2), 0.4, 0.4)
-		t = mk()
-		bm = t["Beam"]
-		wall(t["Wall"], -half, half, top + 0.5, ry)
-		lbox(bm, -half + 0.3, half - 0.3, top + 0.5, top + 0.9, -0.06, 0.22, 0.05)
-		lbox(bm, -half + 0.3, half - 0.3, ry - 0.7, ry - 0.3, -0.06, 0.24, 0.05)
-		for u in (-2.3, 2.3):  # (between the game's three windows)
-			lbox(bm, u - 0.2, u + 0.2, top + 0.9, ry - 0.7, -0.06, 0.22, 0.05)
-		Face(0, 0, -z0).put(st, t)
-		t = mk()
-		wall(t["Wall"], -half, half, top + 0.5, ry)
-		timbers(t["Beam"], -half + 0.3, half - 0.3, top + 0.5, ry - 0.3)
-		Face(math.pi, 0, -z1).put(st, t)
+		for F in (Face(0, 0, -z0), Face(math.pi, 0, -z1)):
+			t = mk()
+			bm = t["Beam"]
+			wall(t["Wall"], -half, half, top + 0.5, ry)
+			lbox(bm, -half + 0.3, half - 0.3, top + 0.5, sill, -0.06, FR, 0.05)
+			for s in (-1, 1):
+				lbox(bm, *sorted((s * (GW - 0.45), s * (GW - 0.05))), sill, ry, -0.06, FP, 0.05)
+				for u in G3_STUDS:
+					lbox(bm, *sorted((s * (u - 0.2), s * (u + 0.2))), sill, hfb, -0.06, FP, 0.05)
+			lbox(bm, -(GW - 0.45), GW - 0.45, hfb, hfb + PW, -0.06, FR, 0.05)
+			F.put(st, t)
 		for s in (-1, 1):
 			t = mk()
 			wall(t["Wall"], -e2, e2, top + 0.5, ry)
-			timbers(t["Beam"], -e2 + 0.3, e2 - 0.3, top + 0.5, ry - 0.02)
+			timbers(t["Beam"], -e2 + 0.3, e2 - 0.3, top + 0.5, hsb + 0.4)  # (its top rail inside the eave plate)
 			Face(-s * math.pi / 2, s * half, -zc2).put(st, t)
 			for zf, d in ((z0, 1), (z1, -1)):
-				mbox(st["Beam"], s * (half - 0.5), s * (half + 0.1), top + 0.5, ry - 0.3, zf - d * 0.1, zf + d * 0.5, 0.05)
+				mbox(st["Beam"], s * (half - 0.5), s * (half + 0.1), top + 0.5, hfb, zf - d * 0.1, zf + d * 0.5, 0.05)
 		g3_roof(st, ry, half, z0, z1, True)
 	elif era == 4:
 		# A GREENHOUSE: riveted black steel on brick plinths (the glass is the game's), a shingled barrel vault over

@@ -436,6 +436,18 @@ was left there (this game has none); read it there if a cave is ever wanted.
   it stood on air and the hall showed through; whatever a mirrored half stands on goes to the back too. Wrong way: an
   opened pane with no collision and a sill 2 studs over the floor: the walk test went out through the window; opened
   panes are solid now (`b.finish`). Walk sideways inside, at the depth of each side window, not only in at the door.
+- The Garden's era 3: the owner's notes (2026-11-22; landmark-build item 29). Wrong way: the sheet copied as drawn.
+  It had plaster-and-timber side walls on a stone storey, a timber plate lying on stone, rails and braces meeting
+  nothing, windows filling their walls, and brick, cobble and limestone patches. Right way: masonry on all four
+  sides in one stone, a stone cornice under the eaves, timber only in the gablet, dormers and jettied storey, every
+  member landing on another, each window inside its panel with a margin. Wrong way: block courses and quoins up to
+  the wall top: they poked through the eave's tiles as white flecks; stop them 0.2 under. Wrong way: the back
+  twin's dormer windows at the front's +x: the half is turned, so they hung off their faces; mirror them.
+  Wrong way: tiles judged on the elevations. Blender draws back faces, so a slope of inward-wound open tiles looked
+  right there, and in Roblox it was a flat slab ("phẳng lỳ"). Right way: `tiles_up` in `granary_pieces.build`, a
+  look at every slope in Play, and a scan of every exported `_Roof` for open islands facing down. The scan found four
+  more roofs; rebuilt with the same triangle counts.
+  Wrong way: a garland of code leaves and white balls over the arch; he took it out.
 
 ## References
 

@@ -185,8 +185,10 @@ local LOOKS: { Look } = {
 		sail = C(176, 128, 78),
 		mats = {
 			wall = M.Plaster,
-			lower = M.Brick,
-			stone = M.Cobblestone,
+			-- (one stone, in three tones: the walls, the plinth, the dressings; brick and cobbles beside limestone read as
+			-- patches of three stones, the owner 2026-11-22)
+			lower = M.Limestone,
+			stone = M.Limestone,
 			beam = M.Wood,
 			board = M.Wood,
 			roof = M.SmoothPlastic, -- (the era-2 standard: the body's tiles are the TILE, a plain colour)
@@ -418,11 +420,11 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 	-- OUR WINDOWS in place of every old one, his and the parts' (the owner, 2026-11-19: "thay cho toàn bộ những khung
 	-- cửa sổ cũ tôi đưa cho bạn bằng khung bạn dựng đi"; tools/blender/window_framed.py): the era's own at `cf`, `s` times
 	-- its size, its surround and its rope or gold in the era's colours; `kind` (Window_Round, Window_Square) in the era's
-	-- timber where its own reads wrong: a gable, a timber storey
+	-- timber where its own reads wrong: a gable, a timber storey; `sy` its height's scale where it stands between posts
 	local own = ({ "Window_Lashed", "Window_Painted", "Window_Arch", "Window_Riveted", "Window_Palace" })[era]
-	local function ours(cf: CFrame, s: number, kind: string?)
+	local function ours(cf: CFrame, s: number, kind: string?, sy: number?)
 		if kind then
-			piece(kind, cf, s, s, s, L.beam)
+			piece(kind, cf, s, sy or s, s, L.beam)
 		elseif piece(own, cf, s, s, s, L.board) then
 			piece(
 				own .. "_Frame",
@@ -1428,17 +1430,20 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		for _, s in { -1, 1 } do
 			slab("FrontWall", s * aw, s * hw, FLOOR, top, HZ, HZ + T, L.lower)
 			slab("SideWall", s * (hw - T), s * hw, FLOOR, top, HZ + T, zb, L.lower)
-			-- (the two big arched windows between the arch's ring and the quoin, each in the middle of its stretch)
-			oursBoth(s * 4.75, FLOOR + 2.35, HZ, FRONT, 1.3)
+			-- (the two big arched windows between the arch's ring and the quoin, each in the middle of its stretch, under
+			-- the cornice with a margin all round: 1.3 stood into the eave and over the quoins, too big for its wall,
+			-- the owner 2026-11-22)
+			oursBoth(s * 4.575, FLOOR + 1.94, HZ, FRONT, 0.8)
 			lamp(b.face(s * 3.0, FLOOR + 2.4, HZ, FRONT), 0.75, true)
 		end
 		archWall("FrontWall", aw, spring, R, archTop, zf, T, L.lower)
 		slab("BackWall", -hw, hw, FLOOR, top, zb - T, zb, L.lower)
 		-- our windows: one in the left wall, the back's two big and two small (the Blender body's own frames are gone)
-		oursBoth(hw, FLOOR + 2.35, zc, LEFT, 1.25)
+		-- (the back's spaced evenly between the door's ring and the quoin, their middles in one line)
+		oursBoth(hw, FLOOR + 1.94, zc, LEFT, 0.8)
 		for _, s in { -1, 1 } do
-			oursBoth(s * 5.0, FLOOR + 2.35, zb, BACK, 1.3)
-			oursBoth(s * 2.2, FLOOR + 2.45, zb, BACK, 0.78)
+			oursBoth(s * 4.64, FLOOR + 1.94, zb, BACK, 0.8)
+			oursBoth(s * 2.41, FLOOR + 1.94, zb, BACK, 0.5)
 		end
 		-- the cold frame is a stone side bay now, under a tiled lean-to roof (the body's)
 		local x1, x2 = -hw, -hw - 3.4
@@ -1456,17 +1461,12 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 			L.roof
 		).CastShadow =
 			true
-		ours(b.face((x1 + x2) / 2, FLOOR + 1.7, bz0, FRONT), 0.55)
+		ours(b.face((x1 + x2) / 2, FLOOR + 1.7, bz0, FRONT), 0.5)
 		if f >= 13 then
-			-- 13 ivy climbs the orangery's two front corners and over its arch (the owner's Meshy ivy up the
-			-- corners; leaves and white blooms along the arch)
+			-- 13 ivy climbs the orangery's two front corners (the owner's Meshy ivy; he took the green band of
+			-- leaves over the arch and its white blooms out, 2026-11-22: the arch stays clear stone)
 			for _, s in { -1, 1 } do
 				painted("Ivy_Corner", b.face(s * (hw - 0.7), FLOOR + 3.3, HZ, FRONT), 0.42, 0.14)
-			end
-			archRing("IvyArch", aw + 0.7, spring, R + 0.7, HZ - 0.3, 0.45, 0.8, VINE, nil, LEAF)
-			for k = 1, 7 do
-				local x, y = arc(aw + 0.8, spring, R + 0.8, k)
-				b.ball("IvyBloom", 0.28, b.at(x, y, HZ - 0.6), C(250, 248, 240), M.SmoothPlastic)
 			end
 		end
 		local roofY, half, z0, z1 = top, hw, HZ, zb
@@ -1496,29 +1496,40 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 					sh - 0.5,
 					L.beam
 				)
-				-- (our windows in square timber frames: a timber storey)
-				ours(b.face(s * 4.7, top + 0.5 + (sh - 0.5) / 2, z0, FRONT), 0.56, "Window_Square")
 			end
 			b.timber(b.face(0, top + 0.5 + (sh - 0.5) / 2, z0, FRONT), half * 2, sh - 0.5, L.beam)
-			ours(b.face(0, top + 0.5 + (sh - 0.5) / 2, z0, FRONT), 0.62, "Window_Square")
+			-- (our windows in square timber frames: a timber storey; three in the front and three in the back, each
+			-- between its studs, from the sill rail to the eave plate's foot with a margin: the body's frame,
+			-- tools/blender/landmark_bodies.py G3_STUDS)
+			local wy = (top + 0.9 + roofY - 1.207) / 2
+			for _, x in { -4.35, 0, 4.35 } do
+				ours(b.face(x, wy, z0, FRONT), 0.48, "Window_Square")
+				ours(b.face(x, wy, z1, BACK), 0.48, "Window_Square")
+			end
 		end
 		local up = rise
 		if bodied then
 			-- the hipped roof is the body's (its two front dormers, one on each side slope, the timbered gablet over the
 			-- arch): our windows go in their faces, the round one in the gablet
 			local ZD, rg = z0 + 0.4, roofY + up
-			ours(b.face(0, roofY + 2.4, z0, FRONT), 0.5, "Window_Round")
-			ours(b.face(0, roofY + 2.4, z1, BACK), 0.5, "Window_Round")
-			ours(b.face(4.2, roofY + 1.7, ZD, FRONT), 0.55, "Window_Square")
-			ours(b.face(-4.9, roofY + 1.7, ZD, FRONT), 0.55, "Window_Square")
-			ours(b.face(4.2, roofY + 1.7, z1 - 0.4, BACK), 0.55, "Window_Square")
-			ours(b.face(-4.9, roofY + 1.7, z1 - 0.4, BACK), 0.55, "Window_Square")
+			-- (each window inside the timbers round it with a margin, the owner 2026-11-22: they covered the dormers'
+			-- posts. The gablet's round one in the middle of its plaster, between the tie and the rafters; the dormers'
+			-- upright between their posts, from the sill to under the rafters or the head)
+			local gy = ((if f >= 15 then roofY else FLOOR + 5.4) + rg - 0.66) / 2
+			ours(b.face(0, gy, z0, FRONT), 0.5, "Window_Round")
+			ours(b.face(0, gy, z1, BACK), 0.5, "Window_Round")
+			-- (the back's dormers are the front's turned half way round: at -x; they hung 0.7 off their faces at +x)
+			for _, x in { 4.2, -4.9 } do
+				ours(b.face(x, roofY + 1.63, ZD, FRONT), 0.33, "Window_Square", 0.42)
+				ours(b.face(-x, roofY + 1.63, z1 - 0.4, BACK), 0.33, "Window_Square", 0.42)
+			end
 			local xs = half - 1.3
 			for _, s in { -1, 1 } do
 				ours(
-					b.face(s * xs, rg - up / half * xs + 1.0, (z0 + z1) / 2, Vector3.new(s, 0, 0)),
-					0.5,
-					"Window_Square"
+					b.face(s * xs, rg - up / half * xs + 0.95, (z0 + z1) / 2, Vector3.new(s, 0, 0)),
+					0.28,
+					"Window_Square",
+					0.34
 				)
 			end
 			painted("Finial_GoldStone", b.at(0, rg + 0.3, z0 - 0.4), 0.6)

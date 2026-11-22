@@ -107,7 +107,7 @@ U an ornament upgraded, M a material moved on, S a part swapped for the next one
 | 25 | | U | Pinwheel post |
 | 26 | 11 | N | A timber pergola behind the gate, heavy with vines and grapes, over the path to the beds |
 | 27 | 12 | N | Water pours from a spout high in the tower down a stone chute into the basin |
-| 28 | 13 | N | Ivy climbs the orangery's two front piers and over its arch |
+| 28 | 13 | N | Ivy climbs the orangery's two front piers (the band over the arch and its white blooms taken out by the owner, 2026-11-22) |
 | 29 | 14 | N | A timber gallery round the mill, under its cap |
 | 30 | 15 | N | **A jettied half-timbered storey on the orangery under a higher red roof with a front gable: the house stands a floor taller** |
 | 31 | | M S | Era 4: a black steel fence with brass caps, a steel-and-glass gate arch, the house a steel and teal glass greenhouse under a glass vault, the tower a steel trestle on its brick foot with a many-bladed steel wheel |

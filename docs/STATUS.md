@@ -56,6 +56,17 @@
     `GardenRoof3`, `GardenStorey3` uploaded, seen at levels 21 and 30 (front and back), walked into,
     `review/garden-era3-std-*.jpg`. Openings per roof piece (`window_cut` takes a piece's own key first); opened panes
     are solid now (`Architecture` `b.finish`: a player walked out through a low sill).
+    The owner's notes on it (the sheet "có nhiều điểm vô lý"; windows too big, timbers meeting nothing, a timber on
+    stone, patched stones, tiles missing in front), done and seen in Play at 21 and 30 (`garden-remodel.md`, "The
+    owner's notes on era 3"): one limestone storey on every side with a stone cornice, no timber on masonry; windows
+    sized inside their panels; the storey's frame landing member on member; the roof closed beside the gablet; the
+    back dormers' windows on their faces. The windmill tower now wears the same limestone. Then two more notes:
+    the green ivy band and white balls over the arch taken out (the corners' ivy stays as level 28's step); the
+    front hips showed a flat slab because their open tiles were wound inward. `granary_pieces.build` now turns every
+    open island of a `_Roof` to face up (`tiles_up`). A scan of every exported roof found the same fault on
+    `GardenDormer2` (7 of 14 tiles), `GranaryBody2` (7), `GranaryBody3` (3), `KitchenBody3` (4). All four were rebuilt
+    and uploaded with identical triangle counts; the Garden's era-2 dormer was seen in Play at 20. The Granary's and
+    the Kitchen's were proved by the file scan only, not seen in Play.
   - Next: the Breeding House, the Training Hall and the Dock remodelled from `views/<house>_views_era3.webp`, one at a
     time.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is

@@ -1210,7 +1210,7 @@
      0.0,
      0.0
     ],
-    "signed_volume": 7135.423
+    "signed_volume": 7135.988
    },
    "GranaryBody2_Door": {
     "size_studs_xyz": [
@@ -1386,7 +1386,7 @@
      0.0,
      0.0
     ],
-    "signed_volume": 6169.104
+    "signed_volume": 6171.014
    },
    "GranaryBody3_Door": {
     "size_studs_xyz": [
@@ -2076,7 +2076,7 @@
      0.0,
      0.0
     ],
-    "signed_volume": 21871.568
+    "signed_volume": 21871.74
    },
    "KitchenBody3_Frame": {
     "size_studs_xyz": [
@@ -2881,78 +2881,40 @@
    "GardenBody3_Stone": {
     "size_studs_xyz": [
      18.16,
-     5.4,
+     0.8,
      10.4
     ],
     "centre_studs_xyz": [
      -1.68,
-     2.9,
+     0.6,
      23.5
     ],
-    "triangles": 1916,
+    "triangles": 612,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 99.031
-   },
-   "GardenBody3_Wall": {
-    "size_studs_xyz": [
-     14.4,
-     2.3,
-     10.0
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     3.55,
-     23.5
-    ],
-    "triangles": 100,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 26.754
+    "signed_volume": 13.349
    },
    "GardenBody3_Lower": {
     "size_studs_xyz": [
      17.9,
-     4.5,
+     5.4,
      10.2
     ],
     "centre_studs_xyz": [
      -1.65,
-     2.45,
+     2.9,
      23.5
     ],
-    "triangles": 1848,
+    "triangles": 3608,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 37.096
-   },
-   "GardenBody3_Beam": {
-    "size_studs_xyz": [
-     15.2,
-     1.026,
-     8.1
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     2.913,
-     23.5
-    ],
-    "triangles": 204,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 2.981
+    "signed_volume": 158.003
    },
    "GardenBody3_Gold": {
     "size_studs_xyz": [
@@ -3022,16 +2984,16 @@
      3.215,
      23.45
     ],
-    "triangles": 792,
+    "triangles": 1016,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 17.937
+    "signed_volume": 19.217
    }
   },
-  "triangles": 5302
+  "triangles": 5678
  },
  "GardenBody4": {
   "objects": {
@@ -3413,32 +3375,32 @@
      6.757,
      23.5
     ],
-    "triangles": 672,
+    "triangles": 640,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 24.893
+    "signed_volume": 26.374
    },
    "GardenRoof3_Beam": {
     "size_studs_xyz": [
-     15.2,
-     5.389,
+     12.6,
+     3.484,
      10.8
     ],
     "centre_studs_xyz": [
      0.0,
-     6.12,
+     7.072,
      23.5
     ],
-    "triangles": 1222,
+    "triangles": 904,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 17.271
+    "signed_volume": 10.386
    },
    "GardenRoof3_Roof": {
     "size_studs_xyz": [
@@ -3451,13 +3413,32 @@
      6.902,
      23.5
     ],
-    "triangles": 7247,
+    "triangles": 5506,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 998.447
+    "signed_volume": 821.586
+   },
+   "GardenRoof3_Frame": {
+    "size_studs_xyz": [
+     15.2,
+     0.474,
+     10.8
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.663,
+     23.5
+    ],
+    "triangles": 264,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 7.12
    },
    "GardenRoof3_Iron": {
     "size_studs_xyz": [
@@ -3479,7 +3460,7 @@
     "signed_volume": 0.073
    }
   },
-  "triangles": 9901
+  "triangles": 8074
  },
  "GardenStorey3": {
   "objects": {
@@ -3494,13 +3475,13 @@
      8.907,
      23.3
     ],
-    "triangles": 788,
+    "triangles": 824,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 128.758
+    "signed_volume": 129.409
    },
    "GardenStorey3_Beam": {
     "size_studs_xyz": [
@@ -3513,13 +3494,13 @@
      8.642,
      23.3
     ],
-    "triangles": 2592,
+    "triangles": 2752,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 44.605
+    "signed_volume": 55.649
    },
    "GardenStorey3_Board": {
     "size_studs_xyz": [
@@ -3551,13 +3532,13 @@
      10.706,
      23.3
     ],
-    "triangles": 7421,
+    "triangles": 5199,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 1298.945
+    "signed_volume": 1181.018
    },
    "GardenStorey3_Iron": {
     "size_studs_xyz": [
@@ -3579,7 +3560,7 @@
     "signed_volume": 0.073
    }
   },
-  "triangles": 11609
+  "triangles": 9583
  },
  "BreedingBody1": {
   "objects": {
@@ -9316,7 +9297,7 @@
      0.0,
      0.0
     ],
-    "signed_volume": 50.096
+    "signed_volume": 26.151
    },
    "GardenDormer2_Glass": {
     "size_studs_xyz": [
