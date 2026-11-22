@@ -5,6 +5,8 @@ body), but they are not cute: they are menacing. Each region has a few signature
 them; ChatGPT draws the concepts. This file is the plan; the pictures are in `art/concepts/monster_slimes/<map id>/`
 (`meadow`, `mushroom`, `lava`, `ice`), one PNG a monster named after it (`burrling.png`).
 They are in the game since 2026-11-11 (see "In the game" at the end).
+The next update (2026-11-22, the owner: more monsters, mini, local and world bosses) is designed in
+`docs/MONSTER-SYSTEM-V2.md`: the five tiers, 16 new monsters on these rules, the Heart Raid and the build order.
 
 ## The set
 
