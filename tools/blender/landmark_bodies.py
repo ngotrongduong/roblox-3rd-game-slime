@@ -8831,6 +8831,21 @@ def dock_set(era):
 
 		lat(dst["Lower" if era == 4 else "Stone"], [(3.3, -3.0), (3.14, 0.82)])
 		lat(dst["Gold" if era >= 4 else "Frame"], [(3.14, 0.8), (3.34, 0.84), (3.34, 1.04), (3.22, 1.1), (r0 - 0.1, 1.1)])
+		if era == 3:
+			# (stone shows its blocks as geometry, landmark-build item 29: the foot's courses over the water, then the
+			# shaft's courses round a darker core, each course a step in the taper, leaving the module's door and its
+			# one window clear; a dressed cornice under the gallery, no hoops)
+			ring_blocks(dst["Stone"], D_LX, D_LZ, -1.6, 0.78, 3.3, 2, 16, 0)
+			lat(dst["Stone"], [(R(0), y0), (R(H), y0 + H)], cap_top=True)
+			wy = 2.5 * hd  # (the module's window: 1.3 by 1.8 in its frame)
+			holes = [(-math.pi / 2, 1.0 / r0, y0 - 0.1, y0 + 2.9), (-math.pi / 2, 0.95 / R(wy), y0 + wy - 1.0, y0 + wy + 1.1)]
+			nr = max(1, round(H / 0.95))
+			hh = H / nr
+			for k in range(nr):
+				ring_blocks(dst["Lower"], D_LX, D_LZ, y0 + k * hh, y0 + (k + 1) * hh, R((k + 0.5) * hh) + 0.1, 1, 14, k % 2,
+					holes)
+			lat(dst["Frame"], [(r1, y0 + H - 0.7), (r1 + 0.38, y0 + H - 0.3), (r1 + 0.38, y0 + H)])
+			return
 		red = {n - 1} | ({n - 3} if era == 2 and grown >= 2 else set())
 		slot = "White"
 		for k in range(1, n + 1):
@@ -9146,86 +9161,224 @@ def dock_set(era):
 		G.ball(t["Gold"], (-1.04, 0.2, DF + 2.2), 0.22)
 		back.put(body, t)
 	elif era == 3:
-		# A STONE BOATHOUSE: ONE boat arch of two-tone voussoirs under a keystone between two square shoulders of
-		# coursed stone, a string course. Its roof is a model of its own: at the era's last levels a half-timbered
-		# storey lifts it.
-		AH, spring, AR = 4.9, DF + 2.6, 3.2
-		frame = body["Frame"]
-		cy0, cy1 = top - 0.85, top - 0.4  # the side walls' cornice, under the eaves' line
+		# A STONE BOATHOUSE WITH ONE BOAT ARCH, remodelled 2026-11-23 on dock_views_era3.webp (dock-remodel.md, "Era 3";
+		# 0.034 stud a pixel in the front, heights over the floor) and built as a building, not as the sheet
+		# (landmark-build item 29), as the Training Hall's era 3: the ground storey is masonry on all four sides (one
+		# plinth course in the plinth tone, block courses as geometry in one stone, a cornice in the dressing at its
+		# top), the boat arch a ring of voussoirs between two square piers, each pier's upper stage standing clear in
+		# front of the roof's verge (its merlons are the module's, level 26, on that stage's cap and nowhere else). Timber
+		# only in the gables (each on its tie on the cornice) and, at levels 29-30, in the half-timbered storey on a sill
+		# on the cornice: no timber lies on or runs down over stone, no merlon stands on the roof. The windows are the
+		# module's (`Window_Arch`, `Window_Square`): the blocks leave their glass clear
+		FM = 0.40  # the main timbers' face; post and brace faces by RANK_FACE
+		FP, FB = FM * RANK_FACE["post"], FM * RANK_FACE["brace"]
+		lwr, dress = body["Lower"], body["Frame"]
+		PLH = DF + 1.0  # the plinth course's top
+		CB0, CB1 = top - 0.5, top - 0.1  # the cornice (its top under the slab's line, top + 0.1)
+		ROWS, BL = 6, 2.3  # the walls' courses between the plinth and the cornice, a block's length
+		AW, SPR, AR, RG = 5.0, DF + 3.5, 1.7, 0.9  # the boat arch: half width, spring, rise, its ring (outer crown 6.1)
+		PX0, PX1, PZ0, PZ1 = 6.3, hw + 0.4, Z0 - 1.9, Z0 - 0.5  # the front piers: x; front z; the back of the upper stage
+		PT0 = CB1 + (CB1 - PLH) / ROWS  # the upper stage's top (one course over the cornice), its cap 0.3 over it
+		PT1 = PT0 + 0.3
+		WY, WX, WS = DF + 3.85, 0.95, 1.15  # the hall's windows (the module's Window_Arch): centre, scale across and up
+		SIDE_Z, BACK_U = (Z0 + 2.4, Z0 + 7.2), 4.6  # (each in the middle of its panel)
+		DW, DSP, DR, JW = 1.15, DF + 2.9, 0.5, 0.45  # the back door: half width, spring (a round arch), ring, a jamb
+		GP = 2.8  # the gables' posts, clear of the fish's riveted ring (outer 1.9, centre 2.5 over the walls' top)
+		P, TH, OV = rise / hw, 0.4, 0.45  # the roof's pitch, slab, verge overhang
+		hy = math.hypot(1, P)
+		XE = hw + 0.5
+		DA = 0.5 * hy  # a rafter's depth, plumb
+
+		def glass(uc, vc, sx, sy):
+			# where a Window_Arch's glass stands at that scale (its piece is 1.24 x 1.53, its middle 0.185 under the frame's)
+			c = vc - 0.185 * sy
+			return (uc - 0.62 * sx - 0.06, uc + 0.62 * sx + 0.06, c - 0.765 * sy - 0.06, c + 0.765 * sy + 0.06)
+
+		def ring_gap(half, spr, ar, g, jamb):
+			# how near the middle a course of blocks may come round an arch of that ring
+			def f(va, vb):
+				if vb <= spr:
+					return half + jamb
+				v = max(va, spr) - spr
+				return 0.0 if v >= ar + g else (half + g) * math.sqrt(1 - (v / (ar + g)) ** 2) + 0.02
+			return f
+
+		# ---- the front: the wall round the arch in courses between the piers, the ring, the keystone, the cornice
 		t = mk()
-		arch_wall(t["Lower"], AH, hw, spring, AR, DF, top, -T, 0.0)
+		arch_wall(t["Lower"], AW, hw, SPR, AR, DF, CB1)
+		stone_course(t["Lower"], -PX0, PX0, PLH, CB0, ROWS, BL, gap=ring_gap(AW, SPR, AR, RG, 0.6))
+		stone_course(t["Stone"], -PX0, PX0, DF, PLH, 1, 2.2, gap=lambda va, vb: AW, pp=0.25)
+		for s in (-1, 1):
+			for k in range(2):  # (each jamb's two big dressed blocks on the plinth)
+				v0 = PLH + k * (SPR - PLH) / 2
+				pblock(t["Frame"], *sorted((s * AW, s * (AW + (0.6 if k % 2 else 0.9)))), v0 + 0.03, v0 + (SPR - PLH) / 2 - 0.03,
+					-0.1, 0.22)
 		for i in range(13):
 			big = i % 2 == 0
-			ring_band(t["Frame" if big else "Stone"], AH, spring, AR, -0.05, 0.95 if big else 0.85, -0.75,
-				0.5 if big else 0.4, math.pi * i / 13 + 0.01, math.pi * (i + 1) / 13 - 0.01, 3)
-		G.prism(t["Frame"], [(-0.45, spring + AR - 0.35), (0.45, spring + AR - 0.35), (0.65, top - 0.4), (-0.65, top - 0.4)],
-			-0.78, 0.68)
-		for s in (-1, 1):
-			lbox(t["Frame"], s * (AH - 0.12), s * (AH + 1.05), spring - 0.3, spring + 0.1, -0.8, 0.56, 0.05)
-			u0, u1 = sorted((s * (AH + 0.02), s * (hw - 2.0)))
-			courses(t["Stone"], u0, u1, DF, DF + 0.8, -0.7, 0.18, 1, 1.4)
-		lbox(t["Frame"], -hw + 2.0, hw - 2.0, top - 0.42, top - 0.02, 0, 0.35, 0.05)
+			ring_band(t["Frame"], AW, SPR, AR, -0.05, RG if big else RG - 0.12, -T - 0.1, 0.3 if big else 0.22,
+				math.pi * i / 13 + 0.012, math.pi * (i + 1) / 13 - 0.012, 3)
+		plate(t["Frame"], [(-0.34, SPR + AR - 0.05), (0.34, SPR + AR - 0.05), (0.5, CB0), (-0.5, CB0)], -T - 0.1, 0.42)
+		lbox(t["Frame"], -PX0, PX0, CB0, CB1, -0.1, 0.35, 0.04)
 		front.put(body, t)
+		# ---- the two front piers: a core, the plinth course, block courses to the cornice the whole depth, then one
+		# course more only in front of the roof's verge (the upper stage) under a cap; a dressed ledge where the verge
+		# passes over the lower stage
 		for s in (-1, 1):
-			stone_stack(body, mk, "Stone", s * (hw - 0.95), Z0 + 0.65, 2.22, -0.3, top + 1.1)
-			for i in range(6):
-				long, y = i % 2 == 0, DF + 0.86 + i * 0.78
-				mbox(frame, s * (hw - (1.0 if long else 0.65)), s * (hw + 0.12), y, y + 0.64, Z1 - (0.65 if long else 1.0),
-					Z1 + 0.12, 0.06)
+			xa, xb = sorted((s * PX0, s * PX1))
+			xc, hx = (xa + xb) / 2, (xb - xa) / 2
+			zl, hl = (PZ0 + Z0) / 2, (Z0 - PZ0) / 2
+			mbox(lwr, xa + 0.1, xb - 0.1, DF, CB1, PZ0 + 0.1, Z0)
+			mbox(lwr, xa + 0.1, xb - 0.1, CB1 - 0.1, PT0, PZ0 + 0.1, PZ1 - 0.1)
+			t = mk()
+			stone_course(t["Stone"], -hx - 0.25, hx + 0.25, DF, PLH, 1, 2.2, pp=0.25)
+			stone_course(t["Lower"], -hx - 0.12, hx + 0.12, PLH, PT0, ROWS + 1, 1.6)
+			Face(0, xc, -PZ0).put(body, t)
+			for ang, xf, k in ((-math.pi / 2, xb, 1), (math.pi / 2, xa, -1)):
+				# (u = k * (z - zl): the front end at -k * hl)
+				t = mk()
+				stone_course(t["Stone"], *((-hl - 0.25, hl) if k > 0 else (-hl, hl + 0.25)), DF, PLH, 1, 2.2, pp=0.25)
+				stone_course(t["Lower"], -hl, hl, PLH, CB1, ROWS, 1.6)
+				stone_course(t["Lower"], *((-hl, PZ1 - zl) if k > 0 else (zl - PZ1, hl)), CB1, PT0, 1, 1.6)
+				Face(ang, xf, -zl).put(body, t)
+			t = mk()
+			stone_course(t["Lower"], -hx, hx, CB1, PT0, 1, 1.6)
+			Face(math.pi, xc, -PZ1).put(body, t)
+			mbox(dress, xa - 0.12, xb + 0.12, CB1 - 0.35, CB1, PZ1, Z0, 0.04)
+			mbox(dress, xa - 0.12, xb + 0.12, PT0, PT1, PZ0 - 0.12, PZ1 + 0.12, 0.04)
+		# ---- the sides: plinth, courses round the two windows, quoins at the back corner, the cornice
 		for s, F in sides:
 			t = mk()
-			wall(t["Lower"], -e, e, DF, top)
-			ua, ub = sorted((s * (Z0 + 1.85 - ZC), s * (Z1 + 0.18 - ZC)))  # (from the shoulder to the back corner)
-			courses(t["Stone"], ua, ub, DF, DF + 0.8, -0.05, 0.18, 1, 1.7)
-			lbox(t["Frame"], ua, ub + s * 0.12, cy0, cy1, 0, 0.3, 0.05)
+			wall(t["Lower"], -e, e, DF, CB1)
+			stone_course(t["Stone"], -e, e, DF, PLH, 1, 2.2, pp=0.25)
+			holes = [glass(s * (z - ZC), WY, WX, WS) for z in SIDE_Z]
+			ql = lambda r: 0.6 if r % 2 == 0 else 1.0
+			stone_course(t["Lower"], -e, e, PLH, CB0, ROWS, BL, holes,
+				ends=lambda r, s=s: (-e, e - ql(r)) if s > 0 else (-e + ql(r), e))
+			lbox(t["Frame"], -e - 0.35, e + 0.35, CB0, CB1, -0.1, 0.35, 0.04)
 			F.put(body, t)
-		t = mk()
-		wall(t["Lower"], -hw, hw, DF, top)
+		hq = (CB0 - PLH) / ROWS
 		for s in (-1, 1):
-			u0, u1 = sorted((s * 1.3, s * (hw + 0.18)))
-			courses(t["Stone"], u0, u1, DF, DF + 0.8, -0.05, 0.18, 1, 1.6)
-			window(t, s * 4.3, DF + 3.7, 1.4, 2.4, 0.7, 0.24, "Frame", "Glass")
-		lbox(t["Frame"], -hw - 0.3, hw + 0.3, cy0, cy1, 0, 0.3, 0.05)
-		plank_door(t, 1.0, 3.6, DF, "Frame")
+			for r in range(ROWS):
+				y = PLH + r * hq
+				lx, lz = (1.0, 0.6) if r % 2 == 0 else (0.6, 1.0)
+				mbox(dress, *sorted((s * (hw - lx), s * (hw + 0.14))), y + 0.03, y + hq - 0.03, Z1 - lz, Z1 + 0.14)
+		# ---- the back: an arched plank door in a ring of voussoirs on two dressed jambs, two windows, quoins, the cornice
+		t = mk()
+		arch_wall(t["Lower"], DW, hw, DSP, DW, DF, CB1)
+		bl = lambda r: 1.0 if r % 2 == 0 else 0.6
+		stone_course(t["Lower"], -hw, hw, PLH, CB0, ROWS, BL, [glass(u, WY, WX, WS) for u in (-BACK_U, BACK_U)],
+			ring_gap(DW, DSP, DW, DR, JW), ends=lambda r: (-hw + bl(r), hw - bl(r)))
+		stone_course(t["Stone"], -hw - 0.25, hw + 0.25, DF, PLH, 1, 2.2, gap=lambda va, vb: DW + JW, pp=0.25)
+		for s in (-1, 1):
+			for k in range(2):
+				v0 = DF + k * (DSP - DF) / 2
+				pblock(t["Frame"], *sorted((s * DW, s * (DW + (JW if k % 2 else JW + 0.15)))), v0 + 0.03,
+					v0 + (DSP - DF) / 2 - 0.03, -0.1, 0.2)
+		for i in range(7):
+			big = i % 2 == 0
+			ring_band(t["Frame"], DW, DSP, DW, -0.03, DR if big else DR - 0.08, -T - 0.1, 0.22 if big else 0.16,
+				math.pi * i / 7 + 0.02, math.pi * (i + 1) / 7 - 0.02, 3)
+		rd = DW - 0.03
+		bd = t["Board"]
+		G.prism(bd, [(rd, DF)] + [arch_at(rd, DSP, rd, math.pi * k / 8) for k in range(9)] + [(-rd, DF)], -0.1, 0.04)
+		for i in range(4):
+			ua, ub = -rd + i * rd / 2 + 0.03, -rd + (i + 1) * rd / 2 - 0.03
+			um = max(abs(ua), abs(ub))
+			lbox(bd, ua, ub, DF + 0.04, DSP + math.sqrt(max(0.0, rd * rd - um * um)) - 0.04, 0.0, 0.1)
+		for v in (DF + 0.55, DSP - 0.2):
+			lbox(t["Iron"], -rd + 0.06, rd - 0.06, v, v + 0.22, 0.05, 0.15, 0.02)
+		ring(t["Iron"], (-0.55, 0.14, DF + 1.6), 0.2, 0.05)
+		lbox(t["Frame"], -hw - 0.35, hw + 0.35, CB0, CB1, -0.1, 0.35, 0.04)
 		back.put(body, t)
-		# the roof on the stone hall (levels 21 to 28)
+
+		def d_roof(out, yl):
+			# the hall's tiled gable (the TILE standard, item 27), its slab's underside meeting the walls' line at yl
+			A = yl + P * hw
+			RID = A + TH * hy
+			EY = RID - P * XE
+			roof = out["Roof"]
+			for s in (-1, 1):
+				tile_roof(roof, "z", (s * XE, EY), (0, RID), Z0 - OV, Z1 + OV, TH)
+				for zv in (Z0 - OV + 0.3, Z1 + OV - 0.3):
+					verge_tiles(roof, (s * (XE + 0.05), EY, zv), (0, RID, zv), off=(s * P * 0.3 / hy, 0.3 / hy, 0))
+			ridge_rolls(roof, (0, RID + 0.2, Z0 - OV - 0.1), (0, RID + 0.2, Z1 + OV + 0.1))
+
+		def d_gable(t, yl, t0, t1):
+			# a gable on its tie (t0..t1, its ends on the piers or the walls): plaster up to the slab's underside, the two
+			# main rafters flush under it mitred at the apex (item 28), a king post the fish hangs on, two posts clear of
+			# the fish's ring, a brace each side from the tie up to its post; a dark rivet where a post or the king post
+			# stops on the tie or a rafter, and at the apex (item 24)
+			A = yl + P * hw
+			bm = t["Beam"]
+			plate(t["Wall"], [(-hw, t0), (hw, t0), (hw, yl), (0, A), (-hw, yl)], -0.75, 0)
+			for s in (-1, 1):
+				ue = XE - 0.05
+				plate(bm, [(0, A), (s * ue, A - P * ue), (s * ue, A - P * ue - DA), (0, A - DA)], -0.06, FM)
+			under = (cut_line((0, A - DA), -P, -1), cut_line((0, A - DA), P, -1))
+			rm = lambda u: A - DA / 2 - P * abs(u)
+			bolt = lambda u, v: rivet(t, u, v, FM - 0.01, 0.127, "Iron")
+			tm = (t0 + t1) / 2
+			member(bm, (-PX1, tm), (PX1, tm), t1 - t0, -0.06, FM, under)
+			for s in (-1, 1):
+				member(bm, (s * GP, t1 - 0.2), (s * GP, A), 0.5, -0.06, FP, (cut_v(t1, 1),) + under)
+				bolt(s * GP, rm(GP))
+				bolt(s * GP, tm)
+				hu = GP + 0.25
+				a, b_ = (s * 4.6, t1), (s * hu, t1 + 1.5)  # (a knee brace at 45 degrees, clear of the rafter)
+				du, dv = b_[0] - a[0], b_[1] - a[1]
+				member(bm, (a[0] - du * 0.3, a[1] - dv * 0.3), (b_[0] + du * 0.3, b_[1] + dv * 0.3), 0.36, -0.06, FB,
+					(cut_v(t1, 1), cut_u(s * hu, s)) + under)
+			member(bm, (0, t1 - 0.2), (0, A), 0.5, -0.06, FP, (cut_v(t1, 1),) + under)
+			bolt(0, rm(0))
+			bolt(0, tm)
+
+		# ---- the roof on the stone hall (levels 21 to 28): its gables' ties on the cornice
 		rf = parts["roof"]
-		p, d, r = gable_roof(rf, mk, 0, hw, top, Z0, Z1, rise, 0.8)
+		d_roof(rf, top + 0.1)
 		for F in (front, back):
 			t = mk()
-			gable_wall(t, hw, top, p, d, r)
+			d_gable(t, top + 0.1, CB1, top + 0.35)
 			F.put(rf, t)
-		# the half-timbered upper storey of levels 29 and 30, a hair out over the stone, under the same roof
+		# ---- the half-timbered storey of levels 29 and 30 (the module's 3 studs) under the same roof one storey higher:
+		# a sill on the cornice, ONE post a corner, posts between the bays, the plate as its head (front and back: the
+		# gable's tie), plaster between; a brace in each bay without a window (the windows, Window_Square, are the
+		# module's: two in the front and the back, one in each side's middle bay)
 		st = parts["storey"]
-		zf = Z0 - 0.4
-		y2, zc2, e2 = top + 3.0, (zf + Z1) / 2, (Z1 - zf) / 2
-		mbox(st["Beam"], -hw - 0.14, hw + 0.14, top - 0.03, top + 0.44, zf - 0.14, Z1 + 0.14, 0.06)
-		t = mk()
-		bm = t["Beam"]
-		wall(t["Wall"], -hw, hw, top + 0.4, y2)
-		lbox(bm, -hw, hw, top + 0.4, top + 0.8, -0.06, 0.22, 0.05)
-		lbox(bm, -hw, hw, y2 - 0.42, y2 - 0.02, -0.06, 0.24, 0.05)
-		for u in (-hw + 0.25, -6.1, -3.3, -1.1, 1.1, 3.3, 6.1, hw - 0.25):  # (between the game's two windows)
-			lbox(bm, u - 0.2, u + 0.2, top + 0.8, y2 - 0.42, -0.06, 0.22, 0.05)
+		y2 = top + 3.0
+		SL1, PL0 = top + 0.35, y2 - 0.45
+		PS0, PS1 = y2 - 0.67, y2 - 0.22  # the sides' plates, under the eave's slab
 		for s in (-1, 1):
-			G.bar(bm, (s * 6.3, 0.06, top + 0.8), (s * (hw - 0.45), 0.06, y2 - 0.42), 0.2, 0.32)
-			G.bar(bm, (s * 0.9, 0.06, y2 - 0.42), (s * 3.1, 0.06, top + 0.8), 0.2, 0.32)
-		Face(0, 0, -zf).put(st, t)
-		t = mk()
-		wall(t["Wall"], -hw, hw, top + 0.4, y2)
-		timbers(t["Beam"], -hw + 0.3, hw - 0.3, top + 0.4, y2 - 0.02)
-		back.put(st, t)
-		for s in (-1, 1):
+			for zf, d in ((Z0, 1), (Z1, -1)):
+				mbox(st["Beam"], *sorted((s * (hw - 0.6), s * (hw + FP))), SL1, PL0, *sorted((zf - d * FP, zf + d * 0.6)), 0.05)
+
+		def s_face(t, H, posts, braces, plate_v, gable):
+			# one face of the storey between its corner posts; `gable`: the plate is the gable's tie (d_gable draws it)
+			bm = t["Beam"]
+			ext = FM if gable else 0.0
+			lbox(bm, -H - ext, H + ext, CB1, SL1, -0.1, FM, 0.04)
+			wall(t["Wall"], -H, H, SL1, plate_v[0] if gable else plate_v[1] + 0.22, n0=-0.75)
+			if not gable:
+				lbox(bm, -H, H, *plate_v, -0.1, FM, 0.04)
+			for u in posts:
+				lbox(bm, u - 0.25, u + 0.25, SL1, plate_v[0], -0.1, FP, 0.04)
+			for fu, hu in braces:
+				k = 1 if hu > fu else -1
+				a, b_ = (fu, SL1), (hu, plate_v[0])
+				du, dv = b_[0] - a[0], b_[1] - a[1]
+				member(bm, (a[0] - du * 0.3, a[1] - dv * 0.3), (b_[0] + du * 0.3, b_[1] + dv * 0.3), 0.36, -0.06, FB,
+					(cut_u(fu, k), cut_u(hu, -k), cut_v(SL1, 1), cut_v(plate_v[0], -1)))
+
+		for F in (front, back):
 			t = mk()
-			wall(t["Wall"], -e2, e2, top + 0.4, y2)
-			timbers(t["Beam"], -e2 + 0.3, e2 - 0.3, top + 0.4, y2 - 0.3)
-			Face(-s * math.pi / 2, s * hw, -zc2).put(st, t)
-			mbox(st["Beam"], s * (hw - 0.5), s * (hw + 0.1), top + 0.4, y2 - 0.3, Z1 - 0.5, Z1 + 0.1, 0.05)
-		p, d, r = gable_roof(st, mk, 0, hw, y2, zf, Z1, rise, 0.8)
-		for F in (Face(0, 0, -zf), back):
-			t = mk()
-			gable_wall(t, hw, y2, p, d, r)
+			s_face(t, hw, (-5.4, -2.0, 0.0, 2.0, 5.4), ((hw - 0.6, 5.65), (-hw + 0.6, -5.65), (1.75, 0.25), (-1.75, -0.25)),
+				(PL0, y2), True)
+			d_gable(t, y2, PL0, y2)
 			F.put(st, t)
+		for s, F in sides:
+			t = mk()
+			s_face(t, e, (-1.8, 1.8), ((-e + 0.6, -2.05), (e - 0.6, 2.05)), (PS0, PS1), False)
+			F.put(st, t)
+		d_roof(st, y2)
 	elif era == 4:
 		# A STEEL AND GLASS BOATHOUSE (the glass is the game's): steel foot walls under a cap, riveted posts and rails,
 		# a shingled barrel vault under ribs, a two-tone ring between two riveted pylons round the open front, a

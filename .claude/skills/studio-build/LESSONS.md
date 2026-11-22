@@ -468,6 +468,11 @@ was left there (this game has none); read it there if a cave is ever wanted.
   in Play alone holds 6.9 GB); it is the machine's memory, not the house. In a walk-in test `MoveToFinished:Wait()`
   held the MCP call past its timeout: move, then `task.wait(6)`, then read the position. The camera's front is the
   area model's look vector (`TrainingL1`), not the side the body's door board stands on (that is the back door).
+- The Dock's era 3 (2026-11-23). Wrong way: the module's old era-3 materials kept on the new body (`Cobblestone` over
+  modelled blocks read pink and busy; `ClayRoofTiles` over modelled tiles), and a ladder step placed for the old front
+  (the f6 awning) left across the new arch's ring. Right way: when a body is remodelled, its era's `mats` go with it
+  (stone `Limestone`, roof `SmoothPlastic`), and every feature that hangs on the old faces is looked at once in Play
+  and moved to where it makes sense on the new ones.
 
 ## References
 

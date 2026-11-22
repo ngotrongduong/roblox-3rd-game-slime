@@ -115,3 +115,72 @@ The owner's notes (2026-11-20): "hàng ngói trên cùng sao nó lại lơ lửn
 nhà cá đi": the sheet's two gold knee braces and their balls on the front are gone (the blue haunch braces stay; the
 `Gold` mesh is the back door's knob only). `DockBody2` re-uploaded, seen in Play at level 20 from the side at the
 ridge's height and from the front: `review/dock-era2-ridge-seated.jpg`, `review/dock-era2-front-no-gold.jpg`.
+
+## Era 3 (levels 21 to 30), 2026-11-23
+
+Sheet `views/dock_views_era3.webp` (2x2: front, left / back, right), lined every 10 px with `tools/map/sheet_grid.py`.
+Front: ground y 462, centre x 480.5, 0.0339 stud a pixel (the piers' outer faces, 230 and 731, are 2 x 8.5); heights over
+the floor. Builder: the `era == 3` branch of `dock_set` (and an era-3 path in its `lighthouse`) in
+`tools/blender/landmark_bodies.py`; pieces `DockBody3` (stone storey, 21-30), `DockRoof3` (21-28), `DockStorey3`
+(29-30), `DockLight3` / `DockTall3`. Built as a building, not as the sheet (landmark-build item 29), as the Training
+Hall's era 3.
+
+Absurd points of the sheet and what is built instead:
+- (a) merlons stand on the roof slopes and the ridge: none there. Merlons only on the front piers' upper stage, which
+  stands in front of the roof's verge (z HZ-1.9 to HZ-0.5) on its own cap (module, level 26).
+- (b) the arch's ring rises over the eave line into the timber gable (timber standing on the ring): the ground storey is
+  masonry to a cornice (6.3 to 6.7) that holds the whole ring (outer crown 6.1); the gable stands on its tie on the cornice.
+- (c) timber posts and braces run down over the side and back stone (and a plate lies on it): the storey is stone on all
+  four sides at 21-28; at 29-30 the timber is a real half-timbered storey on a sill on the cornice.
+- (d) the fish disc overlaps the rafters and the arch: it hangs on the king post, its riveted ring (outer 1.9) clear of
+  the rafters and the tie (centre top + 2.5, radius 1.25).
+- (e) blue tiles: red, the era's one roof colour (the Granary's).
+- (f) the lighthouse's two windows: one, the owner's rule; its smooth drums are now block courses.
+
+| What | Drawing | Game before | New |
+|------|---------|-------------|-----|
+| plinth | big blocks 0 to ~1 | a course at the front only | one course 1.0 high, 0.25 proud, `Stone`, all round and round the piers |
+| walls | blocks to the eave ~5.5, timber band over | smooth `Lower`, string course | block courses (`Lower`) 1.0 to 6.3 in 6 rows, cornice (`Frame`) 6.3 to 6.7, back quoins |
+| arch | inner half ~5.1, spring ~3.3, inner crown ~5.2 | half 4.9, spring 2.6, rise 3.2 | half 5.0, spring 3.5, rise 1.7, 13 voussoirs 0.9 deep, keystone to the cornice, dressed jambs |
+| front piers | x 6.6 to 8.5, top ~5.5 with a cap | shoulders 2.2, cap | x 6.3 to 8.6, 1.9 deep; blocks to the cornice, upper stage one course more (7.65) and a cap to 7.95 |
+| side windows | arched, 3 drawn on a long side | body windows | `Window_Arch` 0.95 x 1.15 at z HZ+2.4 and HZ+7.2 (middles of the two panels), y 3.85, both faces |
+| back | arched plank door, windows at +-3.8 | plank door, body windows | door half 1.15 in a voussoir ring; `Window_Arch` 0.95 x 1.15 at x +-4.6 (panel middles), y 3.85 |
+| roof | blue tiles, pitch ~0.51 | `gable_roof` slabs | TILE (`tile_roof`, `verge_tiles`, `ridge_rolls`), rise 5.4, verge 0.45 out, red |
+| gables | posts, rail, studs, fish disc | `gable_wall` | tie on the cornice, two rafters flush, king post, posts +-2.8, knee braces 45 degrees; iron rivets at the post and king post joints and the apex (6 a gable, audit ok) |
+| storey (29-30) | (the timber band) | plaster with `timbers()` | 3.0 high: sill, corner posts, posts at 0, +-2.0, +-5.4 (sides +-1.8), braces in the bays without windows; `Window_Square` 0.6 at x +-3.7 front and back, side middles, y = base + 1.45 |
+| lighthouse | stone courses, 2 windows | stone drums, hoops | foot in 2 rings of blocks, shaft in courses (each a step of the taper) leaving the door and window clear, cornice under the gallery |
+
+Triangles: DockBody3 5,516, DockRoof3 2,298, DockStorey3 3,642, DockLight3 2,956, DockTall3 3,472. Eras 1, 2, 4, 5
+unchanged in code.
+
+Rounds: 1 first build, elevations read: the gable's braces lay along the rafters (now 45-degree knee braces to the
+posts); the lighthouse's door and window holes left a tall smooth strip (tightened). 2 overlay on the sheet's front
+(`sheet_compare.py`): piers, plinth and arch line up within ~0.5 in width; our wall and piers stand ~1.5 higher than the
+sheet's eave, because the masonry here holds the whole arch ring under its cornice (point b). 3 the rebuilt gable and
+storey read sound from front and corner. Not seen in Studio.
+
+Module (`Boathouse.luau`, era 3): new `elseif era == 3 and bodied` branch: ghost walls and front piers (`FrontPier`,
+`Shoulder` colliders, the upper stage its own), the arch ghost, the windows above, `squareBoth` for the storey, the
+lamps on the piers' fronts, fish at top + 2.4 (r 1.1, z HZ - 0.45), merlons from f11 on the piers' upper stage only;
+the net moves to the right side wall between its windows (the back's would hide a window). `archWin`'s frame is the
+stone dressing at era 3. The old branch stays for an unbodied build. Openings to read: level 28 (Body3 + Roof3: 4 side
++ 2 back arched windows, both faces) and level 30 (Body3 + Storey3: those plus 6 square storey windows, both faces).
+
+### In the game (2026-11-23)
+
+Openings read at levels 28 (`DockRoof3`: 12) and 30 (`DockStorey3`: 24), 24 in the union under `Dock3`; `window_cut`
+opened Body3 12 and Storey3 12, none STILL SHUT. The five bodies uploaded; the config rows follow the build (Body3
+gained `Board` and `Iron`, lost `Glass` and `Shutters`; Roof3 and Storey3 lost `Board` and gained `Iron`; Light3 and
+Tall3 gained `Lower`). Fixed in Play:
+- the stone wore `Cobblestone` over the modelled blocks and read pink and busy: `lower` and `stone` are `Limestone` in
+  the sheet's light grey (206 202 208, 172 168 176), and the roof `SmoothPlastic` (its tiles are modelled), as every
+  other era-3 house;
+- the f6 striped awning hung across the boat arch's ring and the right pier's face (nothing over an arch): at era 3 it
+  hangs on the right side wall over its front window (z HZ + 2.4, top FLOOR + 5.75), where an awning shades something;
+- the f13 riveted ring stood 0.2 under the rafters: the fish is r 1.1 at top + 2.4.
+Seen at level 21 (front, back) and 30 (front, back, the front corner on the awning's side): the arch open stone, merlons
+only on the piers, the fish inside its gable, every window in the middle of its panel or bay. Walked in from the deck
+(19 out) to the hall's middle, then stopped by the awning side's wall at 18.1 and the back wall at 13.1 from the
+middle. No Dock errors in the console. The storey's square windows at the back stand at x +-3.7 over the stone's arched
+ones at +-4.6 (each in the middle of its own bay or panel; not lined up). Shots `review/dock-era3-*.jpg`. Not seen: a
+phone.

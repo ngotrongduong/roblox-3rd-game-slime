@@ -170,8 +170,8 @@ local LOOKS: { Look } = {
 		wallH = 6.8,
 		rise = 5.4,
 		wall = C(248, 228, 220),
-		lower = C(206, 186, 190), -- (the sheet's pink-grey stone)
-		stone = C(170, 152, 158),
+		lower = C(206, 202, 208), -- (the sheet's light grey stone; pink-grey under Cobblestone read busy in Play)
+		stone = C(172, 168, 176),
 		beam = C(160, 88, 48),
 		board = C(120, 62, 36),
 		roof = C(190, 62, 50), -- (the owner, 2026-11-17: one roof an era for every landmark, the Granary's)
@@ -183,11 +183,11 @@ local LOOKS: { Look } = {
 		deck = C(150, 100, 60),
 		mats = {
 			wall = M.Plaster,
-			lower = M.Cobblestone,
-			stone = M.Cobblestone,
+			lower = M.Limestone, -- (the blocks are modelled, as the other houses' era 3)
+			stone = M.Limestone,
 			beam = M.Wood,
 			board = M.Wood,
-			roof = M.ClayRoofTiles,
+			roof = M.SmoothPlastic, -- (the body's tiles are modelled)
 			frame = M.Limestone,
 			gold = M.Foil,
 			accent = M.Metal,
@@ -392,13 +392,19 @@ local function raise(m: Instance, area: CFrame, level: number)
 	-- the village's arched window (the Training Hall's): sash in the board, frame in the beam, trim in gold
 	local function archWin(cf: CFrame, sx: number, sy: number)
 		if piece("Window_Arch", cf, sx, sy, sx, L.board) then
-			piece("Window_Arch_Frame", cf, sx, sy, sx, L.beam)
+			-- (at the stone era a dressed surround, as the Training Hall's)
+			piece("Window_Arch_Frame", cf, sx, sy, sx, if era == 3 then L.frame else L.beam)
 			piece("Window_Arch_Trim", cf, sx, sy, sx, L.gold)
 		end
 	end
 	local function archBoth(x: number, y: number, z: number, out: Vector3, sx: number, sy: number)
 		archWin(b.face(x, y, z, out), sx, sy)
 		archWin(b.face(x - out.X * T, y, z - out.Z * T, -out), sx, sy)
+	end
+	-- the plain square window in the era's timber, in a timber storey's bay, on both faces of a wall `T` thick
+	local function squareBoth(x: number, y: number, z: number, out: Vector3, s: number)
+		piece("Window_Square", b.face(x, y, z, out), s, s, s, L.beam)
+		piece("Window_Square", b.face(x - out.X * T, y, z - out.Z * T, -out), s, s, s, L.beam)
 	end
 	local function worn(model: string)
 		for _, slot in slots do
@@ -1016,6 +1022,55 @@ local function raise(m: Instance, area: CFrame, level: number)
 		-- (a low gable ghost, under the rafters; the front end is the model's)
 		frontGable(BX, hw, top, HZ, zb, 2, 0.4, L.wall, -1)
 		fishY, fishZ, fishR, frontZ, lampX = FLOOR + 9.22, HZ - 0.1, 2.2, HZ - 0.35, hw
+	elseif era == 3 and bodied then
+		-- A STONE BOATHOUSE WITH ONE BOAT ARCH between two square piers (remodelled on its four-side sheet:
+		-- docs/areas/village-v2/dock-remodel.md, "Era 3"): masonry on all four sides, timber only in the gables and, from
+		-- f14, in the half-timbered storey under a higher roof. Under the body every solid part below stays inside it, as
+		-- the wall a player walks against
+		local AW, spring, AR = 5, FLOOR + 3.5, 1.7 -- the boat arch: half width, spring, rise (the body's)
+		local px0, px1, pz0, pz1 = 6.3, hw + 0.4, HZ - 1.9, HZ - 0.5 -- the front piers: x, front z, the upper stage's back
+		local capTop = base + 1.15 -- the upper stage's cap
+		walls(FLOOR, base, L.lower)
+		for _, s in { -1, 1 } do
+			slab("FrontPier", BX + s * AW, BX + s * hw, FLOOR, base, HZ, HZ + T, L.lower)
+			slab("Shoulder", BX + s * px0, BX + s * px1, FLOOR, base - 0.1, pz0, HZ, L.lower)
+			slab("Shoulder", BX + s * px0, BX + s * px1, base - 0.1, capTop, pz0, pz1, L.lower)
+			if f >= 11 then
+				-- f11: battlements on the piers' upper stage, which stands in front of the roof's verge: two merlons on its
+				-- front, one on each side (none on the roof)
+				local x = BX + s * (px0 + px1) / 2
+				for _, k in { -1, 1 } do
+					b.trim("Merlon", 0.62, 0.85, 0.55, b.at(x + k * 0.6, capTop + 0.425, pz0 + 0.2), L.lower)
+				end
+				for _, mx in { px0 + 0.2, px1 - 0.2 } do
+					b.trim("Merlon", 0.55, 0.85, 0.62, b.at(BX + s * mx, capTop + 0.425, pz1 - 0.45), L.lower)
+				end
+			end
+			-- our arched windows in their stone surrounds, each in the middle of its panel: two in each side wall, two
+			-- at the back either side of the door
+			for _, z in { HZ + 2.4, HZ + 7.2 } do
+				archBoth(BX + s * hw, FLOOR + 3.85, z, V(s, 0, 0), 0.95, 1.15)
+			end
+			archBoth(BX + s * 4.6, FLOOR + 3.85, zb, V(0, 0, 1), 0.95, 1.15)
+		end
+		archWall("FrontWall", BX, AW, spring, AR, base, HZ + T / 2, T, L.lower)
+		if storey > 0 then
+			-- f14: the half-timbered storey under a higher roof (the body's); our square windows in its window bays: two
+			-- in the front and the back, one in each side's middle bay
+			walls(base, top, L.wall)
+			slab("StoreyFront", x0, x1, base + 0.4, top, HZ, HZ + T, L.wall)
+			for _, s in { -1, 1 } do
+				squareBoth(BX + s * 3.7, base + 1.45, HZ, FRONT, 0.6)
+				squareBoth(BX + s * 3.7, base + 1.45, zb, V(0, 0, 1), 0.6)
+				squareBoth(BX + s * hw, base + 1.45, zc, V(s, 0, 0), 0.6)
+			end
+		end
+		-- (a low gable ghost, under the rafters; the front end is the model's)
+		frontGable(BX, hw, top, HZ, zb, 2, 0.4, L.wall, -1)
+		-- (the lanterns hang on the piers' fronts; the fish on the gable's king post, its riveted ring clear of the
+		-- rafters and the tie: at r 1.25 the f13 ring stood 0.2 under the rafters in Play; 1.1 lower down leaves a hand)
+		lampX, frontZ = (px0 + px1) / 2, pz0
+		fishY, fishZ, fishR = top + 2.4, HZ - 0.45, 1.1
 	elseif era == 2 then
 		walls(FLOOR, top, L.wall)
 		for _, s in { -1, 1 } do
@@ -1197,6 +1252,9 @@ local function raise(m: Instance, area: CFrame, level: number)
 	if era == 2 and bodied then
 		-- (era 2's back window stands behind the back wall's net: it hangs on the windowless side wall, past the barrels)
 		net(b.face(x1 - T - 0.15, FLOOR + 4.6, zc + 2, V(-1, 0, 0)), 4.6, 3)
+	elseif era == 3 and bodied then
+		-- (era 3's back windows too: a narrower net between the side wall's two windows)
+		net(b.face(x1 - T - 0.15, FLOOR + 5.2, HZ + 4.8, V(-1, 0, 0)), 2.4, 3)
 	else
 		net(b.face(BX + hw * 0.5, FLOOR + 4.6, zb - T - 0.15, FRONT), 4.6, 3)
 	end
@@ -1274,8 +1332,12 @@ local function raise(m: Instance, area: CFrame, level: number)
 		if era == 2 then
 			awning(b.face(BX - hw * 0.62, top - 0.6, frontZ - 0.3, FRONT), 5, 3.2, L.board, WHITE)
 		else
-			local aw = if era == 3 then 3 else 4 -- (the stone era's hangs on the right shoulder, clear of the boat arch)
-			local face = b.face(x0 + aw / 2, FLOOR + 5, frontZ - 0.05, FRONT)
+			local aw = if era == 3 then 3 else 4
+			-- (the stone era's hangs over the right side wall's front window: on its front, a pier has nothing under
+			-- it to shade and the awning crossed the boat arch's ring)
+			local face = if era == 3
+				then b.face(x0, FLOOR + 5.75, HZ + 2.4, V(-1, 0, 0))
+				else b.face(x0 + aw / 2, FLOOR + 5, frontZ - 0.05, FRONT)
 			if era == 4 then
 				local lie = face * CFrame.Angles(math.rad(-14), 0, 0)
 				b.trim("Canopy", 4, 0.16, 2.6, lie * CFrame.new(0, 0, -1.3), L.roof, M.Glass)

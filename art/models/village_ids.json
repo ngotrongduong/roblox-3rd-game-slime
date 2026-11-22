@@ -393,17 +393,6 @@
 			"TrainingVault5_Wall": 115752264773303
 		}
 	},
-	"DockBody3": {
-		"model": 75150896272652,
-		"texture": 0,
-		"pieces": {
-			"DockBody3_Frame": 127814262513812,
-			"DockBody3_Glass": 74317405103951,
-			"DockBody3_Lower": 138530098024533,
-			"DockBody3_Shutters": 124661210707328,
-			"DockBody3_Stone": 73349144716625
-		}
-	},
 	"DockBody4": {
 		"model": 98440498931867,
 		"texture": 0,
@@ -438,14 +427,6 @@
 			"DockLight1_White": 116611253694933
 		}
 	},
-	"DockLight3": {
-		"model": 135160724151012,
-		"texture": 0,
-		"pieces": {
-			"DockLight3_Frame": 89109328311625,
-			"DockLight3_Stone": 133885142229466
-		}
-	},
 	"DockLight4": {
 		"model": 93002150505440,
 		"texture": 0,
@@ -465,16 +446,6 @@
 			"DockLight5_Wall": 117915644230163
 		}
 	},
-	"DockRoof3": {
-		"model": 135469565556567,
-		"texture": 0,
-		"pieces": {
-			"DockRoof3_Beam": 74775099986428,
-			"DockRoof3_Board": 89727279549389,
-			"DockRoof3_Roof": 97298109450488,
-			"DockRoof3_Wall": 97558648535741
-		}
-	},
 	"DockRoof5": {
 		"model": 139531390441993,
 		"texture": 0,
@@ -482,24 +453,6 @@
 			"DockRoof5_Gold": 100911560045500,
 			"DockRoof5_Roof": 139334617074336,
 			"DockRoof5_Wall": 96303292779701
-		}
-	},
-	"DockStorey3": {
-		"model": 136365698930063,
-		"texture": 0,
-		"pieces": {
-			"DockStorey3_Beam": 118846574590090,
-			"DockStorey3_Board": 121275647000318,
-			"DockStorey3_Roof": 98070737751230,
-			"DockStorey3_Wall": 70906384354269
-		}
-	},
-	"DockTall3": {
-		"model": 130800722026268,
-		"texture": 0,
-		"pieces": {
-			"DockTall3_Frame": 116175260898607,
-			"DockTall3_Stone": 117852549282518
 		}
 	},
 	"DockTall4": {
@@ -1696,6 +1649,55 @@
 			"TrainingTower3_Frame": 105194631772493,
 			"TrainingTower3_Lower": 80792394563608,
 			"TrainingTower3_Stone": 128110646828359
+		}
+	},
+	"DockBody3": {
+		"model": 104528468561960,
+		"texture": 0,
+		"pieces": {
+			"DockBody3_Board": 72544108307979,
+			"DockBody3_Frame": 137444916293187,
+			"DockBody3_Iron": 101454321109575,
+			"DockBody3_Lower": 70670919091985,
+			"DockBody3_Stone": 86688734960612
+		}
+	},
+	"DockLight3": {
+		"model": 87249301626111,
+		"texture": 0,
+		"pieces": {
+			"DockLight3_Frame": 86083372688299,
+			"DockLight3_Lower": 70490822860941,
+			"DockLight3_Stone": 88884915190030
+		}
+	},
+	"DockRoof3": {
+		"model": 121724792656749,
+		"texture": 0,
+		"pieces": {
+			"DockRoof3_Beam": 139955432087947,
+			"DockRoof3_Iron": 106982747962278,
+			"DockRoof3_Roof": 84612735949228,
+			"DockRoof3_Wall": 140376438662473
+		}
+	},
+	"DockStorey3": {
+		"model": 84417627757893,
+		"texture": 0,
+		"pieces": {
+			"DockStorey3_Beam": 97693367812555,
+			"DockStorey3_Iron": 104743988319477,
+			"DockStorey3_Roof": 94402935124303,
+			"DockStorey3_Wall": 71773770326073
+		}
+	},
+	"DockTall3": {
+		"model": 79262402104765,
+		"texture": 0,
+		"pieces": {
+			"DockTall3_Frame": 100877594127135,
+			"DockTall3_Lower": 128085346985041,
+			"DockTall3_Stone": 100250067344264
 		}
 	}
 }
