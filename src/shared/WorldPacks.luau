@@ -166,11 +166,12 @@ function WorldPacks.bandName(band: number): string
 	return "Lv " .. low .. "-" .. math.min(band * P.BandLevels, P.LevelMax)
 end
 
--- The map's common monsters: its mini-boss and boss guard the zones, not the open world.
+-- The map's common monsters: its mini-boss and boss guard the zones, not the open world. (The new regulars, the ones with an
+-- `unlock`, are the Dungeon's alone until the open world takes them: docs/MONSTER-SYSTEM-V2.md §8.)
 function WorldPacks.roster(mapId: string): { any }
 	local out = {}
 	for _, def in (Config.Dungeon.Maps :: any)[mapId].monsters do
-		if def.role ~= "miniboss" and def.role ~= "boss" then
+		if def.role ~= "miniboss" and def.role ~= "boss" and def.unlock == nil then
 			table.insert(out, def)
 		end
 	end

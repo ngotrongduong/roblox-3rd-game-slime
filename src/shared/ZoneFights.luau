@@ -73,7 +73,7 @@ function ZoneFights.plan(id: string, wave: number, seed: number): { Monster }
 		return { Dungeon.monster(def, level, entry.wave, "m" .. entry.wave .. "-1", power) }
 	end
 	local monsters: { Monster } = {}
-	for _, crowd in Dungeon.plan(numbers.map, level, entry.wave, seed) do
+	for _, crowd in Dungeon.plan(numbers.map, level, entry.wave, seed, { world = true }) do
 		local def = Dungeon.defOf(numbers.map, crowd.defId)
 		table.insert(monsters, Dungeon.monster(def, level, entry.wave, crowd.id, power))
 	end

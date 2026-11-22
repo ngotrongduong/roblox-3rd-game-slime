@@ -408,6 +408,13 @@ strength rising). Numbers from the original (`docs/reference/02-battle.md` §5-7
   68-109, Legendary from 110) clears about `FitShare` 0.87. No luck: the old luck multiplier is gone.
 - **Monsters**: each map has its own seven (Sunny Meadow: Sproutling, Honey Bee, Puffdandy, Glowmoth, Clover Snail, Bloomshell,
   Bramblehorn; the others in `docs/DUNGEON_MAPS.md`).
+- **New roles and elites** (`docs/MONSTER-SYSTEM-V2.md`, milestone 1): from level 6 a map may also draw its new regular, once its
+  model exists (no `Looks[id].mesh`, never planned): a *splitter* (at 25% HP a 1.2 s marked wind-up, then 2 copies of 25% max
+  HP that never re-split and drop nothing), a *bomber* (marks a target, rushes it, bursts in 4-5 studs, dies, drops normally), a
+  *binder* (ranged; a marked puddle slows 40% for 3 s, at most 2 per binder). From level 11 waves 3, 7, 9 hold one elite (from
+  51, waves 7 and 9 two): a regular with Swift, Warded or Volatile, HP x2, attack x1.2, size x1.25, cost and coins x2, only if
+  it fits the wave's budget. Never more than `MaxAlive` (8) living enemies, copies counted; a split that would pass it does not
+  happen. Every monster carries a tier (regular, elite, mini, local) to the client.
 - **Drops**: a monster's own `drops` (`Config.Dungeon.Maps.<id>.monsters[].drops`) are coins and food only. Every material comes from
   `Config.Dungeon.Loot`, rolled by role and level L with plain chances: the map's basic, Core Fragments, Monster Cores, Boss Essence
   and the map's trophy; the table is `docs/SMITHY.md` §2. `Loot.ClearBonus` 0.35: wave 10 pays 35% more basics, rounded. Coins go to

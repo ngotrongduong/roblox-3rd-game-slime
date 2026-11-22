@@ -26,6 +26,13 @@ export type Monster = {
 	speed: number,
 	hp: number,
 	level: number,
+	-- its rank for the name plates: "regular", "elite", "mini" (a mini-boss) or "local" (a boss); an elite's `affix` ("swift",
+	-- "warded" or "volatile"); `size` times a plain monster's size (an elite's Elite.Size, a split copy's Split.size);
+	-- `copy`: a split copy (drops nothing, never splits)
+	tier: string,
+	affix: string?,
+	size: number,
+	copy: boolean?,
 }
 export type Drop = { item: string, amount: number }
 -- A wave's drops wait in the ledger ("open") until the wave is cleared ("committed", once) or lost ("discarded").
@@ -124,13 +131,33 @@ end
 -- One monster of a wave, of this level (the one it shows). `power` multiplies its HP and attack once more (a common monster
 -- standing guard over a zone: shared/ZoneFights). `runLevel`: the level whose power it takes (Dungeon.plan: the run's main
 -- level, so the whole run is as strong as the fit measured and a boss above it never steps into the next tier's power).
-function Dungeon.monster(def: any, level: number, wave: number, id: string, power: number?, runLevel: number?): Monster
+-- `affix` makes it an elite (Config.Dungeon.Elite): its HP, attack and size grow.
+function Dungeon.monster(
+	def: any,
+	level: number,
+	wave: number,
+	id: string,
+	power: number?,
+	runLevel: number?,
+	affix: string?
+): Monster
 	local stats = Dungeon.stats(level, def.role, wave, runLevel)
 	if power then
 		stats.attack *= power
 		stats.hp *= power
 	end
+	if affix then
+		stats.attack *= D.Elite.Attack
+		stats.hp *= D.Elite.Hp
+	end
 	return {
+		tier = if affix
+			then "elite"
+			elseif def.role == "miniboss" then "mini"
+			elseif def.role == "boss" then "local"
+			else "regular",
+		affix = affix,
+		size = if affix then D.Elite.Size else 1,
 		id = id,
 		defId = def.id,
 		name = def.name,
@@ -150,8 +177,21 @@ end
 -- budget is spent, and stop at the first def that would not fit (it does not look for a cheaper one). A crowd's monster
 -- stands within NearSpread of the main level NearShare of the time, else anywhere in the level's band; never on wave 1, and
 -- at most one a wave above the near levels. The same seed makes the same wave.
-function Dungeon.plan(mapId: string, level: number, wave: number, seed: number): { Monster }
+-- Milestone 1 of docs/MONSTER-SYSTEM-V2.md: a def with an `unlock` joins from that dungeon level (Config.Dungeon.Unlock), and no
+-- crowd takes a def whose Config.Dungeon.Looks entry has no `mesh` (its model is not there yet). From Unlock.Elites the waves
+-- of EliteWaves send an elite (two on TwoEliteWaves from Unlock.TwoElites): the first monster the budget lets be an elite
+-- takes a seeded affix and costs Elite.CostFactor times its cost; one that does not fit is not forced in.
+-- `opts`: `looks` stands in for Config.Dungeon.Looks (tests); `world` is a zone of the open world, which has none of the above.
+function Dungeon.plan(
+	mapId: string,
+	level: number,
+	wave: number,
+	seed: number,
+	opts: { looks: any?, world: boolean? }?
+): { Monster }
 	local defs: { any } = map(mapId).monsters
+	local looks: any = if opts and opts.looks then opts.looks else D.Looks
+	local world = opts ~= nil and opts.world == true
 	local out: { Monster } = {}
 	local kind = Dungeon.waveKind(wave)
 	local main = Dungeon.mainLevel(level)
@@ -167,9 +207,14 @@ function Dungeon.plan(mapId: string, level: number, wave: number, seed: number):
 	end
 	local pool: { any } = {}
 	for _, def in defs do
-		if def.role ~= "miniboss" and def.role ~= "boss" then
+		local unlocked = def.unlock == nil or (not world and level >= (D.Unlock :: any)[def.unlock])
+		if def.role ~= "miniboss" and def.role ~= "boss" and unlocked and looks[def.id] and looks[def.id].mesh then
 			table.insert(pool, def)
 		end
+	end
+	local elites = 0
+	if not world and level >= D.Unlock.Elites and table.find(D.EliteWaves, wave) then
+		elites = if level >= D.Unlock.TwoElites and table.find(D.TwoEliteWaves, wave) then 2 else 1
 	end
 	local rng = Rng.new(seed + wave * D.WaveSeedStep)
 	local low, high = Dungeon.band(level)
@@ -181,10 +226,17 @@ function Dungeon.plan(mapId: string, level: number, wave: number, seed: number):
 		local near = rng:next() < D.NearShare
 		local offset = rng:int(-D.NearSpread, D.NearSpread)
 		local spread = rng:int(low, high)
-		if def.cost > left then
+		local cost = def.cost
+		local affix: string? = nil
+		if elites > 0 and cost * D.Elite.CostFactor <= left then
+			cost *= D.Elite.CostFactor
+			affix = rng:pick(D.Elite.Affixes)
+			elites -= 1
+		end
+		if cost > left then
 			break
 		end
-		left -= def.cost
+		left -= cost
 		local at = math.clamp(main + offset, low, high)
 		if not near and wave > 1 then
 			if spread <= main + D.NearSpread then
@@ -193,7 +245,7 @@ function Dungeon.plan(mapId: string, level: number, wave: number, seed: number):
 				at, over = spread, true
 			end
 		end
-		table.insert(out, Dungeon.monster(def, at, wave, "m" .. wave .. "-" .. (#out + 1), nil, main))
+		table.insert(out, Dungeon.monster(def, at, wave, "m" .. wave .. "-" .. (#out + 1), nil, main, affix))
 	end
 	return out
 end
@@ -344,9 +396,21 @@ end
 -- Every drop of a fallen monster: the lines of its def (coins, food), then, when `mapId` is given (a Dungeon run; a zone's
 -- fight gives only the def's lines as they stand), the def's coins raised by the run's level (ownLines) and the materials
 -- of Loot. Each line is rolled on its own and always spends its two numbers from the monster's stream, hit or not, so one
--- line never moves another's roll.
-function Dungeon.rollDrops(def: any, level: number, enemyId: string, seed: number, mapId: string?): { Drop }
+-- line never moves another's roll. `monster` (its plan entry, when the caller has it): a split copy drops nothing, an
+-- elite's coins are Elite.Coins times as many.
+function Dungeon.rollDrops(
+	def: any,
+	level: number,
+	enemyId: string,
+	seed: number,
+	mapId: string?,
+	monster: Monster?
+): { Drop }
 	local out: { Drop } = {}
+	if monster and monster.copy then
+		return out
+	end
+	local coins = if monster and monster.tier == "elite" then D.Elite.Coins else nil
 	local rng = stream(enemyId, seed)
 	local lines: { any } = def.drops or {}
 	if mapId then
@@ -358,7 +422,10 @@ function Dungeon.rollDrops(def: any, level: number, enemyId: string, seed: numbe
 		local r = rng:next()
 		local amount = rng:int(line.min, line.max)
 		if r < line.chance then
-			table.insert(out, { item = line.item, amount = amount })
+			table.insert(out, {
+				item = line.item,
+				amount = if coins and line.item == "coins" then math.floor(amount * coins + 0.5) else amount,
+			})
 		end
 	end
 	return out

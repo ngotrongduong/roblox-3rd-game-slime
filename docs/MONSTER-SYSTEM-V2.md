@@ -219,6 +219,13 @@ Raid = { Minutes = { 0, 30 }, CallSeconds = 90, MaxPlayers = 8, SlimesEach = 4, 
 | 3 | Local Bosses and the Heart gates | 4 Local Bosses | Thornmaw, Veilgullet, Cruciblob, Glaciergut; 60/30% phases and the 120 s enrage for all eight; the Meadow Throne; four first wins open the four gates | two Local Bosses a region; Throne wins save; the four gates open |
 | 4 | Heart Raid | King Goo, Queen Nyx (court from existing rigs) | the event clock, the GO call, Raid Vanguard pick, HP scaling, contribution, rewards, the weekly board | 8 players in one raid at 30 fps on a cheap phone; no double reward after a reconnect; first a 4-slime vs 10-slime prototype of King Goo decides the squad size |
 
+**Milestone 1, server: done (2026-11-22).** Rules and server only, in `Config.Dungeon` (`Unlock`, `Elite`, `EliteWaves`,
+`TwoEliteWaves`, `Split`, `Binder`, the four defs with `unlock = "NewRegulars"`), `shared/Dungeon.plan`, `shared/Combat`
+(splitter, bomber, binder, the three affixes) and `server/Dungeon` (split copies, tier/affix/size on the spawn event and the
+stand-in Part). A monster whose `Config.Dungeon.Looks[id]` has no `mesh` is never planned: the four are in no wave until
+their model is uploaded and its mesh set. Open world (`world = true`), the Mini Boss 50% phase, Local Bosses and the Raid are
+not touched. Tests: `tests/spec/monster_v2.luau`. Client plates, bars, banners and the four new models are still to do.
+
 Every milestone, every monster: concept picture first (ChatGPT image generator, thinking High, the style lock of
 `MONSTER-SLIMES.md`, magenta background, `tools/chatgpt/prepare_icons.py`), then the model (the owner's 3D route or
 `meshy-multiview`), rig and clips (`src/shared/MonsterClips`), its own effects from the VFX library, then the balance sim:
