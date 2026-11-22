@@ -25,14 +25,21 @@
 --                     Centre (Vector3: the floor's top middle), Radius, PlayerSpot (CFrame the player is put at)
 --       Squad/<slimeId>   Configuration: Hp, MaxHp
 --       Monsters/<id>     the stand-in Part of a monster in play: MonsterId (its def id, e.g. "green_boar"), MonsterName,
---                     Role, Kind, Level, Hp, MaxHp, X, Z (flat, from the middle)
+--                     Role, Kind, Tier, Affix ("" for none), Size, Level, Hp, MaxHp, X, Z (flat, from the middle)
 --   Player            DungeonPhase ("" outside a run), DungeonWave, DungeonWaves, DungeonLevel, DungeonLeft,
 --                     DungeonLedger (as Ledger above), and always DungeonBest (the depth the four dungeons share) and
 --                     DungeonMapBest_<map id> (each dungeon's own highest level cleared)
 --   Remotes.Fight     the zombie fights' event, with { team = 0, dungeon = true, teams = { n }, events = { event } };
 --                     event kinds: "start" ({ members, roles, level, waves, best }), "wave" ({ wave, waves, count,
---                     waveKind }), "spawn" ({ id, defId, name, role, foeKind, level, hp, x, z, wx, wy, wz }), the fight's
---                     own "aim" "hit" "dodge" "guard" "heal" "fallen" (a monster's carries drops = { { item, amount } }),
+--                     waveKind }), "spawn" ({ id, defId, name, role, foeKind, level, hp, tier, affix, size, x, z, wx, wy, wz }:
+--                     `tier` "regular" | "elite" | "mini" | "local", `affix` an elite's "swift" | "warded" | "volatile" else
+--                     nil, `size` times a plain monster's size; a split copy's also has copy = true and parent = the
+--                     splitter's id), the fight's
+--                     own "aim" "hit" "dodge" "guard" "heal" "fallen" (a monster's carries drops = { { item, amount } }; a
+--                     splitter's, `split = true`, comes right after its "split"), and the new ones (shared/Combat):
+--                     "split" ({ from = to = the splitter, skill, copies = { { id, x, z, hp } } }; an "aim" at itself with
+--                     `seconds` announces it), "burst" ({ from, x, z, radius, skill }: a bomber's, its target's place, or a
+--                     Volatile elite's death; the hits come after it), "puddle" ({ from, to, x, z, radius, seconds, skill }),
 --                     "move" ({ from, to, x, z, tx, tz, seconds }: the fight is positional, so a fighter whose target is out
 --                     of reach walks; it stands at x, z (flat, from the arena's middle, as in "spawn"), goes to tx, tz and
 --                     is there in `seconds`; sent when it sets off, changes its goal, and every Move.SyncSeconds of a long
@@ -273,6 +280,9 @@ local function standIn(run: Run, foe: Foe)
 	part:SetAttribute("MonsterName", def.name)
 	part:SetAttribute("Role", def.role)
 	part:SetAttribute("Kind", def.kind)
+	part:SetAttribute("Tier", monster.tier)
+	part:SetAttribute("Affix", monster.affix or "")
+	part:SetAttribute("Size", monster.size)
 	part:SetAttribute("Level", monster.level)
 	part:SetAttribute("Hp", monster.hp)
 	part:SetAttribute("MaxHp", monster.hp)
@@ -674,6 +684,30 @@ local function guardOf(run: Run): any?
 	return nil
 end
 
+-- The "spawn" event of a monster that stands now (see the header): who it is and where, with its tier for the name plate.
+local function spawnEvent(run: Run, foe: Foe): { [string]: any }
+	local def, monster = foe.def, foe.monster
+	local world = run.frame * Vector3.new(foe.lx, 0, foe.lz)
+	return {
+		kind = "spawn",
+		id = monster.id,
+		defId = def.id,
+		name = def.name,
+		role = def.role,
+		foeKind = def.kind,
+		level = monster.level,
+		hp = monster.hp,
+		tier = monster.tier,
+		affix = monster.affix,
+		size = monster.size,
+		x = foe.lx,
+		z = foe.lz,
+		wx = world.X,
+		wy = world.Y,
+		wz = world.Z,
+	}
+end
+
 -- A monster comes in at a random point of the edge band.
 local function spawnFoe(run: Run, fight: Fight)
 	local monster = run.plan[run.queued + 1]
@@ -718,24 +752,7 @@ local function spawnFoe(run: Run, fight: Fight)
 	local foe: Foe = { monster = monster, def = def, part = nil, lx = lx, lz = lz, alive = true }
 	run.foes[monster.id] = foe
 	standIn(run, foe)
-	local world = run.frame * Vector3.new(lx, 0, lz)
-	fire(run, {
-		{
-			kind = "spawn",
-			id = monster.id,
-			defId = def.id,
-			name = def.name,
-			role = def.role,
-			foeKind = def.kind,
-			level = monster.level,
-			hp = monster.hp,
-			x = lx,
-			z = lz,
-			wx = world.X,
-			wy = world.Y,
-			wz = world.Z,
-		},
-	})
+	fire(run, { spawnEvent(run, foe) })
 end
 
 -- A fallen monster's stand-in lingers a moment, then goes.
@@ -758,7 +775,9 @@ local function dropsOf(run: Run, foe: Foe): { any }
 	local zone = run.zone
 	local def = if zone then ZoneFights.dropDef(zone, run.wave, foe.def) else foe.def
 	local mapId = if zone then nil else run.mapId
-	for _, roll in DungeonRules.rollDrops(def, if zone then D.FirstLevel else run.level, id, run.seed, mapId) do
+	for _, roll in
+		DungeonRules.rollDrops(def, if zone then D.FirstLevel else run.level, id, run.seed, mapId, foe.monster)
+	do
 		if DungeonRules.addDrop(run.ledger, run.wave, roll) then
 			table.insert(drops, { item = roll.item, amount = roll.amount })
 		end
@@ -964,6 +983,26 @@ local function stepActive(run: Run, fight: Fight, now: number)
 				table.insert(fallenFoes, entry)
 			else
 				table.insert(fallenSquad, entry)
+			end
+		elseif event.kind == "split" and run.foes[event.to] then
+			-- (a splitter divides: its copies stand in its place, and it pays once as a monster that fell, in a "fallen" of its
+			-- own after the "split" with `split = true`; the copies drop nothing)
+			local parent = run.foes[event.to]
+			local gone: { [string]: any } = { kind = "fallen", from = event.to, to = event.to, split = true }
+			table.insert(out, gone)
+			table.insert(fallenFoes, gone)
+			for _, copy in event.copies or {} do
+				local monster = table.clone(parent.monster)
+				monster.id, monster.hp, monster.copy = copy.id, copy.hp, true
+				monster.tier, monster.affix, monster.size = "regular", nil, D.Split.size
+				local foe: Foe =
+					{ monster = monster, def = parent.def, part = nil, lx = copy.x, lz = copy.z, alive = true }
+				run.foes[copy.id] = foe
+				run.alive += 1
+				standIn(run, foe)
+				local spawn = spawnEvent(run, foe)
+				spawn.copy, spawn.parent = true, event.to
+				table.insert(out, spawn)
 			end
 		end
 	end

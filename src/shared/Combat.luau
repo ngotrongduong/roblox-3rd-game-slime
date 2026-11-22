@@ -77,6 +77,19 @@ export type Unit = {
 	slotOf: string,
 	walking: boolean,
 	sentAt: number,
+	-- monster system V2 (Config.Dungeon): a walking pace and a beat that an elite's Swift or a bomber's rush change; a
+	-- Warded elite's shield (`ward` its full size, `wardBack` the quiet seconds it takes to come back, `hurtAt` the last blow
+	-- it took); a Volatile elite's burst on death; a splitter's passive (`splitKey` its skill, "" when it has none or has
+	-- used it, `splitAt` when its wind-up ends, 0 outside one); a split copy
+	moveMul: number,
+	beatMul: number,
+	ward: number,
+	wardBack: number,
+	hurtAt: number,
+	boom: { radius: number, factor: number }?,
+	splitKey: string,
+	splitAt: number,
+	copy: boolean,
 }
 -- `open`: more foes are still to come (the dungeon's queue), so the fight does not end when the foes in it are down; a
 -- squad wiped out ends it all the same. `radius`: in the positional mode, how far from the middle anyone may hop.
@@ -95,6 +108,8 @@ export type Fight = {
 	ultimateAt: { [string]: number },
 	-- Tactics only change free target selection; the foe side remains Balanced.
 	tactics: { [string]: string },
+	-- the binders' puddles standing now
+	puddles: { { owner: Unit, x: number, z: number, untilAt: number, key: string } },
 }
 -- `skill` is the way of fighting whose skill struck (a key of Config.Combat.Skills); a new `cast` event starts each
 -- Uncommon, Epic or Mythic skill; `amount` on a hit is health damage, and `absorbed` is barrier damage.
@@ -130,6 +145,10 @@ export type Event = {
 	status: string?,
 	trait: string?,
 	echo: boolean?,
+	-- "burst" (a bomber's or a Volatile elite's) and "puddle": where it is (x, z), `radius` wide, and for a puddle `seconds`
+	-- long; a "split" lists its `copies` { id, x, z, hp }
+	radius: number?,
+	copies: { { id: string, x: number, z: number, hp: number } }?,
 }
 -- `maxHp` is the full health when the fighter starts wounded (hp below it); left out, hp is the full health.
 -- `role` is a slime's way of fighting (Combat.role), `kind` a zombie's kind; either sets whom it goes for.
@@ -150,6 +169,9 @@ export type Fighter = {
 	-- where it starts in the positional mode (flat, from the arena's middle)
 	x: number?,
 	z: number?,
+	-- a monster's elite affix (Config.Dungeon.Elite) and whether it is a split copy
+	affix: string?,
+	copy: boolean?,
 }
 
 -- How a blow counts its target's armour: `magic` at MagicDefence, `ignore` a share of it not at all.
@@ -223,11 +245,25 @@ local function unit(fighter: Fighter, side: string, rng: Rng, joinedAt: number?)
 	local c = Config.Combat
 	local role = fighter.role or fighter.kind or ""
 	-- (each counts its blows from its own start, so fighters of one kind do not strike their skills all together)
-	local list: { string } = fighter.skills or {}
+	local given: { string } = fighter.skills or {}
 	if not fighter.skills and (c.Skills :: any)[role] then
-		list = { role }
+		given = { role }
+	end
+	-- (a splitter's skill is a passive: it is not taken in turn, Combat.step divides the unit when its health is low)
+	local list: { string } = {}
+	local splitKey = ""
+	for _, key in given do
+		local passive = (c.Skills :: any)[key]
+		if passive and passive.kind == "split" then
+			splitKey = key
+		else
+			table.insert(list, key)
+		end
 	end
 	local s = (c.Skills :: any)[list[1] or ""]
+	local elite = if fighter.affix then (Config.Dungeon.Elite :: any)[fighter.affix] else nil
+	local maxHp = fighter.maxHp or fighter.hp
+	local ward = if elite and elite.shield then maxHp * elite.shield else 0
 	local start = if s then math.floor(rng:next() * s.every) else 0
 	local isMend = s ~= nil and s.kind == "mend"
 	-- (a class skill's first use comes part of its cooldown in, so a fight does not open with six skills at once)
@@ -280,8 +316,9 @@ local function unit(fighter: Fighter, side: string, rng: Rng, joinedAt: number?)
 		tauntUntil = 0,
 		tauntFree = 0,
 		skillReady = ready,
-		barrier = 0,
-		barrierUntil = 0,
+		-- (a Warded elite starts behind its shield; it has no end of its own)
+		barrier = ward,
+		barrierUntil = if ward > 0 then math.huge else 0,
 		lastStandUsed = 0,
 		momentumAt = -math.huge,
 		plainArrows = 0,
@@ -295,6 +332,15 @@ local function unit(fighter: Fighter, side: string, rng: Rng, joinedAt: number?)
 		slotOf = "",
 		walking = false,
 		sentAt = 0,
+		moveMul = (if elite and elite.move then elite.move else 1) * (if s and s.kind == "bomb" then s.rush else 1),
+		beatMul = if elite and elite.attackSpeed then elite.attackSpeed else 1,
+		ward = ward,
+		wardBack = if elite and elite.back then elite.back else 0,
+		hurtAt = -math.huge,
+		boom = if elite and elite.radius then { radius = elite.radius, factor = elite.factor } else nil,
+		splitKey = splitKey,
+		splitAt = 0,
+		copy = fighter.copy == true,
 	}
 end
 
@@ -338,6 +384,7 @@ function Combat.new(
 				else "balanced",
 			foe = "balanced",
 		},
+		puddles = {},
 	}
 end
 
@@ -422,6 +469,9 @@ end
 -- The Taunt action is declared after its target selector, but Last Stand can trigger inside blow().
 local afterLastStand: ((Fight, Unit, { Event }) -> ())? = nil
 local hawkeyeFollowup: ((Fight, Unit, Unit, number, { Event }) -> ())? = nil
+-- A burst of `radius` studs at (cx, cz): every living foe of `from` inside takes `factor` times its attack (a bomber's, a
+-- Volatile elite's). Defined after blow, which a Volatile death calls it from.
+local explode: (Fight, Unit, number, number, number, number, string, { Event }) -> () = nil :: any
 
 -- Class slows share one cap and never replace a stronger live slow; monster stings still use their original rules.
 local function classSlow(
@@ -761,6 +811,7 @@ local function blow(
 	for index, part in parts do
 		local u = part.u
 		local amount = hurt(u) * part.share * (if crit then c.CritFactor else 1)
+		u.hurtAt = fight.seconds
 		-- (an expired barrier cannot block the next blow; the hit shows health damage separately from absorption)
 		local absorbed = 0
 		if u.barrierUntil > fight.seconds and u.barrier > 0 then
@@ -825,6 +876,12 @@ local function blow(
 		end
 		if u.hp <= 0 then
 			table.insert(events, event("fallen", u))
+			-- (a Volatile elite bursts as it falls, once)
+			local boom = u.boom
+			if boom then
+				u.boom = nil
+				explode(fight, u, u.x, u.z, boom.radius, boom.factor, "volatile_burst", events)
+			end
 			if fell and trait and trait.key == "momentum" and attacker.momentumAt < fight.seconds then
 				attacker.momentumAt = fight.seconds
 				attacker.skillReady[trait.reset] = fight.seconds
@@ -847,6 +904,15 @@ local function foesOf(fight: Fight, attacker: Unit): { Unit }
 		end
 	end
 	return out
+end
+
+explode = function(fight, from, cx, cz, radius, factor, key, events)
+	table.insert(events, { kind = "burst", from = from.id, to = from.id, x = cx, z = cz, radius = radius, skill = key })
+	for _, other in foesOf(fight, from) do
+		if not fight.moves or (other.x - cx) ^ 2 + (other.z - cz) ^ 2 <= radius * radius then
+			blow(fight, from, other, factor, events, { skill = key, splash = true })
+		end
+	end
 end
 
 -- A Hawkeye follow-up is a second arrow on the flight *behind* the original target, never another crit or dodge.
@@ -892,7 +958,40 @@ local function skill(fight: Fight, attacker: Unit, target: Unit, events: { Event
 	end
 	attacker.specials += 1
 	local extra = { skill = key }
-	if s.kind == "splash" then
+	if s.kind == "bomb" then
+		-- (it bursts round its target and is spent: a "fallen" of its own, so it drops as any monster that falls)
+		explode(fight, attacker, target.x, target.z, s.radius, s.factor, key, events)
+		attacker.hp = 0
+		table.insert(events, { kind = "fallen", from = attacker.id, to = attacker.id, skill = key })
+	elseif s.kind == "puddle" then
+		local B = Config.Dungeon.Binder
+		local standing = 0
+		for _, puddle in fight.puddles do
+			if puddle.owner == attacker and puddle.untilAt > fight.seconds then
+				standing += 1
+			end
+		end
+		if standing < B.maxPuddles then
+			table.insert(fight.puddles, {
+				owner = attacker,
+				x = target.x,
+				z = target.z,
+				untilAt = fight.seconds + B.seconds,
+				key = key,
+			})
+			table.insert(events, {
+				kind = "puddle",
+				from = attacker.id,
+				to = target.id,
+				x = target.x,
+				z = target.z,
+				radius = B.radius,
+				seconds = B.seconds,
+				skill = key,
+			})
+		end
+		blow(fight, attacker, target, s.factor, events, extra, s)
+	elseif s.kind == "splash" then
 		blow(fight, attacker, target, s.factor, events, extra, s)
 		-- (beside it: in the positional mode only foes near the target)
 		local others: { Unit } = {}
@@ -1774,6 +1873,7 @@ local function walk(fight: Fight, attacker: Unit, target: Unit, dt: number, even
 	-- (monsters walk faster; in a fair fight, the Arena's, both sides are slimes and walk alike)
 	local speed = Combat.walkSpeed(attacker.speed, attacker.side ~= "squad" and not fight.fair)
 		* (if attacker.slowUntil > fight.seconds then 1 - attacker.slowBy else 1)
+		* attacker.moveMul
 	speed = math.max(speed, 1e-3)
 	local gx, gz = slotX - attacker.x, slotZ - attacker.z
 	local left = math.sqrt(gx * gx + gz * gz)
@@ -1910,6 +2010,114 @@ local function hop(fight: Fight, u: Unit, events: { Event })
 	end
 end
 
+-- ===== The monsters' new ways (Config.Dungeon, docs/MONSTER-SYSTEM-V2.md) =====
+
+-- The "warded" status of a shield that has no end of its own: the client shows it until a "warded" status of 0 says it broke.
+local WARD_SHOWN = 3600
+
+-- Whether a splitter of this side may divide now: its copies would not take the side past MaxAlive (the splitter itself goes).
+local function splitRoom(fight: Fight, u: Unit): boolean
+	local living = 0
+	for _, other in fight.units do
+		if other.side == u.side and other.hp > 0 then
+			living += 1
+		end
+	end
+	return living - 1 + Config.Dungeon.Split.copies <= Config.Dungeon.MaxAlive
+end
+
+-- The splitter is replaced by its copies (never splitting, each Split.hp of its max HP). It is not "fallen": it did not die,
+-- the "split" event says what stands in its place.
+local function divide(fight: Fight, u: Unit, events: { Event })
+	local S = Config.Dungeon.Split
+	local key = u.splitKey
+	u.hp, u.splitKey, u.splitAt = 0, "", 0
+	local copies: { { id: string, x: number, z: number, hp: number } } = {}
+	for index = 1, S.copies do
+		local fighter: any = {
+			id = u.id .. "c" .. index,
+			attack = u.attack,
+			defence = u.defence,
+			speed = u.speed,
+			hp = u.maxHp * S.hp,
+			role = u.role,
+			skills = {},
+			defRole = u.rank,
+			copy = true,
+			x = u.x + (index - (S.copies + 1) / 2) * 2 * S.apart,
+			z = u.z,
+		}
+		local joined = unit(fighter, u.side, fight.rng, fight.seconds)
+		table.insert(fight.units, joined)
+		table.insert(copies, { id = joined.id, x = joined.x, z = joined.z, hp = joined.hp })
+	end
+	table.insert(events, { kind = "split", from = u.id, to = u.id, skill = key, copies = copies })
+end
+
+-- A splitter at Split.at of its health announces its division (an "aim" at itself, `seconds` long), stands still through it
+-- and divides, unless enough damage kills it first or the cap has no room: then it just keeps fighting, for good.
+local function splitStep(fight: Fight, events: { Event })
+	for index = 1, #fight.units do
+		local u = fight.units[index]
+		if u.hp <= 0 or u.splitKey == "" then
+			continue
+		end
+		if u.splitAt == 0 then
+			if u.hp <= u.maxHp * Config.Dungeon.Split.at then
+				if splitRoom(fight, u) then
+					local windup = (Config.Combat.Skills :: any)[u.splitKey].windup
+					u.splitAt = fight.seconds + windup
+					table.insert(events, { kind = "aim", from = u.id, to = u.id, skill = u.splitKey, seconds = windup })
+				else
+					u.splitKey = ""
+				end
+			end
+		elseif fight.seconds >= u.splitAt - 1e-6 then
+			if splitRoom(fight, u) then
+				divide(fight, u, events)
+			else
+				u.splitAt, u.splitKey = 0, ""
+			end
+		end
+	end
+end
+
+-- A Warded elite's shield comes back whole after `back` seconds without taking a blow.
+local function wardStep(fight: Fight, events: { Event })
+	for _, u in fight.units do
+		if u.ward > 0 and u.hp > 0 and u.barrier < u.ward and fight.seconds - u.hurtAt >= u.wardBack then
+			u.barrier, u.barrierUntil = u.ward, math.huge
+			status(events, nil, u, "warded", WARD_SHOWN, nil)
+		end
+	end
+end
+
+-- A binder's puddles: until they run out, every foe of the binder standing inside runs at (1 - slow) speed (a stronger slow
+-- it already has is left), the slow lingering a moment once it steps out. A "slowed" status goes out when it begins.
+local function puddleStep(fight: Fight, events: { Event })
+	local B = Config.Dungeon.Binder
+	local kept: { { owner: Unit, x: number, z: number, untilAt: number, key: string } } = {}
+	for _, puddle in fight.puddles do
+		if puddle.untilAt <= fight.seconds then
+			continue
+		end
+		table.insert(kept, puddle)
+		for _, u in fight.units do
+			local inside = not fight.moves or (u.x - puddle.x) ^ 2 + (u.z - puddle.z) ^ 2 <= B.radius * B.radius
+			if u.side ~= puddle.owner.side and u.hp > 0 and inside then
+				if not (u.slowUntil > fight.seconds and u.slowBy > B.slow) then
+					local fresh = u.slowUntil - fight.seconds < B.linger / 2
+					u.slowUntil, u.slowBy = fight.seconds + B.linger, B.slow
+					if fresh then
+						status(events, puddle.owner, u, "slowed", B.linger, puddle.key)
+					end
+				end
+			end
+		end
+	end
+	fight.puddles = kept
+end
+
 -- Moves the fight on by one step and returns what happened in it. Nothing changes once there is a winner.
 function Combat.step(fight: Fight, dt: number): { Event }
 	local events: { Event } = {}
@@ -1918,8 +2126,12 @@ function Combat.step(fight: Fight, dt: number): { Event }
 	end
 	local c = Config.Combat
 	fight.seconds += dt
+	splitStep(fight, events)
+	wardStep(fight, events)
+	puddleStep(fight, events)
 	for _, attacker in fight.units do
-		if attacker.hp > 0 then
+		-- (a splitter stands still through its wind-up)
+		if attacker.hp > 0 and attacker.splitAt == 0 then
 			-- Echo uses neither a fresh aim nor a beat; stun at its scheduled moment cancels it.
 			local echo = attacker.echo
 			if echo and fight.seconds + 1e-6 >= echo.at then
@@ -2042,7 +2254,7 @@ function Combat.step(fight: Fight, dt: number): { Event }
 			if attacker.cooldown <= 0 then
 				attacker.aimed = false
 				-- (a little off the beat each time, so fighters of the same speed drift apart; a class has its own beat)
-				attacker.cooldown += Combat.cooldown(attacker.speed) * (if kind then kind.beat else 1) * (1 + (fight.rng:next() * 2 - 1) * c.CooldownJitter)
+				attacker.cooldown += Combat.cooldown(attacker.speed) * (if kind then kind.beat else 1) / attacker.beatMul * (1 + (fight.rng:next() * 2 - 1) * c.CooldownJitter)
 				if heal(fight, attacker, events) then
 					attacker.skillNext = false
 					continue

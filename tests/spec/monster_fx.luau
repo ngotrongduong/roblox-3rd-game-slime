@@ -221,6 +221,11 @@ return function(T)
 				if monster.role == "boss" or monster.role == "miniboss" then
 					continue
 				end
+				-- (a new regular's art comes with its model: until its look has a mesh it is in no wave)
+				local look = D.Looks[monster.id]
+				if monster.unlock and not (look and look.mesh) then
+					continue
+				end
 				for _, key in monster.skills or {} do
 					local s = (Config.Combat.Skills :: any)[key]
 					if s.kind == "mend" or s.kind == "guard" then

@@ -131,6 +131,34 @@ return {
 			slowSeconds = 2.5,
 			windup = 1.2,
 		},
+		-- The three new roles (docs/MONSTER-SYSTEM-V2.md §3, shared/Combat). Each is marked on the ground for `windup` seconds.
+		--   split:  a passive, not taken in turn: at Config.Dungeon.Split.at of its health the monster stands the wind-up out
+		--           and is replaced by copies; enough damage in the wind-up kills it first.
+		--   bomb:   it walks `rush` times its pace to its target (as any melee monster picks it), then bursts `radius` studs
+		--           round that target at `factor` x its attack and is gone, dropping as any fallen monster does.
+		--   puddle: a ranged blow of `factor`, and a slowing puddle under the target (Config.Dungeon.Binder).
+		--   burst:  the Volatile elite's, on its death (Config.Dungeon.Elite.volatile).
+		bristle_divide = { kind = "split", name = "Bristle Divide", every = 1, windup = 1.2 },
+		spore_burst_rush = {
+			kind = "bomb",
+			name = "Spore Burst",
+			every = 1,
+			factor = 1.5,
+			radius = 5,
+			rush = 1.5,
+			windup = 1.2,
+		},
+		cinder_rush = {
+			kind = "bomb",
+			name = "Cinder Rush",
+			every = 1,
+			factor = 1.5,
+			radius = 4,
+			rush = 1.5,
+			windup = 1.2,
+		},
+		ice_slick = { kind = "puddle", name = "Ice Slick", every = 4, factor = 0.5, windup = 1.2 },
+		volatile_burst = { kind = "burst", name = "Volatile Burst", every = 1 },
 	},
 	Maps = {
 		meadow = {
@@ -247,6 +275,25 @@ return {
 					kind = "bramblehorn",
 					drops = {
 						{ item = "coins", chance = 1, min = 300, max = 500 },
+					},
+				},
+				-- A new regular (docs/MONSTER-SYSTEM-V2.md): it joins a wave from dungeon level `unlock` (a key of Unlock below)
+				-- and only once its Looks entry has a mesh; the open world's packs and zones do not take it yet.
+				{
+					id = "green_bristle",
+					skills = { "bristle_divide" },
+					name = "Bristlegoop",
+					role = "splitter",
+					unlock = "NewRegulars",
+					cost = 2,
+					attack = 3,
+					defence = 0,
+					speed = 3,
+					hp = 18,
+					kind = "melee",
+					drops = {
+						{ item = "coins", chance = 0.25, min = 50, max = 125 },
+						{ item = "food", chance = 0.10, min = 3, max = 5 },
 					},
 				},
 			} :: { any },
@@ -368,6 +415,23 @@ return {
 						{ item = "coins", chance = 1, min = 300, max = 500 },
 					},
 				},
+				{
+					id = "dark_sporepop",
+					skills = { "spore_burst_rush" },
+					name = "Sporepop",
+					role = "bomber",
+					unlock = "NewRegulars",
+					cost = 2,
+					attack = 3,
+					defence = 0,
+					speed = 4.5,
+					hp = 16,
+					kind = "melee",
+					drops = {
+						{ item = "coins", chance = 0.25, min = 50, max = 125 },
+						{ item = "food", chance = 0.10, min = 3, max = 5 },
+					},
+				},
 			} :: { any },
 		},
 		-- Ember Lava: the Grove's roles again, each a step stronger (docs/DUNGEON_MAPS.md §3; the monsters are
@@ -485,6 +549,23 @@ return {
 					kind = "eruption",
 					drops = {
 						{ item = "coins", chance = 1, min = 300, max = 500 },
+					},
+				},
+				{
+					id = "lava_cinder",
+					skills = { "cinder_rush" },
+					name = "Cindergob",
+					role = "bomber",
+					unlock = "NewRegulars",
+					cost = 2,
+					attack = 4,
+					defence = 0,
+					speed = 5,
+					hp = 19,
+					kind = "melee",
+					drops = {
+						{ item = "coins", chance = 0.25, min = 50, max = 125 },
+						{ item = "food", chance = 0.10, min = 3, max = 5 },
 					},
 				},
 			} :: { any },
@@ -609,6 +690,23 @@ return {
 						{ item = "coins", chance = 1, min = 300, max = 500 },
 					},
 				},
+				{
+					id = "ice_sleet",
+					skills = { "ice_slick" },
+					name = "Sleetgrip",
+					role = "binder",
+					unlock = "NewRegulars",
+					cost = 2,
+					attack = 4,
+					defence = 0,
+					speed = 2.4,
+					hp = 22,
+					kind = "ranged",
+					drops = {
+						{ item = "coins", chance = 0.25, min = 50, max = 125 },
+						{ item = "food", chance = 0.15, min = 3, max = 5 },
+					},
+				},
 			} :: { any },
 		},
 	},
@@ -688,8 +786,41 @@ return {
 		armoured = 0.65,
 		miniboss = 0.75,
 		boss = 0.85,
+		-- the three new roles (docs/MONSTER-SYSTEM-V2.md §7)
+		splitter = 0.55,
+		bomber = 0.55,
+		binder = 0.55,
 	},
 	RoleHp = { miniboss = 3, boss = 5 },
+	-- ===== Monster system V2, milestone 1 (docs/MONSTER-SYSTEM-V2.md §3-§7; the numbers are first values) =====
+	-- From which dungeon level things join the waves: a monster def with `unlock = "NewRegulars"` (Maps), elites, a second
+	-- elite on TwoEliteWaves.
+	Unlock = { NewRegulars = 6, Elites = 11, TwoElites = 51 },
+	-- An elite: a regular of the wave with one affix (seeded), HP, attack and size times these, its cost and its coins times
+	-- CostFactor and Coins. `size` goes to the client in the spawn event. Affixes (the keys below, in Affixes' order):
+	--   swift:   it walks `move` times faster and its beat is `attackSpeed` times faster;
+	--   warded:  a shield of `shield` x its max HP that comes back whole after `back` seconds without taking a blow;
+	--   volatile: it bursts on death, `radius` studs, `factor` x its attack.
+	Elite = {
+		Hp = 2,
+		Attack = 1.2,
+		Size = 1.25,
+		CostFactor = 2,
+		Coins = 2,
+		Affixes = { "swift", "warded", "volatile" },
+		swift = { move = 1.2, attackSpeed = 1.2 },
+		warded = { shield = 0.2, back = 8 },
+		volatile = { radius = 4, factor = 0.7 },
+	},
+	-- The waves that send elites from Unlock.Elites (one each) and the ones that send two from Unlock.TwoElites.
+	EliteWaves = { 3, 7, 9 },
+	TwoEliteWaves = { 7, 9 },
+	-- A splitter at `at` of its max HP divides: copies of `hp` x its max HP each, drawn `size` x as big, `apart` studs either
+	-- side of it. A copy never splits and drops nothing; a split that would pass MaxAlive does not happen.
+	Split = { at = 0.25, copies = 2, hp = 0.25, size = 0.6, apart = 2 },
+	-- A binder's puddle: `radius` studs, `seconds` long; slimes inside run at (1 - slow) speed, the slow lingering `linger`
+	-- seconds once they leave; at most `maxPuddles` of one binder's stand at a time.
+	Binder = { slow = 0.4, seconds = 3, maxPuddles = 2, radius = 4, linger = 1 },
 	WaveGrowth = 1.03,
 	-- The Dungeon is not for new players (the owner, 2026-11-04): a farm enters only with at least EnterMinSlimes slimes
 	-- (eggs not counted) and a village of level EnterMinVillageLevel or more (15: the first level whose population limit
@@ -2075,6 +2206,13 @@ return {
 				},
 			},
 		},
+		-- The four new regulars (milestone 1 of docs/MONSTER-SYSTEM-V2.md). Their models are being made: `clips`, `mesh` and
+		-- `texture` come from art/models/monster_slimes/ids.json after the upload. Until a look has a `mesh` the planner
+		-- (shared/Dungeon.plan) never puts its monster in a wave, so the game ships without them.
+		green_bristle = { height = 4.4 },
+		dark_sporepop = { height = 4.4 },
+		lava_cinder = { height = 4.4 },
+		ice_sleet = { height = 4.2 },
 	},
 
 	-- ===== The client (client/UiDungeon, DungeonFight, MonsterLook): pixels, studs and seconds =====
