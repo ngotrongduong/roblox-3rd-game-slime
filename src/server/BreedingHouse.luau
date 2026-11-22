@@ -205,18 +205,20 @@ local LOOKS: { Look } = {
 	{ -- 4 slime tech
 		hw = 8,
 		depth = 11,
-		wallH = 10,
-		rise = 6.6,
+		-- (remodelled on its four-side sheet, 2026-11-23: docs/areas/village-v2/breeding-remodel.md, "Era 4": a low steel and
+		-- glass hall, wallH the head beam's top, rise the vault's over it; the roof is the stone room's straw hood)
+		wallH = 5.4,
+		rise = 2.8,
 		wall = C(104, 230, 206), -- (the sheet's glass is a saturated mint)
 		lower = C(198, 112, 74),
 		stone = C(92, 94, 100),
 		-- (iron in Metal: a darker or bluer grey reads navy under the sky; the Garden's, tuned in Play)
 		beam = C(128, 124, 120),
 		board = C(104, 101, 98),
-		roof = C(66, 108, 186),
-		frame = C(214, 208, 196),
+		roof = C(238, 172, 60),
+		frame = C(226, 206, 178), -- (the stone room's cream stone)
 		glass = C(250, 202, 108),
-		shutters = C(104, 101, 98),
+		shutters = C(150, 96, 54), -- (the room's windows, the arch's liner and the back door)
 		cloth = C(176, 146, 228),
 		gold = C(224, 170, 70),
 		accent = C(226, 132, 78), -- (bright: Metal darkens it, and a duller copper read as brown wood)
@@ -227,8 +229,9 @@ local LOOKS: { Look } = {
 			stone = M.Slate,
 			beam = M.Metal,
 			board = M.Metal,
-			roof = M.RoofShingles,
+			roof = M.Sand, -- (the straw hood)
 			frame = M.Limestone,
+			shutters = M.WoodPlanks,
 			gold = M.Metal,
 			accent = M.Metal,
 		},
@@ -379,9 +382,10 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		if kind then
 			-- (era 3, as the Garden's: in the frame's brown timber; `sy` the height's scale between posts)
 			piece(kind, cf, s, sy or s, s, if era == 3 then L.beam else L.shutters)
-		elseif era == 3 then
-			-- (the arched window of the Garden's era 3, its surround in the dressing and its trim in gold)
-			if piece("Window_Arch", cf, s, s, s, L.board) then
+		elseif era == 3 or era == 4 then
+			-- (the arched window of the Garden's era 3, its surround in the dressing and its trim in gold; era 4's, in the
+			-- stone room, brown)
+			if piece("Window_Arch", cf, s, s, s, if era == 4 then L.shutters else L.board) then
 				piece("Window_Arch_Frame", cf, s, s, s, L.frame)
 				piece("Window_Arch_Trim", cf, s, s, s, L.gold)
 			end
@@ -414,7 +418,8 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		{ "Frame", L.frame },
 		{ "Glass", L.glass, M.Neon },
 		{ "Shutters", L.shutters },
-		{ "Iron", IRON }, -- (the rivets in the gables, dark as the Granary's)
+		-- (the rivets in the gables, dark as the Granary's; era 4's steel frame wears gold ones, the owner, 2026-11-23)
+		{ "Iron", if era == 4 then L.gold else IRON },
 	}
 	local function worn(model: string)
 		for _, slot in slots do
@@ -641,39 +646,6 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 							V(0, 0, s),
 							V(0, -1, 0),
 							V(s, 0, 0)
-						),
-					colour,
-					material
-				)
-			end
-		end
-	end
-	-- the filling under an arch, from `spring` up to the arch: a glass fan
-	local function fan(
-		cx: number,
-		half: number,
-		spring: number,
-		R: number,
-		z: number,
-		colour: Color3,
-		material: Enum.Material?
-	)
-		for _, s in { -1, 1 } do
-			for k = 0, 3 do
-				local px, py = arc(half, spring, R, k)
-				local qx, qy = arc(half, spring, R, k + 1)
-				slab("Fan", cx + s * qx, cx + s * px, spring, py, z - 0.08, z + 0.08, colour, material)
-				b.wedge(
-					"Fan",
-					0.16,
-					qy - py,
-					px - qx,
-					frame
-						* CFrame.fromMatrix(
-							V(cx + s * (px + qx) / 2, (py + qy) / 2, z),
-							V(0, 0, s),
-							V(0, 1, 0),
-							V(-s, 0, 0)
 						),
 					colour,
 					material
@@ -1331,53 +1303,32 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		heartFace = b.face(0, y2 + 1.6, z2 - 0.1, FRONT)
 		interior(hw - T, zb - T, FLOOR + 0.2, top - 1.4)
 	elseif era == 4 then
-		-- A STEEL AND TEAL GLASS VAULT on brick, its brick-and-steel arch open to the front under a glass lunette
+		-- A STEEL AND GLASS HATCHERY (remodelled on its four-side sheet, 2026-11-23: docs/areas/village-v2/breeding-remodel.md,
+		-- "Era 4"; the body is tools/blender/landmark_bodies.py `breeding4`): glass between steel posts on a brick plinth,
+		-- one great arch open in the front under a steel ring with two bells, a glass barrel vault, the stone room under
+		-- its straw hood outside the left wall, the goo tank's foot beside it. Under the model every part here is a ghost:
+		-- the colliders of its walls (glass-coloured, as the Garden's) with the arch open. The glass walls carry no windows
+		-- of the game's: the model's own steel frames are the sheet's arched windows; the stone room's are ours.
+		local A, spring, AR = 3.5, FLOOR + 2.5, 2.6 -- (the arch's half width inside its liner, spring and rise: the body's)
 		slab("HallFloor", -hw - 0.3, hw + 0.3, FLOOR, FLOOR + 0.2, HZ - 0.8, zb + 0.2, hallFloor)
 		for _, s in { -1, 1 } do
-			slab("SideWall", s * (hw - T), s * hw, FLOOR, FLOOR + 2.8, HZ, zb, L.lower)
-			slab("SideGlass", s * (hw - 0.4), s * (hw - 0.2), FLOOR + 2.8, top, HZ, zb, L.wall)
-			for k = 0, 3 do
-				local z = HZ + 0.3 + k * (depth - 0.6) / 3
-				b.trim(
-					"SidePost",
-					0.5,
-					wallH - 2.8,
-					0.5,
-					b.at(s * (hw - 0.3), FLOOR + 2.8 + (wallH - 2.8) / 2, z),
-					L.beam
-				)
-			end
-			b.trim("SideRail", 0.5, 0.5, depth, b.at(s * (hw - 0.3), top - 0.25, zc), L.beam)
-			b.trim("SideCap", 0.9, 0.3, depth, b.at(s * (hw - 0.3), FLOOR + 2.95, zc), L.frame)
-			-- the front piers, a lantern on each
-			slab("FrontPier", s * (hw - 1.7), s * (hw + 0.2), FLOOR, top, HZ - 0.4, HZ + 0.8, L.lower)
-			b.trim("FrontPierCap", 2.3, 0.4, 1.6, b.at(s * (hw - 0.75), top + 0.2, HZ + 0.2), L.frame)
-			b.trim("FrontPierFoot", 2.3, 0.7, 1.6, b.at(s * (hw - 0.75), FLOOR + 0.35, HZ + 0.2), L.stone)
-			lamp(b.face(s * (hw - 0.75), FLOOR + 4.4, HZ - 0.4, FRONT), 0.9, true)
+			slab("SideWall", s * (hw - T), s * hw, FLOOR, top, HZ, zb, L.wall)
+			slab("FrontWall", s * A, s * hw, FLOOR, top, HZ, HZ + 0.8, L.wall)
+			-- (a lantern on each leg of the arch's ring)
+			lamp(b.face(s * 4.15, FLOOR + 3.7, HZ - 0.48, FRONT), 0.9, true)
 		end
-		slab("BackWall", -hw, hw, FLOOR, FLOOR + 2.8, zb - T, zb, L.lower)
-		slab("BackGlass", -hw, hw, FLOOR + 2.8, top, zb - 0.3, zb - 0.1, L.wall)
-		fan(0, hw - 0.3, top, rise - 0.3, zb - 0.2, L.wall)
-		archRing("VaultGlass", 0, hw, top, rise, zc, depth, 0.18, L.roof)
-		for k = 0, 3 do
-			archRing("VaultRib", 0, hw + 0.1, top, rise + 0.1, HZ + 0.2 + k * (depth - 0.4) / 3, 0.45, 0.5, L.beam)
-		end
-		for k = 1, 7 do
-			local ax, ay = arc(hw + 0.2, top, rise + 0.2, k)
-			b.rod("Purlin", 0.13, V(ax, ay, HZ), V(ax, ay, zb), L.beam)
-		end
-		-- the front: a heavy ring in brick and stone, a steel transom, the lunette's glass and its glazing bars
-		archRing("FrontArch", 0, hw + 0.2, top, rise + 0.2, HZ - 0.1, 1.1, 0.9, L.lower, nil, L.frame)
-		b.trim("Transom", (hw - 1.7) * 2, 0.5, 0.6, b.at(0, top + 0.1, HZ + 0.1), L.beam)
-		fan(0, hw - 0.5, top + 0.3, rise - 0.5, HZ + 0.15, L.wall)
-		for k = 1, 7 do
-			local ax, ay = arc(hw - 0.5, top + 0.3, rise - 0.5, k)
-			b.rod("LunetteBar", 0.1, V(0, top + 0.3, HZ), V(ax, ay, HZ), L.beam)
-		end
-		-- (a dark plate behind the heart: pink on glass does not read)
-		b.disc("HeartPlate", 2, 0.2, b.face(0, top + rise * 0.48, HZ - 0.15, FRONT), DARK)
-		heartFace = b.face(0, top + rise * 0.48, HZ - 0.6, FRONT)
-		interior(hw - T, zb - T, FLOOR + 0.2, top - 1.6)
+		slab("BackWall", -hw, hw, FLOOR, top, zb - T, zb, L.wall)
+		archWall("FrontWall", 0, A, spring, AR, top, HZ + 0.4, 0.8, L.wall)
+		-- the stone room (x 8 to 11.2, z 25 to 29.7) and the tank's brick foot (x 11.3 to 15.5, z 20.9 to 25.1)
+		slab("RoomWall", hw, 11.2, FLOOR, FLOOR + 3.8, 25, 29.7, L.frame)
+		slab("BoilerFoot", 11.3, 15.5, FLOOR, FLOOR + 1.8, 20.9, 25.1, L.lower)
+		-- our windows, one in the room's front, outer side and back (the body leaves the holes in its courses)
+		ours(b.face(9.6, FLOOR + 2.5, 25, FRONT), 0.75)
+		ours(b.face(11.2, FLOOR + 2.5, 26.15, V(1, 0, 0)), 0.75)
+		ours(b.face(9.6, FLOOR + 2.5, 29.7, BACK), 0.75)
+		-- (the heart on the vault's front glass over the arch, its face clear of the end rib)
+		heartFace = b.face(0, top + 1.7, HZ - 0.55, FRONT)
+		interior(hw - T, zb - T, FLOOR + 0.2, top - 1.0)
 	else
 		-- A MARBLE HALL: four columns under an entablature and a pediment, a portico's depth in front of the wall
 		local pz, ez = HZ - 1.2, HZ - 2
@@ -1429,19 +1380,15 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 	end
 
 	-- 9 two dormers with lit windows on the hall's roof, one each side of the egg (era 3's are the body's, from its first
-	-- level: their windows are in the hall's block)
-	if f >= 9 and era ~= 3 then
+	-- level: their windows are in the hall's block; era 4's glass vault has none, the owner's sheet shows its dome only)
+	if f >= 9 and era ~= 3 and era ~= 4 then
 		for _, s in { -1, 1 } do
-			if era == 4 then
-				dormer(s, hw * 0.92, hw * 0.74, top + rise * 0.38, zc)
-			else
-				local eave = crest - rise
-				local pitch = rise / roofHalf
-				local yb = eave + pitch * 0.5 - 0.15
-				local reach = if era == 5 then 1.5 else 2.8
-				local xk = math.max(roofHalf - (yb + reach - eave) / pitch, EGG_R[math.min(5, f // 5)] + 1.8)
-				dormer(s, roofHalf - 0.5, xk, yb, zc)
-			end
+			local eave = crest - rise
+			local pitch = rise / roofHalf
+			local yb = eave + pitch * 0.5 - 0.15
+			local reach = if era == 5 then 1.5 else 2.8
+			local xk = math.max(roofHalf - (yb + reach - eave) / pitch, EGG_R[math.min(5, f // 5)] + 1.8)
+			dormer(s, roofHalf - 0.5, xk, yb, zc)
 		end
 	end
 
@@ -1453,7 +1400,8 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		local rd = r + 0.25 -- its drum
 		local ze = if era == 3 then ridgeZ elseif stage == 1 then HZ + depth * 0.45 else zc
 		local foot = roofAt(rd) - 0.2 -- (the drum goes down into the roof)
-		local drumTop = crest + ({ 0.9, 1.5, 3.6, 3.6, 6 })[stage]
+		-- (era 4's drum is the sheet's low steel base under the dome)
+		local drumTop = crest + (if era == 4 then 1.6 else ({ 0.9, 1.5, 3.6, 3.6, 6 })[stage])
 		if era == 5 and stage == 4 then
 			drumTop = crest + 5
 		end
@@ -1543,16 +1491,19 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 			local n = if stage == 5 then 6 else 8
 			local wy = if stage == 5 then (crest + 2.4 + drumTop - 0.7) / 2 else crest + (drumTop - crest) * 0.52
 			for k = 0, n - 1 do
-				local a = k * 2 * math.pi / n
-				local out = V(math.sin(a), 0, -math.cos(a))
-				b.window(
-					b.face(rd * out.X, wy, ze + rd * out.Z, out),
-					1,
-					1.7,
-					if era == 4 then L.board else L.frame,
-					L.glass,
-					{ arch = true, glow = true }
-				)
+				-- (era 4: the two on the +x and -x sides are where the pipes enter the drum)
+				if not (era == 4 and k % 4 == 2) then
+					local a = k * 2 * math.pi / n
+					local out = V(math.sin(a), 0, -math.cos(a))
+					b.window(
+						b.face(rd * out.X, wy, ze + rd * out.Z, out),
+						if era == 4 then 0.9 else 1,
+						if era == 4 then 1.2 else 1.7,
+						if era == 4 then L.board else L.frame,
+						L.glass,
+						{ arch = true, glow = true }
+					)
+				end
 			end
 		end
 		local cf = b.at(0, eggFoot, ze)
@@ -1767,115 +1718,132 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		for _, dz in { -2.1, 2.1 } do
 			ours(b.face(xa, FLOOR + 3.0, zm + dz, V(-1, 0, 0)), 0.62)
 		end
+	elseif era == 4 then
+		-- THE GOO TANKS AND THEIR COPPER PIPES (the owner's rules, 2026-11-23: every pipe runs from one real port to
+		-- another, ends INTO the body in a flange or collar, runs straight with square elbows, lies on a rack
+		-- post, the main run thickest and a branch thinner). Ports: a tank's top flange, the egg drum's side
+		-- (where its lit window is left out). No wings and no stack stand here any more: the body has the stone room
+		-- and the first tank's foot and steel drum round the game's glass.
+		local TX, TZ = 13.4, 23.0
+		local TB = FLOOR + 2.1
+		local tank = piece("GooTank_Glass", b.at(TX, TB, TZ), 1.15, 0.75, 1.15, Color3.new(1, 1, 1), M.SmoothPlastic)
+		if tank then
+			light(tank, GOO, 16, 1)
+		end
+		local r1, r2 = 0.3, 0.24 -- (the main run and its branch)
+		local rs = EGG_R[math.min(5, f // 5)] + 0.25 -- (the egg's drum)
+		local ze4 = zc
+		local YR = crest + 0.95 -- (between the drum's two bands: the pipe lies level over the vault)
+		-- a flange collar on a vertical pipe end, and one where a pipe enters the drum from the side
+		local function collarUp(x: number, y: number, z: number, r: number)
+			b.cyl("PipeCollar", r * 1.9, 0.25, b.at(x, y, z), L.gold, bigGold, false)
+		end
+		local function collarSide(x: number, y: number, z: number, r: number)
+			b.cyl(
+				"PipeCollar",
+				r * 1.9,
+				0.25,
+				b.at(x, y, z) * CFrame.Angles(0, 0, -math.pi / 2),
+				L.gold,
+				bigGold,
+				false
+			)
+		end
+		-- a rack post that carries a run over the eave: on the head beam, under a saddle on the pipe
+		local function rack(x: number, r: number)
+			b.trim("PipeRack", 0.3, YR - r - top, 0.3, b.at(x, (top + YR - r) / 2, ze4), L.beam)
+			b.trim("PipeSaddle", 0.6, 0.18, 0.6, b.at(x, YR - r - 0.05, ze4), L.gold, bigGold)
+		end
+		if f >= 17 then
+			-- 17 RUN A, the main pipe (r 0.3): the first tank's top flange (13.4, 7.9, 23.0) straight up to the
+			-- run's height, level in z to the egg's axis, level in -x on the rack post at x 8.2 into the drum's
+			-- +x side (collar at the drum's radius), where the lit window is left out
+			pipe({
+				V(TX, 7.9, TZ),
+				V(TX, YR, TZ),
+				V(TX, YR, ze4),
+				V(rs - 0.6, YR, ze4),
+			}, r1, L.accent)
+			collarUp(TX, 8.1, TZ, r1)
+			collarSide(rs + 0.05, YR, ze4, r1)
+			rack(hw + 0.2, r1)
+		end
+		if f >= 19 then
+			-- 19 the second, smaller goo tank on a brick foot at the hall's other side (x -13.4, z 23.0, glass 0.8):
+			-- RUN B, the branch (r 0.24): its top flange (-13.4, 6.95, 23.0) up, level in z to the egg's axis,
+			-- level in +x on a rack post at x -8.2 into the drum's -x side (collar at minus the drum's radius)
+			slab("TankFoot", -TX - 2.1, -TX + 2.1, FLOOR, FLOOR + 1.8, TZ - 2.1, TZ + 2.1, L.lower)
+			b.trim("TankFootCap", 4.4, 0.3, 4.4, b.at(-TX, FLOOR + 1.95, TZ), L.frame)
+			local small = painted("GooTank_Glass", b.at(-TX, TB, TZ), 0.8)
+			if small then
+				light(small, GOO, 10, 0.8)
+			end
+			b.cyl("TankCap", 1.2, 0.3, b.at(-TX, 6.25, TZ), L.beam, nil, false)
+			b.cyl("TankNeck", 0.4, 0.6, b.at(-TX, 6.7, TZ), L.beam, nil, false)
+			b.cyl("TankFlange", 0.55, 0.2, b.at(-TX, 6.95, TZ), L.gold, bigGold, false)
+			pipe({
+				V(-TX, 6.95, TZ),
+				V(-TX, YR, TZ),
+				V(-TX, YR, ze4),
+				V(-rs + 0.6, YR, ze4),
+			}, r2, L.accent)
+			collarUp(-TX, 7.15, TZ, r2)
+			collarSide(-rs - 0.05, YR, ze4, r2)
+			rack(-hw - 0.2, r2)
+		end
 	else
-		-- eras 4 and 5: a wing on each side (a glass side vault, then marble with tall windows), and beyond the
-		-- left one the goo boiler with its steel stack, then the marble tower
+		-- era 5: a marble wing on each side, and beyond the left one the marble tower
 		local ww = 5.4
 		for _, s in { -1, 1 } do
 			local cx = s * (hw + ww / 2)
-			if era == 4 then
-				local half, spring, R = ww / 2 - 0.2, FLOOR + 4.4, 2.5
-				slab("WingWall", s * (hw + ww - 0.5), s * (hw + ww), FLOOR, FLOOR + 1.8, z0, z1, L.lower)
-				slab("WingGlass", s * (hw + ww - 0.35), s * (hw + ww - 0.15), FLOOR + 1.8, spring, z0, z1, L.wall)
-				for _, z in { z0, z1 - 0.5 } do
-					slab("WingWall", s * hw, s * (hw + ww), FLOOR, FLOOR + 1.8, z, z + 0.5, L.lower)
-					slab("WingGlass", s * hw, s * (hw + ww), FLOOR + 1.8, spring, z + 0.15, z + 0.35, L.wall)
-					fan(cx, half - 0.2, spring, R - 0.2, z + 0.25, L.wall)
+			local h = FLOOR + 7
+			slab("Wing", s * hw, s * (hw + ww), FLOOR, h, z0, z1, L.wall)
+			b.trim("WingPlinth", ww + 0.3, 0.7, 0.4, b.at(cx, FLOOR + 0.35, z0 - 0.1), L.stone)
+			b.trim("WingCornice", ww + 0.6, 0.4, z1 - z0 + 0.6, b.at(cx, h + 0.2, zm), L.gold)
+			for _, k in { -1, 1 } do
+				local window = b.face(cx + k * 1.3, FLOOR + 3.4, z0, FRONT)
+				if not painted("Window_Arched", window, 0.62, 0.25) then
+					b.window(window, 1.5, 3, L.frame, L.glass, { arch = true, glow = true })
 				end
-				b.trim("WingSill", ww + 0.3, 0.3, 0.8, b.at(cx, FLOOR + 1.95, z0 + 0.2), L.frame)
-				for k = -1, 1 do
-					b.trim(
-						"WingPost",
-						0.4,
-						spring - FLOOR - 1.8,
-						0.4,
-						b.at(cx + k * half, (FLOOR + 1.8 + spring) / 2, z0 + 0.25),
-						L.beam
-					)
-				end
-				archRing("WingVault", cx, half, spring, R, zm, z1 - z0, 0.18, L.roof)
-				for _, z in { z0 + 0.25, zm, z1 - 0.25 } do
-					archRing("WingRib", cx, half + 0.1, spring, R + 0.1, z, 0.4, 0.4, L.beam)
-				end
-				b.trim("WingTransom", ww, 0.4, 0.5, b.at(cx, spring, z0 + 0.25), L.beam)
-				light(b.ball("WingLight", 0.3, b.at(cx, spring + 0.6, zm), L.glass, M.Neon), L.glass, 12, 0.5)
-			else
-				local h = FLOOR + 7
-				slab("Wing", s * hw, s * (hw + ww), FLOOR, h, z0, z1, L.wall)
-				b.trim("WingPlinth", ww + 0.3, 0.7, 0.4, b.at(cx, FLOOR + 0.35, z0 - 0.1), L.stone)
-				b.trim("WingCornice", ww + 0.6, 0.4, z1 - z0 + 0.6, b.at(cx, h + 0.2, zm), L.gold)
-				for _, k in { -1, 1 } do
-					local window = b.face(cx + k * 1.3, FLOOR + 3.4, z0, FRONT)
-					if not painted("Window_Arched", window, 0.62, 0.25) then
-						b.window(window, 1.5, 3, L.frame, L.glass, { arch = true, glow = true })
-					end
-				end
-				for _, k in { -1, 0, 1 } do
-					b.cyl(
-						"WingPilaster",
-						0.3,
-						6.2,
-						b.at(cx + k * (ww / 2 - 0.2), FLOOR + 3.5, z0 - 0.15),
-						L.wall,
-						nil,
-						false
-					)
-				end
-				balustrade(s * hw, z0 + 0.3, s * (hw + ww), z0 + 0.3, h + 0.4, L.wall, false, false, true)
-				if f >= 24 then
-					-- 24 small blue glass domes with gold ribs on the two wings
-					b.cyl("WingDrum", 2.3, 0.7, b.at(cx, h + 0.75, zm + 0.4), L.wall, nil, false)
-					dome(b.at(cx, h + 1.1, zm + 0.4), 2.15)
-				end
+			end
+			for _, k in { -1, 0, 1 } do
+				b.cyl(
+					"WingPilaster",
+					0.3,
+					6.2,
+					b.at(cx + k * (ww / 2 - 0.2), FLOOR + 3.5, z0 - 0.15),
+					L.wall,
+					nil,
+					false
+				)
+			end
+			balustrade(s * hw, z0 + 0.3, s * (hw + ww), z0 + 0.3, h + 0.4, L.wall, false, false, true)
+			if f >= 24 then
+				-- 24 small blue glass domes with gold ribs on the two wings
+				b.cyl("WingDrum", 2.3, 0.7, b.at(cx, h + 0.75, zm + 0.4), L.wall, nil, false)
+				dome(b.at(cx, h + 1.1, zm + 0.4), 2.15)
 			end
 		end
 		local bx, bz = hw + ww + 2.6, HZ + 4
-		if era == 4 then
-			-- the goo boiler: a glowing green tank on a brick foot, a riveted steel stack behind it
-			slab("BoilerFoot", bx - 2.2, bx + 2.2, FLOOR, FLOOR + 3.2, bz - 2.2, bz + 2.2, L.lower)
-			b.trim("BoilerFootCap", 4.8, 0.4, 4.8, b.at(bx, FLOOR + 3.4, bz), L.frame)
-			fireMouth(b.face(bx, FLOOR, bz - 2.2, FRONT), L.stone, nil)
-			local tx, tz = bx - 0.5, bz - 0.5
-			local tank = painted("GooTank_Glass", b.at(tx, FLOOR + 3.6, tz), 1.2)
-			if tank then
-				light(tank, GOO, 16, 1)
-			else
-				-- (plain goo with a thin glowing slice: a big Neon volume burns out)
-				b.cyl("GooTank", 1.6, 4.6, b.at(tx, FLOOR + 5.9, tz), GOO, M.Glass)
-				light(b.cyl("GooGlow", 1.45, 0.3, b.at(tx, FLOOR + 5.5, tz), GOO, M.Neon, false), GOO, 16, 1)
-				if piece("GlassDome_Frame", b.at(tx, FLOOR + 8.2, tz), 1.6, 1.6, 1.6, L.beam) then
-					piece("GlassDome_Glass", b.at(tx, FLOOR + 8.2, tz), 1.6, 1.6, 1.6, GOO, M.Glass)
-				else
-					b.ball("GooTankCap", 1.6, b.at(tx, FLOOR + 8.2, tz), L.beam)
-				end
-			end
-			local sx, sz, sy = bx + 1.35, bz + 1.35, FLOOR + 16.5
-			b.cyl("Stack", 0.8, sy - FLOOR - 3.6, b.at(sx, (FLOOR + 3.6 + sy) / 2, sz), L.board)
-			for y = FLOOR + 5, sy - 1, 2.8 do
-				b.cyl("StackBand", 0.92, 0.3, b.at(sx, y, sz), L.gold, M.Metal, false)
-			end
-			b.cyl("StackTop", 1.05, 0.6, b.at(sx, sy - 0.1, sz), L.board, nil, false)
-		else
-			-- a marble tower with gold bands under a blue cone cap, the capital's banner on it
-			local th = FLOOR + 15.5
-			b.cyl("Tower", 2.4, th - FLOOR, b.at(bx, (FLOOR + th) / 2, bz), L.wall)
-			b.cyl("TowerPlinth", 2.7, 0.9, b.at(bx, FLOOR + 0.45, bz), L.stone, nil, false)
-			for _, y in { FLOOR + 4.6, FLOOR + 11.2, th - 0.25 } do
-				b.cyl("TowerBand", 2.6, 0.45, b.at(bx, y, bz), L.gold, M.Metal, false)
-			end
-			coneRoof(b.at(bx, th, bz), 3.1, 4.4, L.roof, true)
-			fireMouth(b.face(bx, FLOOR, bz - 1.95, FRONT), L.stone, L.roof)
-			b.window(b.face(bx, FLOOR + 13.1, bz - 2.4, FRONT), 1, 1.8, L.frame, L.glass, { arch = true, glow = true })
-			banner(b.face(bx, FLOOR + 10.6, bz - 2.42, FRONT), 1.3, 2.4)
+		-- a marble tower with gold bands under a blue cone cap, the capital's banner on it
+		local th = FLOOR + 15.5
+		b.cyl("Tower", 2.4, th - FLOOR, b.at(bx, (FLOOR + th) / 2, bz), L.wall)
+		b.cyl("TowerPlinth", 2.7, 0.9, b.at(bx, FLOOR + 0.45, bz), L.stone, nil, false)
+		for _, y in { FLOOR + 4.6, FLOOR + 11.2, th - 0.25 } do
+			b.cyl("TowerBand", 2.6, 0.45, b.at(bx, y, bz), L.gold, M.Metal, false)
 		end
+		coneRoof(b.at(bx, th, bz), 3.1, 4.4, L.roof, true)
+		fireMouth(b.face(bx, FLOOR, bz - 1.95, FRONT), L.stone, L.roof)
+		b.window(b.face(bx, FLOOR + 13.1, bz - 2.4, FRONT), 1, 1.8, L.frame, L.glass, { arch = true, glow = true })
+		banner(b.face(bx, FLOOR + 10.6, bz - 2.42, FRONT), 1.3, 2.4)
 		local zw = HZ + 2.5 -- where the pipes cross the wings, behind their fronts
 		if f >= 17 then
 			-- 17 pipes from the boiler up over the hall's roof and down to the incubators (copper, then thin
 			-- gold): over the wings, forward along the hall's side, over its front in front of the egg's drum
-			local r = if era == 4 then 0.3 else 0.2
-			local zr = if era == 4 then HZ - 0.1 else HZ - 1.2
-			local side = if era == 4 then hw + 0.95 else hw + 1.1
-			local wy = FLOOR + (if era == 4 then 7.8 else 9.3)
+			local r = 0.2
+			local zr = HZ - 1.2
+			local side = hw + 1.1
+			local wy = FLOOR + 9.3
 			local out = hw + ww + 0.5
 			local points = {
 				V(bx - 1.8, FLOOR + 5.6, zw),
@@ -1884,16 +1852,9 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 				V(side, wy, zw),
 				V(side, wy, zr),
 			}
-			if era == 4 then
-				for k = 0, 8 do
-					local ax, ay = arc(side, top, rise + 0.95, k)
-					table.insert(points, V(ax, ay, zr))
-				end
-			else
-				table.insert(points, V(side, top + 0.1, zr))
-				table.insert(points, V(0, crest + 0.5, zr))
-				table.insert(points, V(-side, top + 0.1, zr))
-			end
+			table.insert(points, V(side, top + 0.1, zr))
+			table.insert(points, V(0, crest + 0.5, zr))
+			table.insert(points, V(-side, top + 0.1, zr))
 			table.insert(points, V(-side, wy, zr))
 			table.insert(points, V(-side, wy, zw))
 			table.insert(points, V(-out - 0.1, wy, zw))
@@ -1912,17 +1873,8 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		if f >= 19 then
 			-- 19 a second, smaller goo tank on the right wing, piped into the line to the incubators
 			local tx, tz = -hw - ww - 1.9, HZ + 4.2
-			slab(
-				"TankFoot",
-				tx - 1.4,
-				tx + 1.4,
-				FLOOR,
-				FLOOR + 1.8,
-				tz - 1.4,
-				tz + 1.4,
-				if era == 4 then L.lower else L.wall
-			)
-			b.trim("TankFootCap", 3.2, 0.3, 3.2, b.at(tx, FLOOR + 1.95, tz), if era == 4 then L.frame else L.gold)
+			slab("TankFoot", tx - 1.4, tx + 1.4, FLOOR, FLOOR + 1.8, tz - 1.4, tz + 1.4, L.wall)
+			b.trim("TankFootCap", 3.2, 0.3, 3.2, b.at(tx, FLOOR + 1.95, tz), L.gold)
 			local tank = painted("GooTank_Glass", b.at(tx, FLOOR + 2.1, tz), 0.8)
 			if tank then
 				light(tank, GOO, 10, 0.8)
@@ -1931,7 +1883,7 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 				b.cyl("GooGlow", 0.9, 0.25, b.at(tx, FLOOR + 3.4, tz), GOO, M.Neon, false)
 				b.ball("GooTankCap", 1, b.at(tx, FLOOR + 5.1, tz), L.beam)
 			end
-			pipe({ V(tx, FLOOR + 4.6, tz - 0.9), V(tx, FLOOR + 4.6, zw) }, if era == 4 then 0.24 else 0.18, L.accent)
+			pipe({ V(tx, FLOOR + 4.6, tz - 0.9), V(tx, FLOOR + 4.6, zw) }, 0.18, L.accent)
 		end
 	end
 

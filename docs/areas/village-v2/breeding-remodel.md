@@ -176,3 +176,54 @@ Openings read again (`Breeding3` 38, `BreedingStorey3` 35), the bodies re-cut (n
 triangles) and uploaded. Seen in Play at 21 (front, back) and 30 (front, the gable close): every window in the middle
 of its panel, the heart inside the gablet. No Breeding error in the console. Shots: `review/breeding-era3-l21-front.jpg`,
 `-l21-back.jpg`, `-l30-front.jpg`, `-l30-gable.jpg`.
+
+## Era 4 (levels 31 to 40), 2026-11-23
+
+Built as a building from `views/breeding_views_era4.webp` (front top-left, left top-right, back bottom-left, right
+bottom-right; `breeding4()` in `tools/blender/landmark_bodies.py`). The steel and glass hatchery: a hall 16 wide and 11
+deep (z 20 to 31) of mint glass between steel posts on a red brick plinth (top h 1.0), head beam at h 5.4, a glass
+barrel vault to a crest of 8.2 (the egg's dome is the module's); ONE great front arch (half 3.8, spring 2.5, rise 2.6)
+under a steel ring with two gold bells; a plank door in a ring on the back; three arched bay windows a side; the stone
+room outside the left wall (x 8 to 11.2, z 25 to 29.7, top h 3.8) under a straw hood, a stone chimney behind it (top
+9.4); the goo tank's brick foot (4.2 square) with a riveted steel drum round the game's glass, top 8.0. Sizes are the
+front view's scale (hall 16 for 380 px); the vault's rise and the room's depth are inferred (the views share no scale).
+
+| What | Drawing | Game before | New |
+|------|---------|-------------|-----|
+| frame | posts at every corner, head beam, ring, rails | part posts, wings | `Beam` by rank (25): beam and ring main, rails, posts, braces thinnest; members meet (22), rivets on the running timber's middle line (24) |
+| rivets | gold on the sheet | iron | `Iron` slot painted gold (236,186,84), not merged into `Gold`; the audit's NOT-IRON flag fires on every face by design |
+| glass | mint walls and vault | part panes | `Wall`, 0.15 transparency in the game; side walls are glass-coloured ghost colliders |
+| brick plinth, room, chimney | red brick, cream room, grey stone chimney | part slabs, a wing | `Lower`, `Frame`, `Stone`; straw hood `Roof`; brown planks `Shutters` (door, arch liner) |
+| wings, stack, oven mouth | none | built | not built (the sheet has none); dormers dropped |
+| pipes, tanks | copper from tank to dome | an arc over the vault to the incubators | see below |
+
+Module (`BreedingHouse.luau`): `LOOKS[4]` wallH 5.4, rise 2.8, straw roof, cream frame, brown shutters; slot `Iron`
+is gold; lamps on the ring's legs (x +-4.15); heart at top + 1.7 on the front glass (scale 1.55 kept); egg drum 1.6
+over the crest with six lit windows (the +-x ones left out, the pipes enter there). Windows to open: the stone room's
+three (`Window_Arch`, scale 0.75): front (9.6, 2.9, z 25), outer side (x 11.2, z 26.15), back (9.6, z 29.7); key
+`Breeding4` in `openings.json` must be regenerated. The hall's glass walls have none (the steel frames are the sheet's
+windows, in the body).
+
+Copper pipes (the owner's rules, 2026-11-23): each runs between two real ports, ends in a collar, straight, square
+elbows.
+- Run A, main (r 0.3, from level 37): starts inside the first tank's top flange (13.4, 7.9, 23.0) with a gold collar,
+  straight up to y crest + 0.95, level in z to the egg's axis (z 25.5), level in -x on a rack post at x 8.2 (on the
+  head beam, gold saddle) into the egg drum's +x side, collar at the drum's radius.
+- Run B, branch (r 0.24, from level 39): the second, smaller tank (x -13.4, z 23.0, brick foot, steel cap, neck and
+  flange) top flange (-13.4, 6.95, 23.0), up, level in z to z 25.5, level in +x on a rack post at x -8.2 into the
+  drum's -x side, collar.
+The old run over the vault and down to the incubators' pad is dropped for this era (its wing no longer exists).
+
+Absurd points: the sheet's pipes arc over the glass (kept straight on racks); the vault is a stack of domes (built as
+one barrel, the egg dome on top); gold rivets drawn everywhere (placed where timbers cross, at most about 6 a side).
+
+Triangles: body 9,186 (Beam 4,172, Stone 1,588, Iron 980, Wall 732, Lower 564, Frame 496, Gold 356, Shutters 204,
+Roof 94). Audit: no DENSE, DOUBLE or SIZE; NOT-IRON on every face (expected, gold).
+
+Still differs: the straw hood is a thin slab, no smoke on the chimney, one window on the room's outer side (the sheet
+two), the vault is one barrel not tiered domes, masonry is courses not single bricks.
+
+In the game (2026-11-23): `BreedingBody4` uploaded, the windows read with the body on (`openings.json` `Breeding4`, 3),
+cut and uploaded again: 2 of 3 open, the room's outer side window (x 11.2, z 26.15) stays shut, `window_cut` found a
+solid mass behind it. Seen in Play at level 40, front and both sides (`review/breeding-era4-l40-*.jpg`): the two pipes
+rise from the tanks' tops, cross on their posts and end in collars on the egg dome's drum. Not seen: a phone, 31-39.

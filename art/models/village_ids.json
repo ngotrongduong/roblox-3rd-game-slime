@@ -294,19 +294,6 @@
 			"GardenBody5_Wall": 134326055838864
 		}
 	},
-	"BreedingBody4": {
-		"model": 76042546549266,
-		"texture": 0,
-		"pieces": {
-			"BreedingBody4_Beam": 127368987686746,
-			"BreedingBody4_Board": 72551178320228,
-			"BreedingBody4_Frame": 126315511006363,
-			"BreedingBody4_Gold": 103844438467493,
-			"BreedingBody4_Lower": 92118266547692,
-			"BreedingBody4_Roof": 128878012127430,
-			"BreedingBody4_Stone": 132237864016650
-		}
-	},
 	"BreedingBody5": {
 		"model": 117632491910175,
 		"texture": 0,
@@ -1704,6 +1691,21 @@
 			"GardenBody4_Iron": 132378470114501,
 			"GardenBody4_Stone": 135764652125517,
 			"GardenBody4_Wall": 106462204922340
+		}
+	},
+	"BreedingBody4": {
+		"model": 134454430857231,
+		"texture": 0,
+		"pieces": {
+			"BreedingBody4_Beam": 78900511985016,
+			"BreedingBody4_Frame": 123954075355795,
+			"BreedingBody4_Gold": 132786606883942,
+			"BreedingBody4_Iron": 100150868790810,
+			"BreedingBody4_Lower": 124869573891899,
+			"BreedingBody4_Roof": 75436718804067,
+			"BreedingBody4_Shutters": 73901742853352,
+			"BreedingBody4_Stone": 86085326020377,
+			"BreedingBody4_Wall": 94725547716096
 		}
 	}
 }

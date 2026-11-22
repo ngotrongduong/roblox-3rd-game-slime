@@ -104,6 +104,13 @@
     two copper pipes (a new `Copper` slot), ONE open front arch under a raised gable ring, a double door at the back,
     rivets dark iron. `GardenBody4` uploaded, no windows (the walls are glass), seen at level 40
     (`review/garden-era4-l40-*.jpg`). Not seen: a phone.
+  - The owner's notes on era 4 (2026-11-23): rivets on a steel frame are gold (Granary, Kitchen, Garden repainted);
+    steel by rank, members meeting, rivets at the crossings; copper pipes run port to port with collars, never to a
+    finial's tip (landmark-build item 24). The three houses' steel and pipes are to be checked against it.
+  - The Breeding House's era 4 built as a building (`breeding-remodel.md`, "Era 4"): a steel-and-glass hall on a brick
+    plinth, one great arch with its bells, a glass barrel vault under the egg dome on a lit drum, the stone room with a
+    straw hood and its chimney; two copper pipes from the goo tanks' tops into the dome's drum. `BreedingBody4`
+    uploaded, 2 of 3 windows open, seen at level 40 (`review/breeding-era4-l40-*.jpg`). Not seen: a phone.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 
