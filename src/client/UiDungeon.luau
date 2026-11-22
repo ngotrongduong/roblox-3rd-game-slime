@@ -13,6 +13,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Shared.Config)
 local DungeonRules = require(ReplicatedStorage.Shared.Dungeon)
 local ZombieRules = require(ReplicatedStorage.Shared.Zombies)
+local TierPlate = require(ReplicatedStorage.Shared.TierPlate)
 local ZoneFights = require(ReplicatedStorage.Shared.ZoneFights)
 local UiHud = require(script.Parent.UiHud)
 local UiKit = require(script.Parent.UiKit)
@@ -56,6 +57,13 @@ local bannerGroup: CanvasGroup? = nil
 local bannerLabel: TextLabel? = nil
 local bannerScale: UIScale? = nil
 local bannerToken = 0
+-- the boss bar at the top of the screen: one set of objects, shown for the Mini or Local Boss in play
+local bossRoot: Frame? = nil
+local bossName: TextLabel? = nil
+local bossFill: Frame? = nil
+local bossTicks: { Frame } = {}
+local bossNode: Instance? = nil
+local bossLink: RBXScriptConnection? = nil
 local dropsText = ""
 local endKey = ""
 local shownPhase = ""
@@ -1054,32 +1062,148 @@ local function buildHud()
 		Font = Enum.Font.FredokaOne,
 		Text = "",
 		TextSize = P.BannerSize,
+		RichText = true,
 		TextColor3 = Color3.fromHex(P.BannerColours.normal),
 		TextStrokeTransparency = 0,
 		TextStrokeColor3 = Color3.fromRGB(40, 28, 20),
 	}, group)
 	bannerGroup = group
+
+	-- the boss bar: the boss's name over a wide bar with its section marks, under the wave plate
+	local boss = UiKit.make("Frame", {
+		Name = "BossBar",
+		BackgroundTransparency = 1,
+		AnchorPoint = Vector2.new(0.5, 0),
+		Position = UDim2.new(0.5, 0, 0, U.Edge + P.PlateHeight + U.Gap),
+		Size = UDim2.new(P.BossBarShare, 0, 0, P.BossNameHeight + P.BossBarHeight),
+		Visible = false,
+	}, host)
+	UiKit.make("UISizeConstraint", {
+		MinSize = Vector2.new(P.BossBarMin, 0),
+		MaxSize = Vector2.new(P.BossBarMax, P.BossNameHeight + P.BossBarHeight),
+	}, boss)
+	bossName = UiKit.label(boss, "", U.TextNormal, "Cream", {
+		Size = UDim2.new(1, 0, 0, P.BossNameHeight),
+		TextXAlignment = Enum.TextXAlignment.Center,
+		Font = Enum.Font.FredokaOne,
+		TextStrokeTransparency = 0,
+		TextStrokeColor3 = Color3.fromRGB(40, 28, 20),
+	})
+	local track = UiKit.make("Frame", {
+		Position = UDim2.fromOffset(0, P.BossNameHeight),
+		Size = UDim2.new(1, 0, 0, P.BossBarHeight),
+		BackgroundColor3 = UiKit.colour("Track"),
+		BorderSizePixel = 0,
+	}, boss)
+	UiKit.make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, track)
+	bossFill = UiKit.make("Frame", {
+		Size = FULL,
+		BackgroundColor3 = Color3.fromHex(P.BossBarColour),
+		BorderSizePixel = 0,
+	}, track)
+	UiKit.make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, bossFill)
+	-- (three marks at most: a World Boss has four sections; each tier shows the marks it needs)
+	for _ = 1, 3 do
+		table.insert(
+			bossTicks,
+			UiKit.make("Frame", {
+				AnchorPoint = Vector2.new(0.5, 0),
+				Size = UDim2.new(0, P.BossTick, 1, 0),
+				BackgroundColor3 = UiKit.colour("Backdrop"),
+				BorderSizePixel = 0,
+				Visible = false,
+				ZIndex = 2,
+			}, track)
+		)
+	end
+	bossRoot = boss
 end
 
--- "Wave 3", "Mini-boss!" or "Boss!" for a moment; a new one replaces the last.
-function UiDungeon.banner(waveKind: string, wave: number)
+-- A short word that pops in and fades; a new one replaces the last.
+local function showBanner(text: string, colour: Color3, seconds: number, height: number)
 	local group, label, scale = bannerGroup, bannerLabel, bannerScale
 	if not (group and label and scale) then
 		return
 	end
-	label.Text = if waveKind == "boss" then "Boss!" elseif waveKind == "miniboss" then "Mini-boss!" else "Wave " .. wave
-	label.TextColor3 = Color3.fromHex((P.BannerColours :: any)[waveKind] or P.BannerColours.normal)
+	label.Text = text
+	label.TextColor3 = colour
+	group.Size = UDim2.fromOffset(320, height)
 	bannerToken += 1
 	local mine = bannerToken
 	scale.Scale = 0.6
 	group.GroupTransparency = 1
 	UiKit.tween(group, 0.15, { GroupTransparency = 0 })
 	UiKit.tween(scale, 0.25, { Scale = 1 }, Enum.EasingStyle.Back)
-	task.delay(P.BannerSeconds, function()
+	task.delay(seconds, function()
 		if mine == bannerToken then
 			UiKit.tween(group, 0.35, { GroupTransparency = 1 })
 		end
 	end)
+end
+
+-- "Wave 3", "Mini-boss!" or "Boss!" for a moment.
+function UiDungeon.banner(waveKind: string, wave: number)
+	showBanner(
+		if waveKind == "boss" then "Boss!" elseif waveKind == "miniboss" then "Mini-boss!" else "Wave " .. wave,
+		Color3.fromHex((P.BannerColours :: any)[waveKind] or P.BannerColours.normal),
+		P.BannerSeconds,
+		P.BannerSize + 16
+	)
+end
+
+-- A Mini or Local Boss comes in: its tier and its name, longer for the higher tier (replaces the wave's own banner).
+function UiDungeon.entrance(tier: string, name: string)
+	local style = TierPlate.style(tier)
+	if not style.title then
+		return
+	end
+	showBanner(
+		style.title .. "\n" .. '<font size="' .. P.BannerNameSize .. '">' .. name .. "</font>",
+		Color3.fromHex(style.accent),
+		style.intro or P.BannerSeconds,
+		P.BannerSize + P.BannerNameSize + 20
+	)
+end
+
+-- The boss bar follows `node`'s Hp / MaxHp (a Configuration of the boss's own body) until it is hidden.
+function UiDungeon.bossShow(tier: string, name: string, node: Instance)
+	local root, label, fill = bossRoot, bossName, bossFill
+	local style = TierPlate.style(tier)
+	if not (root and label and fill) or not style.top then
+		return
+	end
+	UiDungeon.bossHide(nil)
+	bossNode = node
+	label.Text = name
+	label.TextColor3 = Color3.fromHex(style.accent)
+	for index, tick in bossTicks do
+		tick.Visible = index < style.sections
+		tick.Position = UDim2.fromScale(index / math.max(style.sections, 1), 0)
+	end
+	local function follow()
+		local maxHp = math.max(tonumber(node:GetAttribute("MaxHp")) or 1, 1)
+		local share = math.clamp((tonumber(node:GetAttribute("Hp")) or maxHp) / maxHp, 0, 1)
+		UiKit.tween(fill, 0.15, { Size = UDim2.fromScale(share, 1) })
+	end
+	fill.Size = UDim2.fromScale(1, 1)
+	follow()
+	bossLink = node:GetAttributeChangedSignal("Hp"):Connect(follow)
+	root.Visible = true
+end
+
+-- The boss bar goes when `node` (its boss) goes; with nil, whoever is shown.
+function UiDungeon.bossHide(node: Instance?)
+	if node ~= nil and node ~= bossNode then
+		return
+	end
+	if bossLink then
+		bossLink:Disconnect()
+		bossLink = nil
+	end
+	bossNode = nil
+	if bossRoot then
+		bossRoot.Visible = false
+	end
 end
 
 function UiDungeon.start(context_: Context)

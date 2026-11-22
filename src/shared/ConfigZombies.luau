@@ -129,6 +129,11 @@ return {
 		BarHeight = 9,
 		BarLift = 0.9,
 		BarDistance = 120,
+		-- A monster's bar with an edge (an elite or boss, Config.Dungeon.View.Tiers) and a Warded elite's shield while it stands:
+		-- the edge's width, the shield's width and its colour.
+		BarEdge = 2,
+		BarShieldEdge = 3,
+		BarShield = "#9fe3ff",
 		NumberSeconds = 0.8,
 		NumberRise = 4,
 		HitTextSize = 24,

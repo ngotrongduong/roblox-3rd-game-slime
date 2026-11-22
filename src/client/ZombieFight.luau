@@ -49,6 +49,8 @@ type Bar = {
 	lag: Frame,
 	node: Instance,
 	connection: RBXScriptConnection,
+	-- a Warded elite's: repaints the bar when its shield goes up or breaks
+	shield: RBXScriptConnection?,
 }
 -- A body somebody else stands on this field (the Slime Dungeon, client/DungeonFight: the squad and the monsters of the
 -- arena), registered with ZombieFight.adopt so the same fight drawing works on it. `way` is the way it fights, `stand`
@@ -831,6 +833,9 @@ local function dropBar(id: string)
 	local bar = bars[id]
 	if bar then
 		bar.connection:Disconnect()
+		if bar.shield then
+			bar.shield:Disconnect()
+		end
 		bar.gui:Destroy()
 		bars[id] = nil
 	end
@@ -845,7 +850,9 @@ local function showBar(id: string, actor: SlimeActor.Slime, node: Instance, ours
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "HpBar"
 	gui.Adornee = actor.body
-	gui.Size = UDim2.fromOffset(V.BarWidth, V.BarHeight)
+	-- (a Dungeon monster's tier sets its node's BarScale, BarEdge and, for a Warded elite, Warded: DungeonFight)
+	local grow = number(node, "BarScale", 1)
+	gui.Size = UDim2.fromOffset(V.BarWidth * grow, V.BarHeight * grow)
 	gui.StudsOffset = Vector3.new(0, SlimeActor.topOffset(actor) + V.BarLift, 0)
 	gui.AlwaysOnTop = false
 	gui.MaxDistance = V.BarDistance
@@ -860,6 +867,14 @@ local function showBar(id: string, actor: SlimeActor.Slime, node: Instance, ours
 		BorderSizePixel = 0,
 	}, gui)
 	UiKit.make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, track)
+	local edge = node:GetAttribute("BarEdge")
+	local stroke: UIStroke? = if type(edge) == "string" and edge ~= ""
+		then UiKit.make("UIStroke", {
+			Color = Color3.fromHex(edge),
+			Thickness = V.BarEdge,
+			ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+		}, track)
+		else nil
 	-- the health just lost shows white a moment, then drains after the bar
 	local lag = UiKit.make("Frame", {
 		Size = UDim2.fromScale(1, 1),
@@ -888,12 +903,28 @@ local function showBar(id: string, actor: SlimeActor.Slime, node: Instance, ours
 			end
 		end)
 	end
+	-- a Warded elite's shield: a pale bar with a thicker edge while it holds, the usual one once it is broken
+	local shield: RBXScriptConnection? = nil
+	if node:GetAttribute("Warded") ~= nil then
+		local usual = fill.BackgroundColor3
+		local function paint()
+			local up = node:GetAttribute("Warded") == true
+			fill.BackgroundColor3 = if up then Color3.fromHex(V.BarShield) else usual
+			if stroke then
+				stroke.Thickness = if up then V.BarShieldEdge else V.BarEdge
+				stroke.Color = if up then Color3.fromHex(V.BarShield) else Color3.fromHex(edge :: string)
+			end
+		end
+		paint()
+		shield = node:GetAttributeChangedSignal("Warded"):Connect(paint)
+	end
 	bars[id] = {
 		gui = gui,
 		fill = fill,
 		lag = lag,
 		node = node,
 		connection = node:GetAttributeChangedSignal("Hp"):Connect(update),
+		shield = shield,
 	}
 end
 

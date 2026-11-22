@@ -9,11 +9,13 @@
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TextService = game:GetService("TextService")
 local TweenService = game:GetService("TweenService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local DungeonRules = require(ReplicatedStorage.Shared.Dungeon)
 local Layout = require(ReplicatedStorage.Shared.Layout)
+local TierPlate = require(ReplicatedStorage.Shared.TierPlate)
 local ArenaReplay = require(script.Parent.ArenaReplay)
 local FightFx = require(script.Parent.FightFx)
 local MonsterLook = require(script.Parent.MonsterLook)
@@ -36,6 +38,8 @@ type Body = {
 	node: Configuration,
 	foe: boolean,
 	tag: BillboardGui?,
+	-- a Warded elite's plate: redraws its text when the shield goes up or breaks
+	shielded: ((up: boolean) -> ())?,
 }
 
 local DungeonFight = {}
@@ -91,6 +95,7 @@ local function removeBody(id: string)
 	end
 	bodies[id] = nil
 	ZombieFight.release(id)
+	UiDungeon.bossHide(body.node)
 	if body.tag then
 		body.tag:Destroy()
 	end
@@ -101,6 +106,7 @@ end
 
 local function clearAll()
 	ZombieFight.endDungeon()
+	UiDungeon.bossHide(nil)
 	for _, body in bodies do
 		if body.tag then
 			body.tag:Destroy()
@@ -113,34 +119,74 @@ local function clearAll()
 	centre = nil
 end
 
--- The name and level over a monster's health bar, in pixels (scaled with the screen, never in studs).
-local function nameTag(actor: SlimeActor.Slime, text: string, role: string): BillboardGui
+-- The name plate over a monster's health bar, in pixels (scaled with the screen, never in studs): its tier's fill, text colour
+-- and shape sign (TierPlate), the level and name, an elite's affix word. A regular costs the label alone; a sign is one
+-- turned square a point, behind the plate. Returns the tag and what redraws the text when a Warded shield changes.
+local function nameTag(
+	actor: SlimeActor.Slime,
+	level: number,
+	name: string,
+	tier: string,
+	affix: string?
+): (BillboardGui, (up: boolean) -> ())
+	local style = TierPlate.style(tier)
+	local rich, plain = TierPlate.text(level, name, affix, true)
+	local fits, measured = pcall(function(): Vector2
+		return TextService:GetTextSize(
+			plain,
+			Config.Ui.TextSmall,
+			Enum.Font.FredokaOne,
+			Vector2.new(1000, P.NameHeight)
+		)
+	end)
+	local width = math.clamp((if fits then measured.X else P.NameWidth) + P.PlatePad, P.PlateMin, P.NameWidth)
+	local signs, head = TierPlate.signs(style.sign, width)
 	local gui = Instance.new("BillboardGui")
 	gui.Name = "MonsterTag"
 	gui.Adornee = actor.body
-	gui.Size = UDim2.fromOffset(P.NameWidth, P.NameHeight + V.BarHeight)
+	gui.Size = UDim2.fromOffset(P.NameWidth, head + P.NameHeight + V.BarHeight * style.bar)
 	-- (its lower edge stands on the health bar's centre; the label sits above the bar's own height)
 	gui.SizeOffset = Vector2.new(0, 0.5)
 	gui.StudsOffset = Vector3.new(0, SlimeActor.topOffset(actor) + V.BarLift, 0)
 	gui.AlwaysOnTop = false
 	gui.MaxDistance = V.BarDistance
 	gui.LightInfluence = 0
+	gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
 	gui.Parent = actor.body
 	local scale = Instance.new("UIScale")
 	scale.Scale = screenScale()
 	scale.Parent = gui
-	local colours: { [string]: string } = P.NameColours :: any
+	local accent = Color3.fromHex(style.accent)
 	local label = Instance.new("TextLabel")
-	label.BackgroundTransparency = 1
-	label.Size = UDim2.new(1, 0, 0, P.NameHeight)
+	label.AnchorPoint = Vector2.new(0.5, 0)
+	label.Position = UDim2.new(0.5, 0, 0, head)
+	label.Size = UDim2.fromOffset(width, P.NameHeight)
+	label.BackgroundColor3 = Color3.fromHex(style.plate)
+	label.BackgroundTransparency = if style.sign == "none" then P.PlainPlateAlpha else 0
+	label.BorderSizePixel = 0
+	label.ZIndex = 2
 	label.Font = Enum.Font.FredokaOne
-	label.Text = text
+	label.RichText = true
+	label.Text = rich
 	label.TextSize = Config.Ui.TextSmall
-	label.TextColor3 = Color3.fromHex(colours[role] or colours.normal)
-	label.TextStrokeTransparency = 0
+	label.TextColor3 = accent
+	label.TextStrokeTransparency = 0.4
 	label.TextStrokeColor3 = Color3.fromRGB(40, 28, 20)
 	label.Parent = gui
-	return gui
+	for _, point in signs do
+		local sign = Instance.new("Frame")
+		sign.AnchorPoint = Vector2.new(0.5, 0.5)
+		sign.Position = UDim2.new(0.5, point.dx, 0, point.cy)
+		sign.Size = UDim2.fromOffset(point.side, point.side)
+		sign.Rotation = 45
+		sign.BackgroundColor3 = accent
+		sign.BorderSizePixel = 0
+		sign.ZIndex = 1
+		sign.Parent = gui
+	end
+	return gui, function(up: boolean)
+		label.Text = (TierPlate.text(level, name, affix, up))
+	end
 end
 
 local function addSquad(id: string, role: string, spot: Vector3, facing: Vector3)
@@ -174,7 +220,7 @@ local function addSquad(id: string, role: string, spot: Vector3, facing: Vector3
 	SlimeWeapon.fight(model, true)
 	-- (the real health comes from the arena; until it is there the bar is full)
 	local hp = healthNode(1, 1)
-	bodies[id] = { actor = actor, model = model, node = hp, foe = false, tag = nil }
+	bodies[id] = { actor = actor, model = model, node = hp, foe = false, tag = nil, shielded = nil }
 	ZombieFight.adopt(id, {
 		actor = actor,
 		stand = spot,
@@ -215,10 +261,32 @@ local function addMonster(event: { [string]: any })
 	end
 	local hp = if type(event.hp) == "number" then event.hp else 1
 	local node = healthNode(hp, hp)
-	local role = if type(event.role) == "string" then event.role else "normal"
-	local tag = nameTag(actor, "Lv " .. tostring(event.level or 1) .. "  " .. tostring(event.name or ""), role)
-	local body: Body = { actor = actor, model = look.model, node = node, foe = true, tag = tag }
+	-- (its tier: how the server ranks it; the bar and the plate follow it, TierPlate)
+	local tier = if type(event.tier) == "string" then event.tier else "regular"
+	local affix = if type(event.affix) == "string" then event.affix else nil
+	local style = TierPlate.style(tier)
+	local name = tostring(event.name or "")
+	node:SetAttribute("BarScale", style.bar)
+	if style.sign ~= "none" then
+		node:SetAttribute("BarEdge", style.accent)
+	end
+	if affix == "warded" then
+		node:SetAttribute("Warded", true)
+	end
+	local tag, shielded = nameTag(actor, tonumber(event.level) or 1, name, tier, affix)
+	local body: Body = {
+		actor = actor,
+		model = look.model,
+		node = node,
+		foe = true,
+		tag = tag,
+		shielded = if affix == "warded" then shielded else nil,
+	}
 	bodies[id] = body
+	if style.title then
+		UiDungeon.entrance(tier, name)
+		UiDungeon.bossShow(tier, name, node)
+	end
 	local ways: { [string]: string } = P.Ways :: any
 	ZombieFight.adopt(id, {
 		actor = actor,
@@ -452,6 +520,14 @@ local function onEvents(events: { any })
 				onStart(event)
 			elseif kind == "spawn" then
 				addMonster(event)
+			elseif kind == "status" then
+				-- a Warded elite's shield: up (seconds above 0) or broken (0); its plate and bar show which
+				local body = if type(event.to) == "string" then bodies[event.to] else nil
+				if body and body.shielded and event.status == "warded" and type(event.seconds) == "number" then
+					local up = event.seconds > 0
+					body.node:SetAttribute("Warded", up)
+					body.shielded(up)
+				end
 			elseif kind == "move" then
 				-- a fighter walks: to the place the server says (flat from the middle), in the time it says
 				local floor = centre

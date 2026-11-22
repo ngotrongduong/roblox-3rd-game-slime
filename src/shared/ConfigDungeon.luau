@@ -2245,6 +2245,8 @@ return {
 		-- The wave banner ("Wave 3", "Mini-boss!", "Boss!"): where (share of the screen's height), how big, how long.
 		BannerTop = 0.2,
 		BannerSize = 44,
+		-- (a boss's name under its tier word on the entrance banner)
+		BannerNameSize = 26,
 		BannerSeconds = 1.8,
 		BannerColours = { normal = "#ffe9a8", miniboss = "#ffb02e", boss = "#ff6a5a" },
 		-- How often the HUD and the arena's published health are looked at (the HUD itself follows the player's attributes).
@@ -2260,10 +2262,69 @@ return {
 		EdgeMargin = 5,
 		-- A monster's name and level over its health bar (pixels); a stray body is cleared when the player's DungeonPhase has
 		-- been empty this long after a run began.
-		NameWidth = 160,
+		NameWidth = 200,
 		NameHeight = 22,
 		ClearGrace = 3,
-		NameColours = { normal = "#fffdf4", miniboss = "#ffb02e", boss = "#ff6a5a" },
+		-- The five tiers (docs/MONSTER-SYSTEM-V2.md §2), read by shared/TierPlate. `plate` is the name plate's fill, `accent` its
+		-- text, its shape sign and its bar's edge. `sign` is none | spikes | diamond | crown | floating (a crown that hovers over the
+		-- plate). `bar` is the health bar's size against a regular's. `title` and `intro` (seconds) are the entrance banner of a boss;
+		-- `top` puts the boss on the bar at the top of the screen, in `sections` parts. Never colour alone: each tier has its shape.
+		Tiers = {
+			regular = { plate = "#4a4f57", accent = "#ffffff", sign = "none", bar = 1, sections = 0 },
+			elite = { plate = "#3a2a12", accent = "#ffb02e", sign = "spikes", bar = 1.15, sections = 0 },
+			mini = {
+				plate = "#2e1a5c",
+				accent = "#c9a8ff",
+				sign = "diamond",
+				bar = 1.6,
+				sections = 2,
+				top = true,
+				title = "MINI BOSS",
+				intro = 0.6,
+			},
+			["local"] = {
+				plate = "#4a1410",
+				accent = "#ff8a7a",
+				sign = "crown",
+				bar = 2,
+				sections = 3,
+				top = true,
+				title = "LOCAL BOSS",
+				intro = 1.1,
+			},
+			world = {
+				plate = "#14110a",
+				accent = "#ffd24a",
+				sign = "floating",
+				bar = 2.4,
+				sections = 4,
+				top = true,
+				title = "WORLD BOSS",
+				intro = 2,
+			},
+		},
+		-- An elite's affix word and its colour (on the dark plate).
+		Affixes = {
+			swift = { word = "Swift", colour = "#7fe8ff" },
+			warded = { word = "Warded", colour = "#9fd0ff" },
+			volatile = { word = "Volatile", colour = "#ff7a3d" },
+		},
+		-- The shape signs over a plate (pixels): the side of the turned square a point is cut from, a floating crown's gap, the plate's
+		-- least width and its sideways padding.
+		SignSide = 14,
+		SignGap = 6,
+		PlateMin = 70,
+		PlainPlateAlpha = 0.3,
+		PlatePad = 16,
+		-- The boss bar at the top of the screen (under the wave plate): its width as a share of the screen with its limits, its
+		-- height, its name's height and its section marks' width.
+		BossBarShare = 0.4,
+		BossBarMin = 220,
+		BossBarMax = 380,
+		BossBarHeight = 14,
+		BossNameHeight = 20,
+		BossTick = 2,
+		BossBarColour = "#ff5a4a",
 		-- A drop popping out of a fallen monster: the picture's size, how long it floats, how high it rises, how many at once.
 		PopIcon = 30,
 		PopSeconds = 1.3,
