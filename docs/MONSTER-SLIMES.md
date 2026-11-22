@@ -123,6 +123,97 @@ them in the game). Done the same day:
 - Showroom for the owner: `tools/dungeon/monster_show.luau` (one region at a time on a stage over the farm, names
   over them, the camera held in front, every move in turn).
 
+## V2 Tripo models
+
+The V2 monsters (`docs/MONSTER-SYSTEM-V2.md`) are single Tripo models, `art/models/monster_slimes/v2/tripo/<Name>.glb`
+(made from `art/concepts/monster_slimes/v2/<lowercase name>.png`), run through the same pipeline as a pseudo-region
+`v2`: `monster_import.ps1` puts a model into `v2/v2.blend` (on the ground, facing -Y, scaled to its height; Tripo's glTF
+already faces -Y, see the yaw below), `monster_rig.ps1 v2` rigs every model in it (budget by decimation, UVs kept; its own material's texture
+is baked to 1024) and writes `v2/<Name>/<Name>.fbx`, `.png`, `rig_v2.json`, `v2_rigged.blend`, `review/`, and
+`monster_clips.ps1 v2` writes `src/shared/MonsterClips/<Name>.luau` (Idle, Move, Attack, Hit, Die: the same five as the
+regions). Same conventions: Blender x = left, -y = front, z up, 1 m = 1 stud; a regular's footprint is about 4 to 4.5 studs
+(Cindergob: 3.8 high, 4.4 wide, 2954 triangles of the 3000).
+
+Add the next model (Bristlegoop, ...):
+1. Drop the file in `art/models/monster_slimes/v2/tripo/<Name>.glb`; look at it first (the front must show its face).
+2. Add to `tools/blender/monster_rig_v2.py` a `@monster("<Name>", <budget>)` `rig_<name>(m)` (regular 3000, Mini Boss 6000,
+   Local Boss 8000; return `[]` for a cage-only jelly, or parts as `rig_cindergob`'s one bone), a `mo_<name>(r)` (copy
+   `mo_cindergob`, rename the part's drives) and its lines in `MOTION_FNS.update(...)` and `EXTREMES.update(...)`.
+3. `& "C:\Roblox 3rd game\tools\blender\monster_import.ps1" <Name> <height in studs>` (regular about 3.6 to 4.6, Mini Boss 8,
+   Local Boss 10).
+4. `& "C:\Roblox 3rd game\tools\blender\monster_rig.ps1" v2` (always all the models in v2.blend: a run with a name list would
+   leave the other models out of `rig_v2.json` and `v2_rigged.blend`).
+5. `& "C:\Roblox 3rd game\tools\blender\monster_clips.ps1" v2`, then look at `v2/review/<Name>_poses.png`.
+6. Later: `node tools/kit/upload_monsters.js <studio_id> v2`, then the ids go into `Config.Dungeon.Looks`.
+A huge export (Bristlegoop: 1.96 million triangles, 63 MB) is welded and cut to 20000 triangles by `monster_import.py`
+(the weld matters: an export with a vertex per corner cannot be decimated), then to the budget by `monster_rig.py`.
+The rig picks its parts by colour or height on the mesh; look at `v2/review/<Name>_weights.png` before trusting them.
+`v2_motion` (in `monster_rig_v2.py`) makes the five actions for any list of parts: `chain=2` for a two-bone chain (the
+blow's share per bone is halved, else a crest tears), `spread=(...)` for tendrils on `Body` that must follow the squash.
+Done so far (all rigged, with clips; none uploaded, none in `Looks`; stills in `v2/preview/<Name>_front`, `_threequarter`,
+`_attack_peak`). Triangles after the budget, height in studs, the bone for `Looks[id].fx` (the signature anchor):
+
+| Model | Tris | Height | Parts | fx bone |
+|---|---|---|---|---|
+| Cindergob | 2954 | 3.8 | Ridge | `Ridge` |
+| Sleetgrip | 2954 | 3.8 | Crest1, Crest2 (the wave) | `Crest2` |
+| Sporepop | 2955 | 4.4 | CapR, CapC, CapL | `CapC` |
+| Bristlegoop | 2954 | 2.8 | LobeL, LobeR, Bristles | `Bristles` |
+| Vineclot | 2954 | 4.4 | Hood1, Hood2 | `Hood2` |
+| Mucogrip | 2954 | 3.4 | Cap, RimF, RimB, RimL, RimR | `Cap` |
+| Slagspawn | 2954 | 3.2 | LobeL, LobeR | `LobeL` |
+| Hailburst | 2955 | 4.0 | Spike, WedgeL, WedgeR | `Spike` |
+| Mossgorge | 3756 | 8 | HornL, HornR, Jaw (opens on the attack) | `Jaw` |
+| Duskglob | 3899 | 8 | HornL, HornR, BulbL, BulbR | `BulbL` |
+| Emberclot | 3849 | 8 | HornL, HornR, Plates | `Plates` |
+| Glazeglut | 3756 | 8 | HornL, HornR, Jaw (opens) | `Jaw` |
+| Thornmaw | 3898 | 10 | CrownL, CrownC, CrownR, Bark | `CrownC` |
+| Veilgullet | 3809 | 10 | CapL, CapC, CapR, VeilL, VeilR | `CapC` |
+| Cruciblob | 3882 | 10 | Crown, ShoulderL, ShoulderR, Grate (opens) | `Crown` |
+| Glaciergut | 3899 | 10 | CrownL, CrownC, CrownR, Jaw (opens), RidgeL, RidgeR | `CrownC` |
+| KingGoo (World Boss) | 3796 | 14 | Crown, ArmL, ArmR, Collar | `Crown` |
+| QueenNyx (World Boss) | 3770 | 14 | TendrilL, TendrilR, Moon | `Moon` |
+| RoyalLancer | 3774 | 7 | Crown, Shield, Spear | `Spear` |
+| GemstoneGolem | 3758 | 7 | ArmL, ArmR, LegL, LegR (arms and legs swing against each other), Crest | `Crest` |
+| RingKeeper | 3758 | 7 | Ring1, Ring2 (each turns about its own axis: `Ring1.spin`, `Ring2.spin`, opposite ways) | `Ring1` |
+| Barnaclump | 2954 | 3.4 | ShellL, ShellR | `ShellL` |
+| Inkspurt | 2954 | 3.6 | Fin, Spout (works on the attack) | `Spout` |
+| Driftglow | 2954 | 3.4 | Cap, RimF, RimB, RimL, RimR | `Cap` |
+| Coralcrag | 2955 | 3.4 | CoralL, CoralR | `CoralL` |
+| Kelpgorge | 3715 | 8 | HornL, HornR, KelpL, KelpR | `KelpL` |
+| Pearlmaw | 3738 | 8 | HornL, HornR, Pearl, Lid, Jaw (opens) | `Pearl` |
+| Wreckhulk | 3830 | 10 | MastL, MastC, MastR, Hull | `MastC` |
+| Whirlgut | 3834 | 10 | CrestL, CrestC, CrestR, FoamL, FoamR | `CrestC` |
+| Abyssglob (World Boss) | 3737 | 14 | Crown, KelpL, KelpR, Garland | `Crown` |
+| Gustling | 2954 | 3.4 | Wisp | `Wisp` |
+| Voltblot | 2955 | 4.2 | Spire, Band | `Spire` |
+| Cragmote | 2954 | 3.4 | RockL, RockR | `RockL` |
+| Hailnip | 2955 | 3.4 | PuffL, PuffR | `PuffL` |
+| Thunderhorn (Mini Boss) | 3897 | 8 | HornL, HornR, Mane | `Mane` |
+| Galeshroud (Mini Boss) | 3881 | 8 | FeatherL, FeatherR, Hood, TatterL, TatterR | `Hood` |
+| Spirebrute (Local Boss) | 3736 | 10 | Temple, SpireC, SpireL, SpireR, Banner | `SpireC` |
+| Cyclongut (Local Boss) | 3874 | 10 | WispL, WispR, Mane | `Mane` |
+| Tempestglob (World Boss) | 3855 | 14 | Crown, Trim, RuffL, RuffR | `Crown` |
+| Sparkguard (court) | 3934 | 7 | Crest, CloudL, CloudR | `Crest` |
+| Rodbearer (court) | 3838 | 7 | Trident, Staff, CloudL, CloudR | `Trident` |
+| Cloudherald (court) | 3852 | 7 | Horn, Crown, CloudL, CloudR | `Crown` |
+| Shardling | 2954 | 3.8 | CrystalL, CrystalR | `CrystalL` |
+| Lanternmite | 2954 | 4.4 | Handle, Lantern | `Lantern` |
+| Geodebulk | 2954 | 3.4 | ShellL, ShellR | `ShellL` |
+| Glintgrub | 2955 | 3.4 | SackMouth, Sack | `SackMouth` |
+| Prismjaw (Mini Boss) | 3857 | 8 | HornL, HornR, Jaw | `Jaw` |
+| Minecrusher (Mini Boss) | 3883 | 8 | PickL, PickR, Helm, WheelL, WheelR | `Helm` |
+| Veinmaw (Local Boss) | 3714 | 10 | SpikeL, SpikeC, SpikeR, Jaw, Crust | `Jaw` |
+| Lumenhusk (Local Boss) | 3889 | 10 | CrysL, CrysC, CrysR, MushL, MushR | `CrysC` |
+| Prismglob (World Boss) | 3826 | 14 | Crown, ShoulderL, ShoulderR | `Crown` |
+| Gemwarden (court) | 3756 | 7 | Crown, ShoulderL, ShoulderR | `Crown` |
+
+A boss is slower (`slow`: Mini Boss 1.2, Local Boss 1.5, World Boss 1.8: its attack's peak is 0.52 s times that, so the
+clip's `peak` differs per model) and lunges and moves its parts farther the taller it is. `jaws=(...)` parts open while it
+gathers and snap shut at the blow; `alt=(...)` parts step half a stride behind (a golem's legs); `spin=(...)` parts turn
+about their own axis (`spin_axis`, as Pyrekeeper's ring). The Drowned Reef's exports from Tripo's own `model_url` face +X,
+not -Y: `monster_import.ps1 <Name> <height> -90` turns them (the third argument is a yaw in degrees).
+
 ## Effects on their bodies, and their attacks (the owner, 2026-11-11)
 
 After seeing them move: "some monsters need effects, above all the fire ones: the 3D build dropped every flame, put

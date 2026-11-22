@@ -12,9 +12,12 @@ local DT = 0.05
 
 local NEW = { green_bristle = true, dark_sporepop = true, lava_cinder = true, ice_sleet = true }
 
--- Config.Dungeon.Looks with a mesh given to these monsters (the planner only asks whether there is one).
+-- Config.Dungeon.Looks with a mesh given to only these of the new monsters (the planner only asks whether there is one).
 local function looksWith(ids: { string }): any
 	local looks = table.clone(D.Looks :: any)
+	for id in NEW do
+		looks[id] = { height = 4 }
+	end
 	for _, id in ids do
 		looks[id] = { mesh = 1, height = 4 }
 	end
@@ -101,7 +104,9 @@ return function(T: any)
 			T.eq(found.cost, 2)
 			T.eq(found.skills[1], expected.skill)
 			T.eq(found.unlock, "NewRegulars")
-			T.ok(D.Looks[expected.id] ~= nil and D.Looks[expected.id].mesh == nil, "a look, no model yet")
+			local look: any = D.Looks[expected.id]
+			T.ok(look ~= nil and look.mesh ~= nil and look.texture ~= nil, expected.id .. " has its model")
+			T.eq(look.clips, expected.name)
 		end
 		T.eq(D.Unlock.NewRegulars, 6)
 		T.eq(D.Unlock.Elites, 11)
@@ -115,11 +120,12 @@ return function(T: any)
 	T.test(
 		"a monster whose look has no mesh is in no wave, at any level; with a mesh it is drawn from level 6",
 		function()
+			local none = looksWith({})
 			for _, level in { 1, 6, 11, 30, 51, 120 } do
 				for wave = 1, D.Waves do
 					for seed = 1, 20 do
 						for _, mapId in D.MapOrder do
-							for _, monster in Dungeon.plan(mapId, level, wave, seed) do
+							for _, monster in Dungeon.plan(mapId, level, wave, seed, { looks = none }) do
 								T.ok(not NEW[monster.defId], monster.defId .. " has no model yet")
 							end
 						end

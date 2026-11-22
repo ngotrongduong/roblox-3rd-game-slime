@@ -1172,8 +1172,17 @@ def bake_actions(r, A):
 
 
 # ---------------------------------------------------------------- build
-def sample_texture():
-	img = [i for i in bpy.data.images if i.size[0] > 0][0]
+def base_image(ob):
+	"""The image on the Base Color of the object's own material (a V2 model brings its own; the regions share one)."""
+	for mt in ob.data.materials:
+		b = mt.node_tree.nodes.get("Principled BSDF") if mt and mt.node_tree else None
+		if b and b.inputs["Base Color"].links and b.inputs["Base Color"].links[0].from_node.type == "TEX_IMAGE":
+			return b.inputs["Base Color"].links[0].from_node.image
+	return None
+
+
+def sample_texture(ob):
+	img = base_image(ob) or [i for i in bpy.data.images if i.size[0] > 0][0]
 	W, H = img.size
 	px = np.empty(W * H * 4, dtype=np.float32)
 	img.pixels.foreach_get(px)
@@ -1437,7 +1446,7 @@ def own_texture(r, cam, check):
 	set_pose(r, {})
 	old_uv = me.uv_layers.active.name
 	old_mat = me.materials[0]
-	src_img = [i for i in bpy.data.images if i.size[0] >= 2048][0]
+	src_img = base_image(ob) or [i for i in bpy.data.images if i.size[0] >= 2048][0]
 	tiles = {}
 	centre, span = view_frame(r, 1.1)
 	if check:
@@ -1585,7 +1594,6 @@ if os.path.exists(_REGION_FILE):
 
 # ---------------------------------------------------------------- main
 bpy.ops.wm.open_mainfile(filepath=DIR + "/" + REGION + ".blend")
-px = sample_texture()
 srcs = {o.name: o for o in bpy.data.objects if o.type == "MESH"}
 cam, boneview = setup_render()
 results = []
@@ -1593,7 +1601,7 @@ for index, (name, spec) in enumerate(MONSTERS.items()):
 	if name not in srcs or (ONLY and name not in ONLY):
 		continue
 	os.makedirs(f"{TILES}/{name}", exist_ok=True)
-	r = build(name, spec, srcs[name], px, index)
+	r = build(name, spec, srcs[name], sample_texture(srcs[name]), index)
 	results.append(r)
 def solo(r):
 	for o in bpy.context.scene.objects:

@@ -114,7 +114,16 @@ async function main(client) {
 			const { mesh, note } = await meshOf(client, model);
 			const texture = await uploadImage(client, path.relative(ROOT, png));
 			ids[name] = { model: Number(model), mesh: Number(mesh), texture: Number(texture) };
-			fs.writeFileSync(IDS, JSON.stringify(ids, null, "\t") + "\n");
+			// another process (a watcher) can hold the file for a moment: "UNKNOWN: unknown error, open"
+			for (let tries = 1; ; tries++) {
+				try {
+					fs.writeFileSync(IDS, JSON.stringify(ids, null, "\t") + "\n");
+					break;
+				} catch (e) {
+					if (tries >= 10) throw e;
+					await sleep(500);
+				}
+			}
 			console.log(`DONE ${name} model ${model} mesh ${mesh} texture ${texture} (size, skinned, bones: ${note})`);
 		}
 	}

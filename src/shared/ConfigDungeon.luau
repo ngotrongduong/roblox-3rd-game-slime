@@ -2206,13 +2206,12 @@ return {
 				},
 			},
 		},
-		-- The four new regulars (milestone 1 of docs/MONSTER-SYSTEM-V2.md). Their models are being made: `clips`, `mesh` and
-		-- `texture` come from art/models/monster_slimes/ids.json after the upload. Until a look has a `mesh` the planner
-		-- (shared/Dungeon.plan) never puts its monster in a wave, so the game ships without them.
-		green_bristle = { height = 4.4 },
-		dark_sporepop = { height = 4.4 },
-		lava_cinder = { height = 4.4 },
-		ice_sleet = { height = 4.2 },
+		-- The four new regulars (milestone 1 of docs/MONSTER-SYSTEM-V2.md), from the owner's Tripo models
+		-- (art/models/monster_slimes/ids.json, uploaded 2026-11-23).
+		green_bristle = { clips = "Bristlegoop", mesh = 135038309045544, texture = 132017005564138, height = 4.4 },
+		dark_sporepop = { clips = "Sporepop", mesh = 101862553343856, texture = 80920731047899, height = 4.4 },
+		lava_cinder = { clips = "Cindergob", mesh = 91095546980626, texture = 76865305866656, height = 4.4 },
+		ice_sleet = { clips = "Sleetgrip", mesh = 99077640459939, texture = 131337547348799, height = 4.2 },
 	},
 
 	-- ===== The client (client/UiDungeon, DungeonFight, MonsterLook): pixels, studs and seconds =====
