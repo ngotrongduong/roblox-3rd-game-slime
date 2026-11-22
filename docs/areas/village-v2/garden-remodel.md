@@ -73,3 +73,29 @@ disagree by about 0.3 stud): front 38.5 px a stud (the wall's 64-565 px = `hw * 
 | dormer | on the +x slope, about 2.0 toward the front of the middle, 1.2 wide on its face, 2.0 tall, its own small tiled gable | a front-facing window | the body piece `GardenDormer2` (never built before: now in `BODIES`), its roof cut on the main slope's plane, a rafter flush under its slab, the window facing +x |
 | cold frame | glass lean-to on a plank base (to 1.05) at the front corner of the -x wall, covering about 65% of the depth; a sloped glass roof, a lantern on the corner post | foot, glass, bars | the base, posts and bars are the body's (`ColdFrameFoot` and `ColdFrameBar` joined the part shell); the module's glass and foot follow them |
 | rivets | not drawn as heads | gold, 60 of them | dark iron (60, 60, 66), only in the gable framing: the apex, the studs' heads on the rafters, their feet on the tie, the king post's foot (6 front, 4 back, 1 a dormer) |
+
+## Era 3 remodel (2026-11-22)
+
+Measured on `views/garden_views_era3.webp` (2x2: front, left, back, right): front 45.8 px a stud (ground row 481, centre
+column 422), back 43.6, sides 39.3 across; 45.8 px up. Walls 4.5 high (`wallH`), roof rise 4.7, arch 2.35 a side with
+its crown at 4.75 under a stone wall raised to 5.6 and a timbered gablet; hipped roof of the shared TILE (cut valleys,
+rolls, plates under every eave), two front dormers (gabled +x, hipped -x), one gabled dormer per side slope, the same
+on the back (the front half is built once and turned). Back: arched plank door in a ring of voussoirs. Left: a stone
+bay with a tiled lean-to. Level 30: the jettied storey under the same roof.
+Silhouette IoU against the sheet, final round: front 0.62, left 0.76, back 0.77, right 0.76. Triangles: body 3702,
+roof 5610, storey 7190.
+Still differs: the sheet's side views disagree with its own front and back (an asymmetric side roof), so the roof is
+symmetric; the front's sheet roof dips between dormers more than the hipped roof does; the roof is over the 4000
+budget (tile courses). Module: `LOOKS[3]` wallH 4.5, rise 4.7, roof `SmoothPlastic`; windows, lanterns, dormer and gablet
+windows moved in `Garden.luau` (re-run the openings for the body's cuts).
+
+In the game (2026-11-22, StudioTest, levels 21 and 30): uploaded; the windows at level 21 (the roof on the stone walls)
+and level 30 (the roof on the storey) stand at different heights, so `openings.json` holds `GardenRoof3` (23, level 21)
+and `GardenStorey3` (26, level 30) beside `Garden3` (both, for the body), and `window_cut` takes a piece's own key
+first: one key for both cut the level-30 windows into the level-21 dormers' tiles and the level-21 back round window
+into the storey's back wall. Open glass in Play: 23 of 26 at 21, 26 of 29 at 30, as recorded. The back's gablet stood
+on air (the front's is on the raised arch wall): the same raised stone and coping now stand under it at the back. A
+player inside walked out through the side window (its sill 2 studs over the floor): `Architecture`'s `b.finish` now
+makes every opened pane solid, and the side and both front windows stop him; the arch lets him in. Body 5302, roof
+9901, storey 11609 triangles after the cuts (the exact boolean re-triangulates every tile island a cutter's box
+touches). Shots: `review/garden-era3-std-l21-front.jpg`, `-l21-back.jpg`, `-l30-front.jpg`, `-l30-back.jpg`.

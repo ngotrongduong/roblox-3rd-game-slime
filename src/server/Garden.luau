@@ -166,8 +166,8 @@ local LOOKS: { Look } = {
 	{ -- 3 town
 		hw = 7.2,
 		depth = 10,
-		wallH = 6.8,
-		rise = 4.6,
+		wallH = 4.5, -- (the era-3 sheet's walls are 4.5 over the floor, its roof stands 4.7 over them: 2026-11-22)
+		rise = 4.7,
 		-- (the sheet's stone storey a pale warm grey with a pink cast, its timber a warm mid-brown)
 		wall = C(246, 232, 214),
 		lower = C(206, 188, 180),
@@ -189,7 +189,7 @@ local LOOKS: { Look } = {
 			stone = M.Cobblestone,
 			beam = M.Wood,
 			board = M.Wood,
-			roof = M.ClayRoofTiles,
+			roof = M.SmoothPlastic, -- (the era-2 standard: the body's tiles are the TILE, a plain colour)
 			frame = M.Limestone,
 			shutters = M.WoodPlanks,
 			gold = M.Foil,
@@ -1134,7 +1134,7 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		local mid = (z0 + z1) / 2
 		-- (era 2's body is one gable to the front: the side gables of this roof stood out of its slopes as white
 		-- spikes, Play 2026-11-20, so under the body only the front cross gable stays)
-		if not (era == 2 and bodied) then
+		if not (era >= 2 and bodied) then
 			b.gable(b.at(0, y, mid), half * 2, z1 - z0, up, 0.9, L.roof, L.wall, L.board)
 			for _, s in { -1, 1 } do
 				local face = b.face(s * half, y, mid, Vector3.new(s, 0, 0)) * CFrame.new(0, 0, -0.1)
@@ -1419,58 +1419,49 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 	elseif era == 3 then
 		-- AN ORANGERY: a stone storey with one wide arch between two lit arched windows; 15 a jettied
 		-- half-timbered storey over it under a higher roof
-		local aw, spring, R = 2.8, FLOOR + 3.8, 2.4
+		-- (remodelled 2026-11-22 on the sheet: the arch 2.35 a side with its crown at 4.75, a raised stone wall over it
+		-- to 5.6 under a timbered gablet, the walls 4.5 high under a hipped roof; tools/blender/landmark_bodies.py)
+		local aw, spring, R = 2.35, FLOOR + 2.2, 2.35
+		local archTop = FLOOR + 5.4
 		local zf = HZ + T / 2
 		slab("HouseFloor", -hw - 0.3, hw + 0.3, FLOOR, FLOOR + 0.2, HZ - 0.8, zb + 0.2, L.stone)
-		local front = b.face(0, 0, HZ, FRONT) * CFrame.new(0, 0, -0.1)
 		for _, s in { -1, 1 } do
 			slab("FrontWall", s * aw, s * hw, FLOOR, top, HZ, HZ + T, L.lower)
 			slab("SideWall", s * (hw - T), s * hw, FLOOR, top, HZ + T, zb, L.lower)
-			b.trim("Quoin", 1, wallH, 0.3, front * CFrame.new(-s * (hw - 0.5), FLOOR + wallH / 2, 0), L.frame)
-			b.trim("Plinth", hw - aw, 0.8, 0.3, front * CFrame.new(-s * (hw + aw) / 2, FLOOR + 0.4, -0.05), L.stone)
-			oursBoth(s * (aw + hw) / 2 + s * 0.15, FLOOR + 3.5, HZ, FRONT, 0.76)
-			lamp(b.face(s * (aw + 0.5), FLOOR + 4.5, HZ, FRONT), 0.75, true)
+			-- (the two big arched windows between the arch's ring and the quoin, each in the middle of its stretch)
+			oursBoth(s * 4.75, FLOOR + 2.35, HZ, FRONT, 1.3)
+			lamp(b.face(s * 3.0, FLOOR + 2.4, HZ, FRONT), 0.75, true)
 		end
-		archWall("FrontWall", aw, spring, R, top, zf, T, L.lower)
-		archRing("ArchRing", aw + 0.25, spring, R + 0.25, HZ - 0.1, 0.35, 0.55, L.frame, nil, L.stone)
-		b.trim("Keystone", 0.8, 1, 0.5, front * CFrame.new(0, spring + R + 0.2, -0.1), L.frame)
-		b.trim("Cornice", hw * 2 + 0.6, 0.45, 0.5, front * CFrame.new(0, top - 0.22, -0.1), L.frame)
+		archWall("FrontWall", aw, spring, R, archTop, zf, T, L.lower)
 		slab("BackWall", -hw, hw, FLOOR, top, zb - T, zb, L.lower)
-		-- our windows: one in the left wall, two in the back (the Blender body's own frames are gone)
-		oursBoth(hw, FLOOR + 3.6, zc, LEFT, 0.8)
+		-- our windows: one in the left wall, the back's two big and two small (the Blender body's own frames are gone)
+		oursBoth(hw, FLOOR + 2.35, zc, LEFT, 1.25)
 		for _, s in { -1, 1 } do
-			oursBoth(s * 4.3, FLOOR + 3.8, zb, BACK, 0.85)
+			oursBoth(s * 5.0, FLOOR + 2.35, zb, BACK, 1.3)
+			oursBoth(s * 2.2, FLOOR + 2.45, zb, BACK, 0.78)
 		end
-		-- the cold frame is a stone side bay now, under a tiled lean-to roof
+		-- the cold frame is a stone side bay now, under a tiled lean-to roof (the body's)
 		local x1, x2 = -hw, -hw - 3.4
 		local bz0, bz1 = HZ + 1.6, zb - 0.8
 		local bzc = (bz0 + bz1) / 2
-		slab("BayWall", x2, x1, FLOOR, FLOOR + 3.9, bz0, bz0 + T, L.lower)
-		slab("BayWall", x2, x2 + T, FLOOR, FLOOR + 3.9, bz0 + T, bz1, L.lower)
-		slab("BayWall", x2, x1, FLOOR, FLOOR + 3.9, bz1 - T, bz1, L.lower)
+		slab("BayWall", x2, x1, FLOOR, FLOOR + 2.6, bz0, bz0 + T, L.lower)
+		slab("BayWall", x2, x2 + T, FLOOR, FLOOR + 2.6, bz0 + T, bz1, L.lower)
+		slab("BayWall", x2, x1, FLOOR, FLOOR + 2.6, bz1 - T, bz1, L.lower)
 		b.beam(
 			"BayRoof",
 			bz1 - bz0 + 1,
 			0.4,
-			Vector3.new(x1, FLOOR + 5.7, bzc),
-			Vector3.new(x2 - 0.7, FLOOR + 3.8, bzc),
+			Vector3.new(x1, FLOOR + 3.8, bzc),
+			Vector3.new(x2 - 0.6, FLOOR + 2.95, bzc),
 			L.roof
 		).CastShadow =
 			true
-		ours(b.face((x1 + x2) / 2, FLOOR + 2.3, bz0, FRONT), 0.6)
+		ours(b.face((x1 + x2) / 2, FLOOR + 1.7, bz0, FRONT), 0.55)
 		if f >= 13 then
 			-- 13 ivy climbs the orangery's two front corners and over its arch (the owner's Meshy ivy up the
 			-- corners; leaves and white blooms along the arch)
 			for _, s in { -1, 1 } do
 				painted("Ivy_Corner", b.face(s * (hw - 0.7), FLOOR + 3.3, HZ, FRONT), 0.42, 0.14)
-				b.trim(
-					"IvyBand",
-					hw - aw - 1.2,
-					0.9,
-					0.35,
-					front * CFrame.new(-s * (hw + aw) / 2, top - 0.9, -0.2),
-					VINE
-				)
 			end
 			archRing("IvyArch", aw + 0.7, spring, R + 0.7, HZ - 0.3, 0.45, 0.8, VINE, nil, LEAF)
 			for k = 1, 7 do
@@ -1511,13 +1502,35 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 			b.timber(b.face(0, top + 0.5 + (sh - 0.5) / 2, z0, FRONT), half * 2, sh - 0.5, L.beam)
 			ours(b.face(0, top + 0.5 + (sh - 0.5) / 2, z0, FRONT), 0.62, "Window_Square")
 		end
-		local up = if f >= 15 then 5 else rise
-		tiledRoof(roofY, half, z0, z1, up, 6, 3.6)
-		for _, s in { -1, 1 } do
-			dormer(s * 5, roofY, z0, up / ((z1 - z0) / 2))
-			painted("Finial_GoldStone", b.at(s * (half + 0.6), roofY + up - 0.1, (z0 + z1) / 2), 0.6)
+		local up = rise
+		if bodied then
+			-- the hipped roof is the body's (its two front dormers, one on each side slope, the timbered gablet over the
+			-- arch): our windows go in their faces, the round one in the gablet
+			local ZD, rg = z0 + 0.4, roofY + up
+			ours(b.face(0, roofY + 2.4, z0, FRONT), 0.5, "Window_Round")
+			ours(b.face(0, roofY + 2.4, z1, BACK), 0.5, "Window_Round")
+			ours(b.face(4.2, roofY + 1.7, ZD, FRONT), 0.55, "Window_Square")
+			ours(b.face(-4.9, roofY + 1.7, ZD, FRONT), 0.55, "Window_Square")
+			ours(b.face(4.2, roofY + 1.7, z1 - 0.4, BACK), 0.55, "Window_Square")
+			ours(b.face(-4.9, roofY + 1.7, z1 - 0.4, BACK), 0.55, "Window_Square")
+			local xs = half - 1.3
+			for _, s in { -1, 1 } do
+				ours(
+					b.face(s * xs, rg - up / half * xs + 1.0, (z0 + z1) / 2, Vector3.new(s, 0, 0)),
+					0.5,
+					"Window_Square"
+				)
+			end
+			painted("Finial_GoldStone", b.at(0, rg + 0.3, z0 - 0.4), 0.6)
+			painted("Finial_GoldStone", b.at(0, rg + 0.3, z1 + 0.4), 0.6)
+		else
+			tiledRoof(roofY, half, z0, z1, up, 6, 3.6)
+			for _, s in { -1, 1 } do
+				dormer(s * 5, roofY, z0, up / ((z1 - z0) / 2))
+				painted("Finial_GoldStone", b.at(s * (half + 0.6), roofY + up - 0.1, (z0 + z1) / 2), 0.6)
+			end
+			painted("Finial_GoldStone", b.at(0, roofY + 3.5, z0 - 0.3), 0.6)
 		end
-		painted("Finial_GoldStone", b.at(0, roofY + 3.5, z0 - 0.3), 0.6)
 		interior(hw - T, zb - T, FLOOR + 0.2, top - 0.9)
 	elseif era == 4 then
 		-- A GREENHOUSE: a nave under a glass vault between two glass aisles, black steel on a brick plinth

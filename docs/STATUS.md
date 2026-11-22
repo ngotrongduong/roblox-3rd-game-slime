@@ -50,8 +50,14 @@
     slope split on a course so both valleys close, rafters flush, ranks, rivets in a new dark `Iron` slot (audit ok on
     every face); `KitchenBody3` uploaded, seen at levels 21 and 30, walked into, `review/kitchen-era3-std-*.jpg`.
     32,290 triangles (was 33,734).
-  - Next: the Garden, the Breeding House, the Training Hall and the Dock remodelled from
-    `views/<house>_views_era3.webp`, one at a time.
+  - The Garden's era 3 remodelled on `views/garden_views_era3.webp` (`garden-remodel.md`, "Era 3 remodel"): stone
+    walls with the open arch under a raised stone wall and a timbered gablet, a hipped TILE roof with two dormers a
+    face and one a side, a stone bay with a lean-to; level 30's jettied storey lifts the same roof. `GardenBody3`,
+    `GardenRoof3`, `GardenStorey3` uploaded, seen at levels 21 and 30 (front and back), walked into,
+    `review/garden-era3-std-*.jpg`. Openings per roof piece (`window_cut` takes a piece's own key first); opened panes
+    are solid now (`Architecture` `b.finish`: a player walked out through a low sill).
+  - Next: the Breeding House, the Training Hall and the Dock remodelled from `views/<house>_views_era3.webp`, one at a
+    time.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 

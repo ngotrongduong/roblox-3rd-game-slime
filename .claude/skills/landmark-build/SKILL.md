@@ -175,6 +175,10 @@ worked example of one builder for several eras (`granary(era)`, `SHELL_LATER`, `
   bodies are `DockBody*`, so it is keyed `Dock1`), and
   `tools/map/merge_openings.py <result> Breeding1` puts ONLY the remodelled eras into
   `art/models/windows/openings.json` (the preview returns all five; an era not remodelled yet must not be cut);
+  an era whose roof is two pieces a level switches, at two heights (the Garden's 3: `GardenRoof3` on the walls at 21,
+  `GardenStorey3` on the storey at 30), gets the preview at BOTH levels and a key per piece beside the era's (the
+  body's: both lists), since `window_cut` takes a piece's own key first; one key for both cut each level's windows into
+  the other piece's tiles and wall (2026-11-22). Opened panes are solid (`b.finish`), so a low sill is no doorway;
   (2) `landmark_bodies.py` rebuilds the bodies: `window_cut.py`
   pushes each pane's outline from 0.3 in front of the glass through the wall, and its `STILL SHUT` line names a
   window something still covers (a roof crossing a gable window is a clash of the design, not of the cut); every

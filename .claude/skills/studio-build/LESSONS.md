@@ -424,6 +424,18 @@ was left there (this game has none); read it there if a cave is ever wanted.
   `t_roof` deep). Wrong way: windows placed where the sheet seemed to put them (the front's pushed to the corners, the
   right's crowded on the middle post) and a banner hung over a window. Right way: each window in the middle of its
   stretch of wall, the lantern over its middle, nothing hung in front of glass; look at every face square-on once.
+- Garden era 3 (2026-11-22). Wrong way: one stretched image overlaid per view with a guessed background, so the first
+  IoU read 0.12 for a sound build. Right way: the sheet quarter's corner pixel and the render's corner pixel as the two
+  backgrounds, the quarter scaled to the render's studs. Wrong way: a hipped roof built whole twice; Right way: build the
+  front half once (hips, gablet, dormers, plates) and put it on turned 180 degrees about the house centre. After
+  replacing a branch of a long if-chain, Grep its `elif era ==` headers.
+  In Play (the orchestrator): wrong way, one openings key for an era whose roof is two pieces at two heights (21: on
+  the walls, 30: on a storey): each level's windows cut the other piece's tiles and wall. Right way: the preview at
+  both levels, a key per piece (`GardenRoof3`, `GardenStorey3`), `window_cut` takes it first. Wrong way: a front half
+  turned round for the back took the gablet's foot with it, which the front stands on a raised arch wall: at the back
+  it stood on air and the hall showed through; whatever a mirrored half stands on goes to the back too. Wrong way: an
+  opened pane with no collision and a sill 2 studs over the floor: the walk test went out through the window; opened
+  panes are solid now (`b.finish`). Walk sideways inside, at the depth of each side window, not only in at the door.
 
 ## References
 

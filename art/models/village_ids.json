@@ -282,18 +282,6 @@
 			"ToolStoreTech_Roof": 124890735574936
 		}
 	},
-	"GardenBody3": {
-		"model": 117512529861998,
-		"texture": 0,
-		"pieces": {
-			"GardenBody3_Frame": 108117943981742,
-			"GardenBody3_Glass": 137370820471416,
-			"GardenBody3_Lower": 138407623041045,
-			"GardenBody3_Roof": 95395004337872,
-			"GardenBody3_Shutters": 105431716633948,
-			"GardenBody3_Stone": 100258497194113
-		}
-	},
 	"GardenBody5": {
 		"model": 121232961278048,
 		"texture": 0,
@@ -304,26 +292,6 @@
 			"GardenBody5_Roof": 93604227840945,
 			"GardenBody5_Stone": 135178785954180,
 			"GardenBody5_Wall": 134326055838864
-		}
-	},
-	"GardenRoof3": {
-		"model": 124476463464281,
-		"texture": 0,
-		"pieces": {
-			"GardenRoof3_Beam": 138547936907626,
-			"GardenRoof3_Board": 71633359302010,
-			"GardenRoof3_Roof": 95203597009899,
-			"GardenRoof3_Wall": 86590292865342
-		}
-	},
-	"GardenStorey3": {
-		"model": 87588517579098,
-		"texture": 0,
-		"pieces": {
-			"GardenStorey3_Beam": 103602975627762,
-			"GardenStorey3_Board": 123030168915077,
-			"GardenStorey3_Roof": 96901842143312,
-			"GardenStorey3_Wall": 87699328211914
 		}
 	},
 	"GardenBody4": {
@@ -1700,6 +1668,41 @@
 			"KitchenBody3_Roof": 105442227938446,
 			"KitchenBody3_Stone": 102834215705425,
 			"KitchenBody3_Wall": 126300725087509
+		}
+	},
+	"GardenRoof3": {
+		"model": 117211018915200,
+		"texture": 0,
+		"pieces": {
+			"GardenRoof3_Beam": 113000546427260,
+			"GardenRoof3_Iron": 77205427468240,
+			"GardenRoof3_Roof": 102180628568726,
+			"GardenRoof3_Wall": 132912179018098
+		}
+	},
+	"GardenStorey3": {
+		"model": 133591507955667,
+		"texture": 0,
+		"pieces": {
+			"GardenStorey3_Beam": 78837088608751,
+			"GardenStorey3_Board": 115534988145863,
+			"GardenStorey3_Iron": 140557096309596,
+			"GardenStorey3_Roof": 137649440670143,
+			"GardenStorey3_Wall": 103427970866177
+		}
+	},
+	"GardenBody3": {
+		"model": 71527656831269,
+		"texture": 0,
+		"pieces": {
+			"GardenBody3_Beam": 102368292910383,
+			"GardenBody3_Board": 121712529278101,
+			"GardenBody3_Frame": 127095049085743,
+			"GardenBody3_Gold": 99973183576099,
+			"GardenBody3_Lower": 131394933724482,
+			"GardenBody3_Roof": 70497758932240,
+			"GardenBody3_Stone": 128211284881628,
+			"GardenBody3_Wall": 124858082231450
 		}
 	}
 }

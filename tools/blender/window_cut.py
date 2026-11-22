@@ -140,7 +140,9 @@ def cut(pname, objs):
 		return  # (an open truss is worn only on the levels before its gable holds a window: its king post stays whole)
 	m = re.match(r"^([A-Z][a-z]+)[A-Za-z]*?(\d)$", pname)
 	openings, panes = _load()
-	wins = openings.get(m.group(1) + m.group(2), []) if m else []
+	# (a piece's own key wins over its era's: the Garden's era-3 roof on the stone walls (21-29) and on the jettied
+	# storey (30) hold their windows at different heights, and one's openings would cut the other's tiles and wall)
+	wins = openings.get(pname) or (openings.get(m.group(1) + m.group(2), []) if m else [])
 	if not wins or not objs:
 		return
 	wins = [_Window(w, panes[w["window"]]) for w in wins if w["window"] in panes]

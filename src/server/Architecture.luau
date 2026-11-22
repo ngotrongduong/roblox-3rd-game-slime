@@ -142,6 +142,9 @@ function Architecture.new(m: Instance, frame: CFrame, skins: { [string]: Enum.Ma
 			g.Reflectance = look.Reflectance
 			if not shut then
 				g:SetAttribute("Open", true)
+				-- (the clear pane stands in the hole as its wall: a sill 2 studs over a floor is a step, and the Garden's
+				-- era-3 player walked out through one, 2026-11-22; the camera still looks through its half-clear glass)
+				g.CanCollide = true
 				for _, p in behind do
 					for _, q in cut(p, h) do
 						table.insert(parts, q)
