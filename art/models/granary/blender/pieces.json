@@ -1461,32 +1461,32 @@
      14.96,
      9.129
     ],
-    "triangles": 11456,
+    "triangles": 11280,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 565.623
+    "signed_volume": 601.577
    },
    "GranaryBody4_Roof": {
     "size_studs_xyz": [
-     32.69,
-     14.413,
-     24.45
+     32.743,
+     14.406,
+     24.4
     ],
     "centre_studs_xyz": [
-     -3.292,
-     13.822,
-     11.175
+     -3.288,
+     13.818,
+     11.2
     ],
-    "triangles": 524,
+    "triangles": 3595,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 583.441
+    "signed_volume": 5776.315
    },
    "GranaryBody4_Door": {
     "size_studs_xyz": [
@@ -1507,27 +1507,27 @@
     ],
     "signed_volume": 22.477
    },
-   "GranaryBody4_Gold": {
+   "GranaryBody4_Band": {
     "size_studs_xyz": [
-     41.066,
-     27.617,
-     24.328
+     40.771,
+     22.535,
+     24.36
     ],
     "centre_studs_xyz": [
-     1.451,
-     15.285,
+     1.296,
+     17.845,
      11.0
     ],
-    "triangles": 10900,
+    "triangles": 4660,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 1.285
+    "signed_volume": 0.88
    }
   },
-  "triangles": 32936
+  "triangles": 29591
  },
  "GranaryBody5": {
   "objects": {

@@ -1023,17 +1023,6 @@
 			"Window_Lashed": 114046425215959
 		}
 	},
-	"GranaryBody4": {
-		"model": 77760633394122,
-		"texture": 0,
-		"pieces": {
-			"GranaryBody4_Beam": 85496550864147,
-			"GranaryBody4_Door": 135756370180534,
-			"GranaryBody4_Gold": 114729169669234,
-			"GranaryBody4_Roof": 95648609854597,
-			"GranaryBody4_Stone": 129011809924022
-		}
-	},
 	"GranaryPipes4": {
 		"model": 103742036240863,
 		"texture": 0,
@@ -1698,6 +1687,17 @@
 			"DockBody3_Iron": 101454321109575,
 			"DockBody3_Lower": 139736877672652,
 			"DockBody3_Stone": 122748204145643
+		}
+	},
+	"GranaryBody4": {
+		"model": 108992995449632,
+		"texture": 0,
+		"pieces": {
+			"GranaryBody4_Band": 90797917614172,
+			"GranaryBody4_Beam": 70545594852558,
+			"GranaryBody4_Door": 135756370180534,
+			"GranaryBody4_Roof": 95469043129751,
+			"GranaryBody4_Stone": 129011809924022
 		}
 	}
 }

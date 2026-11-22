@@ -90,6 +90,11 @@
     The owner's note the same day took out the two square piers in front of the arch: the front wall now runs to quoins
     at the corners, and level 26's step (their merlons) became a blue banner over each front lantern; seen at 26 and 30.
   - Era 3 of all six houses is now remodelled. Next: the owner's notes on them.
+- **Era 4, the same way, one house at a time (the owner: "làm tiếp era 4 các căn đi")**:
+  - The Granary's era 4 to the standard (`granary-remodel.md`, "Era 4" -> "To the standard (2026-11-23)"): a shared
+    `SLATE` mould next to `TILE` for every era-4 slate roof (the hall, the porch, the back hood), roof SmoothPlastic,
+    gable rafters flush, ranks, dark iron rivets in a `Band` slot (audit ok on 15 faces). `GranaryBody4` uploaded, seen
+    at level 40 (front, both slopes, back), `review/granary-era4-std-*.jpg`. Not seen: a phone.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 

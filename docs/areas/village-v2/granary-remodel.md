@@ -283,6 +283,44 @@ front right and the porch (`review/granary-era4-pipes.jpg`, `review/granary-era4
 `review/granary-era4-joints-porch.jpg`, `review/granary-era4-joints-side.jpg`, `review/granary-era4-joints-gable.jpg`).
 Not seen: a phone; the silos' stilt frames and the boiler behind the left corner not audited.
 
+### To the standard (2026-11-23)
+
+Era 4 brought to the village's standard, as eras 2 and 3 were (landmark-build items 22, 24, 25, 27, 28, 29); masses,
+measurements, windows and pipes unchanged.
+- One slate: the new shared `SLATE` mould next to `TILE` (`tools/blender/landmark_bodies.py`): w 3.0, course 3.2, lip 0.35,
+  crown 0.1, ridge 0.7, verge 1.0 x 1.0 game studs (module step = size / 2.2). Measured on the sheet's right slope
+  (slates about 3.1 across, 3.4 down once the slope's foreshortening is undone). Flat slates in lapped courses, 7
+  triangles each, through the same `tile_slope` as TILE (`tile_roof(..., mould=SLATE)`; `verge_tiles` and `ridge_rolls`
+  take `mould` too). Used on the hall's two slopes, the porch's slope and the back door's hood. The iron barge boards and
+  the iron ridge are not slates and stay. No valley in this era's roofs (the glass gables, the cage and the vault are not
+  slopes meeting a slope). Module: `roof = M.SmoothPlastic` (was RoofShingles, which painted a second slate over them).
+- Gable rafters (28): each gable (front and back) has a rafter each side, 0.9 across, its top on the slab's underside,
+  mitred at the apex with a rivet, running to the eave and cut plumb there; the corner posts are cut on the rafter's lower
+  edge, the tie (cut on the roof's underside) and the collar, the king post and the struts stop on it.
+- Ranks (25): the posts stay at 0.4 (0.62), so the main timbers grow out to 0.65 (tie, rafters, the beam on the brick, the
+  side plates), the collar 0.52, braces 0.21 (the side X braces 0.21 and 0.15).
+- Rivets (24): dark iron in the `Band` slot (38, 40, 46; the gold studs are gone), r 0.15 (0.33 in game), one a spot on the
+  running timber's middle line: the gable's apex, strut heads and feet, collar ends, king post foot, a few on the tie and
+  the barge boards; the beam on the brick at the posts between the corners; the door ring's arch; one on each X crossing;
+  the porch beam over each post; the cage's bands; the vault's ribs. None on corner posts, door or half-wall posts, plates,
+  sills or tie ends. Audit `ok` on all 15 faces (was SIZE, NOT-IRON and DENSE on the walls: 111 heads on the front, now 31).
+  The kit row `GranaryBody4_Gold` is now `GranaryBody4_Band` (`mesh = 0` until uploaded).
+- Built as a building (29): corner posts of the gables land on the rafters; ties no longer poke up through the slab at the
+  corners; no iron on brick except the frame on its plinth; the gable's tails reach the eave under the barge board.
+- Windows unchanged: `window_cut` reports the same five openings as before (the four `Window_Iron` of the back and the left
+  one, "none of this piece behind it" as before), no `STILL SHUT`. No `tiles turned up` line (none needed turning).
+- Triangles: `GranaryBody4` 29,591 (was 32,936): Roof 524 -> 3,595 (the slates, at the sheet's size), Band (was Gold)
+  10,900 -> 4,660, Beam 11,456 -> 11,280, Stone 9,712, Door 344. Far over a building's 1,500-4,000, as it was; the foot
+  courses and the iron are what weigh, the slate is held to the sheet.
+- Still differs from the sheet: the gable's rafter plus barge board read as one heavy band two studs deep (the sheet's
+  verge is about half that); the stilt frames of the silos (`GranarySilo4`, gold rivets) and the boiler were not touched;
+  the gold of the sheet's rivets is dark iron by the village's rule.
+- In the game: `GranaryBody4` uploaded (the windows unchanged, so no openings run). Seen in Play at level 40, front,
+  the left slope over the conservatory, the back with the silos and the right slope from above: every slope slated,
+  the colour the sheet's royal blue, the porch slated, no slab showing. No Granary errors in the console. Shots:
+  `review/granary-era4-std-l40-front.jpg`, `-roof.jpg`, `-back.jpg`, `-top.jpg`. Not seen: a phone, the other levels
+  of era 4. Left as they were: the module's two small part dormers on the right slope.
+
 ## Era 5 (level 50)
 
 The sheet: a white marble palace; four giant columns before the front under a deep entablature and a pediment with

@@ -604,6 +604,11 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     timbers, rivets and the silo frames), and the other houses' era 3 follow it one at a time (the Kitchen's next, the
     same day: a slope whose valley cut bends is split on a course line, a straight cut each, or the slab's chord shows
     the floor through; rivets in their own dark `Iron` slot, never the stone's).
+    Era 4's blue slate is the same road with its own mould (2026-11-23, the Granary): `SLATE` next to `TILE` (w 3.0,
+    course 3.2, lip 0.35, dome 0.1 game studs, flat lapped slates) through `tile_roof(..., mould=SLATE)`, `verge_tiles`
+    and `ridge_rolls` with `mould=SLATE`; every era-4 slate roof, porch and hood uses it (a house differs only in run,
+    pitch and cuts, valleys cut as above), the module's era-4 `mats.roof` is `M.SmoothPlastic`, iron barge boards and
+    ridges are not slates, and its rivets are dark iron (a `Band` slot darker than the frame), never gold.
     The owner, 2026-11-19: "textture và cấu trúc của mái nhà cần phải đồng bộ". The same roof means three things:
     - **The material**: the module's era-2 `mats.roof` is `M.SmoothPlastic` (Granary, Kitchen; Garden, BreedingHouse,
       TrainingHall and Boathouse at their remodel). The tiles are modelled; ClayRoofTiles painted a second, smaller
