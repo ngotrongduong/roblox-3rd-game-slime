@@ -129,6 +129,12 @@
     glass barrel vault, a plank door between two windows at the back; copper pipes from the lighthouse shaft into the
     hall's beam and from the goo tank into the shaft. `DockBody4` (5,748 triangles) uploaded, 4 of 4 window faces open,
     seen at level 40 (`review/dock-era4-l40-*.jpg`). All six houses' era 4 are done. Not seen: a phone, levels 31-39.
+  - Era 5 of the five houses after the Granary, one at a time (the owner: "Làm era 5"). The Kitchen's done
+    (`kitchen-remodel.md`, "Era 5"): `kitchen5()`, a white marble hall on a plinth, the great arch in a gold ring under
+    a pediment on four free columns, blue tile roof with a balustraded deck under the great dome, the round marble
+    tower with its crown, the loggia with its small dome; the chef emblem at 0.8 so it sits clear inside the
+    pediment. `KitchenBody5` (18,234 triangles) uploaded, 26 window faces open, seen at level 50
+    (`review/kitchen-era5-l50-*.jpg`). Next: the Garden, the Breeding House, the Training Hall, the Dock.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 

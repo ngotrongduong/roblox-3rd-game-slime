@@ -283,3 +283,90 @@ Ranks: head and eave beams and end ribs thickest (FM 0.726, head 1.2 tall; end r
 Pipes: the chimney flue runs inside the hall at y+3.5 from the stove to the tower, ending in a flange collar sunk into the tower wall (before: a stub on the glass vault). The kettle main ends in a collar on the tower face at x 20.6 on a rack and saddle; the branch (0.24) tees into it. Rebuilt and need upload: `KitchenBody4_*` (13 slots, `mesh = 0` until then).
 
 The owner's note on the vault end's grid (2026-11-23, "những thanh này nó đâu có giao nhau?"): its bars stopped short in the air (mullions 0.3 under the curve, rails 0.2 short, the end rib 0.35 behind their faces). Now one lattice: a sill at the glass's foot, the seven mullions from it up into the end rib's band, both rails rib to rib in front of them, the end ribs (0.8 wide) standing 0.75 proud of the end glass, a gold rivet on the rail at each crossing the gear leaves in sight (10 a face). The clerestory ends' mullions run into their ring the same way, a rivet on the ring's middle line. The Garden's ring grid, the Breeding House's and the Training Hall's vault ends had the same short bars and were fixed the same day; the Granary's tie rivets moved under the glazing bars' feet.
+
+## Era 5 (levels 41 to 50), 2026-11-23
+
+Sheet `views/kitchen_views_era5.webp` (2 x 2: front, left / back, right), gridded every 10 px
+(`tools/map/sheet_grid.py`). Scale: the front pediment's 360 px are the hall's 28.6 and its overhangs, **12.2 px a
+stud**; heights from each view's ground line (front and left y 479, back and right y 975). Builder `kitchen5()` in
+`tools/blender/landmark_bodies.py`, called from `kitchen_set(5)`; the capital's moulds (`cl_pilaster`,
+`cl_entablature`, `cl_column`, `cl_balustrade`) were lifted out of `granary5` so both houses share them (the
+Granary's output is unchanged: its defaults are the old numbers).
+
+### Measured (drawn / before / new)
+
+| What | Drawn | Before (parts) | New |
+| --- | --- | --- | --- |
+| Hall width | 28.6 + overhangs | 28.6 | 28.6 (the stage's `HW`) |
+| Hall depth | about 45 (left view 555 px) | 17.3 (back 12.3) | 40 (back 35): INFERRED, kept inside the plot |
+| Entablature top (wallH) | 15.7 (left), 14.3 (front) | 12 | 15.6 (entablature 14.25 to 15.6) |
+| Pediment apex | about 23 (front overlay) | 18.5 | 22.9 (rise 7.3) |
+| Great arch spring / rise | 7.4 / 4.4 at 15.4 wide | 6.2 / 4 | 7.4 / 5 at the module's 19 wide |
+| Roof skirt top / deck | 18.4 | none (aisle roofs) | 17.8 deck, 10 each side of the middle |
+| Tower diameter | 7.1 to 7.7 | 4.5 | 7.2 (r 3.6), engaged in the left wall |
+| Tower middle | x 16.4, 17 back from the front | 16.5, 6.2 | 17.6, z 10 |
+| Tower cap (crown's foot) | 29.2 | ridge + 11 | 29.9 (stack 6.3 over the pediment) |
+| Tower gold bands | 3.1, 14, 18.9, 26.5 | 3 parts | 3.1, 14.7, 18.9, 26.4 |
+| Loggia width / depth | 18.7 / 22 | terrace 18.7 / 22.5 | columns x -15.4 to -32.65, z -4.85 to 14 |
+| Loggia capitals / crown / deck | 8.3 / 12 / 13.8 | none | 8.6 / 12.3 / 13.95 |
+| Side windows | 3.6 x 5.6 opening, 4 left | 2 a side | `Window_Palace` 1.7, 4 a side |
+
+### The sheet's absurd points, and what is built instead (item 29)
+
+- The front opening is 15.4 wide on the sheet; the module's walk-in opening is 19 (`BAY` 9.5, the stage's cooking line
+  behind it), so the piers are 4.8, not 7.7: each pier carries two free columns with a small window and the banner
+  between them.
+- The sheet's pediment stands narrower than the hall with tiles beside it; built over the whole front, the skirt of
+  tiles running on at its pitch, so no tile meets a wall at a valley.
+- The sheet hangs the tower half over the front pier; built engaged in the left wall 10 back, as the left view draws it.
+- The domes, the gear on the gable and the chimney's crown are the ladder's features (24, 18, 22, 25), not the body.
+- The loggia replaces the wing (7) and the glass canopy (19): its arches carry the canopy's lamps.
+- No rivets: marble and gold have none.
+
+### Ranks (marble)
+
+Entablature (1.35 deep at the front over the columns) > pilasters (1.2 wide, 0.35 proud) > plinth cap (0.4) >
+course lines (0.04 proud, every 1.9). Columns: front 0.6 round on pedestals 1.9 square; loggia 0.5 on 1.6.
+
+### What the module does (`Kitchen.luau`, `capital = era == 5 and bodied`)
+
+- `LOOKS[5]`: back 35, cx 17.6, cz 10, wallH 15.6, rise 7.3, stack 6.3, spring 7.4, archR 5, emblemY 2.4; `shutters`
+  brown (150, 96, 56, Wood) for the back door. `half` is now `HW` for every era.
+- Ghosts: the generic front (piers, arch walls, portal jambs), the side walls and back wall as before; the old pediment
+  roof, aisle roofs, columns and entablature are skipped; a `ChimneyFoot` cylinder 3.6 round to the cap; a
+  `HallFloor`; invisible `ColumnStop`s at the 4 front and 9 loggia columns.
+- Kettles (20) at `KETTLES_CAPITAL` (24.2, -0.5) and (23, 4.4); the oven (10) at the tower's front foot as before;
+  the turret (15) on the tower's outer front, 5.5 out of its middle, at 20.3; the crown (22) 3.3.
+- The loggia: lanterns in its six arches (19, two lit); the small dome (24) on a drum of lit windows on its deck
+  (x -24, z 4.6, r 5.2); the terrace's back part runs in to the hall wall, no wing (7).
+- The deck's balustrade with urns (21) on the roof deck at x 9.6 each side, z 8.2 to 30.6; the great dome (25) on
+  the deck at z 19, r 7.4, its drum 17.7 to 23.4.
+- The hoods' flue (17) inside, into the tower behind the left wall, as the glasshouse's.
+- Inside lanterns and the pot rack hang from 15.2.
+
+### Windows (ours, `Window_Palace`, both faces)
+
+Front piers x 11.9 and -11.9, y 4.8, scale 0.55; back x 9.15 and -9.15, y 7.8, scale 1.7, over the door x 0, y 10.6,
+scale 0.9; sides x 14.3 and -14.3 at z 0.6, 17.73, 24.4, 31.07, y 8.1, scale 1.7. 26 openings (13 windows); written into
+`openings.json` as `Kitchen5` by hand for the build (26 of 26 cut), to be replaced by the preview's list.
+
+### Pipes, port to port
+
+- The kettle main: kettle 1's dome collar (24.2, 6.9, -0.5) up to 11.5, level to x 23, to the tower's middle line z 10,
+  level into its face at x 21.2 behind a gold collar; a rack post and saddle under the elbow; kettle 2's riser (0.24)
+  tees into the main.
+- The flue: the hood stems at 10.9 along the hoods, across to x 9.5, to z 10, into the left wall behind a collar (the
+  tower behind it).
+
+### Numbers
+
+KitchenBody5: 18,234 triangles (Stone 2,140, Wall 4,586, Beam 5,452, Roof 636, Shutters 72, Chimney 64, Cap 112,
+Gold 5,172), 8 meshes. RIVETS: none. Heavier than era 4's (5.7k to 11k) and lighter than the Granary's era 5 (30k).
+
+### Rounds
+
+1. First build: 27,749 triangles; the shape right, the roof's skirt, deck and hip clean, 26 of 26 windows cut once
+   their openings were written.
+2. Columns 12 and 10 sides, unchamfered pedestals and pilasters, cheaper balusters, arches in 10 steps, tower rings
+   every 2.4 on 16 sides: 18,650. The front overlay (`sheet_compare.py`) showed the pediment 2.5 over the sheet's
+   apex: rise 9.8 to 7.3, the module's stack to 6.3; course lines every 1.9: 18,234.

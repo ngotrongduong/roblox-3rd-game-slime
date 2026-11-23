@@ -50,6 +50,8 @@ local TERRACE_BACK = 17.5
 local KETTLES = { { 22.4, -1 }, { 20.8, 3.4 } }
 -- (the glasshouse's, on its left side between the front and the tower: the sheet's left view)
 local KETTLES_GLASS = { { 22.6, 3.5 }, { 21.2, 9 } }
+-- (the capital's, out past its round tower's face (21.2) so the main runs into it level, clear of the oven)
+local KETTLES_CAPITAL = { { 24.2, -0.5 }, { 23, 4.4 } }
 -- the town's body (era 3): the left room's outer wall, the loggia's arcade and the wing's gable, the wing's front
 local TOWN_XL, TOWN_XR, TOWN_WING = 20.3, -24, 13
 -- THE SHELL AN ERA'S BLENDER BODY STANDS FOR (see `raise`): these parts become ghosts under it. Nothing a level
@@ -297,17 +299,20 @@ local LOOKS: { Look } = {
 		},
 	},
 	{
-		back = 12.3,
-		cx = 16.5,
-		cz = 6.2,
-		wallH = 12,
-		rise = 6.5,
+		-- (the capital's body, kitchen5, is measured on its four-side sheet: a marble hall 40 deep to its entablature at
+		-- 15.6, a pediment to 22.9, the great arch springing at 7.4 and rising 5, the round tower engaged in the left
+		-- wall 10 back, its cap 29.9 (6.3 over the pediment), the loggia on the right)
+		back = 35,
+		cx = 17.6,
+		cz = 10,
+		wallH = 15.6,
+		rise = 7.3,
 		over = 0.5,
 		thick = 0.5,
-		stack = 11,
-		spring = 6.2,
-		archR = 4,
-		emblemY = 2.9,
+		stack = 6.3,
+		spring = 7.4,
+		archR = 5,
+		emblemY = 2.4,
 		winY = 0,
 		wall = C(250, 249, 245),
 		lower = C(250, 249, 245),
@@ -317,6 +322,7 @@ local LOOKS: { Look } = {
 		roof = C(44, 84, 170),
 		frame = C(236, 192, 76),
 		glass = C(255, 230, 160),
+		shutters = C(150, 96, 56), -- (the back's plank door)
 		chimney = C(244, 242, 236),
 		cap = C(206, 200, 188),
 		oven = C(240, 236, 226),
@@ -332,6 +338,7 @@ local LOOKS: { Look } = {
 			chimney = M.Marble,
 			cap = M.Marble,
 			oven = M.Marble,
+			shutters = M.Wood,
 			gold = M.Foil, -- (thin trims; the big gold pieces ask for Metal)
 			accent = M.Metal,
 		},
@@ -363,12 +370,19 @@ function Kitchen.footprint(level: number): (number, number, number, number)
 		elseif f >= 12 then -34
 		elseif f >= 5 then -25.5
 		else -15.5
-	local x1 = if era == 1 then 24.7 elseif era == 2 then 24 elseif era == 3 then 32.5 elseif f >= 20 then 25 else 19.6
+	local x1 = if era == 1
+		then 24.7
+		elseif era == 2 then 24
+		elseif era == 3 then 32.5
+		elseif era == 5 then 26.5 -- (the capital's kettles, 24.2 out and 2 round)
+		elseif f >= 20 then 25
+		else 19.6
 	local z1 = if era == 1
 		then 28
 		elseif era == 2 then 32
 		elseif era == 3 then 32.2
 		elseif era == 4 then 33 -- (the glasshouse's body, 36 deep, its back wall at 31)
+		elseif era == 5 then 36.2 -- (the capital's, 40 deep, its back eave at 35.5)
 		elseif f >= 12 then TERRACE_BACK + 0.7
 		else 13.6
 	return Architecture.grownBox("Kitchen", SPLIT_Z, PIVOT_X, PIVOT_Z, x0, x1, -7, z1)
@@ -416,7 +430,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	local b = Architecture.new(m, frame, skins, 0.4)
 	local wallH, rise = L.wallH, L.rise
 	local vault = era == 4
-	local half = if era == 5 then AISLE else HW -- half the main roof's span
+	local half = HW -- half the main roof's span (the capital's pediment on the whole front since its body, kitchen5)
 	local pitch = rise / half
 	local ridge = wallH + rise + (L.crest or 0)
 	local zf = Z0 + T / 2 -- the middle of the front wall
@@ -699,6 +713,10 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	local town = era == 3 and bodied
 	-- (the glasshouse's body, kitchen4: the vault, the clerestory under its slates, the tower and the frame are all its)
 	local hall = era == 4 and bodied
+	-- (the capital's body, kitchen5: the hall, its roof and deck, the tower and the loggia's arcade and deck are all its)
+	local capital = era == 5 and bodied
+	local DECK = 17.8 -- (the capital's roof deck, where its skirt of tiles stops 10 each side of the middle)
+	local LOGGIA = { x = -24.025, z = 4.575, deck = 13.95 } -- (its loggia's middle and the top of its deck)
 	shell(true)
 
 	-- THE FRONT ------------------------------------------------------------------------------------------------
@@ -853,7 +871,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			local face = b.face(s * bayX, wy, Z0, FRONT)
 			if f >= 13 and own then
 				-- (0.8 higher: the box's flowers stood over its sill; the capital's narrower, between its columns)
-				ownBoth(s * bayX, wy + 0.8, Z0, FRONT, if era == 4 then 1.2 else 0.75)
+				-- (the capital's between its body's two free columns, 1.9 apart)
+				ownBoth(s * bayX, wy + 0.8, Z0, FRONT, if era == 4 then 1.2 elseif capital then 0.55 else 0.75)
 			elseif f >= 13 then
 				shell(false) -- (a feature: the game's own window on the body's pier)
 				b.window(face, 1.8, 2.4, L.frame, L.glass, { arch = true, glow = true })
@@ -969,12 +988,26 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		if era <= 2 then
 			b.timber(b.face(0, (FLOOR + wallH) / 2, Z1 - T, FRONT), HW * 2 - T * 2, wallH - FLOOR, L.beam)
 		end
-		local backXs: { number } = if hall then { -9.1, 9.1 } else { -6, 6 }
+		local backXs: { number } = if hall then { -9.1, 9.1 } elseif capital then { -9.15, 9.15 } else { -6, 6 }
+		if capital then
+			-- (the capital's back: a small one over the body's plank door, a lantern each side of the door)
+			ownBoth(0, 10.6, Z1, BACK, 0.9)
+			for _, s in { -1, 1 } do
+				wallLantern(b.face(s * 3.3, 6, Z1, BACK), 1)
+			end
+			slab("HallFloor", -HW + T, HW - T, 0, 0.24, Z0, Z1 - T, L.stone)
+		end
 		for _, x in backXs do
 			if own then
 				-- (sized for the back wall: at 1, ours stood lost on its 28 by 19 of brick; the glasshouse's two stand in
-				-- its bays either side of the plank door, 1.7 over the sheet's brick)
-				ownBoth(x, if hall then 6.4 else 6, Z1, BACK, if hall then 1.7 elseif era == 4 then 1.5 else 1.2)
+				-- its bays either side of the plank door, 1.7 over the sheet's brick; the capital's between its pilasters)
+				ownBoth(
+					x,
+					if hall then 6.4 elseif capital then 7.8 else 6,
+					Z1,
+					BACK,
+					if hall or capital then 1.7 elseif era == 4 then 1.5 else 1.2
+				)
 			else
 				b.window(
 					b.face(x, 5.6, Z1, BACK),
@@ -1006,6 +1039,13 @@ local function raise(m: Instance, frame: CFrame, level: number)
 				b.box("SidePost", 0.7, wallH - FLOOR, 0.7, b.at(s * (HW - 0.4), (FLOOR + wallH) / 2, z), L.beam)
 			end
 			b.box("WallPlate", 0.8, 0.6, LEN, b.at(s * (HW - 0.4), wallH - 0.3, ZC), L.beam)
+		elseif capital then
+			-- the body's marble walls stop a player (ghosts); four windows a side in the middles of the pilasters' bays,
+			-- on both faces (the right's first opens into the loggia)
+			slab("SideWall", s * (HW - T), s * HW, FLOOR, wallH, Z0 + T, Z1 - T, L.wall)
+			for _, z in { 0.6, 17.73, 24.4, 31.07 } do
+				ownBoth(s * HW, 8.1, z, out, 1.7)
+			end
 		elseif hall then
 			-- the body's brick walls stop a player (ghosts); the sheet's arched windows: one in the left wall's back bay,
 			-- two in the right wall's, on both faces
@@ -1284,6 +1324,29 @@ local function raise(m: Instance, frame: CFrame, level: number)
 				b.beam("FanRing", 0.5, 0.3, from, to, L.beam)
 			end
 		end
+	elseif capital then
+		-- (the capital's roof, deck, columns and loggia are its body's; its columns stop a player)
+		for _, s in { -1, 1 } do
+			for _, x in { BAY + 0.95, HW - 0.75 } do
+				b.box("ColumnStop", 1.8, wallH - 1.4, 1.8, b.at(s * x, (wallH - 1.4) / 2, Z0 - 1), L.wall).Transparency =
+					1
+			end
+		end
+		for _, c in
+			{
+				{ -15.4, -4.85 },
+				{ -24.025, -4.85 },
+				{ -32.65, -4.85 },
+				{ -32.65, -0.1375 },
+				{ -32.65, 4.575 },
+				{ -32.65, 9.2875 },
+				{ -32.65, 14 },
+				{ -24.025, 14 },
+				{ -15.4, 14 },
+			}
+		do
+			b.box("ColumnStop", 1.5, 8.6, 1.5, b.at(c[1], 4.3, c[2]), L.wall).Transparency = 1
+		end
 	elseif era == 5 then
 		-- the capital: a pediment roof in blue slate over the middle, flat roofs over the side bays, an
 		-- entablature on columns across the front
@@ -1329,6 +1392,9 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	elseif hall then
 		-- (the glasshouse's tower, its foot 6.8 by 7.6 out of the left wall under the body's tapering shaft)
 		b.box("ChimneyFoot", 6.8, 13.4, 7.6, b.at(17, 6.7, CZ), L.chimney)
+	elseif capital then
+		-- (the capital's round tower, 3.6 round, engaged in the left wall, up to its cap)
+		b.cyl("ChimneyFoot", 3.6, top, b.at(CX, top / 2, CZ), L.chimney)
 	else
 		tier("ChimneyFoot", 5.3, 0, 5, L.chimney)
 		tier("ChimneyShoulder", 4.8, 5, 5.6, L.cap)
@@ -1336,7 +1402,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		tier("ChimneyShoulder", 3.85, midTop, midTop + 0.5, L.cap)
 		tier("Chimney", 3.4, midTop + 0.5, top, L.chimney)
 	end
-	if era >= 4 then
+	if era >= 4 and not capital then -- (the capital's bands are its body's)
 		for _, t in { 0.2, 0.55, 0.9 } do
 			local y = midTop + (top - midTop) * t
 			tier("ChimneyBand", 3.7, y - 0.22, y + 0.22, L.gold, M.Metal)
@@ -1346,7 +1412,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		tier("ChimneyBand", 3.65, midTop + 4, midTop + 4.4, L.frame)
 	end
 	if tall then
-		if not cottage and not town and not hall then -- (the cottage's, the town's and the glasshouse's pots are their bodies': the flue stands on the rim)
+		if not cottage and not town and not hall and not capital then -- (the cottage's, the town's and the glasshouse's pots are their bodies': the flue stands on the rim)
 			tier("ChimneyCap", 4.3, top, top + 0.7, L.cap)
 		end
 		local flue = b.cyl("Flue", 0.85, 0.9, b.at(CX, top + 1.15, CZ), DARK, nil, false)
@@ -1392,8 +1458,9 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		piece("KitchenTurret3_Gold", b.at(0, 0, 0), 1, 1, 1, L.gold)
 	elseif f >= 15 then
 		-- 15 the smokehouse turret on the chimney's front corner: a lantern room on a corbel under a cone roof
-		local tx, tz = CX + 1.8, CZ - 2.3
-		local y0 = ridge - 4.5
+		-- (the capital's hung on its round tower's outer front, 5.5 out of its middle, under its third band)
+		local tx, tz = if capital then CX + 3.9 else CX + 1.8, if capital then CZ - 3.9 else CZ - 2.3
+		local y0 = if capital then 20.3 else ridge - 4.5
 		local drum = if vault then L.lower else L.wall
 		b.cyl("TurretCorbel", 1.1, 0.6, b.at(tx, y0 - 0.9, tz), L.cap, nil, false)
 		b.cyl("TurretCorbel", 1.6, 0.6, b.at(tx, y0 - 0.3, tz), L.cap, nil, false)
@@ -1411,7 +1478,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	end
 	if f >= 22 then
 		-- 22 a gold crown on the chimney's top
-		local cf, r = b.at(CX, top + 0.7, CZ), 2.5
+		local cf, r = b.at(CX, top + 0.7, CZ), if capital then 3.3 else 2.5 -- (the capital's as wide as its tower)
 		if not piece("ChimneyCrown_Gold", cf, r, r, r, L.gold, M.Metal) then
 			b.cyl("Crown", r, r * 0.5, cf * CFrame.new(0, r * 0.25, 0), L.gold, M.Metal, false)
 			for k = 0, 5 do
@@ -1445,7 +1512,10 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		-- 20 two kettles of glowing goo beside the chimney, their stills on its flue: a riser out of each dome's top
 		-- (a brass collar where the finial was) into ONE main that runs level over the second and into the chimney's face
 		-- (the owner, 2026-11-19: a pipe joins two things; it was two pipes side by side)
-		local kettles: { { number } } = if era == 4 and bodied then KETTLES_GLASS else KETTLES
+		local kettles: { { number } } = if era == 4 and bodied
+			then KETTLES_GLASS
+			elseif capital then KETTLES_CAPITAL
+			else KETTLES
 		for _, k in kettles do
 			local kx, kz = k[1], k[2]
 			b.cyl("KettleBase", 2, 1.4, b.at(kx, 0.7, kz), if era == 5 then L.stone else L.lower)
@@ -1463,7 +1533,30 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		local y = 11.5 -- (the sheet's run 10.6 to 13.2 high, measured on its grid; under the turret's corbel)
 		local face = CX + (if era == 5 then 2.35 else 2.1) -- (the chimney's middle shaft: round in the capital)
 		local rb = 0.3 -- (a branch is thinner than the main)
-		if hall then
+		if capital then
+			-- (the capital's round tower: the main runs level along its middle line into its face at CX + 3.6, behind a
+			-- gold collar; a rack post under the elbow over the second kettle; the owner, 2026-11-23: port to port)
+			rb = 0.24
+			local face5 = CX + 3.6
+			pipe({
+				Vector3.new(ax, 6.9, az),
+				Vector3.new(ax, y, az),
+				Vector3.new(bx, y, az),
+				Vector3.new(bx, y, CZ),
+				Vector3.new(face5 + 0.2, y, CZ),
+			}, 0.3, L.accent)
+			b.cyl(
+				"PipeCollar",
+				0.6,
+				0.3,
+				b.at(face5, y, CZ) * CFrame.Angles(0, 0, -math.pi / 2),
+				L.gold,
+				bigGold,
+				false
+			)
+			b.trim("PipeRack", 0.3, y - 0.45, 0.3, b.at(bx, (y - 0.45) / 2, CZ), L.wall)
+			b.trim("PipeSaddle", 0.7, 0.18, 0.7, b.at(bx, y - 0.4, CZ), L.gold, bigGold)
+		elseif hall then
 			-- (the glasshouse's tower is a block to x 20.4 (landmark_bodies.py kitchen4): the main ends INTO its foot's
 			-- face, 0.2 deep, behind a gold collar; the second kettle's branch (0.24) tees into it; a rack post on the
 			-- elbow carries the long run. The owner, 2026-11-23: a pipe ends in a body, with a collar.)
@@ -1557,13 +1650,16 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		balustrade(TCX - 2.4, zr, edge + 0.35, zr, tY, rail, false)
 		if f >= 12 then
 			-- (the back part: beside the wing and a little behind it, railed on its three open sides)
-			local back, inner = TERRACE_BACK, WING_X - 0.4
+			-- (the capital has no wing: its back part runs in to the hall's wall)
+			local back, inner = TERRACE_BACK, if capital then -HW else WING_X - 0.4
 			slab("Terrace", edge, inner, 0, tY, WING_Z, back, L.stone)
 			local paved2 = b.at((edge + inner) / 2, tY + 0.03, (WING_Z + back) / 2 - 0.4)
 			b.trim("TerracePaving", inner - edge - 0.8, 0.06, back - WING_Z, paved2, rail)
 			balustrade(edge + 0.35, zr, edge + 0.35, back - 0.35, tY, rail, false)
 			balustrade(edge + 0.35, back - 0.35, inner - 0.35, back - 0.35, tY, rail, false)
-			balustrade(inner - 0.35, back - 0.35, inner - 0.35, Z1 + 0.9, tY, rail, false)
+			if not capital then
+				balustrade(inner - 0.35, back - 0.35, inner - 0.35, Z1 + 0.9, tY, rail, false)
+			end
 		else
 			balustrade(edge + 0.35, zr, edge + 0.35, WING_Z - 0.35, tY, rail, false)
 			balustrade(edge + 0.35, WING_Z - 0.35, WING_X - 0.4, WING_Z - 0.35, tY, rail, false)
@@ -1587,7 +1683,36 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			end
 		end
 	end
-	if f >= 24 then
+	if capital then
+		-- the capital's terrace is its body's loggia: 19 its lamps, a lantern hung in each arch (two lit); 24 the small
+		-- blue dome on a drum of lit windows on the loggia's deck
+		if f >= 19 then
+			-- (the arches' middles: two in front, lit; four along the outer side)
+			local arches = {
+				{ -19.7, -4.85 },
+				{ -28.3, -4.85 },
+				{ -32.65, -2.5 },
+				{ -32.65, 2.2 },
+				{ -32.65, 6.9 },
+				{ -32.65, 11.6 },
+			}
+			for i, a in arches do
+				b.rod("LanternChain", 0.06, Vector3.new(a[1], 9.9, a[2]), Vector3.new(a[1], 12.25, a[2]), IRON)
+				lantern(b.at(a[1], 9.9, a[2]), i <= 2)
+			end
+		end
+		if f >= 24 then
+			local y0, up, r = LOGGIA.deck, 3.6, 5.2
+			b.cyl("DomeDrum", r + 0.4, up, b.at(LOGGIA.x, y0 + up / 2, LOGGIA.z), L.wall)
+			b.cyl("DrumLine", r + 0.55, 0.3, b.at(LOGGIA.x, y0 + up - 0.15, LOGGIA.z), L.gold, M.Metal, false)
+			b.cyl("DrumLine", r + 0.5, 0.2, b.at(LOGGIA.x, y0 + 0.2, LOGGIA.z), L.gold, M.Metal, false)
+			for k = 0, 7 do
+				local spin = b.at(LOGGIA.x, y0 + up / 2, LOGGIA.z) * CFrame.Angles(0, math.rad(22.5 + k * 45), 0)
+				b.trim("DrumWindow", 1.1, 1.4, 0.2, spin * CFrame.new(0, 0, -(r + 0.34)), L.glass, M.Neon)
+			end
+			dome(b.at(LOGGIA.x, y0 + up, LOGGIA.z), r)
+		end
+	elseif f >= 24 then
 		-- 24 a round colonnade under its own small blue dome
 		local r, up = 5, 7.4
 		for k = 0, 7 do
@@ -1704,7 +1829,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			painted("Window_Green", b.face(-23.3, y, 18, RIGHT), 1.4)
 		end
 		b.box("WingWall", 9, 21.5, 15, b.at(-18.8, 10.75, 17.9), L.wall).Transparency = 1
-	elseif f >= 7 and not town and not hall then -- (the town's wing is its body's; the glasshouse has none)
+	elseif f >= 7 and not town and not hall and not capital then -- (the town's wing is its body's; the glasshouse and the capital (its loggia) have none)
 		-- 7 a small gabled wing at the right back, its gable and its lit window to the front
 		local wh, wr = 7, 4.2
 		local wx = (WING_X - HW) / 2
@@ -1745,8 +1870,9 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		for _, s in { -1, 1 } do
 			-- (the town's from its front truss's tie: 16.4 high, as the cottage's)
 			local x, z = s * 7.8, if cottage then 6 else 4.4
-			local y = if cottage or town or hall then 11.5 else 8.2
-			local hook = if cottage or town then 16.4 else roofY(x) - L.thick - 0.2
+			local y = if cottage or town or hall or capital then 11.5 else 8.2
+			-- (the capital's from the underside of its roof's skirt, 15.6 at the wall)
+			local hook = if cottage or town then 16.4 elseif capital then 15.2 else roofY(x) - L.thick - 0.2
 			b.rod("LanternChain", 0.06, Vector3.new(x, y, z), Vector3.new(x, hook, z), IRON)
 			lantern(b.at(x, y, z), true)
 		end
@@ -1787,9 +1913,9 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			-- aisle roof, clear of the nave's eaves). It replaced copper arcs over the vault and a pipe down to the badge
 			-- that joined nothing (the owner, 2026-11-19: a pipe joins two things).
 			-- (the glasshouse's rises through the glass at 9.5 and runs over it into the tower's face)
-			local xr = if hall then 9.5 elseif vault then 9 else 12.5
+			local xr = if hall or capital then 9.5 elseif vault then 9 else 12.5
 			local yr = if hall then 19.4 elseif vault then 18.4 else wallH + 1.6 -- (the vault's between the chimney's two lower bands)
-			if hall then
+			if hall or capital then -- (the capital's the same way, into its round tower engaged behind the wall)
 				-- (the glasshouse's flue stays inside, plumb and level, and goes through the brick wall into the tower's
 				-- foot behind a gold collar: it used to rise through the glass and end on it as a stub, the owner's note of
 				-- 2026-11-23: a pipe ends in a body, never on a pane. Hood stems to the wall: the duct at the stems' tops,
@@ -1833,7 +1959,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		-- a pot rack on chains from the roof, over the back of the right side (the owner's Meshy piece)
 		local rx, rz, ry = -9.1, 8.2, if hall then 11.8 else 8.4
 		for _, s in { -1.9, 1.9 } do
-			local hook = Vector3.new(rx + s, roofY(rx + s) - L.thick - 0.1, rz)
+			local hook = Vector3.new(rx + s, if capital then 15.2 else roofY(rx + s) - L.thick - 0.1, rz)
 			b.rod("RackChain", 0.07, Vector3.new(rx + s, ry - 0.2, rz), hook, IRON)
 		end
 		if not painted("PotRack_Iron", b.at(rx, ry, rz), 1) then
@@ -1897,9 +2023,17 @@ local function raise(m: Instance, frame: CFrame, level: number)
 	-- (17, the cooking line's flue over the roof into the chimney, is built with the hoods' duct)
 	if f >= 21 then
 		-- 21 a balustrade with gold urns along the roof's edge: over the side bays at the front, down both sides
+		-- (the capital's round its body's roof deck, 9.6 each side, from the pediment gable's back wall to the hip)
 		for _, s in { -1, 1 } do
-			balustrade(s * (AISLE + 0.5), Z0 - 1.3, s * (HW + 0.2), Z0 - 1.3, wallH, L.wall, true)
-			balustrade(s * (HW + 0.2), Z0 - 1.3, s * (HW + 0.2), Z1, wallH, L.wall, true)
+			if capital then
+				balustrade(s * 9.6, 8.2, s * 9.6, 30.6, DECK, L.wall, true)
+			else
+				balustrade(s * (AISLE + 0.5), Z0 - 1.3, s * (HW + 0.2), Z0 - 1.3, wallH, L.wall, true)
+				balustrade(s * (HW + 0.2), Z0 - 1.3, s * (HW + 0.2), Z1, wallH, L.wall, true)
+			end
+		end
+		if capital then
+			balustrade(-9.6, 30.6, 9.6, 30.6, DECK, L.wall, true)
 		end
 	end
 	local flagAt = if hamlet
@@ -1914,8 +2048,9 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		else Vector3.new(0, ridge + 0.3, Z0 - 0.1)
 	if f >= 25 then
 		-- 25 the great blue dome with gold ribs and a gold lantern, on a drum of lit windows over the hall
-		local zd, r = ZC + 0.6, 5.2
-		local y0, y1 = roofY(r + 0.4) - 0.6, ridge + 2.2
+		-- (the capital's on its roof deck behind the pediment, as wide as the sheet's: it fills the deck's balustrade)
+		local zd, r = if capital then 19 else ZC + 0.6, if capital then 7.4 else 5.2
+		local y0, y1 = if capital then DECK - 0.1 else roofY(r + 0.4) - 0.6, if capital then DECK + 5.6 else ridge + 2.2
 		b.cyl("DomeDrum", r + 0.4, y1 - y0, b.at(0, (y0 + y1) / 2, zd), L.wall)
 		b.cyl("DrumLine", r + 0.55, 0.3, b.at(0, y1 - 0.15, zd), L.gold, M.Metal, false)
 		b.cyl("DrumLine", r + 0.5, 0.2, b.at(0, ridge + 0.2, zd), L.gold, M.Metal, false)
@@ -1942,10 +2077,13 @@ local function raise(m: Instance, frame: CFrame, level: number)
 
 	-- THE EMBLEM on the gable ----------------------------------------------------------------------------------
 	if f >= 14 then
-		local face = b.face(0, wallH + L.emblemY, Z0, FRONT)
+		-- (the capital's whole emblem at 0.8, its foot kept: at 1 its wreath ran over the pediment's raking cornices and
+		-- its hat reached the apex; the sheet draws it clear inside the tympanum, 2026-11-23)
+		local ek = if capital then 0.8 else 1
+		local face = b.face(0, wallH + 0.3 + (L.emblemY - 0.3) * ek, Z0, FRONT)
 		if f >= 18 then
 			-- 18 a brass gear wheel round it, on a dark plate so it reads against glass (royal blue on the marble gable)
-			local dia = 5.6
+			local dia = 5.6 * ek
 			local gs = dia / 1.994 -- (the mesh is 1.994 round)
 			b.disc("GearPlate", dia / 2 + 0.2, 0.3, face * CFrame.new(0, 0, -0.2), if era == 5 then L.cloth else IRON)
 			if not piece("Gear_Wheel", face * CFrame.new(0, 0, -0.45), gs, gs, 0.8, L.gold, M.Metal) then
@@ -1960,16 +2098,16 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			-- 23 the hat becomes a golden chef slime between gold laurels (the game's own slime; its hat and the
 			-- laurels are the owner's Meshy pieces, with stand-ins until they come)
 			local foot = b.at(0, wallH + 0.3, Z0 - 0.7)
-			local hat = foot * CFrame.new(0, b.slime(foot, 1.6, L.gold) * 0.8, 0)
+			local hat = foot * CFrame.new(0, b.slime(foot, 1.6 * ek, L.gold) * 0.8, 0)
 			-- (the hat is modelled flat at the back: twice as deep makes it round)
-			if not painted("ChefHat_White", hat, 1.15, 2.3) then
+			if not painted("ChefHat_White", hat, 1.15 * ek, 2.3 * ek) then
 				b.cyl("HatBand", 0.75, 0.6, hat * CFrame.new(0, 0.3, 0), L.gold, M.Metal, false)
 				for _, p in { { -0.55, 0.85 }, { 0, 1.1 }, { 0.55, 0.85 } } do
 					b.ball("HatPuff", 0.55, hat * CFrame.new(p[1], p[2], 0), L.gold, M.Metal)
 				end
 			end
 			-- (the wreath stands before the gear, round the slime's middle)
-			if not painted("Laurel_Gold", face * CFrame.new(0, 2.6 - L.emblemY, -0.65), 1.3) then
+			if not painted("Laurel_Gold", face * CFrame.new(0, (2.6 - L.emblemY) * ek, -0.65), 1.3 * ek) then
 				for _, s in { -1, 1 } do
 					for i = 0, 3 do
 						local leaf = face

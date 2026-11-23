@@ -975,18 +975,6 @@
 			"Window_Lashed": 114046425215959
 		}
 	},
-	"KitchenBody5": {
-		"model": 121781732076585,
-		"texture": 0,
-		"pieces": {
-			"KitchenBody5_Board": 134212572408420,
-			"KitchenBody5_Cap": 107382998395346,
-			"KitchenBody5_Chimney": 118816165994150,
-			"KitchenBody5_Roof": 134207839761290,
-			"KitchenBody5_Stone": 79338205898858,
-			"KitchenBody5_Wall": 114362510969445
-		}
-	},
 	"BreedingChimney1": {
 		"model": 117689450513326,
 		"texture": 0,
@@ -1712,6 +1700,20 @@
 			"TrainingBody4_Shutters": 126220922961808,
 			"TrainingBody4_Stone": 123440839848257,
 			"TrainingBody4_Wall": 122502772847824
+		}
+	},
+	"KitchenBody5": {
+		"model": 98852600969535,
+		"texture": 0,
+		"pieces": {
+			"KitchenBody5_Beam": 91596402814431,
+			"KitchenBody5_Cap": 128596943226451,
+			"KitchenBody5_Chimney": 124425668981993,
+			"KitchenBody5_Gold": 127570147551060,
+			"KitchenBody5_Roof": 73225229298445,
+			"KitchenBody5_Shutters": 135033329475921,
+			"KitchenBody5_Stone": 109826536657388,
+			"KitchenBody5_Wall": 139444288680724
 		}
 	}
 }

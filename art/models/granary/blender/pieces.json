@@ -2413,120 +2413,158 @@
   "objects": {
    "KitchenBody5_Stone": {
     "size_studs_xyz": [
-     29.52,
-     12.22,
-     17.7
+     29.2,
+     13.08,
+     40.6
     ],
     "centre_studs_xyz": [
      0.0,
-     6.11,
-     3.65
+     6.54,
+     15.0
     ],
-    "triangles": 2664,
+    "triangles": 2140,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 128.375
+    "signed_volume": 326.328
    },
    "KitchenBody5_Wall": {
     "size_studs_xyz": [
-     30.04,
-     17.915,
-     19.07
+     48.17,
+     22.226,
+     42.07
     ],
     "centre_studs_xyz": [
-     0.0,
-     8.957,
-     2.815
+     -9.285,
+     11.113,
+     14.465
     ],
-    "triangles": 1272,
+    "triangles": 4586,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 714.277
+    "signed_volume": 1343.152
    },
-   "KitchenBody5_Board": {
+   "KitchenBody5_Beam": {
     "size_studs_xyz": [
-     33.98,
-     28.17,
-     19.88
+     55.45,
+     29.2,
+     42.65
     ],
     "centre_studs_xyz": [
-     2.03,
-     14.485,
-     3.13
+     -6.075,
+     14.6,
+     14.325
     ],
-    "triangles": 1524,
+    "triangles": 5452,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 90.818
+    "signed_volume": 729.216
    },
    "KitchenBody5_Roof": {
     "size_studs_xyz": [
-     22.535,
-     7.781,
-     18.8
+     29.709,
+     8.117,
+     41.505
     ],
     "centre_studs_xyz": [
      0.0,
-     15.159,
-     3.65
+     18.869,
+     14.802
     ],
-    "triangles": 316,
+    "triangles": 636,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 300.346
+    "signed_volume": 645.371
+   },
+   "KitchenBody5_Shutters": {
+    "size_studs_xyz": [
+     3.96,
+     6.7,
+     0.16
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.65,
+     35.08
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.417
    },
    "KitchenBody5_Chimney": {
     "size_studs_xyz": [
-     6.03,
-     29.5,
-     6.03
+     7.5,
+     25.8,
+     7.5
     ],
     "centre_studs_xyz": [
-     16.5,
-     14.75,
-     6.2
+     17.6,
+     14.8,
+     10.0
     ],
-    "triangles": 192,
+    "triangles": 64,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 480.38
+    "signed_volume": 674.998
    },
    "KitchenBody5_Cap": {
     "size_studs_xyz": [
-     20.52,
-     29.8,
-     8.98
+     8.0,
+     29.9,
+     8.0
     ],
     "centre_studs_xyz": [
-     8.98,
-     15.3,
-     7.95
+     17.6,
+     14.95,
+     10.0
     ],
-    "triangles": 240,
+    "triangles": 112,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 36.135
+    "signed_volume": 542.174
+   },
+   "KitchenBody5_Gold": {
+    "size_studs_xyz": [
+     55.4,
+     28.15,
+     42.65
+    ],
+    "centre_studs_xyz": [
+     -6.0,
+     15.375,
+     14.325
+    ],
+    "triangles": 5172,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 165.997
    }
   },
-  "triangles": 6208
+  "triangles": 18234
  },
  "KitchenTruss1": {
   "objects": {
