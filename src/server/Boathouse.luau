@@ -1237,10 +1237,10 @@ local function raise(m: Instance, area: CFrame, level: number)
 				end
 			end
 		end
-		-- (the f1 lanterns on the corner pilasters' faces; the fish clear inside the tympanum: ring 1.51 round, its
-		-- middle 7.6, the cornice at 5.9 and the rakes' underside 1.9 off it)
+		-- (the f1 lanterns on the corner pilasters' faces; the fish clear inside the low tympanum: ring 1.38 round, its
+		-- middle 7.45, the cornice at 5.9 and the cap's ledge at 9.0)
 		lampX, frontZ, lampY = 7.95, HZ - 0.3, 3
-		fishY, fishZ, fishR = 7.6, pf - 0.02, 0.95
+		fishY, fishZ, fishR = 7.45, pf - 0.02, 0.85
 	else
 		local ent = 1.3 -- the entablature's height
 		local ph = top - ent -- the columns' top

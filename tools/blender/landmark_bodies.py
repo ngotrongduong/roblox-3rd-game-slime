@@ -9296,7 +9296,7 @@ def training5(body, mk, HW, Z0, Z1):
 	AS, RD, P = 3.55, 0.8, 0.45  # the arcades: their spring; how deep their bays are; a pier's width
 	PF, CZ, CR = Z0 - 1.9, Z0 - 1.15, 0.55  # the portico's front (the pediment's face), its columns' line and radius
 	CX = (3.2, 4.75)  # the columns' x (each side)
-	PE, AP = 5.85, 11.0  # the pediment: half its base on the cornice, its apex
+	PE, AP = 6.1, 10.15  # the pediment: half its base on the cornice, its apex (the sheet's: low, wider than the portico)
 	pitch = (AP - TOPE) / PE
 	drop = 0.35 * math.sqrt(1 + pitch * pitch)
 	ZP = Z0 + 1.6  # the pediment's roof ends here, over the vault's front
@@ -9495,7 +9495,7 @@ def training5(body, mk, HW, Z0, Z1):
 
 	# THE DECK the parapets stand round (the vault stands on it), urns at the parapet's corners and beside the pediment
 	mbox(beam, -HW + 0.05, HW - 0.05, TOPE - 0.3, TOPE, Z0 + 0.05, Z1 - 0.05)
-	for x, z in ((HW - 0.3, Z0 + 0.3), (HW - 0.3, Z1 - 0.3), (-HW + 0.3, Z1 - 0.3), (6.3, Z0 + 0.3), (-6.3, Z0 + 0.3)):
+	for x, z in ((HW - 0.3, Z0 + 0.3), (HW - 0.3, Z1 - 0.3), (-HW + 0.3, Z1 - 0.3), (6.75, Z0 + 0.3), (-6.75, Z0 + 0.3)):
 		urn(x, z, TOPE)
 
 	# THE TOWER at the -x front corner (half before the front, the hall's corner inside it): a round marble shaft on a
@@ -10305,8 +10305,10 @@ def training_set(era):
 		# arcades, a balustraded deck and the round tower at its -x front corner; the deck's vault is a piece of its own,
 		# plain blue tiles (levels 41 to 47) or with its gold ribs (48 to 50)
 		training5(body, mk, hw, Z0, Z1)
-		training5_vault(parts["roof"], hw, Z0, Z1, top, rise, False)
-		training5_vault(parts["vault"], hw, Z0, Z1, top, rise, True)
+		# (the sheet's vault, measured on its side view: 3.5 over the deck, its rounded ends 2.4 long, 0.4 in from the
+		# walls; the owner, 2026-11-23: "phần mái của nhà training cũng sai rồi")
+		training5_vault(parts["roof"], hw, Z0, Z1, top, 3.5, False, inset=0.4, ve=2.4)
+		training5_vault(parts["vault"], hw, Z0, Z1, top, 3.5, True, inset=0.4, ve=2.4)
 
 	def rows(name, d):
 		return [(f"{name}_{k}", d[k], (0, 0, 0), k, 35) for k in T_FIELDS if k not in alias and d[k].v]
@@ -10537,13 +10539,15 @@ def dock5(body, mk, HW, Z0, Z1):
 	GA, GS, GR = 3.0, 3.15, 1.05  # the great arch: half its width, its spring, its rise
 	PF, CZ, CR = Z0 - 1.95, Z0 - 1.2, 0.55  # the portico's front (the pediment's face), its columns' line and radius
 	CX, PX = (3.95, 5.3), 6.25  # the columns' x (each side), the portico entablature's half length
-	PE, AP = 6.5, 11.2  # the front pediment: half its base on the cornice, its apex
-	PEB = 6.0  # the back one's half base (its apex on the same pitch)
+	# the pediments, measured on the sheet (the owner, 2026-11-23: "chóp tam giác ... bị dựng sai"): low, the front's
+	# rakes 4.2 over the cornice on a half base of 6.4, the back's 3.2 on 6.3; each crowned by an attic block (half
+	# BH) under a small cap pediment (half CH, its eaves CE and apex CA over the cornice) with the ball and finials
+	PE, RISE, BH = 6.4, 4.2, 1.7  # the front: half base, the rakes' rise, the attic block's half width
+	PEB, RISEB, BHB = 6.3, 3.2, 1.45  # the back's
+	CH, CE, CA = 2.0, 3.4, 4.6  # the cap pediments (both faces)
 	JOINT = 1.15  # the marble's course lines
 	DW, DS = 0.85, 2.75  # the back door: half its width, its spring (a round head to 3.6)
 	beam, gold = body["Beam"], body["Gold"]
-	pitch = (AP - TOPE) / PE
-	drop = 0.35 * math.sqrt(1 + pitch * pitch)
 
 	def cl_entablature(t, u0, u1, v):
 		# (the capital's mould with its blocks 2 apart, as training5's: the phones' budget)
@@ -10571,43 +10575,68 @@ def dock5(body, mk, HW, Z0, Z1):
 	def pilaster(t, u, w=0.85):
 		cl_pilaster(t, u, CAP, ENT, w, 0.3, True)
 
-	def pediment(F, zf, zr, back, pe):
-		# a pediment on the cornice, its face at zf (F: that face), its two marble roof slabs from 0.6 before it back to zr
-		# (into the vault's end), a gable there; raking cornices, a gold line under them on the front one, course lines in
-		# the back one's field; a gold ball at the apex and a finial at each eave
-		ap = TOPE + pitch * pe
+	def pediment(F, zf, zr, back, pe, rise, bh):
+		# a low pediment on the cornice, its face at zf (F: that face), its two marble roof slabs from 0.6 before it back
+		# to zr (into the vault's end), a gable there; its rakes die into an attic block (half bh, flush with the field)
+		# that rises to the cap pediment's eaves; the cap: a ledge, a small gable roofed back to zr, raking cornices, a
+		# gold ball at its apex and a finial at each of its eaves; raking cornices and a finial at each eave of the main
+		# one, a gold line under its rakes on the front, course lines in the back one's field and block
+		pitch = rise / pe
+		drop = 0.35 * math.sqrt(1 + pitch * pitch)
+		ap, rb, bt = TOPE + rise, TOPE + pitch * (pe - bh), TOPE + CE
+		cpitch = (CA - CE) / CH
+		cdrop = 0.3 * math.sqrt(1 + cpitch * cpitch)
 		d = 1 if back else -1  # (out of the face, in z)
 		t = mk()
 		ux = (ap - drop - TOPE) / pitch
-		G.prism(t["Wall"], [(-ux, TOPE), (ux, TOPE), (0, ap - drop)], -T, 0.0)
+		field = [(-ux, TOPE), (ux, TOPE), (bh, rb - drop), (bh, bt), (-bh, bt), (-bh, rb - drop)]
+		G.prism(t["Wall"], field, -T, 0.0)
+		cu = CH - 0.1
+		G.prism(t["Wall"], [(-cu, bt), (cu, bt), (0, TOPE + CA - cdrop)], -T, 0.0)
+		# (the rakes run up until their top meets the cap's ledge, or to the apex where they stay under it)
+		xe = max(0.0, pe - (CE - 0.32 + drop) / pitch)
+		ve = TOPE + pitch * (pe - xe) - drop
 		for s in (-1, 1):
 			ua = (ap - drop - 0.45 - TOPE) / pitch
-			G.bar(t["Beam"], (s * ua, 0.55, TOPE + 0.225), (0, 0.55, ap - drop - 0.225), 1.1, 0.45)
+			G.bar(t["Beam"], (s * ua, 0.55, TOPE + 0.225), (s * xe, 0.55, ve - 0.225), 1.1, 0.45)
 			if not back:
 				ub = (ap - drop - 0.57 - TOPE) / pitch
-				G.bar(t["Gold"], (s * ub, 0.57, TOPE + 0.06), (0, 0.57, ap - drop - 0.51), 1.14, 0.12)
+				G.bar(t["Gold"], (s * ub, 0.57, TOPE + 0.06), (s * xe, 0.57, ve - 0.51), 1.14, 0.12)
+			# the cap's raking cornices
+			G.bar(t["Beam"], (s * (CH - 0.2), 0.4, bt + 0.18), (0, 0.4, TOPE + CA - cdrop - 0.18), 0.8, 0.36)
+		lbox(t["Beam"], -CH - 0.1, CH + 0.1, bt - 0.32, bt, -0.05, 1.2, 0.04)  # the cap's ledge (over the rakes' ends)
 		if back:
 			v = TOPE + JOINT
-			while v < ap - drop - 1.0:
-				h = (ap - drop - 0.5 - v - 0.08) / pitch - 0.1
+			while v < bt - 0.6:
+				h = max((ap - drop - 0.5 - v - 0.08) / pitch - 0.1, bh - 0.1)
 				lbox(t["Stone"], -h, h, v, v + 0.08, -0.05, 0.04)
 				v += JOINT
 		F.put(body, t)
-		py = ap - pitch * pe
+		py = TOPE
 		z0, z1 = sorted((zf + d * 0.6, zr))
 		zo = zf + d * 0.63  # (the slabs' front ends)
+		mbox(body["Wall"], -bh, bh, rb - drop - 0.3, bt, min(zf, zr), max(zf, zr))  # the attic block
+		cz0, cz1 = sorted((zf + d * 0.85, zr))
 		for s in (-1, 1):
-			G.prism(beam, [(0, ap), (s * pe, py), (s * pe, py - drop), (0, ap - drop)], -z1, -z0)
+			G.prism(beam, [(s * bh, rb), (s * pe, py), (s * pe, py - drop), (s * bh, rb - drop)], -z1, -z0)
 			if not back:
-				G.bar(gold, (s * pe, -zo, py - drop / 2), (0, -zo, ap - drop / 2), 0.07, drop + 0.08)
+				G.bar(gold, (s * pe, -zo, py - drop / 2), (s * bh, -zo, rb - drop / 2), 0.07, drop + 0.08)
 			x, y = s * (pe - 0.15), py + 0.05
 			G.lat(gold, [(0.22, y), (0.3, y + 0.15), (0.2, y + 0.4), (0.09, y + 0.5), (0.15, y + 0.62), (0.0, y + 0.95)],
 				6, x, -(zf + d * 0.3))
-		roll(gold, (0, -(zf + d * 0.65), ap + 0.08), (0, -zr, ap + 0.08), 0.16)
-		G.ball(gold, (0, -(zf + d * 0.45), ap + 0.4), 0.32, 8, 5)
+			# the cap's roof slabs, and a finial on each of its eaves
+			G.prism(beam, [(0, TOPE + CA), (s * (CH + 0.1), bt), (s * (CH + 0.1), bt - cdrop), (0, TOPE + CA - cdrop)],
+				-cz1, -cz0)
+			x, y = s * (CH - 0.05), bt + 0.05
+			G.lat(gold, [(0.18, y), (0.24, y + 0.12), (0.16, y + 0.32), (0.07, y + 0.4), (0.12, y + 0.5), (0.0, y + 0.78)],
+				6, x, -(zf + d * 0.45))
+		roll(gold, (0, -(zf + d * 0.85), TOPE + CA + 0.06), (0, -zr, TOPE + CA + 0.06), 0.14)
+		G.ball(gold, (0, -(zf + d * 0.55), TOPE + CA + 0.38), 0.32, 8, 5)
 		t = mk()
 		u8 = (ap - drop - TOPE + 0.1) / pitch
-		G.prism(t["Wall"], [(-u8, TOPE - 0.1), (u8, TOPE - 0.1), (0, ap - drop)], -T, 0.0)
+		G.prism(t["Wall"], [(-u8, TOPE - 0.1), (u8, TOPE - 0.1), (bh, rb - drop), (bh, bt), (-bh, bt), (-bh, rb - drop)],
+			-T, 0.0)
+		G.prism(t["Wall"], [(-cu, bt), (cu, bt), (0, TOPE + CA - cdrop)], -T, 0.0)
 		Face(0 if back else math.pi, 0, -zr).put(body, t)
 
 	# THE FRONT: the wall round the great arch (its archivolt edged in gold, a small impost on each jamb), a window bay each
@@ -10644,7 +10673,7 @@ def dock5(body, mk, HW, Z0, Z1):
 		t = mk()
 		cl_entablature(t, -hp, hp, ENT)
 		Face(ang, ox, -(PF + Z0) / 2).put(body, t)
-	pediment(Face(0, 0, -PF), PF, Z0 + 1.6, False, PE)
+	pediment(Face(0, 0, -PF), PF, Z0 + 1.6, False, PE, RISE, BH)
 
 	# THE SIDES (+x u = z - ZC, -x u = ZC - z): whole walls in courses, three window bays between pilasters (ours in
 	# them), the plinth, the entablature
@@ -10686,7 +10715,7 @@ def dock5(body, mk, HW, Z0, Z1):
 	G.prism(t["Gold"], [(-0.2, DS + DW + 0.05), (0.2, DS + DW + 0.05), (0.3, DS + DW + 0.55), (-0.3, DS + DW + 0.55)],
 		-0.02, 0.38)
 	Face(math.pi, 0, -Z1).put(body, t)
-	pediment(Face(math.pi, 0, -Z1), Z1, Z1 - 1.6, True, PEB)
+	pediment(Face(math.pi, 0, -Z1), Z1, Z1 - 1.6, True, PEB, RISEB, BHB)
 
 	# THE DECK the vault stands on (its underside the ceiling seen through the arch)
 	mbox(beam, -HW + 0.05, HW - 0.05, TOPE - 0.3, TOPE, Z0 + 0.05, Z1 - 0.05)

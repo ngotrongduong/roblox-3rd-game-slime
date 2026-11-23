@@ -157,6 +157,10 @@
     plank door under a plain pediment at the back. `DockBody5` (7,186 triangles) uploaded with `DockRoof5` and
     `DockVault5`, 20 window faces open, seen at level 50 (`review/dock-era5-l50-*.jpg`), walked in from the landing.
     The lighthouse keeps its grown heights (far taller than the sheet draws). **All six houses' era 5 are done.**
+  - The owner's two notes on era 5 (2026-11-23): the Dock's pediment rebuilt low with the sheet's stepped cap, the fish
+    smaller inside it (`dock-remodel.md`, "The owner's note: the pediment rebuilt"); the Training Hall's pediment
+    lowered and widened, its vault raised, the shield smaller (`training-remodel.md`, "The owner's note: the roof as
+    the sheet draws it"). Both uploaded and seen in Play at 50, front and back.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 

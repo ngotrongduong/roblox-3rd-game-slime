@@ -295,6 +295,12 @@ worked example of one builder for several eras (`granary(era)`, `SHELL_LATER`, `
 - **A helper name the module already uses is not reused in `SHELL`** (the tower crown's "Merlon" also named the
   yard wall's): rename the shell's own (`TowerMerlon`). A solid plinth under a back door is made only when not
   bodied.
+- **A pediment and a roof are measured, never raised to fit an emblem** (the owner's two notes on era 5, 2026-11-23:
+  the Dock's "chóp tam giác ... dựng sai", the Training Hall's "phần mái ... sai"). Both pediments had been lifted 0.5
+  to 1 over the drawn apex so the fish and the shield fit, which made them steep and hid the vault behind. Measure on
+  the sheet the pitch (rise over half width), every step (the Dock's attic block and its small capping gable), and the
+  vault's crest over the deck; build those, then shrink the emblem to the tympanum's largest circle. Raking cornices
+  run up to the next member (a cap's ledge) or their ends show.
 - **Walk proof from the server, one call a level**: a `_G.Walk(x, level)` that pivots the player's character 9
   before the door, `MoveTo` 14 inside ten times half a second apart, logs x/y/z in the area's frame and parks the
   character; then `_G.AreaShow` at the next level in the same call, and one shot.

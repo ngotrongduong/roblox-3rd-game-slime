@@ -5585,12 +5585,12 @@
    "TrainingBody5_Wall": {
     "size_studs_xyz": [
      24.35,
-     10.549,
+     9.735,
      15.62
     ],
     "centre_studs_xyz": [
      -0.975,
-     5.275,
+     4.867,
      23.09
     ],
     "triangles": 6318,
@@ -5599,17 +5599,17 @@
      0.0,
      0.0
     ],
-    "signed_volume": 443.637
+    "signed_volume": 439.133
    },
    "TrainingBody5_Beam": {
     "size_studs_xyz": [
      25.08,
-     10.75,
+     9.9,
      16.85
     ],
     "centre_studs_xyz": [
      -0.99,
-     5.625,
+     5.2,
      22.825
     ],
     "triangles": 4736,
@@ -5618,17 +5618,17 @@
      0.0,
      0.0
     ],
-    "signed_volume": 249.952
+    "signed_volume": 248.636
    },
    "TrainingBody5_Gold": {
     "size_studs_xyz": [
      25.0,
-     11.47,
+     10.62,
      16.79
     ],
     "centre_studs_xyz": [
      -1.05,
-     5.985,
+     5.56,
      22.755
     ],
     "triangles": 4188,
@@ -5637,7 +5637,7 @@
      0.0,
      0.0
     ],
-    "signed_volume": 30.918
+    "signed_volume": 30.722
    },
    "TrainingBody5_Shutters": {
     "size_studs_xyz": [
@@ -6543,36 +6543,36 @@
    "TrainingRoof5_Roof": {
     "size_studs_xyz": [
      19.9,
-     2.95,
-     11.2
+     3.55,
+     12.4
     ],
     "centre_studs_xyz": [
      0.0,
-     7.725,
+     8.025,
      24.0
     ],
-    "triangles": 2272,
+    "triangles": 2388,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 837.903
+    "signed_volume": 1051.356
    }
   },
-  "triangles": 2272
+  "triangles": 2388
  },
  "TrainingVault5": {
   "objects": {
    "TrainingVault5_Gold": {
     "size_studs_xyz": [
      20.1,
-     3.05,
-     11.288
+     3.65,
+     12.487
     ],
     "centre_studs_xyz": [
      0.0,
-     7.775,
+     8.075,
      24.0
     ],
     "triangles": 1048,
@@ -6581,29 +6581,29 @@
      0.0,
      0.0
     ],
-    "signed_volume": 4.731
+    "signed_volume": 5.091
    },
    "TrainingVault5_Roof": {
     "size_studs_xyz": [
      19.9,
-     2.95,
-     11.2
+     3.55,
+     12.4
     ],
     "centre_studs_xyz": [
      0.0,
-     7.725,
+     8.025,
      24.0
     ],
-    "triangles": 2040,
+    "triangles": 2272,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 837.731
+    "signed_volume": 1051.288
    }
   },
-  "triangles": 3088
+  "triangles": 3320
  },
  "DockBody1": {
   "objects": {
@@ -7176,64 +7176,64 @@
      0.0,
      0.0
     ],
-    "signed_volume": 21.732
+    "signed_volume": 21.708
    },
    "DockBody5_Wall": {
     "size_studs_xyz": [
      17.4,
-     10.748,
+     10.15,
      12.87
     ],
     "centre_studs_xyz": [
      -2.0,
-     5.374,
+     5.075,
      32.865
     ],
-    "triangles": 1270,
+    "triangles": 1374,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 266.044
+    "signed_volume": 275.17
    },
    "DockBody5_Beam": {
     "size_studs_xyz": [
      18.1,
-     10.8,
-     14.55
+     10.1,
+     14.75
     ],
     "centre_studs_xyz": [
      -2.0,
-     5.8,
+     5.45,
      32.825
     ],
-    "triangles": 2536,
+    "triangles": 2720,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 153.84
+    "signed_volume": 154.557
    },
    "DockBody5_Gold": {
     "size_studs_xyz": [
      17.9,
-     10.92,
-     14.244
+     10.2,
+     14.344
     ],
     "centre_studs_xyz": [
      -2.0,
-     6.46,
-     32.632
+     6.1,
+     32.682
     ],
-    "triangles": 2356,
+    "triangles": 2572,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 17.861
+    "signed_volume": 18.166
    },
    "DockBody5_Shutters": {
     "size_studs_xyz": [
@@ -7255,7 +7255,7 @@
     "signed_volume": 0.581
    }
   },
-  "triangles": 7186
+  "triangles": 7690
  },
  "DockTruss1": {
   "objects": {

@@ -362,3 +362,15 @@ the arched mouldings round the windows (the windows' own surround stands for the
    (`review/dock-era5-l50-front.jpg`, `-back.jpg`): the fish medallion clear inside the tympanum, the vault with gold
    ribs, walked in from the landing through the arch. The lighthouse stands far taller than drawn (the module's grown
    heights, kept); the crane, awning and net stand before the arch as before. Not seen: level 47's plain vault, a phone.
+
+### The owner's note: the pediment rebuilt (2026-11-23)
+
+"chóp tam giác của nhà cá bị dựng sai rồi": the first pediment was one steep triangle raised over the drawn apex. The
+sheet draws a low pediment (front pitch about 0.66, back about 0.5) with a stepped cap on top: an attic block half 2.0
+whose own small gable has its eave at +3.4 and apex at +4.6 over the main eave. `dock5()` now builds
+`pediment(F, zf, zr, back, pe, rise, bh)` with front `PE, RISE, BH = 6.4, 4.2, 1.7` and back `6.3, 3.2, 1.45`, cap
+`CH, CE, CA = 2.0, 3.4, 4.6`: the main field a pentagon up to the attic block, the cap's gable field, raking bars and a
+ledge 1.2 deep; the main gold rakes run up until they meet the cap's ledge (they stopped short and showed their ends at
+first); slabs, finials, the ridge roll and the ball on the cap. The fish fitted to the lower tympanum: r 0.85 at y 7.45
+(`Boathouse.luau`; was 0.95 at 7.6). DockBody5 7,690 triangles, uploaded; seen in Play at 50 front and back
+(`review/dock-era5-l50-front.jpg`, `-back.jpg`). The lighthouse is left as it is.

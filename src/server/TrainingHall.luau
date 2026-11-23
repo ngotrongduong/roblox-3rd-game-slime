@@ -1465,7 +1465,7 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 			b.ball("LanternDrop", 0.18, b.at(x, y - 1.65, z), L.gold, M.Metal)
 		end
 		-- (the shield clear inside the tympanum: 6.3 at its foot to about 10.1 at its middle, the slopes at 0.81)
-		shieldFace = b.face(0, 7.95, zp - 0.1, FRONT)
+		shieldFace = b.face(0, 7.65, zp - 0.1, FRONT) -- (in the low pediment's tympanum: its incircle 1.39 at 7.64)
 		interior(hw - RD - 0.1, zb - T, FLOOR + 0.25, top - 1.6)
 	end
 	shell(false)
@@ -1475,7 +1475,7 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		-- (era 3's fits its gable between the tie and the rafters; era 4's, with its ring, is a little narrower than the
 		-- crown ring over it and leaves its glazed half clear, as drawn: 2.8 then 2 were too big, the owner, 2026-11-23)
 		-- (era 5's ring, 1.14 of it, 1.6 clear of the raking cornice and 0.2 over the tympanum's foot)
-		local sr = ({ 2.2, 2.4, 1.8, 2.2, 1.28 })[era]
+		local sr = ({ 2.2, 2.4, 1.8, 2.2, 1.13 })[era]
 		-- the capital's disc is the squad's blue: steel blades do not read on a gold one
 		local disc = ({ PLANK, L.cloth, C(126, 130, 140), C(108, 116, 128), L.cloth })[era]
 		local discMat = ({ M.WoodPlanks, M.SmoothPlastic, M.Metal, M.Metal, M.SmoothPlastic })[era]

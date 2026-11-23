@@ -363,3 +363,14 @@ than the side view.
    through the great arch (`review/training-era5-l50-front.jpg`, `-l50-back.jpg`, `-l47-quarter.jpg`). Two side back
    bay windows (z 28.5) have no body wall behind them to cut (they sit on the pilaster panel); they read fine from
    outside. Not seen: a phone.
+
+### The owner's note: the roof as the sheet draws it (2026-11-23)
+
+"phần mái của nhà training cũng sai rồi, phải sửa lại cho đúng với hình bản vẽ". Measured again on the front: the
+pediment is low and wide (half about 6.1, apex about 10.15 over the deck), the vault tall behind it (crest about 3.5 over
+the parapet's deck). Built: `training5()` `PE, AP = 6.1, 10.15` (was 5.85, 11.0), the urns out to +-6.75; the vault
+`training5_vault(..., 3.5, ..., inset=0.4, ve=2.4)` for both `TrainingRoof5` and `TrainingVault5` (it was low under a
+tall pediment). The shield shrinks to fit the new tympanum (largest circle r 1.39 at y 7.64): r 1.13 at y 7.65
+(`TrainingHall.luau`; was 1.28 at 7.95), never the apex raised to fit it. TrainingBody5 16,530, TrainingRoof5 2,388,
+TrainingVault5 3,320 triangles, uploaded; seen in Play at 50 front and back (`review/training-era5-l50-front.jpg`,
+`-l50-back.jpg`): low pediment, the shield clear inside it, the tall blue vault behind the balustrade.
