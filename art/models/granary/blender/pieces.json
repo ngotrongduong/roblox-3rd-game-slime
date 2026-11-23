@@ -9539,5 +9539,86 @@
    }
   },
   "triangles": 4072
+ },
+ "PicnicTable": {
+  "objects": {
+   "PicnicTable_Planks": {
+    "size_studs_xyz": [
+     4.8,
+     1.175,
+     3.52
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.913,
+     0.0
+    ],
+    "triangles": 352,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.166
+   },
+   "PicnicTable_Frame": {
+    "size_studs_xyz": [
+     3.44,
+     2.456,
+     3.8
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.17,
+     0.0
+    ],
+    "triangles": 268,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.222
+   },
+   "PicnicTable_Shade": {
+    "size_studs_xyz": [
+     4.527,
+     1.372,
+     4.527
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.114,
+     0.0
+    ],
+    "triangles": 104,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.001
+   },
+   "PicnicTable_Pole": {
+    "size_studs_xyz": [
+     4.092,
+     6.23,
+     4.092
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.115,
+     0.0
+    ],
+    "triangles": 200,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.308
+   }
+  },
+  "triangles": 924
  }
 }

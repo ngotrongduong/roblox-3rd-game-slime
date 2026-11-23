@@ -14,6 +14,13 @@
 - **New Blender pieces, NOT uploaded** (they wait for the cloud place "Slime", `node tools/kit/upload_village_pieces.js`):
   `YardHoist` (eras 2–3, worn through `YardKit.prop`) and `StoreHutRoyal` (era 5's store hut). Until then the
   part-built stand-ins show.
+- **The Kitchen** (`KitchenStages`): the Blender bodies' walls reach further in than the old hall, so the wall props,
+  the counter, the oven, the firewood, the bread shelf, the sack and bucket and the second and third cooks stand off
+  the inside wall faces measured each era (`WALL_L`, `WALL_R`); era 5's narrow hall takes the counter and the third
+  cook to the back; the grill stands clear of the porch, the picnic table in front of the blankets (the chimney's
+  kettles and the era 5 dome took its old lawn). The loose groups carry a `Prop` attribute so they are measured.
+  L10–L50: `OVERLAPS 0` at all 14 levels. Seen in Play at L50 inside the hall and from the front. New Blender piece,
+  NOT uploaded: `PicnicTable` (table, benches and sunshade; the stand-in shows until then).
 
 ## 2026-11-20 — era 2: gable rafters, the smaller tile, the Garden's era 2
 

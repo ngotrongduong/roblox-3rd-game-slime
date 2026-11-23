@@ -1081,11 +1081,52 @@ def store_hut_royal():
 		("StoreHutRoyal_Roof", ro, o, "Royal", 30), ("StoreHutRoyal_Door", do, o, "DoorIron", 30)]
 
 
+def picnic_table():
+	# The kitchen's picnic table under a sunshade on the lawn (eras 4 and 5; it was a box of game parts): a plank top and
+	# two plank benches on A-frame ends with cross bars, a sunshade on a pole through the top, eight panels with a
+	# scalloped valance and ribs under them. The table runs along X, 4.8 long; the benches either side along Y.
+	pl, fr, sh, po = M(), M(), M(), M()
+	L, TZ, BZ = 4.8, 2.5, 1.45
+	for k in range(4):
+		cbox(pl, (0, -0.72 + k * 0.48, TZ - 0.08), (L, 0.44, 0.16), 0.04)
+	for s in (-1, 1):
+		for k in range(2):
+			cbox(pl, (0, s * (1.15 + k * 0.42), BZ - 0.06), (L, 0.38, 0.13), 0.04)
+	for ex in (-1.6, 1.6):
+		for s in (-1, 1):
+			bar(fr, (ex, s * 1.7, 0.0), (ex, s * 0.25, TZ - 0.16), 0.22, 0.22)
+		cbox(fr, (ex, 0, BZ - 0.2), (0.24, 3.8, 0.24), 0.04)
+		cbox(fr, (ex, 0, TZ - 0.25), (0.24, 1.9, 0.2), 0.04)
+	# a brace under the top from end to end
+	cbox(fr, (0, 0, BZ - 0.2), (3.0, 0.2, 0.2), 0.04)
+	# the sunshade: the pole and its crown, the canopy as a thin shell, ribs, a valance of scallops
+	lat(po, [(0.11, 0.0), (0.11, 5.9), (0.0, 5.9)], 8, 0, 0)
+	ball(po, (0, 0, 6.05), 0.18, 8, 4)
+	lat(po, [(0.2, 4.6), (0.2, 4.85), (0.0, 4.85)], 8, 0, 0, cap_bottom=True)
+	lat(sh, [(0.0, 5.62), (2.3, 4.86), (2.45, 4.92), (1.3, 5.42), (0.25, 5.78), (0.0, 5.8)], 8, 0, 0,
+		phase=math.pi / 8)
+	for k in range(8):
+		a = TAU * k / 8 + math.pi / 8
+		bar(po, (0.15 * math.cos(a), 0.15 * math.sin(a), 4.75), (2.2 * math.cos(a), 2.2 * math.sin(a), 4.88), 0.06, 0.06)
+		# a scallop hanging from the panel's rim between two ribs
+		b = a + math.pi / 8
+		r = 2.36 * math.cos(math.pi / 8)
+		cx, cy = r * math.cos(b), r * math.sin(b)
+		w = 2 * 2.36 * math.sin(math.pi / 8)
+		pts = arc(0, 4.88, w / 2, 0, -math.pi, 6, 0.5)
+		sec = [(cx - math.sin(b) * u, cy + math.cos(b) * u, z) for u, z in pts]
+		i0 = sh.add(sec)
+		sh.f.append(tuple(range(i0, i0 + len(sec))))
+	o = (0, 0, 0)
+	return [("PicnicTable_Planks", pl, o, "Timber", 30), ("PicnicTable_Frame", fr, o, "Iron", 30),
+		("PicnicTable_Shade", sh, o, "Sack", 40), ("PicnicTable_Pole", po, o, "Iron", 40)]
+
+
 PIECES = [("ConeRoof", cone_roof), ("GlassDome", glass_dome), ("RoyalDome", royal_dome), ("Column", column),
 	("Balustrade", balustrade), ("Pipe", pipe), ("Gear", gear), ("ChimneyCrown", chimney_crown), ("VentHood", vent_hood),
 	("WindWheel", wind_wheel), ("IrrigationArch", irrigation_arch), ("EggDome", egg_dome), ("HeartEmblem", heart_emblem),
 	("ShieldEmblem", shield_emblem), ("FishEmblem", fish_emblem), ("ToolStoreTech", tool_store_tech),
-	("ToolStoreRoyal", tool_store_royal), ("YardHoist", yard_hoist), ("StoreHutRoyal", store_hut_royal)]
+	("ToolStoreRoyal", tool_store_royal), ("YardHoist", yard_hoist), ("StoreHutRoyal", store_hut_royal), ("PicnicTable", picnic_table)]
 # PIECES_ONLY=Name,Name builds only those (the others' files and their rows in pieces.json stay)
 ONLY = os.environ.get("PIECES_ONLY")
 if ONLY:
