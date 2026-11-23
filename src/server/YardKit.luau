@@ -119,4 +119,32 @@ function YardKit.underArch(era: number, x: number): number
 	return part.Size.Y * (row[i + 1] + (row[i + 2] - row[i + 1]) * (t - i))
 end
 
+-- A yard prop drawn in Blender (tools/blender/granary_pieces.py: one mesh a material, `<name>_<part>` in the kit), worn
+-- as a Model of its name under `parent`: its foot's middle at `cf` (its front, -Z, along cf's), `scale` times its drawn
+-- size, each mesh in its colour and material (`parts`: { part, colour, material }). Nil, and nothing made, while one of
+-- its meshes is not in the kit: the caller then builds its stand-in. Meshes do not collide.
+function YardKit.prop(parent: Instance, name: string, parts: { { any } }, cf: CFrame, scale: number): Model?
+	local sources: { BasePart } = {}
+	for i, s in parts do
+		local _, p = kit(`{name}_{s[1]}`)
+		if not p then
+			return nil
+		end
+		sources[i] = p
+	end
+	local model = Instance.new("Model")
+	model.Name = name
+	for i, s in parts do
+		local src = sources[i]
+		local p = src:Clone()
+		p.Size = src.Size * scale
+		p.CFrame = cf * CFrame.new(src.Position * scale) * src.CFrame.Rotation
+		p.Color, p.Material = s[2], s[3]
+		p.Anchored, p.CanCollide = true, false
+		p.Parent = model
+	end
+	model.Parent = parent
+	return model
+end
+
 return YardKit

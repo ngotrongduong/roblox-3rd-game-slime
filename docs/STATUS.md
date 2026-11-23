@@ -1,5 +1,20 @@
 # Status
 
+## 2026-11-23 — yard props rearranged and measured, one building at a time (the Granary first)
+
+- **The owner's note**: "sắp xếp lại những đồ props của từng building ... kiểm tra để chúng không bị chèn hoặc đè lên
+  nhau. Một số prop được dựng bằng code khá sơ sài, có thể thiết kế lại bằng blender".
+- **The measure**: `tools/map/prop_overlaps.luau` (run in Play, Server, ARGS `<Area> <areaId> <levels...>`) fires each
+  level through AreaLevelChanged and reports every prop crossing another prop (box first, then part against part),
+  the house, the fence or a path, and every prop sunk under the ground.
+- **The Granary** (`PantryStages`): every slot's spot is written per era in the area's frame (`SPOT`, `BACK`, `HUT`),
+  outside the house at every level of that era and of the next; the tank's pipe and the silo's chute belong to their
+  props; the service yard slab is gone (one pad, its front edge only). L11–L50: `OVERLAPS 0` at all 13 levels
+  measured. Seen in Play at L23 and L50 (front at the game's distance, top-down FOV 8).
+- **New Blender pieces, NOT uploaded** (they wait for the cloud place "Slime", `node tools/kit/upload_village_pieces.js`):
+  `YardHoist` (eras 2–3, worn through `YardKit.prop`) and `StoreHutRoyal` (era 5's store hut). Until then the
+  part-built stand-ins show.
+
 ## 2026-11-20 — era 2: gable rafters, the smaller tile, the Garden's era 2
 
 - **The owner's notes, done and seen in Play at level 20**:

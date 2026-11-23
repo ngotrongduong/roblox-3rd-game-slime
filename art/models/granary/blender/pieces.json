@@ -9358,5 +9358,186 @@
    }
   },
   "triangles": 414
+ },
+ "YardHoist": {
+  "objects": {
+   "YardHoist_Timber": {
+    "size_studs_xyz": [
+     1.0,
+     9.44,
+     9.4
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.52,
+     -4.0
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 10.864
+   },
+   "YardHoist_Iron": {
+    "size_studs_xyz": [
+     1.084,
+     9.7,
+     8.602
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.65,
+     -3.759
+    ],
+    "triangles": 712,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.711
+   },
+   "YardHoist_Stone": {
+    "size_studs_xyz": [
+     2.0,
+     0.8,
+     2.0
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.4,
+     0.0
+    ],
+    "triangles": 88,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.431
+   },
+   "YardHoist_Rope": {
+    "size_studs_xyz": [
+     0.52,
+     2.11,
+     0.495
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     7.435,
+     -7.7
+    ],
+    "triangles": 80,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.045
+   },
+   "YardHoist_Sack": {
+    "size_studs_xyz": [
+     1.72,
+     1.9,
+     1.341
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.85,
+     -7.7
+    ],
+    "triangles": 160,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.867
+   }
+  },
+  "triangles": 1184
+ },
+ "StoreHutRoyal": {
+  "objects": {
+   "StoreHutRoyal_Marble": {
+    "size_studs_xyz": [
+     8.2,
+     7.15,
+     5.2
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.575,
+     0.0
+    ],
+    "triangles": 2144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 212.88
+   },
+   "StoreHutRoyal_Gold": {
+    "size_studs_xyz": [
+     7.92,
+     9.53,
+     4.92
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.265,
+     0.0
+    ],
+    "triangles": 592,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.895
+   },
+   "StoreHutRoyal_Roof": {
+    "size_studs_xyz": [
+     8.1,
+     1.915,
+     5.136
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.058,
+     0.0
+    ],
+    "triangles": 884,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 42.894
+   },
+   "StoreHutRoyal_Door": {
+    "size_studs_xyz": [
+     3.3,
+     4.8,
+     0.14
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.9,
+     -1.99
+    ],
+    "triangles": 452,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.421
+   }
+  },
+  "triangles": 4072
  }
 }

@@ -27,6 +27,7 @@ COL = {
 	"Stone": (0.84, 0.82, 0.77), "Brick": (0.78, 0.44, 0.29), "TechGlass": (0.35, 0.85, 0.72), "Iron": (0.22, 0.24, 0.28),
 	"Slate": (0.24, 0.38, 0.63), "Copper": (0.89, 0.52, 0.31), "DoorIron": (0.15, 0.16, 0.19), "Glow": (1.0, 0.8, 0.3),
 	"Marble": (0.98, 0.97, 0.95), "Royal": (0.17, 0.33, 0.67), "Sky": (0.5, 0.68, 0.88),
+	"Timber": (0.55, 0.36, 0.2), "Rope": (0.85, 0.75, 0.5), "Sack": (0.9, 0.82, 0.62),
 }
 
 
@@ -981,17 +982,117 @@ def tool_store_royal():
 		("ToolStoreRoyal_Roof", ro, o, "Royal", 30), ("ToolStoreRoyal_Glass", gl, o, "Sky", 30)]
 
 
+def yard_hoist():
+	# The granary's jib hoist in its yard (the reference sheets draw it at every era: a timber post, an arm with a brace,
+	# a sack hanging from the hook). Its foot's middle at the origin, the arm out along +Y (the game's -Z): the game
+	# turns it so the hook hangs over the hand cart REACH away. Replaces the hoist that was built from game parts.
+	ti, ir, st, ro, sa = M(), M(), M(), M(), M()
+	H, REACH = 10.0, 7.7
+	# a stone foot in two steps, iron shoes on the post's four faces
+	cbox(st, (0, 0, 0.25), (2.0, 2.0, 0.5), 0.12)
+	cbox(st, (0, 0, 0.65), (1.4, 1.4, 0.3), 0.08)
+	for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+		box(ir, (dx * 0.43, dy * 0.43, 1.35), (0.06 if dx else 0.52, 0.06 if dy else 0.52, 1.1))
+		for z in (1.05, 1.65):
+			stud(ir, (dx * 0.47, dy * 0.47, z), (dx, dy, 0), 0.09)
+	# the post, two iron bands, a cap over the arm
+	cbox(ti, (0, 0, 0.8 + (H - 0.8) / 2), (0.8, 0.8, H - 0.8), 0.08)
+	for z in (3.2, H - 1.6):
+		cbox(ir, (0, 0, z), (0.9, 0.9, 0.22), 0.04)
+	cbox(ti, (0, 0, H + 0.12), (1.0, 1.0, 0.24), 0.06)
+	ball(ir, (0, 0, H + 0.36), 0.14, 6, 4)
+	# the arm on the post's top, iron cheeks where it crosses, a brace under it
+	arm0, arm1 = -0.7, REACH + 1.0
+	cbox(ti, (0, (arm0 + arm1) / 2, H - 0.35), (0.65, arm1 - arm0, 0.7), 0.07)
+	for s in (-1, 1):
+		box(ir, (s * 0.36, 0, H - 0.35), (0.05, 1.0, 0.82))
+		for y in (-0.3, 0.3):
+			stud(ir, (s * 0.4, y, H - 0.35), (s, 0, 0), 0.09)
+	bar(ti, (0, 0.38, H - 3.8), (0, 3.0, H - 0.72), 0.42, 0.42)
+	for p, d in (((0, 0.42, H - 3.75), (0, 1, 0)), ((0, 3.0, H - 0.68), (0, 0, -1))):
+		stud(ir, p, d, 0.1)
+	# the pulley in its cheeks under the arm's end, the rope down to the hook
+	py, pz, pr = REACH, H - 1.15, 0.36
+	for s in (-1, 1):
+		box(ir, (s * 0.17, py, H - 0.88), (0.05, 0.62, 0.66))
+	rng = lathe(ir, [(0.0, -0.1), (pr, -0.1), (pr * 0.8, 0.0), (pr, 0.1), (0.0, 0.1)], 12)
+	xform(ir, rng, lambda q: (q[2], q[0] + py, q[1] + pz))
+	hook_z = 6.9
+	tube(ro, [(0, pz - pr), (0, hook_z)], py, 0.07, 6)
+	ball(ir, (0, py, hook_z), 0.12, 6, 4)
+	tube(ir, arc(0, hook_z - 0.32, 0.3, math.pi / 2, -math.pi * 1.15, 8), py, 0.07, 6)
+	# a grain sack hung by its tied neck: a soft belly, a shoulder, the tie, a tuft through the hook
+	rng = lathe(sa, [(0.0, 4.9), (0.55, 4.95), (0.82, 5.25), (0.86, 5.6), (0.72, 6.0), (0.4, 6.3), (0.2, 6.42),
+		(0.24, 6.62), (0.3, 6.78), (0.0, 6.8)], 10)
+	xform(sa, rng, lambda q: (q[0], q[1] * 0.82 + py, q[2]))
+	lat(ro, [(0.23, 6.38), (0.26, 6.45), (0.23, 6.52)], 10, 0, py, cap_bottom=True, cap_top=True)
+	o = (0, 0, 0)
+	return [("YardHoist_Timber", ti, o, "Timber", 30), ("YardHoist_Iron", ir, o, "Iron", 40),
+		("YardHoist_Stone", st, o, "Stone", 30), ("YardHoist_Rope", ro, o, "Rope", 50), ("YardHoist_Sack", sa, o, "Sack", 60)]
+
+
+def store_hut_royal():
+	# The granary's store hut of the last era in the yard (it was a box of game parts): marble ashlar on a block plinth,
+	# pilasters with gold capitals, a moulded cornice with a gold band, a royal tiled hip roof with a gold finial, a
+	# gold-framed roll-up door under its roller box. 7 wide, 4 deep, the door on +Y (the game's front, -Z).
+	mar, go, ro, do = M(), M(), M(), M()
+	W, D, Z0, ZT = 7.0, 4.0, 0.5, 6.6
+	box(mar, (0, 0, Z0 / 2), (W + 0.4, D + 0.4, Z0))
+	# (the side runs hold the corners, the front and back runs stop against them)
+	for (a, b) in (((-3.5, -2.3), (3.5, -2.3)), ((-3.5, 2.3), (-1.9, 2.3)), ((1.9, 2.3), (3.5, 2.3))):
+		block_run(mar, a, b, 0, Z0, 0.6, max(1, round(abs(b[0] - a[0]) / 1.6)))
+	for sx in (-1, 1):
+		block_run(mar, (sx * 3.8, -2.6), (sx * 3.8, 2.6), 0, Z0, 0.6, 3)
+	box(mar, (0, 0, Z0 + (ZT - Z0) / 2), (W - 0.2, D - 0.2, ZT - Z0))
+	hW, hD, rows = W / 2 - 0.1, D / 2 - 0.1, 6
+	tiles(mar, (-hW, -hD, Z0), (2 * hW, 0, 0), (0, 0, ZT - Z0), 5, rows)  # the back (-Y)
+	for sx in (-1, 1):
+		tiles(mar, (sx * hW, sx * hD, Z0), (0, -sx * 2 * hD, 0), (0, 0, ZT - Z0), 3, rows)
+		# the front either side of the door, and the wall over it
+		x0, x1 = (1.9, hW) if sx > 0 else (-hW, -1.9)
+		tiles(mar, (x1, hD, Z0), (x0 - x1, 0, 0), (0, 0, ZT - Z0), 1, rows)
+	tiles(mar, (1.9, hD, 5.7), (-3.8, 0, 0), (0, 0, ZT - 5.7), 3, 1)
+	# pilasters on the corners: a base, a shaft, a gold capital
+	for sx in (-1, 1):
+		for sy in (-1, 1):
+			cbox(mar, (sx * 3.55, sy * 2.05, Z0 + 0.2), (0.85, 0.85, 0.4), 0.06)
+			cbox(mar, (sx * 3.55, sy * 2.05, (Z0 + ZT) / 2), (0.62, 0.62, ZT - Z0), 0.06)
+			cbox(go, (sx * 3.55, sy * 2.05, ZT - 0.1), (0.82, 0.82, 0.22), 0.05)
+	# the cornice: a step, the gold band, the drip
+	cbox(mar, (0, 0, ZT + 0.12), (W + 0.6, D + 0.6, 0.25), 0.06)
+	cbox(go, (0, 0, ZT + 0.3), (W + 0.7, D + 0.7, 0.12), 0.03)
+	cbox(mar, (0, 0, ZT + 0.45), (W + 0.95, D + 0.95, 0.2), 0.06)
+	# the hip roof of the era's tiles, a gold ridge and finial
+	tile_roof(ro, W / 2 + 0.55, D / 2 + 0.55, ZT + 0.5, 1.2, 0.3, ZT + 2.4, 3, 1.0)
+	cbox(go, (0, 0, ZT + 2.45), (2.6, 0.7, 0.14), 0.04)
+	lat(go, [(0.3, ZT + 2.5), (0.22, ZT + 2.75), (0.12, ZT + 2.9)], 8, 0, 0, cap_bottom=True)
+	ball(go, (0, 0, ZT + 3.15), 0.28)
+	# the door: gold jambs, the roller box, a dark back and the slats of the roll-up door, a gold pull
+	for sx in (-1, 1):
+		cbox(go, (sx * 1.78, D / 2 + 0.03, 2.9), (0.3, 0.25, 4.8), 0.04)
+	cbox(go, (0, D / 2 + 0.1, 5.55), (3.9, 0.45, 0.6), 0.06)
+	box(do, (0, D / 2 - 0.05, 2.9), (3.3, 0.06, 4.8))
+	for k in range(10):
+		cbox(do, (0, D / 2, 0.78 + k * 0.48), (3.2, 0.12, 0.4), 0.03)
+	box(go, (0, D / 2 + 0.08, 1.0), (0.6, 0.08, 0.1))
+	cbox(go, (0, D / 2 + 0.06, 6.15), (1.2, 0.1, 0.45), 0.03)
+	o = (0, 0, 0)
+	return [("StoreHutRoyal_Marble", mar, o, "Marble", 30), ("StoreHutRoyal_Gold", go, o, "Gold", 40),
+		("StoreHutRoyal_Roof", ro, o, "Royal", 30), ("StoreHutRoyal_Door", do, o, "DoorIron", 30)]
+
+
 PIECES = [("ConeRoof", cone_roof), ("GlassDome", glass_dome), ("RoyalDome", royal_dome), ("Column", column),
 	("Balustrade", balustrade), ("Pipe", pipe), ("Gear", gear), ("ChimneyCrown", chimney_crown), ("VentHood", vent_hood),
 	("WindWheel", wind_wheel), ("IrrigationArch", irrigation_arch), ("EggDome", egg_dome), ("HeartEmblem", heart_emblem),
 	("ShieldEmblem", shield_emblem), ("FishEmblem", fish_emblem), ("ToolStoreTech", tool_store_tech),
-	("ToolStoreRoyal", tool_store_royal)]
+	("ToolStoreRoyal", tool_store_royal), ("YardHoist", yard_hoist), ("StoreHutRoyal", store_hut_royal)]
 # PIECES_ONLY=Name,Name builds only those (the others' files and their rows in pieces.json stay)
 ONLY = os.environ.get("PIECES_ONLY")
 if ONLY:
 	PIECES = [p for p in PIECES if p[0] in ONLY.split(",")]
 # the buildings are judged from their door's side
-FRONT = {"ToolStoreTech": (-0.4, 1.25, 0.4), "ToolStoreRoyal": (-0.4, 1.25, 0.4)}
+FRONT = {"ToolStoreTech": (-0.4, 1.25, 0.4), "ToolStoreRoyal": (-0.4, 1.25, 0.4), "StoreHutRoyal": (-0.4, 1.25, 0.4),
+	"YardHoist": (1.25, 0.4, 0.35)}
 
 
 # ---------------------------------------------------------------- Blender side

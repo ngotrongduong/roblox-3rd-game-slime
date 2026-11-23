@@ -19,6 +19,7 @@ local ServerStorage = game:GetService("ServerStorage")
 local Granary = require(script.Parent.Granary)
 local LibraryKit = require(script.Parent.LibraryKit)
 local PondStages = require(script.Parent.PondStages)
+local YardKit = require(script.Parent.YardKit)
 
 local PantryStages = {}
 
@@ -175,65 +176,75 @@ local PROPS = {
 -- height, the widest it may be, "pallet" (stands on a wooden pallet) or "side" (its long side
 -- front to back) }. The middle of the yard (x -3.5..3.5) stays a clear lane from the gate to the
 -- door (ChatGPT's 5th review). (Left and right as one walks in: +x is the left.)
+-- Every spot is in the area's frame round the great granary as it is built (2026-11-23, the owner: "sắp xếp lại
+-- ... không bị chèn hoặc đè lên nhau"): the hall's front corners are the loading corners (+x transport and lifting,
+-- -x stock), the wing's outer side (+x) holds shelving, the side before the lean-to and the silos (-x) is the service
+-- yard for the big containers, the strip behind the hall the hay store. A spot is clear of every later era's house
+-- too, since a slot keeps its last era's prop into the next era's first levels. Measured with
+-- tools/map/prop_overlaps.luau at every era's first and last level.
 local SPOT: { { { any } } } = {
 	{
-		{ 8.5, -6.5, 60, 2.6, 3.2 }, -- 0.9 m wheelbarrow (handles at a grown-up's hands), at an angle
-		{ 8.5, -6.5, 90, 3, 3 }, -- 1 m hand cart
-		-- 2.4 m small forklift ("pallet jack"), twice the first try (the owner, 2026-10-28), forks
-		-- toward the dock
-		{ 8.5, -6.5, 90, 3.8, 3.8 }, -- the hand cart a size up, under the hoist's crate
-		{ 8.6, -6.6, 90, 6, 6.5 }, -- 2.1 m forklift, forks toward the dock
-		{ 8.5, -7, 90, 2.6, 4 }, -- hover cart, floating (the owner: it has no weight)
+		{ 19, -8, 60, 2.6, 3.2 }, -- 0.9 m wheelbarrow (handles at a grown-up's hands), at an angle
+		{ 20, -6, 90, 3, 3 }, -- 1 m hand cart, under the hoist's crate
+		{ 21, -6, 90, 3.8, 3.8 }, -- the hand cart a size up, under the taller hoist's crate
+		{ 28, -6, 90, 6, 6.5 }, -- 2.1 m forklift, forks toward the dock
+		{ 31, -9, 90, 2.6, 4 }, -- hover cart, floating (the owner: it has no weight)
 	},
 	{
-		{ -9, 6.8, 90, 3.6, 4.5 }, -- 1.25 m barrel rack against the left wall
-		{ -8.4, 7.2, 0, 3.4, 3.4 }, -- 1.2 m crates in a low stack against the wall, a walk beside them
-		{ -20, 4.5, 0, 14, 8.5 }, -- 4.9 m grain silo at the back of the service yard
-		-- 2.5 m short container, doors to the front, 7 clear before them and 3 clear of the hut
-		{ -18, 3.4, 0, 7, 6, "side" },
-		{ -19, 3, 0, 8.5, 6.5 }, -- 3 m goo tank in the service yard, piped to the house
+		{ -32, 14, 90, 3.6, 4.5 }, -- 1.25 m barrel rack against the lean-to
+		{ -35, 12, 90, 3.4, 3.4 }, -- 1.2 m crates in a low stack in the service yard
+		{ -40, 14, 0, 14, 8.5 }, -- 4.9 m feed silo in the service yard, before the great silos
+		{ -38, 14, 0, 7, 6, "side" }, -- 2.5 m short container, doors to the front
+		{ -40, 16, 0, 8.5, 6.5 }, -- 3 m goo tank in the service yard, piped to the house
 	},
 	{
-		{ 7.2, 5.2, -90, 7, 2.5 }, -- 2.5 m ladder against the right wall
-		-- (the jib hoist, twice as tall, at the yard's front-left corner, its arm over the cart, built
-		-- from parts below so its crate truly hangs from the hook; the owner, 2026-10-28)
-		{ 11.3, -9.3, 0, 10, 0, "built" },
+		{ -30.4, 26, 90, 7, 2.5 }, -- 2.5 m ladder against the lean-to's end (the wing comes at once on the left)
+		-- (the jib hoist at the yard's front-left corner, its arm over the cart so its load truly hangs over it; the
+		-- owner, 2026-10-28; the reference sheets draw it at every era). Its place follows the cart's: HOIST_DIR.
+		{ 0, 0, 0, 10, 0, "built" },
 		-- the hoist again, taller, in the stone era's timber (it replaced a crane truck, 2026-11-23)
-		{ 11.3, -9.3, 0, 12, 0, "built" },
-		-- 1.05 m conveyor along the wing's outer wall, on the paved strip the granary lays there (the wing
-		-- stands where it used to run, along the hall's left wall)
-		{ 22.3, 6.6, 0, 3, 6 },
-		-- 2.8 m robot arm (twice the first try) between the dock and the cart, clear of the wing's front
-		{ 9.6, -3.4, 0, 8, 6.1 },
+		{ 0, 0, 0, 12, 0, "built" },
+		{ 37, 12, 0, 3, 6, "side" }, -- 1.05 m conveyor along the hall's left side
+		{ 20, -9, 0, 8, 6.1 }, -- 2.8 m robot arm between the dock and the hover cart
 	},
 	{
-		{ -8.5, -6.5, 0, 3, 3.5, "pallet" }, -- 1.05 m sacks waiting on a pallet
-		{ -7.4, 3, 90, 5.6, 5 }, -- 2 m shelf against the left wall
-		{ -7.4, 3, 90, 6.3, 5 }, -- 2.2 m metal rack against the left wall
-		{ -9, 2.6, 0, 3.4, 3.5, "pallet" }, -- 1.2 m crates waiting on a pallet by the right wall
-		{ -9, 5.5, 0, 3.5, 3.2 }, -- 1.2 m vault against the left wall, its door to the approach
+		{ -16, -10, 0, 3, 3.5, "pallet" }, -- 1.05 m sacks waiting on a pallet by the dock's right
+		{ 30.5, 22, -90, 5.6, 5 }, -- 2 m shelf against the wing's outer wall
+		{ 35.5, 20, -90, 6.3, 5 }, -- 2.2 m metal rack against the wing's outer wall
+		{ -17, -9, 0, 3.4, 3.5, "pallet" }, -- 1.2 m crates waiting on a pallet by the dock's right
+		{ 37.5, 20, -90, 3.5, 3.2 }, -- 1.2 m vault against the hall's left wall, its door to the yard
 	},
 }
+-- the strip behind the hall, between the silos and the wing's turret or boiler, an era
+local BACK = { 40, 38, 46, 45, 50 }
+-- the store hut of the last era, at the service yard's front, its door to the yard (+x)
+local HUT = { X = -38, Z = -7 }
+-- the jib hoist's post from the cart its hook hangs over (the way, in the area's x and z; how far, at the drawn size
+-- of `YardHoist` in tools/blender/granary_pieces.py): out to the front-left corner, clear of the wing
+local HOIST_DIR, HOIST_REACH = Vector2.new(0.9, -0.44).Unit, 7.7
+-- the last era's hall's -x wall, where the goo tank's pipe goes in
+local TANK_WALL_X = -30.2
 -- Store life round the house and the yard, never taken away (kit model, x, z, real height, the
--- widest it may be, turn, from which era, lift): barrels and crates waiting by the dock, a hay
--- store behind the house, shrubs on the yard's front corners, planters by the gate.
+-- widest it may be, turn, from which era, lift): barrels and crates waiting beside the dock, a hay
+-- store behind the house, shrubs on the yard's front corners, planters flanking the dock's steps.
+-- z "back" is the era's strip behind the hall.
 local SURROUND: { { any } } = {
-	{ "Barrel_Oak", -5.4, -1.3, 2.6, 2, 0, 1 },
-	{ "Barrel_Oak", -7.2, -1.2, 2.6, 2, 0, 1 },
-	{ "CrateStack_Wood", 5.8, -1.4, 2.9, 2.6, 0, 1 },
-	{ "HayBales_Stack", 9.7, 12.6, 3.2, 4.2, 0, 1 },
+	{ "Barrel_Oak", 11.5, -9, 2.6, 2, 0, 1 },
+	{ "Barrel_Oak", 13.4, -10.4, 2.6, 2, 0, 1 },
+	{ "CrateStack_Wood", -11.8, -9.6, 2.9, 2.6, 0, 1 },
+	{ "HayBales_Stack", 6, "back", 3.2, 4.2, 0, 1 },
 	{ "FlowerShrub", 19, -16, 2.2, 3, 0, 1 },
 	{ "FlowerShrub", -19, -16, 2.2, 3, 0, 1 },
-	{ "Wheelbarrow", 14.5, 13, 2.2, 3, 60, 2 },
-	{ "BarrelRack", 8.5, 16.8, 3.4, 4.5, 0, 3 },
-	{ "PlasticCrates", 12.4, 16.8, 3.2, 3, 0, 4 },
-	{ "Planter", 4.5, -12, 1.6, 2.8, 0, 5 },
-	{ "Planter", -4.5, -12, 1.6, 2.8, 0, 5 },
+	{ "Wheelbarrow", 11.5, "back", 2.2, 3, 60, 2 },
+	{ "BarrelRack", 16.5, "back", 3.4, 4.5, 0, 3 },
+	{ "PlasticCrates", 21, "back", 3.2, 3, 0, 4 },
+	{ "Planter", 6.5, -12, 1.6, 2.8, 0, 5 },
+	{ "Planter", -6.5, -12, 1.6, 2.8, 0, 5 },
 	-- the front of the service yard is not left bare (the owner, 2026-10-28): goods waiting to ship
-	-- beside the container's apron from the steel era (a small store hut joins them on slime tech)
-	{ "CrateStack_Wood", -13.3, -8.3, 2.9, 2.6, 0, 4 },
-	{ "SackPallet", -13.3, -5.4, 3, 3, 0, 4 },
-	{ "PlasticCrates", -24.8, -1, 3.2, 3, 0, 4 },
+	-- before the container from the steel era (a small store hut joins them on slime tech)
+	{ "CrateStack_Wood", -24, -9, 2.9, 2.6, 0, 4 },
+	{ "SackPallet", -28.5, -9, 3, 3, 0, 4 },
+	{ "PlasticCrates", -36, 4, 3.2, 3, 0, 4 },
 }
 -- the old kit models that stand in while an owned Meshy piece's meshes have not loaded (the village props review,
 -- 2026-11-18: these generated props swapped for the Meshy pieces of the same job)
@@ -249,38 +260,8 @@ local STAND_IN: { [string]: string } = {
 	PropLampTech = "ModernLampPost",
 	PropLampRoyal = "GoldenLampPost",
 }
--- The village scale (2026-10-30): the yard in front of the house grows from x +-12, z -10 to x +-16.8, z -14,
--- and what stands in the front yard spreads with it (the house, the props against its walls and the service
--- yard stay); every position above is written for the old yard and passes through `spread`.
--- The owner's "spread the inside too" (the same day): the service yard moves 5 studs farther out and 4 deeper
--- to the front (x -32.5..-16, z -14..10, paved on from the front yard), what stands in its front half spread
--- 1.2 deep.
--- Village v2 (2026-11-16): the house is the great granary (`Granary`), wider and deeper with every era. Every
--- position above is still written for a house x -6..6; `grow` is how much farther out the hall's side walls
--- stand, and what leans against them moves out with them. The hay store that stood behind the house stands
--- behind the yard on the hall's left (past the boiler's ground from the slime-tech hall on).
-local YARD_X, YARD_FRONT = 16.8, 14
-local SERVICE_SHIFT, SERVICE_X0, SERVICE_X1 = -5, -32.5, -16
-local function spread(x: number, z: number, grow: number): (number, number)
-	if x < -12.5 and z > -12 then -- (in the old service yard; the shrubs on the yard's front corners stay)
-		return x + SERVICE_SHIFT, if z < 0 then z * 1.2 else z
-	elseif z < -1.5 and math.abs(x) <= 12.5 then
-		return x * 1.4, z * 1.4
-	elseif z < 0 and math.abs(x) <= 12.5 then
-		if math.abs(x) >= 9 then -- (beside the hall's front corner)
-			return x + math.sign(x) * grow, z
-		end
-		-- goods waiting by the dock: clear of the front windows' flower boxes, and out with the dock as the
-		-- door (its leaves stand open on the dock) grows wider
-		return x + math.sign(x) * grow * 0.4, z - 0.4
-	elseif z > 9.5 then
-		-- (past the boiler's ground from slime tech on; a step back from the wing's end wall once it stands)
-		return x + grow + (if grow >= 5.3 then 4 else 0), z + (if grow >= 3 then 1 else 0)
-	elseif math.abs(x) >= 5.5 and math.abs(x) <= 12.5 then
-		return x + math.sign(x) * grow, z
-	end
-	return x, z
-end
+-- the area's own pad (its Floor, raised 0.4); everything round it stands on the yard's paving (`yardAround`)
+local PAD_X, PAD_Z = 16.8, 12
 
 local function kit(name: string): Instance?
 	local direct = ServerStorage:FindFirstChild(name)
@@ -477,8 +458,6 @@ function PantryStages.build(area: Instance, frame: CFrame, level: number): Model
 	m:SetAttribute("Level", level)
 
 	-- the yard: the area's own floor and edging take the yard tier
-	-- the yard grows and never shrinks: a service yard on the right from L21
-	local wing = level >= 21
 	for _, d in area:GetChildren() do
 		-- the old kit shed, barrels and crates: the house and the store props stand in for them
 		if (d.Name == "StorageShed" or d.Name == "WoodBarrel" or d.Name == "CrateStack") and d:IsA("Model") then
@@ -489,37 +468,11 @@ function PantryStages.build(area: Instance, frame: CFrame, level: number): Model
 		elseif d.Name == "FloorEdge" and d:IsA("BasePart") then
 			d.Color = ty.edge
 			PondStages.studLook(d, ty.yardMat)
-			-- (the right edge opens into the service yard once it is there)
-			local open = wing and frame:PointToObjectSpace(d.Position).X < -15
+			-- (only the pad's front edge shows: the house stands over its back and sides at every era, and the
+			-- paving round it has its own kerb)
+			local open = frame:PointToObjectSpace(d.Position).Z > -PAD_Z + 1
 			d.Transparency = if open then 1 else 0
 			d.CanCollide = not open
-		end
-	end
-	if wing then
-		-- the service yard on the right, as deep as the yard, edged the same; any bush or fern of the
-		-- scenery standing where it is paved goes
-		local sw, sx = SERVICE_X1 - SERVICE_X0, (SERVICE_X0 + SERVICE_X1) / 2
-		local sd, sz = 10 + YARD_FRONT, (10 - YARD_FRONT) / 2
-		part(m, "ServiceYard", Vector3.new(sw, 0.4, sd), frame * CFrame.new(sx, 0.2, sz), ty.yard, ty.yardMat)
-		for _, z in { -YARD_FRONT - 0.5, 10.5 } do
-			part(m, "ServiceEdge", Vector3.new(sw, 0.6, 1), frame * CFrame.new(sx, 0.3, z), ty.edge, ty.yardMat)
-		end
-		part(
-			m,
-			"ServiceEdge",
-			Vector3.new(1, 0.6, sd),
-			frame * CFrame.new(SERVICE_X0 - 0.5, 0.3, sz),
-			ty.edge,
-			ty.yardMat
-		)
-		local plot: Instance = area.Parent or area
-		for _, d in plot:GetDescendants() do
-			if d:IsA("Model") and d.Parent and d.Parent.Name == "Nature" then
-				local p = frame:PointToObjectSpace(d:GetPivot().Position)
-				if p.X > SERVICE_X0 - 2 and p.X < -11 and p.Z > -YARD_FRONT - 2 and p.Z < 12 then
-					d.Parent = nil
-				end
-			end
 		end
 	end
 
@@ -530,8 +483,6 @@ function PantryStages.build(area: Instance, frame: CFrame, level: number): Model
 	-- the great granary: the hall, its clock tower, lean-to shed and silos. It is deeper than the pad, and the yard's
 	-- paving runs on round all of it (laid last)
 	Granary.build(m, frame, level)
-	local hallHW = Granary.halfWidth(level)
-	local grow = hallHW - 6
 	-- a model turned on the spot about its own middle
 	local function turn(model: Model?, degrees: number)
 		if model and degrees ~= 0 then
@@ -540,11 +491,9 @@ function PantryStages.build(area: Instance, frame: CFrame, level: number): Model
 			model:PivotTo(centre * CFrame.Angles(0, math.rad(degrees), 0) * centre:ToObjectSpace(model:GetPivot()))
 		end
 	end
-	-- what stands on the yard's paving stands on its top, 0.4 above the lawn
-	local FLOOR = 0.4
+	-- what stands on the pad stands on its top, 0.4 above the lawn; the paving round it is 0.12
 	local function floorAt(x: number, z: number): number
-		local onYard = z <= 10 and z >= -YARD_FRONT and (math.abs(x) <= YARD_X or (wing and x >= SERVICE_X0 and x < 0))
-		return if onYard then FLOOR else 0
+		return if math.abs(x) <= PAD_X and math.abs(z) <= PAD_Z then 0.4 else 0.12
 	end
 	-- a model's middle and size along the area's own axes (GetBoundingBox answers in the model's axes,
 	-- which a turned model no longer shares)
@@ -569,111 +518,172 @@ function PantryStages.build(area: Instance, frame: CFrame, level: number): Model
 	local nowEra = math.clamp(math.ceil(level / 10), 1, 5)
 	for _, s in SURROUND do
 		if nowEra >= s[7] then
-			local sx, sz = spread(s[2], s[3], grow)
+			local sx, sz = s[2], if s[3] == "back" then BACK[nowEra] else s[3]
 			local lift = (s[8] or 0) + floorAt(sx, sz)
 			local model = place(m, frame, s[1], sx, sz, s[4], s[5], lift)
 				or (STAND_IN[s[1]] and place(m, frame, STAND_IN[s[1]], sx, sz, s[4], s[5], lift))
 			turn(model, s[6])
 		end
 	end
-	-- from slime tech a small store hut fills the front of the service yard, built like the house in
-	-- the house's own tiers (the owner, 2026-10-28: the front stood bare): walls on a base, a roof
-	-- overhanging on a trim, a roll-up door in a frame, a lamp over it
+	-- the last era's small store hut at the front of the service yard (the owner, 2026-10-28: the front stood bare),
+	-- its door turned to the yard so the container's room stays clear: from Blender (marble ashlar, gold pilasters,
+	-- a royal tiled hip roof, a roll-up door), the yard's wall lantern beside the door; parts while its meshes wait
 	if nowEra >= 5 then
-		-- (along the service yard's outer edge, its door turned to the yard, so the container's doors
-		-- and the room before them stay clear; the owner, 2026-10-28)
 		local hx, hz, hw, hd, hh = 0, 0, 7, 4, 6.6 -- (a door a player walks through, 5.5 high)
-		local hutX, hutZ = spread(-24.1, -6.4, grow)
+		local hutX, hutZ = HUT.X, HUT.Z
+		local FLOOR = floorAt(hutX, hutZ)
 		local hut = frame * CFrame.new(hutX, 0, hutZ) * CFrame.Angles(0, -math.pi / 2, 0) -- its -z: +x
 		local function h(x: number, y: number, z: number): CFrame
 			return hut * CFrame.new(x, y, z)
 		end
 		local hf = hz - hd / 2 -- its front face
-		part(m, "HutBase", Vector3.new(hw + 0.3, 0.4, hd + 0.3), h(hx, FLOOR + 0.2, hz), tf.base, tf.baseMat)
-		part(m, "HutWalls", Vector3.new(hw, hh, hd), h(hx, FLOOR + hh / 2, hz), tw.walls, tw.wallMat)
-		part(m, "HutFascia", Vector3.new(hw + 0.9, 0.3, hd + 0.9), h(hx, FLOOR + hh + 0.15, hz), to.trim, to.trimMat)
-		part(m, "HutRoof", Vector3.new(hw + 0.8, 0.4, hd + 0.8), h(hx, FLOOR + hh + 0.5, hz), tr.roof, tr.roofMat)
-		part(m, "HutDoorDark", Vector3.new(3.2, 5.5, 0.1), h(hx, FLOOR + 2.75, hf - 0.03), Color3.fromRGB(42, 34, 30))
-		for k = 0, 9 do
+		local worn = YardKit.prop(m, "StoreHutRoyal", {
+			{ "Marble", Color3.fromRGB(255, 236, 222), Enum.Material.Marble },
+			{ "Gold", Color3.fromRGB(232, 168, 44), Enum.Material.Metal },
+			{ "Roof", tr.roof, tr.roofMat },
+			{ "Door", Color3.fromRGB(70, 74, 86), Enum.Material.Metal },
+		}, h(hx, FLOOR, hz), 1)
+		if worn then
+			-- (meshes do not collide: one unseen box stands for the walls)
+			part(worn, "HutCollide", Vector3.new(hw, hh, hd), h(hx, FLOOR + hh / 2, hz), tw.walls).Transparency = 1
+		else
+			local s = Instance.new("Model")
+			s.Name = "StoreHut"
+			s.Parent = m
+			part(s, "HutBase", Vector3.new(hw + 0.3, 0.4, hd + 0.3), h(hx, FLOOR + 0.2, hz), tf.base, tf.baseMat)
+			part(s, "HutWalls", Vector3.new(hw, hh, hd), h(hx, FLOOR + hh / 2, hz), tw.walls, tw.wallMat)
 			part(
-				m,
-				"HutShutter",
-				Vector3.new(3, 0.14, 0.08),
-				h(hx, FLOOR + 0.5 + k * 0.5, hf - 0.1),
+				s,
+				"HutFascia",
+				Vector3.new(hw + 0.9, 0.3, hd + 0.9),
+				h(hx, FLOOR + hh + 0.15, hz),
 				to.trim,
 				to.trimMat
 			)
-		end
-		for _, s in { -1, 1 } do
+			part(s, "HutRoof", Vector3.new(hw + 0.8, 0.4, hd + 0.8), h(hx, FLOOR + hh + 0.5, hz), tr.roof, tr.roofMat)
 			part(
-				m,
-				"HutJamb",
-				Vector3.new(0.35, 5.8, 0.35),
-				h(hx + s * 1.78, FLOOR + 2.9, hf - 0.12),
-				tf.frame,
-				tf.frameMat
+				s,
+				"HutDoorDark",
+				Vector3.new(3.2, 5.5, 0.1),
+				h(hx, FLOOR + 2.75, hf - 0.03),
+				Color3.fromRGB(42, 34, 30)
 			)
+			for k = 0, 9 do
+				part(
+					s,
+					"HutShutter",
+					Vector3.new(3, 0.14, 0.08),
+					h(hx, FLOOR + 0.5 + k * 0.5, hf - 0.1),
+					to.trim,
+					to.trimMat
+				)
+			end
+			for _, sx in { -1, 1 } do
+				part(
+					s,
+					"HutJamb",
+					Vector3.new(0.35, 5.8, 0.35),
+					h(hx + sx * 1.78, FLOOR + 2.9, hf - 0.12),
+					tf.frame,
+					tf.frameMat
+				)
+			end
+			part(s, "HutHeader", Vector3.new(3.9, 0.4, 0.4), h(hx, FLOOR + 5.8, hf - 0.14), tf.frame, tf.frameMat)
+			part(s, "HutLamp", Vector3.new(0.8, 0.3, 0.3), h(hx, FLOOR + 6.25, hf - 0.2), to.glass, Enum.Material.Neon).CastShadow =
+				false
 		end
-		part(m, "HutHeader", Vector3.new(3.9, 0.4, 0.4), h(hx, FLOOR + 5.8, hf - 0.14), tf.frame, tf.frameMat)
-		part(m, "HutLamp", Vector3.new(0.8, 0.3, 0.3), h(hx, FLOOR + 6.25, hf - 0.2), to.glass, Enum.Material.Neon).CastShadow =
-			false
 	end
-	-- the jib hoist of the painted-timber era, built from parts so its crate truly hangs from the hook:
-	-- a post on a base plate, an arm slewed over the cart in the loading corner with a brace, a pulley,
-	-- a rope and a hook; a crate hangs while the hand cart waits below (none over the bigger forklift)
+	-- the jib hoist of the painted-timber and the stone eras (the reference sheets draw it at every era): a timber post
+	-- on a stone foot, an arm slewed over the hand cart in the loading corner, a sack hanging from the hook, from
+	-- Blender (`YardHoist`, drawn 10 high reaching HOIST_REACH, scaled to the era's height). Its post stands that far
+	-- from the era's cart, along HOIST_DIR. While its meshes wait it is built from parts, a crate on the hook
 	local hoist = SPOT[3][props[3]]
 	if props[3] > 0 and hoist[6] == "built" then
-		local hx0, hz0 = spread(hoist[1], hoist[2], grow)
-		local ox, oz = spread(8.3, -6.4, grow)
+		local scale = hoist[4] / 10
+		local cart = SPOT[1][props[3]] -- (the cart of the hoist's own era: the hook hangs over its place)
+		local ox, oz = cart[1], cart[2]
+		local hx0, hz0 = ox + HOIST_DIR.X * HOIST_REACH * scale, oz + HOIST_DIR.Y * HOIST_REACH * scale
+		local FLOOR = floorAt(hx0, hz0)
 		local base = Vector3.new(hx0, FLOOR, hz0)
 		local over = Vector3.new(ox, FLOOR, oz) -- where the cart waits
-		local dir = (over - base).Unit
-		local reach = (over - base).Magnitude
-		local jibTop = FLOOR + hoist[4]
-		local wood, woodMat = tf.frame, tf.frameMat
-		local function beam(name: string, a: Vector3, b: Vector3, w: number)
-			part(m, name, Vector3.new(w, w, (b - a).Magnitude), frame * CFrame.lookAt((a + b) / 2, b), wood, woodMat)
-		end
-		part(m, "HoistFoot", Vector3.new(1.8, 0.4, 1.8), at(base.X, FLOOR + 0.2, base.Z), tf.base, tf.baseMat)
-		part(m, "HoistPost", Vector3.new(0.9, hoist[4], 0.9), at(base.X, FLOOR + hoist[4] / 2, base.Z), wood, woodMat)
-		local armTop = Vector3.new(base.X, jibTop - 0.4, base.Z)
-		beam("HoistArm", armTop - dir * 0.4, armTop + dir * (reach + 1.2), 0.7)
-		beam("HoistBrace", Vector3.new(base.X, jibTop - 3, base.Z), armTop + dir * 2.4, 0.4)
-		local hook = Vector3.new(over.X, jibTop - 0.9, over.Z)
-		local pulley = part(
-			m,
-			"HoistPulley",
-			Vector3.new(0.3, 0.7, 0.7),
-			at(hook.X, hook.Y, hook.Z),
-			iron,
-			Enum.Material.Metal
-		) :: Part
-		pulley.Shape = Enum.PartType.Cylinder
-		local withCrate = props[1] == 2 or props[1] == 3
-		-- (the crate clears the cart's load; the empty hook clears the forklift's roof by a stud)
-		local ropeEnd = if withCrate then FLOOR + 6.8 else jibTop - 1.3
-		part(
-			m,
-			"HoistRope",
-			Vector3.new(0.12, hook.Y - ropeEnd, 0.12),
-			at(hook.X, (hook.Y + ropeEnd) / 2, hook.Z),
-			Color3.fromRGB(226, 196, 140),
-			Enum.Material.Fabric
-		)
-		part(m, "HoistHook", Vector3.new(0.35, 0.5, 0.35), at(hook.X, ropeEnd - 0.2, hook.Z), iron, Enum.Material.Metal)
-		if withCrate then
+		local worn = YardKit.prop(m, "YardHoist", {
+			{ "Timber", tf.frame, tf.frameMat },
+			{ "Iron", iron, Enum.Material.Metal },
+			{ "Stone", tf.base, tf.baseMat },
+			{ "Rope", Color3.fromRGB(226, 196, 140), Enum.Material.Fabric },
+			{ "Sack", Color3.fromRGB(222, 200, 150), Enum.Material.Fabric },
+		}, frame * CFrame.lookAt(base, over), scale)
+		if not worn then
+			local hm = Instance.new("Model")
+			hm.Name = "YardHoist"
+			hm.Parent = m
+			local dir = (over - base).Unit
+			local reach = (over - base).Magnitude
+			local jibTop = FLOOR + hoist[4]
+			local wood, woodMat = tf.frame, tf.frameMat
+			local function beam(name: string, a: Vector3, b: Vector3, w: number)
+				part(
+					hm,
+					name,
+					Vector3.new(w, w, (b - a).Magnitude),
+					frame * CFrame.lookAt((a + b) / 2, b),
+					wood,
+					woodMat
+				)
+			end
+			part(hm, "HoistFoot", Vector3.new(1.8, 0.4, 1.8), at(base.X, FLOOR + 0.2, base.Z), tf.base, tf.baseMat)
+			part(
+				hm,
+				"HoistPost",
+				Vector3.new(0.9, hoist[4], 0.9),
+				at(base.X, FLOOR + hoist[4] / 2, base.Z),
+				wood,
+				woodMat
+			)
+			local armTop = Vector3.new(base.X, jibTop - 0.4, base.Z)
+			beam("HoistArm", armTop - dir * 0.4, armTop + dir * (reach + 1.2), 0.7)
+			beam("HoistBrace", Vector3.new(base.X, jibTop - 3, base.Z), armTop + dir * 2.4, 0.4)
+			local hook = Vector3.new(over.X, jibTop - 0.9, over.Z)
+			local pulley = part(
+				hm,
+				"HoistPulley",
+				Vector3.new(0.3, 0.7, 0.7),
+				at(hook.X, hook.Y, hook.Z),
+				iron,
+				Enum.Material.Metal
+			) :: Part
+			pulley.Shape = Enum.PartType.Cylinder
+			-- (the crate clears the cart's load)
+			local ropeEnd = FLOOR + 6.8 * scale
+			local rope = Color3.fromRGB(226, 196, 140)
+			part(
+				hm,
+				"HoistRope",
+				Vector3.new(0.12, hook.Y - ropeEnd, 0.12),
+				at(hook.X, (hook.Y + ropeEnd) / 2, hook.Z),
+				rope,
+				Enum.Material.Fabric
+			)
+			part(
+				hm,
+				"HoistHook",
+				Vector3.new(0.35, 0.5, 0.35),
+				at(hook.X, ropeEnd - 0.2, hook.Z),
+				iron,
+				Enum.Material.Metal
+			)
 			for _, s in { -1, 1 } do -- the sling down to the crate's corners
 				part(
-					m,
+					hm,
 					"HoistSling",
 					Vector3.new(0.08, 1.1, 0.08),
 					at(hook.X + s * 0.45, ropeEnd - 0.85, hook.Z) * CFrame.Angles(0, 0, s * 0.45),
-					Color3.fromRGB(226, 196, 140),
+					rope,
 					Enum.Material.Fabric
 				)
 			end
 			part(
-				m,
+				hm,
 				"HoistCrate",
 				Vector3.new(1.6, 1.3, 1.6),
 				at(hook.X, ropeEnd - 2.05, hook.Z),
@@ -688,7 +698,7 @@ function PantryStages.build(area: Instance, frame: CFrame, level: number): Model
 		local era = props[j]
 		if era > 0 and SPOT[j][era][6] ~= "built" then
 			local spot = SPOT[j][era]
-			local x, z = spread(spot[1], spot[2], grow)
+			local x, z = spot[1], spot[2]
 			local onPallet = spot[6] == "pallet"
 			local floats = PROPS[j][era] == "HoverCart"
 			local lift = floorAt(x, z) + (if onPallet then PALLET elseif floats then 1.3 else 0)
@@ -721,100 +731,69 @@ function PantryStages.build(area: Instance, frame: CFrame, level: number): Model
 			end
 			local name = PROPS[j][era]
 			if model and name == "GooTank" then
-				-- a chunky pipe from the tank's back round to the house's side wall, behind the vault
-				-- and clear of the working space (ChatGPT's 6th review), on posts, with a valve block
+				-- a chunky pipe from the tank's side straight to the hall's side wall, on posts, with a valve block
+				-- (ChatGPT's 6th review)
 				local p, size = extents(model)
-				local zp, py = 8.4, 1.3
+				local py = 1.3
 				local pipeCol = Color3.fromRGB(70, 150, 140)
-				local back = p.Z + size.Z / 2 - 0.5
-				local run = part(
-					m,
-					"GooPipe",
-					Vector3.new(zp - back, 0.6, 0.6),
-					at(p.X, py, (back + zp) / 2) * CFrame.Angles(0, math.pi / 2, 0),
-					pipeCol,
-					Enum.Material.Metal
-				) :: Part
-				run.Shape = Enum.PartType.Cylinder
-				local len = -hallHW - p.X
+				local x0 = p.X + size.X / 2 - 0.5
+				local len = TANK_WALL_X - x0
+				-- (the pipe is the tank's own: it joins the tank's model)
 				local pipe = part(
-					m,
+					model,
 					"GooPipe",
 					Vector3.new(len, 0.6, 0.6),
-					at(p.X + len / 2, py, zp),
+					at(x0 + len / 2, py, p.Z),
 					pipeCol,
 					Enum.Material.Metal
 				) :: Part
 				pipe.Shape = Enum.PartType.Cylinder
-				part(m, "PipeBend", Vector3.new(0.8, 0.8, 0.8), at(p.X, py, zp), pipeCol, Enum.Material.Metal)
 				for _, t in { 0.3, 0.7 } do
-					part(m, "PipePost", Vector3.new(0.4, py, 0.4), at(p.X + len * t, py / 2, zp), tf.base, tf.baseMat)
+					part(
+						model,
+						"PipePost",
+						Vector3.new(0.4, py, 0.4),
+						at(x0 + len * t, py / 2, p.Z),
+						tf.base,
+						tf.baseMat
+					)
 				end
 				part(
-					m,
+					model,
 					"PipeValve",
 					Vector3.new(0.8, 0.9, 0.9),
-					at(p.X + len * 0.5, py, zp),
+					at(x0 + len * 0.5, py, p.Z),
 					Color3.fromRGB(60, 60, 66),
 					Enum.Material.Metal
 				)
-			elseif model and name == "StoreCrane" then
-				-- four outriggers on pads: a crane at work stands on its legs (ChatGPT's 6th review)
-				local p, size = extents(model)
-				for _, ex in { -0.3, 0.3 } do
-					for _, s in { -1, 1 } do
-						local oz = p.Z + s * (size.Z / 2 + 0.5)
-						part(
-							m,
-							"Outrigger",
-							Vector3.new(0.4, 0.35, 1.4),
-							at(p.X + ex * size.X, FLOOR + 0.9, p.Z + s * (size.Z / 2)),
-							Color3.fromRGB(60, 60, 66),
-							Enum.Material.Metal
-						)
-						part(
-							m,
-							"OutriggerLeg",
-							Vector3.new(0.3, 0.9, 0.3),
-							at(p.X + ex * size.X, FLOOR + 0.5, oz),
-							Color3.fromRGB(60, 60, 66),
-							Enum.Material.Metal
-						)
-						part(
-							m,
-							"OutriggerPad",
-							Vector3.new(1, 0.15, 1),
-							at(p.X + ex * size.X, FLOOR + 0.08, oz),
-							Color3.fromRGB(230, 180, 60)
-						)
-					end
-				end
 			elseif model and name == "GrainSilo" then
 				-- a discharge chute on the side toward the house, a pallet of filled sacks under it
 				local p, size = extents(model)
 				local sx = p.X + size.X / 2
-				part(m, "SiloHopper", Vector3.new(1, 1, 1.2), at(sx - 0.2, FLOOR + 3.2, p.Z), tf.base, tf.baseMat)
+				local ground = floorAt(sx, p.Z)
+				-- (the chute and the sacks under it are the silo's own: they join its model)
+				part(model, "SiloHopper", Vector3.new(1, 1, 1.2), at(sx - 0.2, ground + 3.2, p.Z), tf.base, tf.baseMat)
 				part(
-					m,
+					model,
 					"SiloChute",
 					Vector3.new(1.5, 0.45, 0.8),
-					at(sx + 0.6, FLOOR + 2.6, p.Z) * CFrame.Angles(0, 0, -0.6),
+					at(sx + 0.6, ground + 2.6, p.Z) * CFrame.Angles(0, 0, -0.6),
 					tf.base,
 					tf.baseMat
 				)
-				place(m, frame, "SackPallet", sx + 1.8, p.Z, 2.2, 2.4, FLOOR)
+				place(model, frame, "SackPallet", sx + 1.8, p.Z, 2.2, 2.4, ground)
 			end
 		end
 	end
-	-- the forklift's parking bay, two painted lines either side of it
+	-- the forklift's parking bay, two painted lines along it (it stands across the yard, forks to the dock)
 	if props[1] == 4 then
-		local fx, fz = spread(SPOT[1][4][1], SPOT[1][4][2], grow) -- (round the spread forklift)
+		local fx, fz = SPOT[1][4][1], SPOT[1][4][2]
 		for _, s in { -1, 1 } do
 			part(
 				m,
 				"BayLine",
-				Vector3.new(0.25, 0.04, 5.8),
-				at(fx + s * 2.7, FLOOR + 0.02, fz),
+				Vector3.new(7, 0.04, 0.25),
+				at(fx, floorAt(fx, fz) + 0.02, fz + s * 2.2),
 				Color3.fromRGB(240, 200, 60)
 			)
 		end
