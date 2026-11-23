@@ -362,3 +362,9 @@ The joints, item 22 (2026-11-19): era 5 is masonry, no timber or iron frame. Che
 portico and the arcade close: the columns' capitals carry the entablature, the arcade's arches spring from the
 capitals with a keystone each, the pilasters run up to the entablature. Nothing to change
 (`review/granary-era5-joints-portico.jpg`, `review/granary-era5-joints-arcade.jpg`).
+
+## Steel and pipes (2026-11-23)
+
+Era 4 ranks (section): eave and head beams MAIN 0.65, conservatory eave beam and end ribs thickest (0.8 face, end ribs 0.5 wide), RAIL 0.52, posts 0.4 set back, middle ribs 0.35, purlins 0.22 x 0.26 stopping between the ribs, braces 0.21. Rivets on the running member's middle line: one per conservatory rib on the eave beam, four per rib, the fan hub on the spokes; audit ok on every face (31 heads on the hall front, 27 on each gable band).
+
+Copper pipes (`GranaryPipes4`), port to port: silo 1 (R 0.36) leaves a ring-body port facing the hall at z 15.7, rises to the main at y 19.0, runs straight with square gold-ball elbows to x -7.5, then drops to a boot collar on the flat roof. Silos 2 and 3 (branch 0.28) each leave a ring-body port, rise and tee into the main with a gold band. Every port is a gold flange sunk into the silo body, never the pointed tip; clamps on the runs. Rebuilt and need upload: `GranaryBody4_*`, `GranaryPipes4_Copper`, `_Gold` (`mesh = 0` until then).

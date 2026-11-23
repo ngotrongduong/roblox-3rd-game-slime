@@ -2673,6 +2673,7 @@ def granary4():
 	# its vault's ribs (the game's glass between), purlins, a ridge, a fan of bars at each end, rivets
 	wf, wb, wo = Face(0, 0, -wz0), Face(math.pi, 0, -wz1), Face(-math.pi / 2, x1, -wzc)
 	runs = ((wf, hw + 0.2, x1), (wb, -x1, -hw - 0.2), (wo, -w_len / 2, w_len / 2))
+	rib_z = [wz0 - 0.25] + [wz0 + w_len * k / 6 for k in range(1, 6)] + [wz1 + 0.25]
 	for face, u0, u1 in runs:
 		t = mk()
 		foot_courses(t, u0 - (0.3 if face is wb else 0), u1 + (0.3 if face is not wb else 0))
@@ -2689,7 +2690,14 @@ def granary4():
 			lbox(t["Stone"], u - 0.32, u + 0.32, BASE, BASE + 1.45, -0.05, 0.44, 0.04)
 			post(t, u, BASE + 1.45, w_h, 0.36)
 		rail(t, u0, u1, BASE + 1.45, BASE + 1.75, 0.3)
-		rail(t, u0, u1, w_h - 0.35, w_h, 0.32)
+		# (the outer side's eave beam is the vault's main timber, by the ranks of item 25 and the owner's note of 2026-11-23:
+		# deep and proud enough for every rib's foot to land on its top, a rivet on its face under each rib's middle)
+		if face is wo:
+			rail(t, u0, u1, w_h - 0.5, w_h, 0.8)
+			for z in rib_z:
+				rivet(t, z - wzc, w_h - 0.25, 0.8)
+		else:
+			rail(t, u0, u1, w_h - 0.35, w_h, 0.32)
 		for ua, ub in zip(us, us[1:]):
 			c, h = (ua + ub) / 2, (ub - ua) / 2 - 0.18
 			sp = w_h - 0.5 - h
@@ -2703,31 +2711,39 @@ def granary4():
 	def ell(tt, g):
 		return (xm + (a_ + 0.3 + g) * math.cos(tt), w_h + (w_rise + g) * math.sin(tt))
 
-	rib_z = [wz0 - 0.25] + [wz0 + w_len * k / 6 for k in range(1, 6)] + [wz1 + 0.25]
+	# (ranks, item 25 and the owner's note of 2026-11-23: the two END ribs are the vault's main timbers, 0.5 wide and 0.65
+	# deep; the ribs between them the middle rank, 0.34 wide and 0.5 deep, their inner face flush with the glass's; the
+	# purlins run on the ribs' backs, 0.22 wide, 0.26 deep and proud of them by 0.11. Every rib stands on the outer eave
+	# beam, whose top spans its foot (x 21.67 to 22.3). Each rivet sits where the purlin crosses a rib, on the purlin's
+	# face (the middle ribs) or on the end rib's face over the purlin's end; the ridge, the crown purlin, wears its own)
+	end_ribs = (rib_z[0], rib_z[-1])
 	for z in rib_z:
+		rw, g1 = (0.25, 0.5) if z in end_ribs else (0.17, 0.35)
 		secs = []
 		for k in range(25):
 			tt = math.pi * k / 24
-			(xa, ya), (xb, yb) = ell(tt, 0.02), ell(tt, 0.5)
-			secs.append([(xa, -(z - 0.17), ya), (xb, -(z - 0.17), yb), (xb, -(z + 0.17), yb), (xa, -(z + 0.17), ya)])
+			(xa, ya), (xb, yb) = ell(tt, -0.15), ell(tt, g1)
+			secs.append([(xa, -(z - rw), ya), (xb, -(z - rw), yb), (xb, -(z + rw), yb), (xa, -(z + rw), ya)])
 		G.sweep(beam, secs)
-		for k in range(1, 6):
-			x, y = ell(math.pi * k / 6, 0.5)
+		for k in (1, 2, 4, 5):
+			x, y = ell(math.pi * k / 6, 0.5 if z in end_ribs else 0.46)
 			c, s = math.cos(math.pi * k / 6), math.sin(math.pi * k / 6)
 			G.stud(band, (x, -z, y), (c, 0, s), 0.15)
-	for k in range(1, 6):
+	for k in (1, 2, 4, 5):
 		tt = math.pi * k / 6
-		(xa, ya), (xb, yb) = ell(tt, 0.1), ell(tt, 0.36)
+		(xa, ya), (xb, yb) = ell(tt, 0.2), ell(tt, 0.46)
 		mbar(beam, ((xa + xb) / 2, (ya + yb) / 2, wz0 - 0.4), ((xa + xb) / 2, (ya + yb) / 2, wz1 + 0.4), 0.22, 0.26)
-	xr, yr = ell(math.pi / 2, 0.5)
-	mbox(beam, xr - 0.25, xr + 0.25, yr - 0.05, yr + 0.3, wz0 - 0.5, wz1 + 0.5, 0.05)
-	for z in (wz0 - 0.12, wz1 + 0.12):
-		mbox(beam, hw, x1 + 0.4, w_h - 0.2, w_h + 0.2, z - 0.15, z + 0.15, 0.04)
+	xr, yr = ell(math.pi / 2, 0.35)
+	mbox(beam, xr - 0.25, xr + 0.25, yr - 0.1, yr + 0.28, wz0 - 0.5, wz1 + 0.5, 0.05)
+	for z in rib_z[1:-1]:
+		G.stud(band, (xr, -z, yr + 0.28), (0, 0, 1), 0.15)
+	for z in end_ribs:
+		mbox(beam, hw - 0.3, x1 + 0.8, w_h - 0.2, w_h + 0.2, z - 0.25, z + 0.25, 0.04)
 		hub = (xm, w_h + 0.1, z)
 		for k in range(1, 6):
 			x, y = ell(math.pi * k / 6, 0.05)
 			mbar(beam, hub, (x, y, z), 0.2, 0.2)
-		G.stud(band, (xm, -(z - 0.2 if z < wzc else z + 0.2), w_h + 0.1), (0, 1 if z < wzc else -1, 0), 0.15)
+		G.stud(band, (xm, -(z - 0.1 if z < wzc else z + 0.1), w_h + 0.1), (0, 1 if z < wzc else -1, 0), 0.15)  # (on the spokes' face)
 
 	# THE PORCH along the right wall: slates under the brick storey's top, a plate, rafters, a beam on five iron posts
 	# with knee braces both ways and a brace to the wall, on stone pads; at the front post a jib with its hook
@@ -2868,29 +2884,46 @@ def granary_pipes4():
 	# nên kết nối thế nào cho đẹp và hợp lý chứ không phải cứ có ống đồng là được". Before, a pipe ran slantwise from
 	# the first silo to the roof, each silo's arched over onto the next, two arched out of the roof and back into it by
 	# the tower and one from the eave onto the porch's roof: they joined nothing)
+	# THE PLUMBER'S RUN (the owner, 2026-11-23: "các ống đồng phải kết nối trực tiếp vào đỉnh hoặc thân của silo thay vì
+	# chỉ chạm vào đỉnh nhọn của silo"; landmark-build item 24): the finials are no ports. Each silo's port is a gold
+	# flange on the BODY of its top ring (a plain cylinder 3.16 round, 15.4 to 16.0 up) on the side that faces the hall;
+	# a pipe leaves it level 0.7 toward the hall, an elbow, and rises plumb 3.3 to ONE main along the row (r 0.36; the
+	# second and third silos' branches 0.28 tee into it under a band), square elbows covered by balls. The main runs level
+	# at 19.0 to x -7.5, past the third silo's dome, turns square to the hall and drops plumb through a boot (a gold
+	# collar sunk across the slope) into the right slope 1.0 inside the back gable. Each pipe has its job: the silos'
+	# goo to the hall's loft. Ends: port flange (silo ring body) to boot collar (slate roof), nothing on a finial.
 	cu, gold = M(), M()
 	ridge, pitch = 13.6 + 7.4, 7.4 / 12.0
 	silo_x, silo_z = (-23.2, -16.6, -10.0), 26.8  # the module's SILOS_4
-	foot, main = 20.25, 21.8  # a riser's foot on its finial (the dome's finial ends 20.29 up); the main pipe's line
-	xe, ze = -6.0, 21.0  # where the main pipe turns to the hall (past the first dome) and where it drops
+	ring_r, port = 3.16, 15.7  # the silo's top ring and the height of its port
+	zr, main = 23.1, 19.0  # the risers' and the main's line: clear of the dome (face 23.64) and of the gable's barge boards (23.03)
+	xe, ze = -7.5, 21.0  # where the main turns to the hall and where it drops
+	R, rb = 0.36, 0.28  # the main's radius and a branch's
 
 	def B(x, y, z):
 		return (x, -z, y)
 
+	def ball(p, rad):
+		G.ball(gold, B(*p), rad)
+
 	roof = ridge - pitch * abs(xe) + 0.05
-	pipe3(cu, [B(silo_x[0], foot - 0.3, silo_z), B(silo_x[0], main, silo_z), B(xe, main, silo_z), B(xe, main, ze),
-		B(xe, roof - 0.3, ze)], 0.32, 0.85)
+	z_in = silo_z - ring_r + 0.3  # (the pipe starts inside the ring's body)
+	pipe3(cu, [B(silo_x[0], port, z_in), B(silo_x[0], port, zr), B(silo_x[0], main, zr), B(xe, main, zr), B(xe, main, ze),
+		B(xe, roof - 0.35, ze)], R, 0.0)
+	for p in ((silo_x[0], port, zr), (silo_x[0], main, zr), (xe, main, zr), (xe, main, ze)):
+		ball(p, R * 1.3)
 	for x in silo_x[1:]:
-		pipe3(cu, [B(x, foot - 0.3, silo_z), B(x, main, silo_z)], 0.32, 0.0)
-		collar(gold, B(x, main, silo_z), B(x + 1, main, silo_z), 0.42, 0.9)
-		collar(gold, B(x, main - 0.6, silo_z), B(x, main, silo_z), 0.4, 0.2)
-	for x in silo_x:
-		collar(gold, B(x, foot, silo_z), B(x, main, silo_z), 0.46, 0.3)
+		pipe3(cu, [B(x, port, z_in), B(x, port, zr), B(x, main, zr)], rb, 0.0)
+		ball((x, port, zr), rb * 1.3)
+		collar(gold, B(x, main, zr), B(x + 1, main, zr), R * 1.5, 0.3)  # (the band on the tee)
+	for x, rr in zip(silo_x, (R, rb, rb)):
+		collar(gold, B(x, port, silo_z - ring_r), B(x, port, zr), rr * 1.8, 0.3)  # (the port's flange on the ring's body)
+		collar(gold, B(x, port + 1.7, zr), B(x, main, zr), rr * 1.45, 0.25)  # (a clamp on the riser)
 	for x in ((silo_x[0] + silo_x[1]) / 2, (silo_x[1] + silo_x[2]) / 2, (silo_x[2] + xe) / 2):
-		collar(gold, B(x, main, silo_z), B(x + 1, main, silo_z), 0.4, 0.2)
-	collar(gold, B(xe, main, (silo_z + ze) / 2), B(xe, main, ze), 0.4, 0.2)
-	collar(gold, B(xe, (main + roof) / 2, ze), B(xe, roof, ze), 0.4, 0.2)
-	collar(gold, B(xe, roof + 0.12, ze), B(xe, main, ze), 0.55, 0.3)
+		collar(gold, B(x, main, zr), B(x + 1, main, zr), R * 1.4, 0.25)
+	collar(gold, B(xe, main, (zr + ze) / 2), B(xe, main, ze), R * 1.4, 0.25)
+	collar(gold, B(xe, (main + roof) / 2 + 0.6, ze), B(xe, roof, ze), R * 1.4, 0.25)
+	collar(gold, B(xe, roof, ze), B(xe, main, ze), 0.62, 0.9)  # (the boot, sunk across the slope)
 	G.COL.setdefault("Copper", (0.77, 0.44, 0.26))
 	G.COL.setdefault("Gold", PAINT[4]["Gold"])
 	return [("GranaryPipes4_Copper", cu, (0, 0, 0), "Copper", 35), ("GranaryPipes4_Gold", gold, (0, 0, 0), "Gold", 35)]
@@ -5204,15 +5237,29 @@ def kitchen4():
 		sec = [ell(hw, spring, rise, lo, -0.12), ell(hw, spring, rise, lo, 0.0), ell(hw, spring, rise, hi, 0.0),
 			ell(hw, spring, rise, hi, -0.12)]
 		G.sweep(body["Wall"], [[(x, -z, y) for x, y in sec] for z in (zg, z1 - T)])
-	for z in (zg + 0.2, 4.1, 13.0, 21.9, z1 - T - 0.2):
+	# (ranks, item 25 and the owner's note of 2026-11-23: the two END ribs are the vault's main timbers, 0.6 wide and 0.9
+	# deep, their feet on the head beams like the middle ribs' (0.4 wide, 0.65 deep); the purlins, 0.24 round, run on the
+	# ribs' backs; one rivet where each of the 2nd, 4th and 6th crosses a rib, on the purlin over a middle rib, on the end
+	# rib's face over the purlin's end)
+	ribs = (zg + 0.2, 4.1, 13.0, 21.9, z1 - T - 0.2)
+	for z in ribs:
+		end = z in (ribs[0], ribs[-1])
+		rw, g1 = (0.3, 0.8) if end else (0.2, 0.55)
 		secs = []
 		for k in range(n + 1):
-			(x0, y0), (x1, y1) = (ell(hw, spring, rise, math.pi * k / n, g) for g in (-0.1, 0.55))
-			secs.append([(x0, -(z - 0.2), y0), (x1, -(z - 0.2), y1), (x1, -(z + 0.2), y1), (x0, -(z + 0.2), y0)])
+			(x0, y0), (x1, y1) = (ell(hw, spring, rise, math.pi * k / n, g) for g in (-0.1, g1))
+			secs.append([(x0, -(z - rw), y0), (x1, -(z - rw), y1), (x1, -(z + rw), y1), (x0, -(z + rw), y0)])
 		G.sweep(body["Beam"], secs)
 	for k in range(1, 8):
 		x, y = ell(hw, spring, rise, math.pi * k / 8, 0.45)
 		roll(body["Beam"], (x, -zg, y), (x, -(z1 - T), y), 0.12, 6)
+		if k in (2, 4, 6):
+			a = math.pi * k / 8
+			nx, ny = rise * math.cos(a), hw * math.sin(a)
+			nl = math.hypot(nx, ny)
+			for z in ribs:
+				hx, hy = ell(hw, spring, rise, a, 0.8 if z in (ribs[0], ribs[-1]) else 0.57)
+				G.stud(body["Iron"], (hx, -z, hy), (nx / nl, 0, ny / nl), 0.21)
 	t = mk()
 	vault_end(t)
 	Face(math.pi, 0, -(z1 - T)).put(body, t)
@@ -6125,7 +6172,6 @@ def garden4(body, mk, hw, Z0, Z1):
 	D_HALF, D_SPRING, D_RISE, D_RING = 1.7, 3.0, 1.2, 0.35  # the back door
 	C_HALF, C_SPRING, C_RISE = 3.0, Y(10.2), 1.2  # the clerestory
 	cz0, cz1 = Z0 + 2.6, Z1 - 2.6
-	PIPE_Z = Z1 - 4.2
 
 	def rivet(t, u, v, n=None):
 		G.stud(t["Iron"], (u, FM - 0.02 if n is None else n, v), (0, 1, 0), RR)
@@ -6218,7 +6264,7 @@ def garden4(body, mk, hw, Z0, Z1):
 				lbox(t["Beam"], min(s * A_HALF, s * 3.8), max(s * A_HALF, s * 3.8), Y(PL), Y(A_SPRING), -0.35, P1, 0.08)
 		pts = [ell(hw, spring, RISE, math.pi * k / 24) for k in range(25)]
 		G.prism(t["Wall"], pts, -0.3, -0.1)
-		ring_band(t["Beam"], hw, spring, RISE, 0.0, 0.3, -0.3, FR)
+		ring_band(t["Beam"], hw, spring, RISE, 0.0, 0.5, -0.3, FM - 0.1)  # (the vault's end rib: main rank, its foot on the head beam; the raised ring over it stands 0.1 prouder)
 		ring_band(t["Beam"], G_HALF, spring, G_RISE, 0.0, G_RING, -0.3, FM)
 		for u in (-2.2, 0.0, 2.2):
 			lbox(t["Beam"], u - 0.08, u + 0.08, spring, spring + G_RISE * math.sqrt(1 - (u / G_HALF) ** 2), -0.2, FR)
@@ -6263,14 +6309,18 @@ def garden4(body, mk, hw, Z0, Z1):
 
 	# THE VAULT: a glass barrel from the front's end glass to the back's, seven ribs between, nine purlins over them
 	# (a rivet where the crown's purlin crosses each rib)
+	# (ranks, item 25 and the owner's note of 2026-11-23: the vault's ribs are the middle rank, 0.46 wide and 0.6 deep
+	# (g -0.1 to 0.5), their feet on the head beams (x 8.9 to 9.5 on a beam 8.9 to 9.73); the purlins thin bars on the
+	# ribs' backs, 0.14 round, so a rib reads three times a purlin; the end ribs, the rings, are the main rank in the end
+	# faces. A rivet on the crown purlin over each rib, the running timber's middle)
 	shell(body["Wall"], hw, spring, RISE, Z0 + 0.1, Z1 - 0.1, 0.12, 24)
 	for k in range(-3, 4):
-		arch_rib(body["Beam"], hw, spring, RISE, ZC + k * 1.25, 0.34, -0.1, 0.4, 24)
+		arch_rib(body["Beam"], hw, spring, RISE, ZC + k * 1.25, 0.46, -0.1, 0.5, 24)
 	for k in range(1, 10):
-		x, y = ell(hw, spring, RISE, math.pi * k / 10, 0.45)
-		roll(body["Beam"], (x, -(Z0 + 0.1), y), (x, -(Z1 - 0.1), y), 0.1, 6)
+		x, y = ell(hw, spring, RISE, math.pi * k / 10, 0.5)
+		roll(body["Beam"], (x, -(Z0 + 0.1), y), (x, -(Z1 - 0.1), y), 0.07, 6)
 	for k in range(-3, 4):
-		G.stud(body["Iron"], (0, -(ZC + k * 1.25), spring + RISE + 0.55), (0, 0, 1), RR)
+		G.stud(body["Iron"], (0, -(ZC + k * 1.25), spring + RISE + 0.57), (0, 0, 1), RR)
 
 	# THE CLERESTORY on the crown: lit glass between steel mullions along both sides, an arched glass end with its ring, the
 	# glass barrel over it in two ribs and a ridge of gold, the gold finial
@@ -6301,15 +6351,29 @@ def garden4(body, mk, hw, Z0, Z1):
 		(0.55, 12.0), (0.3, 12.35), (0.3, 12.8), (0.5, 13.05), (0.6, 13.4), (0.5, 13.75), (0.22, 14.0), (0.0, 14.05))],
 		10, 0, -ZC)
 
-	# THE COPPER PIPES: out of the clerestory's roof level over to x 5.2, an elbow, and plumb down into the vault, a
-	# flange at each end (a pipe joins two things)
+	# THE COPPER PIPES (the owner, 2026-11-23: a pipe ends INTO a body through a collar, runs straight with square
+	# elbows, on a saddle where it meets a roof; landmark-build item 24). They were two arcs ending in the curve of the
+	# clerestory's glass roof and on the vault's glass. Now, each side (the sheet's pair, mirrored): a steel VENT BOX on
+	# the clerestory's side wall over the rail gap, 1.4 wide, standing 0.73 out; the pipe (r 0.28) leaves the box's face
+	# through a gold collar and runs level at 10.55 over the vault to x 6.4, an elbow (a gold ball), then plumb down
+	# 1.3 onto a steel SADDLE on the middle rib's back, through a gold boot collar sunk into the saddle. Two rivets on the
+	# box's face, at the pipe's height, 0.5 each side of its middle; a clamp mid-run. The saddle spans the rib (0.46
+	# wide) and a little glass either side; the rib and purlins under it are the vault's.
+	PR, PY, PX = 0.28, Y(10.55), 6.4
+	ang = math.acos(PX / (hw + 0.5))
+	ys = spring + (RISE + 0.5) * math.sin(ang)  # (the rib's back under the pipe's foot)
 	for s in (-1, 1):
-		a, b, c = (s * 2.0, -PIPE_Z, Y(11.0)), (s * 5.2, -PIPE_Z, Y(11.0)), (s * 5.2, -PIPE_Z, Y(8.9))
-		roll(body["Copper"], a, b, 0.42, 10)
-		roll(body["Copper"], b, c, 0.42, 10)
-		G.ball(body["Copper"], b, 0.6)
-		roll(body["Copper"], (s * 2.3, -PIPE_Z, Y(11.0)), (s * 2.45, -PIPE_Z, Y(11.0)), 0.68, 10)
-		roll(body["Copper"], (s * 5.2, -PIPE_Z, Y(9.42)), (s * 5.2, -PIPE_Z, Y(9.24)), 0.7, 10)
+		xa, xb = sorted((s * (C_HALF - 0.35), s * (C_HALF + FM)))
+		mbox(body["Beam"], xa, xb, Y(9.4), Y(11.1), ZC - 0.8, ZC + 0.8, 0.05)
+		for dz in (-0.6, 0.6):
+			G.stud(body["Iron"], (s * (C_HALF + FM - 0.01), -(ZC + dz), PY), (s, 0, 0), RR)
+		roll(body["Copper"], (s * (C_HALF + 0.3), -ZC, PY), (s * PX, -ZC, PY), PR, 10)
+		roll(body["Copper"], (s * PX, -ZC, PY), (s * PX, -ZC, ys + 0.1), PR, 10)
+		G.ball(body["Gold"], (s * PX, -ZC, PY), PR * 1.35)
+		roll(body["Gold"], (s * (C_HALF + FM - 0.15), -ZC, PY), (s * (C_HALF + FM + 0.15), -ZC, PY), PR * 1.6, 10)
+		roll(body["Gold"], (s * (C_HALF + FM + 1.3), -ZC, PY), (s * (C_HALF + FM + 1.55), -ZC, PY), PR * 1.45, 10)
+		mbox(body["Beam"], s * PX - 0.5, s * PX + 0.5, ys - 0.25, ys + 0.1, ZC - 0.5, ZC + 0.5, 0.04)
+		roll(body["Gold"], (s * PX, -ZC, ys), (s * PX, -ZC, ys + 0.4), PR * 1.7, 10)
 
 
 def garden_set(era):

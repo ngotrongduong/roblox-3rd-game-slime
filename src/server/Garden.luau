@@ -1549,12 +1549,26 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 			-- the hall, down plumb and into its plinth's face (a pipe joins two things: the owner, 2026-11-19)
 			local pz = TZ + 1.2
 			local wallX = hw + 0.3 -- (the plinth blocks' face)
+			-- (the owner, 2026-11-23: a pipe ends INTO a body behind a collar, never on its face: the last run now goes
+			-- 0.5 into the plinth block at 0.55 up, inside its height (0.2 to 1.2) and under the sill rail, behind a gold
+			-- collar on the block's face, and a clamp rides the plumb drop)
+			local py = FLOOR + 0.55
 			pipe({
 				Vector3.new(TX - 2.6, FLOOR + 4.2, pz),
 				Vector3.new(wallX + 0.6, FLOOR + 4.2, pz),
-				Vector3.new(wallX + 0.6, FLOOR + 0.8, pz),
-				Vector3.new(wallX, FLOOR + 0.8, pz),
+				Vector3.new(wallX + 0.6, py, pz),
+				Vector3.new(wallX - 0.5, py, pz),
 			}, 0.3, L.accent)
+			b.cyl(
+				"PipeCollar",
+				0.55,
+				0.3,
+				b.at(wallX, py, pz) * CFrame.Angles(0, 0, math.pi / 2),
+				L.gold,
+				bigGold,
+				false
+			)
+			b.cyl("PipeClamp", 0.45, 0.25, b.at(wallX + 0.6, FLOOR + 2.4, pz), L.gold, bigGold, false)
 			painted("PipeValve_Copper", b.face(TX - 2.6, FLOOR + 4.2, pz, RIGHT), 0.55)
 		end
 		-- (the back door's half width 2.05 stays clear of the shelves)
@@ -1983,6 +1997,8 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		end
 		-- (up from the brick foot to the deck under the wheel's head)
 		pipe({ Vector3.new(TX + 1.1, FLOOR + 5.84, TZ + 1.1), Vector3.new(TX + 1.1, 16.27, TZ + 1.1) }, 0.25, L.accent)
+		-- (a gold collar where it leaves the brick foot's flat top, the owner's note of 2026-11-23)
+		b.cyl("PipeCollar", 0.45, 0.25, b.at(TX + 1.1, FLOOR + 5.95, TZ + 1.1), L.gold, bigGold, false)
 		if f >= 20 then
 			local tank = painted("GooTank_Glass", b.at(TX, FLOOR + 5.85, TZ), 1.1)
 			if tank then

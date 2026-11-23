@@ -184,3 +184,9 @@ plinth blocks are taller and chunkier; the building is 10 deep (sheet about 16);
 bench). Not seen: Studio or a phone (the four elevations and the iso only: `GardenBody4_*.png`). Slots to upload:
 `GardenBody4_Stone`, `_Wall`, `_Beam`, `_Gold`, `_Board`, `_Iron`, `_Copper` (`mesh = 0` until then, the old five are
 gone from `village_ids.json`).
+
+## Steel and pipes (2026-11-23)
+
+Ranks: end rib, eave and rail thickest (FM 0.726), vault ribs 0.46 wide, posts 0.45 set back, purlins and glazing bars 0.14 wide / 0.1 deep, braces 0.23. Ribs land on the eave beam; purlins stop between ribs. Rivets (r 0.13) on the middle line: 4 on each long face at the post rails, 6 on each side's lower band, 2 on each side's upper band, 7 along the ridge; audit ok.
+
+Pipes: the two roof pipes now start in a vent box on the clerestory wall (collar at its face), run straight 6.4 out with a ball elbow, drop to a saddle on a vault rib with a boot collar (before: ends on curved glass). The water tower pipe now ends in a collar sunk into the plinth wall at FLOOR+0.55 (before: touching the face); its riser has a collar at the base. Rebuilt and need upload: `GardenBody4_*` (7 slots, `mesh = 0` until then).

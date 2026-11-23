@@ -1462,16 +1462,34 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		local bx, bz = kettles[2][1], kettles[2][2]
 		local y = 11.5 -- (the sheet's run 10.6 to 13.2 high, measured on its grid; under the turret's corbel)
 		local face = CX + (if era == 5 then 2.35 else 2.1) -- (the chimney's middle shaft: round in the capital)
-		pipe({
-			Vector3.new(ax, 6.9, az),
-			Vector3.new(ax, y, az),
-			Vector3.new(bx, y, az),
-			Vector3.new(bx, y, CZ),
-			Vector3.new(face, y, CZ),
-		}, 0.3, L.accent)
+		local rb = 0.3 -- (a branch is thinner than the main)
+		if hall then
+			-- (the glasshouse's tower is a block to x 20.4 (landmark_bodies.py kitchen4): the main ends INTO its foot's
+			-- face, 0.2 deep, behind a gold collar; the second kettle's branch (0.24) tees into it; a rack post on the
+			-- elbow carries the long run. The owner, 2026-11-23: a pipe ends in a body, with a collar.)
+			rb = 0.24
+			pipe({
+				Vector3.new(ax, 6.9, az),
+				Vector3.new(ax, y, az),
+				Vector3.new(bx, y, az),
+				Vector3.new(bx, y, CZ),
+				Vector3.new(20.6, y, CZ),
+			}, 0.3, L.accent)
+			b.cyl("PipeCollar", 0.6, 0.3, b.at(20.4, y, CZ) * CFrame.Angles(0, 0, -math.pi / 2), L.gold, bigGold, false)
+			b.trim("PipeRack", 0.3, y - 0.45, 0.3, b.at(bx, (y - 0.45) / 2, CZ), L.beam)
+			b.trim("PipeSaddle", 0.7, 0.18, 0.7, b.at(bx, y - 0.4, CZ), L.gold, bigGold)
+		else
+			pipe({
+				Vector3.new(ax, 6.9, az),
+				Vector3.new(ax, y, az),
+				Vector3.new(bx, y, az),
+				Vector3.new(bx, y, CZ),
+				Vector3.new(face, y, CZ),
+			}, 0.3, L.accent)
+		end
 		-- (the second's riser tees into the main over it)
-		b.rod("Pipe", 0.3, Vector3.new(bx, 6.9, bz), Vector3.new(bx, y, bz), L.accent)
-		b.ball("PipeJoint", 0.45, b.at(bx, y, bz), L.gold, bigGold)
+		b.rod("Pipe", rb, Vector3.new(bx, 6.9, bz), Vector3.new(bx, y, bz), L.accent)
+		b.ball("PipeJoint", rb * 1.5, b.at(bx, y, bz), L.gold, bigGold)
 	end
 
 	-- THE TERRACE ----------------------------------------------------------------------------------------------
@@ -1771,22 +1789,44 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			-- (the glasshouse's rises through the glass at 9.5 and runs over it into the tower's face)
 			local xr = if hall then 9.5 elseif vault then 9 else 12.5
 			local yr = if hall then 19.4 elseif vault then 18.4 else wallH + 1.6 -- (the vault's between the chimney's two lower bands)
-			pipe({
-				Vector3.new(-5.2, y + 3.5, z),
-				Vector3.new(xr, y + 3.5, z),
-				Vector3.new(xr, y + 3.5, CZ),
-				Vector3.new(xr, yr, CZ),
-				Vector3.new(CX - (if vault then 1.75 else 2.35), yr, CZ),
-			}, 0.45, L.accent)
-			b.cyl(
-				"FlueBoot",
-				0.75,
-				0.5,
-				b.at(xr, if hall then 18.6 elseif vault then 17.25 else wallH + 0.35, CZ),
-				L.gold,
-				bigGold,
-				false
-			)
+			if hall then
+				-- (the glasshouse's flue stays inside, plumb and level, and goes through the brick wall into the tower's
+				-- foot behind a gold collar: it used to rise through the glass and end on it as a stub, the owner's note of
+				-- 2026-11-23: a pipe ends in a body, never on a pane. Hood stems to the wall: the duct at the stems' tops,
+				-- level along the hoods, level across the hall at x 9.5 to the tower's z, level into the wall.)
+				pipe({
+					Vector3.new(-5.2, y + 3.5, z),
+					Vector3.new(xr, y + 3.5, z),
+					Vector3.new(xr, y + 3.5, CZ),
+					Vector3.new(HW - 0.3, y + 3.5, CZ),
+				}, 0.45, L.accent)
+				b.cyl(
+					"FlueCollar",
+					0.85,
+					0.3,
+					b.at(HW - T - 0.1, y + 3.5, CZ) * CFrame.Angles(0, 0, -math.pi / 2),
+					L.gold,
+					bigGold,
+					false
+				)
+			else
+				pipe({
+					Vector3.new(-5.2, y + 3.5, z),
+					Vector3.new(xr, y + 3.5, z),
+					Vector3.new(xr, y + 3.5, CZ),
+					Vector3.new(xr, yr, CZ),
+					Vector3.new(CX - (if vault then 1.75 else 2.35), yr, CZ),
+				}, 0.45, L.accent)
+				b.cyl(
+					"FlueBoot",
+					0.75,
+					0.5,
+					b.at(xr, if vault then 17.25 else wallH + 0.35, CZ),
+					L.gold,
+					bigGold,
+					false
+				)
+			end
 		else
 			b.rod("HoodDuct", 0.45, Vector3.new(-5.2, y + 3.5, z), Vector3.new(HW - 0.3, y + 3.5, z), L.accent)
 		end

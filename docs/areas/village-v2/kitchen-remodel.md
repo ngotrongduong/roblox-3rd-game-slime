@@ -275,3 +275,9 @@ higher than the old ones, over the flower box), the capital's four side bays (0.
 apart), the wing's front and the dormers (one face). The body's arched windows are gone; `window_cut` opens its walls
 behind ours. 11 open, 0 dark at era 4; 17 open, 2 dark (the capital's dormers) at era 5, the same in Play as in
 `openings.json`. Seen in Play at 40 and 50 (`review/kitchen-era4-windows-*.jpg`, `review/kitchen-era5-windows-*.jpg`).
+
+## Steel and pipes (2026-11-23)
+
+Ranks: head and eave beams and end ribs thickest (FM 0.726, head 1.2 tall; end ribs 0.3), rail FR 0.58, posts P1 0.45 set back, middle vault ribs 0.2, purlins thinner than the ribs, braces FB 0.23 deepest-set. Ribs land on the eave beam, purlins stop between ribs. Rivets (r 0.21-0.235) on the middle line: 3 purlin rivets (k 2, 4, 6) on every rib; 19 on the front face, 17 and 10 on each side's upper and lower bands; audit ok.
+
+Pipes: the chimney flue runs inside the hall at y+3.5 from the stove to the tower, ending in a flange collar sunk into the tower wall (before: a stub on the glass vault). The kettle main ends in a collar on the tower face at x 20.6 on a rack and saddle; the branch (0.24) tees into it. Rebuilt and need upload: `KitchenBody4_*` (13 slots, `mesh = 0` until then).
