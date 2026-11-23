@@ -825,6 +825,17 @@ it is flat on top, so under a lean roof it stays under the roof's LOW end (the B
   every kit model on the viewer stand first, and look at it beside the house of EVERY era: a piece that fits two
   eras and clashes with the others stands only where it fits (the timber shed: eras 2-3), and what is missing is
   written as a proposal with its place and size in the ladder file and told to the owner in one list.
+- **Yard props are measured, never judged by eye** (his note of 2026-11-23, "kiểm tra để chúng không bị chèn hoặc đè
+  lên nhau"): `tools/map/prop_overlaps.luau` in a running Play applies each level through the real upgrade event and
+  prints `OVERLAPS 0` or each prop that crosses another prop or the house, fence and paths (box first, then part
+  against part by the engine's geometry, so a leaning rod or a hanging load is not a false hit). Run it at levels 10 11
+  13 15 20 21 23 30 31 33 40 41 43 50 after any change to a house or its props. A loose group of parts gets a `Prop`
+  attribute so it counts as one prop. What touches by design is named, never silenced in bulk: `FITS` (a house piece
+  that stands in a prop: the Garden's arch feet in the beds), `PAIR_OK` (two props one on the other), `LOW_GROUND`.
+- **A prop against a wall is placed from the wall of THAT era**: the Blender bodies differ in size by era, so props
+  take a per-era wall inset (`KitchenStages` `WALL_L`/`WALL_R`) read off a top-down footprint map of the built
+  parts, not one number for all eras. A crude code-built prop is rebuilt as a Blender piece worn through
+  `YardKit.prop` (the stand-in keeps showing until the mesh is uploaded to the "Slime" place).
 
 ## 6. Do not
 
