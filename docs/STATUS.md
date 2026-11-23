@@ -26,6 +26,10 @@
   stand beyond the fence planters (|x| 6..16), the harvest crates and the wheelbarrow inside the gate clear of the
   royal gate, the topiary and the vegetable bin. The irrigation arches' feet in the beds are by design (the measure
   lets them, `FITS`). L10–L50: `OVERLAPS 0` at all 14 levels. Seen in Play at L50 from the front. No new Blender piece.
+- **The Breeding House** (`BreedingStages`): the hay store stands before the hall's floor, its broom on the side away
+  from the feeder; the gate's planters clear the widest gate's piers; the area's sign stands 2.6 further out, clear of
+  the fence posts' goo tubes and the royal gate. A nest's ribbon or tag and the hay's broom are by design (`FITS`).
+  L10–L50: `OVERLAPS 0` at all 14 levels. Seen in Play at L50 from the front. No new Blender piece.
 
 ## 2026-11-20 — era 2: gable rafters, the smaller tile, the Garden's era 2
 

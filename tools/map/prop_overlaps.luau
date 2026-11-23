@@ -20,14 +20,15 @@ local plotN = player:GetAttribute("Plot") or 1
 local area = workspace.Map:FindFirstChild("Plot" .. plotN):FindFirstChild(areaName)
 local changed = ServerStorage.VillageEvents.AreaLevelChanged
 -- a house piece that stands in a prop by design (the Garden's irrigation arches have their feet in the beds' soil)
-local FITS = { Beds = "^IrrigationArch" }
+-- (a nest wears its ribbon or tag, the hay store its broom)
+local FITS = { Beds = "^IrrigationArch", BirdNest = "^Nest", HayBales_Stack = "^Broom" }
 local SKIP = {} -- names that are not props (the area's own markers)
 for _, n in { "UpgradePoint", "Highlight" } do
 	SKIP[n] = true
 end
 
 local function frameOf(): CFrame
-	local floor = area:FindFirstChild("Floor")
+	local floor = area:FindFirstChild("Floor") or area:FindFirstChild("PenFloor")
 	local top = floor.Position.Y + floor.Size.Y / 2
 	return CFrame.new(floor.Position.X, top, floor.Position.Z) * floor.CFrame.Rotation
 end

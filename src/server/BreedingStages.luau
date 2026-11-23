@@ -78,7 +78,8 @@ local HEIGHT = {
 --            stands in the same place between the left-hand nests)
 local SLOT_AT = { { 23, 13.5 }, { -14, 7.5 }, { 18.5, 10 }, { -14.5, -5.5 } }
 local FOOT = { 2.6, 3, 3.6, 2.2 }
-local HAY = Vector3.new(19.5, 0, 17.2) -- the hay store, against the back fence
+-- the hay store, before the hall's floor (2026-11-23: at 17.2 it stood on the slab's edge)
+local HAY = Vector3.new(19.5, 0, 14.2)
 local LIFT = { [3] = { [5] = 1 } } -- the cloud bed floats
 local FLOOR = 0.4 -- the pen's floor stands this far above the lawn; what is on it stands on its top
 -- the paved way from the pen to the incubators' pad (where the side gate was)
@@ -518,10 +519,19 @@ function BreedingStages.build(area: Instance, frame: CFrame, level: number): Mod
 	end
 	local _ = place(m, frame, "Barrel_Oak", -15, 16.5, 2.4, 2.1, FLOOR)
 		or place(m, frame, "WoodBarrel", -15, 16.5, 2.4, 1.8, FLOOR)
-	-- a flower box between the left-hand nests, planters inside the gate
+	-- a flower box between the left-hand nests, planters inside the gate (clear of the widest gate's piers)
 	place(m, frame, "Planter", 22.5, -5.5, 1.5, 2.2, FLOOR)
-	for _, x in { -2, 10 } do
+	for _, x in { -6, 14 } do
 		place(m, frame, "Planter", x, Z0 + 1.4, 1.5, 2.2, FLOOR)
+	end
+	-- the area's sign stands out on the lawn before the fence, clear of its posts' goo tubes and the gate
+	local sign = area:FindFirstChild("SignBreeding")
+	if sign and sign:IsA("Model") then
+		if sign:GetAttribute("BuiltPivot") == nil then
+			sign:SetAttribute("BuiltPivot", sign:GetPivot())
+		end
+		local built = sign:GetAttribute("BuiltPivot") :: CFrame
+		sign:PivotTo(built + frame:VectorToWorldSpace(Vector3.new(0, 0, -2.6)))
 	end
 
 	-- signs of everyday life (ChatGPT's 3rd breeding review: "a nursery, not a showroom"); small,
@@ -565,15 +575,16 @@ function BreedingStages.build(area: Instance, frame: CFrame, level: number): Mod
 		woodMat
 	)
 	-- (the broom leans on the hay store: the fence it leant on is far out now)
-	local bx = HAY.X + 1.75
+	-- (on the store's side away from the feeder)
+	local bx = HAY.X - 1.75
 	bit(
 		"BroomStick",
 		Vector3.new(0.15, 3.2, 0.15),
-		on(bx, 1.55, HAY.Z - 0.4) * CFrame.Angles(0, 0, 0.22),
+		on(bx, 1.55, HAY.Z + 0.6) * CFrame.Angles(0, 0, -0.22),
 		wood,
 		woodMat
 	)
-	bit("BroomHead", Vector3.new(0.4, 0.7, 1.1), on(bx + 0.4, 0.35, HAY.Z - 0.4), hay)
+	bit("BroomHead", Vector3.new(0.4, 0.7, 1.1), on(bx - 0.4, 0.35, HAY.Z + 0.6), hay)
 	-- the water side: a bucket by the trough, a damp patch before it; the egg side dry, on a slab,
 	-- and a sign with an egg and an arrow by the side gate, pointing out to the incubators
 	local bucket = bit(
