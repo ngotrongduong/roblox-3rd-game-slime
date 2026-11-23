@@ -30,6 +30,10 @@
   from the feeder; the gate's planters clear the widest gate's piers; the area's sign stands 2.6 further out, clear of
   the fence posts' goo tubes and the royal gate. A nest's ribbon or tag and the hay's broom are by design (`FITS`).
   L10–L50: `OVERLAPS 0` at all 14 levels. Seen in Play at L50 from the front. No new Blender piece.
+- **The Training Hall** (`TrainingStages`): the banner and the area's sign stand 4 further out on the lawn, before
+  the front fence's planters and the royal gate (`FLAG_OUT`); in era 4 the two back stations step 5 in beside the
+  floodlight masts that take the yard's back corners. L10–L50: `OVERLAPS 0` at all 14 levels. Seen in Play at L40
+  from the front. No new Blender piece.
 
 ## 2026-11-20 — era 2: gable rafters, the smaller tile, the Garden's era 2
 

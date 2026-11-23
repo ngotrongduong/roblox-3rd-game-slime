@@ -77,6 +77,8 @@ local SLOT_AT = {
 	{ 11.3 + WIDER, 10 * DEEP, 90 },
 }
 local FOOT = { 5, 5.6, 3.8, 3.8 }
+-- how much further out the banner and the area's sign stand before the front fence (its planters reach 2.5 out)
+local FLAG_OUT = 4
 -- kit models whose front came out of generate_mesh sideways: the turn (degrees) that brings it to -Z
 local FRONT_TURN: { [string]: number } = {}
 
@@ -304,13 +306,25 @@ function TrainingStages.build(area: Instance, frame: CFrame, level: number): Mod
 		elseif (d.Name == "BannerFlag" and d:IsA("Model")) or (d.Name == "FlagBase" and d:IsA("BasePart")) then
 			-- the banner stands outside the front fence beside the gate, not in the entrance where it hid
 			-- the dummy (ChatGPT's 1st training review)
+			-- (2026-11-23: out on the lawn before the fence's planters; `FrontOut` marks a foot already that far)
 			if d:GetAttribute("Moved") == nil then
 				d:SetAttribute("Moved", true)
-				d:PivotTo(d:GetPivot() + frame:VectorToWorldSpace(Vector3.new(-5, 0, -5.4)))
+				d:SetAttribute("FrontOut", true)
+				d:PivotTo(d:GetPivot() + frame:VectorToWorldSpace(Vector3.new(-5, 0, -5.4 - FLAG_OUT)))
+			elseif not d:GetAttribute("FrontOut") then
+				d:SetAttribute("FrontOut", true)
+				d:PivotTo(d:GetPivot() + frame:VectorToWorldSpace(Vector3.new(0, 0, -FLAG_OUT)))
 			end
 			if d:IsA("Model") then
 				oldFlag = d
 			end
+		elseif
+			(d.Name == "WavingFlag" or d.Name == "SignTraining")
+			and d:IsA("Model")
+			and not d:GetAttribute("FrontOut")
+		then
+			d:SetAttribute("FrontOut", true)
+			d:PivotTo(d:GetPivot() + frame:VectorToWorldSpace(Vector3.new(0, 0, -FLAG_OUT)))
 		elseif d.Name == "WeaponRack" and d:IsA("Model") and not d:GetAttribute("Turned") then
 			d:SetAttribute("Turned", true)
 			turn(d, -90)
@@ -322,7 +336,13 @@ function TrainingStages.build(area: Instance, frame: CFrame, level: number): Mod
 	local base = area:FindFirstChild("FlagBase")
 	if oldFlag and base and base:IsA("BasePart") then
 		oldFlag:Destroy()
-		task.spawn(WavingFlag.stand, area, base.CFrame * CFrame.new(0, base.Size.Y / 2, 0), WavingFlag.TrainingHeight)
+		local foot = base.CFrame * CFrame.new(0, base.Size.Y / 2, 0)
+		task.spawn(function()
+			local flag = WavingFlag.stand(area, foot, WavingFlag.TrainingHeight)
+			if flag then
+				flag:SetAttribute("FrontOut", true)
+			end
+		end)
 	end
 
 	-- where the landmark stands, any tree or bush goes
@@ -625,12 +645,14 @@ function TrainingStages.build(area: Instance, frame: CFrame, level: number): Mod
 		if e > 0 then
 			local slot = SLOT_AT[j]
 			local z = slot[2]
+			-- (the era 4 floodlight masts take the yard's back corners: the back stations step in beside them)
+			local sx = if era == 4 and j >= 3 then slot[1] - math.sign(slot[1]) * 5 else slot[1]
 			-- each station on its own pad (ChatGPT's 1st training review)
 			part(
 				m,
 				"StationPad",
 				Vector3.new(FOOT[j] + 0.8, 0.08, FOOT[j] + 0.8),
-				at(slot[1] + (if slot[1] > 0 then -0.4 else 0.4), FLOOR + 0.04, z),
+				at(sx + (if sx > 0 then -0.4 else 0.4), FLOOR + 0.04, z),
 				tier.base,
 				tier.baseMat
 			)
@@ -638,7 +660,7 @@ function TrainingStages.build(area: Instance, frame: CFrame, level: number): Mod
 			if built then
 				equipment(m, frame, j, e, tier)
 			else
-				local prop = place(m, frame, PROPS[j][e], slot[1], z, HEIGHT[j][e], FOOT[j], FLOOR + 0.08)
+				local prop = place(m, frame, PROPS[j][e], sx, z, HEIGHT[j][e], FOOT[j], FLOOR + 0.08)
 				local yaw = slot[3] + (FRONT_TURN[PROPS[j][e]] or 0)
 				if prop and yaw ~= 0 then
 					turn(prop, yaw)
