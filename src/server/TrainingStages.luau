@@ -600,7 +600,9 @@ function TrainingStages.build(area: Instance, frame: CFrame, level: number): Mod
 		-- (7 studs of lawn before the front fence at the village scale, clear of the pad)
 		local bz = -ZF - 6
 		for _, x in { -14, 18 } do
-			local bench = place(m, frame, "LogBench", x, bz, 2, 5.6, 0.1)
+			-- (the village's bench of the era: a log by the marble hall looked left behind)
+			local kind = ({ "LogBench", "ParkBench", "IronBench", "ModernBench", "MarbleBench" })[era]
+			local bench = place(m, frame, kind, x, bz, 2, 5.6, 0.1)
 			part(
 				m,
 				"BenchPad",
