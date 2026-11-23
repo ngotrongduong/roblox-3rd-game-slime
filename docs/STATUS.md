@@ -1,5 +1,17 @@
 # Status
 
+## 2026-11-24 — real size, checked every time: a new rule, a tool and an agent
+
+- **The owner's note**: "cần phải đối chiếu với các vật phẩm chung quanh và bản thân công trình chính sao cho tỷ lệ phù
+  hợp với thực tế ... luôn luôn có một agent kiểm tra lại xem tỷ lệ".
+- **The rule** in `CLAUDE.md` ("Real size, checked every time"), the `landmark-build` skill (section 5), memory and the
+  global guide: write each piece's real size before building; after, `tools/map/prop_scale.luau` (each prop's height in
+  metres against a real band, buildings under a quarter of the house named) and the `scale-checker` agent
+  (`.claude/agents/scale-checker.md`) until it answers `SCALE OK`.
+- **The Granary fixed by it**: yard shelters and the royal hut worn per era (`SHELTER`), bins, racks, scale and jib
+  grown (`GROW`), era 5's hall filled. `prop_overlaps.luau` now also tests hall furniture (foot under 2.6) and showed
+  wall hits, all moved: OVERLAPS 0 at 20 levels.
+
 ## 2026-11-24 — the Granary's inside and yard redesigned for every era, with things that move
 
 - **The owner's note**: "nhà kho thì ngoài thiết kế nội thất ra thì còn phải thiết kế các vật dụng và công trình bên

@@ -193,7 +193,7 @@ local SPOT: { { { any } } } = {
 	{
 		{ -32, 14, 90, 3.6, 4.5 }, -- 1.25 m barrel rack against the lean-to
 		{ -35, 12, 90, 3.4, 3.4 }, -- 1.2 m crates in a low stack in the service yard
-		{ -40, 14, 0, 14, 8.5 }, -- 4.9 m feed silo in the service yard, before the great silos
+		{ -37.5, 20, 0, 17, 15.7 }, -- 6 m feed bin in the service yard (a third of the house), behind the shelter
 		{ -38, 14, 0, 7, 6, "side" }, -- 2.5 m short container, doors to the front
 		{ -40, 16, 0, 8.5, 6.5 }, -- 3 m goo tank in the service yard, piped to the house
 	},
@@ -219,7 +219,9 @@ local SPOT: { { { any } } } = {
 local BACK = { 40, 38, 46, 45, 50 }
 -- the store hut of the last era, at the service yard's front, its door to the yard (+x)
 local HUT = { X = -38, Z = -5 }
-local SHELTER = 2 -- the yard shelters' size (eras 1-4), times their drawn size
+-- the yard's building of each era, times its drawn size: the shelters of eras 1-4 (4.4-5 m), the capital's store hut
+-- (5.8 m, its roll-up door 3.3 m); each at least a quarter of the house beside it (the owner's rule 2026-11-24)
+local SHELTER = { 2, 2.1, 2.2, 2.6, 1.65 }
 -- the jib hoist's post from the cart its hook hangs over (the way, in the area's x and z; how far, at the drawn size
 -- of `YardHoist` in tools/blender/granary_pieces.py): out to the front-left corner, clear of the wing
 local HOIST_DIR, HOIST_REACH = Vector2.new(0.9, -0.44).Unit, 7.7
@@ -245,8 +247,9 @@ type Inside = {
 local INSIDE: { Inside } = {
 	{
 		floor = 2.2,
-		bins = { { 11.8, 10.5, 90 }, { 11.8, 15.5, 90 } },
-		racks = { { -12.65, 10.5, -90 }, { -12.65, 16.5, -90 } },
+		-- (bins, racks and scales stand off the walls by what they grew to their real size, measured part by part)
+		bins = { { 8.3, 9.7, 90 }, { 8.3, 16.3, 90 } },
+		racks = { { -10.4, 10.5, -90 }, { -10.4, 16.5, -90 } },
 		scale = { -7.5, 5.6, 0 },
 		goods = { { "SackPallet", -5, 21.6, 3, 3 }, { "Barrel_Oak", 5, 21.6, 2.6, 2 } },
 	},
@@ -254,15 +257,15 @@ local INSIDE: { Inside } = {
 		floor = 1.79,
 		-- (the wing and the right wall stand on a sloped stone kerb: everything stands before its foot)
 		bins = { { 19.8, 12.8, 90 }, { 19.8, 17.2, 90 } },
-		racks = { { -10.45, 10.5, -90 }, { -10.45, 15.5, -90 } },
+		racks = { { -10.45, 9.5, -90 }, { -10.45, 16.2, -90 } },
 		scale = { -7, 7, 0 },
 		goods = { { "SackPallet", -3.2, 25, 3, 3 }, { "CrateStack_Wood", 3.2, 25, 2.9, 2.6 } },
 		hoist = { 9, 8.84, 23.4 },
 	},
 	{
 		floor = 1.96,
-		bins = { { 23.9, 10, 90 }, { 23.9, 15, 90 } },
-		racks = { { -14.95, 10.5, -90 }, { -14.95, 16.5, -90 } },
+		bins = { { 22.4, 10, 90 }, { 22.4, 15, 90 } },
+		racks = { { -14.2, 10.5, -90 }, { -14.2, 16.5, -90 } },
 		scale = { -9, 6, 0 },
 		goods = { { "BarrelRack", -5, 30.5, 3.4, 4.5 }, { "SackPallet", 5, 30.5, 3, 3 } },
 		hoist = { 10, 9.66, 28.5 },
@@ -277,10 +280,17 @@ local INSIDE: { Inside } = {
 	},
 	{
 		floor = 2.04,
-		bins = { { 30.3, 13.5, 90 }, { 30.3, 19.5, 90 } },
-		racks = { { -17.15, 13, -90 }, { -17.15, 19, -90 } },
+		bins = { { 29.8, 13.5, 90 }, { 29.8, 19.5, 90 } },
+		-- (the capital's hall is the biggest: two more pallets fill it, scale-checker 2026-11-24; a third rack found no
+		-- wall clear of the front beams and the loft ladder)
+		racks = { { -16.9, 13, -90 }, { -16.9, 19, -90 } },
 		scale = { 8, 16, 0 },
-		goods = { { "PlasticCrates", -5, 30.5, 3.2, 3 }, { "SackPallet", 5, 30.5, 3, 3 } },
+		goods = {
+			{ "PlasticCrates", -5, 30.5, 3.2, 3 },
+			{ "SackPallet", 5, 30.5, 3, 3 },
+			{ "SackPallet", -11, 22, 3, 3 },
+			{ "SackPallet", 12, 24, 3, 3 },
+		},
 	},
 }
 -- the capital's two totes floating before the loft in the hoist's place (x, height over the floor, z)
@@ -291,6 +301,14 @@ local HOVER_TOTES = { { -3, 4, 24.5 }, { 3.5, 5.2, 23.8 } }
 local GOODS_AT, RACK_AT, SCALE_AT = 3, { 5, 9 }, 7
 -- the invisible blocks the players bump into (meshes do not collide)
 local STOP = { Bin = Vector3.new(3.4, 3.4, 2.8), Rack = Vector3.new(4.4, 4.6, 1.3), Scale = Vector3.new(2.4, 3, 1.8) }
+-- how much bigger than drawn each era's piece is worn, to its real size (the owner's rule 2026-11-24, scale-checker):
+-- bins 1.6-2.1 m, racks 2.1-2.3 m (half a 4.5 m wall), scales about 1.5 m, the loft's jib 2.4 m
+local GROW = {
+	Bin = { 1.4, 1, 1.3, 1.3, 1.3 },
+	Rack = { 1.3, 1.3, 1.3, 1.3, 1.3 },
+	Scale = { 1, 1.25, 1.6, 1.25, 1.1 },
+	Jib = 1.7,
+}
 
 -- each Blender piece's paint: its mesh part -> { colour, material }
 type Paint = { [string]: { any } }
@@ -707,10 +725,12 @@ function PantryStages.build(area: Instance, frame: CFrame, level: number): Model
 			{ "Gold", Color3.fromRGB(232, 168, 44), Enum.Material.Metal },
 			{ "Roof", tr.roof, tr.roofMat },
 			{ "Door", Color3.fromRGB(70, 74, 86), Enum.Material.Metal },
-		}, h(hx, FLOOR, hz), 1)
+		}, h(hx, FLOOR, hz), SHELTER[5])
 		if worn then
 			-- (meshes do not collide: one unseen box stands for the walls)
-			part(worn, "HutCollide", Vector3.new(hw, hh, hd), h(hx, FLOOR + hh / 2, hz), tw.walls).Transparency = 1
+			local k = SHELTER[5]
+			part(worn, "HutCollide", Vector3.new(hw, hh, hd) * k, h(hx, FLOOR + hh * k / 2, hz), tw.walls).Transparency =
+				1
 		else
 			local s = Instance.new("Model")
 			s.Name = "StoreHut"
@@ -798,17 +818,20 @@ function PantryStages.build(area: Instance, frame: CFrame, level: number): Model
 		return at(p[1], here.floor, p[2]) * CFrame.Angles(0, math.rad(p[3]), 0)
 	end
 	for _, p in here.bins do
-		wear(`GranaryBin{nowEra}`, standAt(p), STOP.Bin)
+		local k = GROW.Bin[nowEra]
+		wear(`GranaryBin{nowEra}`, standAt(p), STOP.Bin * k, nil, k)
 	end
 	for i, p in here.racks do
 		local e = which(RACK_AT[i])
 		if e > 0 then
-			wear(`GranaryRack{e}`, standAt(p), STOP.Rack)
+			local k = GROW.Rack[e]
+			wear(`GranaryRack{e}`, standAt(p), STOP.Rack * k, nil, k)
 		end
 	end
 	local se = which(SCALE_AT)
 	if se > 0 then
-		wear(`GranaryScale{se}`, standAt(here.scale), STOP.Scale)
+		local k = GROW.Scale[se]
+		wear(`GranaryScale{se}`, standAt(here.scale), STOP.Scale * k, nil, k)
 	end
 	local ge = which(GOODS_AT)
 	if ge > 0 then
@@ -821,8 +844,8 @@ function PantryStages.build(area: Instance, frame: CFrame, level: number): Model
 		-- the jib on the loft's edge, its arm out over the hall; the sack on its rope from the pulley's front, let down
 		-- to the floor and hoisted up past the loft's edge
 		local h = here.hoist :: { number }
-		wear("HoistJib", at(h[1], h[2], h[3]), nil, JIB[nowEra])
-		local x, z, top, low = h[1], h[3] - 2.06, h[2] + 3.25, here.floor + 2.25
+		wear("HoistJib", at(h[1], h[2], h[3]), nil, JIB[nowEra], GROW.Jib)
+		local x, z, top, low = h[1], h[3] - 2.06 * GROW.Jib, h[2] + 3.25 * GROW.Jib, here.floor + 2.25
 		local sack = wear("HoistSack", at(x, low, z))
 		if sack then
 			local rope =
@@ -846,8 +869,12 @@ function PantryStages.build(area: Instance, frame: CFrame, level: number): Model
 	-- They are drawn 7 wide; worn SHELTER times that, a house a player stands under (the owner, 2026-11-24, of the
 	-- weigh house at 1x: "sao nó bé thế?").
 	if nowEra <= 4 then
-		local s = SHELTER
-		local hut = frame * CFrame.new(HUT.X, floorAt(HUT.X, HUT.Z), HUT.Z) * CFrame.Angles(0, -math.pi / 2, 0)
+		local s = SHELTER[nowEra]
+		-- (the steel canopy, the biggest, stands 1.5 further out and 1.5 forward: clear of the steel era's beams and of
+		-- the crates behind it)
+		local hx = HUT.X - (if nowEra == 4 then 1.5 else 0)
+		local hz = HUT.Z - (if nowEra == 4 then 1.5 else 0)
+		local hut = frame * CFrame.new(hx, floorAt(hx, hz), hz) * CFrame.Angles(0, -math.pi / 2, 0)
 		local shelter =
 			wear(`YardShelter{nowEra}`, hut, if nowEra == 3 then Vector3.new(7, 4.8, 4.4) * s else nil, nil, s)
 		if shelter and nowEra == 1 then

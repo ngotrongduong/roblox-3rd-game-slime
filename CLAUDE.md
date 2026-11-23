@@ -105,6 +105,21 @@ a script file, run with one command.
 - Smooth on cheap phones: budget particles, stream the world, animate only what is on screen.
 - Carry every owner veto from `docs/reference/04-vfx-animation.md` §14 and `05-owner-history-*`.
 
+## Real size, checked every time (the owner's hard rule, 2026-11-24)
+
+Everything built or placed (a building, a yard structure, furniture, a prop, a decoration) is the size a real one
+would be: measured against a player (5 studs = 1.75 m, so 1 m = 2.86 studs), against the house it belongs to and
+against the things around it. Never a big house with toy-sized furniture or a knee-high shed beside it, never a giant
+crate beside a small cart. The owner has said this many times ("tôi nhắc việc này rất là nhiều lần rồi mà vẫn mắc
+lỗi"); the last miss was the Granary's weigh house, 2.5 m high with an arch lower than a player.
+- **Before** building: write each piece's real size in metres next to its spot (a comment or the doc's table) and
+  turn it into studs; a piece a player walks under or into has an opening over 2.1 m (6 studs).
+- **After** building, before "done": run `tools/map/prop_scale.luau` (in Play, Server, ARGS as for `prop_overlaps`)
+  at the 1st and 9th level of every era touched, AND start the `scale-checker` agent (until the agent loads, a
+  `general-purpose` agent told to read `.claude/agents/scale-checker.md`) with the shots taken at the game's camera
+  distance. The job is not done until it answers `SCALE OK`; its findings are fixed, not argued with.
+- A report to the owner on any such job quotes the `SCALE OK` line.
+
 ## Hard limits
 
 - Never enter credentials, sign in, buy anything, accept terms, or delete the owner's data. Never

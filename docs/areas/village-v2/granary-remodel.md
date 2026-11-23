@@ -385,8 +385,12 @@ hoist at the back left (eras 2-4).
 | 4 | steel hoppers, ladder | steel pallet racks | digital floor scale | plastic crates | hoist sack, robot arm | steel loading canopy |
 | 5 | marble urns, gold bands | marble cabinets, goo jars | golden balance | crates, sacks | two hovering marble totes, robot arm | (the royal store hut) |
 
-The shelters are drawn 7 wide and worn at twice that (`SHELTER = 2`, about 14 wide and 11-14 high, an arch a player
-walks under): at 1x the owner asked "sao nó bé thế?" (2026-11-24). They stand at `HUT` (-38, -5), on the yard paving.
+Real size (the owner's rule, 2026-11-24; `prop_scale.luau` and the `scale-checker` agent): the shelters are drawn 7
+wide and worn at `SHELTER = { 2, 2.1, 2.2, 2.6, 1.65 }` an era (the royal hut too), at least a quarter of the house's
+height, an arch a player walks under; at 1x the owner asked "sao nó bé thế?". They stand at `HUT` (-38, -5), era 4's
+canopy 1.5 in from the body's beam. The hall furniture is worn by `GROW` (bins 1.3-1.4, racks 1.3, the scale 1-1.6 by
+era, the hoist jib 1.7) so a bin is 2 m and a rack 2.4 m against a 1.75 m player. Era 5's big hall gets two more sack
+pallets; a third rack found no wall clear of the beams and the loft ladder.
 
 An era's first level is the big change (bins, hoist, shelter); then one part every other level: goods at 3, the first
 rack at 5, the scale at 7, the second rack at 9. Until its level a piece is the era before's at its new place.

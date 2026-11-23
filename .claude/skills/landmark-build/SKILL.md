@@ -774,6 +774,11 @@ it is flat on top, so under a lean roof it stays under the roof's LOW end (the B
 
 ## 5. Self-review before anyone else sees it
 
+- **Real size first (CLAUDE.md "Real size, checked every time", the owner's hard rule 2026-11-24).** Every piece's
+  real height in metres is written beside its spot before it is placed (1 m = 2.86 studs, a player 1.75 m); after,
+  `tools/map/prop_scale.luau` at the 1st and 9th level of every era, and the `scale-checker` agent with the shots,
+  until `SCALE OK`. A Blender piece is drawn at its real size, or worn at the scale that makes it real (the Granary's
+  yard shelters were drawn 7 wide and worn at 1x: a 2.5 m box beside an 18 m house; now `SHELTER = 2`).
 - Every fixture fitted, sized and placed by item 30 of section 3a: touching its host all along, measured against
   it, nothing in front of an opening; a number and a side shot each, at every era it appears.
 - Every sloped slab: both ends measured in the area frame, high at the wall and low at the posts.

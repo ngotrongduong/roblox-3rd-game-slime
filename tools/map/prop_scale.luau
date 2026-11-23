@@ -1,0 +1,216 @@
+-- Every prop of one area measured against a real person and against its house, in a running Play (Server): the
+-- owner's rule (2026-11-24) that nothing stands toy-sized beside a big house, nor giant beside small things.
+--   node tools/studio_mcp.js run tools/map/prop_scale.luau <studio_id> Server ARGS=<file>
+-- The ARGS file holds one line, as for prop_overlaps: `<AreaName> <areaId> <level> <level> ...`.
+-- The yardstick: a player is 5 studs and stands for 1.75 m, so 1 m is 5 / 1.75 studs. Each prop (a Model in the area
+-- or its stage, or loose parts sharing a `Prop` attribute) is named by the first pattern of SIZES its name matches,
+-- with the height a real one has (metres, lowest and highest); its measured height is printed in metres and marked
+-- TOO SMALL or TOO BIG outside that band. A prop no pattern names is printed UNRATED with its height: the checker
+-- judges it by eye and adds its pattern here. The house's height is printed first; a prop taller than the house, or
+-- a building-sized one under a third of it, is named as well.
+local Players = game:GetService("Players")
+local ServerStorage = game:GetService("ServerStorage")
+
+local METRE = 5 / 1.75
+-- name pattern (Lua, matched against the model's name) -> real height in metres { lowest, highest }; first match wins
+local SIZES: { { any } } = {
+	{ "Shelter", 2.8, 5.5 },
+	{ "Shed", 2.8, 5.5 },
+	{ "Hut", 2.8, 5.5 },
+	{ "Canopy", 2.8, 5.5 },
+	{ "Gazebo", 2.8, 5 },
+	{ "Silo", 4, 14 },
+	{ "Container", 2.3, 3 },
+	{ "Tank", 1.2, 8 },
+	{ "Vat", 1, 2.5 },
+	{ "Bin", 1.6, 2.6 },
+	{ "Hopper", 1.5, 3.5 },
+	{ "Urn", 0.8, 2 },
+	{ "BarrelRack", 0.8, 2 }, -- (barrels lying in a cradle)
+	{ "Rack", 2, 2.8 },
+	{ "Shelf", 1.4, 2.6 },
+	{ "Cupboard", 1.6, 2.4 },
+	{ "Cabinet", 1.2, 2.4 },
+	{ "Dresser", 1.5, 2.4 },
+	{ "Scale", 1.2, 2.2 },
+	{ "Barrel", 0.7, 1.3 },
+	{ "Pallet", 0.9, 1.9 },
+	{ "Tote", 0.3, 0.8 },
+	{ "Crate", 0.4, 2 },
+	{ "Box", 0.3, 1.2 },
+	{ "Sack", 0.4, 1.1 },
+	{ "Table", 0.7, 1.1 },
+	{ "Bench", 0.4, 1.1 },
+	{ "Chair", 0.8, 1.1 },
+	{ "Stool", 0.4, 0.9 },
+	{ "Hob", 0.8, 2.4 },
+	{ "Stove", 0.8, 2.4 },
+	{ "Oven", 1, 2.4 },
+	{ "Lamp", 1.8, 3.5 },
+	{ "Lantern", 0.3, 3.5 },
+	{ "Wheelbarrow", 0.6, 1.1 },
+	{ "Vault", 1, 2.2 },
+	{ "Statue", 1, 6 },
+	{ "Cart", 0.9, 2 },
+	{ "Wagon", 1.5, 3 },
+	{ "Forklift", 2, 2.6 },
+	{ "Conveyor", 0.8, 1.6 },
+	{ "HoistJib", 2, 4 }, -- (an arm on the loft's edge, not a post on the ground)
+	{ "Hoist", 2.5, 5.5 },
+	{ "Jib", 2.5, 5.5 },
+	{ "Crane", 3, 8 },
+	{ "RobotArm", 1.5, 3.5 },
+	{ "Ladder", 2, 5 },
+	{ "Well", 1, 3 },
+	{ "Fence", 0.8, 1.6 },
+	{ "Bed", 0.3, 1.2 },
+	{ "Hay", 0.4, 2 },
+	{ "Tree", 3, 15 },
+	{ "Bush", 0.4, 2 },
+	{ "Flower", 0.1, 1.2 },
+	{ "Plant", 0.2, 1.5 },
+	{ "Bucket", 0.25, 0.5 },
+	{ "Sign", 1, 3 },
+}
+-- names that stand for a whole small building: under a quarter of the house they read as toys
+local BUILDING = { "Shelter", "Shed", "Hut", "Canopy", "Gazebo", "Silo" }
+
+local args = string.split((ARGS :: string):gsub("%s+$", ""), " ")
+local areaName, areaId = args[1], args[2]
+local player = Players:GetPlayers()[1]
+local plotN = player:GetAttribute("Plot") or 1
+local area = workspace.Map:FindFirstChild("Plot" .. plotN):FindFirstChild(areaName)
+local changed = ServerStorage.VillageEvents.AreaLevelChanged
+
+local function frameOf(): CFrame
+	local floor = area:FindFirstChild("Floor") or area:FindFirstChild("PenFloor")
+	if not floor then
+		return area:GetPivot()
+	end
+	return CFrame.new(floor.Position.X, floor.Position.Y + floor.Size.Y / 2, floor.Position.Z) * floor.CFrame.Rotation
+end
+
+-- (a rope is the hoist's reach, not its load's size)
+local function visible(d: Instance): boolean
+	return d:IsA("BasePart") and d.Transparency < 0.95 and d.Name ~= "Rope"
+end
+
+local function rate(name: string): (number?, number?, string?)
+	for _, s in SIZES do
+		if name:find(s[1]) then
+			return s[2], s[3], s[1]
+		end
+	end
+	return nil
+end
+
+local function measure(level: number): { string }
+	local frame = frameOf()
+	local out = {}
+	local function box(parts: { BasePart }): (Vector3, Vector3)
+		local lo, hi = Vector3.one * math.huge, -Vector3.one * math.huge
+		for _, p in parts do
+			local h = p.Size / 2
+			for _, x in { -1, 1 } do
+				for _, y in { -1, 1 } do
+					for _, z in { -1, 1 } do
+						local q = frame:PointToObjectSpace((p.CFrame * CFrame.new(h * Vector3.new(x, y, z))).Position)
+						lo, hi = lo:Min(q), hi:Max(q)
+					end
+				end
+			end
+		end
+		return lo, hi
+	end
+	local stage = area:FindFirstChild("AreaStage") or area:FindFirstChild("PondStage")
+	-- the house: the stage's own parts (not its props' parts), their top above the floor
+	local houseParts = {}
+	if stage then
+		for _, d in stage:GetChildren() do
+			if visible(d) then
+				table.insert(houseParts, d)
+			end
+		end
+	end
+	local _, houseHi = box(houseParts)
+	local house = if #houseParts > 0 then houseHi.Y else 0
+	table.insert(out, string.format("L%d house %.1f studs = %.1f m", level, house, house / METRE))
+	local props: { [string]: { BasePart } } = {}
+	local n = 0
+	for _, holder in { area, stage } do
+		if holder then
+			for _, d in holder:GetChildren() do
+				if d:IsA("Model") and d ~= stage then
+					local parts = {}
+					for _, p in d:GetDescendants() do
+						if visible(p) then
+							table.insert(parts, p)
+						end
+					end
+					if #parts > 0 then
+						n += 1
+						props[d.Name .. "#" .. n] = parts
+					end
+				elseif d:IsA("BasePart") and d:GetAttribute("Prop") then
+					local key = d:GetAttribute("Prop") :: string
+					props[key] = props[key] or {}
+					table.insert(props[key], d)
+				end
+			end
+		end
+	end
+	local lines = {}
+	for key, parts in props do
+		local name = string.split(key, "#")[1]
+		local lo, hi = box(parts)
+		local h = hi.Y - math.max(lo.Y, 0)
+		local wide = math.max(hi.X - lo.X, hi.Z - lo.Z)
+		local m = h / METRE
+		local low, high, kind = rate(name)
+		local mark = "UNRATED"
+		if low and high then
+			mark = if m < low then "TOO SMALL" elseif m > high then "TOO BIG" else "ok"
+		end
+		local note = ""
+		if house > 0 and h > house then
+			note = " (taller than the house)"
+		end
+		for _, b in BUILDING do
+			if kind == b and house > 0 and h < house / 4 then
+				note ..= " (a building under a quarter of the house)"
+			end
+		end
+		if lo.Y > 1.5 then
+			note ..= string.format(" (raised %.1f)", lo.Y)
+		end
+		table.insert(
+			lines,
+			string.format(
+				"L%d %-9s %s: %.1f m high, %.1f m wide%s%s",
+				level,
+				mark,
+				name,
+				m,
+				wide / METRE,
+				if low then string.format(" (a real %s: %.1f-%.1f m)", kind, low, high) else "",
+				note
+			)
+		)
+	end
+	table.sort(lines)
+	for _, l in lines do
+		table.insert(out, l)
+	end
+	return out
+end
+
+local out = {}
+for k = 3, #args do
+	local level = tonumber(args[k]) :: number
+	changed:Fire(player, areaId, level)
+	task.wait(2.5)
+	for _, line in measure(level) do
+		table.insert(out, line)
+	end
+end
+return table.concat(out, "\n")

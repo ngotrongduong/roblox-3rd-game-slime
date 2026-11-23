@@ -81,8 +81,9 @@ local function measure(level: number): { string }
 			lo, hi = lo:Min(a), hi:Max(b)
 			owned[p] = true
 		end
-		-- (a model whose foot is high on the house is the house's own ornament, an emblem on a gable)
-		if #parts > 0 and lo.Y < 1.5 then
+		-- (a model whose foot is high on the house is the house's own ornament, an emblem on a gable; furniture on a
+		-- hall floor, up to 2.2, is a prop: it was missed while this read 1.5, 2026-11-24)
+		if #parts > 0 and lo.Y < 2.6 then
 			table.insert(props, { name = name, lo = lo + Vector3.one * 0.1, hi = hi - Vector3.one * 0.1, parts = parts })
 		end
 	end
