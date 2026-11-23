@@ -385,7 +385,7 @@ function Kitchen.footprint(level: number): (number, number, number, number)
 		elseif era == 5 then 36.2 -- (the capital's, 40 deep, its back eave at 35.5)
 		elseif f >= 12 then TERRACE_BACK + 0.7
 		else 13.6
-	return Architecture.grownBox("Kitchen", SPLIT_Z, PIVOT_X, PIVOT_Z, x0, x1, -7, z1)
+	return Architecture.grownBox("Kitchen", SPLIT_Z, PIVOT_X, PIVOT_Z, x0, x1, -7, z1, era)
 end
 
 -- Where the dining table stands (x, z) and the top of the ground under it, in the area's frame: under the hamlet's
@@ -396,8 +396,8 @@ function Kitchen.terrace(level: number): (number, number, number)
 	-- (the town's in the middle of its loggia, on the body's floor until the terrace is raised)
 	local x = if era == 1 then -20.8 elseif era == 3 then TCX + 0.5 elseif f >= 24 then TCX else TCX + 1
 	local gx, gz =
-		Architecture.grown("Kitchen", PIVOT_X, PIVOT_Z, x, if era == 1 then 2.4 elseif era == 3 then 5.5 else TCZ)
-	local k = Architecture.grown("Kitchen", 0, 0, 1, 0) -- (the house's scale)
+		Architecture.grown("Kitchen", PIVOT_X, PIVOT_Z, x, if era == 1 then 2.4 elseif era == 3 then 5.5 else TCZ, era)
+	local k = Architecture.houseScale("Kitchen", era)
 	return gx, gz, if f >= 11 then 0.7 * k elseif era == 3 then 0.24 * k else 0.12
 end
 
@@ -2146,7 +2146,7 @@ end
 function Kitchen.build(m: Instance, frame: CFrame, level: number)
 	local had = m:GetChildren()
 	raise(m, frame, level)
-	Architecture.grow(m, had, frame, "Kitchen", SPLIT_Z, PIVOT_X, PIVOT_Z)
+	Architecture.grow(m, had, frame, "Kitchen", (Kitchen.features(level)), SPLIT_Z, PIVOT_X, PIVOT_Z)
 end
 
 return Kitchen

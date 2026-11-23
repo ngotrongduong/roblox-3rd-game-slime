@@ -780,8 +780,15 @@ function Architecture.new(m: Instance, frame: CFrame, skins: { [string]: Enum.Ma
 	return b
 end
 
+-- How many times a landmark's house grows at `era` (Config.Village.HouseScale, one a era); without an era the
+-- largest, the lot its fence and yard are laid round.
+function Architecture.houseScale(name: string, era: number?): number
+	local ks = Config.Village.HouseScale[name]
+	return if era then ks[era] else math.max(table.unpack(ks))
+end
+
 -- The owner's second scale-up (2026-11-17, docs/VILLAGE_SCALE.md §6): a landmark's house is built at its drawn size
--- and then grown Config.Village.HouseScale[name] times round (pivotX, 0, pivotZ) of the area's frame. The house is
+-- and then grown Architecture.houseScale(name, era) times round (pivotX, 0, pivotZ) of the area's frame. The house is
 -- every new child of `m` (one not in `had`) that stands at or behind splitZ; what stands before it keeps its size.
 -- The children go back into `m` afterwards: an area's model stays flat (pieces are found by name).
 -- `back` then moves the grown house that many studs behind where it is drawn (the Boathouse, onto the grown pond's
@@ -791,12 +798,13 @@ function Architecture.grow(
 	had: { Instance },
 	frame: CFrame,
 	name: string,
+	era: number,
 	splitZ: number,
 	pivotX: number,
 	pivotZ: number,
 	back: number?
 )
-	local k = Config.Village.HouseScale[name]
+	local k = Architecture.houseScale(name, era)
 	if k == 1 and not back then
 		return
 	end
@@ -832,9 +840,16 @@ function Architecture.keep(m: Instance, count: number, had: { Instance })
 	end
 end
 
--- A point of the drawn house (the area's frame) where Architecture.grow puts it.
-function Architecture.grown(name: string, pivotX: number, pivotZ: number, x: number, z: number): (number, number)
-	local k = Config.Village.HouseScale[name]
+-- A point of the drawn house (the area's frame) where Architecture.grow puts it at `era` (none: the largest era).
+function Architecture.grown(
+	name: string,
+	pivotX: number,
+	pivotZ: number,
+	x: number,
+	z: number,
+	era: number?
+): (number, number)
+	local k = Architecture.houseScale(name, era)
 	return pivotX + (x - pivotX) * k, pivotZ + (z - pivotZ) * k
 end
 
@@ -848,10 +863,11 @@ function Architecture.grownBox(
 	x0: number,
 	x1: number,
 	z0: number,
-	z1: number
+	z1: number,
+	era: number?
 ): (number, number, number, number)
-	local gx0, gz0 = Architecture.grown(name, pivotX, pivotZ, x0, math.max(z0, splitZ))
-	local gx1, gz1 = Architecture.grown(name, pivotX, pivotZ, x1, z1)
+	local gx0, gz0 = Architecture.grown(name, pivotX, pivotZ, x0, math.max(z0, splitZ), era)
+	local gx1, gz1 = Architecture.grown(name, pivotX, pivotZ, x1, z1, era)
 	return math.min(x0, gx0), math.max(x1, gx1), math.min(z0, gz0), gz1
 end
 

@@ -1572,14 +1572,18 @@ Config.Village = {
 	-- How many times each landmark's house grows over the size it is drawn at (the owner, 2026-11-17: a house body
 	-- at least 1.5 fishing piers wide and one pier deep, the Granary the largest; he approved these from the top-down
 	-- line-up). A fence keeps its own size and stands round the grown house, the yard before it as wide as that fence
-	-- (the owner, 2026-11-17). docs/VILLAGE_SCALE.md §6.
+	-- (the owner, 2026-11-17). docs/VILLAGE_SCALE.md §6. One a era (the owner, 2026-11-23: "những toà nhà cùng cấp có
+	-- kích thước tương đối đồng đều với nhau, những toà nhà cấp cao hơn thì to hơn một chút"): set from the line-up so
+	-- the six houses of an era are about one size (the cube root of body width x depth x height about 38, 40.5, 43,
+	-- 45.5, 48 studs, the Granary 1.15 times that), every body still 37 wide and 25 deep. The fence and yard stand
+	-- round the largest era's house.
 	HouseScale = {
-		Granary = 2.2,
-		Kitchen = 1.45,
-		Garden = 2.6,
-		BreedingHouse = 2.3,
-		TrainingHall = 1.9,
-		Boathouse = 2.45,
+		Granary = { 1.69, 1.38, 1.51, 1.44, 1.57 },
+		Kitchen = { 0.99, 1.06, 1.01, 1.32, 1.07 },
+		Garden = { 2.94, 2.9, 3.1, 3.02, 3.02 },
+		BreedingHouse = { 2.36, 2.23, 2.13, 2.74, 2.55 },
+		TrainingHall = { 2.12, 2.32, 2.29, 2.67, 2.54 },
+		Boathouse = { 2.47, 2.64, 2.93, 3.38, 3.36 },
 	},
 	-- The garden's beds by era (the owner, 2026-11-17: "more garden beds ... after the upgrades", then "only about four
 	-- beds, the rest of the soil for side works and ornaments"): the map's two, then one pair outside them BedPitch

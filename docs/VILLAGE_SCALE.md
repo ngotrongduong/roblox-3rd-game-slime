@@ -133,6 +133,27 @@ code since, seen in the Edit line-up `tools/map/lineup_preview.luau` with `tools
 | Training Hall | 1.9 | 16.5 / (0, 17.4) | 74 x 30 | about 43 x 25 |
 | Boathouse | 2.45 | 21 / (-2, 24.4) | 81 x 44 with the lighthouse | about 41 x 25 |
 
+**One K a era (the owner, 2026-11-23: "những toà nhà cùng cấp có kích thước tương đối đồng đều với nhau, những toà
+nhà cấp cao hơn thì to hơn một chút").** The table above was one K for all five eras; the line-up of all six at levels
+10 to 50 (`tools/map/lineup_preview.luau`, one row an era) showed the Granary at L50 2.3 times the Training Hall, and
+some houses smaller at a later era. Measured on the Blender bodies (width x depth x the height of the house over its
+footprint), `Config.Village.HouseScale` is now five Ks a house, so the cube root of w x d x h is about 38, 40.5, 43,
+45.5 and 48 studs at eras 1 to 5 for every house, the Granary 1.15 times that, every body still 37 wide and 25 deep:
+
+| Landmark | K, eras 1-5 | body at L50 (w x d x h) |
+|---|---|---|
+| Granary | 1.69 1.38 1.51 1.44 1.57 | 64 x 44 x 58 |
+| Kitchen | 0.99 1.06 1.01 1.32 1.07 | 59 x 46 x 40 |
+| Garden | 2.94 2.9 3.1 3.02 3.02 | 64 x 38 x 45 |
+| Breeding House | 2.36 2.23 2.13 2.74 2.55 | 76 x 34 x 45 |
+| Training Hall | 2.12 2.32 2.29 2.67 2.54 | 64 x 43 x 39 |
+| Boathouse | 2.47 2.64 2.93 3.38 3.36 | 61 x 50 x 38 |
+
+`Architecture.houseScale(name, era)` reads it; without an era it gives the largest, which the fences, yards and
+footprints are laid round. The Boathouse's back and the lighthouse now stand through the plot's wall at eras 4 and 5:
+the owner said that is fine and the village's ground may grow ("đè qua tường đất cũng không sao"). Shots:
+`docs/areas/village-v2/review/sizes-*.jpg`.
+
 In the code (2026-11-17):
 
 - K is `Config.Village.HouseScale`. Each landmark module builds at its drawn size (`raise`), then

@@ -1954,7 +1954,7 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 			-- (the front tank piped along the ground to the right bed's header, into its foot: drawn at the yard's
 			-- size from the grown tank, and kept from the house's growing)
 			local from = #m:GetChildren()
-			local tankX, tankZ = Architecture.grown("Garden", PIVOT_X, PIVOT_Z, 10.7, 20.1 - 0.83)
+			local tankX, tankZ = Architecture.grown("Garden", PIVOT_X, PIVOT_Z, 10.7, 20.1 - 0.83, era)
 			pipe({
 				Vector3.new(tankX, FLOOR + 0.5, tankZ + 0.3),
 				Vector3.new(tankX, FLOOR + 0.5, 13),
@@ -2040,7 +2040,7 @@ end
 function Garden.build(m: Instance, frame: CFrame, level: number)
 	local had = m:GetChildren()
 	raise(m, frame, level, had)
-	Architecture.grow(m, had, frame, "Garden", SPLIT_Z, PIVOT_X, PIVOT_Z)
+	Architecture.grow(m, had, frame, "Garden", (Garden.features(level)), SPLIT_Z, PIVOT_X, PIVOT_Z)
 end
 
 return Garden

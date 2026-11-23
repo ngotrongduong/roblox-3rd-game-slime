@@ -161,6 +161,11 @@
     smaller inside it (`dock-remodel.md`, "The owner's note: the pediment rebuilt"); the Training Hall's pediment
     lowered and widened, its vault raised, the shield smaller (`training-remodel.md`, "The owner's note: the roof as
     the sheet draws it"). Both uploaded and seen in Play at 50, front and back.
+  - The six houses sized by era (the owner, 2026-11-23): `Config.Village.HouseScale` is five Ks a house, so an era's
+    houses are about one size and each era a little bigger (`docs/VILLAGE_SCALE.md` §6, "One K a era"). Seen side by
+    side in the Edit line-up and on the plot in Play at levels 10 and 50 (`review/sizes-*.jpg`). The Boathouse pokes
+    through the plot's back wall at eras 4-5 (the owner: fine, the plot may grow). Not seen: walking into the smaller
+    Kitchen (K about 1) and Granary, a phone.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 

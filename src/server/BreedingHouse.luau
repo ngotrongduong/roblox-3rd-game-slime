@@ -1899,7 +1899,7 @@ end
 function BreedingHouse.build(m: Instance, area: CFrame, level: number)
 	local had = m:GetChildren()
 	raise(m, area, level, had)
-	Architecture.grow(m, had, area, "BreedingHouse", SPLIT_Z, PIVOT_X, PIVOT_Z)
+	Architecture.grow(m, had, area, "BreedingHouse", (BreedingHouse.features(level)), SPLIT_Z, PIVOT_X, PIVOT_Z)
 end
 
 return BreedingHouse

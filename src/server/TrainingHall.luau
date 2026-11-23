@@ -1903,7 +1903,7 @@ end
 function TrainingHall.build(m: Instance, area: CFrame, level: number)
 	local had = m:GetChildren()
 	raise(m, area, level, had)
-	Architecture.grow(m, had, area, "TrainingHall", SPLIT_Z, PIVOT_X, PIVOT_Z)
+	Architecture.grow(m, had, area, "TrainingHall", (TrainingHall.features(level)), SPLIT_Z, PIVOT_X, PIVOT_Z)
 end
 
 return TrainingHall

@@ -471,7 +471,7 @@ function Granary.footprint(level: number): (number, number, number, number)
 	elseif era == 5 then
 		x0, z1 = SILOS_5[3][1] - SILO_5_CAP - 1.6, SILOS_5[3][2] + SILO_5_CAP + 1.6
 	end
-	return Architecture.grownBox("Granary", SPLIT_Z, PIVOT_X, PIVOT_Z, x0, L.hw + 17, 0, z1)
+	return Architecture.grownBox("Granary", SPLIT_Z, PIVOT_X, PIVOT_Z, x0, L.hw + 17, 0, z1, era)
 end
 
 -- where a wall's bays fall (as Architecture.timber sets its posts), so windows sit between posts
@@ -2274,7 +2274,7 @@ end
 function Granary.build(m: Instance, frame: CFrame, level: number)
 	local had = m:GetChildren()
 	raise(m, frame, level)
-	Architecture.grow(m, had, frame, "Granary", SPLIT_Z, PIVOT_X, PIVOT_Z)
+	Architecture.grow(m, had, frame, "Granary", (Granary.features(level)), SPLIT_Z, PIVOT_X, PIVOT_Z)
 end
 
 return Granary

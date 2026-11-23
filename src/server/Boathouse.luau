@@ -1835,7 +1835,7 @@ end
 function Boathouse.build(m: Instance, area: CFrame, level: number)
 	local had = m:GetChildren()
 	raise(m, area, level)
-	Architecture.grow(m, had, area, "Boathouse", SPLIT_Z, PIVOT_X, PIVOT_Z, BACK)
+	Architecture.grow(m, had, area, "Boathouse", (Boathouse.features(level)), SPLIT_Z, PIVOT_X, PIVOT_Z, BACK)
 end
 
 return Boathouse
