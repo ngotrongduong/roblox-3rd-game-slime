@@ -190,3 +190,83 @@ gone from `village_ids.json`).
 Ranks: end rib, eave and rail thickest (FM 0.726), vault ribs 0.46 wide, posts 0.45 set back, purlins and glazing bars 0.14 wide / 0.1 deep, braces 0.23. Ribs land on the eave beam; purlins stop between ribs. Rivets (r 0.13) on the middle line: 4 on each long face at the post rails, 6 on each side's lower band, 2 on each side's upper band, 7 along the ridge; audit ok.
 
 Pipes: the two roof pipes now start in a vent box on the clerestory wall (collar at its face), run straight 6.4 out with a ball elbow, drop to a saddle on a vault rib with a boot collar (before: ends on curved glass). The water tower pipe now ends in a collar sunk into the plinth wall at FLOOR+0.55 (before: touching the face); its riser has a collar at the base. Rebuilt and need upload: `GardenBody4_*` (7 slots, `mesh = 0` until then).
+
+## Era 5 (levels 41 to 50), 2026-11-23
+
+Sheet `views/garden_views_era5.webp` (2 x 2: front, left / back, right), the front gridded every 10 px
+(`tools/map/sheet_grid.py`). Scale: the front's 640 px are the house's 20 studs, **32 px a stud**; heights from each
+view's ground line (the lawn: front and left y 470, back and right y 945). Builder `garden5()` in
+`tools/blender/landmark_bodies.py`, called from `garden_set(5)` as `garden4()` is for era 4 (the old inline palm house
+is gone); it uses the capital's moulds (`cl_pilaster`, `cl_entablature`, `cl_column`) and `arch_core`, `ring_band`.
+
+### Measured (drawn / before / new)
+
+| What | Drawn | Before (parts) | New |
+| --- | --- | --- | --- |
+| Front width | 20 (640 px) | hall 11 + wings to 20 | 20 (`hw` 10), one block |
+| Depth | about 14 (side views 440 px) | 10 | 10: INFERRED, the plot |
+| Plinth | 0.62 | 0.5 stylobate | 0.6, cap to 0.72; the front's 1.8 deep under the columns |
+| Columns | 4 free, x 4.6 and 9.3, capitals to 5.7 | 4 at 3.5 and 5.3 | 4 at 4.6 and 9.3, r 0.45, 0.72 to 5.6 |
+| Entablature | 5.7 to 6.9 | a slab 8.8 to 9.8 | 5.6 to 6.95 all round, 1.2 out over the columns |
+| Great arch | half 3.16, spring 4.06, crown 5.56 | half 2.6, spring 5.2, R 2.4 | half 3.2, spring 4.0, crown 5.3, archivolt to 5.6 |
+| Pediment | base 6.9, apex 9.5, half 5.3 | tiled gable 9.8 to 13 | marble, 6.95 to 9.5, eaves x 5.3, roof 1.6 deep |
+| Hall attic | top 7.97 (back, sides) | none | x 5, 6.95 to 8.0, cornice and gold band |
+| Wing windows | 2.5 x 3.9 at x 6.85 | 3 per wing at 0.85 | `Window_Palace` 1.0 at x 6.95 (front), 7.05 (back) |
+| Side windows | one big, two small | one | big 0.95 at z +2.7; small 0.42 at +6.3, +8.1 |
+| Back | door 2 x 3.1, three small windows over it | plank door | plank door (Shutters, brown) 2 x 3.6, three 0.42 windows at 5.1 |
+| Wing domes | r 2.27 at x 6.9, top 10.6 | r 1.85 on wings | r 2.1 at x 7.4, z +3.4, on the deck at 6.95 |
+| Great dome | r 4.85, base 8.6, top 14.2 | r 3.6 on a drum to 15.6 | r 4.4 on the attic deck (drum 8.0 to 8.5), z +5.7 |
+| Emblem | wreath 3.3 x 2.1, smiley 1.1 | laurel 0.5, slime 0.75 on a shelf | laurel 0.34 (1.8 x 1.5), slime 0.45, inside the tympanum |
+
+### The sheet's absurd points, and what is built instead (item 29)
+
+- The wreath runs below the pediment's base onto the arch's crown, over the entrance: built clear inside the tympanum
+  (6.95 to 8.7 at its middle), its width measured against the pediment, not the front.
+- Its lanterns hang over the arch's shoulders, inside the opening: hung beside it (x 3.75, under the entablature), so
+  nothing stands over the entrance.
+- The pediment's horizontal cornice is broken by the arch: built whole, the archivolt's gold edge meeting the
+  entablature's foot.
+- The domes are glass with gold ribs, drawn as part of the house: they stay the ladder's features 24 and 25 (the kit's
+  `RoyalDome` at 0.75 of its height, its shell in Glass), so levels 41 to 49 show the flat decks.
+- The sheet is about 14 deep; the plot gives 10, so the side views' two bays are compressed into one big and one
+  two-window bay.
+- No rivets: marble and gold have none. No pipes: the sheet has none, and the tower's era-4 pipe was never this era's.
+
+### Ranks (marble)
+
+Entablature (1.2 out at the front over the columns) > pilasters (0.8 wide, 0.3 proud) > plinth cap > attic cornice >
+course lines (0.04 proud, every 1.15, broken round windows, arch and door).
+
+### What the module does (`Garden.luau`, era 5)
+
+- `LOOKS[5]`: hw 10, wallH 6.95, rise 2.55; `shutters` brown (176, 112, 58, Wood) for the back door.
+- Ghosts: `FrontWall` piers and the wall over the arch (`archWall`, half 3.2), `SideWall`, `BackWall` (to 8.0 in the
+  middle), `WingRoof` (the decks), `Stylobate` (0.72, a step beside the arch); invisible `ColumnStop`s at the four
+  columns; a visible `HouseFloor`. The old wings, balustrades, columns, entablature, gable roof and its ridge rod went.
+- Lanterns (wall lamps 0.6) at x 3.75, y 4.9; the ivy (13) at x 9.3 behind the outer columns.
+- 23 the laurel and slime on the tympanum, foot 7.25; before 23 a gold boss there.
+- 24 drums 1.9 round on the wings' decks at x 7.4, z 21.9, domes 2.1; 25 a drum 4.2 on the attic at z 24.2, the dome
+  4.4. The palm under the old dome went (it was hidden inside it).
+- The shelves inside the hall's middle bay (half 4.4), the back door 1.2 clear. The unused `column` helper went.
+
+### Windows (ours, `Window_Palace`, both faces)
+
+Front x 6.95 and -6.95, y 3.1, scale 1.0; back x 7.05 and -7.05, y 3.1, 1.0, and x -1.7, 0, 1.7, y 5.1, 0.42; sides
+x 10 and -10 at z 21.2 (y 3.1, 0.95), 24.8 and 26.6 (y 2.4, 0.42). 26 openings (13 windows), written into
+`openings.json` as `Garden5` for the build (26 of 26 cut), to be replaced by the preview's list.
+
+### Numbers
+
+GardenBody5: 7,628 triangles (Stone 1,024, Wall 1,540, Beam 2,804, Gold 2,188, Shutters 72), 5 meshes; RIVETS none.
+Config rows: `GardenBody5_Stone`, `_Wall`, `_Beam`, `_Gold`, `_Shutters` (`mesh = 0` until the upload); `_Roof` and
+`_Glass` removed.
+
+### Rounds
+
+1. First build, 7,624: the front overlay (`sheet_compare.py`, ground 470 / 560, 32 / 31.3 px a stud) matched the width,
+   columns, entablature and pediment; the arch's crown stood 0.5 under the sheet's.
+2. The arch to spring 4.0, rise 1.3, its archivolt thinner (crown 5.3): 7,624.
+3. The back's three small windows were half under the middle's entablature in the cut: down to 5.1: 7,628.
+
+Still differs: the sheet's windows are taller (ours are the standard frame), the wreath smaller, the plan 10 deep not 14,
+the domes are the kit's dome, not the sheet's riveted glass. Not seen: Studio, Play or a phone.

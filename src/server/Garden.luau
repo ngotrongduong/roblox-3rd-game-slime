@@ -232,10 +232,10 @@ local LOOKS: { Look } = {
 		},
 	},
 	{ -- 5 capital
-		hw = 5.5,
+		hw = 10, -- (the palm house's half front, measured on the four-side sheet: garden-remodel.md, "Era 5")
 		depth = 10,
-		wallH = 9,
-		rise = 3.2,
+		wallH = 6.95, -- (the entablature's cornice, the wings' decks; the hall's attic stands to 8)
+		rise = 2.55, -- (the pediment, to 9.5)
 		-- (the sheet's marble is warm, a faint pink in it)
 		wall = C(248, 236, 232),
 		lower = C(226, 210, 206),
@@ -245,7 +245,7 @@ local LOOKS: { Look } = {
 		roof = C(44, 84, 170),
 		frame = C(236, 192, 76),
 		glass = C(250, 204, 112),
-		shutters = C(236, 192, 76),
+		shutters = C(176, 112, 58), -- (the back's plank door, the body's Shutters mesh)
 		cloth = C(40, 70, 160),
 		gold = C(236, 192, 76),
 		accent = C(206, 128, 72),
@@ -258,6 +258,7 @@ local LOOKS: { Look } = {
 			roof = M.ClayRoofTiles,
 			gold = M.Foil,
 			accent = M.Metal,
+			shutters = M.Wood,
 		},
 	},
 }
@@ -425,12 +426,12 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 	local function ours(cf: CFrame, s: number, kind: string?, sy: number?)
 		if kind then
 			piece(kind, cf, s, sy or s, s, L.beam)
-		elseif piece(own, cf, s, s, s, L.board) then
+		elseif piece(own, cf, s, sy or s, s, L.board) then
 			piece(
 				own .. "_Frame",
 				cf,
 				s,
-				s,
+				sy or s,
 				s,
 				if era == 1 or era == 4 then L.beam elseif era == 5 then L.stone else L.frame
 			)
@@ -438,7 +439,7 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 				own .. "_Trim",
 				cf,
 				s,
-				s,
+				sy or s,
 				s,
 				if era == 1 then ROPE else L.gold,
 				if era == 1 then M.SmoothPlastic else nil
@@ -446,9 +447,9 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		end
 	end
 	-- ... on both faces of a wall `T` thick, where the room behind it is seen
-	local function oursBoth(x: number, y: number, z: number, out: Vector3, s: number)
-		ours(b.face(x, y, z, out), s)
-		ours(b.face(x - out.X * T, y, z - out.Z * T, -out), s)
+	local function oursBoth(x: number, y: number, z: number, out: Vector3, s: number, sy: number?)
+		ours(b.face(x, y, z, out), s, nil, sy)
+		ours(b.face(x - out.X * T, y, z - out.Z * T, -out), s, nil, sy)
 	end
 	-- a tiled cone roof `r` round at the eave and `up` high, the middle of its foot at `cf`
 	local function coneRoof(cf: CFrame, r: number, up: number, colour: Color3)
@@ -460,27 +461,15 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		end
 	end
 	-- the capital's dome in the era's roof tiles (the owner, 2026-11-17: a dome wears its era's roof), `r` round, on its drum's top at `cf`: golden ribs, a lantern and a finial
+	-- (the sheet's domes are blue GLASS, lower than the kit's: 0.75 of its height, the shell in Glass)
 	local function dome(cf: CFrame, r: number)
-		if piece("RoyalDome_Gold", cf, r, r, r, L.gold, M.Metal) then
-			piece("RoyalDome_Shell", cf, r, r, r, L.roof)
+		if piece("RoyalDome_Gold", cf, r, r * 0.75, r, L.gold, M.Metal) then
+			piece("RoyalDome_Shell", cf, r, r * 0.75, r, L.roof, M.Glass)
 		else
 			b.ball("Dome", r, cf, L.roof)
 			b.cyl("DomeLantern", r * 0.2, r * 0.5, cf * CFrame.new(0, r * 1.2, 0), L.gold, M.Metal, false)
 			b.ball("Finial", r * 0.14, cf * CFrame.new(0, r * 1.55, 0), L.gold, M.Metal)
 		end
-	end
-	-- a column `r` round from `y0` to `y1`: its base and capital from the kit
-	local function column(x: number, z: number, y0: number, y1: number, r: number)
-		local s = r / 0.5 -- (the meshes are drawn for a shaft one stud through)
-		local foot, head = 0.4, 0.4
-		if piece("Column_Base", b.at(x, y0, z), s, s, s, L.gold) then
-			foot, head = 0.45 * s, 0.7 * s
-			piece("Column_Capital", b.at(x, y1 - head, z), s, s, s, L.gold)
-		else
-			b.cyl("ColumnFoot", r + 0.2, 0.4, b.at(x, y0 + 0.2, z), L.stone, nil, false)
-			b.cyl("ColumnHead", r + 0.2, 0.4, b.at(x, y1 - 0.2, z), L.gold, nil, false)
-		end
-		b.cyl("Column", r, y1 - y0 - foot - head, b.at(x, (y0 + foot + y1 - head) / 2, z), L.wall)
 	end
 	-- a balustrade from (xa, za) to (xb, zb), its foot at `y`: a post about every four studs (`first` and `last`
 	-- say whether its two ends get one), an urn on each when asked
@@ -1574,131 +1563,81 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		-- (the back door's half width 2.05 stays clear of the shelves)
 		interior(hw - 0.4, zb - T, FLOOR + 0.2, top - 1.2, 2.05)
 	else
-		-- A PALM HOUSE: a marble hall behind four columns and a pediment, a wing each side under a balustrade
-		local aw, spring, R = 2.6, FLOOR + 5, 2.4
+		-- A PALM HOUSE: the body from Blender (tools/blender/landmark_bodies.py `garden5`, measured on
+		-- views/garden_views_era5.webp): white marble 20 wide, ONE great arch in its front between four free columns
+		-- under an entablature all round, a pediment over the middle, the hall's attic behind it over the wings' decks,
+		-- arched windows (ours) in the wings, sides and back, the back's plank door. What stands here is the floor, the
+		-- colliders (ghosts under the body), the windows, the lanterns, the ivy and the ladder's features.
+		local aw, spring, R = 3.2, 4, 1.3 -- the great arch (the body's)
+		local ent, cornice, attic = 5.6, 6.95, 8 -- the entablature's foot, its top (the wings' decks), the hall's attic
 		local zf = HZ + T / 2
-		local wx = 10 -- the wings' outer walls
-		local wz0, wz1 = HZ + 0.9, zb - 0.4
-		local wh = FLOOR + 6.4 -- the wings' roofs
-		local pz = HZ - 1.9 -- the portico's front
-		local et = top + 0.6 -- the entablature's top
-		slab("HouseFloor", -wx - 0.3, wx + 0.3, FLOOR, FLOOR + 0.25, wz0 - 0.6, zb + 0.2, L.stone)
-		slab("Stylobate", -hw - 1.2, hw + 1.2, FLOOR, FLOOR + 0.25, pz - 1, HZ, L.stone)
-		slab("Stylobate", -hw - 0.7, hw + 0.7, FLOOR + 0.25, FLOOR + 0.5, pz - 0.5, HZ, L.wall)
-		local front = b.face(0, 0, HZ, FRONT) * CFrame.new(0, 0, -0.1)
+		slab("HouseFloor", -hw + T, hw - T, FLOOR, FLOOR + 0.2, HZ, zb - T, L.stone)
 		for _, s in { -1, 1 } do
-			slab("FrontWall", s * aw, s * hw, FLOOR, top, HZ, HZ + T, L.wall)
-			slab("SideWall", s * (hw - T), s * hw, FLOOR, top, HZ + T, zb, L.wall)
-			for _, x in { 3.5, 5.3 } do
-				column(s * x, HZ - 1.2, FLOOR + 0.5, top - 0.4, 0.45)
+			slab("FrontWall", s * aw, s * hw, FLOOR, cornice, HZ, HZ + T, L.wall)
+			slab("SideWall", s * (hw - T), s * hw, FLOOR, cornice, HZ + T, zb, L.wall)
+			-- (the stylobate the columns stand on, a step up beside the arch)
+			slab("Stylobate", s * aw, s * (hw + 0.3), 0, 0.72, HZ - 1.83, HZ, L.stone)
+			for _, x in { 4.6, 9.3 } do
+				b.box("ColumnStop", 1.1, ent - 0.72, 1.1, b.at(s * x, (0.72 + ent) / 2, HZ - 0.85), L.wall).Transparency =
+					1
 			end
-			lantern(b.at(s * 4.4, top - 0.4, HZ - 1.1), true)
-			-- a wing: marble walls round a lit arched window, a flat roof under a balustrade
-			local x0, x1 = s * hw, s * wx
-			slab("WingWall", x0, x1, FLOOR, wh, wz0, wz0 + T, L.wall)
-			slab("WingWall", s * (wx - T), x1, FLOOR, wh, wz0 + T, wz1, L.wall)
-			slab("WingWall", x0, x1, FLOOR, wh, wz1 - T, wz1, L.wall)
-			slab("WingRoof", x0, s * (wx + 0.3), wh, wh + 0.4, wz0 - 0.3, wz1 + 0.3, L.stone)
-			local wface = b.face(s * (hw + wx) / 2, 0, wz0, FRONT) * CFrame.new(0, 0, -0.1)
-			b.trim("WingCornice", wx - hw + 0.4, 0.25, 0.3, wface * CFrame.new(0, wh + 0.2, -0.3), L.gold)
-			b.trim("WingPlinth", wx - hw, 0.8, 0.3, wface * CFrame.new(0, FLOOR + 0.4, 0), L.stone)
-			b.trim(
-				"Pilaster",
-				0.7,
-				wh - FLOOR,
-				0.3,
-				wface * CFrame.new(-s * (wx - hw - 0.7) / 2, (FLOOR + wh) / 2, 0),
-				L.beam
-			)
-			-- our windows: the wing's front, back and outer side (the Blender body's own frames are gone)
-			ours(b.face(s * (hw + wx) / 2 - s * 0.2, FLOOR + 3.4, wz0, FRONT), 0.85)
-			ours(b.face(s * (hw + wx) / 2, FLOOR + 3.7, wz1, BACK), 0.85)
-			ours(b.face(s * wx, FLOOR + 3.7, (wz0 + wz1) / 2, Vector3.new(s, 0, 0)), 0.85)
-			balustrade(x0 + s * 0.3, wz0, s * wx, wz0, wh + 0.4, L.wall, true, true, true)
-			balustrade(s * wx, wz0, s * wx, wz1, wh + 0.4, L.wall, false, false, true)
-			-- (13, in marble: the owner's Meshy flowering vine up each wing's outer corner)
-			painted("Ivy_Corner", b.face(s * (wx - 0.7), FLOOR + 3.1, wz0, FRONT), 0.4, 0.14)
+			-- a lantern each side of the arch, under the entablature, clear of the opening and its archivolt
+			lamp(b.face(s * 3.75, 4.9, HZ, FRONT), 0.6, true)
+			-- (13, in marble: the owner's Meshy flowering vine up each outer corner, behind its column)
+			painted("Ivy_Corner", b.face(s * 9.3, 3.1, HZ, FRONT), 0.4, 0.14)
+			-- our windows (Window_Palace) on both faces: the wings' front and back, a big and two small in each side (the
+			-- big ones tall in their bays as drawn, about 2.8 by 3.75: at 1 they stood small in the middle of the bay)
+			oursBoth(s * 6.95, 3.0, HZ, FRONT, 1.15, 1.4)
+			oursBoth(s * 7.05, 3.0, zb, BACK, 1.15, 1.4)
+			local out = Vector3.new(s, 0, 0)
+			oursBoth(s * hw, 3.0, HZ + 2.7, out, 1.1, 1.35)
+			oursBoth(s * hw, 2.4, HZ + 6.3, out, 0.42)
+			oursBoth(s * hw, 2.4, HZ + 8.1, out, 0.42)
 			if f >= 24 then
-				-- 24 small blue glass domes with gold ribs on the two side wings
-				local dx, dz = s * (hw + wx) / 2 + s * 0.2, (wz0 + wz1) / 2 + 0.4
-				b.cyl("WingDrum", 1.95, 0.9, b.at(dx, wh + 0.85, dz), L.wall)
-				b.cyl("WingDrumBand", 2.05, 0.22, b.at(dx, wh + 1.3, dz), L.gold, M.Metal, false)
-				dome(b.at(dx, wh + 1.3, dz), 1.85)
+				-- 24 small blue glass domes with gold ribs on the wings' decks (the sheet's: over the front bays)
+				local dx, dz = s * 7.4, HZ + 3.4
+				b.cyl("WingDrum", 1.9, 0.5, b.at(dx, cornice + 0.25, dz), L.wall)
+				b.cyl("WingDrumBand", 2, 0.2, b.at(dx, cornice + 0.5, dz), L.gold, M.Metal, false)
+				dome(b.at(dx, cornice + 0.6, dz), 2.1)
 			end
 		end
-		archWall("FrontWall", aw, spring, R, top, zf, T, L.wall)
-		archRing("ArchGold", aw + 0.15, spring, R + 0.15, HZ - 0.1, 0.3, 0.3, L.gold)
-		b.trim("Keystone", 0.8, 1, 0.5, front * CFrame.new(0, spring + R + 0.2, -0.1), L.gold)
-		slab("BackWall", -hw, hw, FLOOR, top, zb - T, zb, L.wall)
-		-- the entablature on the columns, the pediment roof over the hall
-		slab("Entablature", -hw - 0.6, hw + 0.6, top - 0.4, et, pz + 0.1, HZ, L.wall)
-		for _, y in { top - 0.3, et - 0.1 } do
-			b.trim("Frieze", hw * 2 + 1.4, 0.2, 0.2, b.face(0, y, pz + 0.1, FRONT) * CFrame.new(0, 0, -0.1), L.gold)
+		archWall("FrontWall", aw, spring, R, cornice, zf, T, L.wall)
+		slab("BackWall", -hw, hw, FLOOR, cornice, zb - T, zb, L.wall)
+		slab("BackWall", -5, 5, cornice, attic, zb - T, zb, L.wall)
+		slab("WingRoof", -hw, hw, cornice - 0.3, cornice, HZ, zb, L.wall)
+		-- the three small windows over the back door
+		for _, x in { -1.7, 0, 1.7 } do
+			oursBoth(x, 5.1, zb, BACK, 0.42)
 		end
-		local rz = (pz + zb) / 2
-		b.gable(b.at(0, et, rz) * turn, zb - pz, hw * 2 + 1.2, rise, 0.5, L.roof, L.wall, L.gold)
 		if f >= 23 then
-			-- 23 a golden slime between gold laurels on the pediment (the game's own slime; the owner's Meshy laurel)
-			local foot = b.at(0, et + 0.15, pz - 0.55)
-			b.trim("CrestShelf", 2.6, 0.2, 1, b.at(0, et + 0.05, pz - 0.4), L.gold, M.Metal)
-			b.slime(foot, 0.75, L.gold)
-			if not painted("Laurel_Gold", b.face(0, et + 1.25, pz, FRONT), 0.5) then
+			-- 23 a golden slime between gold laurels on the pediment (the game's own slime; the owner's Meshy laurel),
+			-- measured clear inside the tympanum (6.95 to 8.7 at its middle; the sheet's ran over its base): 1.8 wide
+			local foot = b.at(0, cornice + 0.3, HZ - 0.3)
+			b.slime(foot, 0.45, L.gold)
+			if not painted("Laurel_Gold", b.face(0, cornice + 0.85, HZ, FRONT), 0.34) then
 				for _, s in { -1, 1 } do
 					b.trim(
 						"Laurel",
-						0.3,
-						1.6,
+						0.25,
+						1.2,
 						0.2,
-						b.face(s * 1.2, et + 1, pz, FRONT) * CFrame.Angles(0, 0, -s * 0.3),
+						b.face(s * 0.8, cornice + 0.8, HZ, FRONT) * CFrame.Angles(0, 0, -s * 0.3),
 						L.gold
 					)
 				end
 			end
 		else
-			b.disc("PedimentBoss", 0.9, 0.25, b.face(0, et + 1.1, pz, FRONT), L.gold, M.Metal)
+			b.disc("PedimentBoss", 0.6, 0.25, b.face(0, cornice + 0.85, HZ, FRONT), L.gold, M.Metal)
 		end
 		if f >= 25 then
-			-- 25 the great blue glass dome with gold ribs and a gold lantern over the palm house, a palm under it
-			local dr = 3.7
-			local dy = et + rise + 0.6
-			b.cyl("Drum", dr, dy - top, b.at(0, (top + dy) / 2, zc), L.wall)
-			b.cyl("DrumBand", dr + 0.15, 0.35, b.at(0, dy - 0.15, zc), L.gold, M.Metal, false)
-			b.cyl("DrumBand", dr + 0.12, 0.25, b.at(0, et + rise - 0.6, zc), L.gold, M.Metal, false)
-			for k = 0, 7 do
-				local a = k * math.pi / 4 + math.pi / 8
-				b.trim(
-					"DrumWindow",
-					1,
-					1.3,
-					0.2,
-					b.at(0, dy - 1.2, zc) * CFrame.Angles(0, a, 0) * CFrame.new(0, 0, -dr),
-					L.glass,
-					M.Neon
-				)
-			end
-			dome(b.at(0, dy, zc), dr - 0.1)
-			b.cyl("PalmTrunk", 0.3, 2.6, b.at(0, dy + 1.3, zc), BOX, nil, false)
-			for k = 0, 5 do
-				local a = k * math.pi / 3
-				b.beam(
-					"PalmLeaf",
-					0.9,
-					0.15,
-					Vector3.new(0, dy + 2.6, zc),
-					Vector3.new(math.cos(a) * 2.2, dy + 3.3, zc + math.sin(a) * 2.2),
-					LEAF
-				)
-			end
-		else
-			b.rod(
-				"RidgeGold",
-				0.22,
-				Vector3.new(0, et + rise + 0.3, pz - 0.4),
-				Vector3.new(0, et + rise + 0.3, zb + 0.4),
-				L.gold
-			)
+			-- 25 the great blue glass dome with gold ribs and a gold lantern on the hall's attic, behind the pediment
+			local dz = HZ + 5.7
+			b.cyl("Drum", 4.2, 0.5, b.at(0, attic + 0.25, dz), L.wall)
+			b.cyl("DrumBand", 4.3, 0.2, b.at(0, attic + 0.5, dz), L.gold, M.Metal, false)
+			dome(b.at(0, attic + 0.6, dz), 4.4)
 		end
-		interior(hw - T, zb - T, FLOOR + 0.25, 7.4)
+		-- (the shelves inside the hall's middle bay, clear of the wings' back windows and the back door)
+		interior(4.4, zb - T, FLOOR + 0.2, 6.2, 1.2)
 	end
 	shell(false)
 

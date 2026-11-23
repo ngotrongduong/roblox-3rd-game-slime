@@ -135,6 +135,11 @@
     tower with its crown, the loggia with its small dome; the chef emblem at 0.8 so it sits clear inside the
     pediment. `KitchenBody5` (18,234 triangles) uploaded, 26 window faces open, seen at level 50
     (`review/kitchen-era5-l50-*.jpg`). Next: the Garden, the Breeding House, the Training Hall, the Dock.
+  - The Garden's era 5 done (`garden-remodel.md`, "Era 5"): `garden5()`, a white marble block 20 by 10 on a plinth,
+    one great open arch with a gold-edged archivolt, four free columns under an entablature all round, a pediment
+    with the slime's laurel clear inside it, flat decks under three blue glass domes; tall windows in their bays
+    (scaled 1.15 x 1.4 after the Play look: at 1 they stood small mid-bay), a plank door at the back. `GardenBody5`
+    (7,628 triangles) uploaded, 26 window faces open, seen at level 50 (`review/garden-era5-l50-*.jpg`).
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 
