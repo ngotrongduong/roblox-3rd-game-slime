@@ -430,7 +430,8 @@ function KitchenStages.build(area: Instance, frame: CFrame, level: number): Mode
 			and YardKit.prop(m, "PicnicTable", {
 				{ "Planks", tt.walls, tt.wallMat },
 				{ "Frame", tt.frame, tt.frameMat },
-				{ "Shade", shade, Enum.Material.Fabric },
+				-- (Fabric reads as a dark knit on this mesh)
+				{ "Shade", shade, Enum.Material.SmoothPlastic },
 				{ "Pole", tt.frame, tt.frameMat },
 			}, at(x, 0, z), 1)
 		if not worn then
@@ -454,7 +455,7 @@ function KitchenStages.build(area: Instance, frame: CFrame, level: number): Mode
 		local jug = bit(
 			"Jug",
 			Vector3.new(0.5, 0.8, 0.5),
-			at(x, 2.95, z - 0.5),
+			at(x + 0.6, 2.95, z - 0.5),
 			Color3.fromRGB(200, 230, 245),
 			Enum.Material.Glass
 		) :: Part

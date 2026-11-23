@@ -1704,5 +1704,36 @@
 			"DockBody5_Stone": 86057664152792,
 			"DockBody5_Wall": 132631230773032
 		}
+	},
+	"PicnicTable": {
+		"model": 102885755474375,
+		"texture": 0,
+		"pieces": {
+			"PicnicTable_Frame": 77540368165045,
+			"PicnicTable_Planks": 116113889373116,
+			"PicnicTable_Pole": 83756614718093,
+			"PicnicTable_Shade": 116073226352678
+		}
+	},
+	"StoreHutRoyal": {
+		"model": 132250119368338,
+		"texture": 0,
+		"pieces": {
+			"StoreHutRoyal_Door": 102164552835814,
+			"StoreHutRoyal_Gold": 134048301496720,
+			"StoreHutRoyal_Marble": 88940817476779,
+			"StoreHutRoyal_Roof": 116378193834591
+		}
+	},
+	"YardHoist": {
+		"model": 106980749968352,
+		"texture": 0,
+		"pieces": {
+			"YardHoist_Iron": 112246422385103,
+			"YardHoist_Rope": 92213334146875,
+			"YardHoist_Sack": 135558810779499,
+			"YardHoist_Stone": 108675970774496,
+			"YardHoist_Timber": 125745038458313
+		}
 	}
 }

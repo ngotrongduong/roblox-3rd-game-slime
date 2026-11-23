@@ -959,6 +959,45 @@ Config.LibraryKit = {
 		ToolStoreRoyal_Glass = {
 			{ mesh = 136223009795590, tex = "", size = { 6.27, 5.1, 0.6 }, at = { -0.335, 2.55, -3.8 } },
 		},
+		YardHoist_Iron = {
+			{ mesh = 112246422385103, tex = "", size = { 1.084, 9.7, 8.602 }, at = { 0, 5.65, -3.759 } },
+		},
+		YardHoist_Rope = {
+			{ mesh = 92213334146875, tex = "", size = { 0.52, 2.11, 0.495 }, at = { 0, 7.435, -7.7 } },
+		},
+		YardHoist_Sack = {
+			{ mesh = 135558810779499, tex = "", size = { 1.72, 1.9, 1.341 }, at = { 0, 5.85, -7.7 } },
+		},
+		YardHoist_Stone = {
+			{ mesh = 108675970774496, tex = "", size = { 2, 0.8, 2 }, at = { 0, 0.4, 0 } },
+		},
+		YardHoist_Timber = {
+			{ mesh = 125745038458313, tex = "", size = { 1, 9.44, 9.4 }, at = { 0, 5.52, -4 } },
+		},
+		StoreHutRoyal_Door = {
+			{ mesh = 102164552835814, tex = "", size = { 3.3, 4.8, 0.14 }, at = { 0, 2.9, -1.99 } },
+		},
+		StoreHutRoyal_Gold = {
+			{ mesh = 134048301496720, tex = "", size = { 7.92, 9.53, 4.92 }, at = { 0, 5.265, 0 } },
+		},
+		StoreHutRoyal_Marble = {
+			{ mesh = 88940817476779, tex = "", size = { 8.2, 7.15, 5.2 }, at = { 0, 3.575, 0 } },
+		},
+		StoreHutRoyal_Roof = {
+			{ mesh = 116378193834591, tex = "", size = { 8.1, 1.915, 5.136 }, at = { 0, 8.058, 0 } },
+		},
+		PicnicTable_Frame = {
+			{ mesh = 77540368165045, tex = "", size = { 3.44, 2.456, 3.8 }, at = { 0, 1.17, 0 } },
+		},
+		PicnicTable_Planks = {
+			{ mesh = 116113889373116, tex = "", size = { 4.8, 1.175, 3.52 }, at = { 0, 1.913, 0 } },
+		},
+		PicnicTable_Pole = {
+			{ mesh = 83756614718093, tex = "", size = { 4.092, 6.23, 4.092 }, at = { 0, 3.115, 0 } },
+		},
+		PicnicTable_Shade = {
+			{ mesh = 116073226352678, tex = "", size = { 4.527, 1.372, 4.527 }, at = { 0, 5.114, 0 } },
+		},
 	},
 	-- how long a stage waits for the meshes before it leaves a library prop out (seconds)
 	WaitSeconds = 15,

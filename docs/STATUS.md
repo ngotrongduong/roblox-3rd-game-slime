@@ -38,6 +38,10 @@
   goes once the dock has its own lamps. The fourth rod stand on the blue rock is by design (`PAIR_OK`); the pond's
   low banks are not "sunk" (`LOW_GROUND`); the measure finds the pond's frame from its plot column and row, as
   AreaUpgrade builds it. L10–L50: `OVERLAPS 0` at all 14 levels. Seen top-down in Play at L50. No new Blender piece.
+- **Uploaded through "Slime" and worn** (same day): `PicnicTable`, `YardHoist`, `StoreHutRoyal` (ids in
+  `art/models/village_ids.json`, rows in `Config.LibraryKit`). Seen in Play upright and in their colours; their cloth
+  (sunshade, rope, sack) is SmoothPlastic, as Fabric read as a dark knit on these meshes. Kitchen and Granary measured
+  again with the real meshes: `OVERLAPS 0` at all 14 levels.
 
 ## 2026-11-20 — era 2: gable rafters, the smaller tile, the Garden's era 2
 

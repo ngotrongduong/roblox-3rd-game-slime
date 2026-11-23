@@ -610,8 +610,9 @@ function PantryStages.build(area: Instance, frame: CFrame, level: number): Model
 			{ "Timber", tf.frame, tf.frameMat },
 			{ "Iron", iron, Enum.Material.Metal },
 			{ "Stone", tf.base, tf.baseMat },
-			{ "Rope", Color3.fromRGB(226, 196, 140), Enum.Material.Fabric },
-			{ "Sack", Color3.fromRGB(222, 200, 150), Enum.Material.Fabric },
+			-- (Fabric reads as a dark knit on these meshes)
+			{ "Rope", Color3.fromRGB(226, 196, 140), Enum.Material.SmoothPlastic },
+			{ "Sack", Color3.fromRGB(222, 200, 150), Enum.Material.SmoothPlastic },
 		}, frame * CFrame.lookAt(base, over), scale)
 		if not worn then
 			local hm = Instance.new("Model")
