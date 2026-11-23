@@ -19,6 +19,8 @@ local player = Players:GetPlayers()[1]
 local plotN = player:GetAttribute("Plot") or 1
 local area = workspace.Map:FindFirstChild("Plot" .. plotN):FindFirstChild(areaName)
 local changed = ServerStorage.VillageEvents.AreaLevelChanged
+-- a house piece that stands in a prop by design (the Garden's irrigation arches have their feet in the beds' soil)
+local FITS = { Beds = "^IrrigationArch" }
 local SKIP = {} -- names that are not props (the area's own markers)
 for _, n in { "UpgradePoint", "Highlight" } do
 	SKIP[n] = true
@@ -150,7 +152,9 @@ local function measure(level: number): { string }
 		probe.Size = a.hi - a.lo
 		probe.CFrame = frame * CFrame.new((a.lo + a.hi) / 2)
 		for _, p in workspace:GetPartsInPart(probe, params) do
-			hitNames[p.Name] = true
+			if not (FITS[a.name] and p.Name:match(FITS[a.name])) then
+				hitNames[p.Name] = true
+			end
 		end
 		local list = {}
 		for n in hitNames do

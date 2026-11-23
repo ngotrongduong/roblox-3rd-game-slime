@@ -69,7 +69,7 @@ local PROPS = {
 local SPOT = {
 	{
 		{ -4.6, -3.2, 30, 1.2, 1.6 }, -- 0.4 m watering can by the right bed's front edge, on its stand
-		{ 5.86, 12.57, 0, 2.9, 2.4 }, -- 1 m rain barrel at the house's front corner, under its eave
+		{ 5.86, 10.5, 0, 2.9, 2.4 }, -- 1 m rain barrel before the house's front corner, under its eave
 		{ -9.5, -6.2, 0, 3.4, 2.4 }, -- 1.2 m hand pump in the front-right corner
 		{ 0, 4.07, 0, 2.8, 2 }, -- 1 m sprinkler on its stand in the middle of the work path
 		{ 0, 4, 0, 1.4, 2.4, 6.6 }, -- watering drone over the work path, well above a player's head
@@ -88,8 +88,9 @@ local SPOT = {
 		{ 10.86, 10, 0, 2.9, 2.6 }, -- 1 m compost bin
 		{ 10.86, 10, 0, 3.2, 3.4 }, -- 1.1 m tumbler
 		{ 10.86, 10, 0, 2.6, 2.8 }, -- 0.9 m stack of fertiliser sacks
-		{ 10.86, 10, 0, 5, 3 }, -- 1.75 m fertiliser tank
-		{ 10.86, 10, 0, 5, 3.4 }, -- 1.75 m goo composter
+		-- (the last two eras' houses come forward to the beds' back: these stand beside the beds instead)
+		{ 10.86, 6.8, 0, 5, 3 }, -- 1.75 m fertiliser tank
+		{ 10.86, 6.8, 0, 5, 3.4 }, -- 1.75 m goo composter
 	},
 	{
 		-- (in the right strip beside the beds, clear of the fence, facing the vegetables)
@@ -106,20 +107,21 @@ local SPOT = {
 -- fence outside, out to its corners (planting that lines the fence, as the planters and urns do). (The benches outside went when the garden got its own seat, WINGS.)
 -- (2026-11-17: the grown house stands where the shrubs behind the old fence were; they line the wide front instead)
 local SURROUND: { { any } } = {
-	{ "WildflowersGrass", 7.5, -11.5, 1.6, 4, 0, 1 },
-	{ "FlowerShrub", -10.5, -11, 2.4, 3, 0, 1 },
+	-- (2026-11-23: the planters along the front fence take |x| 6..16 from era 2; the flowers stand beyond them)
+	{ "WildflowersGrass", 17.5, -11.5, 1.6, 4, 0, 1 },
+	{ "FlowerShrub", -14.5, -11, 2.4, 3, 0, 1 },
 	{ "FlowerShrub", 14.5, -10.5, 2.2, 3, 0, 1 },
 	{ "PineBerryBush", 30.7, -11.1, 2.4, 3, 0, 1 },
 	{ "FernCluster", -30.7, -11.1, 2.2, 3, 0, 1 },
-	{ "CrateStack_Wood", -5.6, -7.4, 2, 2.2, 20, 2 }, -- harvest waiting beside the gate, low, off the path
+	{ "CrateStack_Wood", -6.8, -5.7, 2, 2.2, 20, 2 }, -- harvest waiting inside the gate, low, off the path
 	-- (inside the gate beside the vegetable bin: the owner, 2026-11-23, the yard takes in the whole build; it stood
 	-- before the gate)
-	{ "Wheelbarrow", 11.1, -6.4, 2.2, 3, -30, 2 },
+	{ "Wheelbarrow", 8.2, -3.5, 2.2, 3, -30, 2 }, -- (clear of the era 5 topiary at the front corner)
 	{ "FlowerShrub", 21.4, -11.1, 2.2, 3, 0, 2 },
 	{ "WildflowersGrass", -21.4, -11.1, 1.4, 3.5, 0, 2 },
-	{ "HayBales_Stack", 8.2, 10.5, 2.6, 2.9, 90, 3 }, -- straw for mulch, by the compost behind the beds
-	{ "Planter", 13, -11.5, 1.6, 3, 0, 4 },
-	{ "Planter", -13.5, -11.5, 1.6, 3, 0, 4 },
+	-- straw for mulch beside the compost, out of the tower's basin and the later houses
+	{ "HayBales_Stack", 13.9, 6.8, 2.6, 2.9, 90, 3 },
+	{ "Planter", -17.5, -11.5, 1.6, 3, 0, 4 },
 	{ "FlowerShrub", 26.1, -11.1, 2.4, 3, 0, 5 },
 	{ "FlowerShrub", -26.1, -11.1, 2.4, 3, 0, 5 },
 }

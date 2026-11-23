@@ -21,6 +21,11 @@
   kettles and the era 5 dome took its old lawn). The loose groups carry a `Prop` attribute so they are measured.
   L10–L50: `OVERLAPS 0` at all 14 levels. Seen in Play at L50 inside the hall and from the front. New Blender piece,
   NOT uploaded: `PicnicTable` (table, benches and sunshade; the stand-in shows until then).
+- **The Garden** (`GardenStages`): the rain barrel stands before the house's front, the fertiliser tank and goo
+  composter (eras 4–5) and the straw beside the beds out of the later houses and the tower's basin; the front flowers
+  stand beyond the fence planters (|x| 6..16), the harvest crates and the wheelbarrow inside the gate clear of the
+  royal gate, the topiary and the vegetable bin. The irrigation arches' feet in the beds are by design (the measure
+  lets them, `FITS`). L10–L50: `OVERLAPS 0` at all 14 levels. Seen in Play at L50 from the front. No new Blender piece.
 
 ## 2026-11-20 — era 2: gable rafters, the smaller tile, the Garden's era 2
 
