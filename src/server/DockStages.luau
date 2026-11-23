@@ -23,6 +23,13 @@ function DockStages.build(area: Instance, frame: CFrame, level: number): Model
 		end
 	end
 	Boathouse.build(stage, frame, level)
+	-- the map's old kit lamp at the pier's foot goes once the pier has its own lamps there (it stood in one of them)
+	if stage:FindFirstChild("LampPost", true) then
+		local old = area:FindFirstChild("VillageLamp")
+		if old then
+			old.Parent = nil
+		end
+	end
 	return stage
 end
 

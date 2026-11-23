@@ -34,6 +34,10 @@
   the front fence's planters and the royal gate (`FLAG_OUT`); in era 4 the two back stations step 5 in beside the
   floodlight masts that take the yard's back corners. L10–L50: `OVERLAPS 0` at all 14 levels. Seen in Play at L40
   from the front. No new Blender piece.
+- **The Dock** (`DockStages`): the map's old kit lamp at the pier's foot (it stood inside one of the pier's own lamps)
+  goes once the dock has its own lamps. The fourth rod stand on the blue rock is by design (`PAIR_OK`); the pond's
+  low banks are not "sunk" (`LOW_GROUND`); the measure finds the pond's frame from its plot column and row, as
+  AreaUpgrade builds it. L10–L50: `OVERLAPS 0` at all 14 levels. Seen top-down in Play at L50. No new Blender piece.
 
 ## 2026-11-20 — era 2: gable rafters, the smaller tile, the Garden's era 2
 

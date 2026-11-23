@@ -7,7 +7,8 @@
 --   * every prop's box (in the area's own axes, 0.1 shrunk) is tested against every other prop's box (two that cross
 --     are then tested part against part by the engine's geometry), and against
 --     every part of the house, fence and paths by the engine's own geometry (GetPartsInPart with a probe the prop's
---     box; the house's meshes are made queryable for the test and put back), ground flats left out (top under 0.7);
+--     box for the candidates, then the prop's own parts against them; the meshes are made queryable for the test and
+--     put back), ground flats left out (top under 0.7);
 --   * a prop whose foot is under the ground's top is named too.
 -- Prints one line a finding, `OVERLAPS 0` when a level is clean.
 local Players = game:GetService("Players")
@@ -22,13 +23,25 @@ local changed = ServerStorage.VillageEvents.AreaLevelChanged
 -- a house piece that stands in a prop by design (the Garden's irrigation arches have their feet in the beds' soil)
 -- (a nest wears its ribbon or tag, the hay store its broom)
 local FITS = { Beds = "^IrrigationArch", BirdNest = "^Nest", HayBales_Stack = "^Broom" }
+-- two props that stand one on the other by design (the fourth rod stands on the blue rock)
+local PAIR_OK = { ["FishRock|RodStand"] = true, ["RodStand|FishRock"] = true }
+-- (the pond's banks, jetty and water lie under the lawn: what stands there is not sunk)
+local LOW_GROUND = { FishingPondL1 = true }
 local SKIP = {} -- names that are not props (the area's own markers)
 for _, n in { "UpgradePoint", "Highlight" } do
 	SKIP[n] = true
 end
 
+-- areas without a floor part (the pond) are measured in the frame their stages are built in (AreaUpgrade)
+local COLROW = { FishingPondL1 = { -1, 1 } }
 local function frameOf(): CFrame
 	local floor = area:FindFirstChild("Floor") or area:FindFirstChild("PenFloor")
+	if not floor then
+		local Layout = require(game.ReplicatedStorage.Shared.Layout) :: any
+		local Config = require(game.ReplicatedStorage.Shared.Config) :: any
+		local cr = COLROW[areaName]
+		return Layout.plotAreaFacing(plotN, cr[1], cr[2]) * CFrame.new(0, Config.Map.GroundY or 2, 0)
+	end
 	local top = floor.Position.Y + floor.Size.Y / 2
 	return CFrame.new(floor.Position.X, top, floor.Position.Z) * floor.CFrame.Rotation
 end
@@ -73,12 +86,12 @@ local function measure(level: number): { string }
 			table.insert(props, { name = name, lo = lo + Vector3.one * 0.1, hi = hi - Vector3.one * 0.1, parts = parts })
 		end
 	end
-	local stage = area:FindFirstChild("AreaStage")
+	local stage = area:FindFirstChild("AreaStage") or area:FindFirstChild("PondStage")
 	local groups: { [string]: { BasePart } } = {}
 	for _, holder in { area, stage } do
 		if holder then
 			for _, d in holder:GetChildren() do
-				if d:IsA("Model") and d.Name ~= "AreaStage" and not SKIP[d.Name] then
+				if d:IsA("Model") and d ~= stage and not SKIP[d.Name] then
 					local parts = {}
 					for _, p in d:GetDescendants() do
 						if visible(p) then
@@ -142,7 +155,7 @@ local function measure(level: number): { string }
 		for j = i + 1, #props do
 			local b = props[j]
 			local o = a.hi:Min(b.hi) - a.lo:Max(b.lo)
-			if o.X > 0 and o.Y > 0 and o.Z > 0 and partsCross(a, b) then
+			if o.X > 0 and o.Y > 0 and o.Z > 0 and not PAIR_OK[a.name .. "|" .. b.name] and partsCross(a, b) then
 				table.insert(
 					found,
 					string.format("L%d prop %s x %s by %.1f,%.1f,%.1f", level, a.name, b.name, o.X, o.Y, o.Z)
@@ -152,9 +165,22 @@ local function measure(level: number): { string }
 		local hitNames = {}
 		probe.Size = a.hi - a.lo
 		probe.CFrame = frame * CFrame.new((a.lo + a.hi) / 2)
+		-- (the box finds the candidates; a prop's own parts must really cross one: a rod leaning out over a rail
+		-- widens the box, not the stand)
+		local near = {}
 		for _, p in workspace:GetPartsInPart(probe, params) do
 			if not (FITS[a.name] and p.Name:match(FITS[a.name])) then
-				hitNames[p.Name] = true
+				table.insert(near, p)
+			end
+		end
+		if #near > 0 then
+			local only = OverlapParams.new()
+			only.FilterType = Enum.RaycastFilterType.Include
+			only.FilterDescendantsInstances = near
+			for _, own in a.parts do
+				for _, p in workspace:GetPartsInPart(own, only) do
+					hitNames[p.Name] = true
+				end
 			end
 		end
 		local list = {}
@@ -169,7 +195,7 @@ local function measure(level: number): { string }
 				string.format("L%d prop %s (%.1f,%.1f) x %s", level, a.name, c.X, c.Z, table.concat(list, ","))
 			)
 		end
-		if a.lo.Y < -0.4 then
+		if a.lo.Y < -0.4 and not LOW_GROUND[areaName] then
 			table.insert(found, string.format("L%d prop %s sinks %.1f", level, a.name, a.lo.Y))
 		end
 	end
