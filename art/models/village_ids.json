@@ -1700,18 +1700,18 @@
 		}
 	},
 	"TrainingBody4": {
-		"model": 77145987323065,
+		"model": 121856653010226,
 		"texture": 0,
 		"pieces": {
-			"TrainingBody4_Beam": 72073389209194,
+			"TrainingBody4_Beam": 137099936595234,
 			"TrainingBody4_Board": 72722419010612,
 			"TrainingBody4_Frame": 86053543924172,
 			"TrainingBody4_Gold": 82664752290811,
-			"TrainingBody4_Iron": 132930535532185,
+			"TrainingBody4_Iron": 127109759223481,
 			"TrainingBody4_Lower": 110612178047915,
 			"TrainingBody4_Shutters": 126220922961808,
 			"TrainingBody4_Stone": 123440839848257,
-			"TrainingBody4_Wall": 78428460908117
+			"TrainingBody4_Wall": 122502772847824
 		}
 	}
 }

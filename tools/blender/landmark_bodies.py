@@ -8741,6 +8741,31 @@ def training4(body, mk, front, back, sides, hw, Z0, Z1, top, rise):
 	# the pipes' boss: a steel block through the first rib on the tower's side (module: the main pipe enters it)
 	mbox(cap, -10.9, -10.3, 8.8, 10.0, zr[1] - 0.6, zr[1] + 0.6, 0.04)
 
+	# THE LANTERN (the owner, 2026-11-23: "Nối 2 phần vòm cong bên trên mái thành một mái vòm nhỏ"): the two crown rings
+	# joined by a small glass barrel along the crest. It springs from a steel curb each side, laid along the main ribs at
+	# the crown's feet (CY); its ribs stand over the main ribs (each lands on one through the curb), a ridge and two
+	# purlins run through them into the crown rings, the crowns stay the proudest; a rivet on each rib's back at the ridge
+	def cpt(r, a):
+		return r * math.cos(a), CY + r * math.sin(a)
+
+	LZ0, LZ1, m = Z0 + 0.05, Z1 - 0.05, 16
+	for k in range(m):
+		a0, a1 = math.pi * k / m, math.pi * (k + 1) / m
+		sec = [cpt(FIN + 0.08, a0), cpt(FIN + 0.2, a0), cpt(FIN + 0.2, a1), cpt(FIN + 0.08, a1)]
+		G.sweep(body["Wall"], [[(x, -z, y) for x, y in sec] for z in (LZ0, LZ1)])
+	for s in (-1, 1):
+		mbox(beam, s * (FIN - 0.05), s * (FIN + FW + 0.05), CY - 0.25, CY + 0.3, LZ0, LZ1, 0.03)
+	for z in zr[1:-1]:
+		secs = []
+		for k in range(m + 1):
+			(x0, y0), (x1, y1) = cpt(FIN, math.pi * k / m), cpt(FIN + 0.42, math.pi * k / m)
+			secs.append([(x0, -(z - 0.15), y0), (x1, -(z - 0.15), y1), (x1, -(z + 0.15), y1), (x0, -(z + 0.15), y0)])
+		G.sweep(beam, secs)
+		G.stud(body["Iron"], (0.0, -z, CY + FIN + 0.41), (0.0, 0.0, 1.0), RV)
+	for a in (math.pi / 3, math.pi / 2, 2 * math.pi / 3):
+		x, y = cpt(FIN + 0.3, a)
+		roll(beam, (x, -LZ0, y), (x, -LZ1, y), 0.09, 6)
+
 
 def training_set(era):
 	# every model of one era: the body, and the pieces a level switches (era 1's open truss, closed gable, lookout stand

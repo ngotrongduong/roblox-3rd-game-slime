@@ -5409,21 +5409,21 @@
    "TrainingBody4_Wall": {
     "size_studs_xyz": [
      22.8,
-     7.148,
+     7.348,
      13.1
     ],
     "centre_studs_xyz": [
      0.0,
-     10.674,
+     10.774,
      24.0
     ],
-    "triangles": 592,
+    "triangles": 784,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 66.781
+    "signed_volume": 79.981
    },
    "TrainingBody4_Lower": {
     "size_studs_xyz": [
@@ -5447,21 +5447,21 @@
    "TrainingBody4_Beam": {
     "size_studs_xyz": [
      23.64,
-     14.048,
+     14.268,
      14.04
     ],
     "centre_studs_xyz": [
      0.0,
-     7.424,
+     7.534,
      24.0
     ],
-    "triangles": 3184,
+    "triangles": 4124,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 107.328
+    "signed_volume": 123.263
    },
    "TrainingBody4_Gold": {
     "size_studs_xyz": [
@@ -5542,24 +5542,24 @@
    "TrainingBody4_Iron": {
     "size_studs_xyz": [
      23.892,
-     13.247,
+     13.381,
      14.452
     ],
     "centre_studs_xyz": [
      0.0,
-     8.037,
+     8.104,
      24.0
     ],
-    "triangles": 720,
+    "triangles": 840,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 0.198
+    "signed_volume": 0.231
    }
   },
-  "triangles": 9774
+  "triangles": 11026
  },
  "TrainingBody5": {
   "objects": {

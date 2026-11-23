@@ -119,6 +119,7 @@
     above): the sheet's crown fanlight added over both ends; the shield 1.7 (was 2.8) under the crown with its glazed
     half clear, a thin glow line, flat on its ring; no battlements; riveted steel windows; seven vault bays; darker
     steel (`training-remodel.md`, "The owner's note"). Re-uploaded, seen in Play at level 40. Not seen: a phone.
+    Then (his next note) the two crowns joined by a small glass barrel along the crest, its ribs over the main ribs.
   - The owner's note on the Kitchen's vault-end grid ("những thanh này nó đâu có giao nhau?"): every glass end's grid is
     now one lattice in its frame, bars running into the end rib or ring, the frame proudest (landmark-build item 24);
     fixed on the Kitchen (vault and clerestory ends), Garden, Breeding House and Training Hall; the Granary's tie rivets

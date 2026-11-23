@@ -276,3 +276,10 @@ chỗ bị lêch, kích thước cũng to quá cỡ so với phần mái trên".
 Openings re-read (18, Window_Riveted), the body re-cut (18 of 18, 9,774 triangles, the rivet audit clean), uploaded,
 seen in Play at level 40: `review/training-era4-l40-front.jpg`, `-quarter.jpg`, `-back.jpg`. Checks: CHECK OK (855),
 types 8 known findings. Still differs: the tower overlapping the hall's corner, the hall's depth, rivet density.
+
+The owner's next note (2026-11-23, a picture of the two crowns): "Nối 2 phần vòm cong bên trên mái thành một mái vòm
+nhỏ". The crowns are now joined by a small glass barrel along the crest (the lantern, `training4`): a steel curb each
+side at the crowns' feet (CY) along the main ribs, six lantern ribs standing over the six main ribs, a ridge and two
+purlins running into the crown rings (the crowns stay the proudest), a gold rivet on each rib's back at the ridge.
+Body 11,026 triangles, the rivet audit clean, uploaded, seen in Play at level 40 (`review/training-era4-l40-quarter.jpg`,
+`-side.jpg`).
