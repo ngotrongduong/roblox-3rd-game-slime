@@ -145,6 +145,12 @@
     two blue glass domes beside the egg dome, tall arched windows in gold surrounds, a plank door at the back.
     `BreedingBody5` (9,168 triangles) uploaded, 22 window faces open (the tower's 2 dark on its solid base), seen at
     level 50 front and back (`review/breeding-era5-l50-*.jpg`), walked in through the arch in Play.
+  - The Training Hall's era 5 done (`training-remodel.md`, "Era 5"): `training5()`, a white marble hall on a plinth,
+    the great open arch between paired free columns under a pediment with the shield clear inside it, an arcade of
+    arches each side, a blue tiled barrel vault behind a balustraded parapet (gold ribs at 48-50,
+    `training5_vault()`), the round tower at the -x front corner with its belvedere and blue dome; a double door at
+    the back. `TrainingBody5` (16,530 triangles) uploaded with `TrainingRoof5` and `TrainingVault5`, 30 window faces
+    open, seen at levels 47 and 50 (`review/training-era5-*.jpg`), walked in through the arch.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 

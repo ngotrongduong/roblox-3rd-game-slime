@@ -298,4 +298,5 @@ removed.
 2. Openings written, walls cut: 9,168.
 
 Still differs: the tower further out than drawn and behind the side not the back; the heart smaller; no smoke; the
-egg dome is the module's egg, taller than the sheet's flat dome. Not seen: Studio, Play or a phone.
+egg dome is the module's egg, taller than the sheet's flat dome. Seen in Play at level 50, front and back
+(`review/breeding-era5-l50-*.jpg`), walked in through the arch; not seen on a phone.

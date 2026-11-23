@@ -282,27 +282,6 @@
 			"ToolStoreTech_Roof": 124890735574936
 		}
 	},
-	"TrainingBody5": {
-		"model": 134412457398899,
-		"texture": 0,
-		"pieces": {
-			"TrainingBody5_Beam": 80562515597746,
-			"TrainingBody5_Glass": 81909712033192,
-			"TrainingBody5_Gold": 80403530263838,
-			"TrainingBody5_Shutters": 103639335518654,
-			"TrainingBody5_Stone": 73185451459027,
-			"TrainingBody5_Wall": 83111030341305
-		}
-	},
-	"TrainingRoof5": {
-		"model": 112843960630926,
-		"texture": 0,
-		"pieces": {
-			"TrainingRoof5_Gold": 117817968473605,
-			"TrainingRoof5_Roof": 128353454688045,
-			"TrainingRoof5_Wall": 92410567546789
-		}
-	},
 	"TrainingTall4": {
 		"model": 131599874292524,
 		"texture": 0,
@@ -321,16 +300,6 @@
 			"TrainingTower4_Gold": 97622250431934,
 			"TrainingTower4_Lower": 115631462570347,
 			"TrainingTower4_Stone": 103525950219326
-		}
-	},
-	"TrainingVault5": {
-		"model": 78982579191779,
-		"texture": 0,
-		"pieces": {
-			"TrainingVault5_Gold": 100517943520985,
-			"TrainingVault5_Roof": 140406741628225,
-			"TrainingVault5_Stone": 112008455491527,
-			"TrainingVault5_Wall": 115752264773303
 		}
 	},
 	"DockBody5": {
@@ -1712,6 +1681,32 @@
 			"BreedingBody5_Shutters": 108296709580130,
 			"BreedingBody5_Stone": 81045656540368,
 			"BreedingBody5_Wall": 100027809575897
+		}
+	},
+	"TrainingRoof5": {
+		"model": 88747276345352,
+		"texture": 0,
+		"pieces": {
+			"TrainingRoof5_Roof": 75416217884509
+		}
+	},
+	"TrainingVault5": {
+		"model": 136854700089192,
+		"texture": 0,
+		"pieces": {
+			"TrainingVault5_Gold": 94643694886066,
+			"TrainingVault5_Roof": 119488946888992
+		}
+	},
+	"TrainingBody5": {
+		"model": 84200008021446,
+		"texture": 0,
+		"pieces": {
+			"TrainingBody5_Beam": 90697340574934,
+			"TrainingBody5_Gold": 79661699609924,
+			"TrainingBody5_Shutters": 110720619349804,
+			"TrainingBody5_Stone": 103341954849551,
+			"TrainingBody5_Wall": 81712514130535
 		}
 	}
 }

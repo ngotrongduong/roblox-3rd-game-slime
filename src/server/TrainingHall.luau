@@ -32,7 +32,6 @@ local LEAF = C(86, 160, 70)
 local STRAW = C(204, 156, 62) -- the darker course half way up a thatch
 local HAY = C(236, 204, 104)
 local GOO = C(96, 232, 70)
-local DOME = C(70, 124, 214) -- the capital's blue glass
 local PANEL = C(224, 212, 186) -- the warmer stone in the capital's wall panels
 local STEEL = C(208, 212, 220) -- sword blades and spear heads
 local ROPE = C(214, 186, 128)
@@ -213,10 +212,10 @@ local LOOKS: { Look } = {
 		},
 	},
 	{ -- 5 capital
-		hw = 9.2,
+		hw = 10.9, -- (era 5 remodelled on its four-side sheet: docs/areas/village-v2/training-remodel.md, "Era 5")
 		depth = 13.2,
-		wallH = 9.5,
-		rise = 3.9,
+		wallH = 5.85, -- (the entablature's top; the balustraded deck and its vault over it)
+		rise = 2.9,
 		wall = C(248, 236, 232), -- (a warm marble; not whiter: mouldings wash out in daylight)
 		lower = C(226, 210, 206),
 		stone = C(226, 210, 206),
@@ -384,6 +383,20 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 	local function oursBoth(x: number, y: number, z: number, out: Vector3, s: number)
 		ours(b.face(x, y, z, out), s)
 		ours(b.face(x - out.X * T, y, z - out.Z * T, -out), s)
+	end
+	-- the capital's palace window (the Breeding House's and Garden's era 5): gold bars, a marble surround, a gold trim,
+	-- `sx` wide and `sy` high times its size (its frame 3.2 x 3.0 at 1), on both faces of a wall `T` thick when `both`
+	local function palace(x: number, y: number, z: number, out: Vector3, sx: number, sy: number, both: boolean)
+		local faces = { b.face(x, y, z, out) }
+		if both then
+			table.insert(faces, b.face(x - out.X * T, y, z - out.Z * T, -out))
+		end
+		for _, cf in faces do
+			if piece("Window_Palace", cf, sx, sy, sx, L.board) then
+				piece("Window_Palace_Frame", cf, sx, sy, sx, L.stone)
+				piece("Window_Palace_Trim", cf, sx, sy, sx, L.gold)
+			end
+		end
 	end
 	-- the village's arched window (the Garden's and Kitchen's prop) at `sx` x `sy` x `sz` times its size: its sash in
 	-- the board, its glass the kit's (Config.WindowGlass), seen through where the wall behind is opened
@@ -569,39 +582,6 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 							V(0, 0, s),
 							V(0, -1, 0),
 							V(s, 0, 0)
-						),
-					colour,
-					material
-				)
-			end
-		end
-	end
-	-- the filling under an arch, from `spring` up to the arch: a glass fan
-	local function fan(
-		cx: number,
-		half: number,
-		spring: number,
-		R: number,
-		z: number,
-		colour: Color3,
-		material: Enum.Material?
-	)
-		for _, s in { -1, 1 } do
-			for k = 0, 3 do
-				local px, py = arc(half, spring, R, k)
-				local qx, qy = arc(half, spring, R, k + 1)
-				slab("Fan", cx + s * qx, cx + s * px, spring, py, z - 0.08, z + 0.08, colour, material)
-				b.wedge(
-					"Fan",
-					0.16,
-					qy - py,
-					px - qx,
-					frame
-						* CFrame.fromMatrix(
-							V(cx + s * (px + qx) / 2, (py + qy) / 2, z),
-							V(0, 0, s),
-							V(0, 1, 0),
-							V(-s, 0, 0)
 						),
 					colour,
 					material
@@ -1437,97 +1417,56 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		shieldFace = b.face(0, FLOOR + 9.3, HZ - 0.5, FRONT)
 		interior(hw - T, zb - T, FLOOR + 0.2, top - 0.6)
 	else
-		-- A MARBLE HALL: four columns under an entablature and a pediment, a portico's depth in front of the wall,
-		-- an arcade wing each side
-		local pz, ez = HZ - 1.2, HZ - 2
-		slab("HallFloor", -hw - 0.3, hw + 0.3, FLOOR, FLOOR + 0.25, ez, zb + 0.2, hallFloor)
+		-- A MARBLE HALL (remodelled on its four-side sheet: docs/areas/village-v2/training-remodel.md, "Era 5"): one
+		-- great arch behind a portico of two pairs of columns under a pediment, an arcade each side, a balustraded deck
+		-- (its vault, plain tiles then 23 with gold ribs, is the body's TrainingRoof5 / TrainingVault5). Under the body
+		-- every part below is the collision only, a hair inside the mesh; the portico's way in stays open
+		local zp = HZ - 1.9 -- the portico's front, the pediment's face
+		local RD = 1.4 -- the arcades' depth: their bay and the wall behind it
+		slab("HallFloor", -hw - 0.3, hw + 0.3, FLOOR, FLOOR + 0.25, zp, zb + 0.2, hallFloor)
 		for _, s in { -1, 1 } do
-			slab("SideWall", s * (hw - T), s * hw, FLOOR + 0.25, top, HZ, zb, L.wall)
-			slab("FrontWall", s * (hw - 1.7), s * hw, FLOOR + 0.25, top - 1.3, HZ, HZ + T, L.wall)
-			b.trim("SideCornice", 0.5, 0.35, depth + 0.4, b.at(s * (hw + 0.1), top - 0.2, zc), L.gold)
-			-- two arched windows high in each side wall, over the wing's roof, so the flank is not a blank slab
-			for _, z in { zc - depth * 0.22, zc + depth * 0.22 } do
-				b.window(
-					b.face(s * hw, top - 1.95, z, V(s, 0, 0)),
-					1,
-					1.7,
-					L.frame,
-					L.glass,
-					{ arch = true, glow = true }
-				)
+			slab("SideWall", s * (hw - RD), s * hw, FLOOR, top, HZ, zb, L.wall)
+			-- the front wall: beside the great arch (half 2.6), then the arcade's depth
+			slab("FrontWall", s * 2.6, s * 5.45, FLOOR, top, HZ, HZ + T, L.wall)
+			slab("FrontWall", s * 5.45, s * hw, FLOOR, top, HZ, HZ + RD, L.wall)
+			-- the plinth block under each pair of columns, the columns
+			slab("PostPad", s * 2.45, s * 5.55, FLOOR, 0.95, zp, HZ, L.stone)
+			for _, x in { 3.2, 4.75 } do
+				slab("Post", s * x - 0.55, s * x + 0.55, 0.95, 4.9, HZ - 1.7, HZ - 0.6, L.wall)
 			end
-			lamp(b.face(s * (hw - 0.85), FLOOR + 4.6, HZ, FRONT), 0.9, true)
-			-- the wing: one arch under a flat roof with its balustrade
-			local ww, wt = 3.2, FLOOR + 6.4
-			local cx = s * (hw + ww / 2)
-			local half, spring, R = 1, FLOOR + 3.3, 1.2
-			slab("WingFloor", s * hw, s * (hw + ww), FLOOR, FLOOR + 0.25, HZ - 0.4, zb - 1.5, hallFloor)
-			slab("WingBack", s * hw, s * (hw + ww), FLOOR + 0.25, wt, zb - 2.1, zb - 1.5, L.wall)
-			slab("WingEnd", s * (hw + ww - T), s * (hw + ww), FLOOR + 0.25, wt, HZ, zb - 2.1, L.wall)
-			-- the wing's end wall is the hall's flank: three panels of warmer stone between marble pilasters, on a
-			-- plinth and under a gold cornice
-			local xe, span, zm = s * (hw + ww), depth - 2.1, (HZ + zb - 2.1) / 2
-			local bay = (span - 0.6) / 3
-			b.trim("WingPlinth", 0.3, 0.8, span + 0.2, b.at(xe + s * 0.1, FLOOR + 0.65, zm), L.stone)
-			b.trim("WingEndCornice", 0.4, 0.3, span + 0.4, b.at(xe + s * 0.15, wt - 0.2, zm), L.gold)
-			for k = 0, 3 do
-				b.trim("WingPilaster", 0.24, 5, 0.6, b.at(xe + s * 0.1, FLOOR + 3.55, HZ + 0.3 + k * bay), L.beam)
+			-- our windows (Window_Palace) on both faces: in the wall behind each front arcade's arch (the -x side's
+			-- outer bay is solid behind the tower), behind each side's arches (the -x side's first is solid), the
+			-- side's back bay; sized to their bays as drawn, tall and narrow
+			for _, x in (if s > 0 then { 6.7, 8.75 } else { -6.7 }) :: { number } do
+				palace(x, 2.95, HZ + 0.8, FRONT, 0.65, 1.2, true)
 			end
-			for k = 0, 2 do
-				local z = HZ + 0.3 + (k + 0.5) * bay
-				b.trim("WingPanel", 0.12, 3.9, bay - 1.1, b.at(xe + s * 0.04, FLOOR + 3.55, z), PANEL)
-				b.trim("WingPanelCap", 0.16, 0.16, bay - 0.9, b.at(xe + s * 0.05, FLOOR + 5.6, z), L.gold)
+			local out = V(s, 0, 0)
+			for i, dz in { 2.358, 4.924, 7.49 } do
+				if s > 0 or i > 1 then
+					palace(s * (hw - 0.8), 3.1, HZ + dz, out, 0.75, 1.25, true)
+				end
 			end
-			slab("WingFront", cx - ww / 2, cx - half, FLOOR + 0.25, wt, HZ, HZ + T, L.wall)
-			slab("WingFront", cx + half, cx + ww / 2, FLOOR + 0.25, wt, HZ, HZ + T, L.wall)
-			archWall("WingFront", cx, half, spring, R, wt, HZ + T / 2, T, L.wall)
-			archRing("WingArch", cx, half + 0.15, spring, R + 0.15, HZ - 0.05, 0.4, 0.3, L.gold, M.Metal)
-			slab("WingRoof", s * hw, s * (hw + ww + 0.2), wt, wt + 0.3, HZ - 0.3, zb - 1.4, L.stone)
-			b.trim("WingCornice", ww + 0.5, 0.3, 0.4, b.at(cx, wt + 0.15, HZ - 0.35), L.gold)
-			balustrade(cx - ww / 2 + 0.2, HZ, cx + ww / 2 - 0.2, HZ, wt + 0.3, L.wall, true, true, true)
-		end
-		slab("BackWall", -hw, hw, FLOOR + 0.25, top, zb - T, zb, L.wall)
-		slab("Entablature", -hw - 0.2, hw + 0.2, top - 1.3, top, ez, HZ + T, L.wall)
-		b.trim("Frieze", hw * 2 + 0.5, 0.35, 0.2, b.at(0, top - 1.1, ez - 0.05), L.gold)
-		b.trim("Cornice", hw * 2 + 1, 0.3, 0.5, b.at(0, top - 0.15, ez - 0.2), L.gold)
-		for _, x in { -(hw - 0.9), -3.4, 3.4, hw - 0.9 } do
-			column(x, pz, FLOOR + 0.25, top - 1.3, 0.75)
-		end
-		-- 16 at the capital: a lit gold lantern hangs in each bay of the portico (the steel hall's pipes do not
-		-- belong on marble)
-		for _, x in { -(hw + 2.5) / 2, 0, (hw + 2.5) / 2 } do
-			local y = top - 1.3
-			b.rod("LanternChain", 0.07, V(x, y, pz), V(x, y - 0.8, pz), L.gold, M.Metal)
-			b.trim("LanternCap", 0.9, 0.2, 0.9, b.at(x, y - 0.9, pz), L.gold, M.Metal)
-			b.trim("HallLantern", 0.65, 0.85, 0.65, b.at(x, y - 1.42, pz), L.glass, M.Neon)
-			b.ball("LanternDrop", 0.18, b.at(x, y - 1.95, pz), L.gold, M.Metal)
-		end
-		if vault then
-			-- 23 a vault in the era's blue tiles (its end fans stay glass) with gold ribs behind a marble balustrade with gold finials; the pediment
-			-- keeps its own short roof
-			local hv, R = hw - 1.5, rise + 1.7
-			local za = HZ + 1.4
-			frontGable(0, hw + 0.2, top, ez, za, rise, 0.6, L.wall)
-			slab("RoofDeck", -hw, hw, top, top + 0.25, za, zb, L.stone)
-			archRing("VaultGlass", 0, hv, top + 0.25, R, (za + zb) / 2 + 0.2, zb - za - 0.6, 0.18, L.roof)
-			for k = 0, 3 do
-				local z = za + 0.5 + k * (zb - za - 0.8) / 3
-				archRing("VaultRib", 0, hv + 0.1, top + 0.25, R + 0.1, z, 0.4, 0.4, L.gold, M.Metal)
+			palace(s * hw, 3.0, HZ + 11.1, out, 0.6, 1.05, true)
+			for _, x in { 4.2, 8.2 } do
+				palace(s * x, 2.9, zb, BACK, 0.75, 1.15, true)
 			end
-			fan(0, hv - 0.2, top + 0.25, R - 0.2, za + 0.6, DOME, M.Glass)
-			fan(0, hv - 0.2, top + 0.25, R - 0.2, zb - 0.3, DOME, M.Glass)
-			for _, s in { -1, 1 } do
-				balustrade(s * (hw - 0.35), za + 0.3, s * (hw - 0.35), zb - 0.3, top + 0.25, L.wall, true, true, true)
-			end
-		else
-			frontGable(0, hw + 0.2, top, ez, zb, rise, 0.6, L.wall)
 		end
-		for _, s in { -1, 1 } do
-			b.ball("Acroterion", 0.45, b.at(s * (hw + 0.4), top + 0.5, ez - 0.2), L.gold, M.Metal)
+		archWall("FrontWall", 0, 2.6, 3.3, 1.2, top, HZ + T / 2, T, L.wall)
+		slab("BackWall", -hw, hw, FLOOR, top, zb - T, zb, L.wall)
+		slab("Entablature", -5.55, 5.55, 4.9, top, zp, HZ, L.wall)
+		slab("RoofDeck", -hw, hw, top - 0.3, top, HZ, zb, L.stone)
+		-- 16 at the capital: a lit gold lantern hangs in the portico between each pair of columns and the wall, one
+		-- before the great arch (the steel hall's pipes do not belong on marble)
+		for _, x in { -3.95, 0, 3.95 } do
+			local y, z = 4.9, HZ - 0.4
+			b.rod("LanternChain", 0.07, V(x, y, z), V(x, y - 0.5, z), L.gold, M.Metal)
+			b.trim("LanternCap", 0.9, 0.2, 0.9, b.at(x, y - 0.6, z), L.gold, M.Metal)
+			b.trim("HallLantern", 0.65, 0.85, 0.65, b.at(x, y - 1.12, z), L.glass, M.Neon)
+			b.ball("LanternDrop", 0.18, b.at(x, y - 1.65, z), L.gold, M.Metal)
 		end
-		b.ball("Acroterion", 0.5, b.at(0, top + rise + 0.7, ez - 0.4), L.gold, M.Metal)
-		shieldFace = b.face(0, top + 1.5, ez - 0.3, FRONT)
-		interior(hw - T, zb - T, FLOOR + 0.25, top - 2)
+		-- (the shield clear inside the tympanum: 6.3 at its foot to about 10.1 at its middle, the slopes at 0.81)
+		shieldFace = b.face(0, 7.95, zp - 0.1, FRONT)
+		interior(hw - RD - 0.1, zb - T, FLOOR + 0.25, top - 1.6)
 	end
 	shell(false)
 
@@ -1535,7 +1474,8 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 	if f >= 2 then
 		-- (era 3's fits its gable between the tie and the rafters; era 4's, with its ring, is a little narrower than the
 		-- crown ring over it and leaves its glazed half clear, as drawn: 2.8 then 2 were too big, the owner, 2026-11-23)
-		local sr = ({ 2.2, 2.4, 1.8, 2.2, 1.7 })[era]
+		-- (era 5's ring, 1.14 of it, 1.6 clear of the raking cornice and 0.2 over the tympanum's foot)
+		local sr = ({ 2.2, 2.4, 1.8, 2.2, 1.28 })[era]
 		-- the capital's disc is the squad's blue: steel blades do not read on a gold one
 		local disc = ({ PLANK, L.cloth, C(126, 130, 140), C(108, 116, 128), L.cloth })[era]
 		local discMat = ({ M.WoodPlanks, M.SmoothPlastic, M.Metal, M.Metal, M.SmoothPlastic })[era]
@@ -1558,9 +1498,9 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		elseif era == 5 then
 			b.disc("ShieldRing", sr * 1.14, 0.2, shieldFace, L.gold, M.Metal)
 			if f >= 22 then
-				-- 22 gold laurels round the shield on the pediment (the owner's Meshy wreath, as wide as the shield
-				-- and more)
-				if not painted("Laurel_Gold", shieldFace * CFrame.new(0, 0.2, 0.2), 1.08, 0.7) then
+				-- 22 gold laurels round the shield on the pediment (the owner's Meshy wreath, a little wider than its
+				-- ring, inside the tympanum: 3.2 x 2.6, its foot 6.5)
+				if not painted("Laurel_Gold", shieldFace * CFrame.new(0, -0.1, 0.05), 0.6, 0.6) then
 					for _, s in { -1, 1 } do
 						for i = 0, 3 do
 							local leaf = shieldFace
@@ -1586,10 +1526,11 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 	end
 
 	-- THE TOWER at the hall's right end (-x) ---------------------------------------------------------------------
-	local tr = ({ 2.8, 2.3, 2.7, 2.7, 2.8 })[era] -- half its width
-	-- (its gap to the hall: era 3's round turret is built against the wall)
-	local tx = -((if era == 5 then hw + 3.2 else hw) + tr + ({ 1.8, 1.2, 0, 0.5, 0.3 })[era])
-	local tz = HZ + 3.3
+	local tr = ({ 2.8, 2.3, 2.7, 2.7, 2.25 })[era] -- half its width
+	-- (its gap to the hall: era 3's round turret is built against the wall; era 5's stands on the hall's -x front
+	-- corner, half before the front, as its sheet draws it)
+	local tx = if era == 5 then -hw else -(hw + tr + ({ 1.8, 1.2, 0, 0.5 })[era])
+	local tz = if era == 5 then HZ + 1 else HZ + 3.3
 	local capTop: number? -- the top of its cap, where the banner's mast stands
 	local function towerWindow(y: number, side: boolean)
 		local face = if side then b.face(tx + tr + 0.03, y, tz, SIDE) else b.face(tx, y, tz - tr - 0.03, FRONT)
@@ -1833,29 +1774,33 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		end
 		bannerTop = y0 - 0.5
 	else
-		-- a marble tower with gold bands; 24 a gallery of marble columns round its top, 25 the great dome on it
-		local H = FLOOR + 17
+		-- a round marble tower on the hall's -x front corner (the body's shaft to 7.75: plinth, course lines, a gold
+		-- band, a moulded cornice); 24 a belvedere of marble columns on it, 25 the great dome on that
+		local H = 7.6
 		b.cyl("TowerFoot", tr + 0.3, 1, b.at(tx, FLOOR + 0.5, tz), L.stone)
 		b.cyl("Tower", tr, H - FLOOR - 1, b.at(tx, (FLOOR + 1 + H) / 2, tz), L.wall)
-		for _, y in { FLOOR + 1.2, FLOOR + 6.4, FLOOR + 12, H - 0.5 } do
-			b.cyl("TowerBand", tr + 0.13, 0.4, b.at(tx, y, tz), L.gold, M.Metal, false)
-		end
-		for _, y in { FLOOR + 3.8, FLOOR + 9.2, FLOOR + 14.4 } do
-			towerWindow(y, true)
-		end
-		towerWindow(FLOOR + 14.4, false)
-		gallery(H, true, L.wall, L.gold, M.Metal)
+		b.cyl("TowerBand", tr + 0.13, 0.4, b.at(tx, 3.55, tz), L.gold, M.Metal, false)
+		-- our windows on its front, two rows either side of the band (the banner hangs on its outer side)
+		palace(tx, 2.2, tz - tr - 0.02, FRONT, 0.4, 0.75, false)
+		palace(tx, 5.3, tz - tr - 0.02, FRONT, 0.4, 0.8, false)
 		local base = H + 0.15
 		if f >= 24 then
-			b.cyl("BelvedereCore", tr - 1.3, 3.7, b.at(tx, H + 1.9, tz), L.wall)
+			b.cyl("BelvedereCore", tr - 1.3, 2.5, b.at(tx, H + 1.4, tz), L.wall)
 			for k = 0, 7 do
 				local a = k * math.pi / 4 + math.pi / 8
-				column(tx + (tr - 0.45) * math.cos(a), tz + (tr - 0.45) * math.sin(a), H + 0.15, H + 3.7, 0.3)
+				column(tx + (tr - 0.45) * math.cos(a), tz + (tr - 0.45) * math.sin(a), H + 0.15, H + 2.65, 0.28)
 			end
-			b.window(b.face(tx, H + 1.9, tz - tr + 1.27, FRONT), 1, 1.8, L.frame, L.glass, { arch = true, glow = true })
-			b.cyl("BelvedereRing", tr + 0.1, 0.6, b.at(tx, H + 4, tz), L.wall)
-			b.cyl("BelvedereGold", tr + 0.22, 0.2, b.at(tx, H + 4.4, tz), L.gold, M.Metal, false)
-			base = H + 4.5
+			b.window(
+				b.face(tx, H + 1.4, tz - tr + 1.27, FRONT),
+				0.8,
+				1.5,
+				L.frame,
+				L.glass,
+				{ arch = true, glow = true }
+			)
+			b.cyl("BelvedereRing", tr + 0.1, 0.5, b.at(tx, H + 2.9, tz), L.wall)
+			b.cyl("BelvedereGold", tr + 0.22, 0.2, b.at(tx, H + 3.25, tz), L.gold, M.Metal, false)
+			base = H + 3.35
 		end
 		if f >= 25 then
 			local r = tr + 0.1
@@ -1865,12 +1810,17 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 			coneRoof(b.at(tx, base, tz), tr + 0.3, 2.8, L.roof, true)
 			capTop = base + 2.8
 		end
-		bannerTop = FLOOR + 12.6
+		bannerTop = H - 0.7
 	end
 	shell(false)
 	if f >= 6 and bannerTop then
-		-- 6 a long blue banner with the gold stripe down the tower's front
-		banner(b.face(tx, bannerTop, tz - tr - 0.05, FRONT), 1.7, 4.6, false)
+		-- 6 a long blue banner with the gold stripe down the tower's front (at the capital on its outer side: its
+		-- windows are in the front)
+		if era == 5 then
+			banner(b.face(tx - tr - 0.05, bannerTop, tz, -SIDE), 1.5, 4.2, false)
+		else
+			banner(b.face(tx, bannerTop, tz - tr - 0.05, FRONT), 1.7, 4.6, false)
+		end
 	end
 	if capTop then
 		-- the squad's banner over all: royal blue with its gold stripe

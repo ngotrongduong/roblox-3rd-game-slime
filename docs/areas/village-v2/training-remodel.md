@@ -283,3 +283,83 @@ side at the crowns' feet (CY) along the main ribs, six lantern ribs standing ove
 purlins running into the crown rings (the crowns stay the proudest), a gold rivet on each rib's back at the ridge.
 Body 11,026 triangles, the rivet audit clean, uploaded, seen in Play at level 40 (`review/training-era4-l40-quarter.jpg`,
 `-side.jpg`).
+
+## Era 5 (levels 41 to 50), 2026-11-23
+
+Sheet `views/training_views_era5.webp` (2 x 2: front, left / back, right), gridded every 10 px (`tools/map/sheet_grid.py`).
+Scale: the front's and the back's 676 px between the hall's ends are its 21.8 studs, **31 px a stud**; heights from each
+view's ground line (front and left y 460, back and right y 960). Builder `training5()` (body) and `training5_vault()`
+(the two roof pieces) in `tools/blender/landmark_bodies.py`, called from `training_set(5)` as `training4()` is for era 4
+(the old inline marble hall, its arcade wings, tiled gable roof and 17-stud tower are gone); it uses the capital's
+moulds (`cl_pilaster`, `cl_entablature` with its blocks 2 apart, `cl_column`, `cl_balustrade`) and `arch_core`,
+`ring_band`, `courses`.
+
+### Measured (drawn / before / new)
+
+| What | Drawn | Before (body + parts) | New |
+| --- | --- | --- | --- |
+| Hall | 21.8 wide, side 15.3 deep | hall 18.4 + two wings 3.2 | 21.8 x 13.2 (`hw` 10.9; the module's depth kept) |
+| Plinth | 0.8 | 0.95 | 0.8, cap to 0.95 |
+| Entablature | 5.0 to 5.6, balustrade to 5.9 | 8.6 to 9.9 | 4.9 to 6.25, balustrade to 7.25 (`wallH` 5.85) |
+| Great arch | half 2.8, crown 4.5 | none (columns before a wall) | half 2.6, spring 3.3, crown 4.5, archivolt (gold edge) to 4.85 |
+| Portico | four columns r 0.6 at 1.9, 3.65, -5.0, -6.8 (off centre) | four columns r 0.75 across the hall | x +-3.2, +-4.75, r 0.55, 1.15 before the wall, on two plinth blocks; entablature to the wall |
+| Pediment | base 6.1, apex 10.25, half 6.6 | tiled gable over the hall | marble, base 6.25, apex 11.0, half 5.85, face 1.9 before the wall, gold rakes and balls |
+| Front arcades | 2 arches + 1 (the tower hides the second) | one arch a wing | arches half 0.8, spring 3.55, at x 6.7, 8.75 and -6.7 (-8.75 solid behind the tower), 0.8 deep |
+| Side arcades | 3 arches, a window bay at the back | panels | half 1.058 at z +2.36, +4.92, +7.49 from the front (-x: the first solid), window bay at +11.1 |
+| Back | door 2.1 x 3.1, four windows 1.2 x 2.1, pilasters | plank door, 4 windows | double door (half 1.05, head to 3.35) in a marble surround, gold keystone and plates; pilasters +-2.4, +-6.0, +-10.45 |
+| Vault | low barrel, rounded ends, top 8.9 | glass barrel on wings | blue tiles, half 9.9, spring 6.25, rise 2.9 (top 9.15), half-ellipsoid ends 2.6 long |
+| Tower | r 2.1 at the -x front corner, shaft to 7.8, belvedere to 10.3, dome to 13.6 | r 2.8 beside a wing, to 17.4 | r 2.25 at (-10.9, z +1.0), shaft to 7.75; belvedere (24) 2.5 tall, dome (25) r 2.35 |
+| Shield | 2.75 wide, 5.8 to 9.0, laurels 7.9 wide | 3.4 over the old gable | sr 1.28 (ring r 1.46) at y 7.95 inside the tympanum; laurels (22) 0.6 = 3.2 x 2.6 |
+
+### The sheet's absurd points, and what is built instead (item 29)
+
+- The portico stands 1.5 studs off the hall's middle (two arches left, one right): built on the middle, the -x wing's
+  second arch made solid where the tower stands before it, so the front still reads as drawn.
+- The shield and its laurels run from the frieze to the apex: built clear inside the tympanum, the pediment raised to
+  11.0 (0.75 over the drawn apex) so it holds a shield ring of 2.9.
+- The views draw different depths (the side 15.3): the module's 13.2 is kept, the side's bays laid by their fractions.
+- The entablature mould (1.35) is taller than the drawn 0.6, so the cornice and balustrade stand about 0.7 high.
+- No rivets (marble and gold).
+
+### What the module does (`TrainingHall.luau`, era 5)
+
+- `LOOKS[5]`: hw 10.9, wallH 5.85, rise 2.9. The body as before; `TrainingRoof5` (plain blue tiles) at levels 41-47,
+  `TrainingVault5` (the same with gold ribs: foot rims, three across, the crest, two over each end) at 48-50.
+- Ghosts: `SideWall` (1.4 deep, the arcades), `FrontWall` beside the great arch and the arcades, `archWall` over the
+  arch, `PostPad` and `Post` (the plinth blocks and columns), `Entablature` (the portico's), `BackWall`, `RoofDeck`,
+  `Tower` and `TowerFoot`; a visible floor. The wings, frontGable, glass fans, vault parts, wall lamps and acroteria went.
+- The great arch is open between the two plinth blocks (the way in stays at the floor).
+- Three lanterns (16) hang under the portico at x 0, +-3.95 between the columns and the wall.
+- Tower (`tr` 2.25 at -hw, HZ + 1): its gallery went (the body's cornice), belvedere and dome lowered to the sheet's; the
+  banner (6) hangs on its outer side (-x), the windows on its front.
+
+### Windows (ours, `Window_Palace`)
+
+Both faces: front arcades x 6.7, 8.75, -6.7 at y 2.95, z HZ + 0.8 (0.65 x 1.2); side arcades x +-(hw - 0.8) at z HZ +
+2.358 (+x only), 4.924, 7.49, y 3.1 (0.75 x 1.25) (both raised after the Play look: at 0.45 and 0.55 wide they stood
+lost in their arches); side back bays x +-hw, z HZ + 11.1, y 3.0 (0.6 x 1.05); back x +-4.2,
++-8.2, y 2.9 (0.75 x 1.15). One face: the tower's front (y 2.2, 0.4 x 0.75; y 5.3, 0.4 x 0.8). No openings written: the
+Studio read writes `openings.json` `Training5`.
+
+### Numbers
+
+TrainingBody5 12,998 triangles (Stone 1,216, Wall 3,288, Beam 4,408, Gold 4,014, Shutters 72); TrainingRoof5 2,272
+(Roof); TrainingVault5 3,088 (Roof 2,040, Gold 1,048); RIVETS none. Config rows: `TrainingBody5_Stone`, `_Wall`, `_Beam`,
+`_Gold`, `_Shutters`, `TrainingRoof5_Roof`, `TrainingVault5_Roof`, `_Gold` (`mesh = 0` until the upload); `TrainingBody5_Glass`,
+`TrainingRoof5_Wall`, `_Gold`, `TrainingVault5_Stone`, `_Wall` removed.
+
+### Rounds
+
+1. First build, 15,902: the front overlay (`sheet_compare.py`, 31 / 25.9 px a stud) matched the hall's ends, the tower,
+   the columns and the great arch; the entablature 0.7 and the pediment 0.75 over the drawn.
+2. Budget: blocks 2 apart, cheaper arcade balustrades (no posts), one impost a pier, fewer lathe sides: 12,998; the
+   vault's strips lifted off its ends (they sank in).
+
+Still differs: the cornice, balustrade and pediment stand higher than drawn; the portico centred; the hall 2 shallower
+than the side view.
+3. Studio read: 30 open, 0 dark (the tower's two now open too); the arcade windows enlarged; the body re-cut, 16,530
+   triangles after the cuts (the Kitchen's era 5 is 18,234). Uploaded and seen in Play at 47 (plain tiled vault, the
+   tower's tiered cap) and 50 (gold-ribbed vault, belvedere and dome): the shield clear inside the tympanum, walked in
+   through the great arch (`review/training-era5-l50-front.jpg`, `-l50-back.jpg`, `-l47-quarter.jpg`). Two side back
+   bay windows (z 28.5) have no body wall behind them to cut (they sit on the pilaster panel); they read fine from
+   outside. Not seen: a phone.
