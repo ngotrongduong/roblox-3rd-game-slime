@@ -164,9 +164,11 @@ PantryStages.Tiers = TIERS
 --   stock      goods waiting on pallets in the front-right corner, shelving and then the vault
 --              against the right wall
 local PROPS = {
-	{ "Wheelbarrow", "HandCart", "PalletJack", "Forklift", "HoverCart" }, -- transport
+	-- (era 3 is the stone-and-tile town: a motor forklift and a crane truck stood in its yard, so it
+	-- keeps the hand cart, a size up, under a taller hoist in the era's timber; review 2026-11-23)
+	{ "Wheelbarrow", "HandCart", "HandCart", "Forklift", "HoverCart" }, -- transport
 	{ "BarrelRack", "CrateWall", "GrainSilo", "ShippingContainer", "GooTank" }, -- containers
-	{ "Ladder", "PulleyHoist", "StoreCrane", "Conveyor", "RobotArm" }, -- lifting
+	{ "Ladder", "PulleyHoist", "PulleyHoist", "Conveyor", "RobotArm" }, -- lifting
 	{ "SackPallet", "StoreShelf", "MetalRack", "PlasticCrates", "Vault" }, -- stock
 }
 -- slot -> era -> { x, z, turn (degrees: 90 faces -x, -90 faces +x, 180 faces the house), real
@@ -179,7 +181,7 @@ local SPOT: { { { any } } } = {
 		{ 8.5, -6.5, 90, 3, 3 }, -- 1 m hand cart
 		-- 2.4 m small forklift ("pallet jack"), twice the first try (the owner, 2026-10-28), forks
 		-- toward the dock
-		{ 7.2, -5.4, 90, 6.8, 7.2 }, -- (well clear of the hoist's post)
+		{ 8.5, -6.5, 90, 3.8, 3.8 }, -- the hand cart a size up, under the hoist's crate
 		{ 8.6, -6.6, 90, 6, 6.5 }, -- 2.1 m forklift, forks toward the dock
 		{ 8.5, -7, 90, 2.6, 4 }, -- hover cart, floating (the owner: it has no weight)
 	},
@@ -196,9 +198,8 @@ local SPOT: { { { any } } } = {
 		-- (the jib hoist, twice as tall, at the yard's front-left corner, its arm over the cart, built
 		-- from parts below so its crate truly hangs from the hook; the owner, 2026-10-28)
 		{ 11.3, -9.3, 0, 10, 0, "built" },
-		-- 4.2 m (boom up) crane truck across the front of the silo, 4 clear of it, its boom swung in
-		-- over the paving so its load hangs well inside the yard
-		{ -20.2, -6.2, -90, 12, 13 },
+		-- the hoist again, taller, in the stone era's timber (it replaced a crane truck, 2026-11-23)
+		{ 11.3, -9.3, 0, 12, 0, "built" },
 		-- 1.05 m conveyor along the wing's outer wall, on the paved strip the granary lays there (the wing
 		-- stands where it used to run, along the hall's left wall)
 		{ 22.3, 6.6, 0, 3, 6 },
@@ -591,7 +592,7 @@ function PantryStages.build(area: Instance, frame: CFrame, level: number): Model
 			Enum.Material.Metal
 		) :: Part
 		pulley.Shape = Enum.PartType.Cylinder
-		local withCrate = props[1] == 2
+		local withCrate = props[1] == 2 or props[1] == 3
 		-- (the crate clears the cart's load; the empty hook clears the forklift's roof by a stud)
 		local ropeEnd = if withCrate then FLOOR + 6.8 else jibTop - 1.3
 		part(
