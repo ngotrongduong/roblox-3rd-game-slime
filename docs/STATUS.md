@@ -140,6 +140,11 @@
     with the slime's laurel clear inside it, flat decks under three blue glass domes; tall windows in their bays
     (scaled 1.15 x 1.4 after the Play look: at 1 they stood small mid-bay), a plank door at the back. `GardenBody5`
     (7,628 triangles) uploaded, 26 window faces open, seen at level 50 (`review/garden-era5-l50-*.jpg`).
+  - The Breeding House's era 5 done (`breeding-remodel.md`, "Era 5"): `breeding5()`, a white marble palace on a
+    plinth, the great open arch under a pediment with the heart and laurel inside it, the round marble chimney tower,
+    two blue glass domes beside the egg dome, tall arched windows in gold surrounds, a plank door at the back.
+    `BreedingBody5` (9,168 triangles) uploaded, 22 window faces open (the tower's 2 dark on its solid base), seen at
+    level 50 front and back (`review/breeding-era5-l50-*.jpg`), walked in through the arch in Play.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 

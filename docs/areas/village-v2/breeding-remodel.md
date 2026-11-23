@@ -227,3 +227,75 @@ In the game (2026-11-23): `BreedingBody4` uploaded, the windows read with the bo
 cut and uploaded again: 2 of 3 open, the room's outer side window (x 11.2, z 26.15) stays shut, `window_cut` found a
 solid mass behind it. Seen in Play at level 40, front and both sides (`review/breeding-era4-l40-*.jpg`): the two pipes
 rise from the tanks' tops, cross on their posts and end in collars on the egg dome's drum. Not seen: a phone, 31-39.
+
+## Era 5 (levels 41 to 50), 2026-11-23
+
+Sheet `views/breeding_views_era5.webp` (2 x 2: front, left / back, right), each quarter gridded every 10 px
+(`tools/map/sheet_grid.py`). Scale: the back's 684 px between its corner pilasters are the hall's 24.4 studs, **28 px a
+stud** (the left view's 302 px give 10.8 deep, the module's 11 kept); heights from each view's ground line (front and
+left y 455, back and right y 955). Builder `breeding5()` in `tools/blender/landmark_bodies.py`, called from
+`breeding_set(5)` as `breeding4()` is for era 4 (the old inline marble hall, its wings and round tower are gone); it uses
+the capital's moulds (`cl_pilaster`, `cl_entablature`) and `arch_core`, `ring_band`, `courses`.
+
+### Measured (drawn / before / new)
+
+| What | Drawn | Before (body + parts) | New |
+| --- | --- | --- | --- |
+| Hall | 24.4 x 10.8, one block with wings in its face | hall 19.2 + two wings 5.4 + portico 2 | 24.4 x 11 (`hw` 12.2), one block |
+| Plinth | 0.9 | 0.95 | 0.9, cap to 1.05 |
+| Entablature | 6.0 to 6.4, attic to 7.2, cap 7.7 | 9.2 to 10.5 | 5.7 to 7.05 all round, attic parapet to 7.55, cap 7.7 (the deck: `wallH` 7.3, `rise` 0) |
+| Great arch | half 3.86, crown 5.5 | portico of four columns | half 3.85, spring 3.85, crown 5.35, archivolt (gold edge) to 5.68 |
+| Pilasters | frontispiece pair x 5.35, wings 10.0, corners 11.75 | wing pilasters | front 4.2 (imposts), 5.35 (1.2 wide), 10.0, 11.75; back 5.6, 11.75; sides z 20.45, 26.9, 30.55 |
+| Pediment | base 7.0, apex 10.2, half 5.65 | tiled gable to 14.1 | marble, base 7.05, apex 10.9, half 6.4, roof 0.6 deep, gold rakes and balls |
+| Front windows | 2.7 x 4.0 at x 7.7 to 8.3, y 1.3 to 5.3 | 2 a wing, parts | ours 1.0 x 1.4 at x +-7.78, y 3.3 |
+| Side windows | big in the front bay, small in the back | none | big 1.0 x 1.4 at z 23.68; small 0.62 x 1.0 at z 28.7 (-x only: the tower stands at +x) |
+| Back | door 2.6 x 3.7, six windows 1.3 x 2.5 | plank door, 2 windows | brown plank door (half 1.3, head to 3.7) in a marble surround, gold keystone; ours 0.56 x 0.95 at x +-3.5, 7.35, 10.0, y 2.85 |
+| Tower | square base to 5.6, round shaft to 12.6, at the +x back | round tower 15.5 beside a wing | base 4.2 x 4.0 (x 12.2 to 16.4, z 27.5 to 31.5) to 5.6, shaft r 1.55 to 1.4 to 11.3, two gold bands, cap and pot to 13.15 |
+| Drum | 7.7 to 9.8 on the deck | 3.6 to 6 over a gable | the module's, crest 7.7 to 9.9, 25 adds gold half columns |
+| Wing domes | r 2.4 at x 7.9 | r 2.15 on the wings | r 2.2 at x +-7.9, z 23, 0.75 of the kit's height, blue glass |
+| Heart | 3.8 wide, 5.75 to 8.8 | 1.2 on a pediment | 1.2 (2.7 wide) at y 8.4 inside the tympanum; laurels (22) 0.6 at 8.25 |
+
+### The sheet's absurd points, and what is built instead (item 29)
+
+- The heart and its laurels hang below the pediment over the frieze, onto the arch: built clear inside the tympanum,
+  the pediment raised to 10.9 so it holds a heart of 2.7 (the sheet's 3.8 would not fit clear).
+- The views disagree on the tower: front at the +x corner, left view behind the back wall, back view at the corner. It
+  stands outside the +x side at the back (the plot's footprint ends at z 31.5), so it hides that side's small window.
+- The side views draw different depths (302 and 392 px): the left one and the module's 11 are kept.
+- No rivets (marble and gold). The smoke is not built (no smoke in the module).
+
+### What the module does (`BreedingHouse.luau`, era 5)
+
+- `LOOKS[5]`: hw 12.2, wallH 7.3, rise 0; shutters brown (176, 112, 58, Wood); roof (the domes) Glass. `bodied` asks for
+  `BreedingBody5_Wall` (era 5 has no roof field).
+- Ghosts: `FrontWall` piers and `archWall`, `SideWall`, `BackWall`, `Tower` (base box, shaft cylinder); a visible floor.
+  The portico, columns, entablature, gable, wings, balustrades, cone, oven mouth and banner went. No dormers (era 4's
+  vault had none either).
+- Lanterns on the frontispiece pilasters (x +-5.35, y 4.3). Statues (23) at x +-5.35, urns (21) at x +-10.9.
+- Pipes (17, 19): a goo tank on a marble foot each side (x +-14, z 23), gold cap, neck, flange; a gold pipe (r 0.26) up
+  from the flange to y 8.8, level in z to the egg's axis (25.5), level over the side's parapet on a saddle (x +-10.9,
+  on the deck) into the drum's side through a gold collar, where its lit window is left out. The old run over the
+  front and down to the incubators is dropped.
+
+### Windows (ours, `Window_Palace`)
+
+Both faces: front x +-7.78 y 3.3 (1.0 x 1.4); sides x +-12.2 z 23.68 y 3.3 (1.0 x 1.4); -x side z 28.7 y 2.9 (0.62 x
+1.0); back x +-3.5, +-7.35, +-10 y 2.85 (0.56 x 0.95). One face: the tower's front (14.3, 2.9, z 27.5) and outer side
+(x 16.4, z 29.5), 0.55 x 0.95, on its solid base (dark). 22 openings written to `openings.json` as `Breeding5` for the
+build (22 of 22 cut), to be replaced by the Studio read.
+
+### Numbers
+
+BreedingBody5: 9,168 triangles (Stone 1,404, Wall 1,484, Beam 3,872, Gold 2,336, Shutters 72); RIVETS none. Config rows:
+`BreedingBody5_Stone`, `_Wall`, `_Beam`, `_Gold`, `_Shutters` (`mesh = 0` until the upload); `_Roof` and `_Glass`
+removed.
+
+### Rounds
+
+1. First build, 8,192: the front overlay (`sheet_compare.py`, 28 / 24.2 px a stud) matched the hall's width, the arch,
+   the entablature and the pilasters; the pediment stands 0.7 over the drawn apex (on purpose, for the heart); the tower
+   2 studs further out than drawn.
+2. Openings written, walls cut: 9,168.
+
+Still differs: the tower further out than drawn and behind the side not the back; the heart smaller; no smoke; the
+egg dome is the module's egg, taller than the sheet's flat dome. Not seen: Studio, Play or a phone.

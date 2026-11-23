@@ -4365,120 +4365,101 @@
   "objects": {
    "BreedingBody5_Stone": {
     "size_studs_xyz": [
-     35.64,
-     7.4,
-     11.6
+     29.2,
+     4.58,
+     12.1
     ],
     "centre_studs_xyz": [
-     2.52,
-     4.1,
-     25.5
+     2.1,
+     2.29,
+     25.75
     ],
-    "triangles": 616,
+    "triangles": 1404,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 82.129
+    "signed_volume": 81.332
    },
    "BreedingBody5_Wall": {
     "size_studs_xyz": [
-     35.04,
-     15.5,
-     13.0
+     28.9,
+     11.3,
+     12.17
     ],
     "centre_studs_xyz": [
-     2.52,
-     8.15,
-     24.5
+     1.95,
+     5.65,
+     25.415
     ],
-    "triangles": 240,
+    "triangles": 1484,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 826.881
+    "signed_volume": 424.947
    },
    "BreedingBody5_Beam": {
     "size_studs_xyz": [
-     30.28,
-     8.03,
-     10.62
+     29.7,
+     12.9,
+     13.1
     ],
     "centre_studs_xyz": [
-     0.0,
-     5.135,
-     25.19
+     2.0,
+     6.7,
+     25.4
     ],
-    "triangles": 264,
+    "triangles": 3872,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 4.747
+    "signed_volume": 185.165
    },
    "BreedingBody5_Gold": {
     "size_studs_xyz": [
-     35.66,
-     15.52,
-     14.74
+     29.56,
+     10.833,
+     13.214
     ],
     "centre_studs_xyz": [
-     2.41,
-     8.16,
-     24.5
+     2.03,
+     6.883,
+     25.303
     ],
-    "triangles": 2820,
+    "triangles": 2336,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 80.328
+    "signed_volume": 32.779
    },
-   "BreedingBody5_Roof": {
+   "BreedingBody5_Shutters": {
     "size_studs_xyz": [
-     20.89,
-     4.784,
-     14.7
+     2.56,
+     3.45,
+     0.14
     ],
     "centre_studs_xyz": [
      0.0,
-     12.508,
-     24.5
+     1.975,
+     31.07
     ],
-    "triangles": 292,
+    "triangles": 72,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 229.151
-   },
-   "BreedingBody5_Glass": {
-    "size_studs_xyz": [
-     30.12,
-     4.9,
-     6.01
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     4.95,
-     28.055
-    ],
-    "triangles": 480,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 3.701
+    "signed_volume": 0.939
    }
   },
-  "triangles": 4712
+  "triangles": 9168
  },
  "BreedingTruss1": {
   "objects": {

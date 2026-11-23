@@ -282,18 +282,6 @@
 			"ToolStoreTech_Roof": 124890735574936
 		}
 	},
-	"BreedingBody5": {
-		"model": 117632491910175,
-		"texture": 0,
-		"pieces": {
-			"BreedingBody5_Beam": 71790837186107,
-			"BreedingBody5_Glass": 70394029696957,
-			"BreedingBody5_Gold": 133290138772178,
-			"BreedingBody5_Roof": 95249076100108,
-			"BreedingBody5_Stone": 122335954051646,
-			"BreedingBody5_Wall": 127339976695914
-		}
-	},
 	"TrainingBody5": {
 		"model": 134412457398899,
 		"texture": 0,
@@ -1713,6 +1701,17 @@
 			"GardenBody5_Shutters": 136208142950231,
 			"GardenBody5_Stone": 76717214713068,
 			"GardenBody5_Wall": 119622916530085
+		}
+	},
+	"BreedingBody5": {
+		"model": 127712142361319,
+		"texture": 0,
+		"pieces": {
+			"BreedingBody5_Beam": 84468729651320,
+			"BreedingBody5_Gold": 101485745364777,
+			"BreedingBody5_Shutters": 108296709580130,
+			"BreedingBody5_Stone": 81045656540368,
+			"BreedingBody5_Wall": 100027809575897
 		}
 	}
 }
