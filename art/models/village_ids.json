@@ -1684,21 +1684,6 @@
 			"KitchenBody4_Wall": 139164483292992
 		}
 	},
-	"TrainingBody4": {
-		"model": 135091059612446,
-		"texture": 0,
-		"pieces": {
-			"TrainingBody4_Beam": 88402893867998,
-			"TrainingBody4_Board": 72722419010612,
-			"TrainingBody4_Frame": 131140568967174,
-			"TrainingBody4_Gold": 82664752290811,
-			"TrainingBody4_Iron": 109260369438902,
-			"TrainingBody4_Lower": 110612178047915,
-			"TrainingBody4_Shutters": 137490970006778,
-			"TrainingBody4_Stone": 79605989519745,
-			"TrainingBody4_Wall": 107012451273679
-		}
-	},
 	"DockBody4": {
 		"model": 130672337718089,
 		"texture": 0,
@@ -1712,6 +1697,21 @@
 			"DockBody4_Shutters": 130174174014002,
 			"DockBody4_Stone": 79921730842401,
 			"DockBody4_Wall": 77243633013261
+		}
+	},
+	"TrainingBody4": {
+		"model": 77145987323065,
+		"texture": 0,
+		"pieces": {
+			"TrainingBody4_Beam": 72073389209194,
+			"TrainingBody4_Board": 72722419010612,
+			"TrainingBody4_Frame": 86053543924172,
+			"TrainingBody4_Gold": 82664752290811,
+			"TrainingBody4_Iron": 132930535532185,
+			"TrainingBody4_Lower": 110612178047915,
+			"TrainingBody4_Shutters": 126220922961808,
+			"TrainingBody4_Stone": 123440839848257,
+			"TrainingBody4_Wall": 78428460908117
 		}
 	}
 }

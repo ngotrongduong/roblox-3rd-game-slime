@@ -256,3 +256,23 @@ rib's band and the mullions up into it (they stopped 0.3 and 0.1 short: the owne
 nó đâu có giao nhau?"); `openings.json` `Training4` 18 openings (9 windows, both faces), the body re-cut (18 of 18
 opened, 9,006 triangles), uploaded, seen in Play at level 40 (`review/training-era4-l40-front.jpg`, `-back.jpg`). Not
 seen: a phone, levels 31-39.
+
+### The owner's note: closer to the sheet, the emblem (2026-11-23)
+
+"training hall chưa đúng với bản vẽ cho lắm, hãy kiểm tra lại và hiệu chỉnh cho đúng, emblem cũng chưa được tinh chỉnh, có
+chỗ bị lêch, kích thước cũng to quá cỡ so với phần mái trên". Measured on the front sheet against the game:
+- **The crown.** The sheet's raised fanlight over each end was missing: now a steel ring (`crown`, centre about 11.3 over
+  the floor) with a glazed half, a sill bar and five radial bars; full ring at the front, upper half at the back. The
+  end grids' posts run up into it.
+- **The emblem.** Era 4's shield 2.8, then 2, now 1.7: its wide riveted steel ring (1.28) a little narrower than the
+  crown ring, its top at the crown's sill so the glazed half shows whole, its foot just over the great arch's ring
+  (centre 9.3). The glow is a thin line (1.05, was 1.1/1.22, read as a thick neon ring). The shield sits ON its glow
+  disc (it stood 0.2 out and the disc's face showed behind it as a green band from aside), the stack 0.5 in front of
+  the face (0.7 left a gap), the shield half as deep.
+- **No battlements** (not on the sheet); **riveted steel windows** (`Window_Riveted`, scale 1.15 x 1.6, middle 3.9 over
+  the floor) in place of stone voussoirs; the vault in **seven bays** (6 ribs between the end ribs, was 4) as the side
+  view draws; the steel darker (lower 92, beam 108, frame 98 grey; it read beige).
+
+Openings re-read (18, Window_Riveted), the body re-cut (18 of 18, 9,774 triangles, the rivet audit clean), uploaded,
+seen in Play at level 40: `review/training-era4-l40-front.jpg`, `-quarter.jpg`, `-back.jpg`. Checks: CHECK OK (855),
+types 8 known findings. Still differs: the tower overlapping the hall's corner, the hall's depth, rivet density.

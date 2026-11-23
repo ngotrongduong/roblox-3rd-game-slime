@@ -552,6 +552,13 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
       band to band (its end at the curve at its LOWER edge, + 0.15 to 0.3, inside the band's outer line), and the frame
       is the proudest: ring or end rib > rails > mullions, so the bars' ends hide behind it. Never `curve - 0.x` for a
       bar's end. A rivet on the running bar at each crossing in sight, none hidden behind an emblem or on no crossing.
+    - **An emblem is measured on the sheet, against what is over it** (the owner, 2026-11-23, the Training Hall:
+      "emblem ... có chỗ bị lệch, kích thước cũng to quá cỡ so với phần mái trên"): its width as a share of the front
+      AND against the crown, gable or fanlight above (that one shows whole where the sheet shows it whole), its centre
+      and foot on what the sheet hangs it from. Its layers (steel ring, glow, shield) lie ON one another at one depth,
+      near the face: a shield floating 0.2 in front of a glow disc showed the disc's face as a wide green band from
+      aside; a glow 0.1 of the shield wide read as a thick neon ring (0.05 is a line). Look at it straight AND from a
+      3/4 view in Play.
     - **Copper pipes join like a plumber's run** (the owner, 2026-11-23: "vị trí kích thước các ống đồng liên kết giữa
       các kiến trúc của toàn bộ hệ thống mỗi căn nhà cần phải sắp xếp hợp lý và khoa học. ví dụ các ống đồng phải kết
       nối trực tiếp vào đỉnh hoặc thân của silo thay vì chỉ chạm vào đỉnh nhọn của silo. các vị trí kết nối khác với

@@ -8559,19 +8559,24 @@ def training4(body, mk, front, back, sides, hw, Z0, Z1, top, rise):
 	A, SPA, RA, RING = 7.7, TF + 4.4, 1.9, 0.7  # the front arch: half width, spring, rise, the steel ring's width
 	RF = FM + 0.06  # the ring's face
 	GN0, GN1 = -0.2, -0.05  # the glass wall's thickness
-	FY, FIN, FW = TF + 8.7, 2.8, 0.5  # the fan ring: centre height, inner radius, width
-	WV, WSX, WSY = TF + 3.5, 1.05, 1.4  # a window's frame middle and its scales (Window_Arch, the module's)
+	# the crown ring over each end (the sheet's raised fanlight): its inner radius and width, its centre on the end rib's
+	# band where its feet stand (y of the rib's middle line at x = FIN + FW / 2), the posts under the front's
+	FIN, FW, PX = 2.55, 0.5, 2.0
+	CY = top + (rise + 0.14) * math.sqrt(1 - ((FIN + FW / 2) / (hw + 0.14)) ** 2)
+	WV, WSX, WSY = TF + 3.9, 1.15, 1.6  # a window's middle and its scales (Window_Riveted, the module's, 2026-11-23)
 	DW, DSP, DR, DRING = 1.4, TF + 3.4, 1.4, 0.4  # the back door: half width, spring, rise, its ring
 	BX = 4.03  # a side's window pitch (3 bays, 2 pilasters)
 	st, low, beam, cap = body["Stone"], body["Lower"], body["Beam"], body["Frame"]
-	nrib = 4  # ribs between the end ribs
+	nrib = 6  # ribs between the end ribs (the sheet's side draws seven bays; 4 until 2026-11-23)
 
 	def nail(t, u, v, n):
 		rivet(t, u, v, n - 0.01, RV, "Iron")
 
 	def wh(uc, sx=WSX, sy=WSY):
-		# the rectangle a Window_Arch's frame fills at that scale (its piece is 2.72 x 2.63 about its middle): no block there
-		return (uc - 1.36 * sx - 0.08, uc + 1.36 * sx + 0.08, WV - 1.32 * sy - 0.08, WV + 1.32 * sy + 0.08)
+		# the rectangle a Window_Riveted's frame fills at that scale (its frame is 2.64 x 2.06, its middle 0.26 under the
+		# piece's): no block there
+		vc = WV - 0.26 * sy
+		return (uc - 1.32 * sx - 0.08, uc + 1.32 * sx + 0.08, vc - 1.03 * sy - 0.08, vc + 1.03 * sy + 0.08)
 
 	def pilaster(t, u, rivet_on=True):
 		lbox(t["Lower"], u - 0.35, u + 0.35, SB1, HB0, -0.1, P1, 0.03)
@@ -8582,33 +8587,47 @@ def training4(body, mk, front, back, sides, hw, Z0, Z1, top, rise):
 	def ring_at(m, half, spring, R, g0, g1, n0, n1, a0, a1, n=12):
 		ring_band(m, half, spring, R, g0, g1, n0, n1, a0, a1, n)
 
+	def crown(t, full):
+		# the sheet's raised fanlight over each end (the owner, 2026-11-23: the hall did not match its sheet): a steel ring
+		# standing on the end rib (its feet in the rib's band at CY), its upper half rising over the crest with glass and
+		# five radial bars from a sill across its feet; the front's ring is whole, its lower half on the end glass behind
+		# the module's shield (centre 1.4 under CY, so the glazing shows as a crescent over it, as drawn)
+		ring_at(t["Frame"], FIN, CY, FIN, 0.0, FW, -0.3, FM + 0.08, 0.0, math.pi, 14)
+		if full:
+			ring_at(t["Frame"], FIN, CY, FIN, 0.0, FW, -0.3, FM + 0.08, math.pi, 2 * math.pi, 14)
+		plate(t["Wall"], [(FIN * math.cos(math.pi * k / 14), CY + FIN * math.sin(math.pi * k / 14)) for k in range(15)],
+			GN0, GN1)
+		lbox(t["Beam"], -FIN - 0.15, FIN + 0.15, CY - 0.1, CY + 0.12, -0.1, FR)
+		for k in range(1, 6):
+			a = math.pi * k / 6
+			G.bar(t["Beam"], (0.4 * math.cos(a), 0.0, CY + 0.4 * math.sin(a)),
+				((FIN + 0.2) * math.cos(a), 0.0, CY + (FIN + 0.2) * math.sin(a)), 0.09, 0.14)
+		for a in (math.pi / 6, math.pi / 2, 5 * math.pi / 6):
+			nail(t, (FIN + FW / 2) * math.cos(a), CY + (FIN + FW / 2) * math.sin(a), FM + 0.08)
+
 	def vault_end(t, front):
-		# the glass end, its end rib (main rank) on the head beam, the fan ring on two posts that land on the head beam,
-		# two mullions a side under a rail with a rivet on each crossing (the shield is the module's, in front of the fan)
+		# the glass end, its end rib (main rank) on the head beam, the crown ring on it; a rail from the end rib to a post
+		# each side of the middle (the front's posts carry the crown's lower half, behind the shield), two mullions a side,
+		# a rivet on each crossing
 		plate(t["Wall"], [ell(hw, top, rise, math.pi * k / 24) for k in range(25)], GN0, GN1)
 		ring_band(t["Beam"], hw, top, rise, -0.12, 0.4, -0.3, FM, n=24)
-		ring_at(t["Frame"], FIN, FY, FIN, 0.0, FW, -0.3, FM + 0.08, 0.0, math.pi, 12)
-		if front:
-			ring_at(t["Frame"], FIN, FY, FIN, 0.0, FW, -0.3, FM + 0.08, math.pi, 2 * math.pi, 12)
-		else:
-			lbox(t["Beam"], -FIN, FIN, FY - 0.08, FY + 0.08, -0.1, FR)
-			for a in (math.pi / 3, math.pi / 2, 2 * math.pi / 3):
-				G.bar(t["Beam"], (0, 0.0, FY), (FIN * math.cos(a), 0.0, FY + FIN * math.sin(a)), 0.1, 0.12)
-		for s in (-1, 1):
-			lbox(t["Beam"], s * (FIN + 0.02), s * (FIN + FW - 0.02), top, FY, -0.1, P1)
-		# (the rail runs from inside the fan's post or ring INTO the end rib's band, the mullions up into it: no bar stops
-		# short in the air, the owner, 2026-11-23)
+		crown(t, front)
+		# (the rail runs from inside a post INTO the end rib's band, the mullions and posts up into what they meet: no bar
+		# stops short in the air, the owner, 2026-11-23)
 		vr = top + 1.2
 		x = hw * math.sqrt(1 - ((vr - 0.1 - top) / rise) ** 2) + 0.15
 		for s in (-1, 1):
-			lbox(t["Beam"], s * (FIN + FW / 2), s * x, vr - 0.1, vr + 0.1, -0.1, FR, 0.0)
+			# the post: from the head beam into the crown's ring (front) or the end rib (back)
+			pv = CY - math.sqrt(max(0.0, (FIN + FW / 2) ** 2 - PX ** 2)) if front else top + rise * math.sqrt(1 - ((PX + 0.2) / hw) ** 2) + 0.15
+			lbox(t["Beam"], s * (PX - 0.2), s * (PX + 0.2), top, pv, -0.1, P1)
+			lbox(t["Beam"], s * PX, s * x, vr - 0.1, vr + 0.1, -0.1, FR, 0.0)
 			for u in (6.0, 8.7):
 				tv = top + rise * math.sqrt(1 - ((u + 0.11) / hw) ** 2) + 0.15
 				lbox(t["Beam"], s * u - 0.11, s * u + 0.11, top, tv, -0.1, P1 - 0.06)
 				nail(t, s * u, vr, FR)
 
 	# the corner posts: ONE each, which both walls run into, up to the head beam; on dark feet (Lower); the front ones
-	# carry a cap under the module's battlement
+	# carry a cap (the sheet's riveted pier cap; no battlements on this era since 2026-11-23)
 	for s in (-1, 1):
 		for zf, d in ((Z0, 1), (Z1, -1)):
 			mbox(low, s * PIN, s * (hw + P1), SB1 + 0.25, HB0 + 0.05, zf - d * P1, zf + d * PW, 0.03)
@@ -8666,7 +8685,7 @@ def training4(body, mk, front, back, sides, hw, Z0, Z1, top, rise):
 	def door_gap(va, vb):
 		return (DW + DRING) if va < DSP else (DW + DRING) * math.sqrt(max(0.0, 1 - ((va - DSP) / (DR + DRING)) ** 2))
 
-	stone_course(t["Stone"], -PIN - 0.2, PIN + 0.2, SB1, HB0, 4, 2.0, holes=[wh(u, 1.05) for u in bwins], gap=door_gap)
+	stone_course(t["Stone"], -PIN - 0.2, PIN + 0.2, SB1, HB0, 4, 2.0, holes=[wh(u) for u in bwins], gap=door_gap)
 	lbox(t["Beam"], -(hw + FM), hw + FM, HB0, top, -0.1, FM, 0.04)
 	for s in (-1, 1):
 		lbox(t["Beam"], s * (DW + DRING), s * (hw + FR), SY0, SB1, -0.1, FR)
@@ -8682,7 +8701,7 @@ def training4(body, mk, front, back, sides, hw, Z0, Z1, top, rise):
 	for s in (-1, 1):
 		lbox(t["Beam"], s * DW, s * (DW + DRING), TF, DSP, -0.3, FR, 0.03)
 	ring(t["Gold"], (0.5, 0.12, TF + 1.9), 0.14, 0.04)
-	wall(t["Shutters"], -hw + 0.1, hw - 0.1, TF, HB0, [wh(u, 1.05) for u in bwins], -T - 0.1, -T + 0.02)
+	wall(t["Shutters"], -hw + 0.1, hw - 0.1, TF, HB0, [wh(u) for u in bwins], -T - 0.1, -T + 0.02)
 	vault_end(t, False)
 	back.put(body, t)
 

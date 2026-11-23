@@ -187,13 +187,14 @@ local LOOKS: { Look } = {
 		wallH = 6.7,
 		rise = 4.6,
 		wall = C(104, 230, 206), -- (the sheet's mint glass)
-		lower = C(112, 108, 106),
+		-- (the steel darker, nearer the sheet's gunmetal: at 112/128/140 it read beige in the sun, the owner, 2026-11-23)
+		lower = C(92, 90, 90),
 		stone = C(92, 94, 100),
 		-- (a warm grey: darker iron in Metal reads navy under the sky, the Garden's round)
-		beam = C(128, 124, 120),
+		beam = C(108, 105, 102),
 		board = C(104, 101, 98),
 		roof = C(66, 108, 186),
-		frame = C(140, 136, 132),
+		frame = C(98, 96, 95),
 		glass = C(238, 158, 60),
 		cloth = C(52, 96, 204),
 		gold = C(224, 170, 70),
@@ -387,11 +388,14 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 	-- the village's arched window (the Garden's and Kitchen's prop) at `sx` x `sy` x `sz` times its size: its sash in
 	-- the board, its glass the kit's (Config.WindowGlass), seen through where the wall behind is opened
 	local function archWin(cf: CFrame, sx: number, sy: number, sz: number)
-		if piece("Window_Arch", cf, sx, sy, sz, L.board) then
+		-- (the steel era's is our riveted iron window, as its sheet draws it: the stone arch's voussoirs were not on it,
+		-- the owner, 2026-11-23)
+		local name = if era == 4 then "Window_Riveted" else "Window_Arch"
+		if piece(name, cf, sx, sy, sz, L.board) then
 			-- (the frame in the era's blue timber, as the sheet: in the stone frame colour it read as masonry; at the
 			-- stone era it IS masonry, a dressed surround as the sheet draws it)
-			piece("Window_Arch_Frame", cf, sx, sy, sz, if era == 3 then L.frame else L.beam)
-			piece("Window_Arch_Trim", cf, sx, sy, sz, L.gold)
+			piece(name .. "_Frame", cf, sx, sy, sz, if era == 3 then L.frame else L.beam)
+			piece(name .. "_Trim", cf, sx, sy, sz, L.gold)
 		end
 	end
 	local function archBoth(x: number, y: number, z: number, out: Vector3, sx: number, sy: number)
@@ -724,13 +728,15 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		disc: Color3,
 		discMat: Enum.Material?,
 		rim: Color3,
-		rimMat: Enum.Material?
+		rimMat: Enum.Material?,
+		deep: number? -- (its depth scale; `r` when not given)
 	)
-		local held = cf * CFrame.new(0, 0, -0.22 * r)
-		if piece("ShieldEmblem_Disc", held, r, r, r, disc, discMat) then
-			piece("ShieldEmblem_Rim", held, r, r, r, rim, rimMat)
-			piece("ShieldEmblem_Blades", held, r, r, r, STEEL, M.Metal)
-			piece("ShieldEmblem_Hilts", held, r, r, r, L.gold, M.Metal)
+		local d = deep or r
+		local held = cf * CFrame.new(0, 0, -0.22 * d)
+		if piece("ShieldEmblem_Disc", held, r, r, d, disc, discMat) then
+			piece("ShieldEmblem_Rim", held, r, r, d, rim, rimMat)
+			piece("ShieldEmblem_Blades", held, r, r, d, STEEL, M.Metal)
+			piece("ShieldEmblem_Hilts", held, r, r, d, L.gold, M.Metal)
 			return
 		end
 		b.disc("ShieldRim", r, 0.3, cf * CFrame.new(0, 0, -0.15), rim, rimMat)
@@ -743,23 +749,6 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		end
 		b.ball("ShieldBoss", r * 0.16, cf * CFrame.new(0, 0, -0.62), L.gold, M.Metal)
 	end
-	-- battlements on a block `w` by `d` whose top is at `y`: a parapet and six merlons
-	local function battlement(x: number, y: number, z: number, w: number, d: number, colour: Color3)
-		b.trim("Parapet", w + 0.4, 0.45, d + 0.4, b.at(x, y + 0.22, z), L.frame)
-		for k = -1, 1 do
-			for _, s in { -1, 1 } do
-				b.trim(
-					"Merlon",
-					0.62,
-					0.85,
-					0.55,
-					b.at(x + k * (w / 2 - 0.1), y + 0.87, z + s * (d / 2 - 0.08)),
-					colour
-				)
-			end
-		end
-	end
-
 	-- THE FENCE ------------------------------------------------------------------------------------------------
 	-- One straight run from (xa, za) to (xb, zb2), going round so the yard is on its +Z side in its own frame; `first`
 	-- and `last` say whether its two ends get a post (a corner has one from the run before, the gate its own).
@@ -1411,20 +1400,19 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 			slab("FrontPier", s * 8.4, s * hw, FLOOR, top, HZ, HZ + T, L.lower)
 			b.trim("FrontPierCap", 2.3, 0.4, 1, b.at(s * 10.55, top + 0.25, HZ - 0.07), L.frame)
 			lamp(b.face(s * 9.4, FLOOR + 3.8, HZ - 0.15, FRONT), 0.9, true)
-			if f >= 11 then
-				battlement(s * 10.55, top + 0.5, HZ - 0.07, 1.8, 0.5, L.lower)
-			end
+			-- (no battlements on this era's corners: its sheet has none, the owner, 2026-11-23; level 11's step is the
+			-- crown ring the body raises over each end)
 			-- our arched windows (a solid mass behind the front's is not seen through: none there): three in a side
 			-- wall, the first of the left one stands behind the tower
 			for _, z in { zc - 4.03, zc, zc + 4.03 } do
 				if not (s == -1 and z < zc - 1) then
-					archBoth(s * hw, FLOOR + 3.5, z, V(s, 0, 0), 1.05, 1.4)
+					archBoth(s * hw, FLOOR + 3.9, z, V(s, 0, 0), 1.15, 1.6)
 				end
 			end
 		end
 		slab("BackWall", -hw, hw, FLOOR, top, zb - T, zb, L.lower)
 		for _, x in { -8.2, -4.3, 4.3, 8.2 } do
-			archBoth(x, FLOOR + 3.5, zb, BACK, 1.05, 1.4)
+			archBoth(x, FLOOR + 3.9, zb, BACK, 1.15, 1.6)
 		end
 		archRing("VaultGlass", 0, hw, top, rise, zc, depth, 0.18, L.roof)
 		for k = 0, 3 do
@@ -1443,8 +1431,10 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		end
 		-- (a second steel ring half way out: the lunette is panes in a frame, not one pale sheet)
 		archRing("LunetteRing", 0, (hw - 0.5) * 0.64, top + 0.3, (rise - 0.5) * 0.64, HZ, 0.3, 0.26, L.beam)
-		-- (the shield hangs in the body's fan ring, centre 8.3 over the floor)
-		shieldFace = b.face(0, FLOOR + 8.3, HZ - 0.15, FRONT)
+		-- (the shield hangs under the body's crown ring, as drawn: its top at the crown's sill (11.3 over the floor) so
+		-- the glazed half shows whole, its foot just over the great arch's ring (7.0), in front of the crown so it never
+		-- sinks into it; 0.7 out left a gap seen from aside)
+		shieldFace = b.face(0, FLOOR + 9.3, HZ - 0.5, FRONT)
 		interior(hw - T, zb - T, FLOOR + 0.2, top - 0.6)
 	else
 		-- A MARBLE HALL: four columns under an entablature and a pediment, a portico's depth in front of the wall,
@@ -1543,18 +1533,22 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 
 	-- THE SHIELD over the open front: 2 it comes with the closed gable, and stays
 	if f >= 2 then
-		local sr = ({ 2.2, 2.4, 1.8, 2.8, 2 })[era] -- (era 3's fits its gable between the tie and the rafters)
+		-- (era 3's fits its gable between the tie and the rafters; era 4's, with its ring, is a little narrower than the
+		-- crown ring over it and leaves its glazed half clear, as drawn: 2.8 then 2 were too big, the owner, 2026-11-23)
+		local sr = ({ 2.2, 2.4, 1.8, 2.2, 1.7 })[era]
 		-- the capital's disc is the squad's blue: steel blades do not read on a gold one
 		local disc = ({ PLANK, L.cloth, C(126, 130, 140), C(108, 116, 128), L.cloth })[era]
 		local discMat = ({ M.WoodPlanks, M.SmoothPlastic, M.Metal, M.Metal, M.SmoothPlastic })[era]
 		local rim = ({ BOX, L.gold, IRON, L.board, L.gold })[era]
 		if era == 4 then
 			if f >= 19 then
-				-- 19 a great riveted steel ring with a glowing green rim round the shield
-				b.disc("ShieldRing", sr * 1.42, 0.3, shieldFace, DARK, M.Metal)
-				b.disc("ShieldGlow", sr * 1.22, 0.36, shieldFace, GOO, M.Neon)
+				-- 19 a wide riveted steel ring with a thin glowing green line round the shield, as drawn (all three at
+				-- one depth, the shield flat on them: apart they slid off one another seen from aside; a glow 0.1 of
+				-- the shield wide read as a thick neon ring)
+				b.disc("ShieldRing", sr * 1.28, 0.3, shieldFace, DARK, M.Metal)
+				b.disc("ShieldGlow", sr * 1.05, 0.36, shieldFace, GOO, M.Neon)
 				for k = 0, 7 do
-					local at = shieldFace * CFrame.Angles(0, 0, k * math.pi / 4) * CFrame.new(0, sr * 1.32, -0.2)
+					local at = shieldFace * CFrame.Angles(0, 0, k * math.pi / 4) * CFrame.new(0, sr * 1.17, -0.2)
 					b.ball("Rivet", 0.2, at, L.gold, M.Metal)
 				end
 			else
@@ -1579,7 +1573,16 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 			end
 		end
 		local metal = if era >= 3 then M.Metal else nil
-		shield(shieldFace * CFrame.new(0, 0, if era >= 4 then -0.2 else 0), sr, disc, discMat, rim, metal)
+		shield(
+			-- (era 4's sits ON its glow disc: 0.2 out, the disc's face showed behind it as a wide green band from aside)
+			shieldFace * CFrame.new(0, 0, if era == 5 then -0.2 else 0),
+			sr,
+			disc,
+			discMat,
+			rim,
+			metal,
+			if era == 4 then sr * 0.5 else nil
+		)
 	end
 
 	-- THE TOWER at the hall's right end (-x) ---------------------------------------------------------------------

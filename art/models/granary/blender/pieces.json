@@ -5398,32 +5398,32 @@
      3.765,
      24.0
     ],
-    "triangles": 2982,
+    "triangles": 2742,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 201.925
+    "signed_volume": 199.365
    },
    "TrainingBody4_Wall": {
     "size_studs_xyz": [
      22.8,
-     4.6,
+     7.148,
      13.1
     ],
     "centre_studs_xyz": [
      0.0,
-     9.4,
+     10.674,
      24.0
     ],
-    "triangles": 480,
+    "triangles": 592,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 63.743
+    "signed_volume": 66.781
    },
    "TrainingBody4_Lower": {
     "size_studs_xyz": [
@@ -5447,21 +5447,21 @@
    "TrainingBody4_Beam": {
     "size_studs_xyz": [
      23.64,
-     11.7,
+     14.048,
      14.04
     ],
     "centre_studs_xyz": [
      0.0,
-     6.25,
+     7.424,
      24.0
     ],
-    "triangles": 2496,
+    "triangles": 3184,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 93.456
+    "signed_volume": 107.328
    },
    "TrainingBody4_Gold": {
     "size_studs_xyz": [
@@ -5504,21 +5504,21 @@
    "TrainingBody4_Frame": {
     "size_studs_xyz": [
      23.4,
-     11.0,
+     13.348,
      14.25
     ],
     "centre_studs_xyz": [
      0.0,
-     6.9,
+     8.074,
      23.975
     ],
-    "triangles": 652,
+    "triangles": 700,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 26.83
+    "signed_volume": 25.93
    },
    "TrainingBody4_Shutters": {
     "size_studs_xyz": [
@@ -5537,29 +5537,29 @@
      0.0,
      0.0
     ],
-    "signed_volume": 14.927
+    "signed_volume": 15.207
    },
    "TrainingBody4_Iron": {
     "size_studs_xyz": [
      23.892,
-     10.813,
-     14.352
+     13.247,
+     14.452
     ],
     "centre_studs_xyz": [
      0.0,
-     6.82,
-     23.97
+     8.037,
+     24.0
     ],
-    "triangles": 560,
+    "triangles": 720,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 0.154
+    "signed_volume": 0.198
    }
   },
-  "triangles": 9006
+  "triangles": 9774
  },
  "TrainingBody5": {
   "objects": {
