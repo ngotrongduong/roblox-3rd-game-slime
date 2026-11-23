@@ -1735,5 +1735,173 @@
 			"YardHoist_Stone": 108675970774496,
 			"YardHoist_Timber": 125745038458313
 		}
+	},
+	"KitchenHob2": {
+		"model": 101634002154858,
+		"texture": 0,
+		"pieces": {
+			"KitchenHob2_Body": 139358221097817,
+			"KitchenHob2_Food": 100841238118261,
+			"KitchenHob2_Glow": 86451727010907,
+			"KitchenHob2_Iron": 113244452574507,
+			"KitchenHob2_Pot": 80663804085255,
+			"KitchenHob2_Top": 130260211017440
+		}
+	},
+	"KitchenHob3": {
+		"model": 102210882611884,
+		"texture": 0,
+		"pieces": {
+			"KitchenHob3_Body": 139358221097817,
+			"KitchenHob3_Food": 100841238118261,
+			"KitchenHob3_Glow": 80683635756746,
+			"KitchenHob3_Iron": 79867107637872,
+			"KitchenHob3_Pot": 80663804085255,
+			"KitchenHob3_Top": 130260211017440,
+			"KitchenHob3_Trim": 136998929821874
+		}
+	},
+	"KitchenHob4": {
+		"model": 106062135316938,
+		"texture": 0,
+		"pieces": {
+			"KitchenHob4_Body": 112877497568858,
+			"KitchenHob4_Food": 100966043685897,
+			"KitchenHob4_Glow": 124063793367385,
+			"KitchenHob4_Iron": 130788017317708,
+			"KitchenHob4_Pot": 90856366115534,
+			"KitchenHob4_Top": 134847805369892,
+			"KitchenHob4_Trim": 103230019634976
+		}
+	},
+	"KitchenHob5": {
+		"model": 139870242326382,
+		"texture": 0,
+		"pieces": {
+			"KitchenHob5_Body": 79004820511181,
+			"KitchenHob5_Food": 100966043685897,
+			"KitchenHob5_Glow": 90341178566868,
+			"KitchenHob5_Iron": 138140579886853,
+			"KitchenHob5_Pot": 128871610066312,
+			"KitchenHob5_Top": 134847805369892,
+			"KitchenHob5_Trim": 82892041988467
+		}
+	},
+	"KitchenShelf1": {
+		"model": 74317751413127,
+		"texture": 0,
+		"pieces": {
+			"KitchenShelf1_Body": 108316049249505,
+			"KitchenShelf1_Food": 81420048536656,
+			"KitchenShelf1_Jars": 99431715120458,
+			"KitchenShelf1_Top": 82841968105862,
+			"KitchenShelf1_Trim": 118049304103792
+		}
+	},
+	"KitchenShelf2": {
+		"model": 128076485350084,
+		"texture": 0,
+		"pieces": {
+			"KitchenShelf2_Body": 95088579273505,
+			"KitchenShelf2_Jars": 99259852627945,
+			"KitchenShelf2_Plates": 71237791435330,
+			"KitchenShelf2_Top": 86418059693524,
+			"KitchenShelf2_Trim": 101988781447641
+		}
+	},
+	"KitchenShelf3": {
+		"model": 98575761937983,
+		"texture": 0,
+		"pieces": {
+			"KitchenShelf3_Body": 123367670102585,
+			"KitchenShelf3_Food": 98354252253545,
+			"KitchenShelf3_Jars": 88114511525195,
+			"KitchenShelf3_Top": 81988681486005,
+			"KitchenShelf3_Trim": 70574163160510
+		}
+	},
+	"KitchenShelf4": {
+		"model": 130424379254552,
+		"texture": 0,
+		"pieces": {
+			"KitchenShelf4_Body": 117343780256131,
+			"KitchenShelf4_Glow": 136205009761780,
+			"KitchenShelf4_Jars": 102072322304560,
+			"KitchenShelf4_Trim": 99633278706792
+		}
+	},
+	"KitchenShelf5": {
+		"model": 86721854770109,
+		"texture": 0,
+		"pieces": {
+			"KitchenShelf5_Body": 80588854135379,
+			"KitchenShelf5_Jars": 88860152408723,
+			"KitchenShelf5_Plates": 85953349026690,
+			"KitchenShelf5_Top": 93703184366704,
+			"KitchenShelf5_Trim": 74583660752869
+		}
+	},
+	"KitchenTable1": {
+		"model": 80258079986446,
+		"texture": 0,
+		"pieces": {
+			"KitchenTable1_Board": 122643559365307,
+			"KitchenTable1_Body": 100030110638473,
+			"KitchenTable1_Food": 136394889209301,
+			"KitchenTable1_Iron": 79012787357160,
+			"KitchenTable1_Leaf": 129796049695323,
+			"KitchenTable1_Top": 120861482516404
+		}
+	},
+	"KitchenTable2": {
+		"model": 105685486881153,
+		"texture": 0,
+		"pieces": {
+			"KitchenTable2_Board": 122643559365307,
+			"KitchenTable2_Body": 114155627225904,
+			"KitchenTable2_Food": 136394889209301,
+			"KitchenTable2_Iron": 131189460549740,
+			"KitchenTable2_Leaf": 129796049695323,
+			"KitchenTable2_Top": 133876231959300,
+			"KitchenTable2_Trim": 130515089938438
+		}
+	},
+	"KitchenTable3": {
+		"model": 92299570407455,
+		"texture": 0,
+		"pieces": {
+			"KitchenTable3_Board": 72955873932403,
+			"KitchenTable3_Body": 131760552521663,
+			"KitchenTable3_Food": 72107297559412,
+			"KitchenTable3_Iron": 88035978956625,
+			"KitchenTable3_Leaf": 129796049695323,
+			"KitchenTable3_Top": 77300063264678
+		}
+	},
+	"KitchenTable4": {
+		"model": 84645097120192,
+		"texture": 0,
+		"pieces": {
+			"KitchenTable4_Board": 122643559365307,
+			"KitchenTable4_Body": 121633752104492,
+			"KitchenTable4_Food": 136394889209301,
+			"KitchenTable4_Iron": 87932439542311,
+			"KitchenTable4_Leaf": 129796049695323,
+			"KitchenTable4_Top": 94689606597705,
+			"KitchenTable4_Trim": 118103840803200
+		}
+	},
+	"KitchenTable5": {
+		"model": 121592433626968,
+		"texture": 0,
+		"pieces": {
+			"KitchenTable5_Board": 122643559365307,
+			"KitchenTable5_Body": 120906468420105,
+			"KitchenTable5_Food": 136394889209301,
+			"KitchenTable5_Iron": 79012787357160,
+			"KitchenTable5_Leaf": 129796049695323,
+			"KitchenTable5_Top": 99472813110807,
+			"KitchenTable5_Trim": 70395040910259
+		}
 	}
 }

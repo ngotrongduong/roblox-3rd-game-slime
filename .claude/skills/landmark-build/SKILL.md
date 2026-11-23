@@ -723,6 +723,24 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
       middle, where the crane's mast does not hide it. A goo tank jammed against a wall goes where it has room on
       all sides (3 clear of the tool store and the fence). Measure in the area's Layout frame
       (`Layout.plotAreaFacing(1, col, row) * CFrame.new(0, 2, 0)`), never a model's pivot (off by up to 7).
+31. **The inside, designed per era and grown a part at a time** (the owner, 2026-11-24, the Kitchen: "thiết kế lại
+    nội thất ... cho từng thời kỳ ... chú ý tới số lượng working station", then "mỗi cấp nhỏ hoặc vài cấp nhỏ sẽ nâng
+    cấp một phần nội thất. và sẽ có một lần nâng cấp lớn ở những cấp chính chuyển era"). Done for the Kitchen
+    (`docs/areas/village-v2/kitchen-ladder.md`, "The inside"); the same road for any building with workers:
+    - **Stations = workers at that level** (`Config.Work.SlotLevels`): one station each, side by side where the open
+      front shows them, the worker's marker 1.6 in front, an Attachment `WorkFaceN` on the station that `Spots` turns
+      the worker to. Count them at every era's first level: the old ladder had 3 spots for 4 cooks.
+    - **Zones by job**, front to back: the work line, the prep table, stores along one wall, water and dishes along
+      the other, the big piece (oven) at the back, shelves on the back wall. Fill the hall's back half: it was empty.
+    - **The schedule**: the era's first level is the big change (line, big pieces, everything at its new place);
+      then one part a level (or two); before its level a piece shows the era before's version AT ITS NEW PLACE, so
+      nothing jumps twice.
+    - **Measure the hall at floor height, not at 1.5**: era bodies with a stone base slope a kerb in from the walls
+      (the Kitchen's eras 2 and 5 reach 12.4 and 8.4 from the middle at the floor). `prop_overlaps.luau` at the 1st,
+      5th, 9th and 10th level of every era, until each is clean; a collider block inside a Blender piece starts 0.5
+      up (it hit the kerb). Area pieces moved by a stage keep their built place as an attribute (`BuiltAt`) and are
+      stood again from it each level, their foot set on the floor (the map's firewood stood on the lawn, sunk 0.8).
+    - **Work mats stay invisible markers** (the owner had them taken out, 2026-10-27).
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden. (The Garden's flower box over its gable window: fixed at era 2,

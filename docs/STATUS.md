@@ -1,5 +1,21 @@
 # Status
 
+## 2026-11-24 — the Kitchen's inside redesigned for every era, one station a cook
+
+- **The owner's note**: "Thiết kế lại nội thất nhà bếp cho từng thời kỳ ... chú ý tới số lượng working station", then
+  "mỗi cấp nhỏ hoặc vài cấp nhỏ sẽ nâng cấp một phần nội thất. và sẽ có một lần nâng cấp lớn ở những cấp chính chuyển era".
+- **New Blender furniture** (`tools/blender/kitchen_interior.py`, uploaded, rows in `Config.LibraryKit`): KitchenHob2-5,
+  KitchenTable1-5, KitchenShelf1-5, each in its era's materials.
+- **The cooking line** (`Kitchen.line`): 1, 2, 3, 4 stations from levels 1 / 11 / 21 / 31 (the old ladder drew 3 spots
+  for 4 cooks and none for era 2's second); the stove leads it in eras 1-3, hobs under the hoods in eras 4-5; each
+  cook stands in front of their own and faces it (`WorkFaceN`, read by `Spots`). Play-tested at L45: four cooks at
+  their hobs, each facing it.
+- **The rest** (`KitchenStages.ERA`): prep table, stores on the right wall, water and dishes on the left, the oven at
+  the back from era 3, shelves on the back; an era's first level is the big change, then one part a level (2-5 the
+  four props, 6 and 8 the shelves, 7 the table, 9 the second table). Plan in `docs/areas/village-v2/kitchen-ladder.md`.
+- **Proof**: `prop_overlaps.luau` OVERLAPS 0 at L1 5 9 10 11 15 19 20 21 25 29 30 31 35 39 40 41 45 49 50; cutaway
+  shots of every era's 9th level looked at; CHECK OK, TYPES OK. Not verified: a phone view, and the owner's eye.
+
 ## 2026-11-23 — yard props rearranged and measured, one building at a time (the Granary first)
 
 - **The owner's note**: "sắp xếp lại những đồ props của từng building ... kiểm tra để chúng không bị chèn hoặc đè lên

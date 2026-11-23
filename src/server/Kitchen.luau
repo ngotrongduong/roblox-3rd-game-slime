@@ -345,6 +345,22 @@ local LOOKS: { Look } = {
 	},
 }
 
+-- THE COOKING LINE, across the hall where it is seen through the great opening (the interior, the owner 2026-11-24:
+-- KitchenStages furnishes the rest): one station a cook, as many as the kitchen's work slots in that era
+-- (Config.Work.SlotLevels: 1, 2, 3, 4 from the eras' first levels), x of each and the line's z in the area's frame as
+-- grown. The first is the area's own stove in the eras 1-3, the others hobs; the eras 1-3 cauldron stands at the line's
+-- right end (x), the eras 4-5 copper hoods hang over every station.
+local LINE: { { x: { number }, z: number, cauldron: number? } } = {
+	{ x = { 0 }, z = 6, cauldron = -7 },
+	{ x = { -3.6, 3.6 }, z = 6, cauldron = -10.2 },
+	{ x = { 0, 6.8, -6.8 }, z = 6.5, cauldron = -11.4 },
+	{ x = { -10.5, -3.5, 3.5, 10.5 }, z = 8 },
+	{ x = { -5.4, -1.8, 1.8, 5.4 }, z = 6 }, -- (inside the royal hall's stone plinth, 8.4 from the middle)
+}
+function Kitchen.line(era: number): ({ number }, number)
+	return LINE[era].x, LINE[era].z
+end
+
 -- A level's era (1-5) and how many of the 25 features it has.
 function Kitchen.features(level: number): (number, number)
 	local era = math.clamp(math.ceil(level / 10), 1, 5)
@@ -1845,7 +1861,10 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			lantern(b.at(x, y, z), true)
 		end
 	end
-	local cx, cz = -4.6, 1.5
+	-- (the line is given as grown: drawn here at its size before the house grows round x 0, z -5)
+	local grow = Architecture.houseScale("Kitchen", era)
+	local lineZ = -5 + (LINE[era].z + 5) / grow
+	local cx, cz = (LINE[era].cauldron or 0) / grow, lineZ
 	-- (the owner's Meshy cauldron when it is there: on its timber frame, over its own fire)
 	local cauldron = era <= 3 and painted("CauldronFrame_Fire", b.at(cx, FLOOR, cz), 0.8) ~= nil
 	if era <= 3 and not cauldron then
@@ -1867,9 +1886,15 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			b.rod("Log", 0.2, Vector3.new(x, FLOOR + 0.25, z) - d, Vector3.new(x, FLOOR + 0.25, z) + d, L.board)
 		end
 	elseif era > 3 then
-		-- three copper vent hoods over the cooking line on one duct to the chimney's wall
-		local z, y = 2.2, 7.4
-		for _, x in { -5.2, 0, 5.2 } do
+		-- a copper vent hood over each station of the cooking line, on one duct to the chimney's wall
+		local z, y = lineZ, 7.4
+		local hoods = {}
+		for i, gx in LINE[era].x do
+			hoods[i] = gx / grow
+		end
+		table.sort(hoods)
+		local x0 = hoods[1]
+		for _, x in hoods do
 			if not piece("VentHood_Copper", b.at(x, y, z), 2, 2, 2, L.accent) then
 				b.cone(b.at(x, y, z), 2, 1.5, 3, L.accent, nil)
 			end
@@ -1889,7 +1914,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 				-- 2026-11-23: a pipe ends in a body, never on a pane. Hood stems to the wall: the duct at the stems' tops,
 				-- level along the hoods, level across the hall at x 9.5 to the tower's z, level into the wall.)
 				pipe({
-					Vector3.new(-5.2, y + 3.5, z),
+					Vector3.new(x0, y + 3.5, z),
 					Vector3.new(xr, y + 3.5, z),
 					Vector3.new(xr, y + 3.5, CZ),
 					Vector3.new(HW - 0.3, y + 3.5, CZ),
@@ -1905,7 +1930,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 				)
 			else
 				pipe({
-					Vector3.new(-5.2, y + 3.5, z),
+					Vector3.new(x0, y + 3.5, z),
 					Vector3.new(xr, y + 3.5, z),
 					Vector3.new(xr, y + 3.5, CZ),
 					Vector3.new(xr, yr, CZ),
@@ -1922,7 +1947,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 				)
 			end
 		else
-			b.rod("HoodDuct", 0.45, Vector3.new(-5.2, y + 3.5, z), Vector3.new(HW - 0.3, y + 3.5, z), L.accent)
+			b.rod("HoodDuct", 0.45, Vector3.new(x0, y + 3.5, z), Vector3.new(HW - 0.3, y + 3.5, z), L.accent)
 		end
 		-- a pot rack on chains from the roof, over the back of the right side (the owner's Meshy piece)
 		local rx, rz, ry = -9.1, 8.2, if hall then 11.8 else 8.4

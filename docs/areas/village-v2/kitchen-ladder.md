@@ -8,8 +8,7 @@ same day ("Duyệt"); it is built as `src/server/Kitchen.luau`.
 
 A cookhouse that grows into a grand restaurant. The same three things at every era, so it reads as one building:
 - **The hall**, front always wide open (posts, then arches, then columns) so the cooking line is seen from outside:
-  the kit stove, counter and firewood, and the three cooking spots (`CookingSpot1..3`, levels 1 / 21 / 31) stay
-  where `KitchenStages.luau` has them.
+  the cooking line and the whole inside are `KitchenStages.luau`'s (section "The inside" below).
 - **The great chimney** on the left as one walks in (+x), always the tallest thing, always smoking.
 - **The terrace** on the right (-x): where the slimes' food is eaten; its cover is the part that changes most.
 
@@ -92,6 +91,28 @@ wide, bright flowers). Seen at the last level of each era in the preview and in 
 levels of an era have not been walked pair by pair yet. ChatGPT's one review (2026-11-17) changed no row: its fixes
 gave depth to parts the rows already name (the lean-to's straw, the awning, the stone arch, the glass vault's
 face, the capital's portal).
+
+## The inside (the owner, 2026-11-24: redesigned for every era, one station a cook)
+
+`src/server/KitchenStages.luau` (table `ERA`), the line in `Kitchen.line` (`Kitchen.luau`, table `LINE`), the furniture
+from `tools/blender/kitchen_interior.py` (KitchenHob2-5, KitchenTable1-5, KitchenShelf1-5). Zones, front to back: the
+cooking line across the hall (one station for every cook: 1, 2, 3, 4 from levels 1 / 11 / 21 / 31, each cook facing
+their own, `WorkFaceN` read by `Spots`), the prep table behind it, stores along the right wall (counter, ingredients),
+water and dishes along the left, the bread oven at the back left from era 3, shelves on the back wall.
+
+| Era | Line (x across) | Behind it |
+|-----|-----------------|-----------|
+| 1 | the stove (0), the cauldron at -7 | trestle table, two plank shelves |
+| 2 | stove -3.6, brick hob 3.6 | painted table, dresser on the back wall and one on the right |
+| 3 | iron hob 6.8, stove 0, iron hob -6.8 | butcher block, bread oven, two timber shelves |
+| 4 | four steel hobs under the copper hoods (stove gone) | double steel island, a second island at level 39, steel racks |
+| 5 | four marble-and-gold hobs | marble island, a second at level 49, marble cabinets |
+
+An era's first level is the big change (the line, the oven, the counter and firewood at their places); after it one
+part at a time: 2 ingredients, 3 grill, 4 water, 5 dishes, 6 half the shelves, 7 the prep table, 8 the other shelves,
+9 the second table (eras 4-5). Until its level a piece is the era before's at its new place. The work mats stay
+invisible markers. Measured clean with `tools/map/prop_overlaps.luau` at the 1st, 5th, 9th and 10th level of every era
+(2026-11-24); eras 2 and 5 have a sloped stone kerb inside their walls, everything stands before it.
 
 ## Which shapes go where
 

@@ -998,6 +998,260 @@ Config.LibraryKit = {
 		PicnicTable_Shade = {
 			{ mesh = 116073226352678, tex = "", size = { 4.527, 1.372, 4.527 }, at = { 0, 5.114, 0 } },
 		},
+		-- the Kitchen's interior (tools/blender/kitchen_interior.py, worn by KitchenStages): the cooks' hobs, the prep
+		-- tables and the wall shelves of each era
+		KitchenHob2_Body = {
+			{ mesh = 139358221097817, tex = "", size = { 3.4, 2.7, 2.6 }, at = { 0, 1.35, 0 } },
+		},
+		KitchenHob2_Food = {
+			{ mesh = 100841238118261, tex = "", size = { 0.85, 0.04, 0.85 }, at = { -0.8, 3.73, 0.05 } },
+		},
+		KitchenHob2_Glow = {
+			{ mesh = 86451727010907, tex = "", size = { 2.52, 2.69, 1.83 }, at = { 0, 1.695, -0.405 } },
+		},
+		KitchenHob2_Iron = {
+			{ mesh = 113244452574507, tex = "", size = { 2.92, 3.5, 2.08 }, at = { -0.04, 1.99, -0.37 } },
+		},
+		KitchenHob2_Pot = {
+			{ mesh = 80663804085255, tex = "", size = { 1.08, 0.7, 1.08 }, at = { -0.8, 3.51, 0.05 } },
+		},
+		KitchenHob2_Top = {
+			{ mesh = 130260211017440, tex = "", size = { 3.56, 0.3, 2.76 }, at = { 0, 2.85, 0 } },
+		},
+		KitchenHob3_Body = {
+			{ mesh = 139358221097817, tex = "", size = { 3.4, 2.7, 2.6 }, at = { 0, 1.35, 0 } },
+		},
+		KitchenHob3_Food = {
+			{ mesh = 100841238118261, tex = "", size = { 0.85, 0.04, 0.85 }, at = { -0.8, 3.73, 0.05 } },
+		},
+		KitchenHob3_Glow = {
+			{ mesh = 80683635756746, tex = "", size = { 2.52, 2.72, 1.87 }, at = { 0, 1.68, -0.425 } },
+		},
+		KitchenHob3_Iron = {
+			{ mesh = 79867107637872, tex = "", size = { 2.92, 3.34, 2.116 }, at = { -0.04, 2.07, -0.388 } },
+		},
+		KitchenHob3_Pot = {
+			{ mesh = 80663804085255, tex = "", size = { 1.08, 0.7, 1.08 }, at = { -0.8, 3.51, 0.05 } },
+		},
+		KitchenHob3_Top = {
+			{ mesh = 130260211017440, tex = "", size = { 3.56, 0.3, 2.76 }, at = { 0, 2.85, 0 } },
+		},
+		KitchenHob3_Trim = {
+			{ mesh = 136998929821874, tex = "", size = { 3.2, 0.95, 0.352 }, at = { 0, 2.185, -1.476 } },
+		},
+		KitchenHob4_Body = {
+			{ mesh = 112877497568858, tex = "", size = { 3.4, 2.7, 2.895 }, at = { 0, 1.35, -0.147 } },
+		},
+		KitchenHob4_Food = {
+			{ mesh = 100966043685897, tex = "", size = { 0.646, 0.04, 0.646 }, at = { -0.8, 3.73, 0.55 } },
+		},
+		KitchenHob4_Glow = {
+			{ mesh = 124063793367385, tex = "", size = { 2.4, 3.1, 2.45 }, at = { 0, 2.2, -0.155 } },
+		},
+		KitchenHob4_Iron = {
+			{ mesh = 130788017317708, tex = "", size = { 2.68, 3.34, 2.37 }, at = { -0.04, 2.07, -0.185 } },
+		},
+		KitchenHob4_Pot = {
+			{ mesh = 90856366115534, tex = "", size = { 0.821, 0.7, 0.821 }, at = { -0.8, 3.51, 0.55 } },
+		},
+		KitchenHob4_Top = {
+			{ mesh = 134847805369892, tex = "", size = { 3.56, 1.2, 2.76 }, at = { 0, 3.3, 0 } },
+		},
+		KitchenHob4_Trim = {
+			{ mesh = 103230019634976, tex = "", size = { 2.66, 0.26, 0.18 }, at = { 0, 2.52, -1.41 } },
+		},
+		KitchenHob5_Body = {
+			{ mesh = 79004820511181, tex = "", size = { 3.4, 2.4, 2.6 }, at = { 0, 1.5, 0 } },
+		},
+		KitchenHob5_Food = {
+			{ mesh = 100966043685897, tex = "", size = { 0.646, 0.04, 0.646 }, at = { -0.8, 3.73, 0.55 } },
+		},
+		KitchenHob5_Glow = {
+			{ mesh = 90341178566868, tex = "", size = { 2.18, 0.05, 1.63 }, at = { 0, 3.015, 0.025 } },
+		},
+		KitchenHob5_Iron = {
+			{ mesh = 138140579886853, tex = "", size = { 2.484, 0.67, 1.658 }, at = { -0.138, 3.405, 0.025 } },
+		},
+		KitchenHob5_Pot = {
+			{ mesh = 128871610066312, tex = "", size = { 2.84, 1.5, 0.06 }, at = { 0, 1.4, -1.37 } },
+		},
+		KitchenHob5_Top = {
+			{ mesh = 134847805369892, tex = "", size = { 3.56, 1.2, 2.76 }, at = { 0, 3.3, 0 } },
+		},
+		KitchenHob5_Trim = {
+			{ mesh = 82892041988467, tex = "", size = { 3.5, 3.86, 3.022 }, at = { 0, 1.93, -0.161 } },
+		},
+		KitchenTable1_Board = {
+			{ mesh = 122643559365307, tex = "", size = { 1.5, 0.185, 0.95 }, at = { 0.9, 3.092, -0.1 } },
+		},
+		KitchenTable1_Body = {
+			{ mesh = 100030110638473, tex = "", size = { 4.1, 2.834, 2.2 }, at = { 0, 1.383, 0 } },
+		},
+		KitchenTable1_Food = {
+			{ mesh = 136394889209301, tex = "", size = { 0.623, 0.18, 0.336 }, at = { 0.661, 3.22, -0.29 } },
+		},
+		KitchenTable1_Iron = {
+			{ mesh = 79012787357160, tex = "", size = { 0.7, 0.04, 0.12 }, at = { 1.25, 3.14, 0.15 } },
+		},
+		KitchenTable1_Leaf = {
+			{ mesh = 129796049695323, tex = "", size = { 0.571, 0.6, 0.571 }, at = { 1.25, 3.4, -0.3 } },
+		},
+		KitchenTable1_Top = {
+			{ mesh = 120861482516404, tex = "", size = { 5, 0.2, 2.36 }, at = { 0, 2.9, 0 } },
+		},
+		KitchenTable2_Board = {
+			{ mesh = 122643559365307, tex = "", size = { 1.5, 0.185, 0.95 }, at = { 0.9, 3.092, -0.1 } },
+		},
+		KitchenTable2_Body = {
+			{ mesh = 114155627225904, tex = "", size = { 4.7, 3.4, 2.1 }, at = { 0, 1.7, 0 } },
+		},
+		KitchenTable2_Food = {
+			{ mesh = 136394889209301, tex = "", size = { 0.623, 0.18, 0.336 }, at = { 0.661, 3.22, -0.29 } },
+		},
+		KitchenTable2_Iron = {
+			{ mesh = 131189460549740, tex = "", size = { 2.77, 0.68, 1.351 }, at = { 0.215, 2.82, -0.465 } },
+		},
+		KitchenTable2_Leaf = {
+			{ mesh = 129796049695323, tex = "", size = { 0.571, 0.6, 0.571 }, at = { 1.25, 3.4, -0.3 } },
+		},
+		KitchenTable2_Top = {
+			{ mesh = 133876231959300, tex = "", size = { 5, 0.2, 2.4 }, at = { 0, 2.9, 0 } },
+		},
+		KitchenTable2_Trim = {
+			{ mesh = 130515089938438, tex = "", size = { 3.8, 0.36, 0.06 }, at = { 0, 2.55, -1.02 } },
+		},
+		KitchenTable3_Board = {
+			{ mesh = 72955873932403, tex = "", size = { 4, 2.56, 1.3 }, at = { 0, 1.905, 0 } },
+		},
+		KitchenTable3_Body = {
+			{ mesh = 131760552521663, tex = "", size = { 4.75, 3.4, 2.15 }, at = { 0, 1.7, 0 } },
+		},
+		KitchenTable3_Food = {
+			{ mesh = 72107297559412, tex = "", size = { 2.743, 2.13, 0.755 }, at = { -0.399, 2.245, -0.08 } },
+		},
+		KitchenTable3_Iron = {
+			{ mesh = 88035978956625, tex = "", size = { 1.84, 2.11, 1.6 }, at = { 1.82, 2.105, 0 } },
+		},
+		KitchenTable3_Leaf = {
+			{ mesh = 129796049695323, tex = "", size = { 0.571, 0.6, 0.571 }, at = { 1.25, 3.4, -0.3 } },
+		},
+		KitchenTable3_Top = {
+			{ mesh = 77300063264678, tex = "", size = { 5, 0.6, 2.4 }, at = { 0, 2.7, 0 } },
+		},
+		KitchenTable4_Board = {
+			{ mesh = 122643559365307, tex = "", size = { 1.5, 0.185, 0.95 }, at = { 0.9, 3.092, -0.1 } },
+		},
+		KitchenTable4_Body = {
+			{ mesh = 121633752104492, tex = "", size = { 4.8, 2.725, 2.2 }, at = { 0, 1.362, 0 } },
+		},
+		KitchenTable4_Food = {
+			{ mesh = 136394889209301, tex = "", size = { 0.623, 0.18, 0.336 }, at = { 0.661, 3.22, -0.29 } },
+		},
+		KitchenTable4_Iron = {
+			{ mesh = 87932439542311, tex = "", size = { 4.94, 3.16, 2.34 }, at = { 0, 1.58, 0 } },
+		},
+		KitchenTable4_Leaf = {
+			{ mesh = 129796049695323, tex = "", size = { 0.571, 0.6, 0.571 }, at = { 1.25, 3.4, -0.3 } },
+		},
+		KitchenTable4_Top = {
+			{ mesh = 94689606597705, tex = "", size = { 5, 0.16, 2.4 }, at = { 0, 2.92, 0 } },
+		},
+		KitchenTable4_Trim = {
+			{ mesh = 118103840803200, tex = "", size = { 5.04, 2.76, 2.44 }, at = { 0, 2.02, 0 } },
+		},
+		KitchenTable5_Board = {
+			{ mesh = 122643559365307, tex = "", size = { 1.5, 0.185, 0.95 }, at = { 0.9, 3.092, -0.1 } },
+		},
+		KitchenTable5_Body = {
+			{ mesh = 120906468420105, tex = "", size = { 4.8, 2.4, 2.36 }, at = { 0, 1.5, 0 } },
+		},
+		KitchenTable5_Food = {
+			{ mesh = 136394889209301, tex = "", size = { 0.623, 0.18, 0.336 }, at = { 0.661, 3.22, -0.29 } },
+		},
+		KitchenTable5_Iron = {
+			{ mesh = 79012787357160, tex = "", size = { 0.7, 0.04, 0.12 }, at = { 1.25, 3.14, 0.15 } },
+		},
+		KitchenTable5_Leaf = {
+			{ mesh = 129796049695323, tex = "", size = { 0.571, 0.6, 0.571 }, at = { 1.25, 3.4, -0.3 } },
+		},
+		KitchenTable5_Top = {
+			{ mesh = 99472813110807, tex = "", size = { 5.1, 0.24, 2.5 }, at = { 0, 2.88, 0 } },
+		},
+		KitchenTable5_Trim = {
+			{ mesh = 70395040910259, tex = "", size = { 5, 3.4, 2.4 }, at = { 0, 1.7, 0 } },
+		},
+		KitchenShelf1_Body = {
+			{ mesh = 108316049249505, tex = "", size = { 3.2, 4.2, 0.855 }, at = { 0, 2.5, 0.123 } },
+		},
+		KitchenShelf1_Food = {
+			{ mesh = 81420048536656, tex = "", size = { 0.84, 0.44, 0.381 }, at = { 1.4, 2.85, 0 } },
+		},
+		KitchenShelf1_Jars = {
+			{ mesh = 99431715120458, tex = "", size = { 3.26, 2.3, 0.704 }, at = { 0.022, 3.43, 0 } },
+		},
+		KitchenShelf1_Top = {
+			{ mesh = 82841968105862, tex = "", size = { 4, 1.86, 0.9 }, at = { 0, 3.05, 0 } },
+		},
+		KitchenShelf1_Trim = {
+			{ mesh = 118049304103792, tex = "", size = { 0.9, 0.5, 0.7 }, at = { 1.4, 2.55, 0 } },
+		},
+		KitchenShelf2_Body = {
+			{ mesh = 95088579273505, tex = "", size = { 4.2, 5.57, 1.15 }, at = { 0, 2.785, 0.025 } },
+		},
+		KitchenShelf2_Jars = {
+			{ mesh = 99259852627945, tex = "", size = { 2.44, 0.4, 0.44 }, at = { 0, 2.96, -0.1 } },
+		},
+		KitchenShelf2_Plates = {
+			{ mesh = 71237791435330, tex = "", size = { 3.8, 2, 0.05 }, at = { 0, 4.52, 0.255 } },
+		},
+		KitchenShelf2_Top = {
+			{ mesh = 86418059693524, tex = "", size = { 4.2, 2.1, 1.25 }, at = { 0, 3.65, -0.05 } },
+		},
+		KitchenShelf2_Trim = {
+			{ mesh = 101988781447641, tex = "", size = { 3.5, 2, 0.179 }, at = { 0, 1.3, -0.63 } },
+		},
+		KitchenShelf3_Body = {
+			{ mesh = 123367670102585, tex = "", size = { 4, 5.6, 1.1 }, at = { 0, 2.8, 0 } },
+		},
+		KitchenShelf3_Food = {
+			{ mesh = 98354252253545, tex = "", size = { 2.5, 0.33, 1.2 }, at = { -0.35, 2.135, 0 } },
+		},
+		KitchenShelf3_Jars = {
+			{ mesh = 88114511525195, tex = "", size = { 3.26, 2.15, 0.66 }, at = { 0, 4.595, 0 } },
+		},
+		KitchenShelf3_Top = {
+			{ mesh = 81988681486005, tex = "", size = { 4, 4.79, 1.1 }, at = { 0, 2.675, 0 } },
+		},
+		KitchenShelf3_Trim = {
+			{ mesh = 70574163160510, tex = "", size = { 2.371, 0.6, 0.571 }, at = { -0.3, 0.72, 0 } },
+		},
+		KitchenShelf4_Body = {
+			{ mesh = 117343780256131, tex = "", size = { 4, 5.6, 1.1 }, at = { 0, 2.8, 0 } },
+		},
+		KitchenShelf4_Glow = {
+			{ mesh = 136205009761780, tex = "", size = { 3.35, 2.3, 0.5 }, at = { 0.025, 3.15, 0 } },
+		},
+		KitchenShelf4_Jars = {
+			{ mesh = 102072322304560, tex = "", size = { 3.2, 4.78, 1.08 }, at = { 0, 2.85, 0 } },
+		},
+		KitchenShelf4_Trim = {
+			{ mesh = 99633278706792, tex = "", size = { 3.8, 4.7, 0.795 }, at = { 0, 2.845, -0.127 } },
+		},
+		KitchenShelf5_Body = {
+			{ mesh = 80588854135379, tex = "", size = { 4, 5.55, 1.18 }, at = { 0, 2.775, -0.04 } },
+		},
+		KitchenShelf5_Jars = {
+			{ mesh = 88860152408723, tex = "", size = { 2.884, 1.65, 0.732 }, at = { 0, 3.585, 0.046 } },
+		},
+		KitchenShelf5_Plates = {
+			{ mesh = 85953349026690, tex = "", size = { 3.5, 0.8, 0.05 }, at = { 0, 5.18, 0.225 } },
+		},
+		KitchenShelf5_Top = {
+			{ mesh = 93703184366704, tex = "", size = { 4.2, 2.16, 1.25 }, at = { 0, 3.68, -0.05 } },
+		},
+		KitchenShelf5_Trim = {
+			{ mesh = 74583660752869, tex = "", size = { 4.3, 5.68, 1.339 }, at = { 0, 2.84, -0.07 } },
+		},
 	},
 	-- how long a stage waits for the meshes before it leaves a library prop out (seconds)
 	WaitSeconds = 15,

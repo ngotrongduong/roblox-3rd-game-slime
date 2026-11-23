@@ -448,6 +448,15 @@ function Spots.build(plotNumber: number, plot: Instance?): { [string]: Spot }
 			else plazaPoint
 		Spots.place(spot, toward, if string.sub(id, 1, 4) == "box:" then V.BinStandStuds else nil)
 	end
+	-- A cook faces their own station on the cooking line (KitchenStages: an Attachment WorkFaceN at each).
+	for slot = 1, #V.SpotNames.Work do
+		local spot = result["work:kitchen:" .. slot]
+		local face = if kitchen then kitchen:FindFirstChild("WorkFace" .. slot, true) else nil
+		if spot and face and face:IsA("Attachment") then
+			local p = face.WorldPosition
+			spot.fx, spot.fy, spot.fz = p.X, p.Y, p.Z
+		end
+	end
 	-- A gardener stands beside the plant, on the side of its own work place, never on the crop.
 	local gardenHome = result["work:garden:1"]
 	for index = 1, cropCount do
