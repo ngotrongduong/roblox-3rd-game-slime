@@ -696,6 +696,30 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
     (`tiles_up`, printed `tiles turned up: <object> <n>`). The scratchpad check over every exported roof found it on
     the Garden's era-3 hips (31 of 39) and on four others: GardenDormer2 (7 of 14), GranaryBody2 (7), GranaryBody3
     (3) and KitchenBody3 (4). All four were rebuilt and uploaded with identical triangle counts.
+30. **Every fixture fitted and sized, not only placed** (the owner, 2026-11-23, on the Dock: "khi bạn gắn cửa sổ và
+    các phụ kiện bạn chỉ chú ý vào việc gắn vào đúng vị trí nhưng lại thiếu bước cân nhắc và kiểm tra lại xem chúng
+    có thật sự gắn khớp hay không và kích thước như vậy đã là hợp lý hay không"). A window, sill, emblem, net, rack,
+    tank, lamp or roof edge is done only after three checks, each by number AND by one close shot from the side
+    at an angle (a gap shows only from the side), at every era it appears:
+    - **Fit: it touches what it hangs on, all along.** A flat frame on a round shaft is set into the curve so both
+      back edges touch (`sag = r - sqrt(r^2 - half^2)`, the face `r - sag - 0.05` out); on block courses it sits on
+      the blocks' faces (0.1 out of the core) with no hole cut round it: a hole bigger than the frame shows the core
+      either side. Posts reach the ground (raycast their feet: gap 0); a bar's ends sit in its posts. Thatch laps
+      onto a gable rafter (`straw_seat`: 0.3 plumb down from its top edge, short of the rivets on its middle line):
+      a tier cut 0.55 off the rafter's outer edge left a strip of air along every era-1 gable. Timbers that end under
+      straw end INSIDE it: the top tier's face stays out of the rafters' faces all the way up (the Dock's rafters
+      stood out of a crown drawn in to e - 0.5).
+    - **Size: measured against its host, not alone.** A window's whole height, sill to head (`b.window` with an
+      arch: `h + w/2 + 0.675`, the head `w/2 + 0.25` over the glass, the sill `0.425` under it), fits inside its
+      drum or panel with wall above and below and 0.15 clear of every ring or hoop; its middle is where that span
+      centres, not the glass's middle. The lighthouse's 0.8 by 1.2 crossed the course over it: 0.6 by 0.55 now. A
+      piece by a house is sized to the house: a fish rack at half its first size (it stood as tall as the walls), a
+      net frame about a third of the wall's height.
+    - **Place: nothing in front of an opening, a window or an emblem, and nothing standing before it.** The drying
+      net stood across the Dock's open front: it went to the grass beside the house, abreast of the side wall's
+      middle, where the crane's mast does not hide it. A goo tank jammed against a wall goes where it has room on
+      all sides (3 clear of the tool store and the fence). Measure in the area's Layout frame
+      (`Layout.plotAreaFacing(1, col, row) * CFrame.new(0, 2, 0)`), never a model's pivot (off by up to 7).
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden. (The Garden's flower box over its gable window: fixed at era 2,
@@ -717,6 +741,8 @@ it is flat on top, so under a lean roof it stays under the roof's LOW end (the B
 
 ## 5. Self-review before anyone else sees it
 
+- Every fixture fitted, sized and placed by item 30 of section 3a: touching its host all along, measured against
+  it, nothing in front of an opening; a number and a side shot each, at every era it appears.
 - Every sloped slab: both ends measured in the area frame, high at the wall and low at the posts.
 - Every ornament once from close: nothing stands in front of it, it reads against what is behind it (a dark plate
   behind brass on glass).
@@ -778,6 +804,13 @@ it is flat on top, so under a lean roof it stays under the roof's LOW end (the B
   màu đất": never lawn inside a landmark's fence); the working things spread with it (more beds by era, stations
   along the side fences with the middle open, tables on behind, machines inside the fence, not outside it). Look
   at each yard from straight above at level 1 and at level 50 before showing it.
+- **The yard takes in the whole build** (his note of 2026-11-23: "khoảnh sân phải bao trọn cả khu nhà và silo"):
+  the yard's ground and fence run round everything the house builds at every level, measured from the built parts
+  that stand on the ground (lowest corner under 1.5) with 2 to spare, not from a footprint box written by hand (one
+  missed a picnic bench). The Kitchen and the Granary have no fence or gate ("không cần cổng vào hoặc hàng rào"):
+  their paving and kerb are laid last round what was built (`PantryStages.yardAround`). A fence never crosses the
+  plot's wall (a square of `Config.Map.PlotSize`): a yard that needs more room moves the area in (`AreaPull`, then
+  `tools/map/regrid_plot.luau` on MapWork), it is never cut short.
 - **A big yard is not filled** (his notes on the garden, 2026-11-17: "đúng với chức năng chứ không phải cứ đặt cho
   đầy khu đất. nếu không có hoặc chưa có hãy đề xuất chứ không bắt buộc phải cố đặt chúng vào"): the working
   things stay modest (about four beds, not six) and each free wing gets ONE place with a job (a work yard, a

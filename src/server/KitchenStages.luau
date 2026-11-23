@@ -18,7 +18,6 @@
 -- Positions are in the kitchen's own frame (x across, z from the front in).
 local PantryStages = require(script.Parent.PantryStages)
 local PondStages = require(script.Parent.PondStages)
-local GateArch = require(script.Parent.GateArch)
 local Kitchen = require(script.Parent.Kitchen)
 
 local KitchenStages = {}
@@ -131,20 +130,9 @@ function KitchenStages.build(area: Instance, frame: CFrame, level: number): Mode
 	end
 
 	-- the cookhouse: its hall, great chimney and terrace (the pot rack, the herbs and the roof lanterns are its own).
-	-- The chimney, the terrace and the wing stand on the lawn beside the pad: any tree or bush of the scenery
-	-- there goes.
+	-- The chimney, the terrace and the wing stand beside the pad, and the yard's paving runs on round all of it (no
+	-- fence, no gate: the owner, 2026-11-23).
 	Kitchen.build(m, frame, level)
-	do
-		local x0, x1, z0, z1 = Kitchen.footprint(level)
-		for _, d in (area.Parent or area):GetDescendants() do
-			if d:IsA("Model") and d.Parent and d.Parent.Name == "Nature" then
-				local p = frame:PointToObjectSpace(d:GetPivot().Position)
-				if p.X > x0 and p.X < x1 and p.Z > z0 and p.Z < z1 then
-					d.Parent = nil
-				end
-			end
-		end
-	end
 
 	-- 4 lamps at the yard's front corners
 	for _, s in { -1, 1 } do
@@ -156,9 +144,6 @@ function KitchenStages.build(area: Instance, frame: CFrame, level: number): Mode
 	if era >= 3 then
 		place(m, frame, "BrickOven", 9.4, 8.1, 6, 4.6, FLOOR)
 	end
-
-	-- 5 the entrance arch (GateArch): warm orange, the chef's hat emblem on top
-	GateArch.build(m, frame, 0, 6, -12, tiers[5], Color3.fromRGB(240, 150, 60), "EmblemKitchen")
 
 	-- the cooking spots beyond the area's own: a straw mat each, with its marker
 	for i = 2, spots do
@@ -486,6 +471,8 @@ function KitchenStages.build(area: Instance, frame: CFrame, level: number): Mode
 			end
 		end
 	end
+	-- (last: the paving takes in all that stands on the ground)
+	PantryStages.yardAround(m, area, frame)
 	return m
 end
 

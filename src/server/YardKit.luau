@@ -1,9 +1,9 @@
 --!strict
 -- The owner's fence sections and entrance gates, one of each an era (his two prop sheets, 2026-11-18:
 -- docs/areas/village-v2/props/fence-sheet.jpg and gate-sheet.jpg, hard-pieces.md "Fences and gates"), worn by the
--- yards of the areas: BreedingHouse, Garden and TrainingHall lay their fence runs and stand their gates with them,
--- the kitchen's entrance arch (GateArch) is the gate alone. Every function answers nil while the meshes are not in
--- the kit, and the module then builds its own parts as before.
+-- yards of the areas: BreedingHouse, Garden and TrainingHall lay their fence runs and stand their gates with them
+-- (the Kitchen and the Granary have none: the owner, 2026-11-23). Every function answers nil while the meshes are not
+-- in the kit, and the module then builds its own parts as before.
 local LibraryKit = require(script.Parent.LibraryKit)
 
 local YardKit = {}

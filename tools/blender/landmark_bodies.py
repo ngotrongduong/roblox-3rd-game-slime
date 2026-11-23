@@ -6377,6 +6377,13 @@ def straw_lean(m, xo, yo, xi, yi, z0, z1):
 	G.sweep(m, [section(z0 + (z1 - z0) * j / n, j % 2 == 0) for j in range(n + 1)])
 
 
+def straw_seat(depth):
+	# how far (plumb, down from its top edge) a tier's cut edge laps onto a gable rafter `depth` deep (plumb): enough
+	# that no gap shows between straw and timber, short of the rivets on the rafter's middle line. (The owner,
+	# 2026-11-23: "có một khoảng hở nhỏ giữa khung gỗ và mái rạ": the edges stood 0.55 off the rafters' outer edge)
+	return max(0.05, min(0.3, depth / 2 - 0.18))
+
+
 def straw_tier(m, zc, y0, y1, a, c, p=2.0, cut=None, crown=None):
 	# One tier of a beehive thatch (the Garden's era 1): a band of straw round the house from y0 up to y1, where the
 	# tier above hides it; `a` and `c` its half width across and along (at its foot, at its top), drawn in faster
@@ -8233,8 +8240,8 @@ def breeding_set(era):
 		back.put(body, t)
 
 		def gable_cut(y):
-			# the straw stops over the rafters' outer edge (the rivets on their middle lines show)
-			return max(0.0, PIN - (max(y, top) - top - RK) / PITCH + 0.55)
+			# the straw laps onto the rafters' outer edge (the rivets on their middle lines show)
+			return max(0.0, PIN - (max(y, top) + straw_seat(RK) - top - RK) / PITCH)
 
 		# (each tier fitted to the sheet's outline, front and side: it swells, then turns in under the next one, whose
 		# fringe stands 0.2 to 0.3 proud of it; the lower two stop at the gables' rafters, the third runs on across the
@@ -9796,8 +9803,8 @@ def training_set(era):
 		back.put(body, t)
 
 		def gable_cut(y):
-			# the straw stops over the rafters' outer edge (the rivets on their middle lines show)
-			return max(0.0, PIN - (max(y, top) - top - RK) / PITCH + 0.55)
+			# the straw laps onto the rafters' outer edge (the rivets on their middle lines show)
+			return max(0.0, PIN - (max(y, top) + straw_seat(RK) - top - RK) / PITCH)
 
 		# (each tier fitted to the sheet's outline, front and side, each fringe standing proud of the tier under it; the
 		# lower two stop at the gables' rafters, the third runs on across the gables and closes in the ridge)
@@ -10780,8 +10787,10 @@ def dock_set(era):
 			# one window clear; a dressed cornice under the gallery, no hoops)
 			ring_blocks(dst["Stone"], D_LX, D_LZ, -1.6, 0.78, 3.3, 2, 16, 0)
 			lat(dst["Stone"], [(R(0), y0), (R(H), y0 + H)], cap_top=True)
-			wy = 2.5 * hd  # (the module's window: 1.3 by 1.8 in its frame)
-			holes = [(-math.pi / 2, 1.0 / r0, y0 - 0.1, y0 + 2.9), (-math.pi / 2, 0.95 / R(wy), y0 + wy - 1.0, y0 + wy + 1.1)]
+			# (the module's door goes through the courses; its one window sits on the blocks' faces, its back edges on
+			# them: the hole the courses left round it showed the core either side of the smaller window of the owner's
+			# note of 2026-11-23, which asked that a fixture be checked for fit, not only placed)
+			holes = [(-math.pi / 2, 1.0 / r0, y0 - 0.1, y0 + 2.9)]
 			nr = max(1, round(H / 0.95))
 			hh = H / nr
 			for k in range(nr):
@@ -10828,7 +10837,7 @@ def dock_set(era):
 		PITCH = 0.93  # (43 degrees, the front's rafters)
 		RL = math.sqrt(1 + PITCH * PITCH)
 		RK = 0.8 * RL  # a rafter's depth, plumb
-		V9 = DF + 12.3  # the top tier's straw closes over the gables there
+		V9 = DF + 12.2  # the top tier's straw closes over the gables there (0.1 under its top: the tips stay under its cap)
 		SU = e - PDEEP  # the side walls' ends, at the corner posts
 
 		def rbot(u):
@@ -10945,16 +10954,19 @@ def dock_set(era):
 		back.put(body, t)
 
 		def gable_cut(y):
-			# the straw stops over the rafters' outer edge (the rivets on their middle lines show)
-			return max(0.0, PIN - (max(y, top) - top - RK) / PITCH + 0.55)
+			# the straw laps onto the rafters' outer edge (the rivets on their middle lines show)
+			return max(0.0, PIN - (max(y, top) + straw_seat(RK) - top - RK) / PITCH)
 
 		# (each tier fitted to the sheet's outline, front and side, each fringe standing proud of the tier under it; the
-		# lower three stop at the gables' rafters, the top one runs on across the gables and closes in the crown)
+		# lower three stop at the gables' rafters, the top one runs on across the gables and closes in the crown. The
+		# top one's face stays 0.05 out of the rafters' faces (e + 0.35) all the way up, so the rafters, planks and king
+		# post end inside it: drawn in to e - 0.5 at its top, the rafters' cut tips stood up out of the crown, the
+		# owner's note of 2026-11-23)
 		roof = body["Roof"]
 		straw_tier(roof, ZC, DF + 4.9, DF + 7.6, (9.17, 7.3), (e + 1.45, e + 0.4), 1.3, cut=gable_cut)
 		straw_tier(roof, ZC, DF + 7.4, DF + 9.6, (7.39, 5.1), (e + 0.95, e + 0.25), 1.3, cut=gable_cut)
 		straw_tier(roof, ZC, DF + 9.4, DF + 11.3, (5.23, 3.0), (e + 0.6, e + 0.1), 1.3, cut=gable_cut)
-		straw_tier(roof, ZC, DF + 11.05, DF + 12.3, (3.08, 1.8), (e + 0.4, e - 0.5), 1.5, crown=DF + 13.0)
+		straw_tier(roof, ZC, DF + 11.05, DF + 12.3, (3.08, 1.8), (e + 0.4, e + 0.4), 1.5, crown=DF + 13.0)
 		# the open truss of the first levels (its king post on the tie beam), then the plank gable that closes it (the
 		# fish hangs on it)
 		t = mk()
@@ -11382,8 +11394,9 @@ for name, _ in BODIES:
 HOUSE = {"Granary": "Granary", "Kitchen": "Kitchen", "Garden": "Garden", "Breeding": "BreedingHouse",
 	"Training": "TrainingHall", "Dock": "Boathouse"}
 with open("C:/Roblox 3rd game/src/shared/Config.luau", encoding="utf-8") as fh:
-	_hs = re.search(r"HouseScale = \{(.*?)\}", fh.read(), re.S).group(1)
-SCALE = {k: float(v) for k, v in re.findall(r"(\w+) = ([\d.]+)", _hs)}
+	_hs = re.search(r"HouseScale = \{(.*?)\n\t\}", fh.read(), re.S).group(1)
+# (a house's scale by era since 2026-11-22, five numbers a house; a model's era is its name's last digit)
+SCALE = {k: [float(x) for x in v.split(",")] for k, v in re.findall(r"(\w+) = \{([^}]*)\}", _hs)}
 HEAD = (0.14 * 2.2 - 0.01, 0.17 * 2.2 + 0.01)  # a head's radius in the game, the Granary's era 1
 FACE_A_HEAD = 100.0  # square studs of a body's face (in the game) a head at least, the Granary's era 1
 
@@ -11409,7 +11422,7 @@ def heads(m):
 
 def audited(name, fn):
 	def run():
-		scale = SCALE[HOUSE[next(k for k in HOUSE if name.startswith(k))]]
+		scale = SCALE[HOUSE[next(k for k in HOUSE if name.startswith(k))]][int(name[-1]) - 1]
 		STRAW["scale"] = TILE["scale"] = SLATE["scale"] = scale  # (the straw's tuft, the tile and the slate are in game studs)
 		parts = list(fn())
 		lo, hi = [1e9] * 3, [-1e9] * 3  # (the model's box, Blender axes)

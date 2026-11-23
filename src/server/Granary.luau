@@ -452,28 +452,6 @@ function Granary.halfWidth(level: number): number
 	return LOOKS[(Granary.features(level))].hw
 end
 
--- The ground beside and behind the yard (which ends at x +-16.8 and z 10) that the hall's back, the wing, the
--- silos and the hay store on the left may stand on (x0, x1, z0, z1): scenery there goes.
-function Granary.footprint(level: number): (number, number, number, number)
-	local era = Granary.features(level)
-	local L = LOOKS[era]
-	local x0, z1 = -(L.hw + 4 * L.siloR + 4), math.max(L.d, 12.4 + L.siloR * 4.5) + 2
-	if era == 1 then
-		-- (the lean-to's eave; the back silo)
-		x0, z1 = -(L.hw + LEAN_1[3] + 1.4), SILOS_1[2][2] + L.siloR + 1.4
-	elseif era == 2 then
-		-- (the outer silo's cap)
-		x0, z1 = SILOS_2[2][1] - L.siloR - 1.6, SILOS_2[2][2] + L.siloR + 1.6
-	elseif era == 3 then
-		x0, z1 = SILOS_3[3][1] - L.siloR - 1.6, SILOS_3[3][2] + L.siloR + 1.6
-	elseif era == 4 then
-		x0, z1 = SILOS_4[3][1] - L.siloR - 1.6, SILOS_4[3][2] + L.siloR + 1.6
-	elseif era == 5 then
-		x0, z1 = SILOS_5[3][1] - SILO_5_CAP - 1.6, SILOS_5[3][2] + SILO_5_CAP + 1.6
-	end
-	return Architecture.grownBox("Granary", SPLIT_Z, PIVOT_X, PIVOT_Z, x0, L.hw + 17, 0, z1, era)
-end
-
 -- where a wall's bays fall (as Architecture.timber sets its posts), so windows sit between posts
 local function bayCentres(len: number): { number }
 	local n = math.max(1, math.round(len / 3.2))

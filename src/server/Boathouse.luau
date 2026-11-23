@@ -1354,10 +1354,31 @@ local function raise(m: Instance, area: CFrame, level: number)
 	elseif era == 3 and bodied then
 		-- (era 3's back windows too: a narrower net between the side wall's two windows)
 		net(b.face(x1 - T - 0.15, FLOOR + 5.2, HZ + 4.8, V(-1, 0, 0)), 2.4, 3)
+	elseif era == 1 and bodied then
+		-- (the owner, 2026-11-23: on the back wall it hung over a window: on the +x side wall now, between the side
+		-- window's frame and the back corner post, its bar clear of both)
+		net(b.face(x1 - T - 0.15, FLOOR + 4.2, zc + 3.05, V(-1, 0, 0)), 1.6, 2.6)
 	else
 		net(b.face(BX + hw * 0.5, FLOOR + 4.6, zb - T - 0.15, FRONT), 4.6, 3)
 	end
-	rack(b.at(BX - hw * 0.52, FLOOR, zb - T - 0.9), 0.95)
+	-- the fish rack at half its old size (the owner, 2026-11-23: at 0.95 it stood nearly as tall as the walls, and
+	-- against the back wall it hid a window in every era): against a stretch of wall with no window, facing in
+	local RACK = 0.5
+	local toX = CFrame.Angles(0, -math.pi / 2, 0) -- (its face to +x, off the -x side wall)
+	if era == 1 and bodied then
+		rack(b.at(x0 + T + 0.45, FLOOR, HZ + 2.3) * toX, RACK) -- (between the front corner post and the side window)
+	elseif era == 2 and bodied then
+		rack(b.at(x0 + T + 0.45, FLOOR, zc) * toX, RACK) -- (no window in the side walls)
+	elseif era == 3 and bodied then
+		rack(b.at(x0 + T + 0.45, FLOOR, HZ + 4.8) * toX, RACK * 0.9) -- (between the side wall's two windows)
+	elseif era == 4 and bodied then
+		rack(b.at(x0 + T + 0.45, FLOOR, HZ + 3) * toX, RACK) -- (a braced panel behind the front pylon)
+	elseif era == 5 and bodied then
+		-- (the back wall between the door and the -x window, as the net between the door and the +x one)
+		rack(b.at(BX - 2.65, FLOOR, zb - T - 0.45), RACK)
+	else
+		rack(b.at(BX - hw * 0.52, FLOOR, zb - T - 0.9), RACK)
+	end
 	barrel(x1 - 1.7, FLOOR, HZ + 2.2, 0.6)
 	barrel(x1 - 1.9, FLOOR, HZ + 4.2, 0.6)
 	for _, z in { zc - 1.6, zc + 1.9 } do
@@ -1410,13 +1431,17 @@ local function raise(m: Instance, area: CFrame, level: number)
 				end
 			end
 		end
-		-- the landing's life: a net hung to dry between two posts at its right end, barrels and crates at its left
-		local nx = qx0 + 4.3
-		for _, dx in { -2.3, 2.3 } do
-			b.cyl("NetPost", 0.2, 3.5, b.at(nx + dx, FLOOR + 1.75, QZ + 0.5), L.board)
+		-- the landing's life: barrels and crates at its left end; a net hung to dry between two posts on the grass at the
+		-- house's right, abreast of the side wall's middle. (On the landing it stood across the open front, a third of
+		-- its width and two thirds of the wall's height: the owner's note of 2026-11-23 sent it elsewhere, at the house's
+		-- size. Abreast of the front corner the crane's mast stood before it and the stone era's awning over it. The
+		-- bar's ends sit in the posts, the posts on the ground, the floats clear of it)
+		local nx, nz = x0 - 3.2, HZ + 5.5
+		for _, dx in { -1.4, 1.4 } do
+			b.cyl("NetPost", 0.16, 2.7, b.at(nx + dx, 1.35, nz), L.board)
 		end
-		net(b.face(nx, FLOOR + 3.3, QZ + 0.5, FRONT), 4.2, 2.2)
-		painted("RopeHook_Coil", b.face(nx + 2.3, FLOOR + 1.5, QZ + 0.3, FRONT), 0.5)
+		net(b.face(nx, 2.5, nz, FRONT), 2.4, 1.4)
+		painted("RopeHook_Coil", b.face(nx + 1.4, 1.1, nz - 0.2, FRONT), 0.4)
 		barrel(qx1 - 2.7, FLOOR, QZ + 1.3, 0.6)
 		if not painted("CrateStack_Wood", b.at(qx1 - 5, FLOOR, QZ + 1.5), 0.5) then
 			b.box("Crate", 1.6, 1.4, 1.5, b.at(qx1 - 5, FLOOR + 0.7, QZ + 1.5), BOX)
@@ -1553,9 +1578,19 @@ local function raise(m: Instance, area: CFrame, level: number)
 			)
 			b.trim("LightDoor", 1.2, 2.5, 0.36, b.at(LX, y0 + 1.25, LZ - r0 - 0.02), door, bigGold)
 			-- (the owner, 2026-11-17: "the original lighthouse has only 1 window": one, over the door, at every level)
-			local wy = 2.5 * hd
-			local wface = b.face(LX, y0 + wy, LZ - radius(wy) - 0.02, FRONT)
-			b.window(wface, 1.3, 1.8, if era >= 4 then L.gold else L.board, AMBER, { arch = true, glow = true })
+			-- (the owner, 2026-11-23: it stood off the round shaft and too big for it. 0.6 by 0.55 under its round head
+			-- now, the whole of it, sill to head (h + w / 2 + 0.675), inside one drum with a band of wall above and below
+			-- it, 0.15 clear of the steel era's hoops: at 0.8 by 1.2 the head crossed the course over it. Its middle sits
+			-- where sill to head is centred on the drum's, b.window's head rising w / 2 + 0.25 over the glass and its sill
+			-- hanging 0.425 under it. Its flat frame is set into the curve so both its back edges touch the shaft: the
+			-- stone era's on its blocks' faces, which stand 0.1 out of the core)
+			local ww, wh = 0.6, 0.55
+			local wy = 2.5 * hd - (ww / 2 - 0.175) / 2
+			local wr = radius(wy) + (if era == 3 and lit then 0.1 else 0)
+			local half = (ww + 0.5) / 2 -- (the frame's half width; its back stands 0.05 out of its face)
+			local sag = wr - math.sqrt(wr * wr - half * half)
+			local wface = b.face(LX, y0 + wy, LZ - (wr - sag - 0.05), FRONT)
+			b.window(wface, ww, wh, if era >= 4 then L.gold else L.board, AMBER, { arch = true, glow = true })
 			if f >= 21 then
 				banner(b.face(LX, y0 + H - 0.9, LZ - r1 - 0.2, FRONT), 1.7, 4.2)
 			end
@@ -1825,9 +1860,10 @@ local function raise(m: Instance, area: CFrame, level: number)
 	end
 
 	-- THE BANK AND THE BOAT ----------------------------------------------------------------------------------
-	-- 5: a fish-drying rack on the near bank, between the fence and the water
+	-- 5: a fish-drying rack on the near bank, between the fence and the water (at 0.85: at 1.1 it stood as tall as the
+	-- lamp by the pier's foot, the owner's note of 2026-11-23 on the racks' size; its bar at a player's shoulder now)
 	if bank >= 1 then
-		rack(b.at(5.2, 0, -15.6), 1.1)
+		rack(b.at(5.2, 0, -15.6), 0.85)
 	end
 	-- 4, 14, 24, 34, 44: the boat tied to the pier, its bow out to the pond
 	if boatForm >= 1 then

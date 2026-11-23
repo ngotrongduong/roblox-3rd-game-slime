@@ -352,41 +352,9 @@ function Kitchen.features(level: number): (number, number)
 	return era, (era - 1) * 5 + math.max(0, s - 5)
 end
 
--- The lawn beside the pad that the chimney, the oven, the kettles, the terrace and the wing stand on (x0, x1, z0,
--- z1): scenery there goes. (SPLIT_Z: what Architecture.grow takes as the house, all of it; the point it grows round.)
+-- (SPLIT_Z: what Architecture.grow takes as the house, all of it; the point it grows round. The yard's paving is
+-- laid round what it built: PantryStages.yardAround)
 local SPLIT_Z, PIVOT_X, PIVOT_Z = -100, 0, -5
-function Kitchen.footprint(level: number): (number, number, number, number)
-	local era, f = Kitchen.features(level)
-	-- (the hamlet's body: its chimney 9.8 out of the left wall, its straw 3.5 past the back (and a tree's crown more),
-	-- its lean-to 13 out on the right with the table under it from the first level)
-	-- (the cottage's: its lean-to 14.5 out on the right, its chimney's cap 8.4 out on the left, its verge 3 past the
-	-- back)
-	-- (the town's: its wing's verge 2 out on the right, then the terrace; its turret's roof 6 past the tower on the left;
-	-- its verge 1.6 past the back)
-	local x0 = if era == 1
-		then -28.5
-		elseif era == 2 then -30
-		elseif era == 3 then (if f >= 12 then -34 elseif f >= 11 then -29.5 else -26)
-		elseif f >= 12 then -34
-		elseif f >= 5 then -25.5
-		else -15.5
-	local x1 = if era == 1
-		then 24.7
-		elseif era == 2 then 24
-		elseif era == 3 then 32.5
-		elseif era == 5 then 26.5 -- (the capital's kettles, 24.2 out and 2 round)
-		elseif f >= 20 then 25
-		else 19.6
-	local z1 = if era == 1
-		then 28
-		elseif era == 2 then 32
-		elseif era == 3 then 32.2
-		elseif era == 4 then 33 -- (the glasshouse's body, 36 deep, its back wall at 31)
-		elseif era == 5 then 36.2 -- (the capital's, 40 deep, its back eave at 35.5)
-		elseif f >= 12 then TERRACE_BACK + 0.7
-		else 13.6
-	return Architecture.grownBox("Kitchen", SPLIT_Z, PIVOT_X, PIVOT_Z, x0, x1, -7, z1, era)
-end
 
 -- Where the dining table stands (x, z) and the top of the ground under it, in the area's frame: under the hamlet's
 -- lean-to, then a stud towards the hall while the lean-to's posts stand at its far end, then in the middle of the

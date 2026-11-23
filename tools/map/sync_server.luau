@@ -23,7 +23,6 @@ local sources = {
 	{ "TrainingStages", TrainingStages, "ModuleScript" },
 	{ "VillageStages", VillageStages, "ModuleScript" },
 	{ "PondStages", PondStages, "ModuleScript" },
-	{ "GateArch", GateArch, "ModuleScript" },
 	{ "VillageWalls", VillageWalls, "ModuleScript" },
 	{ "VillageFountain", VillageFountain, "ModuleScript" },
 	{ "AreaUpgrade", AreaUpgrade, "ModuleScript" },

@@ -1588,8 +1588,9 @@ Config.Village = {
 	-- The garden's beds by era (the owner, 2026-11-17: "more garden beds ... after the upgrades", then "only about four
 	-- beds, the rest of the soil for side works and ornaments"): the map's two, then one pair outside them BedPitch
 	-- studs away, ten crop plots a bed (Work.GardenMaxPlotCount is only the cap). The soil is the whole fenced garden
-	-- at every level (his word the same day).
-	GardenYard = { Beds = { 2, 4, 4, 4, 4 }, BedPitch = 12 },
+	-- at every level (his word the same day). (2026-11-23: at 12 the four stood close together by the gate with free
+	-- soil either side: 18 spreads them with even gaps, the outer pair clear of the tool store of the eras 4 and 5)
+	GardenYard = { Beds = { 2, 4, 4, 4, 4 }, BedPitch = 18 },
 	-- The fishing pond: its water is these circles (the fishing area's own x, z, radius). Lobes is the level-1 pond:
 	-- the first three are the old pond, whose front bank the pier, the shed and the fishing places stand on; the last
 	-- three are the water behind it (the owner, 2026-11-17: "three times the water's area"; measured 3.04 times).

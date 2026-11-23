@@ -3814,21 +3814,21 @@
    "BreedingBody1_Roof": {
     "size_studs_xyz": [
      18.68,
-     6.07,
-     13.726
+     6.062,
+     13.88
     ],
     "centre_studs_xyz": [
      0.0,
-     10.415,
+     10.419,
      25.5
     ],
-    "triangles": 2528,
+    "triangles": 2712,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 159.677
+    "signed_volume": 170.458
    },
    "BreedingBody1_Iron": {
     "size_studs_xyz": [
@@ -3850,7 +3850,7 @@
     "signed_volume": 0.017
    }
   },
-  "triangles": 5640
+  "triangles": 5824
  },
  "BreedingBody2": {
   "objects": {
@@ -5109,21 +5109,21 @@
    "TrainingBody1_Roof": {
     "size_studs_xyz": [
      23.08,
-     9.287,
-     15.831
+     9.247,
+     16.588
     ],
     "centre_studs_xyz": [
      0.0,
-     11.056,
+     11.076,
      24.0
     ],
-    "triangles": 1800,
+    "triangles": 2176,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 396.762
+    "signed_volume": 416.096
    },
    "TrainingBody1_Iron": {
     "size_studs_xyz": [
@@ -5145,7 +5145,7 @@
     "signed_volume": 0.029
    }
   },
-  "triangles": 5742
+  "triangles": 6118
  },
  "TrainingBody2": {
   "objects": {
@@ -6648,15 +6648,15 @@
    "DockBody1_Beam": {
     "size_studs_xyz": [
      16.037,
-     15.617,
+     15.6,
      11.1
     ],
     "centre_studs_xyz": [
      -2.0,
-     4.808,
+     4.8,
      33.8
     ],
-    "triangles": 1668,
+    "triangles": 1676,
     "origin_location_blender": [
      0.0,
      0.0,
@@ -6705,21 +6705,21 @@
    "DockBody1_Roof": {
     "size_studs_xyz": [
      19.42,
-     8.3,
-     13.958
+     8.298,
+     14.38
     ],
     "centre_studs_xyz": [
      -2.0,
-     9.25,
+     9.251,
      33.8
     ],
-    "triangles": 2232,
+    "triangles": 2424,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 176.696
+    "signed_volume": 198.648
    },
    "DockBody1_Iron": {
     "size_studs_xyz": [
@@ -6741,7 +6741,7 @@
     "signed_volume": 0.007
    }
   },
-  "triangles": 5672
+  "triangles": 5872
  },
  "DockBody2": {
   "objects": {
@@ -7262,21 +7262,21 @@
    "DockTruss1_Beam": {
     "size_studs_xyz": [
      15.614,
-     7.2,
+     7.1,
      0.95
     ],
     "centre_studs_xyz": [
      -2.0,
-     9.1,
+     9.05,
      28.725
     ],
-    "triangles": 76,
+    "triangles": 84,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 19.133
+    "signed_volume": 19.086
    },
    "DockTruss1_Iron": {
     "size_studs_xyz": [
@@ -7298,7 +7298,7 @@
     "signed_volume": 0.007
    }
   },
-  "triangles": 136
+  "triangles": 144
  },
  "DockGable1": {
   "objects": {
@@ -7324,21 +7324,21 @@
    "DockGable1_Beam": {
     "size_studs_xyz": [
      15.614,
-     7.117,
+     7.1,
      0.95
     ],
     "centre_studs_xyz": [
      -2.0,
-     9.058,
+     9.05,
      28.725
     ],
-    "triangles": 64,
+    "triangles": 72,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 16.294
+    "signed_volume": 16.293
    },
    "DockGable1_Iron": {
     "size_studs_xyz": [
@@ -7360,7 +7360,7 @@
     "signed_volume": 0.005
    }
   },
-  "triangles": 312
+  "triangles": 320
  },
  "DockRoof3": {
   "objects": {
@@ -7785,13 +7785,13 @@
      7.95,
      32.558
     ],
-    "triangles": 2232,
+    "triangles": 2292,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 52.285
+    "signed_volume": 53.747
    },
    "DockLight3_Frame": {
     "size_studs_xyz": [
@@ -7813,7 +7813,7 @@
     "signed_volume": -4.799
    }
   },
-  "triangles": 2956
+  "triangles": 3016
  },
  "DockLight4": {
   "objects": {
@@ -8071,13 +8071,13 @@
      9.25,
      32.555
     ],
-    "triangles": 2748,
+    "triangles": 2796,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 63.024
+    "signed_volume": 64.173
    },
    "DockTall3_Frame": {
     "size_studs_xyz": [
@@ -8099,7 +8099,7 @@
     "signed_volume": -9.053
    }
   },
-  "triangles": 3472
+  "triangles": 3520
  },
  "DockTall4": {
   "objects": {

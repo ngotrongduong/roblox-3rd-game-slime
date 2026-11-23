@@ -473,6 +473,19 @@ was left there (this game has none); read it there if a cave is ever wanted.
   (the f6 awning) left across the new arch's ring. Right way: when a body is remodelled, its era's `mats` go with it
   (stone `Limestone`, roof `SmoothPlastic`), and every feature that hangs on the old faces is looked at once in Play
   and moved to where it makes sense on the new ones.
+- Fit and size, not only place (the owner's note on the Dock, 2026-11-23; landmark-build item 30). Wrong way: a
+  fixture judged done once it stood at the right spot: the lighthouse window's flat frame stood off the round shaft
+  and its head crossed the course over it; the era-1 thatch was cut 0.55 off the rafters' outer edge (a strip of air
+  along every era-1 gable, the Dock's, the Breeding House's and the Training Hall's); the Dock's top tier drew in
+  behind its rafters, whose cut tips stood out of the crown; a drying net 4.2 wide on 3.5 posts stood across the open
+  front; two goo tanks touched a wall. Right way: for each piece, (1) fit: the gap between its back and its host
+  measured (a chord on a curve: `sag`), its feet raycast to the ground, a roof edge lapped onto the timber
+  (`straw_seat`); (2) size: its whole span (sill to head) against the panel or drum it sits in, clear of rings by
+  0.15, and its size against the house's wall height; (3) place: nothing before an opening, nothing hiding it (a
+  crane's mast). Each by number and by one close shot from the side, in daylight (`Lighting.ClockTime = 13` set each
+  frame on the client, or the shot comes out at night), at every era. A grown area's numbers are read in its Layout
+  frame, never the model's pivot. `landmark_bodies.py` reads `HouseScale` by era now (a model's era is its name's last
+  digit): the script had stopped at a KeyError since the houses were sized by era.
 
 ## References
 

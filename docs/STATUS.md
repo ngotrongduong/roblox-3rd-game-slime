@@ -166,6 +166,17 @@
     side in the Edit line-up and on the plot in Play at levels 10 and 50 (`review/sizes-*.jpg`). The Boathouse grows
     forward from era 3 so it stays inside the plot's fence (the plot cannot grow: the Village Lane passes 1.5 studs
     from a neighbour's fence). Not seen: walking into the smaller Kitchen (K about 1) and Granary, a phone.
+  - The owner's note on fit and size (2026-11-23; `landmark-build` item 30, LESSONS "Fit and size, not only place"):
+    the Dock's net frame off the landing to two posts on the grass by the house, the bank fish rack at 0.85, the
+    lighthouse window smaller and set into the shaft's curve between its rings; the Breeding House's yard deeper so it
+    takes in the whole build; the Kitchen and the Granary without fence or gate (`PantryStages.yardAround`,
+    `GateArch.luau` removed); the Garden's beds spread (`GardenYard.BedPitch` 18), its era 4 and 5 tanks off the
+    wall. Seen in Play at levels 10 to 50. Built in Blender, **not uploaded yet**: the era-1 thatch lapped onto the
+    gable rafters (Dock, Breeding House, Training Hall: `straw_seat`), the Dock's era-1 apex closed, the era-3
+    lighthouse without its old window hole (until then era 3 shows the hole round the smaller window). They wait for
+    the cloud place "Slime" to be open: `forget_uploads.py`, `upload_village_pieces.js`, `rows_to_config.py`, a look
+    in Play. Left: the Garden's and the Training Hall's yards do not take in their halls and their fences already
+    cross the plot wall; that needs `AreaPull` and a regrid of MapWork.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 

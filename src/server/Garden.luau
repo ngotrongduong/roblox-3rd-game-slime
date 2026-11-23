@@ -1946,15 +1946,17 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 				b.cyl("GooTank", 1.5, 4.4, b.at(TX, FLOOR + 5.85 + 2.2, TZ), C(120, 222, 205), M.Glass, false)
 				light(b.cyl("Goo", 1.3, 3.6, b.at(TX, FLOOR + 5.85 + 1.9, TZ), GOO, M.Neon, false), GOO, 16, 1)
 			end
-			for _, z in { 20.1, 22.3 } do
-				if not painted("GooTank_Glass", b.at(10.7, FLOOR, z), 0.6) then
-					b.cyl("GooTank", 0.8, 2.6, b.at(10.7, FLOOR + 1.3, z), GOO, M.Neon, false)
+			-- (1.6 clear of the hall's wall, 2 of the basin, in front of the tower's foot: at x 10.7 they touched the
+			-- wall, as the capital's did, the owner's note of 2026-11-23)
+			for _, z in { 18, 19.9 } do
+				if not painted("GooTank_Glass", b.at(11.2, FLOOR, z), 0.6) then
+					b.cyl("GooTank", 0.8, 2.6, b.at(11.2, FLOOR + 1.3, z), GOO, M.Neon, false)
 				end
 			end
 			-- (the front tank piped along the ground to the right bed's header, into its foot: drawn at the yard's
 			-- size from the grown tank, and kept from the house's growing)
 			local from = #m:GetChildren()
-			local tankX, tankZ = Architecture.grown("Garden", PIVOT_X, PIVOT_Z, 10.7, 20.1 - 0.83, era)
+			local tankX, tankZ = Architecture.grown("Garden", PIVOT_X, PIVOT_Z, 11.2, 18 - 0.83, era)
 			pipe({
 				Vector3.new(tankX, FLOOR + 0.5, tankZ + 0.3),
 				Vector3.new(tankX, FLOOR + 0.5, 13),
@@ -1987,9 +1989,11 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		gallery(11.6, 2.7, 4.1, L.wall, L.gold)
 		sails(14.6, TZ - 4.5, 5.4)
 		basin(TZ - 3, true, 4.6)
-		-- (20, at the capital: the two goo tanks stay at the tower's foot)
-		for _, z in { 20.1, 22.3 } do
-			painted("GooTank_Glass", b.at(10.7, FLOOR, z), 0.6)
+		-- (20, at the capital: the two goo tanks stand beside the tool store, between it and the fence, 3 clear of
+		-- each. At the tower's foot they were jammed into the hall's wall, the owner's note of 2026-11-23, and the
+		-- basin's side has no room. In the yard the house's growing leaves them alone: placed at the grown size.)
+		for _, z in { 0.3, 5.8 } do
+			painted("GooTank_Glass", b.at(50.3, FLOOR, z), 0.6 * Architecture.houseScale("Garden", era))
 		end
 	end
 

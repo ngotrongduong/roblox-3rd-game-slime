@@ -69,7 +69,9 @@ end
 
 local OX = 4 -- the lane's middle line in the area's frame
 local FLOOR = 0.4 -- the pen floor's top
-local HX, FZ0, FZ1 = 21, -19, 30 -- the fence: x -HX..HX, z FZ0..FZ1
+-- the fence: x -HX..HX, z FZ0..FZ1 (FZ1 32.2: the yard takes in the whole house, the era 4 hall's back 49.6 grown
+-- with 2 to spare; at 30 the hall stood 3.5 past it, the owner's note of 2026-11-23)
+local HX, FZ0, FZ1 = 21, -19, 32.2
 local PX = 4 -- the gate's posts stand at x -PX and PX
 local HZ = 20 -- the hall's front wall
 local T = 0.6 -- a wall's thickness

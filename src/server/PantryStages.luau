@@ -322,6 +322,74 @@ local function wedge(parent: Instance, name: string, size: Vector3, cf: CFrame, 
 	w.Parent = parent
 end
 
+-- The yard's paving carried round the whole house (the owner, 2026-11-23: the yard must take in the whole build, the
+-- house and its silos; the Kitchen and the Granary have no fence): one low slab from the pad's front back past all
+-- that the layer `m` stands on the ground (a footprint box missed the Kitchen's picnic bench), 2 to spare, a low kerb
+-- round it, in the pad's own colours. It lies under the pad, which keeps its raised floor and kerbs, and under the
+-- house's own floors, so it shows only where the lawn did. Any tree or bush on it goes.
+local function yardAround(m: Model, area: Instance, frame: CFrame)
+	local SPARE = 2
+	local x0, x1, z1 = math.huge, -math.huge, -math.huge
+	for _, d in m:GetDescendants() do
+		if d:IsA("BasePart") and d.Transparency < 1 then
+			local h = d.Size / 2
+			local lo, hi = Vector3.one * math.huge, -Vector3.one * math.huge
+			for _, c in { Vector3.new(1, 1, 1), Vector3.new(1, 1, -1), Vector3.new(1, -1, 1), Vector3.new(-1, 1, 1) } do
+				for _, s in { 1, -1 } do
+					local q = frame:PointToObjectSpace((d.CFrame * CFrame.new(h * c * s)).Position)
+					lo, hi = lo:Min(q), hi:Max(q)
+				end
+			end
+			if lo.Y < 1.5 then
+				x0, x1, z1 = math.min(x0, lo.X - SPARE), math.max(x1, hi.X + SPARE), math.max(z1, hi.Z + SPARE)
+			end
+		end
+	end
+	local floor: BasePart?, edge: BasePart?, z0 = nil, nil, math.huge
+	for _, d in area:GetChildren() do
+		if (d.Name == "Floor" or d.Name == "FloorEdge") and d:IsA("BasePart") and d.Transparency < 1 then
+			local p, h = frame:PointToObjectSpace(d.Position), d.Size / 2
+			x0, x1 = math.min(x0, p.X - h.X), math.max(x1, p.X + h.X)
+			z0, z1 = math.min(z0, p.Z - h.Z), math.max(z1, p.Z + h.Z)
+			if d.Name == "Floor" then
+				floor = d
+			else
+				edge = d
+			end
+		end
+	end
+	if not floor or not edge then
+		return
+	end
+	local TOP, K, KH = 0.12, 0.8, 0.32 -- (the slab's top, the kerb's width and height over the lawn)
+	local slab = part(
+		m,
+		"YardPaving",
+		Vector3.new(x1 - x0, 0.2, z1 - z0),
+		frame * CFrame.new((x0 + x1) / 2, TOP - 0.1, (z0 + z1) / 2),
+		floor.Color,
+		floor.Material
+	)
+	slab.CastShadow = false
+	local kerbColour, kerbMat = edge.Color, edge.Material
+	local function kerb(w: number, d: number, x: number, z: number)
+		part(m, "YardKerb", Vector3.new(w, KH + 0.1, d), frame * CFrame.new(x, (KH - 0.1) / 2, z), kerbColour, kerbMat)
+	end
+	kerb(x1 - x0, K, (x0 + x1) / 2, z0 + K / 2)
+	kerb(x1 - x0, K, (x0 + x1) / 2, z1 - K / 2)
+	for _, x in { x0 + K / 2, x1 - K / 2 } do
+		kerb(K, z1 - z0 - 2 * K, x, (z0 + z1) / 2)
+	end
+	for _, d in (area.Parent or area):GetDescendants() do
+		if d:IsA("Model") and d.Parent and d.Parent.Name == "Nature" then
+			local p = frame:PointToObjectSpace(d:GetPivot().Position)
+			if p.X > x0 - 1 and p.X < x1 + 1 and p.Z > z0 - 1 and p.Z < z1 + 1 then
+				d.Parent = nil
+			end
+		end
+	end
+end
+
 local function place(
 	parent: Instance,
 	frame: CFrame,
@@ -459,22 +527,11 @@ function PantryStages.build(area: Instance, frame: CFrame, level: number): Model
 		return frame * CFrame.new(x, y, z)
 	end
 	local iron = Color3.fromRGB(60, 60, 66)
-	-- the great granary: the hall, its clock tower, lean-to shed and silos. It is deeper than the yard and its
-	-- silos and hay store stand on the lawn behind: any tree or bush of the scenery there goes.
+	-- the great granary: the hall, its clock tower, lean-to shed and silos. It is deeper than the pad, and the yard's
+	-- paving runs on round all of it (laid last)
 	Granary.build(m, frame, level)
 	local hallHW = Granary.halfWidth(level)
 	local grow = hallHW - 6
-	do
-		local gx0, gx1, gz0, gz1 = Granary.footprint(level)
-		for _, d in (area.Parent or area):GetDescendants() do
-			if d:IsA("Model") and d.Parent and d.Parent.Name == "Nature" then
-				local p = frame:PointToObjectSpace(d:GetPivot().Position)
-				if p.X > gx0 and p.X < gx1 and p.Z > gz0 and p.Z < gz1 then
-					d.Parent = nil
-				end
-			end
-		end
-	end
 	-- a model turned on the spot about its own middle
 	local function turn(model: Model?, degrees: number)
 		if model and degrees ~= 0 then
@@ -762,6 +819,7 @@ function PantryStages.build(area: Instance, frame: CFrame, level: number): Model
 			)
 		end
 	end
+	yardAround(m, area, frame)
 	return m
 end
 
@@ -769,6 +827,7 @@ end
 PantryStages.part = part
 PantryStages.wedge = wedge
 PantryStages.place = place
+PantryStages.yardAround = yardAround
 PantryStages.StandIn = STAND_IN
 PondStages.kitPlace = place
 
