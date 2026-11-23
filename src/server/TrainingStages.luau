@@ -44,7 +44,9 @@ local part, wedge, place = PantryStages.part, PantryStages.wedge, PantryStages.p
 local XF, ZF = 18.8, 16.4
 local FX0, FX1 = TrainingHall.fence()
 local OUT = (FX1 - FX0) / 2 - XF
-local WIDER = 5.4 + OUT -- how far the side fences and what stands along them moved out
+-- how far what stands along the side fences moved out (1.6 short of the fences' own move: at 5.4 + OUT the second
+-- station's pad stood 0.6 through the side fence, 2026-11-23)
+local WIDER = 3.8 + OUT
 local DEEP = 1.3
 local LANE_Z = -4 * DEEP + 4 -- how far the side stations' old middle (z -4) moved with the spread
 local FLOOR = 0.4 -- the ground's floor stands this far above the lawn; props stand on its top
@@ -595,10 +597,10 @@ function TrainingStages.build(area: Instance, frame: CFrame, level: number): Mod
 		end
 	end
 
-	-- spectators' benches on the lawn either side of the path, facing the ground, from the stands' era
+	-- spectators' benches inside the front fence either side of the path, facing the ground, from the stands' era
+	-- (the owner, 2026-11-23: the yard takes in the whole build; they stood on the lawn 6 before the fence)
 	if era >= 2 then
-		-- (7 studs of lawn before the front fence at the village scale, clear of the pad)
-		local bz = -ZF - 6
+		local bz = -ZF + 4
 		for _, x in { -14, 18 } do
 			-- (the village's bench of the era: a log by the marble hall looked left behind)
 			local kind = ({ "LogBench", "ParkBench", "IronBench", "ModernBench", "MarbleBench" })[era]

@@ -37,7 +37,7 @@ local part, place = PantryStages.part, PantryStages.place
 -- after the upgrades").
 -- (the village scale, 2026-10-30: the layout spread by about 1.4 from x +-13, z -9..15; the beds stand 11 studs
 -- apart, every prop keeps its size; SPOT and SURROUND are written in the old layout, the numbers below in the new)
-local WX, FZ0, ZB = Garden.fence()
+local WX, FZ0, ZB, WXL = Garden.fence()
 local FX, FLOOR_END = 18, 21
 local EDGE = 0.2 -- the soil runs this far under the fence, so no grass shows inside it
 local YARD = Config.Village.GardenYard
@@ -102,8 +102,8 @@ local SPOT = {
 }
 -- Farm life round the garden that grows with the eras and is never taken away (kit model, x, z,
 -- real height, the widest it may be, turn, from which era): flowers at the gate, harvest crates
--- waiting inside by the path, a wheelbarrow of produce by the gate outside, shrubs along the front
--- fence outside, out to its corners. (The benches outside went when the garden got its own seat, WINGS.)
+-- waiting inside by the path, a wheelbarrow of produce inside the gate, shrubs along the front
+-- fence outside, out to its corners (planting that lines the fence, as the planters and urns do). (The benches outside went when the garden got its own seat, WINGS.)
 -- (2026-11-17: the grown house stands where the shrubs behind the old fence were; they line the wide front instead)
 local SURROUND: { { any } } = {
 	{ "WildflowersGrass", 7.5, -11.5, 1.6, 4, 0, 1 },
@@ -112,7 +112,9 @@ local SURROUND: { { any } } = {
 	{ "PineBerryBush", 30.7, -11.1, 2.4, 3, 0, 1 },
 	{ "FernCluster", -30.7, -11.1, 2.2, 3, 0, 1 },
 	{ "CrateStack_Wood", -5.6, -7.4, 2, 2.2, 20, 2 }, -- harvest waiting beside the gate, low, off the path
-	{ "Wheelbarrow", 6.8, -11.6, 2.2, 3, -30, 2 },
+	-- (inside the gate beside the vegetable bin: the owner, 2026-11-23, the yard takes in the whole build; it stood
+	-- before the gate)
+	{ "Wheelbarrow", 11.1, -6.4, 2.2, 3, -30, 2 },
 	{ "FlowerShrub", 21.4, -11.1, 2.2, 3, 0, 2 },
 	{ "WildflowersGrass", -21.4, -11.1, 1.4, 3.5, 0, 2 },
 	{ "HayBales_Stack", 8.2, 10.5, 2.6, 2.9, 90, 3 }, -- straw for mulch, by the compost behind the beds
@@ -256,7 +258,7 @@ function GardenStages.build(area: Instance, frame: CFrame, level: number): Model
 	end
 	soil("FloorExt", -FX, FX, FLOOR_END, ZB + EDGE)
 	soil("SoilWing", FX, WX + EDGE, FZ0, ZB + EDGE)
-	soil("SoilWing", -WX - EDGE, -FX, FZ0, ZB + EDGE)
+	soil("SoilWing", -WXL - EDGE, -FX, FZ0, ZB + EDGE)
 
 	-- the fence, the gate, the garden house and the water tower
 	Garden.build(m, frame, level)
@@ -313,7 +315,7 @@ function GardenStages.build(area: Instance, frame: CFrame, level: number): Model
 	-- the farm life round the outside
 	-- (the garden's soil stands 0.2 above the lawn: what is on it stands on its top)
 	local function floorAt(x: number, z: number): number
-		return if math.abs(x) <= WX and z >= FZ0 and z <= ZB then 0.2 else 0
+		return if x <= WX and x >= -WXL and z >= FZ0 and z <= ZB then 0.2 else 0
 	end
 	-- a kit model standing at a spot, turned about its own middle
 	local function stand(key: string, x: number, z: number, height: number, widest: number, yaw: number)
@@ -454,7 +456,7 @@ function GardenStages.build(area: Instance, frame: CFrame, level: number): Model
 			Vector3.new(c.X, 0, c.Z - hz - gap), -- front, on the path from the gate
 			Vector3.new(math.min(c.X + hx + gap, WX - 1.5), 0, c.Z + shift),
 			Vector3.new(c.X, 0, c.Z + hz + gap), -- back
-			Vector3.new(math.max(c.X - hx - gap, -WX + 1.5), 0, c.Z + shift),
+			Vector3.new(math.max(c.X - hx - gap, -WXL + 1.5), 0, c.Z + shift),
 		}
 		for k, p in places do
 			marker("WorkSpot" .. k, frame * CFrame.new(p.X, 0.35, p.Z), Vector3.new(1.6, 0.2, 1.6))

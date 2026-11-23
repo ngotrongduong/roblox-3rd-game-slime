@@ -175,8 +175,13 @@
     gable rafters (Dock, Breeding House, Training Hall: `straw_seat`), the Dock's era-1 apex closed, the era-3
     lighthouse without its old window hole (until then era 3 shows the hole round the smaller window). They wait for
     the cloud place "Slime" to be open: `forget_uploads.py`, `upload_village_pieces.js`, `rows_to_config.py`, a look
-    in Play. Left: the Garden's and the Training Hall's yards do not take in their halls and their fences already
-    cross the plot wall; that needs `AreaPull` and a regrid of MapWork.
+    in Play.
+  - The Garden's and the Training Hall's yards take in their whole build (the owner, 2026-11-23): their back fences
+    moved out past the largest halls (Garden FZ1 29.7, FX 18.65, its -x side FXL 17.55; Training Hall FZ1 31.9), both
+    areas pulled in (`AreaPull` garden 23, training 20) so no fence crosses the plot wall (corners 2.1 to 3.2 inside),
+    the side stations, benches, vegetable bin and wheelbarrow inside the fences. MapWork regridded and saved. Measured
+    at levels 10 to 50 in MapWork's Play and seen from straight above (Garden 30, Training 50) and from the back corner
+    (Training 40). Only the Garden windmill's sail, 49 up, sweeps up to 3.2 past the side fence.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 

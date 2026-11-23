@@ -810,7 +810,14 @@ it is flat on top, so under a lean roof it stays under the roof's LOW end (the B
   missed a picnic bench). The Kitchen and the Granary have no fence or gate ("không cần cổng vào hoặc hàng rào"):
   their paving and kerb are laid last round what was built (`PantryStages.yardAround`). A fence never crosses the
   plot's wall (a square of `Config.Map.PlotSize`): a yard that needs more room moves the area in (`AreaPull`, then
-  `tools/map/regrid_plot.luau` on MapWork), it is never cut short.
+  `tools/map/regrid_plot.luau` on MapWork), it is never cut short. How it went for the Garden and the Training Hall
+  (2026-11-23): measure every part with no size cap (the Blender bodies are about 63 wide: a `< 60` filter hid the
+  hall's foot); the plot wall's pillars and planters stand about 3 inside the wall, so a corner keeps 2.5 from the wall;
+  one side of a fence may stand nearer than the other (`Garden` FXL) when a neighbour's yard or a planter is close.
+  Planting, the sign and the flag along the OUTSIDE of the front fence stay: they are the fence's street face. Judge
+  from straight above with a narrow lens (`FieldOfView` 8, camera 1600 up): at 70 a tall roof or tower looks out of
+  its fence when it is not. Do not preview a new `AreaPull` in a running Play by moving the saved parts: kerbs that
+  keep their home on first build (`TrainingStages` FloorEdge) record it wrong; regrid MapWork and play there.
 - **A big yard is not filled** (his notes on the garden, 2026-11-17: "đúng với chức năng chứ không phải cứ đặt cho
   đầy khu đất. nếu không có hoặc chưa có hãy đề xuất chứ không bắt buộc phải cố đặt chúng vào"): the working
   things stay modest (about four beds, not six) and each free wing gets ONE place with a job (a work yard, a

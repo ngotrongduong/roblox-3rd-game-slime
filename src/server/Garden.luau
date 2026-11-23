@@ -46,7 +46,13 @@ local FRONT, BACK = Vector3.new(0, 0, -1), Vector3.new(0, 0, 1)
 local LEFT, RIGHT = Vector3.new(1, 0, 0), Vector3.new(-1, 0, 0) -- (+x is the garden's left as one walks in)
 
 local FLOOR = 0.2 -- the garden floor's top
-local FX, FZ0, FZ1 = 18, -12, 28.5 -- the fence: x -FX..FX, z FZ0..FZ1
+-- the fence: x -FX..FX, z FZ0..FZ1, drawn; it stands round the grown house (Garden.fence). (2026-11-23, the owner:
+-- the yard takes in the whole build. At 28.5 the eras 3 and 4 houses' backs, z 50.1 and 50.9 grown, stood on the back
+-- fence at 49.5; at 29.7 it stands at 53.2, two behind them. At FX 18 the era 3 water tower's base stood on the side
+-- fence; at 18.65 it has 2. The -x side stands at FXL: at 18.65 its back corner met the village wall's planter and its
+-- front corner came within 2.2 of the Breeding yard's fence, with 8 of open soil inside it)
+local FX, FZ0, FZ1 = 18.65, -12, 29.7
+local FXL = 17.55
 local PX = 3.3 -- the gate's posts stand at x -PX and PX
 local HZ = 18.5 -- the garden house's front wall
 local TX, TZ = 14.6, 24 -- the water tower's middle
@@ -274,16 +280,17 @@ end
 -- (What Architecture.grow takes as the house: what stands at or behind SPLIT_Z; and the point it grows round.)
 local SPLIT_Z, PIVOT_X, PIVOT_Z = 17, 0, 18.5
 function Garden.footprint(_level: number): (number, number, number, number)
-	return Architecture.grownBox("Garden", SPLIT_Z, PIVOT_X, PIVOT_Z, -FX - 1.5, FX + 6.5, FZ0 - 3, FZ1 + 1.5)
+	return Architecture.grownBox("Garden", SPLIT_Z, PIVOT_X, PIVOT_Z, -FXL - 1.5, FX + 6.5, FZ0 - 3, FZ1 + 1.5)
 end
 
 -- The fence stands round the GROWN house at its own size (the owner, 2026-11-17: a yard as wide as the house behind
--- it): half its width and its back, where Architecture.grow puts the drawn fence's corner.
+-- it): its +x side, its back and its -x side (as a distance), where Architecture.grow puts the drawn fence's corners.
 local WX, ZB = Architecture.grown("Garden", PIVOT_X, PIVOT_Z, FX, FZ1)
+local WXL = -(Architecture.grown("Garden", PIVOT_X, PIVOT_Z, -FXL, FZ1))
 
--- The garden's fence (half its width, its front, its back): GardenStages lays the soil inside it.
-function Garden.fence(): (number, number, number)
-	return WX, FZ0, ZB
+-- The garden's fence (its +x side, its front, its back, its -x side as a distance): GardenStages lays the soil inside.
+function Garden.fence(): (number, number, number, number)
+	return WX, FZ0, ZB, WXL
 end
 
 -- The work yard's tool store of the eras 4 and 5, its foot's middle at `cf`, its door toward the frame's front.
@@ -752,9 +759,9 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 	local fenceFrom = #m:GetChildren()
 	fence(gx, FZ0, WX, FZ0, false, true, true)
 	fence(WX, FZ0, WX, ZB, false, true, false)
-	fence(WX, ZB, -WX, ZB, false, true, false)
-	fence(-WX, ZB, -WX, FZ0, false, true, false)
-	fence(-WX, FZ0, -gx, FZ0, false, false, true)
+	fence(WX, ZB, -WXL, ZB, false, true, false)
+	fence(-WXL, ZB, -WXL, FZ0, false, true, false)
+	fence(-WXL, FZ0, -gx, FZ0, false, false, true)
 	Architecture.keep(m, fenceFrom, had)
 	if f >= 6 then
 		-- 6 flower boxes along the front fence on both sides of the gate (the owner's Meshy trough; gold urns of

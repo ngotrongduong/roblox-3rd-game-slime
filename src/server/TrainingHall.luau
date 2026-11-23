@@ -45,7 +45,10 @@ local CORNERS = { { -1, -1 }, { 1, -1 }, { 1, 1 }, { -1, 1 } }
 
 local OX = 0 -- the yard's middle line in the area's frame
 local FLOOR = 0.4 -- the yard floor's top
-local XF, ZF, FZ1 = 18.8, 16.4, 28.4 -- the fence: x -XF..XF, z -ZF..FZ1 (the yard itself ends at z ZF)
+-- the fence: x -XF..XF, z -ZF..FZ1, drawn (the yard itself ends at z ZF); it stands round the grown hall
+-- (TrainingHall.fence). (2026-11-23, the owner: the yard takes in the whole build. At 28.4 the halls of the eras 2 to
+-- 5 stood up to 5.7 through the back fence at 46.8, the era 4's hall foot at 53.9; at 31.9 it stands at 56.1)
+local XF, ZF, FZ1 = 18.8, 16.4, 31.9
 local PX = 4 -- the gate's posts stand at x -PX and PX
 local HZ = 17.4 -- the hall's front wall
 local T = 0.6 -- a wall's thickness

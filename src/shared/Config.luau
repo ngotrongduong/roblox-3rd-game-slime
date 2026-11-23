@@ -2343,7 +2343,9 @@ Config.WorkPlaces = {
 	BinCapacity = 10, -- fish, or vegetables of any kind, a bin shows
 	-- the bins outside the pond and the garden, beside the path: x, z in the area's frame, turn in degrees
 	FishBin = { 12.4, -26.7, 0 }, -- (the pond of the village scale, spread by 1.3)
-	VegBin = { -7.5, -17.5, 0 },
+	-- (the garden's stands inside its fence, right of the gate: the owner, 2026-11-23, the yard takes in the whole
+	-- build; at -7.5, -17.5 it stood outside the gate)
+	VegBin = { 11, -8.5, 0 },
 	-- the fourth fishing place: a blue-grey boulder on the pond's bank (x, z in the pond's frame, its real
 	-- height, the widest it may be); the kit model and its tint
 	FishRock = { x = -25.4, z = 7.8, height = 3.4, width = 7, model = "WideBoulder", tint = { 112, 148, 200 } },
@@ -2389,8 +2391,11 @@ Config.Map = {
 	-- How far (studs) an area stands from the middle of its cell toward the plot's middle (Layout.plotAreaFacing). A
 	-- corner cell closes to the fence's corner behind it, so a grown house there needs its room in front (the owner,
 	-- 2026-11-17: no big house squeezed into its old ground): the pond with the Boathouse behind it, and the Garden.
-	-- Areas not named stand at the middle of their cell.
-	AreaPull = { fishing = 60, garden = 12 },
+	-- Areas not named stand at the middle of their cell. (2026-11-23, the owner: the yard takes in the whole build. The
+	-- Garden's and the Training Hall's back fences moved out past their largest halls, and both areas moved in so
+	-- their fences' back corners stay 2.5 inside the plot's wall, 1.5 clear of its pillars and planters; at 12 and 0
+	-- they crossed it by 1 and 3.6.)
+	AreaPull = { fishing = 60, garden = 23, training = 20 },
 	-- The Market's footprint (across the rim, along the radius).
 	MarketWidth = 200,
 	MarketDepth = 160,
