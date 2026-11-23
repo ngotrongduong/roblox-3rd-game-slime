@@ -9517,15 +9517,17 @@ def training5(body, mk, HW, Z0, Z1):
 	mbox(body["Stone"], -HW + T, HW - T, 0, 0.24, Z0, Z1 - T)
 
 
-def training5_vault(dst, HW, Z0, Z1, top, rise, ribs):
+def training5_vault(dst, HW, Z0, Z1, top, rise, ribs, hv=None, inset=1.0, ve=2.6, across=3, crest=True, finials=False):
 	# era 5's vault on the hall's deck (training5): a barrel of blue tiles along the hall, half an ellipsoid at each end
 	# (the sheet's rounded ends), tile lines across and along it; `ribs` (levels 48 to 50, TrainingVault5) adds its gold:
 	# a rim along its foot, three ribs across, one along the crest and two over each end. One sided: its inside is never
-	# seen (the deck under it)
-	HV, VE = HW - 1.0, 2.6  # its half width at the foot, its ends' length
-	ZV0, ZV1 = Z0 + 1.0, Z1 - 1.0
+	# seen (the deck under it). (The Dock's era 5 shares it: `hv` its half width, `inset` its ends from the walls, `ve`
+	# their length, `across` ribs, no `crest` strip but a third rib over each end, a gold finial on each rib's top)
+	HV, VE = HW - 1.0 if hv is None else hv, ve  # its half width at the foot, its ends' length
+	ZV0, ZV1 = Z0 + inset, Z1 - inset
 	zc0, zc1 = ZV0 + VE, ZV1 - VE
 	NA, J = 20, 6
+	rib_z = [zc0 + (zc1 - zc0) * i / (across - 1) for i in range(across)]
 
 	def c_at(z):
 		d = (zc0 - z) if z < zc0 else (z - zc1) if z > zc1 else 0.0
@@ -9577,11 +9579,11 @@ def training5_vault(dst, HW, Z0, Z1, top, rise, ribs):
 	# each end
 	e0, e1 = ZV0 + 0.25, ZV1 - 0.25
 	for k in range(1, 10):
-		if not (ribs and k == 5):
+		if not (ribs and crest and k == 5):
 			along(m, math.pi * k / 10, 0.08, 0.05, e0, e1, 2 * J + 2)
 	z = zc0 + 1.5
 	while z < zc1 - 0.7:
-		if not (ribs and abs(z - (zc0 + zc1) / 2) < 0.6):
+		if not (ribs and any(abs(z - rz) < 0.6 for rz in rib_z)):
 			across(m, z, 0.08, 0.05, 14)
 		z += 1.5
 	for d in (0.5, 0.85):
@@ -9592,10 +9594,15 @@ def training5_vault(dst, HW, Z0, Z1, top, rise, ribs):
 	g = dst["Gold"]
 	for a in (0.03, math.pi - 0.03):
 		along(g, a, 0.3, 0.1, ZV0 + 0.15, ZV1 - 0.15, 2 * J + 2)
-	along(g, math.pi / 2, 0.32, 0.15, ZV0 + 0.1, ZV1 - 0.1, 2 * J + 2)
-	for zz in (zc0, (zc0 + zc1) / 2, zc1):
+	if crest:
+		along(g, math.pi / 2, 0.32, 0.15, ZV0 + 0.1, ZV1 - 0.1, 2 * J + 2)
+	for zz in rib_z:
 		across(g, zz, 0.34, 0.15)
-	for a in (math.pi / 4, 3 * math.pi / 4):
+		if finials:
+			y = top + rise + 0.13
+			G.lat(g, [(0.2, y), (0.3, y + 0.15), (0.2, y + 0.4), (0.09, y + 0.5), (0.15, y + 0.62), (0.0, y + 0.95)], 6,
+				0, -zz)
+	for a in (math.pi / 4, 3 * math.pi / 4) if crest else (math.pi / 4, math.pi / 2, 3 * math.pi / 4):
 		along(g, a, 0.26, 0.12, ZV0 + 0.2, zc0, J)
 		along(g, a, 0.26, 0.12, zc1, ZV1 - 0.2, J)
 
@@ -10320,7 +10327,7 @@ def training(era, part="body"):
 D_FIELDS = ("Stone", "Wall", "Lower", "Beam", "Gold", "Board", "Roof", "Frame", "Glass", "Shutters", "White", "Red", "Iron")
 DF, D_X, D_Z0, D_Z1 = 0.4, -2.0, 28.6, 39.0  # the module's FLOOR, BX, HZ and zb
 D_LX, D_LZ = 12.0, 32.5  # the lighthouse's middle
-D_LOOK = {1: (7.6, 5.1, 5.4), 2: (8.0, 7.4, 5.9), 3: (8.2, 6.8, 5.4), 4: (8.4, 6.4, 4.6), 5: (8.4, 11.0, 5.0)}  # hw, wallH, rise
+D_LOOK = {1: (7.6, 5.1, 5.4), 2: (8.0, 7.4, 5.9), 3: (8.2, 6.8, 5.4), 4: (8.4, 6.4, 4.6), 5: (8.4, 5.5, 3.0)}  # hw, wallH, rise
 D_GROWN = {1: (1, 1), 2: (1, 2), 3: (2, 3), 4: (3, 4), 5: (4, 5)}  # how far the lighthouse has grown: "light", "tall"
 D_SAME = dict(Glass=rgb(238, 158, 60), Shutters=rgb(176, 128, 78), White=rgb(244, 240, 230), Red=rgb(204, 62, 54),
 	Iron=rgb(60, 60, 66))  # (the rivets in the hamlet's gables, dark as the Granary's)
@@ -10509,6 +10516,180 @@ def dock4(body, mk, front, back, sides, hw, Z0, Z1, top, rise):
 	for k in range(1, 8):
 		x, y = ell(hw, top, rise, math.pi * k / 8, 0.26)
 		roll(beam, (x, -(Z0 - 0.15), y), (x, -(Z1 + 0.15), y), 0.1, 6)
+
+
+def dock5(body, mk, HW, Z0, Z1):
+	# era 5, the capital's boathouse (LOOKS[5] of Boathouse.luau), built 2026-11-23 on views/dock_views_era5.webp (33 px a
+	# stud: the front's 579 px and the back's 575 px between the cornice's ends are hw * 2 + 0.6; heights from each view's
+	# ground line, the lawn, y 0; docs/areas/village-v2/dock-remodel.md, "Era 5"), as the Training Hall's era 5: ONE white
+	# marble hall 16.8 wide and 10.4 deep on a plinth, pilasters with golden capitals and an entablature all round (4.55
+	# to 5.9); in the front ONE great arch (half 3.0, crown 4.2, open to the floor: the way to the landing) behind a
+	# portico of two pairs of free columns under an entablature and a pediment to 11.2 (the fish, its ring and laurels are
+	# the module's, clear inside the tympanum), a window bay each side; the sides three window bays between pilasters; the
+	# back a plain pediment in courses, an arched plank door with a gold ring between two window bays; the vault over the
+	# deck is a piece of its own (training5_vault: DockRoof5, then DockVault5), its ends under the two pediments' roofs.
+	# Windows are ours (`Window_Palace`), the walls whole behind them (window_cut opens them). The lighthouse stays the
+	# module's and its own pieces. No rivets: marble and gold have none.
+	ZC, e = (Z0 + Z1) / 2, (Z1 - Z0) / 2
+	PL, CAP = 0.75, 0.9  # the plinth's top, its cap's (the pilasters' foot)
+	ENT = 4.55  # the entablature's foot (1.35 high)
+	TOPE = ENT + 1.35  # the cornice's top: the vault springs there
+	GA, GS, GR = 3.0, 3.15, 1.05  # the great arch: half its width, its spring, its rise
+	PF, CZ, CR = Z0 - 1.95, Z0 - 1.2, 0.55  # the portico's front (the pediment's face), its columns' line and radius
+	CX, PX = (3.95, 5.3), 6.25  # the columns' x (each side), the portico entablature's half length
+	PE, AP = 6.5, 11.2  # the front pediment: half its base on the cornice, its apex
+	PEB = 6.0  # the back one's half base (its apex on the same pitch)
+	JOINT = 1.15  # the marble's course lines
+	DW, DS = 0.85, 2.75  # the back door: half its width, its spring (a round head to 3.6)
+	beam, gold = body["Beam"], body["Gold"]
+	pitch = (AP - TOPE) / PE
+	drop = 0.35 * math.sqrt(1 + pitch * pitch)
+
+	def cl_entablature(t, u0, u1, v):
+		# (the capital's mould with its blocks 2 apart, as training5's: the phones' budget)
+		_entablature(t, u0, u1, v, 0.0, 2.0, 0.0)
+
+	def win(u, v, sx, sy):
+		# where ours (Window_Palace, its frame 3.2 x 3.0 at scale 1, held at its middle) stands: no course line there
+		return (u - 1.6 * sx - 0.1, u + 1.6 * sx + 0.1, v - 1.5 * sy - 0.1, v + 1.5 * sy + 0.1)
+
+	def joints(t, u0, u1, v0, v1, holes=()):
+		v = v0 + JOINT
+		while v < v1 - 0.3:
+			cuts = sorted((a, b) for a, b, c, d in holes if c - 0.05 < v + 0.08 and v < d + 0.05) + [(u1, u1)]
+			a = u0
+			for ha, hb in cuts:
+				if ha - a > 0.4:
+					lbox(t["Stone"], a, ha, v, v + 0.08, -0.05, 0.04)
+				a = max(a, hb)
+			v += JOINT
+
+	def plinth(t, u0, u1, deep=0.3):
+		courses(t["Stone"], u0, u1, 0, PL, -0.05, deep, 1, 2.0, blk=pblock)
+		lbox(t["Beam"], u0 - 0.05, u1 + 0.05, PL, CAP, -0.05, deep + 0.08, 0.04)
+
+	def pilaster(t, u, w=0.85):
+		cl_pilaster(t, u, CAP, ENT, w, 0.3, True)
+
+	def pediment(F, zf, zr, back, pe):
+		# a pediment on the cornice, its face at zf (F: that face), its two marble roof slabs from 0.6 before it back to zr
+		# (into the vault's end), a gable there; raking cornices, a gold line under them on the front one, course lines in
+		# the back one's field; a gold ball at the apex and a finial at each eave
+		ap = TOPE + pitch * pe
+		d = 1 if back else -1  # (out of the face, in z)
+		t = mk()
+		ux = (ap - drop - TOPE) / pitch
+		G.prism(t["Wall"], [(-ux, TOPE), (ux, TOPE), (0, ap - drop)], -T, 0.0)
+		for s in (-1, 1):
+			ua = (ap - drop - 0.45 - TOPE) / pitch
+			G.bar(t["Beam"], (s * ua, 0.55, TOPE + 0.225), (0, 0.55, ap - drop - 0.225), 1.1, 0.45)
+			if not back:
+				ub = (ap - drop - 0.57 - TOPE) / pitch
+				G.bar(t["Gold"], (s * ub, 0.57, TOPE + 0.06), (0, 0.57, ap - drop - 0.51), 1.14, 0.12)
+		if back:
+			v = TOPE + JOINT
+			while v < ap - drop - 1.0:
+				h = (ap - drop - 0.5 - v - 0.08) / pitch - 0.1
+				lbox(t["Stone"], -h, h, v, v + 0.08, -0.05, 0.04)
+				v += JOINT
+		F.put(body, t)
+		py = ap - pitch * pe
+		z0, z1 = sorted((zf + d * 0.6, zr))
+		zo = zf + d * 0.63  # (the slabs' front ends)
+		for s in (-1, 1):
+			G.prism(beam, [(0, ap), (s * pe, py), (s * pe, py - drop), (0, ap - drop)], -z1, -z0)
+			if not back:
+				G.bar(gold, (s * pe, -zo, py - drop / 2), (0, -zo, ap - drop / 2), 0.07, drop + 0.08)
+			x, y = s * (pe - 0.15), py + 0.05
+			G.lat(gold, [(0.22, y), (0.3, y + 0.15), (0.2, y + 0.4), (0.09, y + 0.5), (0.15, y + 0.62), (0.0, y + 0.95)],
+				6, x, -(zf + d * 0.3))
+		roll(gold, (0, -(zf + d * 0.65), ap + 0.08), (0, -zr, ap + 0.08), 0.16)
+		G.ball(gold, (0, -(zf + d * 0.45), ap + 0.4), 0.32, 8, 5)
+		t = mk()
+		u8 = (ap - drop - TOPE + 0.1) / pitch
+		G.prism(t["Wall"], [(-u8, TOPE - 0.1), (u8, TOPE - 0.1), (0, ap - drop)], -T, 0.0)
+		Face(0 if back else math.pi, 0, -zr).put(body, t)
+
+	# THE FRONT: the wall round the great arch (its archivolt edged in gold, a small impost on each jamb), a window bay each
+	# side between the portico and the corner pilaster, the plinth, the entablature outside the portico
+	fwins = [win(s * 6.65, 2.85, 0.5, 1.05) for s in (-1, 1)]
+	t = mk()
+	arch_core(t["Wall"], 0, GA, GS, GR, -HW, HW, 0, TOPE)
+	ring_band(t["Beam"], GA, GS, GR, 0.0, 0.25, -T - 0.1, 0.25, n=16)
+	ring_band(t["Gold"], GA, GS, GR, 0.25, 0.33, -T, 0.2, n=16)
+	joints(t, -HW, HW, CAP, ENT, fwins + [(-GA - 0.4, GA + 0.4, 0, ENT)])
+	for s in (-1, 1):
+		a, b = sorted((s * GA, s * (HW + 0.3)))
+		plinth(t, a, b)
+		pilaster(t, s * 7.95)
+		cl_pilaster(t, s * (GA + 0.2), CAP, GS + 0.15, 0.34, 0.16, True)
+		a, b = sorted((s * PX, s * (HW + 0.3)))
+		cl_entablature(t, a, b, ENT)
+	Face(0, 0, -Z0).put(body, t)
+
+	# THE PORTICO: a plinth block under each pair of columns (the way in between them stays at the floor), four marble
+	# columns with golden capitals, the entablature over them back to the wall with its two returns, the pediment
+	for s in (-1, 1):
+		a, b = sorted((s * (GA + 0.05), s * (PX + 0.05)))
+		mbox(body["Stone"], a, b, 0, PL, PF + 0.05, Z0, 0.04)
+		mbox(beam, a - 0.05, b + 0.05, PL, CAP, PF, Z0, 0.04)
+		for x in CX:
+			cl_column(beam, gold, s * x, CZ, CAP, ENT, CR, 8, 0.0)
+	t = mk()
+	cl_entablature(t, -PX, PX, ENT)
+	lbox(t["Wall"], -PX, PX, ENT, TOPE, -(Z0 - PF), 0.0)
+	Face(0, 0, -PF).put(body, t)
+	hp = (Z0 - PF) / 2
+	for ang, ox in ((-math.pi / 2, PX), (math.pi / 2, -PX)):
+		t = mk()
+		cl_entablature(t, -hp, hp, ENT)
+		Face(ang, ox, -(PF + Z0) / 2).put(body, t)
+	pediment(Face(0, 0, -PF), PF, Z0 + 1.6, False, PE)
+
+	# THE SIDES (+x u = z - ZC, -x u = ZC - z): whole walls in courses, three window bays between pilasters (ours in
+	# them), the plinth, the entablature
+	for ang, ox, sg in ((-math.pi / 2, HW, 1), (math.pi / 2, -HW, -1)):
+		t = mk()
+		lbox(t["Wall"], -e, e, 0, TOPE, -T, 0.0)
+		joints(t, -e, e, CAP, ENT, [win(sg * (z - ZC), 2.85, 0.65, 1.05) for z in (Z0 + 2.0, Z0 + 5.2, Z0 + 8.4)])
+		plinth(t, -e - 0.3, e + 0.3)
+		for z in (Z0 + 0.4, Z0 + 3.6, Z0 + 6.8, Z1 - 0.4):
+			pilaster(t, sg * (z - ZC))
+		cl_entablature(t, -e - 0.3, e + 0.3, ENT)
+		Face(ang, ox, -ZC).put(body, t)
+
+	# THE BACK: the wall, its plinth broken at the door, pilasters at the corners and beside the door, two window bays
+	# (ours), the entablature, the plain pediment; the door's planks under a round head in a moulded marble surround, a
+	# gold keystone, a gold ring in its middle and two gold straps
+	t = mk()
+	lbox(t["Wall"], -HW, HW, 0, TOPE, -T, 0.0)
+	joints(t, -HW, HW, CAP, ENT, [win(s * 5.2, 2.85, 0.75, 1.05) for s in (-1, 1)] + [(-DW - 0.6, DW + 0.6, 0, DS + DW + 0.9)])
+	plinth(t, -HW - 0.3, -DW - 0.5)
+	plinth(t, DW + 0.5, HW + 0.3)
+	for s in (-1, 1):
+		for u in (2.5, 7.95):
+			pilaster(t, s * u)
+	cl_entablature(t, -HW - 0.3, HW + 0.3, ENT)
+	for i in range(4):
+		ua, ub = -DW + i * DW / 2, -DW + (i + 1) * DW / 2
+		u_in = ua if abs(ua) < abs(ub) else ub
+		top_v = DS + math.sqrt(max(0.0, DW * DW - u_in * u_in))
+		lbox(t["Shutters"], ua + 0.02, ub - 0.02, 0.4, top_v, 0.0, 0.1 + (0.04 if i % 2 else 0.0))
+	for v in (1.0, 2.5):
+		lbox(t["Gold"], -DW + 0.05, DW - 0.05, v, v + 0.14, 0.0, 0.17)
+	ring(t["Gold"], (0, 0.18, 1.75), 0.2, 0.05)
+	for s in (-1, 1):
+		a, b = sorted((s * DW, s * (DW + 0.4)))
+		lbox(t["Beam"], a, b, 0.4, DS, -0.02, 0.3, 0.03)
+	ring_band(t["Beam"], DW, DS, DW, 0.0, 0.4, -0.02, 0.3, n=12)
+	ring_band(t["Gold"], DW, DS, DW, 0.4, 0.48, -0.02, 0.22, n=12)
+	G.prism(t["Gold"], [(-0.2, DS + DW + 0.05), (0.2, DS + DW + 0.05), (0.3, DS + DW + 0.55), (-0.3, DS + DW + 0.55)],
+		-0.02, 0.38)
+	Face(math.pi, 0, -Z1).put(body, t)
+	pediment(Face(math.pi, 0, -Z1), Z1, Z1 - 1.6, True, PEB)
+
+	# THE DECK the vault stands on (its underside the ceiling seen through the arch)
+	mbox(beam, -HW + 0.05, HW - 0.05, TOPE - 0.3, TOPE, Z0 + 0.05, Z1 - 0.05)
 
 
 def dock_set(era):
@@ -11091,68 +11272,14 @@ def dock_set(era):
 	elif era == 4:
 		dock4(body, mk, front, back, sides, hw, Z0, Z1, top, rise)
 	else:
-		# A MARBLE BOATHOUSE: walls with pilasters under a gold cornice, two corner piers on stone feet under gold caps,
-		# an entablature with a gold frieze, dentils and a cornice over the portico (its columns are the game's). Its
-		# roof is a model of its own: blue tiles behind the pediment, or at the last levels a blue vault with gold ribs
-		# behind a short pediment roof (its glass ends are the game's)
-		white = body["Wall"]
-		ph = top - 1.3  # the columns' top, under the entablature
-		cy0, cy1 = top - 0.4, top - 0.03  # the walls' cornice, under the eaves' line
-
-		def pilaster(t, u):
-			lbox(t["Beam"], u - 0.35, u + 0.35, DF + 0.95, cy0 - 0.3, 0, 0.14, 0.04)
-			lbox(t["Gold"], u - 0.42, u + 0.42, cy0 - 0.3, cy0, 0, 0.2, 0.03)
-
-		for s, F in sides:
-			t = mk()
-			wall(t["Wall"], -e, e, DF, top)
-			lbox(t["Stone"], -e - 0.1, e + 0.1, DF, DF + 0.95, 0, 0.3, 0.05)
-			lbox(t["Gold"], -e - 0.2, e + 0.2, cy0, cy1, 0, 0.36, 0.04)
-			for u in (-e + 0.5, -2.6, 2.6, e - 0.5):
-				pilaster(t, u)
-			F.put(body, t)
-		t = mk()
-		wall(t["Wall"], -hw, hw, DF, top)
-		for s in (-1, 1):
-			lbox(t["Stone"], s * 1.5, s * (hw + 0.3), DF, DF + 0.95, 0, 0.3, 0.05)
-			for u in (3.3, 6.2):
-				window(t, s * u, DF + 4.9, 1.5, 3.2, 0.75, 0.24, "Frame", "Glass")
-			for u in (4.75, hw - 0.45):
-				pilaster(t, s * u)
-		lbox(t["Gold"], -hw - 0.35, hw + 0.35, cy0, cy1, 0, 0.36, 0.04)
-		plank_door(t, 1.1, 4.2, DF, "Frame")
-		back.put(body, t)
-		for s in (-1, 1):
-			px = s * (hw - 0.85)
-			mbox(white, s * (hw - 1.72), s * (hw + 0.02), DF, ph, Z0 - 0.01, Z0 + 1.72)
-			mbox(stone, px - 1.02, px + 1.02, -0.2, DF + 0.5, Z0 - 0.17, Z0 + 1.87, 0.05)
-			mbox(gold, px - 1.02, px + 1.02, ph - 0.4, ph, Z0 - 0.17, Z0 + 1.87, 0.04)
-		mbox(beam, -hw - 0.22, hw + 0.22, ph - 0.02, ph + 0.72, Z0 - 0.12, Z0 + 1.92, 0.04)
-		mbox(gold, -hw - 0.27, hw + 0.27, ph + 0.7, ph + 1.0, Z0 - 0.17, Z0 + 1.97, 0.03)
-		mbox(white, -hw - 0.65, hw + 0.65, top - 0.3, top, Z0 - 0.45, Z0 + 2.25, 0.05)
-		for k in range(-13, 14):
-			mbox(white, k * 0.62 - 0.17, k * 0.62 + 0.17, top - 0.48, top - 0.3, Z0 - 0.4, Z0 - 0.17)
-		# the tiled roof behind the pediment (levels 41 to 47)
-		zp = Z0 - 0.3
-		rf = parts["roof"]
-		p, d, r = gable_roof(rf, mk, 0, hw, top, zp, Z1, rise, 0.6, barge="Gold")
-		for F in (Face(0, 0, -zp), back):
-			t = mk()
-			gable_wall(t, hw, top, p, d, r, rail=False, struts=False)
-			F.put(rf, t)
-		# the vault of levels 48 to 50: the pediment keeps a short tiled roof, a blue vault with gold ribs springs from
-		# a gold curb on the walls behind it
-		vt = parts["vault"]
-		za = Z0 + 2.3
-		p, d, r = gable_roof(vt, mk, 0, hw, top, zp, za, rise, 0.6, barge="Gold")
-		for F in (Face(0, 0, -zp), Face(math.pi, 0, -za)):
-			t = mk()
-			gable_wall(t, hw, top, p, d, r, rail=False, struts=False)
-			F.put(vt, t)
-		for s in (-1, 1):
-			mbox(vt["Gold"], s * (hw - 0.55), s * (hw + 0.1), top - 0.02, top + 0.25, za, Z1 + 0.1, 0.04)
-		barrel(vt["Roof"], vt["Gold"], hw - 0.5, top, rise + 0.8, za, Z1,
-			[(za + 0.2 + k * (Z1 - za - 0.4) / 2, 0.2) for k in range(3)], 0.2, (-0.1, 0.4), 5)
+		# THE CAPITAL'S BOATHOUSE, built from its four-side sheet (`dock5`, 2026-11-23): one marble hall with a portico
+		# and the great arch, window bays between pilasters, a pediment front and back; the deck's vault is a piece of its
+		# own (the Training Hall's mould, its ends under the pediments' roofs), plain blue tiles (levels 41 to 47) or with
+		# its gold ribs and their finials (48 to 50)
+		dock5(body, mk, hw, Z0, Z1)
+		for key, ribs in (("roof", False), ("vault", True)):
+			training5_vault(parts[key], hw, Z0, Z1, top, rise, ribs, hv=hw - 0.25, inset=0.25, ve=2.0, across=5,
+				crest=False, finials=True)
 
 	seen = set()
 	for d in parts.values():  # (the house was drawn round x = 0)

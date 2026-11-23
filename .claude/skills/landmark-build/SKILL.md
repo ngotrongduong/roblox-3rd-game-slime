@@ -185,7 +185,9 @@ worked example of one builder for several eras (`granary(era)`, `SHELL_LATER`, `
   window must show as cut in one piece or the other ("8 of 12 ... through 1 objects" in the body, the other 4 in the
   lean-to); (3) take
   the re-cut bodies out of `village_ids.json`, upload, and count open against dark glass per era in Play: the counts
-  must equal `openings.json`'s. A preview that counts every window dark ("12 dark") means the module never calls
+  must equal `openings.json`'s. A module that places its windows only under `bodied` (the Dock's era 5) shows none
+  while the body's rows are `mesh = 0`: upload the uncut body first, then read the openings, then cut and upload again
+  (a read of 0 openings means this). A preview that counts every window dark ("12 dark") means the module never calls
   `b.finish()`: the Breeding House had none until 2026-11-19, and the Training Hall and the Dock still have none (add
   it before their windows). `b.finish()` (the last line of the module's `raise`) cuts thin walls of parts round
   each opening and leaves a window dark only on a mass that covers its middle (a dormer's, a turret's); a loft floor

@@ -278,3 +278,87 @@ game's light), the side views' depth (10.4 here), the lighthouse overlapping the
 
 Checks (2026-11-23): `check.ps1` CHECK OK (855 tests); `types.ps1 src/server` 8 findings, the known ones in Dungeon,
 ArenaFight and ArenaBots.
+
+## Era 5 (levels 41 to 50), 2026-11-23
+
+Sheet `views/dock_views_era5.webp` (2 x 2: front, left / back, right), gridded every 10 px (`tools/map/sheet_grid.py`).
+Scale: the front's 579 px and the back's 575 px between the cornice's ends are hw * 2 + 0.6, **33 px a stud**; heights from
+each view's ground line (front and left y 465, back y 967), the lawn y 0. Builder `dock5()` (body) in
+`tools/blender/landmark_bodies.py`, called from `dock_set(5)` as `dock4()` is for era 4 (the old generic marble box, its
+tiled gable and short-gable vault are gone); the vault is `training5_vault()` shared with new keyword arguments (`hv`,
+`inset`, `ve`, `across`, `crest`, `finials`; their defaults keep the Training Hall's output: TrainingRoof5 2,272 and
+TrainingVault5 3,088 rebuilt identical). It uses the capital's moulds (`cl_pilaster`, `cl_entablature` with blocks 2
+apart, `cl_column`) and `arch_core`, `ring_band`, `courses`.
+
+### Measured (drawn / before / new)
+
+| What | Drawn | Before | New |
+| --- | --- | --- | --- |
+| Hall | 17.4 over the cornice, side about 10.9 deep | hw 8.4, 10.4 deep | hw 8.4, 10.4 deep (kept) |
+| Plinth | 0.75 | 0.95 | 0.75, cap to 0.9 |
+| Entablature | 4.85 to 5.6 | ph 8.4 to 11.4 | 4.55 to 5.9 (`wallH` 5.5) |
+| Great arch | half 3.3, spring 3.2, crown 4.35 | open between corner piers | half 3.0, spring 3.15, crown 4.2, archivolt (gold edge) to 4.5, imposts |
+| Portico | pairs at x +-4.0, +-5.25, r 0.6 | four columns r 0.55 at 1.9, 4.5 | x +-3.95, +-5.3, r 0.55, line 1.2 before the wall, on two plinth blocks; entablature +-6.25 back to the wall |
+| Front pediment | base 5.65, apex 10.5, half 6.5 | tiled gable | base 5.9, apex 11.2, half 6.5, face 1.95 before the wall, gold rakes, ball and eave finials |
+| Front windows | x +-6.6, 1.2 x 2.5 glass at 2.8 | none | ours at x +-6.65 |
+| Sides | 3 arched windows between 4 pilasters | panels, pilasters | pilasters z +0.4, 3.6, 6.8, 9.9 from the front; windows at +2.0, 5.2, 8.4 |
+| Back | pediment apex 10.3, half 6.0; pilasters +-2.5, +-7.7; door half 0.76 to 3.7; windows +-5.1 | plank door, 4 windows | pediment half 6.0 (apex 10.8, same pitch as the front) in course lines; pilasters +-2.5, +-7.95; plank door half 0.85, round head to 3.6, surround, gold keystone, ring and straps; windows +-5.2 |
+| Vault | crest 8.5 to 9.0, half about 8.3, gold ribs and finials | gold-ribbed barrel 16.4 high | half 8.15, spring 5.9, rise 3.0 (crest 8.9), ends half-ellipsoids 2.0 long under the pediments' roofs; DockVault5: 5 ribs across with a finial each, 3 over each end, foot rims |
+| Fish | ring about 1.6 round at 7.3, laurels 6.5 wide | r 1.5 at top + 2.3 | r 0.95 (ring 1.51) at y 7.6, laurels 3.17 x 2.65, clear inside the tympanum (cornice 5.9, rakes' underside about 10.2) |
+
+### The sheet's absurd points, and what is built instead (item 29)
+
+- The lighthouse stands against the hall's front corner in the front view but at the back end in both side views: kept at
+  the module's spot (`D_LX, D_LZ`, 3.1 clear of the +x wall), on the front view's side.
+- The lighthouse is drawn hardly taller than the vault (gallery about 8.7, dome top 13.5): kept at the module's two grown
+  heights (shaft 18.9 / 21.5), the village's tallest thing as the ladder says.
+- The great arch cuts up into the portico's entablature and the medallion and laurels run from the frieze to the apex:
+  the arch's crown stays under the entablature, the fish and laurels are scaled to sit clear inside the tympanum (the
+  pediment raised 0.7 over the drawn apex to hold them).
+- A pediment front and back with a barrel between, which neither closes: each pediment's marble roof runs 1.6 into the
+  hall with a gable on its inner end, and the vault's rounded ends tuck under them (as the Training Hall's).
+- The front pediment's doubled upper step and the gold finials floating on the vault's flanks: one pediment; the
+  finials stand on the ribs' tops.
+- The entablature mould (1.35) is taller than the drawn 0.75: the cornice stands 0.3 over the drawn.
+- No rivets (marble and gold).
+
+### What the module does (`Boathouse.luau`, era 5)
+
+- `LOOKS[5]`: wallH 5.5, rise 3 (was 11 and 5). A new `era == 5 and bodied` branch; the unbodied build stays.
+- Ghosts: `HouseBack`, `HouseSide`, `FrontWall` beside and over the great arch, `PierFoot` (the plinth blocks), `Post` (the
+  columns), `Architrave` (the portico). The arch is open between the blocks to the floor and the landing.
+- `DockRoof5` (plain tiles) at levels 41-47, `DockVault5` (gold ribs, finials) at 48-50 (f23), as before.
+- The fish at (BX, 7.6) on the pediment's face (z HZ - 1.97), r 0.95; the f22 laurels are now `(r * 1.3 + 0.35) * 2`
+  wide (era 5 is the only era with f22).
+- f1 lanterns on the front corner pilasters (x +-7.95, y 3); f16 three gold lanterns under the portico at x 0, +-1.9,
+  z HZ - 0.6, foot at 3.15; the net on the back wall between the door and the +x window.
+- The lighthouse, its gallery, lantern room, columns (f24) and dome (f25) are unchanged.
+
+### Windows (ours, `Window_Palace`, both faces)
+
+Front x BX +-6.65, y 2.85, z HZ (0.5 x 1.05: the bay between the portico and the corner pilaster); sides x BX +-hw, z HZ +
+2.0, 5.2, 8.4, y 2.85 (0.65 x 1.05); back x BX +-5.2, y 2.85, z zb (0.75 x 1.05). 14 openings. No openings written: the
+Studio read writes `openings.json` `Dock5`.
+
+### Numbers
+
+DockBody5 6,308 triangles before the window cuts (Stone 976, Wall 392, Beam 2,536, Gold 2,356, Shutters 48); DockRoof5
+2,272 (Roof); DockVault5 3,558 (Roof 1,924, Gold 1,634); RIVETS none. Config rows: `DockBody5_Stone`, `_Wall`, `_Beam`,
+`_Gold`, `_Shutters`, `DockRoof5_Roof`, `DockVault5_Gold`, `_Roof` (`mesh = 0` until the upload); `DockBody5_Glass`,
+`DockRoof5_Wall`, `_Gold`, `DockVault5_Wall` removed. DockLight5 / DockTall5 unchanged.
+
+### Rounds
+
+1. First build: composite elevations (body, vault, the tall shaft and stand-ins for the module's gallery, lantern, dome,
+   fish and windows, 31.25 px a stud) laid over the sheet with `sheet_compare.py`: the hall's ends, the cornice, the vault's
+   outline and crest, both pediments, the columns, the arch, the back door and windows meet the sheet within about 0.3;
+   the pediments stand 0.5 to 0.7 over the drawn apexes.
+2. Back and front checked again after the fish and laurel sizes were fitted to the tympanum: no change to the body.
+
+Still differs: the lighthouse's place and height (above); the pediments a little higher; the stepped upper pediment and
+the arched mouldings round the windows (the windows' own surround stands for them).
+3. Uploaded, then the Studio read (the windows exist only once the body is uploaded: `bodied`, so the first read gave
+   0): 20 open, 0 dark, the body re-cut (20 of 20), 7,186 triangles. Seen in Play at level 50 front and back
+   (`review/dock-era5-l50-front.jpg`, `-back.jpg`): the fish medallion clear inside the tympanum, the vault with gold
+   ribs, walked in from the landing through the arch. The lighthouse stands far taller than drawn (the module's grown
+   heights, kept); the crane, awning and net stand before the arch as before. Not seen: level 47's plain vault, a phone.

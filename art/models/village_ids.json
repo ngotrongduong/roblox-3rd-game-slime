@@ -302,18 +302,6 @@
 			"TrainingTower4_Stone": 103525950219326
 		}
 	},
-	"DockBody5": {
-		"model": 132505888759249,
-		"texture": 0,
-		"pieces": {
-			"DockBody5_Beam": 81674476818471,
-			"DockBody5_Glass": 71586637881977,
-			"DockBody5_Gold": 113494114820213,
-			"DockBody5_Shutters": 109782581904315,
-			"DockBody5_Stone": 107466676719141,
-			"DockBody5_Wall": 112900456241832
-		}
-	},
 	"DockLight1": {
 		"model": 116614959401711,
 		"texture": 0,
@@ -343,15 +331,6 @@
 			"DockLight5_Wall": 117915644230163
 		}
 	},
-	"DockRoof5": {
-		"model": 139531390441993,
-		"texture": 0,
-		"pieces": {
-			"DockRoof5_Gold": 100911560045500,
-			"DockRoof5_Roof": 139334617074336,
-			"DockRoof5_Wall": 96303292779701
-		}
-	},
 	"DockTall4": {
 		"model": 125189629699879,
 		"texture": 0,
@@ -369,15 +348,6 @@
 			"DockTall5_Gold": 134345513952006,
 			"DockTall5_Stone": 101383843333748,
 			"DockTall5_Wall": 98770249181489
-		}
-	},
-	"DockVault5": {
-		"model": 138007514516300,
-		"texture": 0,
-		"pieces": {
-			"DockVault5_Gold": 116696464332672,
-			"DockVault5_Roof": 136951782889707,
-			"DockVault5_Wall": 129326257689039
 		}
 	},
 	"cart_awning": {
@@ -1707,6 +1677,32 @@
 			"TrainingBody5_Shutters": 110720619349804,
 			"TrainingBody5_Stone": 103341954849551,
 			"TrainingBody5_Wall": 81712514130535
+		}
+	},
+	"DockRoof5": {
+		"model": 133689304783210,
+		"texture": 0,
+		"pieces": {
+			"DockRoof5_Roof": 112161863447655
+		}
+	},
+	"DockVault5": {
+		"model": 122283939923382,
+		"texture": 0,
+		"pieces": {
+			"DockVault5_Gold": 85407144099149,
+			"DockVault5_Roof": 84747392947335
+		}
+	},
+	"DockBody5": {
+		"model": 129601328852886,
+		"texture": 0,
+		"pieces": {
+			"DockBody5_Beam": 116369510134534,
+			"DockBody5_Gold": 81648540228439,
+			"DockBody5_Shutters": 86455847929302,
+			"DockBody5_Stone": 111384088913293,
+			"DockBody5_Wall": 77936376540954
 		}
 	}
 }

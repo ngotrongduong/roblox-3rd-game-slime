@@ -229,8 +229,8 @@ local LOOKS: { Look } = {
 	{ -- 5 capital
 		hw = 8.4,
 		depth = 10.4,
-		wallH = 11,
-		rise = 5,
+		wallH = 5.5, -- (the sheet's cornice at 5.9 over the lawn: the vault springs there, 3 high)
+		rise = 3,
 		wall = C(248, 236, 232), -- (a warm marble; not whiter: mouldings wash out in daylight)
 		lower = C(226, 210, 206),
 		stone = C(226, 210, 206),
@@ -410,6 +410,16 @@ local function raise(m: Instance, area: CFrame, level: number)
 		archWin(b.face(x - out.X * T, y, z - out.Z * T, -out), sx, sy)
 	end
 	-- the plain square window in the era's timber, in a timber storey's bay, on both faces of a wall `T` thick
+	-- the capital's palace window (the Training Hall's): gold bars, a marble surround, a gold trim, `sx` x `sy` its size,
+	-- on both faces of a wall `T` thick
+	local function palaceBoth(x: number, y: number, z: number, out: Vector3, sx: number, sy: number)
+		for _, cf in { b.face(x, y, z, out), b.face(x - out.X * T, y, z - out.Z * T, -out) } do
+			if piece("Window_Palace", cf, sx, sy, sx, L.board) then
+				piece("Window_Palace_Frame", cf, sx, sy, sx, L.stone)
+				piece("Window_Palace_Trim", cf, sx, sy, sx, L.gold)
+			end
+		end
+	end
 	local function squareBoth(x: number, y: number, z: number, out: Vector3, s: number)
 		piece("Window_Square", b.face(x, y, z, out), s, s, s, L.beam)
 		piece("Window_Square", b.face(x - out.X * T, y, z - out.Z * T, -out), s, s, s, L.beam)
@@ -846,8 +856,8 @@ local function raise(m: Instance, area: CFrame, level: number)
 			ring(cx, cy, z - 0.62, r * 1.3, 0.16, GOO, M.Neon)
 		end
 		if f >= 22 then -- f22: gold laurels round the fish
-			-- (wider than the riveted ring, or the ring hides them)
-			local s = r * 3.7 / 5.273
+			-- (a little wider than the riveted ring, or the ring hides them: they stay inside the tympanum)
+			local s = (r * 1.3 + 0.35) * 2 / 5.273
 			if not painted("Laurel_Gold", face * CFrame.new(0, -0.1 * r, 0.1), s, s, 0.7) then
 				for _, side in { -1, 1 } do
 					b.beam(
@@ -1189,6 +1199,48 @@ local function raise(m: Instance, area: CFrame, level: number)
 		end
 		lampX, frontZ = hw - 0.95, HZ - 0.5
 		fishY, fishZ, fishR = top + 3.1, HZ + 0.1, 1.9
+	elseif era == 5 and bodied then
+		-- THE CAPITAL'S BOATHOUSE (remodelled on its four-side sheet: docs/areas/village-v2/dock-remodel.md, "Era 5"):
+		-- one great arch behind a portico of two pairs of columns under a pediment, window bays between pilasters, a
+		-- pediment and an arched plank door at the back; the vault is its own piece. Under the body every solid part
+		-- below stays inside it, as the wall a player walks against; the arch stays open to the landing
+		walls(FLOOR, top, L.wall)
+		local ga, gs, gr, ent = 3, 3.15, 1.05, 4.55 -- the great arch (half, spring, rise), the entablature's foot
+		local cz, pf = HZ - 1.2, HZ - 1.95 -- the columns' line, the pediment's face
+		for _, s in { -1, 1 } do
+			slab("FrontWall", BX + s * ga, BX + s * hw, FLOOR, top, HZ, HZ + T, L.wall)
+			slab("PierFoot", BX + s * 3.05, BX + s * 6.3, FLOOR, 0.9, pf, HZ, L.stone)
+			for _, x in { 3.95, 5.3 } do
+				slab("Post", BX + s * x - 0.55, BX + s * x + 0.55, 0.9, ent, cz - 0.55, cz + 0.55, L.wall)
+			end
+			-- our windows (Window_Palace) on both faces, each filling its bay as drawn: the front's two beside the
+			-- portico, three in each side, two at the back beside the door
+			palaceBoth(BX + s * 6.65, 2.85, HZ, FRONT, 0.5, 1.05)
+			palaceBoth(BX + s * 5.2, 2.85, zb, V(0, 0, 1), 0.75, 1.05)
+			for _, dz in { 2, 5.2, 8.4 } do
+				palaceBoth(BX + s * hw, 2.85, HZ + dz, V(s, 0, 0), 0.65, 1.05)
+			end
+		end
+		archWall("FrontWall", BX, ga, gs, gr, top, HZ + T / 2, T, L.wall)
+		slab("Architrave", BX - 6.25, BX + 6.25, ent, top, pf, HZ, L.beam)
+		if f >= 16 then -- f16 at the capital: three gold lanterns under the portico, over the way in
+			for i, dx in { 0, -1.9, 1.9 } do
+				local y = ent - 0.5
+				b.rod("LanternChain", 0.05, V(BX + dx, ent, HZ - 0.6), V(BX + dx, y, HZ - 0.6), L.gold, M.Metal)
+				b.trim("LanternCap", 0.6, 0.16, 0.6, b.at(BX + dx, y - 0.08, HZ - 0.6), L.gold, M.Metal)
+				local at = b.at(BX + dx, y - 0.5, HZ - 0.6)
+				b.trim("Lantern", 0.45, 0.7, 0.45, at, C(250, 200, 105), M.Glass).Transparency = 0.35
+				local glow = b.trim("LanternCore", 0.2, 0.42, 0.2, at, AMBER, M.Neon)
+				b.trim("LanternFoot", 0.52, 0.12, 0.52, b.at(BX + dx, y - 0.9, HZ - 0.6), L.gold, M.Metal)
+				if i == 1 then
+					light(glow, AMBER, 16, 0.6)
+				end
+			end
+		end
+		-- (the f1 lanterns on the corner pilasters' faces; the fish clear inside the tympanum: ring 1.51 round, its
+		-- middle 7.6, the cornice at 5.9 and the rakes' underside 1.9 off it)
+		lampX, frontZ, lampY = 7.95, HZ - 0.3, 3
+		fishY, fishZ, fishR = 7.6, pf - 0.02, 0.95
 	else
 		local ent = 1.3 -- the entablature's height
 		local ph = top - ent -- the columns' top
@@ -1289,6 +1341,9 @@ local function raise(m: Instance, area: CFrame, level: number)
 	elseif era == 4 and bodied then
 		-- (era 4's back windows too: the net hangs on the plain side wall, over the barrels)
 		net(b.face(x1 - T - 0.15, FLOOR + 4.2, zc + 2, V(-1, 0, 0)), 4.6, 3)
+	elseif era == 5 and bodied then
+		-- (era 5's windows fill the side bays: the net hangs on the back wall between the door and the +x window)
+		net(b.face(BX + 2.65, FLOOR + 4.6, zb - T - 0.15, FRONT), 2.2, 3)
 	elseif era == 3 and bodied then
 		-- (era 3's back windows too: a narrower net between the side wall's two windows)
 		net(b.face(x1 - T - 0.15, FLOOR + 5.2, HZ + 4.8, V(-1, 0, 0)), 2.4, 3)

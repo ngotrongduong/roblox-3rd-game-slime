@@ -151,6 +151,12 @@
     `training5_vault()`), the round tower at the -x front corner with its belvedere and blue dome; a double door at
     the back. `TrainingBody5` (16,530 triangles) uploaded with `TrainingRoof5` and `TrainingVault5`, 30 window faces
     open, seen at levels 47 and 50 (`review/training-era5-*.jpg`), walked in through the arch.
+  - The Dock's era 5 done (`dock-remodel.md`, "Era 5"): `dock5()`, a white marble boathouse on a plinth, the great
+    arch to the water between paired columns under a pediment with the fish medallion inside it, the blue barrel
+    vault (the Training Hall's `training5_vault()` with options, gold ribs from 48), three arched windows a side, a
+    plank door under a plain pediment at the back. `DockBody5` (7,186 triangles) uploaded with `DockRoof5` and
+    `DockVault5`, 20 window faces open, seen at level 50 (`review/dock-era5-l50-*.jpg`), walked in from the landing.
+    The lighthouse keeps its grown heights (far taller than the sheet draws). **All six houses' era 5 are done.**
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 
