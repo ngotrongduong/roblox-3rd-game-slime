@@ -269,9 +269,16 @@ local SPLIT_Z, PIVOT_X, PIVOT_Z = 21, -2, 24.4
 -- (the whole back bank stands BACK studs behind where it is drawn: the pond grew to three times its water, behind
 -- the old one, and the house went back with the shore)
 local BACK = Config.Village.Pond.BoathouseBack
+-- How far forward (z) a house grown k times moves so its back (z 38) stays where it stands at
+-- Config.Village.Pond.BoathouseHold times: the area stands in the plot's corner, its back towards the fence's corner,
+-- so this keeps it off both fences.
+local function hold(k: number): number
+	return (38 - PIVOT_Z) * (math.min(k, Config.Village.Pond.BoathouseHold) - k)
+end
 function Boathouse.footprint(_level: number): (number, number, number, number)
 	local x0, x1, z0, z1 = Architecture.grownBox("Boathouse", SPLIT_Z, PIVOT_X, PIVOT_Z, -16, 18.5, 24.5, 38)
-	return x0, x1, z0 + BACK, z1 + BACK
+	local dz = BACK + hold(Architecture.houseScale("Boathouse"))
+	return x0, x1, z0 + dz, z1 + dz
 end
 
 local function raise(m: Instance, area: CFrame, level: number)
@@ -1835,7 +1842,9 @@ end
 function Boathouse.build(m: Instance, area: CFrame, level: number)
 	local had = m:GetChildren()
 	raise(m, area, level)
-	Architecture.grow(m, had, area, "Boathouse", (Boathouse.features(level)), SPLIT_Z, PIVOT_X, PIVOT_Z, BACK)
+	local era = Boathouse.features(level)
+	local back = BACK + hold(Architecture.houseScale("Boathouse", era))
+	Architecture.grow(m, had, area, "Boathouse", era, SPLIT_Z, PIVOT_X, PIVOT_Z, back)
 end
 
 return Boathouse

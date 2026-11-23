@@ -1608,6 +1608,10 @@ Config.Village = {
 		-- The Boathouse's bank (house, landing, lighthouse) stands this far behind where it is drawn: on the back shore
 		-- of the grown pond.
 		BoathouseBack = 34,
+		-- Its back stays where it stands at this house scale, inside the plot's fence: a bigger era grows towards the
+		-- pond and the plot's middle instead of through the fence (the owner, 2026-11-23). The plot itself cannot grow:
+		-- the Village Lane passes 1.5 studs from Reedbank's fence.
+		BoathouseHold = 2.45,
 	},
 	-- Smooth capacity progression: interpolate between these checkpoints. Every village level adds 1 or 2 slimes,
 	-- never a sudden 15-slime jump (the owner, 2026-11-04: "my village is level 6 and the slime limit did not grow";

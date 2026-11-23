@@ -150,9 +150,14 @@ footprint), `Config.Village.HouseScale` is now five Ks a house, so the cube root
 | Boathouse | 2.47 2.64 2.93 3.38 3.36 | 61 x 50 x 38 |
 
 `Architecture.houseScale(name, era)` reads it; without an era it gives the largest, which the fences, yards and
-footprints are laid round. The Boathouse's back and the lighthouse now stand through the plot's wall at eras 4 and 5:
-the owner said that is fine and the village's ground may grow ("đè qua tường đất cũng không sao"). Shots:
-`docs/areas/village-v2/review/sizes-*.jpg`.
+footprints are laid round. Grown so, the Boathouse's back, its lighthouse and goo tank stood up to 9 studs through
+the plot's fence at eras 4 and 5. The owner chose a bigger plot, but the plot cannot grow without the world's roads:
+the Village Lane passes 1.5 studs from Reedbank's fence (v4) and 5 from Westmeadow's (v2), measured on
+`WorldPlan.Roads`, so a bigger plot means building the valley's terrain and roads again. Instead the Boathouse's back
+stays where it stands at K 2.45 (`Config.Village.Pond.BoathouseHold`) and a bigger era grows forward, towards the pond
+and the plot's middle: its area stands in the plot's corner with its back to the fences' corner, so that keeps it off
+both fences. Measured in Play, the outermost piece stands 3 to 13 studs inside the fence at levels 30, 40 and 50.
+Shots: `docs/areas/village-v2/review/sizes-*.jpg`.
 
 In the code (2026-11-17):
 
