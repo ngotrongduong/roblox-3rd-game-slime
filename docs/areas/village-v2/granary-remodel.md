@@ -385,6 +385,9 @@ hoist at the back left (eras 2-4).
 | 4 | steel hoppers, ladder | steel pallet racks | digital floor scale | plastic crates | hoist sack, robot arm | steel loading canopy |
 | 5 | marble urns, gold bands | marble cabinets, goo jars | golden balance | crates, sacks | two hovering marble totes, robot arm | (the royal store hut) |
 
+The shelters are drawn 7 wide and worn at twice that (`SHELTER = 2`, about 14 wide and 11-14 high, an arch a player
+walks under): at 1x the owner asked "sao nó bé thế?" (2026-11-24). They stand at `HUT` (-38, -5), on the yard paving.
+
 An era's first level is the big change (bins, hoist, shelter); then one part every other level: goods at 3, the first
 rack at 5, the scale at 7, the second rack at 9. Until its level a piece is the era before's at its new place.
 Motion is drawn by the client (`StoreMove.client.luau`, models tagged `StoreMove`: `Move`, `Swing`, `Period`; a child

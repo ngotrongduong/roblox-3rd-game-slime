@@ -218,7 +218,8 @@ local SPOT: { { { any } } } = {
 -- the strip behind the hall, between the silos and the wing's turret or boiler, an era
 local BACK = { 40, 38, 46, 45, 50 }
 -- the store hut of the last era, at the service yard's front, its door to the yard (+x)
-local HUT = { X = -38, Z = -7 }
+local HUT = { X = -38, Z = -5 }
+local SHELTER = 2 -- the yard shelters' size (eras 1-4), times their drawn size
 -- the jib hoist's post from the cart its hook hangs over (the way, in the area's x and z; how far, at the drawn size
 -- of `YardHoist` in tools/blender/granary_pieces.py): out to the front-left corner, clear of the wing
 local HOIST_DIR, HOIST_REACH = Vector2.new(0.9, -0.44).Unit, 7.7
@@ -842,11 +843,15 @@ function PantryStages.build(area: Instance, frame: CFrame, level: number): Model
 	-- the yard's shelter of the era at the service yard's front, open to the yard (+x): a thatched hay shelter, a painted
 	-- cart shed, a brick weigh house, a steel loading canopy (the capital's is its store hut, above). Under the hay
 	-- shelter's front plate a sack swings on its hook.
+	-- They are drawn 7 wide; worn SHELTER times that, a house a player stands under (the owner, 2026-11-24, of the
+	-- weigh house at 1x: "sao nó bé thế?").
 	if nowEra <= 4 then
+		local s = SHELTER
 		local hut = frame * CFrame.new(HUT.X, floorAt(HUT.X, HUT.Z), HUT.Z) * CFrame.Angles(0, -math.pi / 2, 0)
-		local shelter = wear(`YardShelter{nowEra}`, hut, if nowEra == 3 then Vector3.new(7, 4.8, 4.4) else nil)
+		local shelter =
+			wear(`YardShelter{nowEra}`, hut, if nowEra == 3 then Vector3.new(7, 4.8, 4.4) * s else nil, nil, s)
 		if shelter and nowEra == 1 then
-			local hook = hut * CFrame.new(-1.5, 4.0, -1.95)
+			local hook = hut * CFrame.new(-1.5 * s, 4.0 * s, -1.95 * s)
 			local sack = wear("HoistSack", hook)
 			if sack then
 				moves(sack, hook, 3.6, nil, Vector3.new(7, 0, 4))
