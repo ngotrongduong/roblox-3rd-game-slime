@@ -1459,34 +1459,8 @@ local function raise(m: Instance, frame: CFrame, level: number)
 		dormer(-1, zT, half, 4.4, 2.6, 1.8, 1.5, 1.6)
 	end
 
-	-- THE STORE INSIDE -----------------------------------------------------------------------------------
-	local crateColour = if era <= 3 then PLANK elseif era == 4 then C(70, 130, 200) else WHITE
-	local crateBand = if era == 5 then L.gold else L.board
-	local function crate(x: number, y: number, z: number, s: number, yaw: number)
-		local cf = b.at(x, y + s / 2, z) * CFrame.Angles(0, math.rad(yaw), 0)
-		b.box("Crate", s, s, s, cf, crateColour)
-		for _, t in { -0.3, 0.3 } do
-			b.trim("CrateBand", s + 0.1, 0.18, s + 0.1, cf * CFrame.new(0, s * t, 0), crateBand)
-		end
-	end
-	-- a pile of sacks lying across x: `n` on the floor, one fewer in every row above
-	local function sacks(x: number, y: number, z: number, n: number)
-		local row, yy = n, y + 0.55
-		while row >= 1 do
-			for i = 1, row do
-				local zz = z + (i - (row + 1) / 2) * 1.15
-				b.rod("Sack", 0.55, Vector3.new(x - 0.85, yy, zz), Vector3.new(x + 0.85, yy, zz), SACK)
-			end
-			row -= 1
-			yy += 0.95
-		end
-	end
-	local function barrel(x: number, y: number, z: number)
-		b.cyl("Barrel", 0.85, 2.1, b.at(x, y + 1.05, z), PLANK)
-		for _, t in { 0.5, 1.6 } do
-			b.cyl("BarrelHoop", 0.9, 0.16, b.at(x, y + t, z), IRON, nil, false)
-		end
-	end
+	-- THE STORE INSIDE: its timbers, lamp and loft (what is stored in it, true size and grown a part a level, is
+	-- PantryStages': the owner, 2026-11-24) -------------------------------------------------------------------
 	do
 		local inX = hw - T -- the inside of the side walls
 		-- two trusses over the hall, a lamp hanging from the first
@@ -1564,73 +1538,20 @@ local function raise(m: Instance, frame: CFrame, level: number)
 					L.board
 				)
 			end
-			-- the loft's store
-			sacks(-inX * 0.35, loftY, d - T - 1.3, 3)
-			crate(inX * 0.3, loftY, d - T - 1.2, 1.5, 8)
-			crate(inX * 0.3 + 1.7, loftY, d - T - 1.1, 1.3, -6)
-			crate(inX * 0.3 + 0.2, loftY + 1.5, d - T - 1.2, 1.1, 20)
-			barrel(inX - 1.3, loftY, d - T - 1.2)
 		end
-		-- the ground floor's store, against the back wall (under the loft)
-		local gy, gz = BASE, d - T - 1.3
-		crate(inX - 1.3, gy, gz, 2, 0)
-		crate(inX - 3.5, gy, gz + 0.1, 1.8, 6)
-		crate(inX - 1.4, gy + 2, gz, 1.5, -10)
-		sacks(0.6, gy, gz - 0.4, if era == 1 then 3 else 4)
-		barrel(-inX + 3.6, gy, gz)
-		barrel(-inX + 5.5, gy, gz + 0.1)
-		barrel(-inX + 4.5, gy, gz - 1.7)
-		-- hay by the door on the right (goo vats in the glasshouse, golden urns in the capital)
-		local hx, hz = -inX + 1.5, 1.5
-		if era <= 3 then
-			b.box("Hay", 2.4, 1.3, 1.4, b.at(hx, BASE + 0.65, hz), HAY)
-			b.box("Hay", 2.4, 1.3, 1.4, b.at(hx + 0.3, BASE + 1.95, hz), HAY)
-			b.box("Hay", 1.4, 1.3, 2.4, b.at(hx + 2.3, BASE + 0.65, hz + 0.4), HAY)
-		else
+		-- two goo vats by the door on the right in the glasshouse (the owner's Meshy goo tank, when it is there)
+		if era == 4 then
+			local hx, hz = -inX + 1.5, 1.5
 			for i = 0, 1 do
 				local x = hx + 0.2 + i * 2.6
-				-- (the owner's Meshy goo tank in the glasshouse, when it is there)
-				if era == 4 and painted("GooTank_Glass", b.at(x, BASE, hz + 0.3), 0.83) then
+				if painted("GooTank_Glass", b.at(x, BASE, hz + 0.3), 0.83) then
 					continue
 				end
 				b.cyl("VatFoot", 1.2, 0.5, b.at(x, BASE + 0.25, hz + 0.3), L.board)
-				if era == 4 then
-					local vat = b.cyl("VatGlass", 1.05, 3, b.at(x, BASE + 2, hz + 0.3), L.siloDrum, M.Glass)
-					vat.Transparency = 0.6
-					b.cyl("VatGoo", 0.85, 2.2, b.at(x, BASE + 1.6, hz + 0.3), L.goo or L.glass, M.Neon, false)
-				else
-					b.cyl("Urn", 0.95, 2.2, b.at(x, BASE + 1.6, hz + 0.3), L.gold)
-					b.ball("UrnLid", 0.8, b.at(x, BASE + 2.8, hz + 0.3), L.gold)
-				end
+				local vat = b.cyl("VatGlass", 1.05, 3, b.at(x, BASE + 2, hz + 0.3), L.siloDrum, M.Glass)
+				vat.Transparency = 0.6
+				b.cyl("VatGoo", 0.85, 2.2, b.at(x, BASE + 1.6, hz + 0.3), L.goo or L.glass, M.Neon, false)
 				b.cyl("VatLid", 1.15, 0.3, b.at(x, BASE + 3.6, hz + 0.3), L.board, nil, false)
-			end
-		end
-		-- shelves along the right wall
-		local sz0, sz1 = d * 0.3, d - 7.4
-		if sz1 - sz0 > 2 then
-			local sx = -inX + 0.6
-			for _, z in { sz0, sz1 } do
-				b.trim("ShelfPost", 1.1, 5, 0.25, b.at(sx, BASE + 2.5, z), L.board)
-			end
-			for i, y in { 0.9, 2.6, 4.3 } do
-				b.trim("Shelf", 1.1, 0.16, sz1 - sz0, b.at(sx, BASE + y, (sz0 + sz1) / 2), PLANK)
-				local n = math.max(2, math.floor((sz1 - sz0) / 1.5))
-				for k = 1, n do
-					local z = sz0 + (k - 0.5) * (sz1 - sz0) / n
-					if (k + i) % 3 == 0 then
-						b.cyl("Jar", 0.36, 0.9, b.at(sx, BASE + y + 0.53, z), L.accent, nil, false)
-					elseif (k + i) % 3 == 1 then
-						b.trim("Box", 0.9, 0.8, 1, b.at(sx, BASE + y + 0.48, z), crateColour)
-					else
-						b.rod(
-							"Sack",
-							0.4,
-							Vector3.new(sx, BASE + y + 0.48, z - 0.5),
-							Vector3.new(sx, BASE + y + 0.48, z + 0.5),
-							SACK
-						)
-					end
-				end
 			end
 		end
 	end
@@ -1750,11 +1671,7 @@ local function raise(m: Instance, frame: CFrame, level: number)
 			end
 		end
 		shell(false)
-		-- its store: sacks and crates along the outer wall
-		sacks(x1 - T - 1.1, BASE, zc + 1.4, 3)
-		crate(x1 - T - 1.2, BASE, WING_Z0 + T + 1.3, 1.8, 4)
-		crate(x1 - T - 1.1, BASE + 1.8, WING_Z0 + T + 1.3, 1.3, -12)
-		barrel(x0 + 1.4, BASE, wz1 - T - 1.2)
+		-- (its store, the grain bins along the outer wall, is PantryStages')
 	end
 
 	-- THE LEAN-TO SHED along the right wall --------------------------------------------------------------

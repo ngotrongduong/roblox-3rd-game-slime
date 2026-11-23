@@ -368,3 +368,26 @@ capitals with a keystone each, the pilasters run up to the entablature. Nothing 
 Era 4 ranks (section): eave and head beams MAIN 0.65, conservatory eave beam and end ribs thickest (0.8 face, end ribs 0.5 wide), RAIL 0.52, posts 0.4 set back, middle ribs 0.35, purlins 0.22 x 0.26 stopping between the ribs, braces 0.21. Rivets on the running member's middle line: one per conservatory rib on the eave beam, four per rib, the fan hub on the spokes; audit ok on every face (31 heads on the hall front, 27 on each gable band).
 
 Copper pipes (`GranaryPipes4`), port to port: silo 1 (R 0.36) leaves a ring-body port facing the hall at z 15.7, rises to the main at y 19.0, runs straight with square gold-ball elbows to x -7.5, then drops to a boot collar on the flat roof. Silos 2 and 3 (branch 0.28) each leave a ring-body port, rise and tee into the main with a gold band. Every port is a gold flange sunk into the silo body, never the pointed tip; clamps on the runs. Rebuilt and need upload: `GranaryBody4_*`, `GranaryPipes4_Copper`, `_Gold` (`mesh = 0` until then).
+
+## The inside and the yard (the owner, 2026-11-24: an era each, with things that move)
+
+`src/server/PantryStages.luau` (tables `INSIDE`, `PAINT`, `JIB`), the furniture from `tools/blender/granary_interior.py`
+(GranaryBin1-5, GranaryRack1-5, GranaryScale1-5, HoistJib, HoistSack, StoreTote, YardShelter1-4, uploaded, rows in
+`Config.LibraryKit`). `Granary.luau` keeps only the trusses, lamp, loft and ladder (and era 4's goo vats by the door).
+Zones: grain bins in the wing, two racks along the right wall, the scale near the door, goods on the back wall, the
+hoist at the back left (eras 2-4).
+
+| Era | Bins (wing) | Racks | Scale | Goods | Moves | Yard shelter |
+|-----|-------------|-------|-------|-------|-------|--------------|
+| 1 | plank bins | plank shelves | tripod beam balance | sack pallet, oak barrel | a sack swinging under the shelter | thatched hay shelter |
+| 2 | painted bins, open lid | painted cupboards | platform scale, dial | sacks, crates | hoist sack up and down | painted cart shed |
+| 3 | timber bins on stone, chute | pigeonhole racks | cast-iron steelyard | barrel rack, sacks | hoist sack | brick weigh house |
+| 4 | steel hoppers, ladder | steel pallet racks | digital floor scale | plastic crates | hoist sack, robot arm | steel loading canopy |
+| 5 | marble urns, gold bands | marble cabinets, goo jars | golden balance | crates, sacks | two hovering marble totes, robot arm | (the royal store hut) |
+
+An era's first level is the big change (bins, hoist, shelter); then one part every other level: goods at 3, the first
+rack at 5, the scale at 7, the second rack at 9. Until its level a piece is the era before's at its new place.
+Motion is drawn by the client (`StoreMove.client.luau`, models tagged `StoreMove`: `Move`, `Swing`, `Period`; a child
+`Rope` keeps its top at the pulley), only within 150 studs, 30 updates a second; the totes use `HoverBob`.
+Measured: `prop_overlaps.luau` OVERLAPS 0 at levels 1 5 9 10 11 15 19 20 21 25 29 30 31 35 39 40 41 45 49 50;
+cutaway shots at 9, 19, 29, 39, 49. The conveyor's kit mesh has its own box baked on the belt, so nothing rides it.

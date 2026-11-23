@@ -224,6 +224,170 @@ local HUT = { X = -38, Z = -7 }
 local HOIST_DIR, HOIST_REACH = Vector2.new(0.9, -0.44).Unit, 7.7
 -- the last era's hall's -x wall, where the goo tank's pipe goes in
 local TANK_WALL_X = -30.2
+
+-- THE INSIDE (the owner, 2026-11-24: "nhà kho thì ngoài thiết kế nội thất ra thì còn phải thiết kế các vật dụng và công
+-- trình bên ngoài nữa ... phù hợp với từng thời kỳ"): what the hall holds in each era, true size, from Blender
+-- (tools/blender/granary_interior.py). In the area's frame, measured in the hall as `Granary` builds it (2026-11-24):
+-- `floor` the hall floor's top; two grain bins along the left (+x: the wing from the painted era), two store racks
+-- against the right wall (-x), the weighing scale, the goods under the loft at the back (kit model, x, z, real height,
+-- the widest it may be), and from the painted era to steel the loft hoist: its jib's foot on the loft's edge (x, y, z),
+-- a sack going up and down on its rope (client StoreMove). Spots are { x, z, turn } (90 faces -x, -90 faces +x). The
+-- middle (x -3.5..3.5) stays a clear walk from the door to the back.
+type Inside = {
+	floor: number,
+	bins: { { number } },
+	racks: { { number } },
+	scale: { number },
+	goods: { { any } },
+	hoist: { number }?,
+}
+local INSIDE: { Inside } = {
+	{
+		floor = 2.2,
+		bins = { { 11.8, 10.5, 90 }, { 11.8, 15.5, 90 } },
+		racks = { { -12.65, 10.5, -90 }, { -12.65, 16.5, -90 } },
+		scale = { -7.5, 5.6, 0 },
+		goods = { { "SackPallet", -5, 21.6, 3, 3 }, { "Barrel_Oak", 5, 21.6, 2.6, 2 } },
+	},
+	{
+		floor = 1.79,
+		-- (the wing and the right wall stand on a sloped stone kerb: everything stands before its foot)
+		bins = { { 19.8, 12.8, 90 }, { 19.8, 17.2, 90 } },
+		racks = { { -10.45, 10.5, -90 }, { -10.45, 15.5, -90 } },
+		scale = { -7, 7, 0 },
+		goods = { { "SackPallet", -3.2, 25, 3, 3 }, { "CrateStack_Wood", 3.2, 25, 2.9, 2.6 } },
+		hoist = { 9, 8.84, 23.4 },
+	},
+	{
+		floor = 1.96,
+		bins = { { 23.9, 10, 90 }, { 23.9, 15, 90 } },
+		racks = { { -14.95, 10.5, -90 }, { -14.95, 16.5, -90 } },
+		scale = { -9, 6, 0 },
+		goods = { { "BarrelRack", -5, 30.5, 3.4, 4.5 }, { "SackPallet", 5, 30.5, 3, 3 } },
+		hoist = { 10, 9.66, 28.5 },
+	},
+	{
+		floor = 1.87,
+		bins = { { 22.7, 12, 90 }, { 22.7, 17.5, 90 } },
+		racks = { { -15.65, 8.5, -90 }, { -15.65, 15, -90 } },
+		scale = { 8, 6, 0 },
+		goods = { { "PlasticCrates", -5, 28, 3.2, 3 }, { "CrateStack_Wood", 5, 28, 2.9, 2.6 } },
+		hoist = { 10, 9.25, 25.8 },
+	},
+	{
+		floor = 2.04,
+		bins = { { 30.3, 13.5, 90 }, { 30.3, 19.5, 90 } },
+		racks = { { -17.15, 13, -90 }, { -17.15, 19, -90 } },
+		scale = { 8, 16, 0 },
+		goods = { { "PlasticCrates", -5, 30.5, 3.2, 3 }, { "SackPallet", 5, 30.5, 3, 3 } },
+	},
+}
+-- the capital's two totes floating before the loft in the hoist's place (x, height over the floor, z)
+local HOVER_TOTES = { { -3, 4, 24.5 }, { 3.5, 5.2, 23.8 } }
+-- an era's first level is the big change (the bins, the hoist, the yard's shelter); then one part every other level:
+-- the goods at 3, the first rack at 5, the scale at 7, the second rack at 9. Until its level a piece is the era
+-- before's, at its new place.
+local GOODS_AT, RACK_AT, SCALE_AT = 3, { 5, 9 }, 7
+-- the invisible blocks the players bump into (meshes do not collide)
+local STOP = { Bin = Vector3.new(3.4, 3.4, 2.8), Rack = Vector3.new(4.4, 4.6, 1.3), Scale = Vector3.new(2.4, 3, 1.8) }
+
+-- each Blender piece's paint: its mesh part -> { colour, material }
+type Paint = { [string]: { any } }
+local RGB = Color3.fromRGB
+local Mt = Enum.Material
+local function C(r: number, g: number, b: number, mat: Enum.Material): { any }
+	return { RGB(r, g, b), mat }
+end
+local GRAIN, SACK = C(230, 190, 96, Mt.Sand), C(222, 200, 150, Mt.SmoothPlastic)
+local IRON, ROPE = C(60, 60, 66, Mt.Metal), C(226, 196, 140, Mt.SmoothPlastic)
+local GOLD, MARBLE = C(232, 168, 44, Mt.Metal), C(246, 243, 236, Mt.Marble)
+local GOO = C(120, 255, 150, Mt.Neon)
+local OAK, DARK_OAK = C(150, 104, 62, Mt.Wood), C(110, 74, 44, Mt.Wood)
+local PLANKS = C(196, 160, 112, Mt.WoodPlanks)
+local PAINTED, WHITE = C(70, 100, 140, Mt.WoodPlanks), C(245, 242, 235, Mt.SmoothPlastic)
+local TOWN_OAK, STONE = C(128, 86, 52, Mt.Wood), C(160, 156, 148, Mt.Slate)
+local BRASS, STEEL = C(200, 160, 70, Mt.Metal), C(190, 196, 204, Mt.Metal)
+local DARK_STEEL, COPPER = C(60, 64, 72, Mt.Metal), C(214, 124, 70, Mt.Metal)
+local YELLOW, BLUE = C(240, 200, 60, Mt.SmoothPlastic), C(70, 130, 200, Mt.SmoothPlastic)
+local PAINT: { [string]: Paint } = {
+	GranaryBin1 = { Wood = OAK, Grain = GRAIN, Trim = DARK_OAK, Sack = SACK },
+	GranaryBin2 = { Wood = PAINTED, Grain = GRAIN, Iron = IRON, Trim = WHITE },
+	GranaryBin3 = { Wood = TOWN_OAK, Grain = GRAIN, Iron = IRON, Stone = STONE, Sack = SACK },
+	GranaryBin4 = { Wood = STEEL, Iron = DARK_STEEL, Trim = COPPER, Sack = SACK },
+	GranaryBin5 = { Grain = GRAIN, Stone = MARBLE, Trim = GOLD },
+	GranaryRack1 = {
+		Wood = OAK,
+		Top = PLANKS,
+		Goods = ROPE,
+		Jars = { RGB(190, 110, 70), Mt.SmoothPlastic },
+		Sack = SACK,
+	},
+	GranaryRack2 = {
+		Wood = PAINTED,
+		Top = PLANKS,
+		Trim = WHITE,
+		Goods = { RGB(196, 140, 80), Mt.WoodPlanks },
+		Jars = { RGB(150, 180, 200), Mt.SmoothPlastic },
+		Sack = SACK,
+	},
+	GranaryRack3 = {
+		Wood = TOWN_OAK,
+		Top = OAK,
+		Trim = IRON,
+		Goods = { RGB(214, 170, 100), Mt.WoodPlanks },
+		Jars = { RGB(130, 120, 110), Mt.SmoothPlastic },
+		Sack = SACK,
+	},
+	GranaryRack4 = {
+		Wood = { RGB(70, 110, 180), Mt.Metal },
+		Top = STEEL,
+		Trim = { RGB(230, 120, 40), Mt.Metal },
+		Goods = { RGB(196, 150, 100), Mt.SmoothPlastic },
+		Sack = SACK,
+	},
+	GranaryRack5 = { Wood = MARBLE, Top = MARBLE, Trim = GOLD, Glow = GOO },
+	GranaryScale1 = { Wood = OAK, Iron = IRON, Sack = SACK, Stone = STONE },
+	GranaryScale2 = { Wood = PAINTED, Iron = IRON, Trim = WHITE, Sack = SACK },
+	GranaryScale3 = { Wood = TOWN_OAK, Iron = IRON, Trim = BRASS, Sack = SACK },
+	GranaryScale4 = {
+		Wood = STEEL,
+		Iron = DARK_STEEL,
+		Trim = YELLOW,
+		Sack = BLUE,
+		Glow = { RGB(120, 220, 255), Mt.Neon },
+		Grain = { RGB(240, 150, 60), Mt.SmoothPlastic },
+	},
+	GranaryScale5 = { Trim = GOLD, Stone = MARBLE, Glow = GOO },
+	HoistSack = { Iron = IRON, Sack = SACK, Rope = ROPE },
+	YardShelter1 = {
+		Wood = OAK,
+		Roof = { RGB(196, 156, 86), Mt.Sand },
+		Trim = ROPE,
+		Hay = { RGB(230, 196, 104), Mt.Sand },
+	},
+	YardShelter2 = { Wood = PLANKS, Roof = { RGB(80, 110, 150), Mt.Slate }, Trim = PAINTED, Sack = SACK, Iron = IRON },
+	YardShelter3 = {
+		Wood = TOWN_OAK,
+		Roof = { RGB(70, 74, 82), Mt.Slate },
+		Sack = SACK,
+		Stone = { RGB(214, 206, 190), Mt.Slate },
+		Brick = { RGB(176, 88, 66), Mt.Brick },
+	},
+	YardShelter4 = {
+		Iron = DARK_STEEL,
+		Roof = { RGB(150, 156, 164), Mt.Metal },
+		Trim = YELLOW,
+		Sack = BLUE,
+		Stone = { RGB(150, 158, 170), Mt.Metal },
+	},
+}
+-- the loft hoist's jib in each era's timber (steel in the glasshouse), the tote on the conveyor and the floating one
+local JIB: { [number]: Paint } = {
+	[2] = { Wood = DARK_OAK, Iron = IRON },
+	[3] = { Wood = TOWN_OAK, Iron = IRON },
+	[4] = { Wood = STEEL, Iron = DARK_STEEL },
+}
+local TOTE: Paint = { Box = MARBLE, Trim = GOLD, Goods = GOO }
 -- Store life round the house and the yard, never taken away (kit model, x, z, real height, the
 -- widest it may be, turn, from which era, lift): barrels and crates waiting beside the dock, a hay
 -- store behind the house, shrubs on the yard's front corners, planters flanking the dock's steps.
@@ -593,6 +757,103 @@ function PantryStages.build(area: Instance, frame: CFrame, level: number): Model
 				false
 		end
 	end
+	-- a Blender piece worn at `cf` in its paint (or `paint`), with its invisible block from a step up when it has one
+	local function wear(key: string, cf: CFrame, stop: Vector3?, paint: Paint?, scale: number?): Model?
+		local list = {}
+		for name, c in paint or PAINT[key] do
+			table.insert(list, { name, c[1], c[2] })
+		end
+		local piece = YardKit.prop(m, key, list, cf, scale or 1)
+		if piece and stop then
+			local block = Instance.new("Part")
+			block.Name = "FurnitureStop"
+			block.Size = stop - Vector3.new(0, 0.5, 0)
+			block.CFrame = cf * CFrame.new(0, 0.5 + block.Size.Y / 2, 0)
+			block.Anchored, block.CanCollide, block.Transparency, block.CastShadow = true, true, 1, false
+			block.Parent = piece
+		end
+		return piece
+	end
+	-- a moving thing, drawn by each player's client (StoreMove): about its pivot, `move` in the area's axes
+	local function moves(model: Model, pivot: CFrame, period: number, move: Vector3?, swing: Vector3?)
+		model.WorldPivot = pivot
+		model:SetAttribute("Period", period)
+		if move then
+			model:SetAttribute("Move", frame:VectorToWorldSpace(move))
+		end
+		if swing then
+			model:SetAttribute("Swing", swing)
+		end
+		CollectionService:AddTag(model, "StoreMove")
+	end
+
+	-- the hall's inside: this era's bins and hoist at once, then a part every other level (`which`)
+	local here = INSIDE[nowEra]
+	local step = level - (nowEra - 1) * 10
+	local function which(from: number): number
+		return if step >= from then nowEra else nowEra - 1
+	end
+	local function standAt(p: { number }): CFrame
+		return at(p[1], here.floor, p[2]) * CFrame.Angles(0, math.rad(p[3]), 0)
+	end
+	for _, p in here.bins do
+		wear(`GranaryBin{nowEra}`, standAt(p), STOP.Bin)
+	end
+	for i, p in here.racks do
+		local e = which(RACK_AT[i])
+		if e > 0 then
+			wear(`GranaryRack{e}`, standAt(p), STOP.Rack)
+		end
+	end
+	local se = which(SCALE_AT)
+	if se > 0 then
+		wear(`GranaryScale{se}`, standAt(here.scale), STOP.Scale)
+	end
+	local ge = which(GOODS_AT)
+	if ge > 0 then
+		for i, g in INSIDE[ge].goods do
+			local s = here.goods[i]
+			place(m, frame, g[1], s[2], s[3], g[4], g[5], here.floor)
+		end
+	end
+	if here.hoist then
+		-- the jib on the loft's edge, its arm out over the hall; the sack on its rope from the pulley's front, let down
+		-- to the floor and hoisted up past the loft's edge
+		local h = here.hoist :: { number }
+		wear("HoistJib", at(h[1], h[2], h[3]), nil, JIB[nowEra])
+		local x, z, top, low = h[1], h[3] - 2.06, h[2] + 3.25, here.floor + 2.25
+		local sack = wear("HoistSack", at(x, low, z))
+		if sack then
+			local rope =
+				part(sack, "Rope", Vector3.new(0.12, top - low, 0.12), at(x, (top + low) / 2, z), ROPE[1], ROPE[2])
+			rope.CanCollide = false
+			moves(sack, at(x, low, z), 11, Vector3.new(0, h[2] + 1 - low, 0))
+		end
+	elseif nowEra == 5 then
+		-- the capital's totes need no rope: they float before the loft, bobbing (HoverBob)
+		for _, t in HOVER_TOTES do
+			local tote =
+				wear("StoreTote", at(t[1], here.floor + t[2], t[3]) * CFrame.Angles(0, 0.3 * t[1], 0), nil, TOTE)
+			if tote then
+				CollectionService:AddTag(tote, "Hover")
+			end
+		end
+	end
+	-- the yard's shelter of the era at the service yard's front, open to the yard (+x): a thatched hay shelter, a painted
+	-- cart shed, a brick weigh house, a steel loading canopy (the capital's is its store hut, above). Under the hay
+	-- shelter's front plate a sack swings on its hook.
+	if nowEra <= 4 then
+		local hut = frame * CFrame.new(HUT.X, floorAt(HUT.X, HUT.Z), HUT.Z) * CFrame.Angles(0, -math.pi / 2, 0)
+		local shelter = wear(`YardShelter{nowEra}`, hut, if nowEra == 3 then Vector3.new(7, 4.8, 4.4) else nil)
+		if shelter and nowEra == 1 then
+			local hook = hut * CFrame.new(-1.5, 4.0, -1.95)
+			local sack = wear("HoistSack", hook)
+			if sack then
+				moves(sack, hook, 3.6, nil, Vector3.new(7, 0, 4))
+			end
+		end
+	end
+
 	-- the jib hoist of the painted-timber and the stone eras (the reference sheets draw it at every era): a timber post
 	-- on a stone foot, an arm slewed over the hand cart in the loading corner, a sack hanging from the hook, from
 	-- Blender (`YardHoist`, drawn 10 high reaching HOIST_REACH, scaled to the era's height). Its post stands that far
@@ -767,6 +1028,10 @@ function PantryStages.build(area: Instance, frame: CFrame, level: number): Model
 					Color3.fromRGB(60, 60, 66),
 					Enum.Material.Metal
 				)
+			elseif model and name == "RobotArm" then
+				-- it slews to and fro on its base (StoreMove)
+				local p, size = extents(model)
+				moves(model, at(p.X, p.Y - size.Y / 2, p.Z), 7, nil, Vector3.new(0, 35, 0))
 			elseif model and name == "GrainSilo" then
 				-- a discharge chute on the side toward the house, a pallet of filled sacks under it
 				local p, size = extents(model)

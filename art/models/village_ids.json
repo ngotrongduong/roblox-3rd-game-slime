@@ -1903,5 +1903,231 @@
 			"KitchenTable5_Top": 99472813110807,
 			"KitchenTable5_Trim": 70395040910259
 		}
+	},
+	"GranaryBin1": {
+		"model": 83981782667075,
+		"texture": 0,
+		"pieces": {
+			"GranaryBin1_Grain": 123859492338966,
+			"GranaryBin1_Sack": 79361590629818,
+			"GranaryBin1_Trim": 103610341909043,
+			"GranaryBin1_Wood": 129353017969926
+		}
+	},
+	"GranaryBin2": {
+		"model": 118196913984296,
+		"texture": 0,
+		"pieces": {
+			"GranaryBin2_Grain": 89848226411268,
+			"GranaryBin2_Iron": 109018806813649,
+			"GranaryBin2_Trim": 132120519654338,
+			"GranaryBin2_Wood": 84937113307313
+		}
+	},
+	"GranaryBin3": {
+		"model": 95170538935775,
+		"texture": 0,
+		"pieces": {
+			"GranaryBin3_Grain": 84316943051337,
+			"GranaryBin3_Iron": 75587278495241,
+			"GranaryBin3_Sack": 77586141717821,
+			"GranaryBin3_Stone": 106254313610061,
+			"GranaryBin3_Wood": 83106312344255
+		}
+	},
+	"GranaryBin4": {
+		"model": 89422615939322,
+		"texture": 0,
+		"pieces": {
+			"GranaryBin4_Iron": 116957314241290,
+			"GranaryBin4_Sack": 71682587925377,
+			"GranaryBin4_Trim": 114537914263519,
+			"GranaryBin4_Wood": 95720671084206
+		}
+	},
+	"GranaryBin5": {
+		"model": 103596714323580,
+		"texture": 0,
+		"pieces": {
+			"GranaryBin5_Grain": 115720169602950,
+			"GranaryBin5_Stone": 80827800416145,
+			"GranaryBin5_Trim": 139482705725538
+		}
+	},
+	"GranaryRack1": {
+		"model": 74114496290105,
+		"texture": 0,
+		"pieces": {
+			"GranaryRack1_Goods": 134312603708277,
+			"GranaryRack1_Jars": 124864427427002,
+			"GranaryRack1_Sack": 91544570661762,
+			"GranaryRack1_Top": 130471030638789,
+			"GranaryRack1_Wood": 98886045552729
+		}
+	},
+	"GranaryRack2": {
+		"model": 73015557284982,
+		"texture": 0,
+		"pieces": {
+			"GranaryRack2_Goods": 108749132841420,
+			"GranaryRack2_Jars": 122983319868412,
+			"GranaryRack2_Sack": 95524988819800,
+			"GranaryRack2_Top": 81079389614154,
+			"GranaryRack2_Trim": 140246244945537,
+			"GranaryRack2_Wood": 98841421793491
+		}
+	},
+	"GranaryRack3": {
+		"model": 72130223068388,
+		"texture": 0,
+		"pieces": {
+			"GranaryRack3_Goods": 73213681213328,
+			"GranaryRack3_Jars": 79930916983128,
+			"GranaryRack3_Sack": 97756328176300,
+			"GranaryRack3_Top": 92816909251352,
+			"GranaryRack3_Trim": 125557836058535,
+			"GranaryRack3_Wood": 99928198140306
+		}
+	},
+	"GranaryRack4": {
+		"model": 83035907714535,
+		"texture": 0,
+		"pieces": {
+			"GranaryRack4_Goods": 126744693646834,
+			"GranaryRack4_Sack": 75000859540778,
+			"GranaryRack4_Top": 99913519291791,
+			"GranaryRack4_Trim": 72272950272798,
+			"GranaryRack4_Wood": 103161954704324
+		}
+	},
+	"GranaryRack5": {
+		"model": 126915645659270,
+		"texture": 0,
+		"pieces": {
+			"GranaryRack5_Glow": 107470603503531,
+			"GranaryRack5_Top": 85696747379810,
+			"GranaryRack5_Trim": 76414306636377,
+			"GranaryRack5_Wood": 116134136019574
+		}
+	},
+	"GranaryScale1": {
+		"model": 105819885709359,
+		"texture": 0,
+		"pieces": {
+			"GranaryScale1_Iron": 86981997638314,
+			"GranaryScale1_Sack": 123576041028105,
+			"GranaryScale1_Stone": 122007481911892,
+			"GranaryScale1_Wood": 130608985117022
+		}
+	},
+	"GranaryScale2": {
+		"model": 78086915131477,
+		"texture": 0,
+		"pieces": {
+			"GranaryScale2_Iron": 105454291695799,
+			"GranaryScale2_Sack": 120390203826922,
+			"GranaryScale2_Trim": 107297423866455,
+			"GranaryScale2_Wood": 102974320272109
+		}
+	},
+	"GranaryScale3": {
+		"model": 94171272907075,
+		"texture": 0,
+		"pieces": {
+			"GranaryScale3_Iron": 140430029439116,
+			"GranaryScale3_Sack": 76154907025305,
+			"GranaryScale3_Trim": 84971948702595,
+			"GranaryScale3_Wood": 135559197963792
+		}
+	},
+	"GranaryScale4": {
+		"model": 109574714753957,
+		"texture": 0,
+		"pieces": {
+			"GranaryScale4_Glow": 111021456402428,
+			"GranaryScale4_Grain": 81944988581234,
+			"GranaryScale4_Iron": 72055648045669,
+			"GranaryScale4_Sack": 137386611403965,
+			"GranaryScale4_Trim": 111627005941562,
+			"GranaryScale4_Wood": 115107896552450
+		}
+	},
+	"GranaryScale5": {
+		"model": 116827641592974,
+		"texture": 0,
+		"pieces": {
+			"GranaryScale5_Glow": 96689549553161,
+			"GranaryScale5_Stone": 115752489260644,
+			"GranaryScale5_Trim": 101556148452282
+		}
+	},
+	"HoistJib": {
+		"model": 127687026920767,
+		"texture": 0,
+		"pieces": {
+			"HoistJib_Iron": 109812189132310,
+			"HoistJib_Wood": 104064671012381
+		}
+	},
+	"HoistSack": {
+		"model": 96250264148162,
+		"texture": 0,
+		"pieces": {
+			"HoistSack_Iron": 105409754141280,
+			"HoistSack_Rope": 76535862109628,
+			"HoistSack_Sack": 133201755942403
+		}
+	},
+	"StoreTote": {
+		"model": 82171265534576,
+		"texture": 0,
+		"pieces": {
+			"StoreTote_Box": 139593783816087,
+			"StoreTote_Goods": 88884510378358,
+			"StoreTote_Trim": 90161253205895
+		}
+	},
+	"YardShelter1": {
+		"model": 138229772060977,
+		"texture": 0,
+		"pieces": {
+			"YardShelter1_Hay": 132621504619700,
+			"YardShelter1_Roof": 132211993505664,
+			"YardShelter1_Trim": 116369355503273,
+			"YardShelter1_Wood": 72424916451563
+		}
+	},
+	"YardShelter2": {
+		"model": 129339301804201,
+		"texture": 0,
+		"pieces": {
+			"YardShelter2_Iron": 101495910854610,
+			"YardShelter2_Roof": 91710094130884,
+			"YardShelter2_Sack": 112104903792786,
+			"YardShelter2_Trim": 104794630886938,
+			"YardShelter2_Wood": 116758855245528
+		}
+	},
+	"YardShelter3": {
+		"model": 125776779816794,
+		"texture": 0,
+		"pieces": {
+			"YardShelter3_Brick": 136368340469163,
+			"YardShelter3_Roof": 124006734219184,
+			"YardShelter3_Sack": 79913184987991,
+			"YardShelter3_Stone": 87854824801611,
+			"YardShelter3_Wood": 74677778230327
+		}
+	},
+	"YardShelter4": {
+		"model": 138540045849501,
+		"texture": 0,
+		"pieces": {
+			"YardShelter4_Iron": 134382711659117,
+			"YardShelter4_Roof": 118484112385891,
+			"YardShelter4_Sack": 96718618532474,
+			"YardShelter4_Stone": 101323291277188,
+			"YardShelter4_Trim": 130803999869830
+		}
 	}
 }

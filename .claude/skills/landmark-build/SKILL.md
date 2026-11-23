@@ -741,6 +741,18 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
       up (it hit the kerb). Area pieces moved by a stage keep their built place as an attribute (`BuiltAt`) and are
       stood again from it each level, their foot set on the floor (the map's firewood stood on the lawn, sunk 0.8).
     - **Work mats stay invisible markers** (the owner had them taken out, 2026-10-27).
+    - **The yard and motion too** (the Granary, 2026-11-24, `granary-remodel.md` "The inside and the yard"): a store
+      gets a yard shelter an era, and a few things that move (a hoist sack, a swinging sack, a slewing arm) through
+      `StoreMove.client.luau` (tag + `Move`/`Swing`/`Period` attributes; client only, near the camera, 30 Hz). With
+      streaming a tagged model's children can arrive after its tag: take them on `ChildAdded`, and find a child's
+      resting place from the model's current pivot. Before putting a load on a kit machine, look at it close: the
+      conveyor's mesh has its own box baked on the belt.
+    - **Know the stage's frame**: `PantryStages` builds 2 in z behind the floor frame that `prop_overlaps.luau` reports
+      in; read a position from the stage's own `at()` before writing a table of spots. Find how far a kerb reaches by
+      stepping the piece inward 0.25 at a time with `GetPartsInPart` (era 2 bins needed 1.25).
+    - **A cutaway shot in Play**: set the client's `LocalTransparencyModifier` on parts above 5.5 in the hall, then
+      `screen_capture` with `camera_position` and `look_at_position` in world numbers (a Scriptable camera set from the
+      client is not what the capture uses).
 
 Left open for this step (STATUS, "Not verified"): side and back walls not walked against; face pieces in front
 of the grow split at the Granary, Kitchen and Garden. (The Garden's flower box over its gable window: fixed at era 2,

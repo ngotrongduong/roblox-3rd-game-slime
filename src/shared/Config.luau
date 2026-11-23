@@ -1252,6 +1252,289 @@ Config.LibraryKit = {
 		KitchenShelf5_Trim = {
 			{ mesh = 74583660752869, tex = "", size = { 4.3, 5.68, 1.339 }, at = { 0, 2.84, -0.07 } },
 		},
+		-- the Granary's inside and yard, an era each (tools/blender/granary_interior.py, 2026-11-24)
+		GranaryBin1_Grain = {
+			{ mesh = 123859492338966, tex = "", size = { 3.35, 0.8, 2.663 }, at = { 0, 3.15, 0 } },
+		},
+		GranaryBin1_Sack = {
+			{ mesh = 79361590629818, tex = "", size = { 1, 1.54, 1 }, at = { 2.35, 0.77, -0.6 } },
+		},
+		GranaryBin1_Trim = {
+			{ mesh = 103610341909043, tex = "", size = { 3.4, 2.32, 2.92 }, at = { 0, 1.55, 0 } },
+		},
+		GranaryBin1_Wood = {
+			{ mesh = 129353017969926, tex = "", size = { 3.62, 3.539, 2.82 }, at = { 0, 1.77, 0 } },
+		},
+		GranaryBin2_Grain = {
+			{ mesh = 89848226411268, tex = "", size = { 3.3, 0.6, 2.591 }, at = { 0, 3.2, -0.046 } },
+		},
+		GranaryBin2_Iron = {
+			{ mesh = 109018806813649, tex = "", size = { 0.3, 0.45, 0.08 }, at = { 0, 2.65, -1.46 } },
+		},
+		GranaryBin2_Trim = {
+			{ mesh = 132120519654338, tex = "", size = { 3.72, 3.12, 2.92 }, at = { 0, 1.56, 0 } },
+		},
+		GranaryBin2_Wood = {
+			{ mesh = 84937113307313, tex = "", size = { 3.6, 5.775, 3.903 }, at = { 0, 2.888, 0.472 } },
+		},
+		GranaryBin3_Grain = {
+			{ mesh = 84316943051337, tex = "", size = { 3.3, 3.3, 3.8 }, at = { 0, 2.5, -0.65 } },
+		},
+		GranaryBin3_Iron = {
+			{ mesh = 75587278495241, tex = "", size = { 3.64, 1.84, 2.972 }, at = { 0, 2.05, 0 } },
+		},
+		GranaryBin3_Sack = {
+			{ mesh = 77586141717821, tex = "", size = { 0.84, 0.935, 0.84 }, at = { 0, 0.468, -2.25 } },
+		},
+		GranaryBin3_Stone = {
+			{ mesh = 106254313610061, tex = "", size = { 3.8, 0.6, 3 }, at = { 0, 0.3, 0 } },
+		},
+		GranaryBin3_Wood = {
+			{ mesh = 83106312344255, tex = "", size = { 3.62, 3.287, 3.475 }, at = { 0, 2.157, -0.328 } },
+		},
+		GranaryBin4_Iron = {
+			{ mesh = 116957314241290, tex = "", size = { 2.623, 3.619, 2.796 }, at = { 0, 1.791, 0.087 } },
+		},
+		GranaryBin4_Sack = {
+			{ mesh = 71682587925377, tex = "", size = { 0.6, 0.275, 0.6 }, at = { 0, 0.138, 0 } },
+		},
+		GranaryBin4_Trim = {
+			{ mesh = 114537914263519, tex = "", size = { 2.82, 2.65, 2.82 }, at = { 0, 3.025, 0 } },
+		},
+		GranaryBin4_Wood = {
+			{ mesh = 95720671084206, tex = "", size = { 2.7, 3.65, 2.7 }, at = { 0, 2.125, 0 } },
+		},
+		GranaryBin5_Grain = {
+			{ mesh = 115720169602950, tex = "", size = { 1.1, 0.4, 1.046 }, at = { 0, 0.2, -1.95 } },
+		},
+		GranaryBin5_Stone = {
+			{ mesh = 80827800416145, tex = "", size = { 3, 3.2, 3 }, at = { 0, 1.6, 0 } },
+		},
+		GranaryBin5_Trim = {
+			{ mesh = 139482705725538, tex = "", size = { 3.08, 3.693, 3.449 }, at = { 0, 2.604, -0.185 } },
+		},
+		GranaryRack1_Goods = {
+			{ mesh = 134312603708277, tex = "", size = { 3.4, 2, 1 }, at = { 0.2, 3.06, -0.05 } },
+		},
+		GranaryRack1_Jars = {
+			{ mesh = 124864427427002, tex = "", size = { 2.316, 2.24, 0.616 }, at = { -0.55, 3.18, -0.05 } },
+		},
+		GranaryRack1_Sack = {
+			{ mesh = 91544570661762, tex = "", size = { 3.12, 4.025, 0.84 }, at = { -0.14, 2.473, 0 } },
+		},
+		GranaryRack1_Top = {
+			{ mesh = 130471030638789, tex = "", size = { 4.4, 3.32, 1.18 }, at = { 0, 2, 0 } },
+		},
+		GranaryRack1_Wood = {
+			{ mesh = 98886045552729, tex = "", size = { 4.32, 4.6, 1.22 }, at = { 0, 2.3, 0 } },
+		},
+		GranaryRack2_Goods = {
+			{ mesh = 108749132841420, tex = "", size = { 2.975, 3.2, 0.95 }, at = { 0.012, 1.96, -0.05 } },
+		},
+		GranaryRack2_Jars = {
+			{ mesh = 122983319868412, tex = "", size = { 3.55, 2.95, 0.55 }, at = { 0, 3.035, 0 } },
+		},
+		GranaryRack2_Sack = {
+			{ mesh = 95524988819800, tex = "", size = { 1.5, 0.576, 0.72 }, at = { -0.8, 3.048, 0 } },
+		},
+		GranaryRack2_Top = {
+			{ mesh = 81079389614154, tex = "", size = { 4.2, 3.7, 1.2 }, at = { 0, 2.1, 0 } },
+		},
+		GranaryRack2_Trim = {
+			{ mesh = 140246244945537, tex = "", size = { 4.2, 3.76, 1.095 }, at = { 0, 2.1, -0.092 } },
+		},
+		GranaryRack2_Wood = {
+			{ mesh = 98841421793491, tex = "", size = { 4.6, 4.79, 1.4 }, at = { 0, 2.395, 0 } },
+		},
+		GranaryRack3_Goods = {
+			{ mesh = 73213681213328, tex = "", size = { 3.777, 2.45, 1.04 }, at = { 0, 2.995, -0.05 } },
+		},
+		GranaryRack3_Jars = {
+			{ mesh = 79930916983128, tex = "", size = { 3.861, 0.9, 0.528 }, at = { 0.003, 2.22, -0.05 } },
+		},
+		GranaryRack3_Sack = {
+			{ mesh = 97756328176300, tex = "", size = { 3.727, 1.155, 0.9 }, at = { 0, 0.797, -0.05 } },
+		},
+		GranaryRack3_Top = {
+			{ mesh = 92816909251352, tex = "", size = { 4.4, 4.71, 1.3 }, at = { 0, 2.435, 0 } },
+		},
+		GranaryRack3_Trim = {
+			{ mesh = 125557836058535, tex = "", size = { 3.837, 0.728, 1.01 }, at = { 0, 3.745, -0.05 } },
+		},
+		GranaryRack3_Wood = {
+			{ mesh = 99928198140306, tex = "", size = { 4.4, 4.8, 1.3 }, at = { 0, 2.4, 0 } },
+		},
+		GranaryRack4_Goods = {
+			{ mesh = 126744693646834, tex = "", size = { 4, 4.4, 1.15 }, at = { 0, 2.2, 0 } },
+		},
+		GranaryRack4_Sack = {
+			{ mesh = 75000859540778, tex = "", size = { 3.4, 0.544, 0.68 }, at = { 0, 0.512, 0 } },
+		},
+		GranaryRack4_Top = {
+			{ mesh = 99913519291791, tex = "", size = { 4.1, 3.19, 1.1 }, at = { 0, 3.345, 0 } },
+		},
+		GranaryRack4_Trim = {
+			{ mesh = 72272950272798, tex = "", size = { 4.38, 4.9, 1.28 }, at = { 0, 2.45, 0 } },
+		},
+		GranaryRack4_Wood = {
+			{ mesh = 103161954704324, tex = "", size = { 4.3, 3.37, 1.24 }, at = { 0, 3.225, 0 } },
+		},
+		GranaryRack5_Glow = {
+			{ mesh = 107470603503531, tex = "", size = { 3.52, 0.77, 0.52 }, at = { 0, 2.915, 0.27 } },
+		},
+		GranaryRack5_Top = {
+			{ mesh = 85696747379810, tex = "", size = { 4.6, 2.12, 1.42 }, at = { 0, 3.45, -0.03 } },
+		},
+		GranaryRack5_Trim = {
+			{ mesh = 76414306636377, tex = "", size = { 4.7, 5, 1.539 }, at = { 0, 2.5, -0.07 } },
+		},
+		GranaryRack5_Wood = {
+			{ mesh = 116134136019574, tex = "", size = { 4.4, 4.9, 1.38 }, at = { 0, 2.45, -0.04 } },
+		},
+		GranaryScale1_Iron = {
+			{ mesh = 86981997638314, tex = "", size = { 2.757, 2.638, 0.06 }, at = { 0, 2.881, 0 } },
+		},
+		GranaryScale1_Sack = {
+			{ mesh = 123576041028105, tex = "", size = { 0.56, 0.55, 0.56 }, at = { -1.05, 1.705, 0 } },
+		},
+		GranaryScale1_Stone = {
+			{ mesh = 122007481911892, tex = "", size = { 0.36, 0.3, 0.3 }, at = { 1.05, 1.57, 0 } },
+		},
+		GranaryScale1_Wood = {
+			{ mesh = 130608985117022, tex = "", size = { 2.94, 4.385, 2.298 }, at = { 0, 2.15, -0.346 } },
+		},
+		GranaryScale2_Iron = {
+			{ mesh = 105454291695799, tex = "", size = { 1.1, 1.1, 0.252 }, at = { 0, 2.9, 0.544 } },
+		},
+		GranaryScale2_Sack = {
+			{ mesh = 120390203826922, tex = "", size = { 0.84, 0.99, 0.84 }, at = { 0.2, 0.945, -0.3 } },
+		},
+		GranaryScale2_Trim = {
+			{ mesh = 107297423866455, tex = "", size = { 1.94, 3.19, 1.88 }, at = { 0, 1.985, -0.01 } },
+		},
+		GranaryScale2_Wood = {
+			{ mesh = 102974320272109, tex = "", size = { 2, 2.96, 1.9 }, at = { 0, 1.52, -0.05 } },
+		},
+		GranaryScale3_Iron = {
+			{ mesh = 140430029439116, tex = "", size = { 2.35, 2.6, 2.07 }, at = { 0.125, 1.3, -0.015 } },
+		},
+		GranaryScale3_Sack = {
+			{ mesh = 76154907025305, tex = "", size = { 0.76, 0.88, 0.76 }, at = { -0.3, 0.87, -0.35 } },
+		},
+		GranaryScale3_Trim = {
+			{ mesh = 84971948702595, tex = "", size = { 3.06, 2.56, 0.78 }, at = { -0.12, 1.28, 0.49 } },
+		},
+		GranaryScale3_Wood = {
+			{ mesh = 135559197963792, tex = "", size = { 1.9, 0.78, 1.5 }, at = { 0, 0.74, -0.2 } },
+		},
+		GranaryScale4_Glow = {
+			{ mesh = 111021456402428, tex = "", size = { 0.72, 0.34, 0.04 }, at = { 0.9, 3.25, 0.76 } },
+		},
+		GranaryScale4_Grain = {
+			{ mesh = 81944988581234, tex = "", size = { 0.6, 0.18, 0.6 }, at = { -0.1, 1.19, -0.25 } },
+		},
+		GranaryScale4_Iron = {
+			{ mesh = 72055648045669, tex = "", size = { 0.9, 3.525, 0.2 }, at = { 0.9, 1.763, 0.87 } },
+		},
+		GranaryScale4_Sack = {
+			{ mesh = 137386611403965, tex = "", size = { 1, 1, 0.8 }, at = { -0.1, 0.66, -0.25 } },
+		},
+		GranaryScale4_Trim = {
+			{ mesh = 111627005941562, tex = "", size = { 2.22, 1.04, 1.82 }, at = { 0, 0.52, -0.2 } },
+		},
+		GranaryScale4_Wood = {
+			{ mesh = 115107896552450, tex = "", size = { 2.2, 0.16, 1.8 }, at = { 0, 0.08, -0.2 } },
+		},
+		GranaryScale5_Glow = {
+			{ mesh = 96689549553161, tex = "", size = { 0.36, 0.48, 0.312 }, at = { -1.1, 2.61, 0 } },
+		},
+		GranaryScale5_Stone = {
+			{ mesh = 115752489260644, tex = "", size = { 1.5, 1.85, 1.5 }, at = { 0, 0.925, 0 } },
+		},
+		GranaryScale5_Trim = {
+			{ mesh = 101556148452282, tex = "", size = { 3, 2.24, 0.8 }, at = { 0, 2.97, 0 } },
+		},
+		HoistJib_Iron = {
+			{ mesh = 109812189132310, tex = "", size = { 0.91, 2.7, 2.12 }, at = { 0.345, 2.22, -1 } },
+		},
+		HoistJib_Wood = {
+			{ mesh = 104064671012381, tex = "", size = { 0.96, 4, 2.35 }, at = { 0.08, 2, -0.775 } },
+		},
+		HoistSack_Iron = {
+			{ mesh = 105409754141280, tex = "", size = { 0.239, 0.56, 0.104 }, at = { 0.001, -0.26, 0 } },
+		},
+		HoistSack_Rope = {
+			{ mesh = 76535862109628, tex = "", size = { 0.44, 0.18, 0.44 }, at = { 0, -0.53, 0 } },
+		},
+		HoistSack_Sack = {
+			{ mesh = 133201755942403, tex = "", size = { 1.1, 1.485, 1.1 }, at = { 0, -1.257, 0 } },
+		},
+		StoreTote_Box = {
+			{ mesh = 139593783816087, tex = "", size = { 1.5, 0.84, 1.1 }, at = { 0, 0.42, 0 } },
+		},
+		StoreTote_Goods = {
+			{ mesh = 88884510378358, tex = "", size = { 1.345, 0.6, 0.845 }, at = { 0.025, 0.89, -0.025 } },
+		},
+		StoreTote_Trim = {
+			{ mesh = 90161253205895, tex = "", size = { 1.58, 0.35, 1.18 }, at = { 0, 0.725, 0 } },
+		},
+		YardShelter1_Hay = {
+			{ mesh = 132621504619700, tex = "", size = { 6.05, 1.89, 3.386 }, at = { 0.05, 0.945, -0.268 } },
+		},
+		YardShelter1_Roof = {
+			{ mesh = 132211993505664, tex = "", size = { 7.7, 3.382, 6.219 }, at = { 0, 5.399, 0 } },
+		},
+		YardShelter1_Trim = {
+			{ mesh = 116369355503273, tex = "", size = { 5.46, 1.92, 2.38 }, at = { 0.05, 0.945, 0.25 } },
+		},
+		YardShelter1_Wood = {
+			{ mesh = 72424916451563, tex = "", size = { 6.82, 6.237, 4.22 }, at = { 0, 3.112, 0 } },
+		},
+		YardShelter2_Iron = {
+			{ mesh = 101495910854610, tex = "", size = { 0.3, 0.4, 0.4 }, at = { 3.75, 1.1, -1 } },
+		},
+		YardShelter2_Roof = {
+			{ mesh = 91710094130884, tex = "", size = { 7.6, 1.712, 5.459 }, at = { 0, 5.35, -0.1 } },
+		},
+		YardShelter2_Sack = {
+			{ mesh = 112104903792786, tex = "", size = { 5.15, 3.195, 0.9 }, at = { -0.025, 1.597, 1.4 } },
+		},
+		YardShelter2_Trim = {
+			{ mesh = 104794630886938, tex = "", size = { 7.74, 6.373, 5.496 }, at = { 0, 3.187, -0.1 } },
+		},
+		YardShelter2_Wood = {
+			{ mesh = 116758855245528, tex = "", size = { 7.18, 5.596, 4.11 }, at = { 0.23, 2.798, 0.005 } },
+		},
+		YardShelter3_Brick = {
+			{ mesh = 136368340469163, tex = "", size = { 7, 4.6, 4.4 }, at = { 0, 2.7, 0 } },
+		},
+		YardShelter3_Roof = {
+			{ mesh = 124006734219184, tex = "", size = { 7.9, 2.089, 5.3 }, at = { 0, 6.065, 0 } },
+		},
+		YardShelter3_Sack = {
+			{ mesh = 79913184987991, tex = "", size = { 2.08, 0.825, 0.68 }, at = { -1.3, 0.813, 1.35 } },
+		},
+		YardShelter3_Stone = {
+			{ mesh = 87854824801611, tex = "", size = { 7.5, 7.21, 4.9 }, at = { 0, 3.605, 0 } },
+		},
+		YardShelter3_Wood = {
+			{ mesh = 74677778230327, tex = "", size = { 3.15, 1.02, 0.9 }, at = { 0, 0.91, -1.85 } },
+		},
+		YardShelter4_Iron = {
+			{ mesh = 134382711659117, tex = "", size = { 7.1, 5.4, 5.204 }, at = { 0, 2.7, -0.352 } },
+		},
+		YardShelter4_Roof = {
+			{ mesh = 118484112385891, tex = "", size = { 7.356, 0.839, 5.618 }, at = { 0, 5.11, -0.1 } },
+		},
+		YardShelter4_Sack = {
+			{ mesh = 96718618532474, tex = "", size = { 2.7, 1.1, 1 }, at = { -0.7, 0.55, 0.95 } },
+		},
+		YardShelter4_Stone = {
+			{ mesh = 101323291277188, tex = "", size = { 6.1, 3.88, 0.1 }, at = { 0, 2.02, 1.9 } },
+		},
+		YardShelter4_Trim = {
+			{ mesh = 130803999869830, tex = "", size = { 7.74, 5.6, 5.683 }, at = { 0, 2.8, -0.118 } },
+		},
 	},
 	-- how long a stage waits for the meshes before it leaves a library prop out (seconds)
 	WaitSeconds = 15,

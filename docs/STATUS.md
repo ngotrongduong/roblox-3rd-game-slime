@@ -1,5 +1,20 @@
 # Status
 
+## 2026-11-24 — the Granary's inside and yard redesigned for every era, with things that move
+
+- **The owner's note**: "nhà kho thì ngoài thiết kế nội thất ra thì còn phải thiết kế các vật dụng và công trình bên
+  ngoài nữa ... phù hợp với từng thời kỳ ... thiết kế một số chuyển động cho thêm phần sinh động".
+- **New Blender pieces** (`tools/blender/granary_interior.py`, 22, uploaded, rows in `Config.LibraryKit`): GranaryBin1-5,
+  GranaryRack1-5, GranaryScale1-5, HoistJib, HoistSack, StoreTote, YardShelter1-4.
+- **The inside** (`PantryStages.INSIDE`): bins in the wing, racks on the right wall, the scale by the door, goods on the
+  back; big change at an era's first level, then goods 3, rack 5, scale 7, rack 9. The yard gets a shelter an era
+  (hay shelter, cart shed, brick weigh house, steel canopy). The old part-built store in `Granary.luau` is gone.
+- **Motion** (`src/client/StoreMove.client.luau`): the hoist sack goes up to the loft and down (eras 2-4), a sack swings
+  under era 1's shelter, the robot arm slews, era 5's marble totes hover. Table in `granary-remodel.md`.
+- **Proof**: OVERLAPS 0 at 20 levels (1 5 9 10 11 ... 49 50); cutaway shots at 9 19 29 39 49 and the era-3 weigh house
+  at eye level looked at; the hoist rope measured in Play (its top stays at the pulley); CHECK OK, no type findings in
+  these files. Not verified: a phone view, and the owner's eye.
+
 ## 2026-11-24 — the Kitchen's inside redesigned for every era, one station a cook
 
 - **The owner's note**: "Thiết kế lại nội thất nhà bếp cho từng thời kỳ ... chú ý tới số lượng working station", then
