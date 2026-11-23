@@ -757,7 +757,15 @@ function PondStages.build(level: number, cell: CFrame, showcase: boolean?): Mode
 	)
 	for _, s in SHORE do
 		if place and level >= s[7] then
-			local model = place(m, area, s[1], s[2] * PK, s[3] * PK, s[4], s[5], s[8])
+			-- (the bench follows the era like the village's own: log, park, iron, modern, marble)
+			local name = if s[1] == "LogBench"
+				then ({ "LogBench", "ParkBench", "IronBench", "ModernBench", "MarbleBench" })[math.clamp(
+					math.ceil(level / 10),
+					1,
+					5
+				)]
+				else s[1]
+			local model = place(m, area, name, s[2] * PK, s[3] * PK, s[4], s[5], s[8])
 			if model and s[6] ~= 0 then
 				local box = model:GetBoundingBox()
 				local centre = CFrame.new(box.Position)
@@ -800,6 +808,43 @@ function PondStages.build(level: number, cell: CFrame, showcase: boolean?): Mode
 	local wood, woodMat = Color3.fromRGB(176, 128, 84), Enum.Material.Wood
 	local dark = Color3.fromRGB(110, 76, 48)
 	local rope = Color3.fromRGB(226, 196, 140)
+	-- the shed and the bank path follow the Boathouse's era (they stayed a village shed with a red roof
+	-- beside the era 4 steel and era 5 marble houses): posts, roof, back wall, path, trim
+	-- (colours: post, roof, back, path, path's second plank, trim; then their materials)
+	local rgb = Color3.fromRGB
+	local M = Enum.Material
+	local function shedLook(c: { Color3 }, mt: { Enum.Material })
+		return { col = c, mat = mt }
+	end
+	local SHED_LOOK = {
+		[3] = shedLook(
+			{ dark, rgb(176, 70, 54), rgb(190, 184, 172), rgb(170, 164, 152), rgb(150, 144, 134), dark },
+			{ woodMat, M.Slate, M.Cobblestone, M.Slate, woodMat }
+		),
+		[4] = shedLook(
+			{
+				rgb(46, 54, 74),
+				rgb(52, 120, 150),
+				rgb(70, 80, 104),
+				rgb(78, 88, 110),
+				rgb(64, 74, 96),
+				rgb(110, 220, 120),
+			},
+			{ M.Metal, M.DiamondPlate, M.Metal, M.DiamondPlate, M.Neon }
+		),
+		[5] = shedLook(
+			{
+				rgb(238, 236, 232),
+				rgb(44, 66, 150),
+				rgb(232, 226, 214),
+				rgb(240, 238, 232),
+				rgb(214, 210, 200),
+				rgb(226, 182, 64),
+			},
+			{ M.Marble, M.SmoothPlastic, M.Marble, M.Marble, M.Metal }
+		),
+	}
+	local look = SHED_LOOK[math.clamp(math.ceil(level / 10), 1, 5)]
 	local function at2(px: number, py: number, pz: number): CFrame
 		return area * CFrame.new(px * PK, py, pz * PK) -- (written for the old pond, spread)
 	end
@@ -815,8 +860,8 @@ function PondStages.build(level: number, cell: CFrame, showcase: boolean?): Mode
 				name,
 				Vector3.new(w, 0.12, 0.95),
 				area * CFrame.new(p.X, 0.06, p.Z) * CFrame.lookAt(Vector3.zero, dir),
-				if k % 2 == 0 then wood else Color3.fromRGB(196, 146, 96),
-				woodMat
+				if look then look.col[4 + k % 2] elseif k % 2 == 0 then wood else Color3.fromRGB(196, 146, 96),
+				if look then look.mat[4] else woodMat
 			).CastShadow =
 				false
 		end
@@ -836,7 +881,14 @@ function PondStages.build(level: number, cell: CFrame, showcase: boolean?): Mode
 		for _, cx in { -hw, hw } do
 			for _, cz in { -hd, hd } do
 				local h = if cz < 0 then 6.6 else 5.6 -- (high over the open front)
-				part(m, "ShedPost", Vector3.new(0.6, h, 0.6), sh(cx, h / 2, cz), dark, woodMat)
+				part(
+					m,
+					"ShedPost",
+					Vector3.new(0.6, h, 0.6),
+					sh(cx, h / 2, cz),
+					if look then look.col[1] else dark,
+					if look then look.mat[1] else woodMat
+				)
 			end
 		end
 		part(
@@ -844,10 +896,27 @@ function PondStages.build(level: number, cell: CFrame, showcase: boolean?): Mode
 			"ShedRoof",
 			Vector3.new(hw * 2 + 1.4, 0.4, hd * 2 + 1.8),
 			sh(0, 6.35, 0) * CFrame.Angles(math.atan2(1, hd * 2), 0, 0),
-			Color3.fromRGB(196, 96, 64),
-			woodMat
+			if look then look.col[2] else Color3.fromRGB(196, 96, 64),
+			if look then look.mat[2] else woodMat
 		)
-		part(m, "ShedBack", Vector3.new(hw * 2, 5, 0.3), sh(0, 2.5, hd), wood, woodMat)
+		if look then -- (a trim along the roof's front edge, the era's accent)
+			part(
+				m,
+				"ShedRoofTrim",
+				Vector3.new(hw * 2 + 1.5, 0.3, 0.3),
+				sh(0, 6.35, 0) * CFrame.Angles(math.atan2(1, hd * 2), 0, 0) * CFrame.new(0, 0.1, -(hd + 0.9)),
+				look.col[6],
+				look.mat[5]
+			)
+		end
+		part(
+			m,
+			"ShedBack",
+			Vector3.new(hw * 2, 5, 0.3),
+			sh(0, 2.5, hd),
+			if look then look.col[3] else wood,
+			if look then look.mat[3] else woodMat
+		)
 		-- the fish counter (the owner, 2026-10-28: more detail): a plank front with a trim and a foot, a
 		-- pale top, a cutting board with a fish and a knife, a basin of water, an ice box of fish at one
 		-- end, a crate of fish under the counter, three fish hung from the roof beam, a little fish sign

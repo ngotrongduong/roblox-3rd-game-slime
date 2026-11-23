@@ -138,6 +138,16 @@ the house and the pond too small against the pier: the hall is now 10.4 deep, th
 roofs (red tiles at era 3, blue shingles at 4, blue tiles at 5, the vaults too), and the house grows 2.45 times
 once the plots have grown (`docs/VILLAGE_SCALE.md` §6). The pond's water goes to 3 times its area then.
 
+## The extras by era (review, 2026-11-23)
+
+Shot at 10, 20, 30, 40 and 50 from the plot: the house, lighthouse, pier, fence, goo tank and crane already
+changed with the era, but the fish shed of level 15 kept its red village roof and the bank path its planks up
+to the marble era, and the bench stayed a log. Now (`PondStages.luau`, `SHED_LOOK`): era 3 a red slate roof, a
+cobble back wall and stone flags; era 4 dark steel posts, a blue diamond-plate roof with a green neon edge and a
+steel-plate path; era 5 marble posts and wall, a royal-blue roof with a gold edge and a marble path. The bench is
+the village's own by era (log, park, iron, modern, marble). The fish rack and the net rack stay: working pieces.
+Shots: `review/dock-extras-l30.jpg`, `-l40`, `-l50`, `dock-bench-l50.jpg`.
+
 ## Which shapes go where
 
 Looked in the owner's sheet kit first (`src/shared/ConfigMeshyKit.luau`): the Dock needs no new Meshy piece.
