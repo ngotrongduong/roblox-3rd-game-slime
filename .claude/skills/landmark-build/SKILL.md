@@ -77,7 +77,10 @@ Each step has its gate. Do not start a step before the gate of the one before it
     `art/models` and writes the ids into both configs. An uploaded file comes in half a turn round and
     `server/LibraryKit` turns it back: look at ONE piece with a front, alone, from both sides, first. Then
     `tools/map/real_kit_preview.luau` + the preview tool, one shot an era (ONE `screen_capture` a message), one
-    play test, the checks. Never save the cloud place.
+    play test, the checks. Never save the cloud place. A NEW piece has no row for the script to fill ("NOT IN
+    CONFIG"): write its `Config.LibraryKit` rows from `pieces.json` (`size_studs_xyz`, `centre_studs_xyz` as `at`)
+    and the ids in `village_ids.json`. Cloth on a worn mesh (a sunshade, rope, a sack) is SmoothPlastic: Fabric reads
+    as a dark knit on our meshes.
 12. **The owner's notes after the lock** (he plays it and sends a picture with one line): do exactly what the note
     says, at every level it touches, the same turn. A piece he takes out leaves its ladder row empty: give that row
     its next-best step at once (the Garden's rose arch became two clipped bushes in pots, a piece of his own
