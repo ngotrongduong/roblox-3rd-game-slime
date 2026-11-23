@@ -195,3 +195,86 @@ the back's). Module: no `Shoulder` colliders, the lanterns on the wall at x +-6.
 level 26's step is now the village's blue banner (`Banner_SlimeBlue`, 1.1 x 1.8) over each lantern, under the cornice.
 Seen in Play at 26 and 30 (`review/dock-era3-l26-front.jpg`, `-l26-close.jpg`, `-l30-front.jpg`); the 21, 30-back and
 30-corner shots are from before the note.
+
+## Era 4 (levels 31 to 40), 2026-11-23
+
+Sheet `views/dock_views_era4.webp` (2x2: front, left / back, right), 31 px a stud in the front (the pylons' outer faces, 225
+and 750, are hw * 2 + 0.5). Measured over the floor: head beam top about 5.7 to 6.2, vault crest about 10.3, fish ring
+centre 7.1 and about 4 across, open front about 12.4 wide between the pylons, pylon block to about 3 then a tube stage, back
+door about 2.6 wide to 5.2, back windows about 2.6 square at x +-4.8, y about 2.1 to 4.4. Builder: `dock4()` (called from the
+`era == 4` branch of `dock_set`) in `tools/blender/landmark_bodies.py`; the piece is `DockBody4` (the house, 31-40);
+`DockLight4` / `DockTall4` unchanged. Footprint kept (hw 8.4, z 28.6 to 39.0: the sheet's sides draw a house about twice as
+deep, which the plot cannot take); `LOOKS[4]` now wallH 6.4 (was 7.0) and rise 4.6 (was 8.4): the sheet's vault is low and wide.
+
+Built as a building, not as the sheet (landmark-build item 29). The sheet's absurd points and what is built instead:
+
+- (a) the copper pipes arc roof to roof over the glass and one ends in the air at the tank's foot: two straight pipes, each
+  from a real port to a real port (below); the little skylight dome with its handle pipe on the crest is not built.
+- (b) the glass vault is tiered domes with a ring of glass behind the fish: one glass barrel on the head beams, its end a
+  half-ellipse of glass in an end rib; the fish ring is the module's, in front of it.
+- (c) gold rivets cover every edge and every bar: placed at crossings only, on the running member's middle line (item 24):
+  10 on the front, 8 on the back, 3 on each side, 8 on the vault; the audit's NOT-IRON is the point (the `Iron` slot is gold).
+- (d) beams stand on a flat panel with no depth: a head beam 1.3 deep over two pylons, posts on a plinth band, X braces
+  between posts and under the rib's band, all with their own faces by rank.
+- (e) the lighthouse overlaps the house's corner on the front view and stands clear on the others: it stays the module's,
+  with a gap of 2.9 to the right head beam, bridged by the main pipe.
+- (f) the back door's round porthole is left out (a ring with no glass behind it would be a code-drawn ornament).
+
+Steel by rank (item 25, `RANK_FACE`): head beams, plinth bands and the vault's end ribs proudest (0.42 out), the front's rails
+(0.34), corner posts, mid posts and mullions behind them (0.26), the vault's ribs between, purlins and glazing bars thinner,
+X braces and knee braces thinnest (0.13). Every member lands on the one it meets: the mid posts stand on the plinth band and
+run into the head beam, the X braces are cut to their bay, the knee braces stand on the pylon's inner face and run up into the
+head beam's underside, every mullion stands on the head beam and runs up into the end rib's band (top at its inner edge +
+0.15), every rail runs band to band, the vault's ribs stand on the head beams.
+
+| What | Drawing | Game before | New |
+|------|---------|-------------|-----|
+| plinth | slate stone steps | pylon feet only | a 0.9 course of slate blocks all round, a steel band on it to 1.25 |
+| front | open between two pylons under a head beam, knee braces, fish ring on the glass end | pylons 2.2 square to top + 2, ring of lunette bars | pylons 2.46 x 2.18 (block to 3.0, band, a tube stage to the beam); head beam 5.9 to 6.8 across (1.3 deep); a 45-degree knee brace each side; the glass end with two rails and two mullions a side; the great door stays open and walkable (12.4 wide) |
+| sides | X-braced steel panels between posts, goo tubes on the posts | glass over a slate foot, posts, a rail | dark core, plinth band, head beam, two mid posts (a tube each), three bays with an X each, no window |
+| back | plank door in a steel ring, two square windows, tubes between | slab wall, lunette bars | door half 1.3, spring 3.6, rise 1.3, ring 0.4, two boards and a gold ring handle; posts at x +-2.65 and +-6.8; a plank liner inside (cut round the windows) |
+| vault | glass barrel in riveted ribs | shingled vault under ribs | 24-segment glass shell, 4 ribs between the end ribs, 7 purlins, a glazing bar mid-bay |
+| colours | dark steel, mint glass, gold rivets | as the Look | `Lower` / `Stone` / `Beam` / `Frame` / `Board` the Look's greys; `Iron` gold in `Metal`; the old `Roof` slot (blue shingles) is gone |
+
+### What the module does (`Boathouse.luau`, era 4, with the body worn)
+
+A new `era == 4 and bodied` branch (the old one stays for an unbodied build): ghost colliders under the body (`HouseBack`,
+`HouseSide`, a `Pylon` each side, `FrontTie` over the opening, all in the SHELL list), the goo tubes (`gooTube`, as the
+Training Hall's) one in each pylon's tube stage (x BX +-7.43, y 3.5 to 5.7), two on each side's mid posts (z HZ + 4.3 and
+HZ + 6.9) and two a side on the back's posts (x BX +-2.65 and +-6.8), the battlement (f11) on the body's pylon caps, the lamps
+on the pylon blocks at y 2.3, the fish at top + 2.2 (r 1.4, z HZ - 0.05) in its glass end, the net on the right wall. The
+`Iron` slot wears the era's gold in `Metal`. Old parts (glass walls, posts, rails, fan, the lunette's bars, valve) are gone.
+
+Windows (the module's, `Window_Square`, scale 0.8, frame about 2.5 wide; the body's walls are whole behind them for
+`window_cut`): the back wall at x BX +-4.8 (module -6.8 and 2.8), y FLOOR + 3.3, z 39.0, on both faces: 4 openings. No window
+in the front (open) or the sides (X-braced panels, as the sheet).
+
+Pipes (each pipe's two ends and run; brass collars where it meets a body):
+
+- MAIN, r 0.3, copper, f16 on: from the lighthouse shaft's wall at z 32.5, y top - 0.45 (6.35), straight in -x across the
+  gap to the boss on the house's right head beam (the body's, a 1.2 x 0.86 plate 0.12 proud of the beam's face, x 6.94): shaft
+  port to head-beam port. It feeds the glasshouse.
+- BRANCH, r 0.2, copper, f17 on: from the goo tank's wall (the tank now stands square to the shaft, at x LX + 5.0, z LZ) at y
+  2.6 straight in -x into the shaft's wall between its ribs and under its first hoop: tank port to shaft port. It feeds the
+  tower's goo lamp.
+
+Neither touches a dome's tip, a finial, a curve's edge or a glass pane; no elbows are needed.
+
+### Numbers
+
+Triangles: DockBody4 5,708 (was about 2,900), per slot Stone 408, Wall 480, Lower 388, Beam 3,192, Gold 120, Board 136, Frame
+176, Shutters 168, Iron 640. Rivet audit: only NOT-IRON (gold on purpose); front 122 square studs a head, back 153, sides 265,
+no SIZE, DOUBLE or DENSE flag. The rows in `ConfigMeshyKit.luau` are `mesh = 0` until the owner imports the nine slots
+(Stone, Wall, Lower, Beam, Gold, Board, Frame, Shutters, Iron; `Roof` is gone); the old `DockBody4` entry is gone from
+`village_ids.json`, so the module's part build shows until then.
+
+Rounds (renders `art/models/granary/blender/DockBody4_front/_left/_back/_right.png`, self-judged, no fresh judge agent
+available): 1 the first build read as the sheet from all four sides but carried 14 heads on the front (DENSE) at the
+Training Hall's r 0.17 (SIZE at this house's scale 2.45): the pylon band's four were taken out (the item 24 "few" rule) and the
+head is r 0.127 (0.31 in the game). 2 the corner view and the four elevations read: open front with the liner seen through it,
+glass end with its lattice, X panels, the back door in its ring. What still differs from the sheet: the density of rivets and
+bars (the audit caps it), the round porthole in the door, the crest dome and its pipe, the green of the glass and tubes (the
+game's light), the side views' depth (10.4 here), the lighthouse overlapping the front corner. Not seen: in Studio.
+
+Checks (2026-11-23): `check.ps1` CHECK OK (855 tests); `types.ps1 src/server` 8 findings, the known ones in Dungeon,
+ArenaFight and ArenaBots.

@@ -9531,7 +9531,7 @@ def training(era, part="body"):
 D_FIELDS = ("Stone", "Wall", "Lower", "Beam", "Gold", "Board", "Roof", "Frame", "Glass", "Shutters", "White", "Red", "Iron")
 DF, D_X, D_Z0, D_Z1 = 0.4, -2.0, 28.6, 39.0  # the module's FLOOR, BX, HZ and zb
 D_LX, D_LZ = 12.0, 32.5  # the lighthouse's middle
-D_LOOK = {1: (7.6, 5.1, 5.4), 2: (8.0, 7.4, 5.9), 3: (8.2, 6.8, 5.4), 4: (8.4, 7.0, 8.4), 5: (8.4, 11.0, 5.0)}  # hw, wallH, rise
+D_LOOK = {1: (7.6, 5.1, 5.4), 2: (8.0, 7.4, 5.9), 3: (8.2, 6.8, 5.4), 4: (8.4, 6.4, 4.6), 5: (8.4, 11.0, 5.0)}  # hw, wallH, rise
 D_GROWN = {1: (1, 1), 2: (1, 2), 3: (2, 3), 4: (3, 4), 5: (4, 5)}  # how far the lighthouse has grown: "light", "tall"
 D_SAME = dict(Glass=rgb(238, 158, 60), Shutters=rgb(176, 128, 78), White=rgb(244, 240, 230), Red=rgb(204, 62, 54),
 	Iron=rgb(60, 60, 66))  # (the rivets in the hamlet's gables, dark as the Granary's)
@@ -9543,13 +9543,183 @@ D_PAINT = {
 	3: dict(Stone=rgb(170, 152, 158), Wall=rgb(248, 228, 220), Lower=rgb(206, 186, 190), Beam=rgb(160, 88, 48),
 		Gold=rgb(236, 190, 70), Board=rgb(120, 62, 36), Roof=rgb(190, 62, 50), Frame=rgb(228, 216, 212), **D_SAME),
 	4: dict(Stone=rgb(92, 94, 100), Wall=rgb(104, 230, 206), Lower=rgb(112, 108, 106), Beam=rgb(128, 124, 120),
-		Gold=rgb(224, 170, 70), Board=rgb(104, 101, 98), Roof=rgb(66, 108, 186), Frame=rgb(140, 136, 132), **D_SAME),
+		Gold=rgb(224, 170, 70), Board=rgb(104, 101, 98), Roof=rgb(66, 108, 186), Frame=rgb(140, 136, 132),
+			**dict(D_SAME, Iron=rgb(236, 186, 84))),  # (the steel's rivets are gold, as the Training Hall's era 4)
 	5: dict(Stone=rgb(226, 210, 206), Wall=rgb(248, 236, 232), Lower=rgb(226, 210, 206), Beam=rgb(240, 226, 222),
 		Gold=rgb(236, 192, 76), Board=rgb(236, 192, 76), Roof=rgb(44, 84, 170), Frame=rgb(236, 192, 76), **D_SAME),
 }
 D_NAMES = dict(body="DockBody{}", truss="DockTruss1", gable="DockGable1", roof="DockRoof{}", storey="DockStorey3",
 	vault="DockVault5", light="DockLight{}", tall="DockTall{}")
 DOCK = {}
+
+
+def dock4(body, mk, front, back, sides, hw, Z0, Z1, top, rise):
+	# era 4, the steel and glass boathouse (LOOKS[4] of Boathouse.luau), built 2026-11-23 on views/dock_views_era4.webp (the
+	# front's 525 px between the pylons are hw * 2 + 0.5, 31 px a stud; docs/areas/village-v2/dock-remodel.md, "Era 4"), as
+	# the Training Hall's era 4 (landmark-build 22, 24, 25, 29): dark steel walls on a slate plinth, a glass barrel vault
+	# in riveted ribs on the head beams. Steel by rank (`RANK_FACE`): the head beams, plinth bands and the vault's end ribs
+	# the proudest, the corner posts, mid posts and mullions behind them, the vault's ribs between, purlins and glazing
+	# bars thinner, the X braces and knee braces thinnest; every member lands on the one it meets and a GOLD rivet (the Iron
+	# slot) sits on the running member's middle line at a crossing. The whole front is open (the great door, walkable)
+	# between two pylons under a head beam on knee braces; the glass end above carries the module's fish ring; the back has
+	# a plank door in a steel ring between two posts each side of it and the module's two square windows; the sides are
+	# X-braced panels between posts. Windows are the module's (the walls stay whole behind them for window_cut); the goo
+	# tubes, the lamps, the pipes and the lighthouse are the module's.
+	ZC, e = (Z0 + Z1) / 2, (Z1 - Z0) / 2
+	FM = 0.42  # the main steel's face out of the wall
+	FR, P1, FB = (FM * RANK_FACE[k] for k in ("rail", "post", "brace"))
+	RV = 0.127  # a rivet's radius (the Granary's head: 0.31 in the game at the Dock's HouseScale 2.45)
+	SY0, SB1 = DF + 0.9, DF + 1.25  # the plinth's top, the plinth band's top
+	HB0 = top - 0.9  # the head beam's underside
+	vm = (HB0 + top) / 2
+	PW = 0.9  # a rear corner post's depth into the house
+	PIN = hw - PW
+	OP = 6.2  # the open front's half width: the pylons stand outside it
+	CB0, CB1 = DF + 2.6, DF + 2.9  # the pylon's block top, its band's top
+	GN0, GN1 = -0.2, -0.05  # the glass end's thickness
+	WU, WV, WS = 4.8, DF + 3.3, 0.8  # the back windows (Window_Square, the module's): middle x, y, scale (frame 3.1 * scale)
+	DW, DSP, DR, DRING = 1.3, DF + 3.2, 1.3, 0.4  # the back door: half width, spring, rise, its steel ring
+	st, low, beam, cap = body["Stone"], body["Lower"], body["Beam"], body["Frame"]
+	nrib = 4  # ribs between the end ribs
+
+	def nail(t, u, v, n):
+		rivet(t, u, v, n - 0.01, RV, "Iron")
+
+	def vault_end(t):
+		# the glass end on the head beam: its end rib (main rank), two rails and two mullions a side. Every mullion stands on
+		# the head beam and runs UP INTO the end rib's band (its top at its inner edge + 0.15), every rail from band to band
+		# (its end at the curve at its lower edge + 0.15); a rivet on the rail at each crossing. The rails pass behind the
+		# module's fish ring
+		plate(t["Wall"], [ell(hw, top, rise, math.pi * k / 24) for k in range(25)], GN0, GN1)
+		ring_band(t["Beam"], hw, top, rise, -0.12, 0.4, -0.3, FM, n=24)
+		for vr in (top + 1.25, top + 2.85):
+			x = hw * math.sqrt(1 - ((vr - 0.1 - top) / rise) ** 2) + 0.15
+			lbox(t["Beam"], -x, x, vr - 0.1, vr + 0.1, -0.1, FR)
+			for s in (-1, 1):
+				for u in (3.2, 6.0):
+					nail(t, s * u, vr, FR)
+		for s in (-1, 1):
+			for u in (3.2, 6.0):
+				tv = top + rise * math.sqrt(1 - ((u - 0.11) / hw) ** 2) + 0.15
+				lbox(t["Beam"], s * u - 0.11, s * u + 0.11, top, tv, -0.1, P1 - 0.06)
+
+	# the rear corner posts (ONE each, both walls run into it) on dark feet; the front pylons (the front corners' posts)
+	for s in (-1, 1):
+		mbox(low, s * PIN, s * (hw + P1), SB1 + 0.25, HB0 + 0.05, Z1 - PW, Z1 + P1, 0.03)
+		mbox(low, s * (PIN - 0.05), s * (hw + P1 + 0.15), DF, SB1 + 0.25, Z1 - PW - 0.05, Z1 + P1 + 0.15, 0.04)
+		xe = hw + P1
+		# the pylon: a slate foot, a dark block under a band, a recessed upper stage (the goo tube is the module's); its top
+		# is under the head beam, which runs across over it (a cap on the beam under the module's battlement)
+		mbox(st, s * (OP - 0.15), s * (xe + 0.15), DF, SY0, Z0 - 0.7, Z0 + 1.9, 0.06)
+		mbox(low, s * OP, s * xe, SY0, CB0, Z0 - 0.48, Z0 + 1.7, 0.04)
+		mbox(cap, s * (OP - 0.1), s * (xe + 0.1), CB0, CB1, Z0 - 0.58, Z0 + 1.8, 0.04)
+		mbox(low, s * OP, s * xe, CB1, HB0, Z0, Z0 + 1.7, 0.03)
+		mbox(cap, s * (OP - 0.1), s * (xe + 0.1), top, top + 0.5, Z0 - 0.58, Z0 + 1.8, 0.05)
+
+	# THE FRONT: the head beam across (main rank, a real beam 1.3 deep), a knee brace each side from the pylon's inner
+	# face to its underside, the pylon's posts and band, the glass end over it
+	t = mk()
+	lbox(t["Beam"], -(hw + FM), hw + FM, HB0, top, -0.9, FM, 0.04)
+	for s in (-1, 1):
+		a, b_ = (s * OP, HB0 - 2.6), (s * (OP - 2.6), HB0)  # (the brace's middle line meets the pylon and the beam there)
+		du, dv = b_[0] - a[0], b_[1] - a[1]
+		member(t["Beam"], (a[0] - du * 0.3, a[1] - dv * 0.3), (b_[0] + du * 0.3, b_[1] + dv * 0.3), 0.5, -0.3, FB,
+			(cut_u(s * OP, -s), cut_v(HB0, -1)))
+		nail(t, s * (OP - 2.6), vm, FM)  # (its head, on the head beam)
+		for u in sorted((s * OP, s * (hw + P1 - 0.5))):  # (the upper stage's two posts)
+			lbox(t["Beam"], u, u + 0.5, CB1, HB0, -0.1, P1, 0.03)
+	vault_end(t)
+	front.put(body, t)
+
+	# THE SIDES (u = s * (z - ZC)): a dark core, the plinth and its band, the head beam, two mid posts (the goo tubes stand on
+	# them) that split the wall between the front pylon and the rear post in three bays, an X in each bay (a rivet where
+	# it crosses)
+	zp = [Z0 + 1.7 + 7.8 * k / 3 for k in (1, 2)]  # (the mid posts' middle lines, in z)
+	zs = [Z0 + 1.7] + [z for p in zp for z in (p - 0.35, p + 0.35)] + [Z1 - PW]
+	for s, F in sides:
+		t = mk()
+		lbox(t["Lower"], -e, e, SY0, top, -T, -0.05)
+		stone_course(t["Stone"], -(e + 0.1), e + 0.1, DF, SY0, 1, 2.2, pp=0.3)
+		lbox(t["Beam"], -(e + FR), e + FR, SY0, SB1, -0.1, FR)
+		lbox(t["Beam"], -(e + FM), e + FM, HB0, top, -0.1, FM, 0.04)
+		for z in zp:
+			u = s * (z - ZC)
+			lbox(t["Beam"], u - 0.35, u + 0.35, SB1, HB0, -0.1, P1, 0.03)
+		for z0, z1 in ((zs[0], zs[1]), (zs[2], zs[3]), (zs[4], zs[5])):
+			a, b_ = sorted((s * (z0 - ZC), s * (z1 - ZC)))
+			for p, q in (((a, SB1), (b_, HB0)), ((a, HB0), (b_, SB1))):
+				du, dv = q[0] - p[0], q[1] - p[1]
+				member(t["Beam"], (p[0] - du * 0.3, p[1] - dv * 0.3), (q[0] + du * 0.3, q[1] + dv * 0.3), 0.3, -0.1, FB,
+					(cut_u(a, 1), cut_u(b_, -1), cut_v(SB1, 1), cut_v(HB0, -1)))
+			nail(t, (a + b_) / 2, (SB1 + HB0) / 2, FB)
+		F.put(body, t)
+	# a boss on the lighthouse side's head beam for the main pipe (the module's), at z 32.5
+	t = mk()
+	lbox(t["Beam"], -1.3 - 0.6, -1.3 + 0.6, HB0 + 0.02, top - 0.02, FM, FM + 0.12, 0.04)
+	sides[0][1].put(body, t)
+
+	# THE BACK: a dark core, the plinth round the door, the plank door in a steel ring on two jambs, a post between the door
+	# and each window and one outside each, the head beam, a plank liner inside (cut round the windows), the glass end
+	t = mk()
+	lbox(t["Lower"], -hw, hw, SY0, top, -T, -0.05)
+	stone_course(t["Stone"], -(hw + 0.1), hw + 0.1, DF, SY0, 1, 2.2, gap=lambda a, b: DW, pp=0.3)
+	lbox(t["Beam"], -(hw + FM), hw + FM, HB0, top, -0.1, FM, 0.04)
+	for s in (-1, 1):
+		lbox(t["Beam"], s * (DW + DRING), s * (hw + FR), SY0, SB1, -0.1, FR)
+		for u in (2.65, 6.8):
+			lbox(t["Beam"], s * u - 0.35, s * u + 0.35, SB1, HB0, -0.1, P1, 0.03)
+	arcp = [arch_at(DW, DSP, DR, math.pi * k / 10) for k in range(11)]
+	G.prism(t["Shutters"], [(-DW, DF), (DW, DF)] + arcp, -0.02, 0.05)
+	for i in range(1, 4):
+		lbox(t["Shutters"], -DW + i * DW / 2 - 0.03, -DW + i * DW / 2 + 0.03, DF + 0.04, DSP + 0.6, 0.0, 0.09)
+	for v in (DF + 0.9, DSP - 0.5):
+		lbox(t["Board"], -DW + 0.1, DW - 0.1, v - 0.12, v + 0.12, 0.05, 0.16, 0.03)
+	ring_band(t["Beam"], DW, DSP, DR, 0.0, DRING, -0.3, FR, n=10)
+	for s in (-1, 1):
+		lbox(t["Beam"], s * DW, s * (DW + DRING), DF, DSP, -0.3, FR, 0.03)
+	ring(t["Gold"], (0.5, 0.12, DF + 1.9), 0.14, 0.04)
+	wh = [(s * WU - 1.3, s * WU + 1.3, WV - 1.3, WV + 1.3) for s in (-1, 1)]
+	wh = [(min(a, b), max(a, b), c, d) for a, b, c, d in wh]
+	wall(t["Shutters"], -hw + 0.1, hw - 0.1, DF, HB0, wh, -T - 0.1, -T + 0.02)
+	for s in (-1, 1):
+		for u in (2.65, 6.8):
+			lbox(t["Board"], s * u - 0.12, s * u + 0.12, DF, HB0, -T - 0.14, -T - 0.08)  # (the liner's straps behind the posts)
+	vault_end(t)
+	back.put(body, t)
+
+	# THE VAULT: a glass shell on the head beams from the front's glass to the back's, four ribs between the end ribs (their
+	# feet on the head beams), seven purlins running through them on the ribs' backs, a glazing bar mid-bay; a rivet where a
+	# purlin crosses a rib at the 45, 90 and 135 degrees of the first and last, at the 90 of the two between
+	n = 24
+	zr = [Z0 + (Z1 - Z0) * j / (nrib + 1) for j in range(nrib + 2)]
+	for k in range(n):
+		a0, a1 = math.pi * k / n, math.pi * (k + 1) / n
+		lo, hi = (a0, a1) if k < n // 2 else (a1, a0)
+		sec = [ell(hw, top, rise, lo, -0.12), ell(hw, top, rise, lo, 0.0), ell(hw, top, rise, hi, 0.0), ell(hw, top, rise, hi, -0.12)]
+		G.sweep(body["Wall"], [[(x, -z, y) for x, y in sec] for z in (Z0 + 0.05, Z1 - 0.05)])
+	for z in zr[1:-1]:
+		secs = []
+		for k in range(n + 1):
+			(x0, y0), (x1, y1) = (ell(hw, top, rise, math.pi * k / n, gg) for gg in (-0.12, 0.4))
+			secs.append([(x0, -(z - 0.2), y0), (x1, -(z - 0.2), y1), (x1, -(z + 0.2), y1), (x0, -(z + 0.2), y0)])
+		G.sweep(beam, secs)
+	for j, z in enumerate(zr[1:-1], 1):
+		for k in ((2, 4, 6) if j in (1, nrib) else (4,)):
+			a = math.pi * k / 8
+			x, y = ell(hw, top, rise, a, 0.39)
+			nx, ny = rise * math.cos(a), hw * math.sin(a)
+			ln = math.hypot(nx, ny)
+			G.stud(body["Iron"], (x, -z, y), (nx / ln, 0, ny / ln), RV)
+	for z0, z1 in zip(zr, zr[1:]):
+		z = (z0 + z1) / 2
+		secs = []
+		for k in range(13):
+			(x0, y0), (x1, y1) = (ell(hw, top, rise, math.pi * k / 12, gg) for gg in (-0.12, 0.2))
+			secs.append([(x0, -(z - 0.04), y0), (x1, -(z - 0.04), y1), (x1, -(z + 0.04), y1), (x0, -(z + 0.04), y0)])
+		G.sweep(beam, secs)
+	for k in range(1, 8):
+		x, y = ell(hw, top, rise, math.pi * k / 8, 0.26)
+		roll(beam, (x, -(Z0 - 0.15), y), (x, -(Z1 + 0.15), y), 0.1, 6)
 
 
 def dock_set(era):
@@ -10130,69 +10300,7 @@ def dock_set(era):
 			F.put(st, t)
 		d_roof(st, y2)
 	elif era == 4:
-		# A STEEL AND GLASS BOATHOUSE (the glass is the game's): steel foot walls under a cap, riveted posts and rails,
-		# a shingled barrel vault under ribs, a two-tone ring between two riveted pylons round the open front, a
-		# riveted steel back wall with its door under the lunette's bars
-		low, cap, roof = body["Lower"], body["Frame"], body["Roof"]
-		wy, mid = DF + 2.4, DF + 4.7  # the foot walls' top, the rail
-		for s in (-1, 1):
-			x, xr = s * (hw - 0.35), s * (hw - 0.3)
-			mbox(low, s * (hw - T), s * hw, DF, wy, Z0, Z1)
-			mbox(cap, x - 0.45, x + 0.45, wy, wy + 0.3, Z0 + 1.7, Z1 + 0.1, 0.04)
-			for k in range(3):
-				z = Z0 + 0.35 + k * (Z1 - Z0 - 0.7) / 2
-				mbox(board, x - 0.38, x + 0.38, DF, top - 0.02, z - 0.38, z + 0.38, 0.04)
-				for j in range(3):
-					G.stud(gold, (s * (hw + 0.03), -z, DF + 1.2 + j * 2.3), (s, 0, 0), 0.12)
-			for k in range(2):
-				for j in (1, 2):
-					z = Z0 + 0.35 + (k + j / 3) * (Z1 - Z0 - 0.7) / 2
-					mbox(board, xr - 0.12, xr + 0.12, wy + 0.3, top - 0.5, z - 0.09, z + 0.09)
-			mbox(board, xr - 0.27, xr + 0.27, top - 0.52, top + 0.02, Z0 + 1.7, Z1, 0.04)
-			mbox(board, xr - 0.26, xr + 0.26, mid - 0.21, mid + 0.21, Z0 + 1.7, Z1)
-			# the front pylon: riveted steel on a slate foot, a pale band and a brass one
-			px = s * (hw - 0.95)
-			mbox(board, px - 1.11, px + 1.11, 0.0, top + 2.02, Z0 - 0.51, Z0 + 1.71, 0.05)
-			mbox(stone, px - 1.28, px + 1.28, -0.3, DF + 0.7, Z0 - 0.68, Z0 + 1.88, 0.06)
-			mbox(cap, px - 1.2, px + 1.2, DF + 2.4, DF + 2.7, Z0 - 0.6, Z0 + 1.8, 0.04)
-			mbox(gold, px - 1.2, px + 1.2, top - 0.4, top, Z0 - 0.6, Z0 + 1.8, 0.04)
-			for dx in (-0.75, 0.75):
-				for k in range(3):
-					G.stud(gold, (px + dx, -(Z0 - 0.51), DF + 1.5 + k * 2.6), (0, 1, 0), 0.15)
-		t = mk()
-		wall(t["Lower"], -hw, hw, DF, top)
-		lbox(t["Frame"], -hw - 0.1, hw + 0.1, top - 0.3, top + 0.2, -0.75, 0.2, 0.04)
-		for s in (-1, 1):
-			lbox(t["Frame"], s * 1.3, s * (hw + 0.1), wy, wy + 0.3, 0, 0.16, 0.04)
-			lbox(t["Frame"], s * 1.0, s * 1.3, DF, DF + 3.6, -0.06, 0.26, 0.05)
-			for v in (DF + 0.6, DF + 1.8, DF + 3.0):
-				G.stud(t["Gold"], (s * 0.7, 0.1, v), (0, 1, 0), 0.1)
-		for k in range(1, 8):
-			u = -hw + k * hw / 4
-			if abs(u) > 1.5:
-				lbox(t["Board"], u - 0.16, u + 0.16, DF, top - 0.3, 0, 0.14, 0.03)
-				for v in (DF + 1.2, DF + 4.4):
-					G.stud(t["Gold"], (u, 0.14, v), (0, 1, 0), 0.12)
-		lbox(t["Board"], -1.0, 1.0, DF, DF + 3.6, 0, 0.1)
-		lbox(t["Frame"], -1.4, 1.4, DF + 3.6, DF + 3.95, -0.06, 0.3, 0.05)
-		for k in range(1, 8):  # (the lunette's bars, outside the game's glass)
-			u, v = arch_at(hw - 0.3, top + 0.2, rise - 0.5, math.radians(k * 22.5))
-			G.bar(t["Board"], (0, -0.13, top + 0.2), (u, -0.13, v), 0.14, 0.12)
-		back.put(body, t)
-		t = mk()
-		for i in range(15):
-			big = i % 2 == 0
-			ring_band(t["Frame" if big else "Board"], hw, top, rise, -0.25, 0.7 if big else 0.6, -0.45,
-				0.5 if big else 0.42, math.pi * i / 15 + 0.008, math.pi * (i + 1) / 15 - 0.008, 3)
-			if big:
-				u, v = arch_at(hw, top, rise, math.pi * (i + 0.5) / 15, 0.22)
-				G.stud(t["Gold"], (u, 0.5, v), (0, 1, 0), 0.16)
-		front.put(body, t)
-		mbox(board, -hw + 1.0, hw - 1.0, top - 0.72, top + 0.02, Z0 - 0.02, Z0 + 0.72, 0.04)
-		for k in range(-7, 8):
-			G.stud(gold, (k * 0.9, -(Z0 - 0.02), top - 0.35), (0, 1, 0), 0.1)
-		barrel(roof, board, hw, top, rise, Z0, Z1, [(Z0 + 0.2 + k * (Z1 - Z0 - 0.4) / 2, 0.22) for k in range(3)], 0.2,
-			(-0.25, 0.45), 7)
+		dock4(body, mk, front, back, sides, hw, Z0, Z1, top, rise)
 	else:
 		# A MARBLE BOATHOUSE: walls with pilasters under a gold cornice, two corner piers on stone feet under gold caps,
 		# an entablature with a gold frieze, dentils and a cornice over the portico (its columns are the game's). Its

@@ -357,18 +357,6 @@
 			"TrainingVault5_Wall": 115752264773303
 		}
 	},
-	"DockBody4": {
-		"model": 98440498931867,
-		"texture": 0,
-		"pieces": {
-			"DockBody4_Board": 97726520538443,
-			"DockBody4_Frame": 124229111162800,
-			"DockBody4_Gold": 124596175075827,
-			"DockBody4_Lower": 85119558231657,
-			"DockBody4_Roof": 86717094914554,
-			"DockBody4_Stone": 74532824492941
-		}
-	},
 	"DockBody5": {
 		"model": 132505888759249,
 		"texture": 0,
@@ -1709,6 +1697,21 @@
 			"TrainingBody4_Shutters": 137490970006778,
 			"TrainingBody4_Stone": 79605989519745,
 			"TrainingBody4_Wall": 107012451273679
+		}
+	},
+	"DockBody4": {
+		"model": 130672337718089,
+		"texture": 0,
+		"pieces": {
+			"DockBody4_Beam": 114838643118043,
+			"DockBody4_Board": 88708187234266,
+			"DockBody4_Frame": 121188867459671,
+			"DockBody4_Gold": 86480298522300,
+			"DockBody4_Iron": 129208293508395,
+			"DockBody4_Lower": 102808280427705,
+			"DockBody4_Shutters": 130174174014002,
+			"DockBody4_Stone": 79921730842401,
+			"DockBody4_Wall": 77243633013261
 		}
 	}
 }

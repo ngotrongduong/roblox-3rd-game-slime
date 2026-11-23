@@ -198,8 +198,8 @@ local LOOKS: { Look } = {
 	{ -- 4 slime tech
 		hw = 8.4,
 		depth = 10.4,
-		wallH = 7,
-		rise = 8.4,
+		wallH = 6.4, -- (the sheet's walls are low and its vault wide: 6.4 and 4.6, as the Training Hall's era 4)
+		rise = 4.6,
 		wall = C(104, 230, 206), -- (the sheet's mint glass)
 		lower = C(112, 108, 106),
 		stone = C(92, 94, 100),
@@ -340,6 +340,13 @@ local function raise(m: Instance, area: CFrame, level: number)
 		glow.Brightness = brightness
 		glow.Parent = p
 	end
+	-- a glowing goo tube `h` high standing on (x, y, z), in brass collars (the steel era's, as the Training Hall's)
+	local function gooTube(x: number, y: number, z: number, h: number)
+		b.cyl("GooTube", 0.26, h, b.at(x, y + h / 2, z), GOO, M.Neon, false)
+		for _, k in { 0.1, h - 0.1 } do
+			b.cyl("GooTubeCollar", 0.36, 0.2, b.at(x, y + k, z), L.gold, bigGold, false)
+		end
+	end
 	-- THE BLENDER PIECES (docs/areas/village-v2/hard-pieces.md): meshes of the library kit, nil while one is not
 	-- there (not uploaded yet, or it did not load): the caller then builds its stand-in from parts.
 	local function piece(
@@ -374,7 +381,8 @@ local function raise(m: Instance, area: CFrame, level: number)
 		{ "Shutters", PLANK },
 		{ "White", WHITE },
 		{ "Red", RED },
-		{ "Iron", IRON }, -- (the rivets in the hamlet's gables, dark as the Granary's)
+		-- (the rivets: dark in the hamlet's gables, as the Granary's; GOLD on the steel era's frames)
+		if era == 4 then { "Iron", L.gold, bigGold } else { "Iron", IRON },
 	}
 	-- OUR WINDOWS (tools/blender/window_framed.py; as the Training Hall's): the hamlet's lashed one at `cf`, `s` times
 	-- its size, its surround in the timber, its lashings in rope
@@ -940,6 +948,7 @@ local function raise(m: Instance, area: CFrame, level: number)
 		end
 	end
 	local lampX, frontZ = hw - 0.35, HZ - 0.16 -- where the two front lanterns hang (f1) and the front's outer face
+	local lampY = FLOOR + 3.6
 	local fishY, fishZ, fishR = top + 2.3, HZ - 0.06, 2 -- the fish's middle and half its width
 	-- (a header as long as the part build's stands out of the body's roof)
 	local header = if bodied then hw * 2 - 0.2 else hw * 2 + 0.6
@@ -1117,6 +1126,35 @@ local function raise(m: Instance, area: CFrame, level: number)
 		gableTimber(top, za - 0.1)
 		lampX, frontZ = hw - 0.95, HZ - 0.5 -- (the lanterns hang on the shoulders: the arch takes the wall between)
 		fishY, fishZ, fishR = top + 2.45, za - 0.06, 1.6
+	elseif era == 4 and bodied then
+		-- A STEEL AND GLASS BOATHOUSE (remodelled on its four-side sheet: docs/areas/village-v2/dock-remodel.md, "Era 4"):
+		-- the whole front open between two pylons under a head beam, X-braced steel panels on the sides, the plank door
+		-- between two posts a side at the back, a glass barrel vault on ribs. Under the body every solid part below stays
+		-- inside it, as the wall a player walks against; the vault is the body's alone
+		walls(FLOOR, top, L.wall)
+		local tubeY, tubeH = FLOOR + 2.2, 2.4
+		for _, s in { -1, 1 } do
+			-- (a pylon: the body's, 2.46 across by 2.18 deep, its middle 7.43 out; the head beam runs over it)
+			b.box("Pylon", 2.46, top - FLOOR, 2.18, b.at(BX + s * 7.43, (FLOOR + top) / 2, HZ + 0.61), L.board)
+			-- the goo tubes: one in each pylon's upper stage, two on each side's mid posts, two a side on the back's
+			-- posts (the body's, between its plain steel panels)
+			gooTube(BX + s * 7.43, FLOOR + 3.1, HZ - 0.1, 2.2)
+			if f >= 11 then
+				battlement(BX + s * 7.43, top + 0.5, HZ + 0.61, 2.2, 2.2, L.lower, L.gold) -- (f11, on the body's cap)
+			end
+			for _, dz in { 4.3, 6.9 } do
+				gooTube(BX + s * (hw + 0.12), tubeY, HZ + dz, tubeH)
+			end
+			for _, u in { 2.65, 6.8 } do
+				gooTube(BX + s * u, tubeY, zb + 0.12, tubeH)
+			end
+			-- our square windows, either side of the back door, seen from both sides (the body's walls stay whole behind
+			-- them: window_cut opens them)
+			squareBoth(BX + s * 4.8, FLOOR + 3.3, zb, V(0, 0, 1), 0.8)
+		end
+		b.box("FrontTie", hw * 2, 0.9, 1.3, b.at(BX, top - 0.45, HZ + 0.23), L.board)
+		lampX, frontZ, lampY = 7.43, HZ - 0.48, FLOOR + 1.9
+		fishY, fishZ, fishR = top + 2.2, HZ - 0.05, 1.4
 	elseif era == 4 then
 		-- a steel portal, glass walls on a steel foot, the vault springing from the walls' top
 		for _, s in { -1, 1 } do
@@ -1236,7 +1274,7 @@ local function raise(m: Instance, area: CFrame, level: number)
 		emblem(BX, fishY, fishZ, fishR)
 		-- f1: a lantern on each of the two front posts (the left one lit)
 		for _, s in { -1, 1 } do
-			lamp(b.face(BX + s * lampX, FLOOR + 3.6, frontZ - 0.02, FRONT), 0.55, s > 0)
+			lamp(b.face(BX + s * lampX, lampY, frontZ - 0.02, FRONT), 0.55, s > 0)
 		end
 	end
 
@@ -1248,6 +1286,9 @@ local function raise(m: Instance, area: CFrame, level: number)
 	if era == 2 and bodied then
 		-- (era 2's back window stands behind the back wall's net: it hangs on the windowless side wall, past the barrels)
 		net(b.face(x1 - T - 0.15, FLOOR + 4.6, zc + 2, V(-1, 0, 0)), 4.6, 3)
+	elseif era == 4 and bodied then
+		-- (era 4's back windows too: the net hangs on the plain side wall, over the barrels)
+		net(b.face(x1 - T - 0.15, FLOOR + 4.2, zc + 2, V(-1, 0, 0)), 4.6, 3)
 	elseif era == 3 and bodied then
 		-- (era 3's back windows too: a narrower net between the side wall's two windows)
 		net(b.face(x1 - T - 0.15, FLOOR + 5.2, HZ + 4.8, V(-1, 0, 0)), 2.4, 3)
@@ -1565,6 +1606,9 @@ local function raise(m: Instance, area: CFrame, level: number)
 	-- f17: a round tank of glowing goo at the lighthouse's foot (at the capital: blue glass in gold bands)
 	if f >= 17 then
 		local tx, tz = LX + 4.6, LZ - 2.3
+		if era == 4 and bodied then
+			tx, tz = LX + 5.0, LZ -- (square to the shaft, so the branch below runs straight)
+		end
 		if era == 4 then
 			local tank = painted("GooTank_Glass", b.at(tx, 0, tz), 1.15)
 			if tank then
@@ -1572,14 +1616,36 @@ local function raise(m: Instance, area: CFrame, level: number)
 			else
 				b.silo(tx, 0, tz, 1.4, 3.6, PANE, L.board, "dome", L.board, GOO)
 			end
-			b.rod("TankPipe", 0.2, V(tx - 1.3, 2.6, tz + 0.6), V(LX + 2.2, 2.6, LZ - 0.6), L.accent, M.Metal)
+			if bodied then
+				-- THE BRANCH (r 0.2, copper): from the tank's wall (x tx - 1.6) straight in -x into the shaft's wall at the same
+				-- z and y 2.6, between its ribs and under its first hoop; a brass collar where it meets each. It feeds the
+				-- tower's goo lamp
+				local xw = LX + 2.5 - 0.6 * (2.6 - 1.1) / (8.5 + 2.6 * grown)
+				b.rod("Pipe", 0.2, V(tx - 1.45, 2.6, tz), V(xw - 0.15, 2.6, tz), L.accent, M.Metal)
+				for _, x in { tx - 1.6, xw } do
+					b.rod("PipeCollar", 0.28, V(x - 0.08, 2.6, tz), V(x + 0.08, 2.6, tz), L.gold, bigGold)
+				end
+			else
+				b.rod("TankPipe", 0.2, V(tx - 1.3, 2.6, tz + 0.6), V(LX + 2.2, 2.6, LZ - 0.6), L.accent, M.Metal)
+			end
 		else
 			b.silo(tx, 0, tz, 1.4, 3.6, DOME, L.gold, "dome", L.gold)
 		end
 	end
 	-- f16: copper pipes from the lighthouse up over the vault and down to a valve at the house's right foot (the
 	-- capital hangs lanterns in its portico instead: pipes do not belong on marble)
-	if era == 4 and f >= 16 then
+	if era == 4 and f >= 16 and bodied then
+		-- THE MAIN (r 0.3, copper): from the lighthouse shaft's wall at z 32.5, y 6.35, straight in -x across the gap to the
+		-- boss on the house's right head beam (the body's, 6.94 out), a brass collar where it meets each. It feeds the
+		-- glasshouse. (The sheet's pipes arc roof to roof over the glass and end in the air: not built.)
+		local y = top - 0.45
+		local xw = LX - (2.5 - 0.6 * (y - 1.1) / (8.5 + 2.6 * grown))
+		local xh = BX + hw + 0.42 + 0.12
+		b.rod("Pipe", 0.3, V(xw + 0.15, y, LZ), V(xh - 0.05, y, LZ), L.accent, bigGold)
+		for _, x in { xw, xh } do
+			b.rod("PipeCollar", 0.42, V(x - 0.08, y, LZ), V(x + 0.08, y, LZ), L.gold, bigGold)
+		end
+	elseif era == 4 and f >= 16 then
 		local pz = HZ - 0.9
 		local points = { V(LX - 2.2, 0, LZ), V(LX - 2.2, 0, pz) }
 		for k = 1, 7 do

@@ -118,7 +118,12 @@
   - The owner's note on the Kitchen's vault-end grid ("những thanh này nó đâu có giao nhau?"): every glass end's grid is
     now one lattice in its frame, bars running into the end rib or ring, the frame proudest (landmark-build item 24);
     fixed on the Kitchen (vault and clerestory ends), Garden, Breeding House and Training Hall; the Granary's tie rivets
-    moved under the glazing bars. Re-uploaded, seen in Play (`review/kitchen-era4-grid-*.jpg`). Next: the Dock's era 4.
+    moved under the glazing bars. Re-uploaded, seen in Play (`review/kitchen-era4-grid-*.jpg`).
+  - The Dock's era 4 built as a building (`dock-remodel.md`, "Era 4"): slate plinth, a steel frame by rank, the front
+    wide open between two piers under a main beam with knee braces, a glass end in one lattice round the fish ring, a
+    glass barrel vault, a plank door between two windows at the back; copper pipes from the lighthouse shaft into the
+    hall's beam and from the goo tank into the shaft. `DockBody4` (5,748 triangles) uploaded, 4 of 4 window faces open,
+    seen at level 40 (`review/dock-era4-l40-*.jpg`). All six houses' era 4 are done. Not seen: a phone, levels 31-39.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 

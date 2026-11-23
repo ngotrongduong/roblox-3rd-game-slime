@@ -7080,120 +7080,177 @@
   "objects": {
    "DockBody4_Stone": {
     "size_studs_xyz": [
-     17.46,
-     1.4,
-     2.56
+     17.621,
+     0.9,
+     11.4
     ],
     "centre_studs_xyz": [
      -2.0,
-     0.4,
-     29.2
+     0.85,
+     33.6
     ],
-    "triangles": 88,
+    "triangles": 408,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 18.258
+    "signed_volume": 24.242
+   },
+   "DockBody4_Wall": {
+    "size_studs_xyz": [
+     16.8,
+     4.6,
+     10.3
+    ],
+    "centre_studs_xyz": [
+     -2.0,
+     9.1,
+     33.8
+    ],
+    "triangles": 480,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 43.092
    },
    "DockBody4_Lower": {
     "size_studs_xyz": [
-     16.8,
-     7.0,
-     10.4
+     17.621,
+     6.4,
+     11.29
     ],
     "centre_studs_xyz": [
      -2.0,
-     3.9,
-     33.8
+     3.6,
+     33.765
     ],
-    "triangles": 36,
+    "triangles": 428,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 100.512
+    "signed_volume": 167.531
+   },
+   "DockBody4_Beam": {
+    "size_studs_xyz": [
+     17.76,
+     11.4,
+     11.24
+    ],
+    "centre_studs_xyz": [
+     -1.94,
+     6.1,
+     33.8
+    ],
+    "triangles": 3192,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 108.563
    },
    "DockBody4_Gold": {
     "size_studs_xyz": [
-     17.435,
-     15.079,
-     11.266
+     0.36,
+     0.342,
+     0.069
     ],
     "centre_studs_xyz": [
-     -2.015,
-     8.444,
-     33.603
+     -2.5,
+     2.3,
+     39.12
     ],
-    "triangles": 1508,
+    "triangles": 120,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 4.739
+    "signed_volume": 0.003
    },
    "DockBody4_Board": {
     "size_studs_xyz": [
-     17.7,
-     16.395,
-     11.05
+     13.84,
+     5.5,
+     0.9
     ],
     "centre_studs_xyz": [
      -2.0,
-     8.198,
-     33.615
+     3.15,
+     38.71
     ],
-    "triangles": 1696,
+    "triangles": 136,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 174.15
-   },
-   "DockBody4_Roof": {
-    "size_studs_xyz": [
-     17.2,
-     8.51,
-     10.4
-    ],
-    "centre_studs_xyz": [
-     -2.0,
-     11.655,
-     33.8
-    ],
-    "triangles": 192,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 83.162
+    "signed_volume": 0.434
    },
    "DockBody4_Frame": {
     "size_studs_xyz": [
-     18.199,
-     16.042,
-     11.3
+     17.521,
+     4.3,
+     2.38
     ],
     "centre_studs_xyz": [
      -2.0,
-     8.421,
-     33.65
+     5.15,
+     29.21
     ],
-    "triangles": 664,
+    "triangles": 176,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 29.795
+    "signed_volume": 10.043
+   },
+   "DockBody4_Shutters": {
+    "size_studs_xyz": [
+     16.6,
+     5.5,
+     0.79
+    ],
+    "centre_studs_xyz": [
+     -2.0,
+     3.15,
+     38.695
+    ],
+    "triangles": 168,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 10.16
+   },
+   "DockBody4_Iron": {
+    "size_studs_xyz": [
+     17.252,
+     8.237,
+     11.339
+    ],
+    "centre_studs_xyz": [
+     -2.0,
+     7.773,
+     33.758
+    ],
+    "triangles": 640,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.073
    }
   },
-  "triangles": 4184
+  "triangles": 5748
  },
  "DockBody5": {
   "objects": {
