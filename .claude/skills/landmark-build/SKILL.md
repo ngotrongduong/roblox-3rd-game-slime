@@ -545,6 +545,13 @@ hơn." All six landmarks wear Blender bodies; now ONE building a session, in the
       ở những chỗ giao nhau": steel is ranked as timber is (25: eave and head beams, arch rings and end ribs the main;
       posts set back; vault ribs the middle; purlins and glazing bars thinner; braces thinnest), every member lands on
       the one it meets (22), and each rivet sits at the crossing's middle by this item, now that gold shows it.
+      **A glass end's grid is ONE lattice in its frame** (the owner, 2026-11-23, on the Kitchen's vault end: "những
+      thanh này nó đâu có giao nhau?"; the mullions stopped 0.3 under the curve, the rails 0.2 short of it, the end rib
+      sat 0.35 BEHIND the bars' faces, so every bar ended in the air): every mullion stands on a sill or beam and runs
+      up INTO the end rib's or ring's band (its top measured at the mullion's INNER edge, + 0.15), every rail runs from
+      band to band (its end at the curve at its LOWER edge, + 0.15 to 0.3, inside the band's outer line), and the frame
+      is the proudest: ring or end rib > rails > mullions, so the bars' ends hide behind it. Never `curve - 0.x` for a
+      bar's end. A rivet on the running bar at each crossing in sight, none hidden behind an emblem or on no crossing.
     - **Copper pipes join like a plumber's run** (the owner, 2026-11-23: "vị trí kích thước các ống đồng liên kết giữa
       các kiến trúc của toàn bộ hệ thống mỗi căn nhà cần phải sắp xếp hợp lý và khoa học. ví dụ các ống đồng phải kết
       nối trực tiếp vào đỉnh hoặc thân của silo thay vì chỉ chạm vào đỉnh nhọn của silo. các vị trí kết nối khác với

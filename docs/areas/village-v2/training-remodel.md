@@ -177,3 +177,82 @@ square windows in the middle of their bays. Walked in from 40 out to the hall's 
 wall's inner face (19.3 from the middle). From straight at the right side the storey's middle window stands half
 behind the turret (the sheet's turret against that wall), hidden from the front corner where players stand. Shots
 `review/training-era3-*.jpg`.
+
+## Era 4 (levels 31 to 40), 2026-11-23
+
+Sheet `docs/areas/village-v2/views/training_views_era4.webp` (2x2: front, left / back, right), lined with
+`tools/map/sheet_grid.py`: 26.9 px a stud, ground y 462, the hall 22.8 wide. Measured over the floor (module y = 0.4 + h):
+wall top 6.6, plinth 1.0, vault crest 10.9-11.2, the front fan's ring centre 8.7 (radius about 3.0), the arch's inner
+half 7.9 / spring 4.2 / crown 6.2, lanterns at x +-9.3 h 3.8, side windows glass h 2.1-4.6, back door about 3.2 wide to
+h 5.2. Builder: `training4()` (called from the `era == 4` branch of `training_set`) in `tools/blender/landmark_bodies.py`;
+the pieces are `TrainingBody4` (the hall, 31-40), `TrainingTower4` / `TrainingTall4` (unchanged). Footprint kept: half
+width 11.4, depth 13.2 (the sheet's side views draw a hall about 20 deep, which the village's plot cannot take); wallH 6.0
+to 6.7 and rise 8.4 to 4.6 (the sheet's vault is low and wide).
+
+Built as a building, not as the sheet (landmark-build item 29). The sheet's absurd points and what is built instead:
+
+- (a) the round tower overlaps the hall's corner on the front view and stands clear on the others: it stays the module's,
+  0.5 off the left wall, with a pipe across the gap.
+- (b) the copper pipes arc roof to roof over the glass, and one ends in the air at the tower's foot: two pipes, each from
+  a real port to a real port (below).
+- (c) the vault is tiered domes: one glass barrel on the head beams, ribs and purlins over it.
+- (d) gold rivets cover every edge: placed at crossings only, on the running member's middle line (item 24), 8 on the
+  front, 8 on the back, 2 on each side, 8 on the vault; the audit's NOT-IRON is the point (the `Iron` slot is gold).
+- (e) beams stand on stone blocks drawn as a flat panel: stone courses of single blocks as geometry on one plinth course.
+
+Steel by rank (item 25, `RANK_FACE`): the head beam, the arch ring and the end ribs proudest (0.42 out), the plinth band
+next (0.34), pilasters and corner posts behind (0.26), the vault's ribs between, purlins and glazing bars thinner,
+the fan's spokes thinnest. Every member lands on the one it meets: the pilasters end under the head beam and on the
+plinth band, the corner post is one a corner and both walls run into it, the arch ring's legs stand on the plinth band, the
+head beam is cut to the ring.
+
+| What | Drawing | Game before | New |
+|------|---------|-------------|-----|
+| plinth | one course, 0 to 1.0 | slate foot walls to 2.4 | one stone course 1.0 high all round, a steel band on it to 1.35 |
+| walls | dark blocks, iron bands, pilasters | glass above 2.4 | block courses 1.35 to 5.8, a head beam 5.8 to 6.7, two pilasters a side, one pilaster between each pair of back windows and either side of the door |
+| front | one great open arch, ring about 0.7, timber inside | ring on piers, lunette struts | arch half 7.7, spring 4.4, rise 1.9, ring 0.7 (`Frame`) on legs, a timber liner (`Shutters`) in it; front walls beside it in courses; arch stays open and walkable |
+| fan | half-round fanlight over a shield in a round ring | lunette bars | a ring (radius 2.8, 0.5 wide) at h 8.3 on two posts landing on the head beam, the lower half only in front (the shield is the module's, radius 2.1); spokes in the back's |
+| vault | glass barrel in riveted ribs | glass slab, 4 ribs | 24-segment glass shell, 4 ribs between the end ribs, 7 purlins, glazing bars mid-bay |
+| back | plank door in a steel arch, arched windows either side | slab wall | door half 1.4, spring 3.8, rise 1.4, ring 0.4, two boards, a gold ring handle; four windows at x +-4.3 and +-8.2 |
+| colours | dark stone, grey steel, mint glass, gold rivets | as the Look | `Lower` / `Stone` / `Beam` / `Frame` the Look's greys; `Iron` gold (236, 186, 84) in `Metal` |
+
+### What the module does (`TrainingHall.luau`)
+
+`LOOKS[4]` wallH 6.7, rise 4.6. The hall branch is the Training Hall's era-3 way: a plain slab for each wall (the walls a
+player walks against, ghost colliders under the body), the front walls beside the arch (x 8.4 to 11.4), the lamps at
+x +-9.4, y 3.8 on the front, the battlement on the body's pier caps (from 11), the shield in the fan ring at y 8.7 over the
+floor (radius 2.1). Our windows (`Window_Arch`, 1.05 x 1.4, centre h 3.5): the right side at z 19.97, 24 and 28.03, the left
+side at 24 and 28.03 (its front bay stands behind the tower: none), on both faces, the back at x +-4.3 and +-8.2 on both faces. The
+back wall is whole: `window_cut` opens them. The `Iron` slot wears the era's gold. Old parts (side glass, posts, rivets,
+fan) are gone.
+
+Pipes (each pipe's two ends and run; collars where it enters a wall):
+
+- MAIN, r 0.4, copper: from the tower's solid wall at z 20.04 (below its tank, y 9.4) straight in +x across the 0.5 gap
+  to the steel boss on the vault's second rib (x -10.9, y 8.8 to 10, z 20.04): tower wall port to roof-rib boss. It feeds
+  the hall's glasshouse.
+- BRANCH, r 0.28, copper: from the tower's wall at z 21.0, y 3.8, straight into the hall's left wall (x -11.5) in its
+  blank front bay: tower port to hall wall port. It brings the tank's goo to the hall.
+
+Neither touches a dome's tip, a finial, a curve's edge or a glass pane.
+
+### Numbers
+
+Triangles: TrainingBody4 8,196 (was 3,200 about), per slot Stone 2,172, Wall 480, Lower 1,232, Beam 2,496, Gold 120,
+Board 88, Frame 652, Shutters 396, Iron 560. Rivet audit: only NOT-IRON (gold on purpose), no SIZE, DOUBLE or DENSE
+flag on any face. The rows in `ConfigMeshyKit.luau` are `mesh = 0` until the owner imports the nine slots; the old
+`TrainingBody4` entry is gone from `village_ids.json`, so the shell parts show until then.
+
+Round 1 (renders, self-judged, no fresh judge agent available): front, back, left and the corner view read as the sheet:
+the great arch open, the fan ring, the glass barrel in steel ribs, the back door in its arch. Round 2 found no change
+worth a second build. What still differs: the sheet's pilaster and rivet density (the audit caps it), the green tint of
+the glass (the game's), the side views' depth (13.2 here), the tower overlapping the hall's corner, the tiered domes.
+
+Checks (2026-11-23): `check.ps1` CHECK OK (855 tests); `types.ps1 src/server` 8 findings, the known ones in Dungeon,
+ArenaFight and ArenaBots.
+
+In the game (2026-11-23, the orchestrator): the end grids' rail now runs from inside the fan's post or ring into the end
+rib's band and the mullions up into it (they stopped 0.3 and 0.1 short: the owner's note on the Kitchen, "những thanh này
+nó đâu có giao nhau?"); `openings.json` `Training4` 18 openings (9 windows, both faces), the body re-cut (18 of 18
+opened, 9,006 triangles), uploaded, seen in Play at level 40 (`review/training-era4-l40-front.jpg`, `-back.jpg`). Not
+seen: a phone, levels 31-39.

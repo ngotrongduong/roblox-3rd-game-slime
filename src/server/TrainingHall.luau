@@ -184,8 +184,8 @@ local LOOKS: { Look } = {
 	{ -- 4 slime tech
 		hw = 11.4,
 		depth = 13.2,
-		wallH = 6,
-		rise = 8.4,
+		wallH = 6.7,
+		rise = 4.6,
 		wall = C(104, 230, 206), -- (the sheet's mint glass)
 		lower = C(112, 108, 106),
 		stone = C(92, 94, 100),
@@ -368,7 +368,8 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		{ "Frame", L.frame },
 		{ "Glass", L.glass, M.Neon },
 		{ "Shutters", PLANK },
-		{ "Iron", IRON }, -- (the rivets in the gables, dark as the Granary's)
+		-- (the rivets in the gables, dark as the Granary's; at era 4 gold, as the sheet's studs)
+		if era == 4 then { "Iron", L.gold, bigGold } else { "Iron", IRON },
 	}
 	-- OUR WINDOWS (tools/blender/window_framed.py; as the Breeding House's): the hamlet's lashed one at `cf`, `s` times
 	-- its size, its surround in the timber, its lashings in rope
@@ -520,14 +521,6 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 			b.lantern(face, L.glass, IRON, lit)
 		elseif lit then
 			light(kit, L.glass, 14, 0.6)
-		end
-	end
-	-- a pipe through `points` (in the frame), a fitting at every bend and at its end
-	local function pipe(points: { Vector3 }, r: number, colour: Color3)
-		for i = 1, #points - 1 do
-			b.rod("Pipe", r, points[i], points[i + 1], colour, bigGold)
-			local p = points[i + 1]
-			b.ball("PipeJoint", r * 1.5, b.at(p.X, p.Y, p.Z), L.gold, bigGold)
 		end
 	end
 	-- a glowing goo tube `h` high standing on (x, y, z), in brass collars
@@ -1408,42 +1401,31 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		shieldFace = b.face(0, (if f >= 14 then y2 else top + 0.35) + 1.95, HZ - 0.35, FRONT)
 		interior(hw - T, zb - T, FLOOR + 0.2, top - 1.4)
 	elseif era == 4 then
-		-- A STEEL AND TEAL GLASS VAULT on steel piers, open to the front under a lunette of steel struts
+		-- THE ARMOURED HALL (remodelled on its four-side sheet: docs/areas/village-v2/training-remodel.md, "Era 4"):
+		-- dark stone walls in steel under a glass barrel vault, one great open arch in the front. Under the body every
+		-- solid part below stays inside it, as the wall a player walks against; the vault's glass is the body's
 		slab("HallFloor", -hw - 0.3, hw + 0.3, FLOOR, FLOOR + 0.2, HZ - 0.8, zb + 0.2, hallFloor)
 		for _, s in { -1, 1 } do
-			slab("SideWall", s * (hw - T), s * hw, FLOOR, FLOOR + 2.4, HZ, zb, L.lower)
-			slab("SideGlass", s * (hw - 0.4), s * (hw - 0.2), FLOOR + 2.4, top, HZ, zb, L.wall)
-			for k = 0, 3 do
-				local z = HZ + 0.3 + k * (depth - 0.6) / 3
-				b.trim(
-					"SidePost",
-					0.5,
-					wallH - 2.4,
-					0.5,
-					b.at(s * (hw - 0.3), FLOOR + 2.4 + (wallH - 2.4) / 2, z),
-					L.beam
-				)
+			slab("SideWall", s * (hw - T), s * hw, FLOOR, top, HZ, zb, L.lower)
+			-- the front wall beside the great arch (its ring's legs at 7.7 + 0.7)
+			slab("FrontPier", s * 8.4, s * hw, FLOOR, top, HZ, HZ + T, L.lower)
+			b.trim("FrontPierCap", 2.3, 0.4, 1, b.at(s * 10.55, top + 0.25, HZ - 0.07), L.frame)
+			lamp(b.face(s * 9.4, FLOOR + 3.8, HZ - 0.15, FRONT), 0.9, true)
+			if f >= 11 then
+				battlement(s * 10.55, top + 0.5, HZ - 0.07, 1.8, 0.5, L.lower)
 			end
-			b.trim("SideRail", 0.5, 0.5, depth, b.at(s * (hw - 0.3), top - 0.25, zc), L.beam)
-			b.trim("SideCap", 0.9, 0.3, depth, b.at(s * (hw - 0.3), FLOOR + 2.55, zc), L.frame)
-			-- the front piers, riveted, a lantern on each
-			local x = s * (hw - 0.8)
-			slab("FrontPier", x - 1.1, x + 1.1, FLOOR, top + 0.6, HZ - 0.5, HZ + 0.8, L.lower)
-			b.trim("FrontPierCap", 2.6, 0.4, 1.7, b.at(x, top + 0.8, HZ + 0.15), L.frame)
-			b.trim("FrontPierFoot", 2.6, 0.7, 1.7, b.at(x, FLOOR + 0.35, HZ + 0.15), L.stone)
-			for k = 0, 2 do
-				for _, e in { -0.8, 0.8 } do
-					b.ball("Rivet", 0.16, b.at(x + e, FLOOR + 1.6 + k * 2.2, HZ - 0.5), L.gold, M.Metal)
+			-- our arched windows (a solid mass behind the front's is not seen through: none there): three in a side
+			-- wall, the first of the left one stands behind the tower
+			for _, z in { zc - 4.03, zc, zc + 4.03 } do
+				if not (s == -1 and z < zc - 1) then
+					archBoth(s * hw, FLOOR + 3.5, z, V(s, 0, 0), 1.05, 1.4)
 				end
 			end
-			lamp(b.face(x, FLOOR + 4.3, HZ - 0.5, FRONT), 0.9, true)
-			if f >= 11 then
-				battlement(x, top + 1, HZ + 0.15, 2.2, 1.3, L.lower)
-			end
 		end
-		slab("BackWall", -hw, hw, FLOOR, FLOOR + 2.4, zb - T, zb, L.lower)
-		slab("BackGlass", -hw, hw, FLOOR + 2.4, top, zb - 0.3, zb - 0.1, L.wall)
-		fan(0, hw - 0.3, top, rise - 0.3, zb - 0.2, L.wall)
+		slab("BackWall", -hw, hw, FLOOR, top, zb - T, zb, L.lower)
+		for _, x in { -8.2, -4.3, 4.3, 8.2 } do
+			archBoth(x, FLOOR + 3.5, zb, BACK, 1.05, 1.4)
+		end
 		archRing("VaultGlass", 0, hw, top, rise, zc, depth, 0.18, L.roof)
 		for k = 0, 3 do
 			archRing("VaultRib", 0, hw + 0.1, top, rise + 0.1, HZ + 0.2 + k * (depth - 0.4) / 3, 0.45, 0.5, L.beam)
@@ -1461,10 +1443,8 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		end
 		-- (a second steel ring half way out: the lunette is panes in a frame, not one pale sheet)
 		archRing("LunetteRing", 0, (hw - 0.5) * 0.64, top + 0.3, (rise - 0.5) * 0.64, HZ, 0.3, 0.26, L.beam)
-		if f >= 19 then
-			fan(0, hw - 0.5, top + 0.3, rise - 0.5, HZ + 0.15, L.wall)
-		end
-		shieldFace = b.face(0, top + rise * 0.47, HZ - 0.15, FRONT)
+		-- (the shield hangs in the body's fan ring, centre 8.3 over the floor)
+		shieldFace = b.face(0, FLOOR + 8.3, HZ - 0.15, FRONT)
 		interior(hw - T, zb - T, FLOOR + 0.2, top - 0.6)
 	else
 		-- A MARBLE HALL: four columns under an entablature and a pediment, a portico's depth in front of the wall,
@@ -1899,16 +1879,22 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 	end
 
 	if f >= 16 and era == 4 then
-		-- 16 copper pipes from the tower's top up over the hall's vault, and one down to a valve at its foot (the
-		-- capital hangs lanterns in its portico in their place)
-		local r, y = 0.4, FLOOR + 15.7
-		for i, x in { -hw * 0.4, hw * 0.12 } do
-			local z = tz - 2 + i * 1.5
-			local roofY = top + rise * math.sqrt(math.max(0, 1 - (x / hw) ^ 2))
-			pipe({ V(tx + tr * 0.5, y, z), V(x, y, z), V(x, roofY, z) }, r, L.accent)
+		-- 16 two copper pipes, each from a real port to a real port (the tower stands 0.5 off the hall's left wall;
+		-- the sheet's roof-to-roof arcs over the glass are absurd and not built): the MAIN run from the tower's solid
+		-- wall (below its tank) across the gap into the steel boss on the vault's second rib (the body's, x -10.9, y
+		-- 8.8 to 10, z 20.04); the BRANCH from the tower's wall into the hall's wall in its blank front bay, thinner.
+		-- A collar where each enters a wall
+		local function run(xa: number, xb: number, y: number, z: number, r: number)
+			b.rod("Pipe", r, V(xa, y, z), V(xb, y, z), L.accent, bigGold)
+			for _, x in { xa, xb } do
+				b.rod("PipeCollar", r * 1.5, V(x - 0.08, y, z), V(x + 0.08, y, z), L.gold, bigGold)
+			end
 		end
-		local zf = tz - tr - 0.35
-		pipe({ V(tx + 1.4, FLOOR + 7.5, zf), V(tx + 1.4, FLOOR + 1, zf), V(tx + tr + 1.1, FLOOR + 1, zf) }, r, L.accent)
+		local function wallX(z: number): number -- the tower's wall at depth z, facing the hall
+			return tx + math.sqrt(tr * tr - (z - tz) ^ 2)
+		end
+		run(wallX(20.04), -10.9, FLOOR + 9, 20.04, 0.4)
+		run(wallX(21), -hw - 0.1, FLOOR + 3.4, 21, 0.28)
 	end
 	if f >= 17 then
 		-- 17 two floodlight masts of steel lattice at the yard's back corners, clear of the tower's banner, lit (the

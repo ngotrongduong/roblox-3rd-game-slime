@@ -111,6 +111,14 @@
     plinth, one great arch with its bells, a glass barrel vault under the egg dome on a lit drum, the stone room with a
     straw hood and its chimney; two copper pipes from the goo tanks' tops into the dome's drum. `BreedingBody4`
     uploaded, 2 of 3 windows open, seen at level 40 (`review/breeding-era4-l40-*.jpg`). Not seen: a phone.
+  - The Training Hall's era 4 built as a building (`training-remodel.md`, "Era 4"): dark stone in a riveted steel frame,
+    one great open arch under a fan ring with the shield, a glass barrel vault, a plank door between four windows at the
+    back; two copper pipes from the tower into a rib boss and the left wall. `TrainingBody4` uploaded, 18 of 18 window
+    faces open, seen at level 40 (`review/training-era4-l40-*.jpg`).
+  - The owner's note on the Kitchen's vault-end grid ("những thanh này nó đâu có giao nhau?"): every glass end's grid is
+    now one lattice in its frame, bars running into the end rib or ring, the frame proudest (landmark-build item 24);
+    fixed on the Kitchen (vault and clerestory ends), Garden, Breeding House and Training Hall; the Granary's tie rivets
+    moved under the glazing bars. Re-uploaded, seen in Play (`review/kitchen-era4-grid-*.jpg`). Next: the Dock's era 4.
 - **Not verified**: a phone view; the Garden's back and sides in Play (seen only on the elevations); its `L.board` is
   teal where the sheet's back door and cold-frame base are brown (left as the module's).
 
