@@ -13,6 +13,7 @@ local DungeonPortal = require(script.Parent.DungeonPortal)
 local Guide = require(script.Parent.Guide)
 local Leaderboard = require(script.Parent.Leaderboard)
 local LibraryKit = require(script.Parent.LibraryKit)
+local Matte = require(script.Parent.Matte)
 local PlayerData = require(script.Parent.PlayerData)
 local Plots = require(script.Parent.Plots)
 local Purchases = require(script.Parent.Purchases)
@@ -31,6 +32,8 @@ StarterPlayer.CharacterWalkSpeed = Config.World.WalkSpeed
 -- The flag's and the library props' meshes start loading before any plot needs one.
 WavingFlag.start()
 LibraryKit.start()
+-- The Meshy and Tripo models wear their texture's true colours, matte, not varnished.
+Matte.start()
 
 -- Register callbacks before profiles can load. The plots come first: a joining player is handed a plot (and spawns in it)
 -- before anything else looks at them, and the hand-built village leaves the world to become the template.
