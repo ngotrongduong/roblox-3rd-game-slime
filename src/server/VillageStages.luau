@@ -27,6 +27,8 @@ local PantryStages = require(script.Parent.PantryStages)
 local PondStages = require(script.Parent.PondStages)
 local VillageWalls = require(script.Parent.VillageWalls)
 local VillageFountain = require(script.Parent.VillageFountain)
+local VillageFarm = require(script.Parent.VillageFarm)
+local VillagePlan = require(game:GetService("ReplicatedStorage").Shared.VillagePlan)
 local ServerStorage = game:GetService("ServerStorage")
 local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
 
@@ -220,12 +222,16 @@ local function dirOf(degrees: number): Vector3
 	return Vector3.new(math.sin(a), 0, math.cos(a))
 end
 
--- A point beside path `i`: `t` of the way from the plaza's edge to its end, `side` (-1, 1) and
--- `off` studs out from its middle line; and the way to face the path from there.
-local function besidePath(i: number, t: number, side: number, off: number): (Vector3, Vector3)
+-- A point beside path `i` outside the square: `t` of the way from the ring road's outer edge to its end, `side`
+-- (-1, 1) and `edge` studs out from the road's side (its width: the avenue's or a lane's, shared/VillagePlan); and the
+-- way to face the path from there. The campfire's old path (6) is the pasture now: nothing stands beside it.
+local RING_OUT = Config.VillagePlan.RingRadius + Config.VillagePlan.RingWidth / 2
+local function besidePath(i: number, t: number, side: number, edge: number): (Vector3, Vector3)
 	local d = dirOf(PATHS[i][1])
 	local across = Vector3.new(d.Z, 0, -d.X)
-	local along = PLAZA + (PATHS[i][2] - PLAZA) * t
+	local w = if i == 5 then Config.VillagePlan.AvenueWidth else Config.VillagePlan.LaneWidth
+	local off = w / 2 + edge
+	local along = RING_OUT + (PATHS[i][2] - RING_OUT) * t
 	return d * along + across * side * off, -across * side
 end
 
@@ -292,6 +298,17 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 			end
 		end
 	end
+	-- the farm land that stands at this level (VillageFarm): nothing else is set in it, and the trees and plants that
+	-- grew there go when it comes
+	local zones = VillageFarm.zones(era, s)
+	local function inFarm(p: Vector3, r: number): boolean
+		for _, z in zones do
+			if VillagePlan.inZone(z, p.X, p.Z, -r - 1) then
+				return true
+			end
+		end
+		return false
+	end
 	-- what already stands in the village: trees, logs, stumps, the old planters, the campfire
 	local nature = village:FindFirstChild("Nature")
 	for _, d in (if nature then nature:GetChildren() else {}) :: { Instance } do
@@ -305,6 +322,10 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		end
 		local q = frame:PointToObjectSpace(cf.Position)
 		local flat = Vector3.new(q.X, 0, q.Z)
+		if inFarm(flat, math.min(size.X, size.Z) / 2) then
+			d.Parent = nil
+			continue
+		end
 		local small = d.Name == "FlowerPatch" or d.Name == "GrassTuft" or d.Name == "Fern"
 		if small then
 			-- (they never block: see put; once the plaza has grown, those on paving move: see below)
@@ -321,7 +342,7 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 	end
 	table.insert(taken, { at = CAMP, r = CAMP_R })
 	local function free(p: Vector3, r: number): boolean
-		if math.abs(p.X) > HALF - 4 - r or math.abs(p.Z) > HALF - 4 - r or onPaving(p, r * 0.8) then
+		if math.abs(p.X) > HALF - 4 - r or math.abs(p.Z) > HALF - 4 - r or onPaving(p, r * 0.8) or inFarm(p, r) then
 			return false
 		end
 		local world = frame:PointToWorldSpace(p)
@@ -470,7 +491,7 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 	-- ===== the plaza grows each era, never smaller (ChatGPT's 1st village review: the heart of the
 	-- village was only a crossroads): a ring of tiles round it, out to plazaR, in the plaza's colours
 	-- with a darker rim =====
-	local plazaR = PLAZA + (era - 1) * 1.5
+	local plazaR = PLAZA + (era - 1) * Config.VillagePlan.PlazaGrow -- (the bigger square, the owner's site plan)
 	do
 		local tp1 = TIERS[tiers[1]]
 		local gr = math.ceil(plazaR / 2)
@@ -533,6 +554,9 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 	-- ===== 3, 4, 5 the fence and the main gate, each era's own (VillageWalls) =====
 	VillageWalls.build(m, frame, era, tiers, { glow = glow, ivy = ivyVine })
 
+	-- ===== the farm land: the pasture, the orchard, the field (VillageFarm, the owner's site plan) =====
+	VillageFarm.build(m, frame, era, s)
+
 	-- ===== the lamps: 12 at the era's start (one in each of the plaza's four seating nooks, beside
 	-- where its bench comes, one beside each path), 8 more at its level 3 (the paths' far halves,
 	-- the other side); all on the lawn, off the paving; the first 12 give light =====
@@ -543,9 +567,12 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 	end
 	-- (a lamp that would stand in the market street goes to the path's other side)
 	local function lampBeside(i: number, t: number, side: number)
-		local p, look = besidePath(i, t, side, 5.6)
+		if i == 6 then
+			return
+		end
+		local p, look = besidePath(i, t, side, 2.6)
 		if has(4) and inMarket(p) then
-			p, look = besidePath(i, t, -side, 5.6)
+			p, look = besidePath(i, t, -side, 2.6)
 		end
 		table.insert(lampSpots, { p, look })
 	end
@@ -719,7 +746,7 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		-- newest closing its end; the green between the two paths is only 12-16 studs wide)
 		local mFace = CFrame.lookAt(Vector3.zero, -MARKET)
 		-- (measured from the arch, which stands just beyond the plaza's ring, however big it grew)
-		local start = math.min(plazaR + 3, 22.5) -- (the pantry yard begins about 17 studs beyond)
+		local start = plazaR + 3 -- (its far end, some 21 studs on, stays inside the ring road)
 		local function m2(along: number, side: number): Vector3
 			return MARKET * (start + along) + MARKET_ACROSS * side
 		end
@@ -781,16 +808,16 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		end
 		for _, t in { 0.3, 0.62 } do
 			for _, side in { -1, 1 } do
-				local p, look = besidePath(5, t, side, 6.4)
+				local p, look = besidePath(5, t, side, 3.4)
 				bed(p, look, dirOf(PATHS[5][1]))
 			end
 		end
 		for i = 1, #PATHS do
-			if i ~= 5 then
+			if i ~= 5 and i ~= 6 then
 				local side = if i % 2 == 0 then -1 else 1
-				local p, look = besidePath(i, 0.3, side, 6.4)
+				local p, look = besidePath(i, 0.3, side, 3.4)
 				if not bed(p, look, dirOf(PATHS[i][1])) then
-					p, look = besidePath(i, 0.3, -side, 6.4)
+					p, look = besidePath(i, 0.3, -side, 3.4)
 					bed(p, look, dirOf(PATHS[i][1]))
 				end
 			end

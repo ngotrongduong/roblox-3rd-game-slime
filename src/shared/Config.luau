@@ -3242,4 +3242,7 @@ Config.Ui = if script then require(script.Parent.ConfigUi) else require("./Confi
 -- Asynchronous Arena: a broad beginner ladder, with a small summit for established teams.
 Config.Arena = if script then require(script.Parent.ConfigArena) else require("./ConfigArena")
 
+-- The village's roads and open zones between the six landmarks (shared/VillagePlan).
+Config.VillagePlan = if script then require(script.Parent.ConfigVillagePlan) else require("./ConfigVillagePlan")
+
 return Config

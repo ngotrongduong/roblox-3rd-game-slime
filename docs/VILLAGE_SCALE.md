@@ -209,3 +209,24 @@ re-checked against the 390 plot (the log warns "village path failed: flowers > p
 
 **A fenced yard has ONE ground, edge to edge** (the owner on the garden, 2026-11-17: "tại sao nửa đằng sau ... lại
 để màu xanh?"): no lawn inside a landmark's fence, at any level; the floor follows `X.fence()`, not the house.
+
+## 7. The village's own ground plan: roads and farm land (owner, 2026-11-24)
+
+The owner approved the site plan ("Làm theo đề xuất", "Ok, dựng đi"). Numbers in `Config.VillagePlan`
+(`src/shared/ConfigVillagePlan.luau`), geometry in `shared/VillagePlan` (tested in `tests/spec/village_plan.luau`).
+
+- **Roads** (`tools/map/lay_roads.luau`, run once in MapWork, 2766 tiles): an avenue 4.2 m wide from the gate to the
+  plaza, a ring road 3.5 m wide round the square (radius 58), a 2.8 m lane from the ring (or the plaza) to each
+  landmark's front, and the hamlet's lane to the campfire. The plaza grows 2.5 studs an era. Lamps and planters line
+  the lanes (`VillageStages.besidePath`).
+- **Farm land** (`src/server/VillageFarm.luau`), one new thing a level in era 1, all of it from each later era's first
+  level in that era's look: L6 the pasture's three paddocks (9.8 x 26 m) and gates, L7 troughs, hay and the brook, L8
+  a slime shelter in each, L9 the orchard (two rows of fruit trees), L10 the field.
+- **The field** is growing vegetables, not fruit on the ground (the owner, 2026-11-24: "nó phải là cây rau trồng chứ
+  sao lại có quả cà chua nằm trên đất"): five raised soil beds over dark furrows, two lines of plants on each, carrots
+  (root in the bed, 0.35 m of leaves) and cabbages (0.4 m). The kit's Tomato4, Corn4 and Pumpkin4 are lying fruit and
+  are not used.
+- Real sizes (the scale-checker's round 1 grew the hay, the shelter and the low troughs): trough 0.6-0.8 m, hay stack
+  1.9 m, shelter about 4.7 m wide and high, fruit tree 4.7-5.7 m. Props in a zone are kept out (`VillageFarm.zones`).
+- Next: the keepers' cottages round the campfire (8 x 10 m, 9 m high) and a landmark. A windmill already stands
+  behind the Granary, so the landmark is chosen against it.

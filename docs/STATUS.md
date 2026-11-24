@@ -1,5 +1,19 @@
 # Status
 
+## 2026-11-24 — the village's roads and farm land (the owner's site plan, phase 1)
+
+- **The owner's notes**: "Làm theo đề xuất", "Ok, dựng đi" on the site plan; the houses added later sized against the
+  six landmarks; and on the field: "nó phải là cây rau trồng chứ sao lại có quả cà chua nằm trên đất".
+- Roads laid again: an avenue from the gate, a ring road round the square, a lane to each landmark, the hamlet's lane
+  (`tools/map/lay_roads.luau`, saved in MapWork); the plaza grows an era.
+- Farm land a level (`VillageFarm.luau`): L6 pasture paddocks, L7 troughs, hay and brook, L8 shelters, L9 orchard,
+  L10 a field of raised beds with carrots and cabbages. Details: `docs/VILLAGE_SCALE.md` section 7.
+- **Proof**: CHECK OK; farm pieces measured at L10-L50; shots at L10 and L50; the scale-checker answered `SCALE OK`
+  in round 2, after the hay stack grew to 1.9 m, the shelters to 4.7 m and the low troughs to 0.6 m.
+- **Not verified**: Play, a phone view; the roads added about 900 parts.
+- **Next (phase 2)**: the keepers' cottages round the campfire and a landmark (a windmill already stands behind the
+  Granary).
+
 ## 2026-11-24 — the owner's notes on the Dock: the boat, the colours, the flower beds
 
 - **The owner's note**: "con thuyền này quá bé ... tại sao màu nó lại là màu hồng và trắng? ... các chậu hoa quá bé và
