@@ -32,6 +32,11 @@ local function fix(d: Instance)
 	if d:FindFirstChildWhichIsA("SurfaceAppearance") or string.find(d.Name, "Statue") then
 		return
 	end
+	-- (a lamp's or a window's lit piece is light, not paint: the fair's lantern tables turned dull plaster, 2026-11-25)
+	if string.find(d.Name, "Glow", 1, true) then
+		d.Material = Enum.Material.Neon
+		return
+	end
 	if d:IsA("MeshPart") and d.TextureID ~= "" then
 		d.Material = Enum.Material.Fabric
 	elseif d.TopSurface ~= Enum.SurfaceType.Studs and d.Transparency == 0 and d:FindFirstAncestor("VillageStage") then

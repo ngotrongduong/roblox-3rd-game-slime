@@ -86,6 +86,8 @@ local CENTRE_FOOT = { 0, 9, 11, 12.5, 13.5 }
 -- while their meshes have not loaded
 local LAMPS = { "PropLampWood", "PropLampPainted", "PropLampStone", "PropLampTech", "PropLampRoyal" }
 local OLD_LAMPS = { "VillageLamp", "PaintedLampPost", "IronStreetLamp", "SteelStreetLamp", "GoldenLampPost" }
+-- (which way each era lamp's arm turns: the stone one's model hangs its lantern on the other side)
+local LAMP_SIDE = { 1, 1, -1, 1, 1 }
 local LAMP_HEIGHT = { 8.6, 9, 9.2, 9.6, 10 }
 local POTS = { "PropPotClay", "PropPotBarrel", "PropPotStone", "PropPotCrown", "PropPotUrn" }
 local CARTS = { "PropCartBarrow", "PropCartAwning", "PropCartRoofed", "PropCartGlass", "PropCartRoyal" }
@@ -683,27 +685,16 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 			lampBeside(i, 0.85, if i % 2 == 0 then -1 else 1)
 		end
 	end
-	for k, spot in lampSpots do
+	for _, spot in lampSpots do
 		-- (5 studs of foot: the era lamps' lanterns hang on an arm, a narrower slot shrank them. The arm is the model's
 		-- -X side, so the model turns a quarter for its lantern to hang over the path it lights (the owner, 2026-11-25:
 		-- "xoay các đèn đường ra đúng hướng với đường đi"); it slides along the path, not off it)
+		-- (the stone era's lamp hangs its lantern on the model's +X side: it turns the other way, LAMP_SIDE)
 		local look, along = spot[2], Vector3.new(spot[2].Z, 0, -spot[2].X)
-		local arm = Vector3.new(-look.Z, 0, look.X)
-		local lamp = put(LAMPS[era], spot[1], arm, LAMP_HEIGHT[era], 5, nil, along)
+		local arm = Vector3.new(-look.Z, 0, look.X) * LAMP_SIDE[era]
+		-- (no light here: client/WorldLights lights every lamp's lantern by night, Config.World.Lights.Lamps)
+		local _ = put(LAMPS[era], spot[1], arm, LAMP_HEIGHT[era], 5, nil, along)
 			or put(OLD_LAMPS[era], spot[1], look, LAMP_HEIGHT[era], 3, nil, along)
-		if lamp and k <= 12 then
-			-- the lamps carry no light of their own: one at the head
-			local model = lamp :: Model
-			local box, size = model:GetBoundingBox()
-			local head = Instance.new("Attachment")
-			head.Parent = model.PrimaryPart or model:FindFirstChildWhichIsA("BasePart", true)
-			head.WorldPosition = box.Position + Vector3.new(0, size.Y / 2 - 1, 0)
-			local light = Instance.new("PointLight")
-			light.Color = Color3.fromRGB(255, 214, 150)
-			light.Range = 14
-			light.Brightness = 0.9
-			light.Parent = head
-		end
 	end
 
 	local tPath = TIERS[tiers[2]]

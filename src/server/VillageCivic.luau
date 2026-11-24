@@ -206,7 +206,8 @@ function VillageCivic.build(m: Instance, frame: CFrame, era: number, has: (numbe
 		-- (its arm, the model's -X side, turned to hang the lantern toward the plaza: the owner, 2026-11-25)
 		PantryStages.place(
 			m,
-			at(w / 2 - 3, -2.5) * CFrame.Angles(0, -math.pi / 2, 0),
+			-- (the stone era's lamp hangs its lantern on its other side: it turns a half more)
+			at(w / 2 - 3, -2.5) * CFrame.Angles(0, -math.pi / 2 + (if era == 3 then math.pi else 0), 0),
 			LAMPS[era],
 			0,
 			0,

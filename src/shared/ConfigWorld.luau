@@ -40,12 +40,30 @@ return {
 		FireHeight = 1.8,
 		LampsOnAt = 0.35,
 		Glow = "aura.lamp_glow",
+		-- (`x`: the lantern's place across the mesh, a share of its width from the middle, for a lantern hung on an arm;
+		-- `part`: the glow sits on the lamp's own piece of that name instead, in that piece's colour when no `colour`.
+		-- A name may end in its era's number: DockLamp4 is DockLamp. The era street lamps measured in a night play test,
+		-- 2026-11-25: the owner, "một số đèn không phát sáng hoặc không tỏa sáng khi trời tối")
 		Lamps = {
 			VillageLamp = { at = 0.85, size = 1, colour = "ffc878" },
 			CrystalLantern = { at = 0.72, size = 1.6, colour = "6ef0e1" },
 			WoodLantern = { at = 0.5, size = 0.9, colour = "ffc878" },
+			PropLampWood = { at = 0.69, x = 0.31, size = 1.3, colour = "ffc878" },
+			PropLampPainted = { at = 0.6, x = 0.31, size = 1.3, colour = "ffc878" },
+			PropLampStone = { at = 0.56, x = -0.38, size = 1.3, colour = "ffc878" },
+			PropLampTech = { at = 0.56, x = 0.31, size = 1.3, colour = "ffc878" },
+			PropLampRoyal = { at = 0.56, x = 0.31, size = 1.3, colour = "ffd890" },
+			DockLamp = { part = "Glow", size = 1.2 },
+			WarmLamp = { part = "Glow", size = 1.2, colour = "ffb060" },
+			FairLanternTable = { part = "Glow", size = 1.2 },
 		},
-		LampLight = { Brightness = 1.2, Range = 10 },
+		LampLight = { Brightness = 1, Range = 14 },
+		-- The village's houses (a name may end in its era's number): by night every lit window piece of theirs (a part
+		-- named "...Glow") throws a light Out studs outside its face, in its own colour, onto the ground and the walls
+		-- before it; by day it goes. Before, only the six landmarks had a light, and the town hall, the inn, the forge,
+		-- the bandstand and the cottages stood dark round lit windows.
+		Houses = { "TownHall", "Inn", "Forge", "Bandstand", "Cottage" },
+		HouseLight = { Brightness = 1.1, Range = 20, Out = 2.5 },
 		-- Far off, a lamp's glow (the library's, gone past about 200 studs) gives way to a Bulb: a Neon ball at its head,
 		-- shown only past From studs from the camera, PerStud of that distance wide (at least the glow's size, at most
 		-- Max), so a lit village reads from afar at night for next to nothing; a moving effect only near (the owner,
