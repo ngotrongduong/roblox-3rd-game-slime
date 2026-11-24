@@ -4,7 +4,7 @@
 -- in front, the sword, the focus and the staff at the right; it goes from one place to the other in DrawSeconds. It
 -- rides the skin like a worn piece (SlimeActor's loop calls SlimeWeapon.pose with the jelly's bones), sways gently, and
 -- plays its family's move on a blow or a cast (shared/WeaponMoves), started so that the move's strike meets the blow;
--- the move's trail, the cast's burst at the weapon's head and, at the higher tiers, the fight's aura come from the VFX
+-- the move's trail, the cast's burst at the weapon's head and, at the higher tiers, its aura (in hand and slung) come from the VFX
 -- library (Config.Weapons.Fx; one that the library does not have yet is left out). The meshes load from Roblox once a
 -- weapon (AssetService:CreateMeshPartAsync, as the worn pieces'); a slime given a weapon before it has loaded gets it
 -- when it does.
@@ -15,6 +15,7 @@ local Config = require(ReplicatedStorage.Shared.Config)
 local SlimeShape = require(ReplicatedStorage.Shared.SlimeShape)
 local VfxLib = require(ReplicatedStorage.Shared.VfxLib)
 local WeaponMoves = require(ReplicatedStorage.Shared.WeaponMoves)
+local RealMaterial = require(script.Parent.RealMaterial)
 
 local W = Config.Weapons
 local S = Config.Slime
@@ -107,7 +108,8 @@ end
 
 local function setAura(h: Held)
 	local part = h.part
-	local want = h.fight and part ~= nil and (W.Fx.AuraTiers :: any)[h.tier] == true
+	-- (worn on the back too, not only in a fight: the owner, 2026-11-25, wants to see each weapon's effect slung)
+	local want = part ~= nil and (W.Fx.AuraTiers :: any)[h.tier] == true
 	if want and not h.aura then
 		local id = W.Fx.Aura .. h.family
 		if has(id) then
@@ -151,7 +153,7 @@ local function load(gear: string, family: string, tier: string)
 		end
 		part.TextureID = TEXTURES[if tier == "legend" then "legend" else family]
 		part.Color = Color3.new(1, 1, 1)
-		part.Material = Enum.Material.SmoothPlastic
+		part.Material = RealMaterial.weapon(family, tier)
 		part.Anchored = true
 		part.CanCollide = false
 		part.CanQuery = false

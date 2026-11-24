@@ -323,6 +323,7 @@ function Zombies.fighter(
 	class: string?,
 	tier: number?,
 	skills: { string }?,
+	passives: { string }?,
 }
 	local factor = if Needs.isHungry(slime.needs) then Config.Needs.HungryWorkFactor else 1
 	local stats =
@@ -347,6 +348,7 @@ function Zombies.fighter(
 		class = class,
 		tier = tier,
 		skills = if class then {} else nil,
+		passives = Gear.passives(slime),
 	}
 	fighter.role = class or Combat.role(fighter, slime.seed)
 	return fighter

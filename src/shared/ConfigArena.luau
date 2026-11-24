@@ -36,7 +36,8 @@ return {
 	BelowOpponents = 1,
 	-- Bound replay size. A fight still on at the limit goes to the side with more slimes standing, then the more health in
 	-- percent, then the more damage dealt; only an exact tie is a successful defence (docs/WEAPONS.md §7).
-	MaxFightSeconds = 90,
+	-- (150, was 90, since blows weigh less and fights last longer: Config.Combat.DamageScale, 2026-11-25)
+	MaxFightSeconds = 150,
 	-- Stop new attacks five minutes before rollover; allow fifteen minutes for results to settle.
 	LockSeconds = 300,
 	FinalizeSeconds = 900,

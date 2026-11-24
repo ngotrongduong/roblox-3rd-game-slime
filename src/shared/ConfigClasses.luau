@@ -347,6 +347,66 @@ return {
 		healer = { key = "overflow", share = 0.1, seconds = 4 },
 		alchemist = { key = "lingering_brew", seconds = 2 },
 	},
+	-- The Head's and the Charm's passives (the owner, 2026-11-25: they gave bare stats only; Config.Smithy.Gear's
+	-- `passive`). A Head keeps its slime standing, a Charm sharpens how it fights. Each that goes off sends a "trait"
+	-- event (client: Config.Zombies.View.Skill.Traits, its flourish and its name); the always-on ones send none. `blurb`
+	-- is what the player reads (client/UiSkillInfo), `{name}` filled from the numbers here.
+	Passives = {
+		-- Helms
+		hard_hat = {
+			name = "Hard Hat",
+			slot = "head",
+			taken = 0.5,
+			blurb = "The first blow of each fight hurts {taken}% less.",
+		},
+		second_wind = {
+			name = "Second Wind",
+			slot = "head",
+			below = 0.3,
+			heal = 0.15,
+			blurb = "Once a fight, falling under {below}% health heals {heal}% of it back.",
+		},
+		spiked_guard = {
+			name = "Spiked Guard",
+			slot = "head",
+			share = 0.12,
+			blurb = "Melee foes that strike it take {share}% of the blow back.",
+		},
+		bramble_ward = {
+			name = "Bramble Ward",
+			slot = "head",
+			every = 10,
+			share = 0.08,
+			seconds = 4,
+			blurb = "Every {every}s a thorn shield blocks {share}% of its health for {seconds}s.",
+		},
+		-- Charms
+		lucky_twig = {
+			name = "Lucky Twig",
+			slot = "tail",
+			crit = 0.06,
+			blurb = "+{crit}% chance to land a critical blow.",
+		},
+		swift_hands = {
+			name = "Swift Hands",
+			slot = "tail",
+			cooldown = 0.1,
+			blurb = "Its weapon skills come back {cooldown}% sooner.",
+		},
+		life_siphon = {
+			name = "Life Siphon",
+			slot = "tail",
+			share = 0.08,
+			blurb = "Heals {share}% of the damage it deals.",
+		},
+		executioner = {
+			name = "Executioner",
+			slot = "tail",
+			below = 0.3,
+			dealt = 0.3,
+			blurb = "Deals {dealt}% more to foes under {below}% health.",
+		},
+	},
 	TauntFree = 2,
 	-- A lone foe of these kinds going for a team-mate is worth a taunt by itself (a raider hunting the back row).
 	TauntAlone = { hunter = true },

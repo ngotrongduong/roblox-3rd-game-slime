@@ -20,6 +20,10 @@ local SlimeActor = require(script.Parent.SlimeActor)
 local SlimeLook = require(script.Parent.SlimeLook)
 local ZombieLook = require(script.Parent.ZombieLook)
 local VfxLib = require(ReplicatedStorage.Shared.VfxLib)
+local RealMaterial = require(script.Parent.RealMaterial)
+
+-- the unseen slime body a kit creature walks on, and its outline, keep the slime's own look
+local UNSEEN = { SlimeBody = true, SlimeBodyOutline = true, ContactShadow = true }
 
 local D = Config.Dungeon
 local C = Config.VillageClient
@@ -309,6 +313,8 @@ function MonsterLook.build(monster: Monster): Look
 		else
 			creature = creatureOf(spec, kitModel, model, scale)
 		end
+		-- (the kit's creatures were baked in plastic: a real skin instead, Config.Weapons.Real)
+		RealMaterial.apply(model, "Monster", UNSEEN)
 	end
 	return { model = model, face = ZombieLook.look("rotten").face, size = size, creature = creature }
 end

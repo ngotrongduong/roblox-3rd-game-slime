@@ -11,6 +11,7 @@ local Config = require(ReplicatedStorage.Shared.Config)
 local Gear = require(ReplicatedStorage.Shared.Gear)
 local UiKit = require(script.Parent.UiKit)
 local UiSmithy = require(script.Parent.UiSmithy)
+local UiSkillInfo = require(script.Parent.UiSkillInfo)
 
 local U = Config.Ui
 local G = U.Gear
@@ -173,14 +174,31 @@ function UiGearSlots.new(stage: Instance, slime: Configuration): Slots
 		local order = 0
 		if wornId then
 			order += 1
-			UiKit.button(scroll, {
+			local bar = UiKit.make("Frame", {
+				Name = "Worn",
+				BackgroundTransparency = 1,
+				Size = UDim2.new(1, -8, 0, U.Touch),
+				LayoutOrder = order,
+			}, scroll)
+			UiKit.button(bar, {
 				Name = "TakeOff",
 				Text = "Take off",
 				Style = "secondary",
-				Size = UDim2.new(1, -8, 0, U.Touch),
-				LayoutOrder = order,
+				Size = UDim2.new(0.5, -3, 1, 0),
 				OnClick = function()
 					send({ action = "GearUnequip", slimeId = slime.Name, slot = slot })
+				end,
+			})
+			-- what the worn piece does in a fight
+			UiKit.button(bar, {
+				Name = "Skills",
+				Text = "Skills",
+				Style = "secondary",
+				AnchorPoint = Vector2.new(1, 0),
+				Position = UDim2.fromScale(1, 0),
+				Size = UDim2.new(0.5, -3, 1, 0),
+				OnClick = function()
+					UiSkillInfo.show(wornId)
 				end,
 			})
 		end
@@ -207,9 +225,15 @@ function UiGearSlots.new(stage: Instance, slime: Configuration): Slots
 					Position = UDim2.new(0, 6, 0.5, 0),
 				})
 				local left = G.PickerTile + 12
+				-- (room at the right for the count and the "i" of its fight card)
+				local right = 40 + G.Info.Button
 				UiKit.label(row, def.name, U.TextSmall, "Brown", {
 					Position = UDim2.fromOffset(left, 4),
-					Size = UDim2.new(1, -left - 34, 0, 20),
+					Size = UDim2.new(1, -left - right, 0, 20),
+				})
+				UiSkillInfo.button(row, gearId, {
+					AnchorPoint = Vector2.new(1, 0.5),
+					Position = UDim2.new(1, -40, 0.5, 0),
 				})
 				local points: { string } = {}
 				for _, item in STAT_TAGS do
@@ -220,7 +244,7 @@ function UiGearSlots.new(stage: Instance, slime: Configuration): Slots
 				end
 				UiKit.label(row, table.concat(points, " "), U.TextTiny, "BrownSoft", {
 					Position = UDim2.fromOffset(left, 24),
-					Size = UDim2.new(1, -left - 34, 0, 18),
+					Size = UDim2.new(1, -left - right, 0, 18),
 				})
 				UiKit.label(row, "x" .. tostring(held), U.TextSmall, "BrownSoft", {
 					AnchorPoint = Vector2.new(1, 0.5),

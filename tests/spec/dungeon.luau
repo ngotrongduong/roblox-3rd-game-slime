@@ -423,7 +423,7 @@ return function(T: any)
 		T.ok(#heals >= 2)
 		T.eq(heals[1].from, "h")
 		T.eq(heals[1].to, "x", "the most wounded first")
-		T.near(heals[1].amount, 10 * Config.Combat.Heals.healer.share, 1e-9)
+		T.near(heals[1].amount, 10 * Config.Combat.Heals.healer.share * Config.Combat.HealScale, 1e-9)
 		for _, unit in fight.units do
 			if unit.id == "x" then
 				T.ok(unit.hp > 10, "the health is back")

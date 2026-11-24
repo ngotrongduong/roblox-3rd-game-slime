@@ -42,6 +42,22 @@ function Gear.bonus(slime: Slime): typeof(Stats.starter())
 	return out
 end
 
+-- The passives (keys of Config.Classes.Passives) of the pieces a slime wears, for the fight engine.
+function Gear.passives(slime: Slime): { string }
+	local out: { string } = {}
+	local worn: any = slime.gear
+	if type(worn) ~= "table" then
+		return out
+	end
+	for _, slot in S.Slots do
+		local piece = Gear.get(worn[slot])
+		if piece and piece.slot == slot and piece.passive then
+			table.insert(out, piece.passive)
+		end
+	end
+	return out
+end
+
 -- Puts `count` pieces of a gear id into the bag (the one place that adds to it: a craft and the Arena shop both come
 -- here). False, and nothing added, for an id that is none or a count below 1.
 function Gear.give(farm: Farm, gearId: any, count: number): boolean

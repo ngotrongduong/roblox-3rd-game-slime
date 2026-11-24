@@ -127,7 +127,45 @@ local function screenScale(): number
 	return if camera then math.clamp(camera.ViewportSize.Y / 900, 0.7, 1.3) else 1
 end
 
-local function floatText(position: Vector3, text: string, colour: Color3, size: number)
+-- A damage number thrown out of the one struck (View.NumberPop): it springs big and settles, flies off to one side in
+-- an arc and falls, fading at the end.
+local function popNumber(anchor: BasePart, scale: UIScale, label: TextLabel)
+	local P = V.NumberPop
+	local start = anchor.Position
+	local camera = workspace.CurrentCamera
+	local right = if camera then camera.CFrame.RightVector else Vector3.xAxis
+	local side = right * (if math.random() < 0.5 then -1 else 1) * P.Side * (0.6 + math.random() * 0.4)
+	local base = scale.Scale
+	scale.Scale = base * P.Start
+	TweenService:Create(scale, TweenInfo.new(P.PeakSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+		Scale = base * P.Peak,
+	}):Play()
+	task.delay(P.PeakSeconds, function()
+		TweenService:Create(scale, TweenInfo.new(0.16, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+			Scale = base,
+		}):Play()
+	end)
+	-- the arc: up to Up studs at its peak (a third of the way), then down past where it began by Down
+	local peakShare = 1 / 3
+	local clock = 0
+	local link: RBXScriptConnection
+	link = RunService.Heartbeat:Connect(function(dt: number)
+		clock += dt
+		local p = math.min(clock / P.Seconds, 1)
+		local y = if p < peakShare
+			then P.Up * (1 - (1 - p / peakShare) ^ 2)
+			else P.Up - (P.Up + P.Down) * ((p - peakShare) / (1 - peakShare)) ^ 2
+		anchor.Position = start + side * p + Vector3.new(0, y, 0)
+		local fade = math.clamp((p - (1 - P.FadeShare)) / P.FadeShare, 0, 1)
+		label.TextTransparency = fade
+		label.TextStrokeTransparency = fade
+		if p >= 1 or not anchor.Parent then
+			link:Disconnect()
+		end
+	end)
+end
+
+local function floatText(position: Vector3, text: string, colour: Color3, size: number, pop: boolean?)
 	if numbersAlive >= V.MaxNumbers then
 		return
 	end
@@ -154,6 +192,14 @@ local function floatText(position: Vector3, text: string, colour: Color3, size: 
 	label.TextStrokeTransparency = 0
 	label.TextStrokeColor3 = Color3.fromRGB(40, 28, 20)
 	label.Parent = gui
+	if pop then
+		popNumber(anchor, scale, label)
+		task.delay(V.NumberPop.Seconds + 0.1, function()
+			numbersAlive -= 1
+			anchor:Destroy()
+		end)
+		return
+	end
 	local info = TweenInfo.new(V.NumberSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
 	TweenService:Create(anchor, info, { Position = anchor.Position + Vector3.new(0, V.NumberRise, 0) }):Play()
 	TweenService:Create(label, TweenInfo.new(V.NumberSeconds, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
@@ -1237,6 +1283,15 @@ local function impact(event: { [string]: any }, style: FightFx.Style)
 				scale = height / W.HitHeight,
 				ground = to.Y,
 			})
+		elseif attacker and s and looksOf(event).eachHit then
+			-- (a skill whose own effect draws no hit lands its own on every foe it strikes, at the weapon's tier: the
+			-- owner, 2026-11-25, every skill has its charge, its cast and its hit)
+			local W = Config.Weapons.Fx
+			vfx(looksOf(event).eachHit, CFrame.lookAt(skin, skin + dir), {
+				variant = SlimeWeapon.tierOf(attacker.model),
+				scale = height / W.HitHeight,
+				ground = to.Y,
+			})
 		end
 		local own = if crit then (F.CritLooks :: any)[wayOf(event.from)] else nil
 		if own then
@@ -1280,8 +1335,13 @@ local function impact(event: { [string]: any }, style: FightFx.Style)
 	floatText(
 		to + Vector3.new(0, height, 0),
 		(if crit then "-" .. hit .. "!" else "-" .. hit),
-		Color3.fromHex(if crit then colours.Crit else (if foe then colours.Foe else colours.Ours)),
-		if crit then V.CritTextSize else V.HitTextSize
+		Color3.fromHex(
+			if foe
+				then (if crit then colours.Crit else colours.Foe)
+				else (if crit then colours.OursCrit else colours.Ours)
+		),
+		if crit then V.CritTextSize else V.HitTextSize,
+		true
 	)
 end
 

@@ -210,3 +210,84 @@ A floor effect is played at the body's middle with a `size` box, so its ground p
 Taunt and Acid Rain are still stand-ins from the library's general shelf: their own designs stay on the list of §3.
 Seen on a test row and in a real run on Frozen Ice; white hits read pale on the snow (§1), the weapon impact ladder
 of wave 2 is drawn with colour and dark edges for that.
+
+## 8. Three stages a skill: charge, cast, hit (audit of 2026-11-25)
+
+The owner (2026-11-25): every skill has a **charge** (precast, on the caster through the aim), a **cast** (the effect
+let go) and a **hit** (on each foe or ally it reaches), each fitting that skill. Data: `Config.Zombies.View.Skill.Looks`
+(`charge`, `vfx`, `hitVfx` on the main target, `eachHit` on every foe struck, `ownHit` when the cast draws its own).
+"Shared" = the class's one charge (`Skill.Power.Charge`) or a stand-in from another skill: it works but is not the
+skill's own design. "Own" = made for it. Changed in this audit: Frost Burst now charges with `skill.frost_charge`,
+Healing Ring with `skill.renewal_charge`, Dash Strike with `skill.battle_focus` (it had none), Arrow Volley and Arrow
+Rain land `hit.weapon_bow` on every foe struck (they had only the owner's 2D mark).
+
+| Skill | Charge | Cast | Hit |
+|---|---|---|---|
+| Taunt | shared guardian_charge | own guardian_taunt | 2D ring + angry emote (stand-in) |
+| Shield Bash | shared guardian_charge | own guardian_bash | own |
+| Shield Wall | shared guardian_charge | own guardian_wall | defence buff on allies |
+| Bulwark | shared guardian_charge | own guardian_bulwark + spirit_guardian | defence buff on the team |
+| Dash Strike | shared battle_focus | own flash_step | own |
+| Area Slash | shared battle_focus | own great_cleave | own |
+| Breaker Strike | shared battle_focus | own cross_cut | own shield_shatter |
+| Whirlwind | shared battle_focus | own whirlwind_slash | own |
+| Piercing Shot | shared draw_aim | own piercing_arrow | own (last foe), 2D mark on the rest |
+| Arrow Volley | shared draw_aim | own fan_shot | hit.weapon_bow on each (stand-in) |
+| Snare Arrow | shared draw_aim | own arrow_ring | own + slowed |
+| Arrow Rain | shared draw_aim + own rain_warning | own arrow_volley | hit.weapon_bow on each (stand-in) |
+| Arcane Barrage | shared arcane_charge | 2D magic orbs (stand-in) | ether_burst (shared) |
+| Frost Burst | frost_charge (made for Ice Spear) | own mage_frost_burst | own + slowed frost |
+| Arcane Lance | shared arcane_charge | own arcane_ray | own |
+| Meteor | own mage_meteor_windup | own meteor_fall | own |
+| Mend | shared blessing_charge | own blessing_light | heal |
+| Healing Ring | own renewal_charge | own renewal_rain | heal |
+| Ward | shared blessing_charge | own healer_ward | warded bubble |
+| Sanctuary | shared blessing_charge | own healing_sanctuary | heal |
+| Acid Rain | shared alchemist_charge | 2D falling flasks (stand-in) | acid_splat (shared) |
+| Squad Tonic | shared alchemist_charge | own alchemist_tonic | attack buff on allies |
+| Cursed Flask | shared alchemist_charge | own alchemist_cursed | 2D mark (stand-in) |
+| Catalyst Cloud | shared alchemist_charge | own alchemist_catalyst | own |
+
+### 8.1 Effects to build in the VFX library (for the owner; each with lv1-lv3 by weapon tier)
+
+Charges (on the caster, follow it, about 0.5-1.2 s, cancelled softly as the skill fires; read at the fight camera):
+1. `skill.taunt_charge`: the Guardian beats its shield, red pulses swell from it, a crimson ring tightens at its feet.
+2. `skill.bash_charge`: the shield pulled back, gold sparks gather on its face, the ground cracks under the back foot.
+3. `skill.wall_charge`: hexagon plates of blue light assemble one by one in front of the Guardian.
+4. `skill.bulwark_charge` (ultimate, 1.2 s): a gold seal turns under the Guardian, a column of light rises behind it,
+   motes fall upward into the shield.
+5. `skill.dash_charge`: a crouch, wind lines streaming backward, dust kicked at the feet, the blade's edge glints.
+6. `skill.cleave_charge`: the blade raised high, an orange arc of energy traces where it will cut.
+7. `skill.breaker_charge`: the blade gathers a heavy dark-red glow, small rocks lift off the ground round it.
+8. `skill.whirlwind_charge` (ultimate): wind spirals round the Warrior, faster and faster, dust and leaves caught in it.
+9. `skill.pierce_charge`: the bow drawn, a thin white-gold line of light from the arrow's tip to the target.
+10. `skill.volley_charge`: three to five ghost arrows of light fan out over the bow.
+11. `skill.snare_charge`: green vines curl round the arrow and the bow's limbs.
+12. `skill.rain_charge` (ultimate): the Ranger aims at the sky, a circle of arrows of light forms overhead.
+13. `skill.barrage_charge`: violet orbs (as many as it strikes) orbit the focus, brightening.
+14. `skill.lance_charge`: light drawn into one point before the focus, rays narrowing in, deep violet.
+15. `skill.mend_charge`: a small warm sun over the staff, petals of light drifting up.
+16. `skill.ward_charge`: a pale blue bubble pattern swirls round the staff's head.
+17. `skill.sanctuary_charge` (ultimate): a holy gold-white flower opens slowly on the ground under the Healer.
+18. `skill.acid_charge`: the kit shaken, green bubbles boil out of a flask, drops splash on the ground.
+19. `skill.tonic_charge`: an orange-red potion glows, warm steam curls up.
+20. `skill.curse_charge`: a purple flask, skull-shaped smoke and dark wisps round the hand.
+21. `skill.catalyst_charge` (ultimate): several flasks float up and orbit, each glowing a different colour.
+
+Casts and hits:
+22. `skill.arcane_barrage`: the orbs of 13 thrown one after another on curving paths (today a 2D orb).
+23. `skill.acid_rain`: flasks of glass falling and breaking (today a 2D flask).
+24. `hit.arrow`: an arrow stuck in the target, a spray of splinters and a dust puff (Arrow Volley, Arrow Rain, the
+    foes Piercing Shot passes through).
+25. `hit.arcane_orb`: a violet orb bursting into stars and rings (Arcane Barrage; today ether_burst).
+26. `hit.curse`: purple smoke wrapping the foe, a broken-heart rune flickering over it (Cursed Flask).
+27. `hit.taunt_mark`: a red exclamation rune pops over each foe pulled, a red ring snaps at its feet (Taunt).
+
+The Head's and Charm's passives (`Config.Classes.Passives`; stand-ins today in `Skill.Traits`):
+28. `burst.hard_hat`: a clang, a ring of steel sparks off the slime's top (today forge_strike).
+29. `burst.second_wind`: a green whirl of wind climbing the body, a breath of leaves (today deer_mend).
+30. `hit.spiked_guard`: thorns spring out toward the attacker, a red spike flash on it (today shard_nova).
+31. `buff.bramble_ward`: a shield of woven brambles worn while the barrier holds (today the warded bubble, moth_mend).
+32. `hit.executioner`: a dark red slash with a skull glint over a foe under 30% health (today blade_cross).
+33. `aura.lucky_twig`, `aura.swift_hands`, `aura.life_siphon`: a faint always-on touch for the three quiet passives
+    (four-leaf sparkles, quick white streaks, red drops drawn back to the slime on each blow).

@@ -1,5 +1,24 @@
 # Status
 
+## 2026-11-25 — fights upgraded: real materials, slung auras, skill cards, Head/Charm passives, longer fights, damage pops (the owner's request)
+
+- Weapons and fight monsters no longer SmoothPlastic: `client/RealMaterial` gives each family a real material
+  (`Config.Weapons.Real`: wood/bow/staff Wood, sword/shield/legend Metal, focus Slate, kit Leather; monster bodies
+  Fabric; slime jelly stays glossy on purpose).
+- A weapon's aura shows while slung on the back too (`SlimeWeapon`); wood/iron have none by the library's design.
+- Skill card (`shared/SkillInfo`, `client/UiSkillInfo`): "Skills" in the bag's gear strip and the worn piece bar, "i"
+  on each picker row; every skill's name, kind, timing, power, one line, the rarity that unlocks it.
+- Head and Charm passives (`ConfigClasses.Passives`, hooks in `Combat`): Hard Hat, Lucky Twig, Second Wind, Swift
+  Hands, Spiked Guard, Life Siphon, Bramble Ward, Executioner; `tests/spec/passives.luau`.
+- Longer fights: `Combat.DamageScale` 0.3 -> 0.18, monster heals × `HealScale` 0.6, arena cap 150 s.
+- Damage numbers pop out sideways from the one hit (`ZombieFight.popNumber`, `ConfigZombies.NumberPop`); red on slimes.
+- Three-stage audit (charge, cast, hit) of all 24 skills and the 33 effects still to build: `docs/weapons/SKILL-VFX.md`
+  §8. Charges wired from the library where one fits (frost_burst, healing_ring, dash_strike), arrow hits per target.
+- Proof: `CHECK OK` (871 passed); Studio Play in MapWork: 16 slung weapons with real materials and auras, monsters
+  Fabric, skill cards drawn, numbers seen in a fight (17 foe white, 1 crit orange, 4 coins).
+- Not verified: red numbers on slimes (the lvl-80 test squad took no hits), passive flourishes in play, fight length by
+  feel, phone view of the skill card.
+
 ## 2026-11-25 — the village's decoration re-arranged in three rounds (the owner's request)
 
 - **The owner**: no more big buildings. Every decoration should stand where it makes sense:

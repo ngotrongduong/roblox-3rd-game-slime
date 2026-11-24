@@ -114,6 +114,13 @@ function ArenaPlay.cleanSnapshot(raw: any): Snapshot?
 			return nil
 		end
 		seen[f.id] = true
+		-- (a stored passive that is no key of the table is dropped)
+		local passives: { string } = {}
+		for _, key in if type(f.passives) == "table" then f.passives else {} do
+			if type(key) == "string" and (Config.Classes.Passives :: any)[key] then
+				table.insert(passives, key)
+			end
+		end
 		for _, key in { "attack", "defence", "speed", "hp" } do
 			if not finite(f[key]) or f[key] < 0 then
 				return nil
@@ -130,6 +137,7 @@ function ArenaPlay.cleanSnapshot(raw: any): Snapshot?
 			hp = f.hp,
 			maxHp = if finite(f.maxHp) and f.maxHp >= f.hp then f.maxHp else f.hp,
 			role = if type(f.role) == "string" then f.role else nil,
+			passives = passives,
 		})
 		local look = raw.looks[i]
 		if type(look) ~= "table" or type(look.Colour) ~= "string" then

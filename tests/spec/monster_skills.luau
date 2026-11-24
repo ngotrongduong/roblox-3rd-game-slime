@@ -237,7 +237,7 @@ return function(T: any)
 		T.eq(plain[1].to, "a", "the most wounded")
 		T.ok(announced, "the special was announced")
 		T.eq(#special, 3, "a, b and d; not c")
-		local share = Config.Combat.Skills.bloom_mend.share
+		local share = Config.Combat.Skills.bloom_mend.share * Config.Combat.HealScale
 		local by: { [string]: number } = {}
 		for _, event in special do
 			T.eq(event.skill, "bloom_mend")

@@ -22,6 +22,9 @@ export type Fighter = {
 	-- (never set here: an Arena fighter stands in its class's row, Combat.unit)
 	row: string?,
 	skills: { string }?,
+	passives: { string }?,
+	affix: string?,
+	copy: boolean?,
 	-- (where it starts on the field: set by simulate, ArenaFight.spot)
 	x: number?,
 	z: number?,
@@ -43,6 +46,7 @@ function ArenaFight.fighter(slime: Slime, prefix: string): Fighter
 		speed = stats.speed + bonus.speed,
 		hp = stats.hp + bonus.hp,
 		maxHp = stats.hp + bonus.hp,
+		passives = Gear.passives(slime),
 	}
 	fighter.class, fighter.tier = Classes.ofSlime(slime)
 	fighter.role = fighter.class or Combat.role(fighter, slime.seed)

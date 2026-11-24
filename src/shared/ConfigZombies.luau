@@ -140,7 +140,21 @@ return {
 		CritTextSize = 36,
 		RewardTextSize = 32,
 		MaxNumbers = 20,
-		NumberColours = { Foe = "#fffdf4", Ours = "#ff6a5a", Crit = "#ffb02e", Coins = "#ffd23c" },
+		-- (the damage a slime takes is always red, a crit on it a deeper red: the owner, 2026-11-25)
+		NumberColours = { Foe = "#fffdf4", Ours = "#ff3b30", OursCrit = "#d4142a", Crit = "#ffb02e", Coins = "#ffd23c" },
+		-- A damage number pops out of the one struck (the owner, 2026-11-25: "số sát thương sẽ nảy ra từ bên nhận"): it
+		-- springs from Start to Peak times its size in PeakSeconds and settles to 1, flies Side studs to one side in an arc
+		-- Up studs high, falls Down studs below its peak, and fades over its last FadeShare, in Seconds in all.
+		NumberPop = {
+			Seconds = 0.95,
+			Up = 3,
+			Down = 1.8,
+			Side = 2.4,
+			Start = 0.3,
+			Peak = 1.45,
+			PeakSeconds = 0.09,
+			FadeShare = 0.4,
+		},
 		-- Coins thrown out of a zombie that falls (the owner's coin picture): at most MaxBursts showers alive at once.
 		MaxBursts = 6,
 		CoinBurst = 6,
@@ -289,7 +303,13 @@ return {
 					mark = "ring",
 					lib = "skill.guardian_taunt",
 				},
-				dash_strike = { vfx = "skill.flash_step", aim = true, impact = "impact", ownHit = true },
+				dash_strike = {
+					vfx = "skill.flash_step",
+					aim = true,
+					impact = "impact",
+					ownHit = true,
+					charge = "skill.battle_focus",
+				},
 				piercing_shot = { vfx = "skill.piercing_arrow", impact = "impact", ownHit = true, pierce = true },
 				arcane_barrage = { fire = "magicOrb", hitVfx = "burst.ether_burst", ownHit = true },
 				acid_rain = {
@@ -318,9 +338,28 @@ return {
 					ownHit = true,
 					charge = "skill.battle_focus",
 				},
-				arrow_volley = { vfx = "skill.fan_shot", cast = "caster", impact = "impact", range = 16 },
-				frost_burst = { vfx = "skill.mage_frost_burst", cast = "middle", impact = "burst", wide = 1.5 },
-				healing_ring = { vfx = "skill.renewal_rain", cast = "middle", impact = "heal" },
+				-- (`eachHit`: a hit of its own on every foe it strikes, at the weapon's tier, where the skill's effect
+				-- draws none; the owner, 2026-11-25: every skill has its charge, its cast and its hit)
+				arrow_volley = {
+					vfx = "skill.fan_shot",
+					cast = "caster",
+					impact = "impact",
+					range = 16,
+					eachHit = "hit.weapon_bow",
+				},
+				frost_burst = {
+					vfx = "skill.mage_frost_burst",
+					cast = "middle",
+					impact = "burst",
+					wide = 1.5,
+					charge = "skill.frost_charge",
+				},
+				healing_ring = {
+					vfx = "skill.renewal_rain",
+					cast = "middle",
+					impact = "heal",
+					charge = "skill.renewal_charge",
+				},
 				squad_tonic = { vfx = "skill.alchemist_tonic", cast = "each", impact = "pop" },
 				shield_wall = { vfx = "skill.guardian_wall", cast = "caster", impact = "up" },
 				breaker_strike = {
@@ -363,6 +402,7 @@ return {
 					impact = "impact",
 					wide = 1.5,
 					warn = "skill.ranger_rain_warning",
+					eachHit = "hit.weapon_bow",
 				},
 				meteor = {
 					vfx = "skill.meteor_fall",
@@ -379,6 +419,13 @@ return {
 			Traits = {
 				last_stand = { vfx = "burst.last_stand", name = "Last Stand" },
 				momentum = { vfx = "burst.momentum", name = "Momentum" },
+				-- the Head's and the Charm's passives as they go off (Config.Classes.Passives; stand-ins from the library
+				-- until each has its own: docs/weapons/SKILL-VFX.md §8)
+				hard_hat = { vfx = "hit.forge_strike", name = "Hard Hat" },
+				second_wind = { vfx = "burst.deer_mend", name = "Second Wind" },
+				spiked_guard = { vfx = "hit.shard_nova", name = "Spiked Guard" },
+				bramble_ward = { vfx = "burst.moth_mend", name = "Bramble Ward" },
+				executioner = { vfx = "hit.blade_cross", name = "Executioner" },
 			},
 			-- a fan of arrows is never stretched further than this many times its size
 			FanMost = 1.6,

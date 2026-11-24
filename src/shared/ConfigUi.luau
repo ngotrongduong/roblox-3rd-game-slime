@@ -274,6 +274,9 @@ return {
 		SlotCell = 92,
 		PickerRow = 48,
 		PickerTile = 36,
+		-- A piece's fight card (UiSkillInfo): its width and greatest height, its picture, a skill's row (a name line over
+		-- a text of up to two lines), how see-through a skill it does not have yet is, and the "i" button on a picker row.
+		Info = { Width = 520, MaxHeight = 600, Tile = 56, Row = 74, Locked = 0.5, Button = 30 },
 		-- (a card whose piece can be tempered is TemperRow taller: its tempered count, the cost and a TemperWidth button; a
 		-- tempered piece's picture wears the badge Icons.tempered in its top right corner, BadgeShare of the picture wide)
 		TemperRow = 54,

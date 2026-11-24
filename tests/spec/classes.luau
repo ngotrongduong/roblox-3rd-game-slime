@@ -1251,7 +1251,7 @@ return function(T: any)
 			local fight = Combat.new({
 				slime("h", "healer", { tier = 3, attack = 300, x = 0 }),
 				slime("m", nil, { hp = 60, maxHp = 100, x = 10 }),
-			}, { foe("f", { attack = 100, x = 45 }) }, Rng.new(92), { moves = true })
+			}, { foe("f", { attack = 200, x = 45 }) }, Rng.new(92), { moves = true })
 			arm(fight, "h", "ward")
 			freeze(unitOf(fight, "m"))
 			freeze(unitOf(fight, "f"), unitOf(fight, "m"))
@@ -1318,7 +1318,11 @@ return function(T: any)
 			return e.kind == "heal" and e.from == "healer" and e.to == "low"
 		end)
 		T.ok(healed ~= nil)
-		T.near(healed.amount, h.attack * Config.Combat.Heals.healer.share * (1 - Skills.cursed_flask.curse), 1e-9)
+		T.near(
+			healed.amount,
+			h.attack * Config.Combat.Heals.healer.share * Config.Combat.HealScale * (1 - Skills.cursed_flask.curse),
+			1e-9
+		)
 		-- A shaman's every-third Mend is a different code path from its ordinary heal.
 		local special = Combat.new({ slime("a", "alchemist", { tier = 3 }) }, {
 			foe("healer", { kind = "healer", skills = { "bloom_mend" }, attack = 10 }),
@@ -1335,7 +1339,11 @@ return function(T: any)
 			return e.kind == "heal" and e.from == "healer" and e.to == "low" and e.skill == "bloom_mend"
 		end)
 		T.ok(burst ~= nil)
-		T.near(burst.amount, shaman.attack * Skills.bloom_mend.share * (1 - Skills.cursed_flask.curse), 1e-9)
+		T.near(
+			burst.amount,
+			shaman.attack * Skills.bloom_mend.share * Config.Combat.HealScale * (1 - Skills.cursed_flask.curse),
+			1e-9
+		)
 		local classFight = Combat.new({ slime("a", "alchemist", { tier = 3 }) }, {
 			foe("h", { class = "healer", role = "healer", attack = 10 }),
 			foe("m", { hp = 50, maxHp = 100 }),
@@ -2100,7 +2108,7 @@ return function(T: any)
 	T.test("Overflow turns only wasted plain heals into a strongest-only barrier capped at ten percent", function()
 		local function healer(tier: number, key: string?): (any, { any })
 			local fight = Combat.new({
-				slime("h", "healer", { tier = tier, attack = 300 }),
+				slime("h", "healer", { tier = tier, attack = 600 }),
 				slime("m", nil, { hp = if key then 50 else 89.9, maxHp = 100 }),
 			}, { foe("f") }, Rng.new(122))
 			local h = unitOf(fight, "h")

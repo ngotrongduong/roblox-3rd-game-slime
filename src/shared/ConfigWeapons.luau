@@ -23,6 +23,24 @@ return {
 		kit = "rbxassetid://117324534262136",
 		legend = "rbxassetid://80995170831063",
 	},
+	-- The real material under each textured piece (client/RealMaterial): never plastic, whose shine made the weapons,
+	-- the worn pieces and the monsters look varnished and smooth (the owner, 2026-11-25: "tôi muốn chúng trông chân
+	-- thực nhất có thể"). The picture keeps its colours; the material gives the surface its grain and its light. A
+	-- weapon's by its tier first (`wood` pieces are wood), then its family; worn pieces and monsters their own.
+	Real = {
+		Tier = { wood = "Wood" },
+		Family = {
+			sword = "Metal",
+			shield = "Metal",
+			bow = "Wood",
+			focus = "Slate",
+			staff = "Wood",
+			kit = "Leather",
+			legend = "Metal",
+		},
+		Wear = "Fabric",
+		Monster = "Fabric",
+	},
 	-- Each weapon's mesh and its size as uploaded (Models sword 115975190425811, shield 71909880620944, bow
 	-- 113363077178687, focus 76835823830520, staff 82544949076735, kit 85366375389422, Legendary 133155357704893).
 	Models = {

@@ -90,6 +90,10 @@ export type Unit = {
 	splitKey: string,
 	splitAt: number,
 	copy: boolean,
+	-- worn Head/Charm passives (keys of Config.Classes.Passives) and when each last went off (hard_hat, second_wind: once;
+	-- executioner: its 1 s event throttle; bramble_ward: when the next shield is due)
+	passives: { [string]: boolean },
+	passiveAt: { [string]: number },
 }
 -- `open`: more foes are still to come (the dungeon's queue), so the fight does not end when the foes in it are down; a
 -- squad wiped out ends it all the same. `radius`: in the positional mode, how far from the middle anyone may hop.
@@ -172,6 +176,8 @@ export type Fighter = {
 	-- a monster's elite affix (Config.Dungeon.Elite) and whether it is a split copy
 	affix: string?,
 	copy: boolean?,
+	-- the passives of the Head and Charm it wears (Gear.passives)
+	passives: { string }?,
 }
 
 -- How a blow counts its target's armour: `magic` at MagicDefence, `ignore` a share of it not at all.
@@ -266,6 +272,11 @@ local function unit(fighter: Fighter, side: string, rng: Rng, joinedAt: number?)
 	local ward = if elite and elite.shield then maxHp * elite.shield else 0
 	local start = if s then math.floor(rng:next() * s.every) else 0
 	local isMend = s ~= nil and s.kind == "mend"
+	local passives: { [string]: boolean } = {}
+	local worn: { string } = fighter.passives or {}
+	for _, key in worn do
+		passives[key] = true
+	end
 	-- (a class skill's first use comes part of its cooldown in, so a fight does not open with six skills at once)
 	local kind = if fighter.class then (Config.Classes.Kinds :: any)[fighter.class] else nil
 	local ready: { [string]: number } = {}
@@ -341,6 +352,10 @@ local function unit(fighter: Fighter, side: string, rng: Rng, joinedAt: number?)
 		splitKey = splitKey,
 		splitAt = 0,
 		copy = fighter.copy == true,
+		passives = passives,
+		passiveAt = if passives.bramble_ward
+			then { bramble_ward = (joinedAt or 0) + Config.Classes.Passives.bramble_ward.every }
+			else {},
 	}
 end
 
@@ -736,6 +751,7 @@ local function blow(
 )
 	local c = Config.Combat
 	local K = Config.Classes
+	local P = K.Passives
 	local plain = extra == nil
 	local trait = traitOf(attacker)
 	local arrow = plain and trait ~= nil and trait.key == "hawkeye"
@@ -797,7 +813,11 @@ local function blow(
 	end
 	local crit = plain
 		and (attacker.side == "squad" or fight.fair == true)
-		and fight.rng:next() < math.min(c.CritCap, c.CritBase + attacker.speed * c.CritPerSpeed)
+		-- (Lucky Twig adds on top of the capped chance, so the cap does not eat it)
+		and fight.rng:next()
+			< math.min(c.CritCap, c.CritBase + attacker.speed * c.CritPerSpeed) + (if attacker.passives.lucky_twig
+				then P.lucky_twig.crit
+				else 0)
 	-- who takes how much: the struck alone, or the target its share and the intercepting Guardian the rest
 	local parts: { { u: Unit, share: number, guard: string? } } =
 		{ { u = struck, share = 1, guard = if guard then guard.id else nil } }
@@ -811,6 +831,20 @@ local function blow(
 	for index, part in parts do
 		local u = part.u
 		local amount = hurt(u) * part.share * (if crit then c.CritFactor else 1)
+		-- Head and Charm passives that change this blow; their "trait" events follow the hit
+		local passed: { Event } = {}
+		if attacker.passives.executioner and u.hp < u.maxHp * P.executioner.below then
+			amount *= 1 + P.executioner.dealt
+			if fight.seconds - (attacker.passiveAt[u.id] or -math.huge) >= 1 then
+				attacker.passiveAt[u.id] = fight.seconds
+				table.insert(passed, { kind = "trait", from = attacker.id, to = u.id, trait = "executioner" })
+			end
+		end
+		if u.passives.hard_hat and not u.passiveAt.hard_hat then
+			u.passiveAt.hard_hat = fight.seconds
+			amount *= 1 - P.hard_hat.taken
+			table.insert(passed, { kind = "trait", from = u.id, to = u.id, trait = "hard_hat" })
+		end
 		u.hurtAt = fight.seconds
 		-- (an expired barrier cannot block the next blow; the hit shows health damage separately from absorption)
 		local absorbed = 0
@@ -819,6 +853,7 @@ local function blow(
 			u.barrier -= absorbed
 		end
 		local fell = u.hp > 0 and amount - absorbed >= u.hp
+		local hpBefore = u.hp
 		local survived = takeHealth(fight, u, amount - absorbed)
 		local hit = event("hit", u, part.guard)
 		hit.amount, hit.crit = amount - absorbed, crit
@@ -870,6 +905,50 @@ local function blow(
 			if endedWard then
 				table.insert(events, { kind = "status", to = u.id, status = "warded", seconds = 0 })
 			end
+		end
+		-- the passives the blow set off: Life Siphon heals the attacker, Spiked Guard strikes back at a plain melee blow, Second
+		-- Wind heals the wearer once when it first falls low
+		local health = math.max(0, hpBefore - u.hp)
+		if attacker.passives.life_siphon and attacker.hp > 0 and health > 0 then
+			local back = math.min(attacker.maxHp - attacker.hp, health * P.life_siphon.share)
+			if back > 0 then
+				attacker.hp += back
+				table.insert(passed, {
+					kind = "heal",
+					from = attacker.id,
+					to = attacker.id,
+					amount = back,
+					skill = "life_siphon",
+				})
+			end
+		end
+		if u.passives.spiked_guard and plain and not ranged and attacker.hp > 0 and health > 0 then
+			local thorns = health * P.spiked_guard.share
+			local gone = attacker.hp > 0 and thorns >= attacker.hp
+			takeHealth(fight, attacker, thorns)
+			table.insert(passed, { kind = "trait", from = u.id, to = attacker.id, trait = "spiked_guard" })
+			table.insert(
+				passed,
+				{ kind = "hit", from = u.id, to = attacker.id, amount = thorns, skill = "spiked_guard" }
+			)
+			if gone and attacker.hp <= 0 then
+				table.insert(passed, { kind = "fallen", from = u.id, to = attacker.id })
+			end
+		end
+		if
+			u.passives.second_wind
+			and not u.passiveAt.second_wind
+			and u.hp > 0
+			and u.hp < u.maxHp * P.second_wind.below
+		then
+			u.passiveAt.second_wind = fight.seconds
+			local back = math.min(u.maxHp - u.hp, u.maxHp * P.second_wind.heal)
+			u.hp += back
+			table.insert(passed, { kind = "trait", from = u.id, to = u.id, trait = "second_wind" })
+			table.insert(passed, { kind = "heal", from = u.id, to = u.id, amount = back, skill = "second_wind" })
+		end
+		for _, item in passed do
+			table.insert(events, item)
 		end
 		if survived and afterLastStand then
 			afterLastStand(fight, u, events)
@@ -1104,15 +1183,20 @@ local function heal(fight: Fight, healer: Unit, events: { Event }): boolean
 		local s = (Config.Combat.Skills :: any)[key]
 		healer.specials += 1
 		for _, other in wounded do
-			local given =
-				math.min(other.maxHp - other.hp, healer.attack * s.share * (1 - effectOf(fight, other, "curse")))
+			local given = math.min(
+				other.maxHp - other.hp,
+				healer.attack * s.share * Config.Combat.HealScale * (1 - effectOf(fight, other, "curse"))
+			)
 			other.hp += given
 			table.insert(events, { kind = "heal", from = healer.id, to = other.id, amount = given, skill = key })
 		end
 		healer.cooldown += h.extraCooldown
 		return true
 	end
-	local amount = math.min(worst.maxHp - worst.hp, healer.attack * h.share * (1 - effectOf(fight, worst, "curse")))
+	local amount = math.min(
+		worst.maxHp - worst.hp,
+		healer.attack * h.share * Config.Combat.HealScale * (1 - effectOf(fight, worst, "curse"))
+	)
 	worst.hp += amount
 	healer.cooldown += h.extraCooldown
 	table.insert(events, { kind = "heal", from = healer.id, to = worst.id, amount = amount })
@@ -1690,7 +1774,9 @@ local function classAct(fight: Fight, u: Unit, target: Unit, events: { Event })
 			if chosen then
 				u.target = chosen
 			end
-			u.skillReady[key] = fight.seconds + s.cooldown
+			-- (Swift Hands: every skill, ultimates too, comes back sooner)
+			local swift = if u.passives.swift_hands then 1 - Config.Classes.Passives.swift_hands.cooldown else 1
+			u.skillReady[key] = fight.seconds + s.cooldown * swift
 			if key ~= kind.skills[1] then
 				table.insert(events, {
 					kind = "cast",
@@ -2092,6 +2178,18 @@ local function wardStep(fight: Fight, events: { Event })
 	end
 end
 
+-- Bramble Ward: every `every` seconds of fight time its wearer gets a thorn barrier (giveBarrier keeps the larger ward).
+local function brambleStep(fight: Fight, events: { Event })
+	local P = Config.Classes.Passives.bramble_ward
+	for _, u in fight.units do
+		if u.passives.bramble_ward and u.hp > 0 and fight.seconds >= u.passiveAt.bramble_ward - 1e-6 then
+			u.passiveAt.bramble_ward += P.every
+			giveBarrier(fight, u, u, u.maxHp * P.share, P.seconds, events, "bramble_ward")
+			table.insert(events, { kind = "trait", from = u.id, to = u.id, trait = "bramble_ward" })
+		end
+	end
+end
+
 -- A binder's puddles: until they run out, every foe of the binder standing inside runs at (1 - slow) speed (a stronger slow
 -- it already has is left), the slow lingering a moment once it steps out. A "slowed" status goes out when it begins.
 local function puddleStep(fight: Fight, events: { Event })
@@ -2128,6 +2226,7 @@ function Combat.step(fight: Fight, dt: number): { Event }
 	fight.seconds += dt
 	splitStep(fight, events)
 	wardStep(fight, events)
+	brambleStep(fight, events)
 	puddleStep(fight, events)
 	for _, attacker in fight.units do
 		-- (a splitter stands still through its wind-up)

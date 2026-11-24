@@ -13,6 +13,7 @@ local UiDungeon = require(script.Parent.UiDungeon)
 local UiKit = require(script.Parent.UiKit)
 local UiSlimes = require(script.Parent.UiSlimes)
 local UiSmithy = require(script.Parent.UiSmithy)
+local UiSkillInfo = require(script.Parent.UiSkillInfo)
 
 local U = Config.Ui
 local B = U.Bag
@@ -368,6 +369,12 @@ local function drawDetail(body: Frame, view: View, id: string)
 	if tier then
 		rarity.TextColor3 = Color3.fromHex(tier.colour)
 	end
+	-- its fight card: its skills or its passive
+	UiSkillInfo.button(top, id, {
+		Text = "Skills",
+		Size = UDim2.fromOffset(64, U.TextNormal + 6),
+		LayoutOrder = 3,
+	})
 	UiSmithy.statRow(second, def.stats, "Brown", {
 		Size = UDim2.fromOffset(0, G.PillHeight),
 		AutomaticSize = Enum.AutomaticSize.X,
