@@ -41,7 +41,6 @@ local ROSE = C(214, 72, 120) -- its rim
 local WHITE = C(252, 250, 244)
 local FIRE = C(255, 150, 60)
 local ROPE = C(196, 164, 110) -- (the hamlet's window's lashings, the Garden's)
-local EGGS = { C(250, 240, 214), C(176, 214, 240), C(255, 198, 214), C(192, 236, 200) }
 local BLOOMS = { C(255, 120, 150), C(255, 214, 80), C(240, 90, 80) }
 -- the era's planter, from the owner's prop sheet (art/models/village_props/planter)
 local PLANTERS = { "PropPlanterWood", "PropPlanterRiveted", "PropPlanterStone", "PropPlanterCrown", "PropPlanterRoyal" }
@@ -1033,31 +1032,9 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 	end
 
 	-- THE HALL -------------------------------------------------------------------------------------------------
-	-- what is seen through the open front, against the back wall at `zBack` on the floor `y`: egg shelves, straw
-	-- beds with eggs in them, a stack of hay, a warm light at `lightY`
-	local function interior(half: number, zBack: number, y: number, lightY: number)
-		local z = zBack - 0.5
-		for i, h in { 2.3, 3.8 } do
-			b.trim("Shelf", half - 0.8, 0.18, 0.9, b.at(half / 2, y + h, z), PLANK)
-			for k = 1, 3 do
-				local x = half / 2 + (k - 2) * (half - 2) / 3
-				b.cyl("ShelfStraw", 0.42, 0.16, b.at(x, y + h + 0.17, z), HAY, nil, false)
-				b.ball("ShelfEgg", 0.36, b.at(x, y + h + 0.52, z), EGGS[(i + k) % 4 + 1], M.SmoothPlastic)
-			end
-		end
-		for _, s in { -1, 1 } do
-			b.trim("ShelfPost", 0.25, 4, 0.8, b.at(half / 2 + s * (half / 2 - 0.5), y + 2, z), BOX)
-		end
-		for i, p in { { -half * 0.55, zBack - 2.3 }, { half * 0.4, zBack - 3.4 }, { -half * 0.2, zBack - 4.6 } } do
-			b.cyl("StrawBed", 1.35, 0.4, b.at(p[1], y + 0.2, p[2]), STRAW, nil, false)
-			b.cyl("StrawBed", 1.05, 0.55, b.at(p[1], y + 0.3, p[2]), HAY, nil, false)
-			b.ball("BedEgg", 0.48, b.at(p[1] - 0.3, y + 0.85, p[2]), EGGS[i], M.SmoothPlastic)
-			b.ball("BedEgg", 0.4, b.at(p[1] + 0.45, y + 0.8, p[2] + 0.2), EGGS[i + 1], M.SmoothPlastic)
-		end
-		if not painted("HayBales_Stack", b.at(-half + 2.1, y, zBack - 1.6), 0.7) then
-			b.box("HayBale", 2.4, 1.2, 1.4, b.at(-half + 2, y + 0.6, zBack - 1.2), HAY)
-			b.box("HayBale", 1.8, 1.1, 1.3, b.at(-half + 2.1, y + 1.75, zBack - 1.2), HAY)
-		end
+	-- the hall's warm light at `lightY` (its egg shelf, nursery beds and hay are Blender pieces worn by BreedingStages,
+	-- the owner 2026-11-24: the old part-built ones were crude)
+	local function interior(_half: number, zBack: number, _y: number, lightY: number)
 		b.rod("LightCord", 0.05, V(0, lightY + 0.9, zBack - depth / 2), V(0, lightY, zBack - depth / 2), IRON)
 		light(b.ball("HallLight", 0.32, b.at(0, lightY, zBack - depth / 2), L.glass, M.Neon), L.glass, 18, 0.6)
 	end
@@ -1888,10 +1865,11 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		for _, s in { -1, 1 } do
 			-- (era 5: before the frontispiece's pilasters, clear of the arch)
 			local x, z = s * (if era == 5 then 5.35 else 3.5), HZ - 3.4
-			b.box("StatuePlinth", 2.2, 0.4, 2.2, b.at(x, FLOOR + 0.2, z), L.stone)
-			b.box("StatuePedestal", 1.8, 1.4, 1.8, b.at(x, FLOOR + 1.1, z), L.wall)
-			b.trim("StatuePedestalCap", 2.1, 0.25, 2.1, b.at(x, FLOOR + 1.9, z), L.gold)
-			b.slime(b.at(x, FLOOR + 2, z), 0.95, L.gold, M.Metal)
+			-- (a statue of a real garden's size: about 1.1 m on a 0.7 m pedestal; it was 0.6 m, the scale check 2026-11-24)
+			b.box("StatuePlinth", 2.8, 0.4, 2.8, b.at(x, FLOOR + 0.2, z), L.stone)
+			b.box("StatuePedestal", 2.4, 1.4, 2.4, b.at(x, FLOOR + 1.1, z), L.wall)
+			b.trim("StatuePedestalCap", 2.7, 0.25, 2.7, b.at(x, FLOOR + 1.9, z), L.gold)
+			b.slime(b.at(x, FLOOR + 2, z), 1.7, L.gold, M.Metal)
 		end
 	end
 	b.finish() -- (our windows opened through the walls behind them)

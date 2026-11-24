@@ -27,6 +27,17 @@ local SIZES: { { any } } = {
 	{ "VineCanopy", 0.1, 0.6 },
 	{ "GrapeBunch", 0.25, 0.7 }, -- (with its leaves)
 	{ "HerbRack", 0.3, 0.8 },
+	-- (the breeding house's, 2026-11-24)
+	{ "BreedNest", 0.4, 1.6 }, -- (a raised nest bowl, a canopy over it in the later eras)
+	{ "NurseryBed", 0.4, 1.6 },
+	{ "SlimeBed", 0.3, 1.4 },
+	{ "FeedStation", 0.8, 1.9 },
+	{ "EggCare", 0.8, 1.9 },
+	{ "WarmLamp", 1.2, 2.6 },
+	{ "WaterTrough", 0.4, 1.2 },
+	{ "EggShelf", 1.2, 2.4 },
+	{ "BroodShelter", 2.4, 5 },
+	{ "Incubator", 1.2, 2.6 },
 	{ "Scarecrow", 1.5, 2.3 },
 	{ "Tumbler", 0.8, 1.6 },
 	{ "Composter", 1.2, 2.2 },
@@ -75,6 +86,7 @@ local SIZES: { { any } } = {
 	{ "Stove", 0.8, 2.4 },
 	{ "Oven", 1, 2.4 },
 	{ "Lamp", 1.8, 3.5 },
+	{ "LanternPost", 2.4, 3.5 }, -- (a yard post over a person's head, not a hand lantern)
 	{ "Lantern", 0.3, 3.5 },
 	{ "Wheelbarrow", 0.6, 1.1 },
 	{ "Vault", 1, 2.2 },

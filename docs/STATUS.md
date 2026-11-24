@@ -1,5 +1,19 @@
 # Status
 
+## 2026-11-24 — the Breeding House's nests, incubators, inside and yard redesigned for every era, at real size
+
+- **The owner's note**: "Ổ trứng có thể sắp xếp trong nhà, máy ấp trứng ở bên ngoài ... Các công trình phụ trợ, đồ
+  trang trí, cây cối cũng cần được thiết kế thêm để nó đỡ trống ... nâng cấp dần theo từng level nhỏ".
+- **50 Blender pieces**, ten kinds in five eras (`tools/blender/breeding_interior.py`). The nests now stand inside the
+  hall, the incubators out in the yard. The yard grows by level: trees at 3, a brood shelter at 5, a bench and lamp at
+  7, flower beds at 9. Details: `docs/areas/village-v2/breeding-remodel.md`, first section.
+- **Proof**:
+  - OVERLAPS 0 and 0 TOO / UNRATED at 15 levels, measured in Edit (the Play datamodels' MCP plugin would not load);
+  - shots at levels 1, 10, 30 and 50 and inside the hall;
+  - the scale-checker answered `SCALE OK` in round 2;
+  - CHECK OK.
+- **Not verified**: slimes walking to the nests in the hall (needs Play), a phone view, and the owner's eye.
+
 ## 2026-11-24 — the Garden's plants, inside and yard redesigned for every era, at real size
 
 - **The owner's note**: "thiết kế lại nội thất và ngoại thất của khu nhà vườn ... cây ăn quả, chậu hoa, chậu trồng cây

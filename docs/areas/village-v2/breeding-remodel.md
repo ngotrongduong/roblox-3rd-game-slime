@@ -4,6 +4,38 @@ Same order and method as the Garden's (`garden-remodel.md`): measured on `views/
 grid (`tools/map/sheet_grid.py`, every 10 px), then laid half over the Blender elevations at the same studs
 (`tools/map/sheet_compare.py`). Heights are over the floor (model y 0.4).
 
+## Inside and yard redesigned for every era, at real size (the owner, 2026-11-24)
+
+The owner: "Ổ trứng có thể sắp xếp trong nhà, máy ấp trứng ở bên ngoài ... thiết kế lại cho phù hợp với từng giai
+đoạn, Các công trình phụ trợ, đồ trang trí, cây cối cũng cần được thiết kế thêm để nó đỡ trống ... nâng cấp dần theo
+từng level nhỏ".
+
+- 50 Blender pieces, one look an era (`tools/blender/breeding_interior.py`, rows in `Config.LibraryKit`):
+  - BreedNest, Incubator, FeedStation, EggCare, SlimeBed, WarmLamp;
+  - WaterTrough, EggShelf, NurseryBed, BroodShelter.
+- The code-drawn bits are gone: the scoop, broom, bucket, loose hay, nest markers, trail mark, pebbles, the cloud bed
+  and the warm field. So are the map's own BirdNest and WaterTrough.
+- **In the hall**: the nests in two rows either side of the middle walk (`HALL_NESTS`, z 31 and 39), with the area's
+  two nest markers moved with them. Also the egg shelf on the back wall (era 5 before the stone steps, z 41), the warm
+  lamp beside the nests, and a nursery bed each side of the door at levels 4 and 8 of an era (era 5: out at the sides).
+- **In the yard**: the incubators in the right wing (the era's piece; the part-built one only while meshes load), the
+  care props at their slots, and the trough where the map's stood.
+- **A level at a time** (`lv`, 1-10 within the era):
+  - lv 3: two shade trees (FruitTree{era});
+  - lv 5: the brood shelter (grown with the house in eras 3-5, `SHELTER_K`);
+  - lv 7: a bench and a 3 m lamp post by the left fence;
+  - lv 9: two flower beds.
+- **Real size**: every piece has its band in `prop_scale.luau`. LanternPost got a band of its own (2.4-3.5 m). The
+  era-5 door statues are now 1.1 m on their pedestals (they were 0.6 m). The era-5 cushion is royal pink (the blue read
+  as navy in the hall's shade).
+- **Scale-checker**: round 1 raised the lamp post (1.9 m to 2.8 m) and the brood shelter in eras 3-5 (3.6 m to
+  4.6 / 4.1 / 3.9 m). Round 2 answered `SCALE OK`.
+- **Measured in Edit, not in Play**: the Play datamodels' Studio MCP plugin would not load on 2026-11-24. The
+  `prop_scale` / `prop_overlaps` copies built each level on a clone of the area (scratchpad harness), leaving MapWork
+  untouched. Result: OVERLAPS 0 and 0 TOO / UNRATED at the 15 levels.
+- **Not verified**: slimes walking into the hall to the moved nests (the village brain in Play), a phone view, and the
+  owner's eye.
+
 ## Era 1 (levels 1 to 10)
 
 Scale: the front's 360 px between the corner posts' outer faces are `hw * 2 + 0.4` (14.4), 0.04 stud a pixel. The

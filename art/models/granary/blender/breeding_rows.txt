@@ -1,0 +1,615 @@
+		BreedNest1_Rope = {
+			{ mesh = 0, tex = "", size = { 5.634, 0.615, 5.358 }, at = { 0, 1.308, 0 } },
+		},
+		BreedNest1_Straw = {
+			{ mesh = 0, tex = "", size = { 5.548, 1.144, 5.548 }, at = { 0, 1.001, 0 } },
+		},
+		BreedNest1_Wood = {
+			{ mesh = 0, tex = "", size = { 5.933, 1.741, 5.755 }, at = { 0, 0.87, -0.018 } },
+		},
+		BreedNest2_Cushion = {
+			{ mesh = 0, tex = "", size = { 4.576, 0.887, 4.576 }, at = { 0, 1.187, 0 } },
+		},
+		BreedNest2_Paint = {
+			{ mesh = 0, tex = "", size = { 5.72, 0.458, 5.72 }, at = { 0, 0.229, 0 } },
+		},
+		BreedNest2_Rope = {
+			{ mesh = 0, tex = "", size = { 5.606, 0.172, 5.331 }, at = { 0, 1.144, 0 } },
+		},
+		BreedNest2_Straw = {
+			{ mesh = 0, tex = "", size = { 5.548, 1.087, 5.548 }, at = { 0, 1.001, 0 } },
+		},
+		BreedNest2_Trim = {
+			{ mesh = 0, tex = "", size = { 5.949, 0.286, 5.949 }, at = { 0, 0.257, 0 } },
+		},
+		BreedNest3_Iron = {
+			{ mesh = 0, tex = "", size = { 6.086, 0.229, 6.086 }, at = { 0, 0.829, 0 } },
+		},
+		BreedNest3_Stone = {
+			{ mesh = 0, tex = "", size = { 5.91, 1.573, 5.91 }, at = { 0, 0.786, 0 } },
+		},
+		BreedNest3_Straw = {
+			{ mesh = 0, tex = "", size = { 4.519, 0.944, 4.519 }, at = { 0, 1.044, 0 } },
+		},
+		BreedNest4_Brass = {
+			{ mesh = 0, tex = "", size = { 5.696, 0.992, 5.696 }, at = { 0, 1.063, 0 } },
+		},
+		BreedNest4_Goo = {
+			{ mesh = 0, tex = "", size = { 5.691, 0.286, 5.413 }, at = { 0, 0.887, 0 } },
+		},
+		BreedNest4_Iron = {
+			{ mesh = 0, tex = "", size = { 5.262, 0.372, 5.262 }, at = { 0, 0.186, 0 } },
+		},
+		BreedNest4_Steel = {
+			{ mesh = 0, tex = "", size = { 5.606, 1.087, 5.606 }, at = { 0, 0.887, 0 } },
+		},
+		BreedNest5_Cushion = {
+			{ mesh = 0, tex = "", size = { 4.576, 0.829, 4.576 }, at = { 0, 1.187, 0 } },
+		},
+		BreedNest5_Gold = {
+			{ mesh = 0, tex = "", size = { 5.949, 1.63, 5.949 }, at = { 0, 0.844, 0 } },
+		},
+		BreedNest5_Marble = {
+			{ mesh = 0, tex = "", size = { 5.72, 1.544, 5.72 }, at = { 0, 0.772, 0 } },
+		},
+		FeedStation1_Rope = {
+			{ mesh = 0, tex = "", size = { 1.447, 1.467, 1.376 }, at = { -0.715, 2.341, 0 } },
+		},
+		FeedStation1_Straw = {
+			{ mesh = 0, tex = "", size = { 3.05, 2.145, 1.144 }, at = { 0.238, 1.444, 0 } },
+		},
+		FeedStation1_Wood = {
+			{ mesh = 0, tex = "", size = { 3.975, 2.488, 2.517 }, at = { 0.014, 1.244, 0 } },
+		},
+		FeedStation2_Hay = {
+			{ mesh = 0, tex = "", size = { 3.146, 1.73, 1.306 }, at = { 0, 2.71, 0.167 } },
+		},
+		FeedStation2_Paint = {
+			{ mesh = 0, tex = "", size = { 3.461, 3.502, 1.565 }, at = { 0, 1.751, 0.103 } },
+		},
+		FeedStation2_Trim = {
+			{ mesh = 0, tex = "", size = { 3.546, 2.159, 1.58 }, at = { 0, 2.553, 0.111 } },
+		},
+		FeedStation3_Iron = {
+			{ mesh = 0, tex = "", size = { 3.003, 3.146, 2.127 }, at = { 0, 1.573, 0.317 } },
+		},
+		FeedStation3_Stone = {
+			{ mesh = 0, tex = "", size = { 3.432, 3.489, 2.055 }, at = { 0, 1.745, 0.313 } },
+		},
+		FeedStation3_Straw = {
+			{ mesh = 0, tex = "", size = { 2.86, 0.572, 0.858 }, at = { 0, 0.629, 0 } },
+		},
+		FeedStation4_Brass = {
+			{ mesh = 0, tex = "", size = { 2.989, 3.5, 2.557 }, at = { -0.007, 1.911, 0.343 } },
+		},
+		FeedStation4_Copper = {
+			{ mesh = 0, tex = "", size = { 0.533, 0.926, 0.457 }, at = { 0.945, 1.607, 0.171 } },
+		},
+		FeedStation4_Glass = {
+			{ mesh = 0, tex = "", size = { 0.572, 0.972, 0.086 }, at = { 0, 1.773, -0.143 } },
+		},
+		FeedStation4_Goo = {
+			{ mesh = 0, tex = "", size = { 0.372, 0.744, 0.071 }, at = { 0, 1.773, -0.2 } },
+		},
+		FeedStation4_Iron = {
+			{ mesh = 0, tex = "", size = { 2.86, 0.057, 0.686 }, at = { 0, 1.001, -0.229 } },
+		},
+		FeedStation4_Steel = {
+			{ mesh = 0, tex = "", size = { 3.432, 2.431, 1.738 }, at = { 0, 1.215, 0.154 } },
+		},
+		FeedStation5_Gold = {
+			{ mesh = 0, tex = "", size = { 3.661, 3.318, 3.569 }, at = { 0, 2.059, 0 } },
+		},
+		FeedStation5_Goo = {
+			{ mesh = 0, tex = "", size = { 2.917, 2.208, 2.844 }, at = { 0, 2.133, 0 } },
+		},
+		FeedStation5_Marble = {
+			{ mesh = 0, tex = "", size = { 3.546, 2.746, 3.457 }, at = { 0, 1.373, 0 } },
+		},
+		EggCare1_Egg = {
+			{ mesh = 0, tex = "", size = { 1.131, 0.858, 1.158 }, at = { 0.027, 2.545, 0 } },
+		},
+		EggCare1_Rope = {
+			{ mesh = 0, tex = "", size = { 2.219, 0.103, 2.111 }, at = { 0, 2.46, 0 } },
+		},
+		EggCare1_Straw = {
+			{ mesh = 0, tex = "", size = { 2.231, 1.361, 2.122 }, at = { 0, 2.568, 0 } },
+		},
+		EggCare1_Wood = {
+			{ mesh = 0, tex = "", size = { 2.048, 1.906, 1.585 }, at = { 0, 0.934, -0.007 } },
+		},
+		EggCare2_Egg = {
+			{ mesh = 0, tex = "", size = { 1.947, 0.744, 1.288 }, at = { 0.027, 2.317, 0 } },
+		},
+		EggCare2_Hay = {
+			{ mesh = 0, tex = "", size = { 2.345, 0.143, 1.544 }, at = { 0, 1.888, 0 } },
+		},
+		EggCare2_Paint = {
+			{ mesh = 0, tex = "", size = { 2.574, 2.417, 1.73 }, at = { 0, 1.208, 0 } },
+		},
+		EggCare2_Trim = {
+			{ mesh = 0, tex = "", size = { 2.688, 1.23, 1.802 }, at = { 0, 2.388, 0 } },
+		},
+		EggCare3_Egg = {
+			{ mesh = 0, tex = "", size = { 1.318, 0.744, 1.688 }, at = { 0.027, 2.031, 0 } },
+		},
+		EggCare3_Iron = {
+			{ mesh = 0, tex = "", size = { 2.503, 3.038, 4.261 }, at = { 0, 1.57, 0.815 } },
+		},
+		EggCare3_Straw = {
+			{ mesh = 0, tex = "", size = { 1.659, 0.172, 2.688 }, at = { 0, 1.573, 0 } },
+		},
+		EggCare3_Wood = {
+			{ mesh = 0, tex = "", size = { 1.859, 2.079, 3.287 }, at = { 0, 1.02, -0.213 } },
+		},
+		EggCare4_Brass = {
+			{ mesh = 0, tex = "", size = { 2.043, 1.888, 1.047 }, at = { -0.214, 2.265, -0.312 } },
+		},
+		EggCare4_Egg = {
+			{ mesh = 0, tex = "", size = { 2.062, 0.858, 0.544 }, at = { 0.085, 2.889, -0.286 } },
+		},
+		EggCare4_Glow = {
+			{ mesh = 0, tex = "", size = { 0.515, 0.086, 0.029 }, at = { -0.429, 3.203, 0.443 } },
+		},
+		EggCare4_Goo = {
+			{ mesh = 0, tex = "", size = { 1.716, 0.858, 0.034 }, at = { 0, 3.089, 0.463 } },
+		},
+		EggCare4_Iron = {
+			{ mesh = 0, tex = "", size = { 2.774, 2.288, 1.63 }, at = { 0, 1.144, 0 } },
+		},
+		EggCare4_Steel = {
+			{ mesh = 0, tex = "", size = { 2.86, 2.66, 1.716 }, at = { 0, 2.331, 0 } },
+		},
+		EggCare5_Cushion = {
+			{ mesh = 0, tex = "", size = { 1.945, 0.286, 1.85 }, at = { 0, 2.031, 0 } },
+		},
+		EggCare5_Egg = {
+			{ mesh = 0, tex = "", size = { 1.154, 0.669, 1.128 }, at = { 0.049, 2.394, 0.078 } },
+		},
+		EggCare5_Glass = {
+			{ mesh = 0, tex = "", size = { 2.574, 1.373, 2.574 }, at = { 0, 2.574, 0 } },
+		},
+		EggCare5_Gold = {
+			{ mesh = 0, tex = "", size = { 2.774, 3.489, 2.774 }, at = { 0, 1.702, 0 } },
+		},
+		EggCare5_Marble = {
+			{ mesh = 0, tex = "", size = { 2.688, 0.315, 2.688 }, at = { 0, 1.73, 0 } },
+		},
+		SlimeBed1_Rope = {
+			{ mesh = 0, tex = "", size = { 5.583, 1.664, 4.382 }, at = { 0, 1.118, 0 } },
+		},
+		SlimeBed1_Straw = {
+			{ mesh = 0, tex = "", size = { 5.299, 1.888, 3.384 }, at = { 0, 0.944, -0.157 } },
+		},
+		SlimeBed1_Wood = {
+			{ mesh = 0, tex = "", size = { 5.863, 0.911, 4.605 }, at = { 0, 0.531, 0 } },
+		},
+		SlimeBed2_Cushion = {
+			{ mesh = 0, tex = "", size = { 5.262, 1.144, 3.832 }, at = { 0, 1.344, -0.057 } },
+		},
+		SlimeBed2_Paint = {
+			{ mesh = 0, tex = "", size = { 5.72, 2.231, 4.29 }, at = { 0, 1.115, 0 } },
+		},
+		SlimeBed2_Trim = {
+			{ mesh = 0, tex = "", size = { 5.72, 1.544, 4.354 }, at = { 0, 1.573, 0.054 } },
+		},
+		SlimeBed3_Cloth = {
+			{ mesh = 0, tex = "", size = { 3.89, 0.257, 2.917 }, at = { 0, 1.559, 0 } },
+		},
+		SlimeBed3_Iron = {
+			{ mesh = 0, tex = "", size = { 5.892, 0.314, 4.419 }, at = { 0, 1.587, 0 } },
+		},
+		SlimeBed3_Stone = {
+			{ mesh = 0, tex = "", size = { 5.72, 1.83, 4.29 }, at = { 0, 0.915, 0 } },
+		},
+		SlimeBed4_Brass = {
+			{ mesh = 0, tex = "", size = { 5.788, 1.129, 4.369 }, at = { 0, 1.277, -0.025 } },
+		},
+		SlimeBed4_Cushion = {
+			{ mesh = 0, tex = "", size = { 5.32, 0.629, 3.89 }, at = { 0, 1.487, 0 } },
+		},
+		SlimeBed4_Goo = {
+			{ mesh = 0, tex = "", size = { 5.806, 0.114, 4.376 }, at = { 0, 0.972, 0 } },
+		},
+		SlimeBed4_Iron = {
+			{ mesh = 0, tex = "", size = { 5.491, 0.572, 4.061 }, at = { 0, 0.286, 0 } },
+		},
+		SlimeBed4_Steel = {
+			{ mesh = 0, tex = "", size = { 5.72, 1.43, 4.29 }, at = { 0, 1.287, 0 } },
+		},
+		SlimeBed5_Cloud = {
+			{ mesh = 0, tex = "", size = { 5.721, 1.23, 4.029 }, at = { -0.072, 1.416, -0.029 } },
+		},
+		SlimeBed5_Cushion = {
+			{ mesh = 0, tex = "", size = { 3.764, 0.715, 2.576 }, at = { -0.099, 1.931, 0 } },
+		},
+		SlimeBed5_Gold = {
+			{ mesh = 0, tex = "", size = { 2.443, 2.102, 2.203 }, at = { 0.008, 1.094, 0 } },
+		},
+		SlimeBed5_Marble = {
+			{ mesh = 0, tex = "", size = { 2.174, 0.801, 2.067 }, at = { 0, 0.4, 0 } },
+		},
+		WarmLamp1_Glow = {
+			{ mesh = 0, tex = "", size = { 0.372, 0.429, 0.322 }, at = { 1.43, 5.205, 0 } },
+		},
+		WarmLamp1_Iron = {
+			{ mesh = 0, tex = "", size = { 0.686, 1.973, 0.594 }, at = { 1.43, 5.734, 0 } },
+		},
+		WarmLamp1_Rope = {
+			{ mesh = 0, tex = "", size = { 0.069, 0.543, 0.069 }, at = { 1.43, 5.934, 0 } },
+		},
+		WarmLamp1_Wood = {
+			{ mesh = 0, tex = "", size = { 2.728, 6.435, 2.288 }, at = { 0.22, 3.217, 0 } },
+		},
+		WarmLamp2_Glow = {
+			{ mesh = 0, tex = "", size = { 0.372, 0.429, 0.322 }, at = { 1.287, 5.863, 0 } },
+		},
+		WarmLamp2_Paint = {
+			{ mesh = 0, tex = "", size = { 3.386, 6.372, 2.285 }, at = { 0.492, 3.186, 0 } },
+		},
+		WarmLamp2_Trim = {
+			{ mesh = 0, tex = "", size = { 3.403, 6.435, 2.339 }, at = { 0.472, 3.275, 0 } },
+		},
+		WarmLamp3_Glow = {
+			{ mesh = 0, tex = "", size = { 0.572, 0.629, 0.057 }, at = { 0, 1.83, -1.035 } },
+		},
+		WarmLamp3_Iron = {
+			{ mesh = 0, tex = "", size = { 2.288, 5.434, 2.288 }, at = { 0, 3.689, 0 } },
+		},
+		WarmLamp3_Stone = {
+			{ mesh = 0, tex = "", size = { 2.288, 0.972, 2.288 }, at = { 0, 0.486, 0 } },
+		},
+		WarmLamp4_Brass = {
+			{ mesh = 0, tex = "", size = { 2.059, 6.26, 2.748 }, at = { 0, 3.234, -0.471 } },
+		},
+		WarmLamp4_Copper = {
+			{ mesh = 0, tex = "", size = { 0.147, 5.454, 0.366 }, at = { 0.252, 3.279, -0.143 } },
+		},
+		WarmLamp4_Glow = {
+			{ mesh = 0, tex = "", size = { 0.561, 2.224, 0.517 }, at = { -0.12, 5.08, -0.796 } },
+		},
+		WarmLamp4_Goo = {
+			{ mesh = 0, tex = "", size = { 0.944, 0.629, 0.034 }, at = { 0, 3.861, -0.529 } },
+		},
+		WarmLamp4_Steel = {
+			{ mesh = 0, tex = "", size = { 2.288, 6.292, 2.176 }, at = { 0, 3.146, 0 } },
+		},
+		WarmLamp5_Glow = {
+			{ mesh = 0, tex = "", size = { 0.858, 1.43, 0.743 }, at = { 0, 5.863, 0 } },
+		},
+		WarmLamp5_Gold = {
+			{ mesh = 0, tex = "", size = { 2.431, 6.664, 2.312 }, at = { 0, 3.403, 0 } },
+		},
+		WarmLamp5_Marble = {
+			{ mesh = 0, tex = "", size = { 2.288, 4.633, 2.176 }, at = { 0, 2.317, 0 } },
+		},
+		WaterTrough1_Rope = {
+			{ mesh = 0, tex = "", size = { 4.782, 1.3, 1.78 }, at = { 0, 0.692, 0 } },
+		},
+		WaterTrough1_Water = {
+			{ mesh = 0, tex = "", size = { 5.262, 0.444, 1.059 }, at = { 0, 0.743, 0 } },
+		},
+		WaterTrough1_Wood = {
+			{ mesh = 0, tex = "", size = { 5.72, 1.344, 1.602 }, at = { 0, 0.672, 0 } },
+		},
+		WaterTrough2_Paint = {
+			{ mesh = 0, tex = "", size = { 5.72, 1.716, 1.716 }, at = { 0, 0.858, 0 } },
+		},
+		WaterTrough2_Trim = {
+			{ mesh = 0, tex = "", size = { 5.749, 1.716, 1.83 }, at = { 0, 0.858, 0 } },
+		},
+		WaterTrough2_Water = {
+			{ mesh = 0, tex = "", size = { 5.32, 1.03, 1.201 }, at = { 0, 1.03, 0 } },
+		},
+		WaterTrough3_Iron = {
+			{ mesh = 0, tex = "", size = { 3.604, 1.294, 1.899 }, at = { 0, 1.105, 0 } },
+		},
+		WaterTrough3_Stone = {
+			{ mesh = 0, tex = "", size = { 5.72, 1.716, 1.716 }, at = { 0, 0.858, 0 } },
+		},
+		WaterTrough3_Water = {
+			{ mesh = 0, tex = "", size = { 5.148, 0.801, 1.144 }, at = { 0, 0.858, 0 } },
+		},
+		WaterTrough4_Brass = {
+			{ mesh = 0, tex = "", size = { 6.416, 0.858, 1.888 }, at = { 0.348, 1.287, 0 } },
+		},
+		WaterTrough4_Iron = {
+			{ mesh = 0, tex = "", size = { 4.862, 0.415, 1.544 }, at = { 0, 0.207, 0 } },
+		},
+		WaterTrough4_Steel = {
+			{ mesh = 0, tex = "", size = { 5.72, 1.258, 1.716 }, at = { 0, 1.03, 0 } },
+		},
+		WaterTrough4_Water = {
+			{ mesh = 0, tex = "", size = { 5.434, 0.858, 1.144 }, at = { 0, 1.03, 0 } },
+		},
+		WaterTrough5_Gold = {
+			{ mesh = 0, tex = "", size = { 6.412, 1.127, 1.888 }, at = { -0.203, 1.421, 0 } },
+		},
+		WaterTrough5_Marble = {
+			{ mesh = 0, tex = "", size = { 5.72, 1.63, 1.716 }, at = { 0, 0.93, 0 } },
+		},
+		WaterTrough5_Water = {
+			{ mesh = 0, tex = "", size = { 5.377, 0.858, 1.201 }, at = { 0, 1.001, 0 } },
+		},
+		EggShelf1_Egg = {
+			{ mesh = 0, tex = "", size = { 5.665, 4.29, 0.544 }, at = { 0.027, 3.461, -0.057 } },
+		},
+		EggShelf1_Egg2 = {
+			{ mesh = 0, tex = "", size = { 5.665, 4.29, 0.544 }, at = { 0.027, 3.461, -0.057 } },
+		},
+		EggShelf1_Rope = {
+			{ mesh = 0, tex = "", size = { 8.494, 2.116, 0.043 }, at = { 0, 3.861, -0.729 } },
+		},
+		EggShelf1_Straw = {
+			{ mesh = 0, tex = "", size = { 5.743, 3.718, 0.626 }, at = { 0.031, 3.132, -0.057 } },
+		},
+		EggShelf1_Wood = {
+			{ mesh = 0, tex = "", size = { 8.866, 6.321, 1.602 }, at = { 0, 3.16, 0 } },
+		},
+		EggShelf2_Egg = {
+			{ mesh = 0, tex = "", size = { 5.665, 4.29, 0.544 }, at = { 0.027, 3.461, -0.057 } },
+		},
+		EggShelf2_Egg2 = {
+			{ mesh = 0, tex = "", size = { 5.665, 4.29, 0.544 }, at = { 0.027, 3.461, -0.057 } },
+		},
+		EggShelf2_Paint = {
+			{ mesh = 0, tex = "", size = { 8.58, 6.292, 1.43 }, at = { 0, 3.146, 0 } },
+		},
+		EggShelf2_Straw = {
+			{ mesh = 0, tex = "", size = { 5.743, 3.718, 0.626 }, at = { 0.031, 3.132, -0.057 } },
+		},
+		EggShelf2_Trim = {
+			{ mesh = 0, tex = "", size = { 8.866, 6.364, 1.659 }, at = { 0, 3.182, 0 } },
+		},
+		EggShelf3_Egg = {
+			{ mesh = 0, tex = "", size = { 5.665, 4.29, 0.544 }, at = { 0.027, 3.461, -0.057 } },
+		},
+		EggShelf3_Egg2 = {
+			{ mesh = 0, tex = "", size = { 5.665, 4.29, 0.544 }, at = { 0.027, 3.461, -0.057 } },
+		},
+		EggShelf3_Iron = {
+			{ mesh = 0, tex = "", size = { 8.637, 4.622, 1.119 }, at = { 0, 2.508, -0.187 } },
+		},
+		EggShelf3_Stone = {
+			{ mesh = 0, tex = "", size = { 8.58, 6.349, 1.602 }, at = { 0, 3.175, 0 } },
+		},
+		EggShelf3_Straw = {
+			{ mesh = 0, tex = "", size = { 5.743, 3.718, 0.626 }, at = { 0.031, 3.132, -0.057 } },
+		},
+		EggShelf4_Brass = {
+			{ mesh = 0, tex = "", size = { 8.397, 5.257, 0.063 }, at = { -0.005, 3.146, -0.758 } },
+		},
+		EggShelf4_Egg = {
+			{ mesh = 0, tex = "", size = { 5.665, 4.29, 0.544 }, at = { 0.027, 3.461, -0.057 } },
+		},
+		EggShelf4_Egg2 = {
+			{ mesh = 0, tex = "", size = { 5.665, 4.29, 0.544 }, at = { 0.027, 3.461, -0.057 } },
+		},
+		EggShelf4_Goo = {
+			{ mesh = 0, tex = "", size = { 7.436, 3.618, 0.114 }, at = { 0, 2.86, -0.429 } },
+		},
+		EggShelf4_Iron = {
+			{ mesh = 0, tex = "", size = { 8.294, 6.006, 0.072 }, at = { 0, 3.146, 0.658 } },
+		},
+		EggShelf4_Steel = {
+			{ mesh = 0, tex = "", size = { 8.58, 6.321, 1.487 }, at = { 0, 3.16, 0 } },
+		},
+		EggShelf4_Straw = {
+			{ mesh = 0, tex = "", size = { 5.743, 3.718, 0.626 }, at = { 0.031, 3.132, -0.057 } },
+		},
+		EggShelf5_Egg = {
+			{ mesh = 0, tex = "", size = { 5.665, 4.29, 0.544 }, at = { 0.027, 3.461, -0.057 } },
+		},
+		EggShelf5_Egg2 = {
+			{ mesh = 0, tex = "", size = { 5.665, 4.29, 0.544 }, at = { 0.027, 3.461, -0.057 } },
+		},
+		EggShelf5_Glass = {
+			{ mesh = 0, tex = "", size = { 7.951, 4.976, 0.023 }, at = { 0, 3.146, -0.738 } },
+		},
+		EggShelf5_Gold = {
+			{ mesh = 0, tex = "", size = { 8.828, 6.02, 0.882 }, at = { 0, 3.539, -0.334 } },
+		},
+		EggShelf5_Marble = {
+			{ mesh = 0, tex = "", size = { 8.58, 6.292, 1.487 }, at = { 0, 3.146, 0 } },
+		},
+		EggShelf5_Straw = {
+			{ mesh = 0, tex = "", size = { 5.743, 3.718, 0.626 }, at = { 0.031, 3.132, -0.057 } },
+		},
+		NurseryBed1_Egg = {
+			{ mesh = 0, tex = "", size = { 1.49, 0.744, 0.544 }, at = { 0.027, 1.23, 0 } },
+		},
+		NurseryBed1_Rope = {
+			{ mesh = 0, tex = "", size = { 4.576, 1.43, 4.352 }, at = { 0, 0.715, 0 } },
+		},
+		NurseryBed1_Straw = {
+			{ mesh = 0, tex = "", size = { 3.89, 1.144, 3.699 }, at = { 0, 0.858, 0 } },
+		},
+		NurseryBed2_Cushion = {
+			{ mesh = 0, tex = "", size = { 4.004, 1.058, 4.004 }, at = { 0, 0.958, 0 } },
+		},
+		NurseryBed2_Egg = {
+			{ mesh = 0, tex = "", size = { 1.49, 0.744, 0.544 }, at = { 0.027, 1.287, 0 } },
+		},
+		NurseryBed2_Paint = {
+			{ mesh = 0, tex = "", size = { 4.576, 1.316, 4.576 }, at = { 0, 0.772, 0 } },
+		},
+		NurseryBed2_Trim = {
+			{ mesh = 0, tex = "", size = { 4.519, 1.602, 4.519 }, at = { 0, 0.744, 0 } },
+		},
+		NurseryBed3_Egg = {
+			{ mesh = 0, tex = "", size = { 1.49, 0.744, 0.544 }, at = { 0.027, 1.173, 0 } },
+		},
+		NurseryBed3_Stone = {
+			{ mesh = 0, tex = "", size = { 4.69, 1.301, 4.69 }, at = { 0, 0.651, 0 } },
+		},
+		NurseryBed3_Straw = {
+			{ mesh = 0, tex = "", size = { 3.775, 1.001, 3.59 }, at = { 0, 0.644, 0 } },
+		},
+		NurseryBed4_Brass = {
+			{ mesh = 0, tex = "", size = { 4.543, 0.551, 4.347 }, at = { 0, 1.497, 0 } },
+		},
+		NurseryBed4_Egg = {
+			{ mesh = 0, tex = "", size = { 1.49, 0.744, 0.544 }, at = { 0.027, 1.301, 0 } },
+		},
+		NurseryBed4_Goo = {
+			{ mesh = 0, tex = "", size = { 2.688, 0.472, 2.688 }, at = { 0, 0.694, 0 } },
+		},
+		NurseryBed4_Iron = {
+			{ mesh = 0, tex = "", size = { 2.346, 0.8, 2.346 }, at = { 0, 0.372, 0 } },
+		},
+		NurseryBed4_Steel = {
+			{ mesh = 0, tex = "", size = { 4.462, 1.087, 4.462 }, at = { 0, 1.115, 0 } },
+		},
+		NurseryBed5_Cushion = {
+			{ mesh = 0, tex = "", size = { 3.432, 0.715, 3.432 }, at = { 0, 1.215, 0 } },
+		},
+		NurseryBed5_Egg = {
+			{ mesh = 0, tex = "", size = { 1.438, 0.669, 0.49 }, at = { 0.025, 1.364, 0 } },
+		},
+		NurseryBed5_Gold = {
+			{ mesh = 0, tex = "", size = { 4.29, 1.716, 4.29 }, at = { 0, 0.858, 0 } },
+		},
+		NurseryBed5_Marble = {
+			{ mesh = 0, tex = "", size = { 4.462, 1.087, 4.462 }, at = { 0, 1.058, 0 } },
+		},
+		BroodShelter1_Rope = {
+			{ mesh = 0, tex = "", size = { 9.141, 3.819, 7.425 }, at = { 0, 8.579, 0 } },
+		},
+		BroodShelter1_Straw = {
+			{ mesh = 0, tex = "", size = { 10.868, 3.661, 9.266 }, at = { 0, 8.694, 0 } },
+		},
+		BroodShelter1_Wood = {
+			{ mesh = 0, tex = "", size = { 9.724, 9.531, 8.126 }, at = { 0, 4.764, 0 } },
+		},
+		BroodShelter2_Paint = {
+			{ mesh = 0, tex = "", size = { 9.724, 7.35, 7.493 }, at = { 0, 3.675, 0 } },
+		},
+		BroodShelter2_Shingle = {
+			{ mesh = 0, tex = "", size = { 10.01, 3.037, 8.58 }, at = { 0, 8.383, 0 } },
+		},
+		BroodShelter2_Trim = {
+			{ mesh = 0, tex = "", size = { 10.41, 9.804, 7.55 }, at = { 0, 5.474, 0 } },
+		},
+		BroodShelter3_Iron = {
+			{ mesh = 0, tex = "", size = { 9.724, 4.26, 8.008 }, at = { 0, 4.919, 0 } },
+		},
+		BroodShelter3_Stone = {
+			{ mesh = 0, tex = "", size = { 10.296, 10.311, 8.294 }, at = { 0, 5.156, 0 } },
+		},
+		BroodShelter3_Tiles = {
+			{ mesh = 0, tex = "", size = { 10.01, 3.037, 8.58 }, at = { 0, 8.383, 0 } },
+		},
+		BroodShelter3_Wood = {
+			{ mesh = 0, tex = "", size = { 9.724, 0.572, 7.436 }, at = { 0, 6.978, 0 } },
+		},
+		BroodShelter4_Brass = {
+			{ mesh = 0, tex = "", size = { 10.643, 10.096, 7.686 }, at = { 0, 5.334, 0 } },
+		},
+		BroodShelter4_Glass = {
+			{ mesh = 0, tex = "", size = { 9.381, 3.06, 8.58 }, at = { 0, 8.623, 0 } },
+		},
+		BroodShelter4_Glow = {
+			{ mesh = 0, tex = "", size = { 9.152, 0.086, 0.172 }, at = { 0, 9.581, 0 } },
+		},
+		BroodShelter4_Iron = {
+			{ mesh = 0, tex = "", size = { 9.552, 0.286, 7.836 }, at = { 0, 0.143, 0 } },
+		},
+		BroodShelter4_Steel = {
+			{ mesh = 0, tex = "", size = { 10.01, 10.039, 8.677 }, at = { 0, 5.019, 0 } },
+		},
+		BroodShelter5_Glass = {
+			{ mesh = 0, tex = "", size = { 10.01, 3.06, 8.58 }, at = { 0, 8.509, 0 } },
+		},
+		BroodShelter5_Gold = {
+			{ mesh = 0, tex = "", size = { 10.791, 9.81, 8.815 }, at = { 0, 5.534, 0.011 } },
+		},
+		BroodShelter5_Marble = {
+			{ mesh = 0, tex = "", size = { 10.296, 7.436, 8.58 }, at = { 0, 3.718, 0 } },
+		},
+		Incubator1_Brass = {
+			{ mesh = 0, tex = "", size = { 1.745, 4.29, 1.702 }, at = { 0.043, 3.289, -0.393 } },
+		},
+		Incubator1_Glass = {
+			{ mesh = 0, tex = "", size = { 2.322, 1.602, 1.75 }, at = { 0, 3.661, 0 } },
+		},
+		Incubator1_Glow = {
+			{ mesh = 0, tex = "", size = { 1.459, 4.133, 1.416 }, at = { 0.086, 3.31, -0.579 } },
+		},
+		Incubator1_Rope = {
+			{ mesh = 0, tex = "", size = { 0.245, 4.794, 1.569 }, at = { 0.787, 2.678, 1.04 } },
+		},
+		Incubator1_Straw = {
+			{ mesh = 0, tex = "", size = { 1.859, 0.186, 1.768 }, at = { 0, 2.781, 0 } },
+		},
+		Incubator1_Wood = {
+			{ mesh = 0, tex = "", size = { 3.032, 5.034, 2.46 }, at = { 0, 2.517, 0 } },
+		},
+		Incubator2_Brass = {
+			{ mesh = 0, tex = "", size = { 0.915, 2.35, 3.232 }, at = { -0.372, 1.461, 0.129 } },
+		},
+		Incubator2_Cushion = {
+			{ mesh = 0, tex = "", size = { 1.716, 0.114, 1.632 }, at = { 0, 2.746, 0 } },
+		},
+		Incubator2_Glass = {
+			{ mesh = 0, tex = "", size = { 2.059, 1.83, 1.958 }, at = { 0, 3.661, 0 } },
+		},
+		Incubator2_Glow = {
+			{ mesh = 0, tex = "", size = { 1.459, 0.486, 0.057 }, at = { 0.086, 1.487, -1.516 } },
+		},
+		Incubator2_Paint = {
+			{ mesh = 0, tex = "", size = { 2.86, 2.402, 2.86 }, at = { 0, 1.487, 0 } },
+		},
+		Incubator2_Trim = {
+			{ mesh = 0, tex = "", size = { 3.032, 5.463, 3.032 }, at = { 0, 2.703, 0 } },
+		},
+		Incubator3_Copper = {
+			{ mesh = 0, tex = "", size = { 2.86, 4.29, 2.86 }, at = { 0, 2.431, 0 } },
+		},
+		Incubator3_Glass = {
+			{ mesh = 0, tex = "", size = { 2.059, 1.544, 1.958 }, at = { 0, 3.518, 0 } },
+		},
+		Incubator3_Glow = {
+			{ mesh = 0, tex = "", size = { 1.459, 0.486, 0.057 }, at = { 0.086, 1.487, -1.544 } },
+		},
+		Incubator3_Iron = {
+			{ mesh = 0, tex = "", size = { 3.152, 5.434, 3.06 }, at = { 0, 2.717, 0 } },
+		},
+		Incubator3_Straw = {
+			{ mesh = 0, tex = "", size = { 1.716, 0.114, 1.632 }, at = { 0, 2.746, 0 } },
+		},
+		Incubator4_Brass = {
+			{ mesh = 0, tex = "", size = { 1.087, 2.488, 2.033 }, at = { 0, 3.16, -0.499 } },
+		},
+		Incubator4_Cushion = {
+			{ mesh = 0, tex = "", size = { 1.716, 0.114, 1.632 }, at = { 0, 2.746, 0 } },
+		},
+		Incubator4_Glass = {
+			{ mesh = 0, tex = "", size = { 2.059, 1.687, 1.958 }, at = { 0, 3.589, 0 } },
+		},
+		Incubator4_Glow = {
+			{ mesh = 0, tex = "", size = { 0.715, 4.681, 1.625 }, at = { 0, 3.194, -0.738 } },
+		},
+		Incubator4_Goo = {
+			{ mesh = 0, tex = "", size = { 1.946, 3.49, 2.44 }, at = { 0.372, 2.918, -0.262 } },
+		},
+		Incubator4_Iron = {
+			{ mesh = 0, tex = "", size = { 2.854, 4.404, 3.318 }, at = { 0, 2.202, 0.2 } },
+		},
+		Incubator4_Steel = {
+			{ mesh = 0, tex = "", size = { 2.748, 5.148, 2.748 }, at = { 0, 2.86, 0 } },
+		},
+		Incubator5_Cushion = {
+			{ mesh = 0, tex = "", size = { 1.716, 0.114, 1.632 }, at = { 0, 2.746, 0 } },
+		},
+		Incubator5_Glass = {
+			{ mesh = 0, tex = "", size = { 2.059, 1.888, 1.958 }, at = { 0, 3.689, 0 } },
+		},
+		Incubator5_Glow = {
+			{ mesh = 0, tex = "", size = { 1.459, 0.486, 0.057 }, at = { 0.086, 1.487, -1.487 } },
+		},
+		Incubator5_Gold = {
+			{ mesh = 0, tex = "", size = { 3.032, 5.491, 3.217 }, at = { 0, 2.746, 0.136 } },
+		},
+		Incubator5_Marble = {
+			{ mesh = 0, tex = "", size = { 2.86, 2.402, 2.72 }, at = { 0, 1.487, 0 } },
+		},

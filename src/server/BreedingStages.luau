@@ -17,6 +17,8 @@
 -- height (the player is 5 studs). Nests and incubators keep their invisible markers (NestHollowN with
 -- an Attachment NestN, IncBedN with IncubatorN) for the breeding rules. Positions are in the pen's
 -- own frame (x across, z from the gate in).
+local LibraryKit = require(script.Parent.LibraryKit)
+local YardKit = require(script.Parent.YardKit)
 local PantryStages = require(script.Parent.PantryStages)
 local PondStages = require(script.Parent.PondStages)
 local BreedingHouse = require(script.Parent.BreedingHouse)
@@ -53,19 +55,6 @@ local INC_X2 = INC_X - 11
 local INCUBATORS = { { INC_X, -4.5, 1 }, { INC_X, 7.5, 1 }, { INC_X2, -4.5, 21 }, { INC_X2, 7.5, 41 } }
 local PAD_Z = { [3] = { -11.5, 1.5 }, [4] = { 1.5, 14.5 } } -- the pad piece under each: half the map pad's depth
 
-local PROPS = {
-	{ "FeedBucket", "HayFeeder", "GrainFeeder", "AutoFeeder", "GooFeeder" },
-	{ "EggBasket", "EggCrate", "EggCart", "EggScanner", "EggPod" },
-	{ "StrawPile", "CushionPile", "Trampoline", "SlimeBed", "CloudBed" },
-	{ "OilLamp", "HeatLamp", "WarmingStove", "MonitorStation", "HoloBeacon" },
-}
--- real heights (studs, the player is 5)
-local HEIGHT = {
-	{ 1.6, 3.4, 3.6, 4, 3.8 },
-	{ 1.4, 1.8, 2.6, 3.4, 3.4 },
-	{ 1.6, 1.8, 1.4, 2.6, 2 }, -- (the slime bed big enough to read as a bed)
-	{ 4.6, 5.2, 4.4, 4.4, 4.6 },
-}
 -- The pen in order (the owner, 2026-10-28: the props stood about with no order): a paved lane from
 -- the gate to the shelter; the nests in two rows either side of it; the two back corners beside the
 -- shelter are its working corners, each on its own mat. +x is the pen's left as one walks in, the
@@ -77,13 +66,109 @@ local HEIGHT = {
 --   warmth   against the right fence between the two right-hand nests, warming them (a flower box
 --            stands in the same place between the left-hand nests)
 local SLOT_AT = { { 23, 13.5 }, { -14, 7.5 }, { 18.5, 10 }, { -14.5, -5.5 } }
-local FOOT = { 2.6, 3, 3.6, 2.2 }
 -- the hay store, before the hall's floor (2026-11-23: at 17.2 it stood on the slab's edge)
 local HAY = Vector3.new(19.5, 0, 14.2)
-local LIFT = { [3] = { [5] = 1 } } -- the cloud bed floats
 local FLOOR = 0.4 -- the pen's floor stands this far above the lawn; what is on it stands on its top
 -- the paved way from the pen to the incubators' pad (where the side gate was)
 local SIDE0, SIDE1 = -1.5, 3.5
+
+-- THE BLENDER PIECES (tools/blender/breeding_interior.py; the owner, 2026-11-24: the nests, incubators and props were
+-- crude, "ổ trứng có thể sắp xếp trong nhà, máy ấp trứng ở bên ngoài ... nâng cấp dần theo từng level nhỏ"), every
+-- one at its real size (1 m = 2.86 studs), its foot's middle at its spot, its front to -Z:
+--   BreedNest 2 m across, 0.55 m, its hollow 1.1 above its foot   Incubator 1.9 m, its egg bed 2.8 above its foot
+--   FeedStation / EggCare 1.1-1.3 m   SlimeBed 0.6-0.8 m   WarmLamp 2.3 m   WaterTrough 2 m long, 0.6 m
+--   EggShelf 3 m long, 2.2 m   NurseryBed 1.6 m across   BroodShelter 3.5 x 3 m, eaves 2.4 m, ridge 3.6 m
+-- The nests are in the hall now, two rows either side of its middle walk (the yard keeps the incubators, the care
+-- corners and the life round them): { x, z } in the area's frame
+local HALL_NESTS = { { -4, 31 }, { 12, 31 }, { -4, 39 }, { 12, 39 } }
+-- the hall floor's top and the egg shelf's middle line (2.5 off the back wall's inner face) an era
+local HALL_Y = { 1.42, 1.34, 1.28, 1.64, 1.53 }
+local SHELF_Z = { 43.6, 42.2, 41.1, 47.9, 41 } -- (era 5: before the stone steps at the back)
+-- a care slot's piece (its era is the slot's own), and where the warmth stands now: in the hall beside the nests
+local CARE = { "FeedStation", "EggCare", "SlimeBed", "WarmLamp" }
+local WARM_AT = { -9.5, 32 }
+-- what comes, a small step a level, through each era (the level's place in its era, 1 to 10; 2-5 the care props,
+-- 6-10 the house's features): 3 two shade trees beside the lane, 4 a nursery bed by the hall's door, 5 the brood
+-- shelter in the left wing, 7 a bench and a lamp beside it, 8 a second nursery bed, 9 flower beds round the shelter
+local TREES = { { -8, -10, 30 }, { 16, -10, 200 } }
+local NURSERY = { { -7.5, 25 }, { 15.5, 25 } } -- (clear of the front wall's foot and the side walls)
+local NURSERY_WIDE = { { -18, 29 }, { 26, 29 } } -- (the wide era 5 hall: out at the sides, off the step inside its door)
+local SHELTER = { 44, 4, 90 }
+local SHELTER_K = { 1, 1, 1.28, 1.14, 1.06 }
+local BENCHES = { "ParkBench", "ParkBench", "IronBench", "ModernBench", "MarbleBench" }
+local LAMPS = { "LanternPost", "LanternPost", "PropLampStone", "PropLampTech", "PropLampRoyal" }
+local BEDS = { "PropPlanterWood", "PropPlanterRiveted", "PropPlanterStone", "PropPlanterCrown", "PropPlanterRoyal" }
+local function rgb(r: number, g: number, b: number, mat: Enum.Material): { any }
+	return { Color3.fromRGB(r, g, b), mat }
+end
+local SM, WD, MT = Enum.Material.SmoothPlastic, Enum.Material.Wood, Enum.Material.Metal
+local MARBLE = rgb(250, 242, 234, Enum.Material.Marble)
+local GOLD = rgb(232, 168, 44, MT)
+-- a slot's colour, one for every era or one an era
+local PAINT: { [string]: { { any } } } = {
+	Wood = { rgb(150, 104, 62, WD), rgb(244, 230, 206, SM), rgb(130, 88, 52, WD), rgb(70, 74, 82, MT), MARBLE },
+	Straw = { rgb(214, 178, 100, Enum.Material.Sand) },
+	Hay = { rgb(226, 196, 110, Enum.Material.Sand) },
+	Rope = { rgb(196, 164, 110, Enum.Material.Fabric) },
+	Clay = { rgb(196, 112, 74, SM) },
+	Paint = {
+		rgb(236, 222, 196, SM),
+		rgb(252, 238, 222, SM),
+		rgb(232, 222, 204, SM),
+		rgb(200, 206, 214, SM),
+		rgb(252, 248, 242, SM),
+	},
+	Trim = { rgb(196, 164, 110, SM), rgb(240, 140, 170, SM), rgb(176, 88, 66, SM), rgb(200, 158, 70, MT), GOLD },
+	Cushion = {
+		rgb(220, 190, 150, Enum.Material.Fabric),
+		rgb(255, 182, 202, Enum.Material.Fabric),
+		rgb(200, 120, 110, Enum.Material.Fabric),
+		rgb(120, 200, 220, Enum.Material.Fabric),
+		rgb(250, 190, 216, SM), -- (a royal pink: the blue read as navy in the hall's shade)
+	},
+	Cloth = { rgb(232, 222, 204, Enum.Material.Fabric) },
+	Cloud = { rgb(250, 250, 255, SM) },
+	Stone = {
+		rgb(150, 146, 138, Enum.Material.Slate),
+		rgb(214, 206, 190, Enum.Material.Limestone),
+		rgb(200, 192, 176, Enum.Material.Limestone),
+		rgb(120, 124, 132, Enum.Material.Slate),
+		MARBLE,
+	},
+	Iron = { rgb(60, 60, 66, MT) },
+	Steel = { rgb(132, 124, 118, MT) },
+	Brass = { rgb(200, 158, 70, MT) },
+	Copper = { rgb(190, 110, 60, MT) },
+	Goo = { rgb(90, 230, 140, Enum.Material.Neon) },
+	Glass = { rgb(190, 228, 242, Enum.Material.Glass) },
+	Glow = {
+		rgb(255, 196, 120, Enum.Material.Neon),
+		rgb(255, 196, 120, Enum.Material.Neon),
+		rgb(255, 170, 90, Enum.Material.Neon),
+		rgb(120, 200, 255, Enum.Material.Neon),
+		rgb(150, 190, 255, Enum.Material.Neon),
+	},
+	Marble = { MARBLE },
+	Gold = { GOLD },
+	Water = { rgb(96, 170, 220, Enum.Material.Glass) },
+	Egg = { rgb(255, 236, 214, SM) },
+	Egg2 = { rgb(196, 222, 250, SM) },
+	Shingle = { rgb(214, 130, 150, SM) },
+	Tiles = { rgb(190, 82, 62, Enum.Material.ClayRoofTiles) },
+	Leaf = { rgb(86, 160, 70, SM) },
+	Leaf2 = { rgb(58, 126, 56, SM) },
+	Bark = { rgb(112, 80, 54, WD) },
+	Soil = { rgb(92, 64, 44, SM) },
+	Pot = { rgb(196, 112, 74, SM) },
+	Bloom = { rgb(255, 150, 180, SM) },
+	Fruit = {
+		rgb(214, 52, 46, SM),
+		rgb(200, 214, 90, SM),
+		rgb(120, 40, 90, SM),
+		rgb(250, 150, 40, SM),
+		rgb(250, 226, 70, SM),
+	},
+}
 
 -- What a level holds: the era, how many nests and incubators, each prop slot's era (0: none).
 function BreedingStages.state(level: number): (number, number, number, { number })
@@ -372,8 +457,17 @@ function BreedingStages.build(area: Instance, frame: CFrame, level: number): Mod
 			or d.Name == "Cottage"
 			or d.Name == "FlowerPot"
 			or (d.Name == "Incubator" and d:IsA("Model"))
+			or (d.Name == "BirdNest" and d:IsA("Model"))
+			or (d.Name == "WaterTrough" and d:IsA("Model"))
 		then
+			-- (the map's nests, incubators and trough: the era's Blender pieces stand for them)
 			d.Parent = nil
+		elseif d.Name == "NestHollow1" or d.Name == "NestHollow2" then
+			-- the area's own two nests' markers go with their nests into the hall
+			local n = HALL_NESTS[if d.Name == "NestHollow1" then 1 else 2]
+			if d:IsA("BasePart") then
+				d.CFrame = frame * CFrame.new(n[1], HALL_Y[era] + 1.5, n[2])
+			end
 		elseif d.Name == "PenFloor" and d:IsA("BasePart") then
 			skin(d, pt, tier.yard, tier.yardMat)
 		elseif d.Name == "IncubatorPad" and d:IsA("BasePart") then
@@ -432,39 +526,63 @@ function BreedingStages.build(area: Instance, frame: CFrame, level: number): Mod
 	-- (the paved way from the pen to the incubators' pad)
 	flat("SidePath", INC_X + 3.5, X0, SIDE0, SIDE1, tier.base, tier.baseMat)
 
-	-- nests (the first two are the area's own), each on a round platform
-	for i = 1, nests do
-		local n = NESTS[i]
-		local disc = part(
-			m,
-			"NestPlatform",
-			Vector3.new(0.3, 5.6, 5.6),
-			frame * CFrame.new(n[1], 0.55, n[2]) * CFrame.Angles(0, 0, math.rad(90)),
-			tier.yard,
-			tier.yardMat
-		) :: Part
-		disc.Shape = Enum.PartType.Cylinder
-		if i > 2 then
-			local nest = place(m, frame, "BirdNest", n[1], n[2], 2.1, 5, 0.7)
-			if nest then
-				local hollow = part(
-					m,
-					"NestHollow" .. i,
-					Vector3.new(2.6, 0.2, 2.6),
-					frame * CFrame.new(n[1], 1.5, n[2]),
-					Color3.new(1, 1, 1)
-				)
-				hollow.Transparency = 1
-				hollow.CanCollide = false
-				local mark = Instance.new("Attachment")
-				mark.Name = "Nest" .. i
-				mark.Parent = hollow
+	-- the era's Blender piece `key` (its era its name's last digit, or the area's) at x, y, z turned `yaw` degrees,
+	-- each material slot it has painted from PAINT; nil when its meshes have not loaded
+	local function wear(key: string, x: number, y: number, z: number, yaw: number, k: number?): Model?
+		local e = tonumber(key:match("(%d)$")) or era
+		local list = {}
+		for slot, c in PAINT do
+			if LibraryKit.find(`{key}_{slot}`) then
+				local paint = c[e] or c[1]
+				table.insert(list, { slot, paint[1], paint[2] })
 			end
+		end
+		if #list == 0 then
+			return nil
+		end
+		local model =
+			YardKit.prop(m, key, list, frame * CFrame.new(x, y, z) * CFrame.Angles(0, math.rad(yaw), 0), k or 1)
+		if model then
+			for _, p in model:GetChildren() do
+				if p:IsA("BasePart") then
+					p.CastShadow = p.Size.Magnitude > 6
+				end
+			end
+		end
+		return model
+	end
+	local lv = (level - 1) % 10 + 1
+	local hy = HALL_Y[era]
+
+	-- the nests in the hall, the era's own (the first two markers are the area's, moved above; the rest are made here)
+	for i = 1, nests do
+		local n = HALL_NESTS[i]
+		wear(`BreedNest{era}`, n[1], hy, n[2], 0)
+		if i > 2 then
+			local hollow = part(
+				m,
+				"NestHollow" .. i,
+				Vector3.new(2.6, 0.2, 2.6),
+				frame * CFrame.new(n[1], hy + 1.5, n[2]),
+				Color3.new(1, 1, 1)
+			)
+			hollow.Transparency = 1
+			hollow.CanCollide = false
+			local mark = Instance.new("Attachment")
+			mark.Name = "Nest" .. i
+			mark.Parent = hollow
+		end
+	end
+	-- the hall: the egg shelf against the back wall; 4 and 8 a nursery bed each side of the door
+	wear(`EggShelf{era}`, BX, hy, SHELF_Z[era], 0)
+	for k, p in if era == 5 then NURSERY_WIDE else NURSERY do
+		if lv >= (if k == 1 then 4 else 8) then
+			wear(`NurseryBed{era}`, p[1], hy, p[2], 0)
 		end
 	end
 
-	-- incubators, built here with a clear glass dome so the egg inside shows (the owner, 2026-10-28:
-	-- the kit model's dome was solid); those beyond the first two stand on the pad made wider
+	-- incubators, the era's Blender piece (a clear dome so the egg inside shows; the part-built one while its meshes
+	-- load); those beyond the first two stand on the pad made wider
 	for i = 1, incubators do
 		local n = INCUBATORS[i]
 		local z = PAD_Z[i]
@@ -479,7 +597,9 @@ function BreedingStages.build(area: Instance, frame: CFrame, level: number): Mod
 				tier.baseMat
 			)
 		end
-		incubator(m, frame * CFrame.new(n[1], 0.4, n[2]) * CFrame.Angles(0, math.rad(-90), 0), INC_TIER[era])
+		if not wear(`Incubator{era}`, n[1], FLOOR, n[2], -90) then
+			incubator(m, frame * CFrame.new(n[1], 0.4, n[2]) * CFrame.Angles(0, math.rad(-90), 0), INC_TIER[era])
+		end
 		if i > 2 then
 			local bed = part(
 				m,
@@ -537,7 +657,6 @@ function BreedingStages.build(area: Instance, frame: CFrame, level: number): Mod
 	-- signs of everyday life (ChatGPT's 3rd breeding review: "a nursery, not a showroom"); small,
 	-- few, and kept off the lane
 	local wood, woodMat = Color3.fromRGB(150, 104, 62), Enum.Material.Wood
-	local hay = Color3.fromRGB(232, 196, 120)
 	local metal = Color3.fromRGB(150, 156, 166)
 	local function bit(name: string, size: Vector3, cf: CFrame, col: Color3, mat: Enum.Material?): BasePart
 		local p = part(m, name, size, cf, col, mat or Enum.Material.SmoothPlastic)
@@ -548,61 +667,9 @@ function BreedingStages.build(area: Instance, frame: CFrame, level: number): Mod
 	local function on(x: number, y: number, z: number): CFrame
 		return frame * CFrame.new(x, FLOOR + y, z)
 	end
-	-- the feed corner: loose hay by the store, a scoop by the feeder, a broom against the fence
-	for _, h in { { HAY.X - 2, HAY.Z - 1.2, 0.4 }, { HAY.X - 1.4, HAY.Z - 2.3, 2.2 } } do
-		wedge(
-			m,
-			"LooseHay",
-			Vector3.new(1.4, 0.45, 1),
-			on(h[1], 0.22, h[2]) * CFrame.Angles(0, h[3], 0),
-			hay,
-			Enum.Material.SmoothPlastic
-		)
-	end
-	local feed = SLOT_AT[1]
-	bit(
-		"ScoopBowl",
-		Vector3.new(0.7, 0.35, 0.5),
-		on(feed[1] + 0.2, 0.18, feed[2] + 2.4),
-		if era >= 4 then metal else wood,
-		woodMat
-	)
-	bit(
-		"ScoopHandle",
-		Vector3.new(0.15, 0.15, 0.9),
-		on(feed[1] + 0.2, 0.25, feed[2] + 3) * CFrame.Angles(0.2, 0, 0),
-		wood,
-		woodMat
-	)
-	-- (the broom leans on the hay store: the fence it leant on is far out now)
-	-- (on the store's side away from the feeder)
-	local bx = HAY.X - 1.75
-	bit(
-		"BroomStick",
-		Vector3.new(0.15, 3.2, 0.15),
-		on(bx, 1.55, HAY.Z + 0.6) * CFrame.Angles(0, 0, -0.22),
-		wood,
-		woodMat
-	)
-	bit("BroomHead", Vector3.new(0.4, 0.7, 1.1), on(bx - 0.4, 0.35, HAY.Z + 0.6), hay)
-	-- the water side: a bucket by the trough, a damp patch before it; the egg side dry, on a slab,
-	-- and a sign with an egg and an arrow by the side gate, pointing out to the incubators
-	local bucket = bit(
-		"Bucket",
-		Vector3.new(1, 0.9, 0.9),
-		on(-6.5, 0.5, 15.5) * CFrame.Angles(0, 0, math.pi / 2),
-		if era >= 3 then metal else wood,
-		if era >= 3 then Enum.Material.Metal else woodMat
-	) :: Part
-	bucket.Shape = Enum.PartType.Cylinder
-	local damp = bit(
-		"DampPatch",
-		Vector3.new(0.04, 3, 1.4),
-		on(-10, 0.02, 11.8) * CFrame.Angles(0, 0, math.pi / 2),
-		Color3.fromRGB(90, 120, 150)
-	) :: Part
-	damp.Transparency = 0.6
-	bit("EggSlab", Vector3.new(3.4, 0.1, 3.4), on(SLOT_AT[2][1], 0.05, SLOT_AT[2][2]), Color3.fromRGB(240, 226, 196))
+	-- the water side: the era's trough where the map's stood (the scoop, broom, bucket and loose hay drawn here before
+	-- were crude, the owner 2026-11-24); a sign with an egg and an arrow by the side way, out to the incubators
+	wear(`WaterTrough{era}`, -10, FLOOR, 14, 0)
 	part(m, "SignPost", Vector3.new(0.25, 3, 0.25), on(X0 + 0.7, 1.5, SIDE0 - 1.2), wood, woodMat)
 	local board = on(X0 + 0.7, 2.7, SIDE0 - 1.2) * CFrame.Angles(0, -math.pi / 2, 0) -- its front to the pen
 	bit(
@@ -627,119 +694,37 @@ function BreedingStages.build(area: Instance, frame: CFrame, level: number): Mod
 		Color3.fromRGB(240, 132, 168),
 		Enum.Material.SmoothPlastic
 	)
-	-- the nests: a tuft of straw at each, and the era's small marker on the front of the rim
-	local accents = {
-		Color3.fromRGB(255, 196, 214),
-		Color3.fromRGB(196, 220, 255),
-		Color3.fromRGB(255, 226, 150),
-		Color3.fromRGB(200, 240, 210),
-	}
-	for i = 1, nests do
-		local n = NESTS[i]
-		local side = if n[1] > BX then 1 else -1
-		wedge(
-			m,
-			"NestStraw",
-			Vector3.new(1.2, 0.4, 0.9),
-			on(n[1] + side * 2.9, 0.2, n[2] + (i % 2) * 1.2 - 0.6) * CFrame.Angles(0, side * 1.2 + i, 0),
-			hay,
-			Enum.Material.SmoothPlastic
-		)
-		local rim = on(n[1], 1.9, n[2] - 2.45)
-		if era == 2 then
-			bit("NestRibbon", Vector3.new(1.2, 0.35, 0.12), rim, accents[i])
-		elseif era == 3 then
-			part(
-				m,
-				"NestMarker",
-				Vector3.new(0.7, 0.6, 0.4),
-				on(n[1], 0.35, n[2] - 2.9),
-				TIERS[3].walls,
-				TIERS[3].wallMat
-			)
-		elseif era == 4 then
-			bit("NestTab", Vector3.new(0.8, 0.45, 0.1), rim, metal, Enum.Material.Metal)
-			bit("NestTabStripe", Vector3.new(0.8, 0.12, 0.12), rim * CFrame.new(0, 0, -0.03), accents[i])
-		elseif era == 5 then
-			bit("NestGlow", Vector3.new(1.4, 0.1, 0.1), rim, Color3.fromRGB(120, 230, 200), Enum.Material.Neon)
-		end
-	end
-	-- the floor: a slime's shiny trail mark by the right nests, pebbles in the front-left corner
-	local trail = bit(
-		"SlimeMark",
-		Vector3.new(0.04, 1.3, 0.9),
-		on(-1, 0.02, -6) * CFrame.Angles(0, 0, math.pi / 2),
-		Color3.fromRGB(150, 230, 200)
-	) :: Part
-	trail.Shape = Enum.PartType.Cylinder
-	trail.Transparency = 0.45
-	for k, o in { { X1 - 1.4, Z0 + 1.8 }, { X1 - 0.9, Z0 + 2.4 }, { X1 - 1.8, Z0 + 2.6 } } do
-		local stone = bit(
-			"Pebble",
-			Vector3.one * (0.5 + k * 0.08),
-			on(o[1], 0.2, o[2]),
-			Color3.fromRGB(176, 170, 160),
-			Enum.Material.Slate
-		) :: Part
-		stone.Shape = Enum.PartType.Ball
-	end
 	-- (the gate is BreedingHouse's: its heart-and-egg emblem and lanterns stand where the plaque and the bell hung)
 
-	-- the care props
+	-- the care props: the era's own piece at each slot, the warm lamp inside the hall by the nests (the owner,
+	-- 2026-11-24: everything redesigned for its era, grown a part a level)
 	for j = 1, 4 do
 		local e = props[j]
 		if e > 0 then
-			local lift = FLOOR + (LIFT[j] and LIFT[j][e] or 0) + (if j == 2 then 0.1 else 0)
-			if j == 3 and e == 5 then
-				-- the floating cloud bed, built: a plump pad ringed with cloud puffs, a pink cushion in
-				-- it (ChatGPT's 2nd breeding review: the kit model read as a ring on the floor)
-				local cx, cz = SLOT_AT[3][1], SLOT_AT[3][2]
-				local white = Color3.fromRGB(250, 250, 255)
-				part(
-					m,
-					"CloudPad",
-					Vector3.new(3.2, 0.6, 2.6),
-					frame * CFrame.new(cx, lift + 0.5, cz),
-					white,
-					Enum.Material.SmoothPlastic
-				)
-				for a = 0, 5 do
-					local r = math.rad(a * 60)
-					local puff = part(
-						m,
-						"CloudPuff",
-						Vector3.one * 1.3,
-						frame * CFrame.new(cx + math.cos(r) * 1.55, lift + 0.75, cz + math.sin(r) * 1.25),
-						white,
-						Enum.Material.SmoothPlastic
-					) :: Part
-					puff.Shape = Enum.PartType.Ball
-				end
-				part(
-					m,
-					"CloudCushion",
-					Vector3.new(1.8, 0.4, 1.4),
-					frame * CFrame.new(cx, lift + 0.95, cz),
-					Color3.fromRGB(255, 196, 214),
-					Enum.Material.SmoothPlastic
-				)
+			if j == 4 then
+				wear(`{CARE[j]}{e}`, WARM_AT[1], hy, WARM_AT[2], 0)
 			else
-				place(m, frame, PROPS[j][e], SLOT_AT[j][1], SLOT_AT[j][2], HEIGHT[j][e], FOOT[j], lift)
+				wear(`{CARE[j]}{e}`, SLOT_AT[j][1], FLOOR, SLOT_AT[j][2], 0)
 			end
-			if j == 4 and e == 5 then
-				-- the holo beacon's warm field: a soft glowing disc on the floor round it
-				local disc = part(
-					m,
-					"WarmField",
-					Vector3.new(0.06, 2.4, 2.4),
-					frame * CFrame.new(SLOT_AT[4][1], FLOOR + 0.04, SLOT_AT[4][2]) * CFrame.Angles(0, 0, math.pi / 2),
-					Color3.fromRGB(255, 170, 200),
-					Enum.Material.Neon
-				) :: Part
-				disc.Shape = Enum.PartType.Cylinder
-				disc.Transparency = 0.5
-				disc.CastShadow = false
-			end
+		end
+	end
+	-- the yard fills a level at a time: shade trees, the brood shelter, a bench and a lamp by the fence, flower beds
+	if lv >= 3 then
+		for _, t in TREES do
+			wear(`FruitTree{era}`, t[1], FLOOR, t[2], t[3])
+		end
+	end
+	if lv >= 5 then
+		-- (grown with the house: at least a quarter of its height, the scale check 2026-11-24)
+		wear(`BroodShelter{era}`, SHELTER[1], FLOOR, SHELTER[2], SHELTER[3], SHELTER_K[era])
+	end
+	if lv >= 7 then
+		place(m, frame, BENCHES[era], 36, 14, 2.7, 4.9, FLOOR)
+		place(m, frame, LAMPS[era], 40.5, 14, 9, 6, FLOOR) -- (a 3 m post; its foot only caps a lantern's arms)
+	end
+	if lv >= 9 then
+		for _, x in { 36, 52 } do
+			place(m, frame, BEDS[era], x, -6, 1.6, 4, FLOOR)
 		end
 	end
 	return m
