@@ -1,5 +1,19 @@
 # Status
 
+## 2026-11-24 — the owner's notes on the Dock: the boat, the colours, the flower beds
+
+- **The owner's note**: "con thuyền này quá bé ... tại sao màu nó lại là màu hồng và trắng? ... các chậu hoa quá bé và
+  nên sắp xếp chúng sát vào bờ rào hoặc bờ tường".
+- The boat moored at the pier is a real rowing boat: 1.4 x 4.1 m, up from 0.8 x 2.5 m (`Boathouse.luau`, BOAT_K).
+- The Dock's worn pieces take the boathouse's colours (cream plaster, royal-blue trim, plain timber) where the
+  shared paint was the Breeding House's pink: `BreedingStages.wear` takes an area's own slot colours (`DockStages` OWN).
+- The level-9 raised flower beds are 1 m high (were 0.56 m) and stand against a fence: the Breeding House's side
+  fences, the Training Hall's front fence each side of the gate, the Dock's near-bank fence by the pier.
+- **Proof**: prop_scale and prop_overlaps at 15 levels of the Dock, Breeding House and Training Hall: 0 TOO / UNRATED,
+  no overlaps; shots at L19, L49 and L50; the scale-checker answered `SCALE OK`; CHECK OK.
+- **Not verified**: Play, a phone view, the owner's eye. The Training Hall's own era-2 pieces still wear the shared
+  palette (its pink trim was not part of the note).
+
 ## 2026-11-24 — the Dock's yard and boathouse inside redesigned for every era, at real size
 
 - **The owner's note**: "tiếp tục đến phần thiết kế cho bến tàu" (as the Garden, Breeding House and Training Hall).

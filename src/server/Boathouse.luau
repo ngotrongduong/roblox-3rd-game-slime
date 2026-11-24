@@ -61,7 +61,8 @@ local WATER = -2.3 -- the water's surface (PondStages' WATER_Y)
 local QZ = 24.4 -- the landing's edge over the water
 local FZ = -17.4 -- the fence's line on the near bank
 local PIER_X = -3 -- the pier's line (AreaUpgrade's DOCK_X)
-local BOAT_X, BOAT_Z = -8.7, -6.5 -- the boat, alongside the pier on its right (as the owner's sheet has it)
+local BOAT_X, BOAT_Z = -9.3, -6.5 -- the boat, alongside the pier on its right (as the owner's sheet has it)
+local BOAT_K = 1.65 -- the moored boat's growth over its drawn hull: 1.4 m wide, 4.1 m long
 local T = 0.6 -- a wall's thickness
 
 -- THE SHELL: what the Blender bodies (tools/blender/landmark_bodies.py, "the Dock") draw of the house and of the
@@ -892,8 +893,16 @@ local function raise(m: Instance, area: CFrame, level: number)
 	end
 	-- a boat, `cf` at the middle of its waterline, its bow to -z: the pond's own hull from parts, and what each era
 	-- puts in it (1 oars, 2 a mast and a pennant, 3 a mast with a furled sail, 4 a funnel and a goo lamp, 5 a canopy)
-	local function boat(cf: CFrame, form: number)
-		local q = Architecture.new(m, cf, skins, 0.08)
+	-- `grow`: built at its drawn size, then grown `grow` times round its waterline (the boat by the pier, which the
+	-- house's growth does not reach)
+	local function boat(cf: CFrame, form: number, grow: number?)
+		local into: Instance = m
+		if grow then
+			local held = Instance.new("Model")
+			held.WorldPivot = cf
+			into = held
+		end
+		local q = Architecture.new(into, cf, skins, 0.08)
 		local hull = ({ PLANK, WHITE, C(150, 100, 60), C(52, 56, 64), C(246, 244, 238) })[form]
 		local edge = ({ BOX, C(48, 86, 184), C(92, 60, 38), C(224, 170, 70), C(236, 192, 76) })[form]
 		local hullMat = if form == 4 then M.Metal elseif form == 5 then M.SmoothPlastic else M.WoodPlanks
@@ -943,6 +952,13 @@ local function raise(m: Instance, area: CFrame, level: number)
 			end
 			q.trim("Canopy", 2.5, 0.2, 3.5, q.at(0, 2.85, 0.8), C(40, 70, 160), M.SmoothPlastic)
 			q.ball("BargeFinial", 0.24, q.at(0, 1.35, -3.55), edge, edgeMat)
+		end
+		if grow and into:IsA("Model") then
+			into:ScaleTo(grow)
+			for _, c in into:GetChildren() do
+				c.Parent = m
+			end
+			into:Destroy()
 		end
 	end
 
@@ -1844,10 +1860,12 @@ local function raise(m: Instance, area: CFrame, level: number)
 	if bank >= 1 then
 		rack(b.at(5.2, 0, -15.6), 0.85)
 	end
-	-- 4, 14, 24, 34, 44: the boat tied to the pier, its bow out to the pond
+	-- 4, 14, 24, 34, 44: the boat tied to the pier, its bow out to the pond, a real rowing boat's size (the owner,
+	-- 2026-11-24: "con thuyền này quá bé"; drawn 0.8 x 2.5 m, grown to 1.4 x 4.1 m)
 	if boatForm >= 1 then
-		boat(b.at(BOAT_X, WATER + 0.32, BOAT_Z) * CFrame.Angles(0, math.rad(172), 0), boatForm)
-		b.rod("Mooring", 0.05, V(BOAT_X + 1.1, WATER + 1.15, BOAT_Z - 1), V(PIER_X - 2.6, 0.6, BOAT_Z - 0.65), ROPE)
+		boat(b.at(BOAT_X, WATER + 0.32, BOAT_Z) * CFrame.Angles(0, math.rad(172), 0), boatForm, BOAT_K)
+		local tie = BOAT_X + 1.1 * BOAT_K
+		b.rod("Mooring", 0.05, V(tie, WATER + 1.5, BOAT_Z - 1.6), V(PIER_X - 2.6, 0.6, BOAT_Z - 1.2), ROPE)
 	end
 	b.finish() -- (our windows opened through the walls behind them)
 end

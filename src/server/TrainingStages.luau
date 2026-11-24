@@ -393,9 +393,13 @@ function TrainingStages.build(area: Instance, frame: CFrame, level: number): Mod
 		place(m, frame, BENCHES[era], SHED[1] - 3, SHED[2] + 12, 2.7, 4.9, FLOOR)
 		place(m, frame, LAMPS[era], SHED[1] + 4.5, SHED[2] + 12, 9, 6, FLOOR) -- (a 3 m post)
 	end
+	-- (raised beds against the front fence, either side of the gate: the owner, 2026-11-24; the stations stand along
+	-- the side fences)
 	if lv >= 9 then
-		for _, x in { -25, 25 } do
-			place(m, frame, BEDS[era], x, -13.5, 1.6, 4, FLOOR)
+		local bed = BreedingStages.Bed
+		local _, fx1, fz0 = TrainingHall.fence()
+		for _, s in { -1, 1 } do
+			place(m, frame, BEDS[era], s * (fx1 - 10), fz0 + bed.IN, bed.H, bed.LONG, FLOOR)
 		end
 	end
 	return m

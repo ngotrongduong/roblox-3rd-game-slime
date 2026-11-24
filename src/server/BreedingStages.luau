@@ -98,6 +98,9 @@ local SHELTER_K = { 1, 1, 1.28, 1.14, 1.06 }
 local BENCHES = { "ParkBench", "ParkBench", "IronBench", "ModernBench", "MarbleBench" }
 local LAMPS = { "LanternPost", "LanternPost", "PropLampStone", "PropLampTech", "PropLampRoyal" }
 local BEDS = { "PropPlanterWood", "PropPlanterRiveted", "PropPlanterStone", "PropPlanterCrown", "PropPlanterRoyal" }
+-- a raised flower bed: 1 m high (so 1.6 m long, the planters' shape), its middle this far in from the fence's line
+local BED_H, BED_LONG, BED_IN = 2.8, 7, 3.2 -- (at 2.2 it ran into the posts' bases)
+BreedingStages.Bed = { BEDS = BEDS, H = BED_H, LONG = BED_LONG, IN = BED_IN }
 local function rgb(r: number, g: number, b: number, mat: Enum.Material): { any }
 	return { Color3.fromRGB(r, g, b), mat }
 end
@@ -177,7 +180,8 @@ local PAINT: { [string]: { { any } } } = {
 }
 
 -- the era's Blender piece `key` (its era its name's last digit, or `era`) in `m` at x, y, z of `frame` turned `yaw`
--- degrees, `k` times its size, each material slot it has painted from PAINT; nil when its meshes have not loaded
+-- degrees, `k` times its size, each material slot it has painted from PAINT (or from `own`, an area's own colours: a
+-- slot's colour by era, where PAINT's are the Breeding House's pink); nil when its meshes have not loaded
 function BreedingStages.wear(
 	m: Instance,
 	frame: CFrame,
@@ -187,13 +191,15 @@ function BreedingStages.wear(
 	y: number,
 	z: number,
 	yaw: number,
-	k: number?
+	k: number?,
+	own: { [string]: { [number]: { any } } }?
 ): Model?
 	local e = tonumber(key:match("(%d)$")) or era
 	local list = {}
 	for slot, c in PAINT do
 		if LibraryKit.find(`{key}_{slot}`) then
-			local paint = c[e] or c[1]
+			local mine = own and own[slot]
+			local paint = (mine and mine[e]) or c[e] or c[1]
 			table.insert(list, { slot, paint[1], paint[2] })
 		end
 	end
@@ -741,9 +747,12 @@ function BreedingStages.build(area: Instance, frame: CFrame, level: number): Mod
 		place(m, frame, BENCHES[era], 36, 14, 2.7, 4.9, FLOOR)
 		place(m, frame, LAMPS[era], 40.5, 14, 9, 6, FLOOR) -- (a 3 m post; its foot only caps a lantern's arms)
 	end
+	-- (raised beds 1 m high, against the side fences: the owner, 2026-11-24, small pots standing
+	-- loose in the yard were "quá bé" and belong "sát vào bờ rào")
 	if lv >= 9 then
-		for _, x in { 36, 52 } do
-			place(m, frame, BEDS[era], x, -6, 1.6, 4, FLOOR)
+		local left, right = BreedingHouse.fence()
+		for _, x in { left + BED_IN, right - BED_IN } do
+			place(m, frame, BEDS[era], x, -12, BED_H, BED_LONG, FLOOR, true)
 		end
 	end
 	return m
