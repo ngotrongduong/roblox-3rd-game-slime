@@ -2006,3 +2006,25 @@ The village's second scale-up: houses K times, plots 390, the yards (2026-11-17,
 - **A hand-built village is moved, not built again**, when the plot's size changes: `tools/map/regrid_plot.luau`
   (old frames kept on the village as attributes first), then `stud_floor`, `pond_water_l1`, `tidy_plot`,
   `prepare_plots`. The pond's water is circles in `Config.Village.Pond`, read by the code and the map tools alike.
+
+The village's civic buildings: town hall, inn, bandstand, forge (2026-11-24, `src/server/VillageCivic.luau`)
+- **A new building never stands where it hides a landmark** (the owner: "che khuất những công trình chính rất
+  nhiều"): it goes just outside the ring road, in the gap between two landmarks' L50 yards, its front turned to the
+  plaza (yaw = the foot's own angle `atan2(x, z)` in plot coordinates). Find the gaps by script from the yards'
+  extents at L50 before choosing a spot; one that fits nowhere moves a softer thing (the orchard went back a row).
+- **A side building wears the landmarks' era looks**: its slots are named by what a part IS (roof covering `Straw`
+  or `Tiles`, timber `Wood`, trims `Trim`, walls `Paint`, masonry `Stone`, era-4 brick `Clay`, a chimney `Chimney`),
+  and one palette an era is built from `Granary.look(era)`. A slot the palette does not list keeps its model colour:
+  the old `Egg2` roof came out pale and shiny at every era ("sao màu sắc chuyển sang màu trắng hết rồi?").
+- **Never shiny plastic** (the owner: "trông như đồ giả"): SmoothPlastic/Plastic in a look turns into the part's real
+  material (plaster, wood, stone). A chimney is masonry of its own, dark stone or red brick, modelled in courses.
+- **A building players and slimes must not walk through** gets one invisible CanCollide solid over its body (front
+  wall to back, 0.6 of its height); the porch and steps stay walkable, and a bandstand gets a drum for its floor and a
+  ramp for its steps. Prove it by walking a character into each (it stopped 0.3 m before the wall).
+- **A house is not bare**: two pots beside the way in (placed from the door's own offset, never on the steps), a
+  bench and a lamp at the front corners INSIDE the house's width (outside it the town hall's lamp stood on the avenue),
+  a shade tree of 6 m behind a back corner (4.5 m read as a sapling beside a 12-17 m house).
+- **A window box is a crafted thing**: planks with a seam, a rim, brackets, soil, leaf mounds spilling over, trailing
+  leaves and star flowers of two colours (about 165 triangles); a plain block with dots read as "rất kém".
+- **The uploader's `open` of `village_ids.json` fails now and then** ("unknown error, open", Errno 22): run it again;
+  the keys already written are skipped.

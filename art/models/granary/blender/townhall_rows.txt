@@ -1,0 +1,231 @@
+		TownHall1_Bloom = {
+			{ mesh = 0, tex = "", size = { 42.334, 12.006, 21.894 }, at = { 0, 10.212, 4.98 } },
+		},
+		TownHall1_Bloom2 = {
+			{ mesh = 0, tex = "", size = { 42.054, 12.027, 21.846 }, at = { 0, 10.345, 5.096 } },
+		},
+		TownHall1_Egg2 = {
+			{ mesh = 0, tex = "", size = { 2.5, 4.2, 0.15 }, at = { 0, 12.4, -6.725 } },
+		},
+		TownHall1_Glow = {
+			{ mesh = 0, tex = "", size = { 40.16, 16.59, 20.79 }, at = { 0, 12.325, 5.48 } },
+		},
+		TownHall1_Gold = {
+			{ mesh = 0, tex = "", size = { 10, 34.1, 13.5 }, at = { 0, 31.55, 0.1 } },
+		},
+		TownHall1_Iron = {
+			{ mesh = 0, tex = "", size = { 41.34, 35.28, 34.65 }, at = { 0, 19.15, 11.925 } },
+		},
+		TownHall1_Leaf = {
+			{ mesh = 0, tex = "", size = { 42.026, 12.55, 21.884 }, at = { 0, 9.685, 5.129 } },
+		},
+		TownHall1_Leaf2 = {
+			{ mesh = 0, tex = "", size = { 41.8, 12.6, 21.149 }, at = { 0, 9.05, 4.874 } },
+		},
+		TownHall1_Marble = {
+			{ mesh = 0, tex = "", size = { 9.96, 22.07, 6.33 }, at = { 0, 24.135, -3.065 } },
+		},
+		TownHall1_Paint = {
+			{ mesh = 0, tex = "", size = { 40.04, 37, 32 }, at = { 0, 18.5, 12.6 } },
+		},
+		TownHall1_Soil = {
+			{ mesh = 0, tex = "", size = { 41.4, 11.55, 21.425 }, at = { 0, 9.465, 5.213 } },
+		},
+		TownHall1_Stone = {
+			{ mesh = 0, tex = "", size = { 40.64, 15.55, 35.3 }, at = { 0, 7.775, 11.25 } },
+		},
+		TownHall1_Straw = {
+			{ mesh = 0, tex = "", size = { 44.94, 23.348, 37.063 }, at = { 0, 31.726, 13.282 } },
+		},
+		TownHall1_Trim = {
+			{ mesh = 0, tex = "", size = { 7.44, 8.58, 0.18 }, at = { 0, 5.75, -3.47 } },
+		},
+		TownHall1_Wood = {
+			{ mesh = 0, tex = "", size = { 41.64, 37, 34.72 }, at = { 0, 18.5, 11.74 } },
+		},
+		TownHall2_Bloom = {
+			{ mesh = 0, tex = "", size = { 42.334, 12.006, 21.894 }, at = { 0, 10.212, 4.98 } },
+		},
+		TownHall2_Bloom2 = {
+			{ mesh = 0, tex = "", size = { 42.054, 12.027, 21.846 }, at = { 0, 10.345, 5.096 } },
+		},
+		TownHall2_Egg2 = {
+			{ mesh = 0, tex = "", size = { 2.5, 4.2, 0.15 }, at = { 0, 12.4, -6.725 } },
+		},
+		TownHall2_Glow = {
+			{ mesh = 0, tex = "", size = { 40.16, 16.59, 20.79 }, at = { 0, 12.325, 5.48 } },
+		},
+		TownHall2_Gold = {
+			{ mesh = 0, tex = "", size = { 10, 34.1, 13.5 }, at = { 0, 31.55, 0.1 } },
+		},
+		TownHall2_Iron = {
+			{ mesh = 0, tex = "", size = { 41.32, 33.402, 20.995 }, at = { 0, 18.211, 5.098 } },
+		},
+		TownHall2_Leaf = {
+			{ mesh = 0, tex = "", size = { 42.026, 12.55, 21.884 }, at = { 0, 9.685, 5.129 } },
+		},
+		TownHall2_Leaf2 = {
+			{ mesh = 0, tex = "", size = { 41.8, 12.6, 21.149 }, at = { 0, 9.05, 4.874 } },
+		},
+		TownHall2_Marble = {
+			{ mesh = 0, tex = "", size = { 9.96, 22.07, 6.33 }, at = { 0, 24.135, -3.065 } },
+		},
+		TownHall2_Paint = {
+			{ mesh = 0, tex = "", size = { 40.04, 37, 32.04 }, at = { 0, 18.5, 12.58 } },
+		},
+		TownHall2_Soil = {
+			{ mesh = 0, tex = "", size = { 41.4, 11.55, 21.425 }, at = { 0, 9.465, 5.213 } },
+		},
+		TownHall2_Stone = {
+			{ mesh = 0, tex = "", size = { 40.64, 15.55, 35.3 }, at = { 0, 7.775, 11.25 } },
+		},
+		TownHall2_Tiles = {
+			{ mesh = 0, tex = "", size = { 44.268, 22.922, 35.299 }, at = { 0, 32.351, 13.065 } },
+		},
+		TownHall2_Trim = {
+			{ mesh = 0, tex = "", size = { 7.44, 8.58, 0.18 }, at = { 0, 5.75, -3.47 } },
+		},
+		TownHall2_Wood = {
+			{ mesh = 0, tex = "", size = { 41.64, 35.64, 34.53 }, at = { 0, 19.18, 11.645 } },
+		},
+		TownHall3_Bloom = {
+			{ mesh = 0, tex = "", size = { 42.334, 12.006, 21.894 }, at = { 0, 10.212, 4.98 } },
+		},
+		TownHall3_Bloom2 = {
+			{ mesh = 0, tex = "", size = { 42.054, 12.027, 21.846 }, at = { 0, 10.345, 5.096 } },
+		},
+		TownHall3_Egg2 = {
+			{ mesh = 0, tex = "", size = { 2.5, 4.2, 0.15 }, at = { 0, 12.4, -6.725 } },
+		},
+		TownHall3_Glow = {
+			{ mesh = 0, tex = "", size = { 40.16, 16.59, 20.79 }, at = { 0, 12.325, 5.48 } },
+		},
+		TownHall3_Gold = {
+			{ mesh = 0, tex = "", size = { 10, 34.1, 13.5 }, at = { 0, 31.55, 0.1 } },
+		},
+		TownHall3_Iron = {
+			{ mesh = 0, tex = "", size = { 41.32, 33.402, 20.995 }, at = { 0, 18.211, 5.098 } },
+		},
+		TownHall3_Leaf = {
+			{ mesh = 0, tex = "", size = { 42.026, 12.55, 21.884 }, at = { 0, 9.685, 5.129 } },
+		},
+		TownHall3_Leaf2 = {
+			{ mesh = 0, tex = "", size = { 41.8, 12.6, 21.149 }, at = { 0, 9.05, 4.874 } },
+		},
+		TownHall3_Marble = {
+			{ mesh = 0, tex = "", size = { 9.96, 22.07, 6.33 }, at = { 0, 24.135, -3.065 } },
+		},
+		TownHall3_Soil = {
+			{ mesh = 0, tex = "", size = { 41.4, 11.55, 21.425 }, at = { 0, 9.465, 5.213 } },
+		},
+		TownHall3_Stone = {
+			{ mesh = 0, tex = "", size = { 40.64, 37, 35.3 }, at = { 0, 18.5, 11.25 } },
+		},
+		TownHall3_Tiles = {
+			{ mesh = 0, tex = "", size = { 44.329, 22.964, 35.341 }, at = { 0, 32.372, 13.074 } },
+		},
+		TownHall3_Trim = {
+			{ mesh = 0, tex = "", size = { 7.44, 8.58, 0.18 }, at = { 0, 5.75, -3.47 } },
+		},
+		TownHall3_Wood = {
+			{ mesh = 0, tex = "", size = { 41.64, 35.54, 34.62 }, at = { 0, 19.23, 11.69 } },
+		},
+		TownHall4_Bloom = {
+			{ mesh = 0, tex = "", size = { 42.334, 12.006, 21.894 }, at = { 0, 10.212, 4.98 } },
+		},
+		TownHall4_Bloom2 = {
+			{ mesh = 0, tex = "", size = { 42.054, 12.027, 21.846 }, at = { 0, 10.345, 5.096 } },
+		},
+		TownHall4_Brass = {
+			{ mesh = 0, tex = "", size = { 41.64, 47.08, 35.9 }, at = { 0, 25.06, 11.3 } },
+		},
+		TownHall4_Clay = {
+			{ mesh = 0, tex = "", size = { 40.04, 37, 32.04 }, at = { 0, 18.5, 12.58 } },
+		},
+		TownHall4_Copper = {
+			{ mesh = 0, tex = "", size = { 24, 2.599, 0.84 }, at = { 0, 35.1, 7 } },
+		},
+		TownHall4_Egg2 = {
+			{ mesh = 0, tex = "", size = { 2.5, 4.2, 0.15 }, at = { 0, 12.4, -6.725 } },
+		},
+		TownHall4_Glass = {
+			{ mesh = 0, tex = "", size = { 31, 5.4, 3.614 }, at = { 0, 30.9, 7 } },
+		},
+		TownHall4_Glow = {
+			{ mesh = 0, tex = "", size = { 40.16, 16.59, 20.79 }, at = { 0, 12.325, 5.48 } },
+		},
+		TownHall4_Goo = {
+			{ mesh = 0, tex = "", size = { 30.5, 4.2, 3.138 }, at = { 0, 30.5, 7 } },
+		},
+		TownHall4_Iron = {
+			{ mesh = 0, tex = "", size = { 41.56, 34.09, 21.605 }, at = { 0, 18.555, 5.222 } },
+		},
+		TownHall4_Leaf = {
+			{ mesh = 0, tex = "", size = { 42.026, 12.55, 21.884 }, at = { 0, 9.685, 5.129 } },
+		},
+		TownHall4_Leaf2 = {
+			{ mesh = 0, tex = "", size = { 41.8, 12.6, 21.149 }, at = { 0, 9.05, 4.874 } },
+		},
+		TownHall4_Marble = {
+			{ mesh = 0, tex = "", size = { 5.14, 5.14, 0.52 }, at = { 0, 32.6, -0.16 } },
+		},
+		TownHall4_Soil = {
+			{ mesh = 0, tex = "", size = { 41.4, 11.55, 21.425 }, at = { 0, 9.465, 5.213 } },
+		},
+		TownHall4_Stone = {
+			{ mesh = 0, tex = "", size = { 40.64, 15.55, 35.3 }, at = { 0, 7.775, 11.25 } },
+		},
+		TownHall4_Tiles = {
+			{ mesh = 0, tex = "", size = { 43.671, 22.922, 35 }, at = { 0, 32.351, 12.915 } },
+		},
+		TownHall4_Trim = {
+			{ mesh = 0, tex = "", size = { 7.44, 8.58, 0.18 }, at = { 0, 5.75, -3.47 } },
+		},
+		TownHall4_Wood = {
+			{ mesh = 0, tex = "", size = { 41.04, 37, 33 }, at = { 0, 18.5, 12.6 } },
+		},
+		TownHall5_Bloom = {
+			{ mesh = 0, tex = "", size = { 42.334, 12.006, 21.894 }, at = { 0, 10.212, 4.98 } },
+		},
+		TownHall5_Bloom2 = {
+			{ mesh = 0, tex = "", size = { 42.054, 12.027, 21.846 }, at = { 0, 10.345, 5.096 } },
+		},
+		TownHall5_Egg2 = {
+			{ mesh = 0, tex = "", size = { 2.5, 4.2, 0.15 }, at = { 0, 12.4, -6.725 } },
+		},
+		TownHall5_Glow = {
+			{ mesh = 0, tex = "", size = { 40.16, 16.59, 20.79 }, at = { 0, 12.325, 5.48 } },
+		},
+		TownHall5_Gold = {
+			{ mesh = 0, tex = "", size = { 41.64, 46.3, 36.05 }, at = { 0, 25.45, 11.125 } },
+		},
+		TownHall5_Iron = {
+			{ mesh = 0, tex = "", size = { 4.608, 33.402, 3.12 }, at = { -0.016, 18.211, -1.97 } },
+		},
+		TownHall5_Leaf = {
+			{ mesh = 0, tex = "", size = { 42.026, 12.55, 21.884 }, at = { 0, 9.685, 5.129 } },
+		},
+		TownHall5_Leaf2 = {
+			{ mesh = 0, tex = "", size = { 41.8, 12.6, 21.149 }, at = { 0, 9.05, 4.874 } },
+		},
+		TownHall5_Marble = {
+			{ mesh = 0, tex = "", size = { 41.56, 32.17, 21.605 }, at = { 0, 19.085, 5.222 } },
+		},
+		TownHall5_Paint = {
+			{ mesh = 0, tex = "", size = { 40.04, 37, 32.22 }, at = { 0, 18.5, 12.49 } },
+		},
+		TownHall5_Soil = {
+			{ mesh = 0, tex = "", size = { 41.4, 11.55, 21.425 }, at = { 0, 9.465, 5.213 } },
+		},
+		TownHall5_Stone = {
+			{ mesh = 0, tex = "", size = { 40.64, 15.25, 35.3 }, at = { 0, 7.625, 11.25 } },
+		},
+		TownHall5_Tiles = {
+			{ mesh = 0, tex = "", size = { 43.671, 22.965, 35 }, at = { 0, 32.372, 12.915 } },
+		},
+		TownHall5_Trim = {
+			{ mesh = 0, tex = "", size = { 7.44, 8.58, 0.18 }, at = { 0, 5.75, -3.47 } },
+		},
+		TownHall5_Wood = {
+			{ mesh = 0, tex = "", size = { 40.88, 37.54, 35.4 }, at = { 0, 20.23, 11.3 } },
+		},

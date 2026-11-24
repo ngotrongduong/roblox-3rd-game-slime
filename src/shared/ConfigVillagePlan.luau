@@ -19,9 +19,10 @@ return {
 	-- orchard and the field left of the avenue, between it and the Training yard
 	Pasture = { -98, -14, -146, -72 },
 	Paddocks = 3,
-	-- (x from 15: the avenue's planters stand at 9; the field from -180: the notice board by the gate at -185)
-	Orchard = { 15, 50, -128, -72 },
-	Field = { 15, 50, -180, -134 },
+	-- (x from 15: the avenue's planters stand at 9; the field from -182: the notice board by the gate at -185; both
+	-- behind the town hall, which stands where the orchard's front rows were)
+	Orchard = { 15, 50, -150, -122 },
+	Field = { 15, 50, -182, -154 },
 	-- the keepers' cottages round the campfire (-130, -130), each facing the fire 24 studs off its middle (the owner's
 	-- sheet, docs/areas/village-v2/cottage-ref-sheet.jpg; 8 x 10 m, 9 m high): its front-centre foot (x, z) and the step
 	-- of the first era it comes at (every later era has all three). West, then north (the Breeding yard ends at z -56),
@@ -33,4 +34,18 @@ return {
 	-- on a 5 x 5 m footing): behind the pasture's shelters, inside the ring road, facing the gate; its front-centre foot
 	-- (x, z) and the step of the first era it comes at
 	WaterTower = { -56, -58, 2 },
+	-- the village's civic buildings (the owner, 2026-11-24, approved the sheets docs/areas/village-v2/
+	-- townhall/inn/bandstand/forge-ref-sheet.jpg: "Approved, build them"): their front-centre foot (x, z), the way the
+	-- front looks (degrees; the front looks at -(sin, cos), so a foot's own angle faces the plaza) and the step of the
+	-- first era they come at. The owner, 2026-11-24: the fronts turn to the central circle, close by the paths, and
+	-- they must not hide the six landmarks: each stands just outside the ring road (66 out, its outer edge 63) in a gap
+	-- between two landmarks' yards as they are at level 50 (the bandstand between the Garden's and the Granary's, the
+	-- inn between the Granary's and the pond, the forge between the Breeding House's and the Garden's). The town hall
+	-- (16 x 14 m) is too wide for any of them: it stands by the gate avenue where the orchard's front rows were, turned
+	-- to the plaza (10 degrees short of square on, so it clears the avenue), its steps up to the ring road (the owner,
+	-- 2026-11-25: "nhà thị chính vẫn chưa tiến sát vào lối đi"; its avenue-side corner 1.4 m off the road's edge).
+	TownHall = { 30, -62, 168.5, 10 },
+	Inn = { 26.8, 60.3, 24, 4 },
+	Bandstand = { -23.7, 61.6, -21, 2 },
+	Forge = { -60.3, 26.8, -66, 8 },
 }

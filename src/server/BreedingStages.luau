@@ -164,6 +164,9 @@ local PAINT: { [string]: { { any } } } = {
 	Soil = { rgb(92, 64, 44, SM) },
 	Pot = { rgb(196, 112, 74, SM) },
 	Bloom = { rgb(255, 150, 180, SM) },
+	Bloom2 = { rgb(255, 214, 90, Enum.Material.Fabric) },
+	-- (a chimney's own masonry, not its wall's: dark stone or red brick, the owner, 2026-11-24)
+	Chimney = { rgb(150, 70, 54, Enum.Material.Brick) },
 	Fruit = {
 		rgb(214, 52, 46, SM),
 		rgb(200, 214, 90, SM),

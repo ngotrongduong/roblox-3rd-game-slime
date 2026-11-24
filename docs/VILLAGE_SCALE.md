@@ -239,3 +239,10 @@ The owner approved the site plan ("Làm theo đề xuất", "Ok, dựng đi"). N
   from level 2 (`Config.VillagePlan.WaterTower`). 13.0 m high, a 4.3 x 4.0 m tank on an 8 m frame, a 5 m footing, a
   ladder on its left and a copper pipe to a tap over a stone basin on its right; era 3 a stone tower with a 2.4 m door.
   WaterTower1-5 built with the landmarks' builders (`tools/blender/village_watertower.py`), 3.9k-7.1k triangles.
+- **The civic buildings** (the owner approved `docs/areas/village-v2/{townhall,inn,bandstand,forge}-ref-sheet.jpg`,
+  then their Blender bodies `tools/blender/village_*.py`; `src/server/VillageCivic.luau`): each just outside the ring
+  road in a gap between two landmarks' L50 yards, its front turned to the plaza (`Config.VillagePlan`: plot x, z, yaw,
+  level). Town Hall 17 m (beside the gate avenue, the orchard and field moved back a row), Inn 12 m, Forge 8.5 m,
+  Bandstand 7.5 m (floor 0.8 m, four 0.2 m steps). They wear the landmarks' era looks (`Granary.look`), matte;
+  chimneys are masonry of their own (dark stone or red brick). An invisible solid keeps players and slimes out; door
+  pots 0.9 m, a bench, a lamp 3 m, a shade tree half the house's height (6 m at least).

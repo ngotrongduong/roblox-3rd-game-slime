@@ -4574,5 +4574,425 @@
 			"FairStallThatch_Timber": 99751154514936,
 			"FairStallThatch_TimberDark": 93033260664838
 		}
+	},
+	"Bandstand1": {
+		"model": 78197330734872,
+		"texture": 0,
+		"pieces": {
+			"Bandstand1_Bark": 123907671779679,
+			"Bandstand1_Canvas": 95515193422643,
+			"Bandstand1_Glow": 72405271689113,
+			"Bandstand1_Gold": 97277766423435,
+			"Bandstand1_Iron": 78633280001981,
+			"Bandstand1_Leather": 138563659775566,
+			"Bandstand1_Red": 98361506178790,
+			"Bandstand1_Straw": 113198982550508,
+			"Bandstand1_Trim": 140547691165440,
+			"Bandstand1_Wood": 113376612868754
+		}
+	},
+	"Bandstand2": {
+		"model": 119179815998892,
+		"texture": 0,
+		"pieces": {
+			"Bandstand2_Bark": 116889596047637,
+			"Bandstand2_Canvas": 95515193422643,
+			"Bandstand2_Glow": 72405271689113,
+			"Bandstand2_Gold": 97277766423435,
+			"Bandstand2_Iron": 75336285260255,
+			"Bandstand2_Leather": 138563659775566,
+			"Bandstand2_Red": 98361506178790,
+			"Bandstand2_Stone": 129343730831276,
+			"Bandstand2_Tiles": 87415471554613,
+			"Bandstand2_Trim": 76751402323475,
+			"Bandstand2_Wood": 80063244259309
+		}
+	},
+	"Bandstand3": {
+		"model": 84591782554162,
+		"texture": 0,
+		"pieces": {
+			"Bandstand3_Bark": 116889596047637,
+			"Bandstand3_Canvas": 95515193422643,
+			"Bandstand3_Glow": 72405271689113,
+			"Bandstand3_Gold": 97277766423435,
+			"Bandstand3_Iron": 101146276456963,
+			"Bandstand3_Leather": 138563659775566,
+			"Bandstand3_Red": 98361506178790,
+			"Bandstand3_Stone": 133508763687688,
+			"Bandstand3_Tiles": 138860109897073,
+			"Bandstand3_Trim": 88779948303301,
+			"Bandstand3_Wood": 125468240973458
+		}
+	},
+	"Bandstand4": {
+		"model": 139983471267198,
+		"texture": 0,
+		"pieces": {
+			"Bandstand4_Bark": 80886811411750,
+			"Bandstand4_Brass": 134796754470211,
+			"Bandstand4_Canvas": 95515193422643,
+			"Bandstand4_Clay": 88202658882534,
+			"Bandstand4_Copper": 91833971635452,
+			"Bandstand4_Glow": 72405271689113,
+			"Bandstand4_Goo": 121027514562106,
+			"Bandstand4_Iron": 73566745115003,
+			"Bandstand4_Leather": 138563659775566,
+			"Bandstand4_Red": 98361506178790,
+			"Bandstand4_Stone": 121447043576371,
+			"Bandstand4_Tiles": 87415471554613,
+			"Bandstand4_Trim": 124871904196515,
+			"Bandstand4_Wood": 105436359949695
+		}
+	},
+	"Bandstand5": {
+		"model": 108912078131046,
+		"texture": 0,
+		"pieces": {
+			"Bandstand5_Bark": 80886811411750,
+			"Bandstand5_Canvas": 95515193422643,
+			"Bandstand5_Egg2": 91011709127012,
+			"Bandstand5_Glow": 107085928621290,
+			"Bandstand5_Gold": 73765293631727,
+			"Bandstand5_Leather": 138563659775566,
+			"Bandstand5_Red": 98361506178790,
+			"Bandstand5_Stone": 82435391992602,
+			"Bandstand5_Tiles": 138860109897073,
+			"Bandstand5_Wood": 112894174999784
+		}
+	},
+	"Forge1": {
+		"model": 71410843552598,
+		"texture": 0,
+		"pieces": {
+			"Forge1_Bark": 96212329794419,
+			"Forge1_Bloom": 118620858124840,
+			"Forge1_Bloom2": 107542702443438,
+			"Forge1_Chimney": 120550768091689,
+			"Forge1_Glow": 78184097299344,
+			"Forge1_Gold": 124173915083641,
+			"Forge1_Iron": 136005755682719,
+			"Forge1_Leaf": 135007628039653,
+			"Forge1_Leaf2": 87335629135795,
+			"Forge1_Paint": 70715591320762,
+			"Forge1_Soil": 95187663151231,
+			"Forge1_Steel": 120821403699487,
+			"Forge1_Stone": 128244016964376,
+			"Forge1_Straw": 136419265183404,
+			"Forge1_Trim": 90765283551518,
+			"Forge1_Water": 77870546538588,
+			"Forge1_Wood": 106181675528132
+		}
+	},
+	"Forge2": {
+		"model": 79661201534382,
+		"texture": 0,
+		"pieces": {
+			"Forge2_Bark": 96212329794419,
+			"Forge2_Bloom": 118620858124840,
+			"Forge2_Bloom2": 107542702443438,
+			"Forge2_Chimney": 101317980201521,
+			"Forge2_Glow": 78184097299344,
+			"Forge2_Gold": 124173915083641,
+			"Forge2_Iron": 137012194634918,
+			"Forge2_Leaf": 135007628039653,
+			"Forge2_Leaf2": 87335629135795,
+			"Forge2_Paint": 127756739148924,
+			"Forge2_Soil": 95187663151231,
+			"Forge2_Steel": 120821403699487,
+			"Forge2_Stone": 71004829061547,
+			"Forge2_Tiles": 73193036210396,
+			"Forge2_Trim": 90765283551518,
+			"Forge2_Water": 77870546538588,
+			"Forge2_Wood": 87235086416894
+		}
+	},
+	"Forge3": {
+		"model": 95316674538177,
+		"texture": 0,
+		"pieces": {
+			"Forge3_Bark": 96212329794419,
+			"Forge3_Bloom": 118620858124840,
+			"Forge3_Bloom2": 107542702443438,
+			"Forge3_Chimney": 120550768091689,
+			"Forge3_Glow": 78184097299344,
+			"Forge3_Gold": 124173915083641,
+			"Forge3_Iron": 108100063561435,
+			"Forge3_Leaf": 135007628039653,
+			"Forge3_Leaf2": 87335629135795,
+			"Forge3_Soil": 95187663151231,
+			"Forge3_Steel": 120821403699487,
+			"Forge3_Stone": 87218067086777,
+			"Forge3_Tiles": 87296021341751,
+			"Forge3_Trim": 90765283551518,
+			"Forge3_Water": 77870546538588,
+			"Forge3_Wood": 87967358688160
+		}
+	},
+	"Forge4": {
+		"model": 136875415483518,
+		"texture": 0,
+		"pieces": {
+			"Forge4_Bark": 96212329794419,
+			"Forge4_Bloom": 118620858124840,
+			"Forge4_Bloom2": 107542702443438,
+			"Forge4_Brass": 117598620899034,
+			"Forge4_Chimney": 120550768091689,
+			"Forge4_Clay": 91928265644224,
+			"Forge4_Copper": 72928681429459,
+			"Forge4_Glass": 121771580790544,
+			"Forge4_Glow": 123034877632052,
+			"Forge4_Gold": 85092842198159,
+			"Forge4_Goo": 95645162210473,
+			"Forge4_Iron": 139318527832808,
+			"Forge4_Leaf": 135007628039653,
+			"Forge4_Leaf2": 87335629135795,
+			"Forge4_Soil": 95187663151231,
+			"Forge4_Steel": 117158023291545,
+			"Forge4_Stone": 125599275671619,
+			"Forge4_Tiles": 73193036210396,
+			"Forge4_Trim": 90765283551518,
+			"Forge4_Water": 77870546538588,
+			"Forge4_Wood": 133906673098922
+		}
+	},
+	"Forge5": {
+		"model": 138881390668195,
+		"texture": 0,
+		"pieces": {
+			"Forge5_Bark": 96212329794419,
+			"Forge5_Bloom": 118620858124840,
+			"Forge5_Bloom2": 107542702443438,
+			"Forge5_Chimney": 135244814297420,
+			"Forge5_Egg2": 112598254452281,
+			"Forge5_Glow": 78184097299344,
+			"Forge5_Gold": 126623170949305,
+			"Forge5_Iron": 124335731915877,
+			"Forge5_Leaf": 135007628039653,
+			"Forge5_Leaf2": 87335629135795,
+			"Forge5_Marble": 140127595059281,
+			"Forge5_Paint": 89464698262712,
+			"Forge5_Soil": 95187663151231,
+			"Forge5_Steel": 120821403699487,
+			"Forge5_Stone": 130224490537042,
+			"Forge5_Tiles": 73193036210396,
+			"Forge5_Trim": 90765283551518,
+			"Forge5_Water": 77870546538588,
+			"Forge5_Wood": 98816280405898
+		}
+	},
+	"Inn1": {
+		"model": 130019896494196,
+		"texture": 0,
+		"pieces": {
+			"Inn1_Bark": 77175732286782,
+			"Inn1_Bloom": 119222274228906,
+			"Inn1_Bloom2": 71474595127434,
+			"Inn1_Chimney": 99005979320017,
+			"Inn1_Glow": 108336762463024,
+			"Inn1_Gold": 127093744368642,
+			"Inn1_Iron": 135930067612690,
+			"Inn1_Leaf": 84811954405175,
+			"Inn1_Leaf2": 110238944737406,
+			"Inn1_Paint": 130790251300466,
+			"Inn1_Soil": 91283318437968,
+			"Inn1_Stone": 109907165046640,
+			"Inn1_Straw": 98745126930422,
+			"Inn1_Trim": 116089068374273,
+			"Inn1_Wood": 104062148098003
+		}
+	},
+	"Inn2": {
+		"model": 99074896711002,
+		"texture": 0,
+		"pieces": {
+			"Inn2_Bark": 77175732286782,
+			"Inn2_Bloom": 119222274228906,
+			"Inn2_Bloom2": 71474595127434,
+			"Inn2_Chimney": 132434186502798,
+			"Inn2_Glow": 108336762463024,
+			"Inn2_Gold": 127093744368642,
+			"Inn2_Iron": 132658681727834,
+			"Inn2_Leaf": 84811954405175,
+			"Inn2_Leaf2": 110238944737406,
+			"Inn2_Paint": 132649756776794,
+			"Inn2_Soil": 91283318437968,
+			"Inn2_Stone": 109907165046640,
+			"Inn2_Tiles": 70708698823812,
+			"Inn2_Trim": 124406143747847,
+			"Inn2_Wood": 86319445151507
+		}
+	},
+	"Inn3": {
+		"model": 140457655064487,
+		"texture": 0,
+		"pieces": {
+			"Inn3_Bark": 77175732286782,
+			"Inn3_Bloom": 119222274228906,
+			"Inn3_Bloom2": 71474595127434,
+			"Inn3_Chimney": 132434186502798,
+			"Inn3_Glow": 108336762463024,
+			"Inn3_Gold": 127093744368642,
+			"Inn3_Iron": 121014649943099,
+			"Inn3_Leaf": 84811954405175,
+			"Inn3_Leaf2": 110238944737406,
+			"Inn3_Soil": 91283318437968,
+			"Inn3_Stone": 117283755145062,
+			"Inn3_Tiles": 81107123239376,
+			"Inn3_Trim": 116089068374273,
+			"Inn3_Wood": 139041551362976
+		}
+	},
+	"Inn4": {
+		"model": 121069379938752,
+		"texture": 0,
+		"pieces": {
+			"Inn4_Bark": 77175732286782,
+			"Inn4_Bloom": 119222274228906,
+			"Inn4_Bloom2": 71474595127434,
+			"Inn4_Brass": 115252206827603,
+			"Inn4_Chimney": 132434186502798,
+			"Inn4_Clay": 139464699120341,
+			"Inn4_Copper": 73949556005628,
+			"Inn4_Glow": 108336762463024,
+			"Inn4_Goo": 82027415080054,
+			"Inn4_Iron": 113610070272075,
+			"Inn4_Leaf": 84811954405175,
+			"Inn4_Leaf2": 110238944737406,
+			"Inn4_Soil": 91283318437968,
+			"Inn4_Stone": 109907165046640,
+			"Inn4_Tiles": 126724258572803,
+			"Inn4_Trim": 124406143747847,
+			"Inn4_Wood": 116500818404207
+		}
+	},
+	"Inn5": {
+		"model": 90161049627555,
+		"texture": 0,
+		"pieces": {
+			"Inn5_Bark": 77175732286782,
+			"Inn5_Bloom": 119222274228906,
+			"Inn5_Bloom2": 71474595127434,
+			"Inn5_Chimney": 126807839699440,
+			"Inn5_Glow": 108336762463024,
+			"Inn5_Gold": 136714251236570,
+			"Inn5_Iron": 91471539273963,
+			"Inn5_Leaf": 84811954405175,
+			"Inn5_Leaf2": 110238944737406,
+			"Inn5_Marble": 117102231701629,
+			"Inn5_Paint": 140076085665791,
+			"Inn5_Soil": 91283318437968,
+			"Inn5_Stone": 111681493368149,
+			"Inn5_Tiles": 70708698823812,
+			"Inn5_Trim": 124406143747847,
+			"Inn5_Wood": 103077119841377
+		}
+	},
+	"TownHall1": {
+		"model": 76903707294079,
+		"texture": 0,
+		"pieces": {
+			"TownHall1_Bloom": 92345909180538,
+			"TownHall1_Bloom2": 106969069577970,
+			"TownHall1_Egg2": 130852022789236,
+			"TownHall1_Glow": 96210555968110,
+			"TownHall1_Gold": 97817422794924,
+			"TownHall1_Iron": 119506868787412,
+			"TownHall1_Leaf": 92900321069844,
+			"TownHall1_Leaf2": 105401256671509,
+			"TownHall1_Marble": 99849430290005,
+			"TownHall1_Paint": 74593554925271,
+			"TownHall1_Soil": 133304397218003,
+			"TownHall1_Stone": 99582495050553,
+			"TownHall1_Straw": 77838616453970,
+			"TownHall1_Trim": 111621339781394,
+			"TownHall1_Wood": 86467889560134
+		}
+	},
+	"TownHall2": {
+		"model": 111398142036714,
+		"texture": 0,
+		"pieces": {
+			"TownHall2_Bloom": 92345909180538,
+			"TownHall2_Bloom2": 106969069577970,
+			"TownHall2_Egg2": 130852022789236,
+			"TownHall2_Glow": 96210555968110,
+			"TownHall2_Gold": 133464529070584,
+			"TownHall2_Iron": 106604433642020,
+			"TownHall2_Leaf": 92900321069844,
+			"TownHall2_Leaf2": 105401256671509,
+			"TownHall2_Marble": 99849430290005,
+			"TownHall2_Paint": 81227497447491,
+			"TownHall2_Soil": 133304397218003,
+			"TownHall2_Stone": 99582495050553,
+			"TownHall2_Tiles": 116224224923177,
+			"TownHall2_Trim": 111621339781394,
+			"TownHall2_Wood": 123056454628188
+		}
+	},
+	"TownHall3": {
+		"model": 72100631960704,
+		"texture": 0,
+		"pieces": {
+			"TownHall3_Bloom": 92345909180538,
+			"TownHall3_Bloom2": 106969069577970,
+			"TownHall3_Egg2": 130852022789236,
+			"TownHall3_Glow": 96210555968110,
+			"TownHall3_Gold": 133464529070584,
+			"TownHall3_Iron": 106604433642020,
+			"TownHall3_Leaf": 92900321069844,
+			"TownHall3_Leaf2": 105401256671509,
+			"TownHall3_Marble": 99849430290005,
+			"TownHall3_Soil": 133304397218003,
+			"TownHall3_Stone": 105985973185675,
+			"TownHall3_Tiles": 71405423421129,
+			"TownHall3_Trim": 111621339781394,
+			"TownHall3_Wood": 99650357662024
+		}
+	},
+	"TownHall4": {
+		"model": 102468179165957,
+		"texture": 0,
+		"pieces": {
+			"TownHall4_Bloom": 92345909180538,
+			"TownHall4_Bloom2": 106969069577970,
+			"TownHall4_Brass": 115130730465667,
+			"TownHall4_Clay": 137229200577910,
+			"TownHall4_Copper": 79654164784471,
+			"TownHall4_Egg2": 130852022789236,
+			"TownHall4_Glass": 99595199195624,
+			"TownHall4_Glow": 96210555968110,
+			"TownHall4_Goo": 83500795377620,
+			"TownHall4_Iron": 111021574072769,
+			"TownHall4_Leaf": 92900321069844,
+			"TownHall4_Leaf2": 105401256671509,
+			"TownHall4_Marble": 115141209202896,
+			"TownHall4_Soil": 133304397218003,
+			"TownHall4_Stone": 127208500290244,
+			"TownHall4_Tiles": 73327184786151,
+			"TownHall4_Trim": 111621339781394,
+			"TownHall4_Wood": 129504238857339
+		}
+	},
+	"TownHall5": {
+		"model": 80980868719507,
+		"texture": 0,
+		"pieces": {
+			"TownHall5_Bloom": 92345909180538,
+			"TownHall5_Bloom2": 106969069577970,
+			"TownHall5_Egg2": 130852022789236,
+			"TownHall5_Glow": 96210555968110,
+			"TownHall5_Gold": 82852984810860,
+			"TownHall5_Iron": 85734845178952,
+			"TownHall5_Leaf": 92900321069844,
+			"TownHall5_Leaf2": 105401256671509,
+			"TownHall5_Marble": 73184103075634,
+			"TownHall5_Paint": 81340132036617,
+			"TownHall5_Soil": 133304397218003,
+			"TownHall5_Stone": 102238811558841,
+			"TownHall5_Tiles": 118852389402312,
+			"TownHall5_Trim": 111621339781394,
+			"TownHall5_Wood": 133483332864987
+		}
 	}
 }

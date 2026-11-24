@@ -1,5 +1,33 @@
 # Status
 
+## 2026-11-24 — the village's civic buildings: town hall, inn, bandstand, forge (the owner's notes)
+
+- **The owner** approved the four sheets and the Blender bodies, then on the first version:
+  - They hid the landmarks. Each should face the central circle and move close to the paths.
+  - Their materials, colours and textures did not match the five era looks.
+  - Players and slimes walked through them.
+  - They were bare round them.
+  - The window flower boxes were poor, and "đừng dùng loại Plastic bóng loáng nữa".
+  - Chimneys may be another material: dark stone or red brick.
+  - Mid-way he asked "sao màu sắc chuyển sang màu trắng hết rồi?" (the old uploads' roof slot was outside the
+    palette).
+- **Done:**
+  - **Placement.** Each building stands just outside the ring road in a gap between landmarks' L50 yards, front to the
+    plaza (`Config.VillagePlan`). The orchard and the field moved back behind the town hall.
+  - **Colours.** The slots are named by what a part is, painted from `Granary.look(era)`, matte, with a `Chimney` slot.
+  - **Models rebuilt.** Crafted window boxes and coursed masonry chimneys; all 20 models re-uploaded.
+  - **Collision.** One invisible solid each; the bandstand has a drum floor and a ramp up its steps.
+  - **Things round each house.** Pots at the door, a bench, a lamp and a shade tree.
+  - **Steps.** Bandstand 4 x 0.2 m, inn porch 2 x 0.15 m.
+- **Proof:**
+  - CHECK OK and TYPES OK.
+  - A character walked into the town hall, inn and forge and stopped 0.3 m before each wall, and walked up onto the
+    bandstand.
+  - Shots at the game's camera distance at L10 and L50: era 1 thatch and timber, era 5 marble with blue tiles.
+  - Scale-checker round 1 found the steps and round 2 the tree (now half the house's height); round 3 answered
+    `SCALE OK`.
+- **Not verified:** a phone view; eras 2-4 seen only in the Blender previews.
+
 ## 2026-11-24 — the fair's props redrawn in Blender (the owner's notes)
 
 - **The owner**: the fair's Meshy props were uneven in quality and style and loud in colour, "dùng blender dựng lại toàn

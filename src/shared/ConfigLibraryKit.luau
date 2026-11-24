@@ -4138,5 +4138,10 @@ local fair = if script then require(script.Parent.ConfigFairKit) else require(".
 for name, rows in fair do
 	(Kit.Props :: any)[name] = rows
 end
+-- (the civic buildings' Blender bodies: town hall, inn, bandstand, forge; the same reason)
+local civic = if script then require(script.Parent.ConfigCivicKit) else require("./ConfigCivicKit")
+for name, rows in civic do
+	(Kit.Props :: any)[name] = rows
+end
 
 return Kit

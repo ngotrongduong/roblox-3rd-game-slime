@@ -1,0 +1,213 @@
+--!strict
+-- The village's civic buildings: the town hall, the inn, the bandstand and the forge (the owner's sheets
+-- docs/areas/village-v2/*-ref-sheet.jpg, approved 2026-11-24; Blender bodies tools/blender/village_*.py; their spots
+-- Config.VillagePlan). VillageFarm builds them into the village's layer. The owner, 2026-11-24:
+--   * each stands just outside the ring road, its front turned to the central circle, in a gap between two landmarks'
+--     yards, so none hides a landmark;
+--   * they wear the six landmarks' own era looks (Granary.look: one colour and one material a part an era), matte: no
+--     shiny plastic; a chimney is masonry of its own, dark stone or red brick;
+--   * players and slimes cannot walk through them: an invisible solid stands in each (the slimes' path planner keeps
+--     out of solids too);
+--   * a few things round each, as a real house has them: two flower pots at the door, a bench, a lamp, a tree.
+-- Real sizes (1 m = 2.86 studs): a flower pot 0.9 m, a bench 0.6-1 m, a lamp post 3-3.5 m, a shade tree half its house's height, 6 m at least.
+local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
+local BreedingStages = require(script.Parent.BreedingStages)
+local Granary = require(script.Parent.Granary)
+local PantryStages = require(script.Parent.PantryStages)
+
+local VillageCivic = {}
+
+local P = Config.VillagePlan
+local Mat = Enum.Material
+local C = Color3.fromRGB
+local M = 2.86
+local NAMES = { "TownHall", "Inn", "Bandstand", "Forge" }
+-- each one's footprint (studs): across its front, front to back (measured on the models, eaves and steps in)
+local SIZE: { [string]: { number } } =
+	{ TownHall = { 45, 39 }, Inn = { 36, 34 }, Bandstand = { 23, 25 }, Forge = { 39, 30 } }
+
+-- the way in (its middle across the front and half the width of its steps or porch; studs): the pots stand beside it
+local DOOR: { [string]: { number } } =
+	{ TownHall = { 0, 8.5 }, Inn = { 6.6, 4.6 }, Bandstand = { 0, 4.6 }, Forge = { 0, 9 } }
+
+-- the era props round them (VillageStages' own, at its heights)
+local POTS = { "PropPotClay", "PropPotBarrel", "PropPotStone", "PropPotCrown", "PropPotUrn" }
+local BENCHES = { "LogBench", "ParkBench", "IronBench", "ModernBench", "MarbleBench" }
+local BENCH_HEIGHT = { 1.8, 2.7, 2.7, 1.5, 2.8 }
+local LAMPS = { "PropLampWood", "PropLampPainted", "PropLampStone", "PropLampTech", "PropLampRoyal" }
+local LAMP_HEIGHT = { 8.6, 9, 9.2, 9.6, 10 }
+
+-- The colours: a slot's colour and material an era, from the landmarks' looks. Shiny plastic becomes plaster.
+local function matte(m: Enum.Material?, fallback: Enum.Material): Enum.Material
+	if m == nil or m == Mat.SmoothPlastic or m == Mat.Plastic then
+		return fallback
+	end
+	return m
+end
+local PALETTE: { [string]: { [number]: { any } } } = {}
+local function set(slot: string, era: number, colour: Color3, material: Enum.Material)
+	PALETTE[slot] = PALETTE[slot] or {}
+	PALETTE[slot][era] = { colour, material }
+end
+-- (a chimney: dark fieldstone, red brick, dark stone, red brick, dark granite)
+local CHIMNEY: { { any } } = {
+	{ C(92, 88, 86), Mat.Cobblestone },
+	{ C(158, 70, 52), Mat.Brick },
+	{ C(84, 80, 80), Mat.Cobblestone },
+	{ C(168, 80, 58), Mat.Brick },
+	{ C(70, 70, 76), Mat.Granite },
+}
+for e = 1, 5 do
+	local L = Granary.look(e)
+	local mats = L.mats :: { [string]: Enum.Material }
+	set("Straw", e, L.roof, Mat.Sand)
+	set("Tiles", e, L.roof, Mat.Plaster) -- (the tiles are modelled: a tile texture over them drew them twice)
+	set("Wood", e, L.beam, matte(mats.beam, Mat.Wood))
+	set("Trim", e, L.frame, if e >= 4 then Mat.Metal else Mat.Wood)
+	-- (the glasshouse era's walls are glass: a civic building's rendered parts are pale plaster, its walls brick)
+	set(
+		"Paint",
+		e,
+		if e == 4 then C(232, 226, 214) else L.wall,
+		if e == 4 then Mat.Plaster else matte(mats.wall, Mat.Plaster)
+	)
+	set(
+		"Stone",
+		e,
+		if e == 3 then L.lower else L.stone,
+		if e == 3 then Mat.Limestone else matte(mats.stone, Mat.Cobblestone)
+	)
+	set("Clay", e, L.lower, Mat.Brick)
+	set("Chimney", e, CHIMNEY[e][1], CHIMNEY[e][2])
+	set("Egg2", e, L.roof, Mat.Fabric) -- (the banners: cloth in the era's roof colour)
+	set("Bloom", e, C(250, 110, 150), Mat.Fabric)
+	set("Bloom2", e, C(255, 212, 84), Mat.Fabric)
+	set("Leaf", e, C(84, 150, 62), Mat.LeafyGrass)
+	set("Leaf2", e, C(60, 120, 52), Mat.LeafyGrass)
+	set("Soil", e, C(92, 66, 46), Mat.Ground)
+end
+
+type Site = { name: string, foot: Vector3, yaw: number }
+
+-- where each one stands that is up at this level: its name, front-centre foot and the way it turns (degrees)
+local function sites(has: (number) -> boolean): { Site }
+	local out: { Site } = {}
+	for _, name in NAMES do
+		local c = (P :: any)[name] :: { number }
+		if has(c[4]) then
+			table.insert(out, { name = name, foot = Vector3.new(c[1], 0, c[2]), yaw = c[3] })
+		end
+	end
+	return out
+end
+
+-- The land they hold (squares to the plot, { x0, x1, z0, z1 }): nothing else of the village is set there.
+function VillageCivic.zones(has: (number) -> boolean, z: { { number } })
+	for _, s in sites(has) do
+		local a = math.rad(s.yaw)
+		local back = Vector3.new(math.sin(a), 0, math.cos(a))
+		local size = SIZE[s.name]
+		local mid = s.foot + back * size[2] / 2
+		local half = math.max(size[1], size[2]) / 2 + 6 -- (its pots, bench, lamp and tree round it)
+		table.insert(z, { mid.X - half, mid.X + half, mid.Z - half, mid.Z + half })
+	end
+end
+
+-- an invisible solid in `m` at `cf` (players and the slimes' path planner keep out of it)
+local function solid(m: Instance, name: string, size: Vector3, cf: CFrame, shape: Enum.PartType?)
+	local p = Instance.new("Part")
+	p.Name = name
+	if shape then
+		p.Shape = shape
+	end
+	p.Size = size
+	p.CFrame = cf
+	p.Anchored = true
+	p.Transparency = 1
+	p.CanCollide = true
+	p.CanTouch = false
+	p.CastShadow = false
+	p.Parent = m
+end
+
+-- the model's extents in its own frame `spot` (x across, y up, z front to back)
+local function extents(model: Model, spot: CFrame): (Vector3, Vector3)
+	local lo, hi = Vector3.one * math.huge, -Vector3.one * math.huge
+	for _, p in model:GetDescendants() do
+		if p:IsA("BasePart") then
+			local h = p.Size / 2
+			for _, x in { -1, 1 } do
+				for _, y in { -1, 1 } do
+					for _, zz in { -1, 1 } do
+						local q = spot:PointToObjectSpace((p.CFrame * CFrame.new(h * Vector3.new(x, y, zz))).Position)
+						lo, hi = lo:Min(q), hi:Max(q)
+					end
+				end
+			end
+		end
+	end
+	return lo, hi
+end
+
+-- The buildings, their solids and the things round them into `m` (frame: the plot's at the ground's top).
+function VillageCivic.build(m: Instance, frame: CFrame, era: number, has: (number) -> boolean)
+	for _, s in sites(has) do
+		local model = BreedingStages.wear(m, frame, era, `{s.name}{era}`, s.foot.X, 0, s.foot.Z, s.yaw, nil, PALETTE)
+		if not model then
+			continue
+		end
+		local spot = frame * CFrame.new(s.foot) * CFrame.Angles(0, math.rad(s.yaw), 0)
+		local lo, hi = extents(model, spot)
+		local w, d = SIZE[s.name][1], SIZE[s.name][2]
+		if s.name == "Bandstand" then
+			-- its octagon floor (0.8 m up, 6.5 m across) as a drum and its steps as a ramp, so one walks up onto it
+			local top = 0.8 * M
+			local across = 6.5 * M
+			local stairs = math.max(hi.Z - across, 1) -- (the steps lie between the foot and the octagon)
+			solid(
+				m,
+				"BandstandFloor",
+				Vector3.new(top, across, across),
+				spot * CFrame.new(0, top / 2, stairs + across / 2) * CFrame.Angles(0, 0, math.pi / 2),
+				Enum.PartType.Cylinder
+			)
+			local len = math.sqrt(stairs * stairs + top * top)
+			solid(
+				m,
+				"BandstandSteps",
+				Vector3.new(2.2 * M, 0.4, len),
+				spot * CFrame.new(0, top / 2 - 0.2, stairs / 2) * CFrame.Angles(-math.atan2(top, stairs), 0, 0) -- (up towards the octagon)
+			)
+		else
+			-- the house's body from its front wall to its back, up to its eaves (the porch and steps before it stay
+			-- walkable)
+			local z0 = math.max(lo.Z, 0) + 0.3
+			local hgt = (hi.Y - lo.Y) * 0.6
+			solid(
+				m,
+				`{s.name}Solid`,
+				Vector3.new(hi.X - lo.X - 1.4, hgt, hi.Z - z0 - 0.8),
+				spot * CFrame.new((lo.X + hi.X) / 2, hgt / 2, (z0 + hi.Z - 0.8) / 2)
+			)
+		end
+
+		-- the things round it: two flower pots either side of the way in, a bench and a lamp at its front corners
+		-- facing the ring road, a shade tree behind a back corner
+		local function at(x: number, z: number): CFrame
+			return spot * CFrame.new(x, 0, z)
+		end
+		local door = DOOR[s.name]
+		for _, sx in { -1, 1 } do
+			PantryStages.place(m, at(door[1] + sx * door[2], -1.6), POTS[era], 0, 0, 2.6, 2.4)
+		end
+		PantryStages.place(m, at(-(w / 2 + 4), 3), BENCHES[era], 0, 0, BENCH_HEIGHT[era], 4.4)
+		-- (the lamp at the front corner, inside the house's width: past it the town hall's stood on the avenue)
+		PantryStages.place(m, at(w / 2 - 3, -2.5), LAMPS[era], 0, 0, LAMP_HEIGHT[era], 5)
+		-- (a grown shade tree half the house's height, 6 m at least: beside the 17 m town hall a 5 m one read as a bush;
+		-- the tree's model stands 0.85 of the height asked)
+		local tree = math.max(6 * M, (hi.Y - lo.Y) / 2) / 0.85
+		PantryStages.place(m, at(w / 2 + 5, d - 6), "BroadleafTree", 0, 0, tree, tree * 0.8)
+	end
+end
+
+return VillageCivic

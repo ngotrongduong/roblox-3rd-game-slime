@@ -438,6 +438,11 @@ local LOOKS: { Look } = {
 	},
 }
 
+-- An era's look: its colours and what each is made of (the village's civic buildings wear the same, VillageCivic).
+function Granary.look(era: number): Look
+	return LOOKS[era]
+end
+
 -- A level's era (1-5) and how many of the 25 features it has.
 function Granary.features(level: number): (number, number)
 	local era = math.clamp(math.ceil(level / 10), 1, 5)

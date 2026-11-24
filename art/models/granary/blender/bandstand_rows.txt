@@ -1,0 +1,168 @@
+		Bandstand1_Bark = {
+			{ mesh = 0, tex = "", size = { 6, 3.497, 1.756 }, at = { -0.105, 4.001, 14.372 } },
+		},
+		Bandstand1_Canvas = {
+			{ mesh = 0, tex = "", size = { 5.83, 3.032, 1.62 }, at = { -0.195, 4.014, 14.299 } },
+		},
+		Bandstand1_Glow = {
+			{ mesh = 0, tex = "", size = { 13.617, 0.9, 3.867 }, at = { 0, 9.282, 5.877 } },
+		},
+		Bandstand1_Gold = {
+			{ mesh = 0, tex = "", size = { 1.5, 2.08, 1.5 }, at = { 0, 20.41, 13.299 } },
+		},
+		Bandstand1_Iron = {
+			{ mesh = 0, tex = "", size = { 18.498, 7.598, 18.566 }, at = { 0, 7.383, 13.265 } },
+		},
+		Bandstand1_Leather = {
+			{ mesh = 0, tex = "", size = { 1.56, 0.896, 0.552 }, at = { 2, 5.155, 14.721 } },
+		},
+		Bandstand1_Red = {
+			{ mesh = 0, tex = "", size = { 1.473, 1.29, 1.473 }, at = { -2.3, 2.933, 14.299 } },
+		},
+		Bandstand1_Straw = {
+			{ mesh = 0, tex = "", size = { 22.29, 8.753, 22.29 }, at = { 0, 15.293, 13.299 } },
+		},
+		Bandstand1_Trim = {
+			{ mesh = 0, tex = "", size = { 17.83, 2.32, 17.492 }, at = { 0, 3.698, 13.468 } },
+		},
+		Bandstand1_Wood = {
+			{ mesh = 0, tex = "", size = { 18.99, 18.347, 22.944 }, at = { 0, 9.173, 11.322 } },
+		},
+		Bandstand2_Bark = {
+			{ mesh = 0, tex = "", size = { 18.83, 3.762, 18.83 }, at = { 0, 3.869, 13.299 } },
+		},
+		Bandstand2_Canvas = {
+			{ mesh = 0, tex = "", size = { 5.83, 3.032, 1.62 }, at = { -0.195, 4.014, 14.299 } },
+		},
+		Bandstand2_Glow = {
+			{ mesh = 0, tex = "", size = { 13.617, 0.9, 3.867 }, at = { 0, 9.282, 5.877 } },
+		},
+		Bandstand2_Gold = {
+			{ mesh = 0, tex = "", size = { 1.5, 2.08, 1.5 }, at = { 0, 20.41, 13.299 } },
+		},
+		Bandstand2_Iron = {
+			{ mesh = 0, tex = "", size = { 13.541, 2, 3.791 }, at = { 0, 9.632, 5.877 } },
+		},
+		Bandstand2_Leather = {
+			{ mesh = 0, tex = "", size = { 1.56, 0.896, 0.552 }, at = { 2, 5.155, 14.721 } },
+		},
+		Bandstand2_Red = {
+			{ mesh = 0, tex = "", size = { 1.473, 1.29, 1.473 }, at = { -2.3, 2.933, 14.299 } },
+		},
+		Bandstand2_Stone = {
+			{ mesh = 0, tex = "", size = { 18.69, 2.638, 22.794 }, at = { 0, 1.319, 11.247 } },
+		},
+		Bandstand2_Tiles = {
+			{ mesh = 0, tex = "", size = { 21.474, 7.798, 21.474 }, at = { 0, 15.671, 13.299 } },
+		},
+		Bandstand2_Trim = {
+			{ mesh = 0, tex = "", size = { 21.801, 20.309, 24.199 }, at = { 0, 10.155, 12.1 } },
+		},
+		Bandstand2_Wood = {
+			{ mesh = 0, tex = "", size = { 18.286, 16.732, 18.286 }, at = { 0, 10.654, 13.299 } },
+		},
+		Bandstand3_Bark = {
+			{ mesh = 0, tex = "", size = { 18.83, 3.762, 18.83 }, at = { 0, 3.869, 13.299 } },
+		},
+		Bandstand3_Canvas = {
+			{ mesh = 0, tex = "", size = { 5.83, 3.032, 1.62 }, at = { -0.195, 4.014, 14.299 } },
+		},
+		Bandstand3_Glow = {
+			{ mesh = 0, tex = "", size = { 13.617, 0.9, 3.867 }, at = { 0, 9.282, 5.877 } },
+		},
+		Bandstand3_Gold = {
+			{ mesh = 0, tex = "", size = { 1.5, 2.08, 1.5 }, at = { 0, 20.41, 13.299 } },
+		},
+		Bandstand3_Iron = {
+			{ mesh = 0, tex = "", size = { 18.498, 7.598, 18.566 }, at = { 0, 7.383, 13.265 } },
+		},
+		Bandstand3_Leather = {
+			{ mesh = 0, tex = "", size = { 1.56, 0.896, 0.552 }, at = { 2, 5.155, 14.721 } },
+		},
+		Bandstand3_Red = {
+			{ mesh = 0, tex = "", size = { 1.473, 1.29, 1.473 }, at = { -2.3, 2.933, 14.299 } },
+		},
+		Bandstand3_Stone = {
+			{ mesh = 0, tex = "", size = { 19.304, 5.338, 23.101 }, at = { 0, 2.669, 11.4 } },
+		},
+		Bandstand3_Tiles = {
+			{ mesh = 0, tex = "", size = { 21.602, 7.802, 21.602 }, at = { 0, 15.673, 13.299 } },
+		},
+		Bandstand3_Trim = {
+			{ mesh = 0, tex = "", size = { 21.682, 17.698, 21.682 }, at = { 0, 11.387, 13.299 } },
+		},
+		Bandstand3_Wood = {
+			{ mesh = 0, tex = "", size = { 21.29, 13.682, 21.29 }, at = { 0, 12.179, 13.299 } },
+		},
+		Bandstand4_Bark = {
+			{ mesh = 0, tex = "", size = { 18.83, 0.3, 18.83 }, at = { 0, 2.138, 13.299 } },
+		},
+		Bandstand4_Brass = {
+			{ mesh = 0, tex = "", size = { 18.498, 10.462, 21.314 }, at = { 0, 5.951, 11.891 } },
+		},
+		Bandstand4_Canvas = {
+			{ mesh = 0, tex = "", size = { 5.83, 3.032, 1.62 }, at = { -0.195, 4.014, 14.299 } },
+		},
+		Bandstand4_Clay = {
+			{ mesh = 0, tex = "", size = { 18.69, 1.988, 18.69 }, at = { 0, 0.994, 13.299 } },
+		},
+		Bandstand4_Copper = {
+			{ mesh = 0, tex = "", size = { 8.478, 20.58, 10.645 }, at = { 0, 11.16, 8.727 } },
+		},
+		Bandstand4_Glow = {
+			{ mesh = 0, tex = "", size = { 13.617, 0.9, 3.867 }, at = { 0, 9.282, 5.877 } },
+		},
+		Bandstand4_Goo = {
+			{ mesh = 0, tex = "", size = { 9.238, 3, 1.179 }, at = { 0, 7.588, 3.644 } },
+		},
+		Bandstand4_Iron = {
+			{ mesh = 0, tex = "", size = { 13.541, 8.379, 12.367 }, at = { 0, 6.442, 9.067 } },
+		},
+		Bandstand4_Leather = {
+			{ mesh = 0, tex = "", size = { 1.56, 0.896, 0.552 }, at = { 2, 5.155, 14.721 } },
+		},
+		Bandstand4_Red = {
+			{ mesh = 0, tex = "", size = { 1.473, 1.29, 1.473 }, at = { -2.3, 2.933, 14.299 } },
+		},
+		Bandstand4_Stone = {
+			{ mesh = 0, tex = "", size = { 19.03, 2.888, 22.814 }, at = { 0, 1.444, 11.407 } },
+		},
+		Bandstand4_Tiles = {
+			{ mesh = 0, tex = "", size = { 21.474, 7.798, 21.474 }, at = { 0, 15.671, 13.299 } },
+		},
+		Bandstand4_Trim = {
+			{ mesh = 0, tex = "", size = { 21.493, 17.564, 21.493 }, at = { 0, 11.32, 13.299 } },
+		},
+		Bandstand4_Wood = {
+			{ mesh = 0, tex = "", size = { 21.29, 19.02, 24.094 }, at = { 0, 9.51, 11.897 } },
+		},
+		Bandstand5_Bark = {
+			{ mesh = 0, tex = "", size = { 18.83, 0.3, 18.83 }, at = { 0, 2.138, 13.299 } },
+		},
+		Bandstand5_Canvas = {
+			{ mesh = 0, tex = "", size = { 5.83, 3.032, 1.62 }, at = { -0.195, 4.014, 14.299 } },
+		},
+		Bandstand5_Egg2 = {
+			{ mesh = 0, tex = "", size = { 1.9, 2.589, 0.15 }, at = { 0, 9.646, 3.229 } },
+		},
+		Bandstand5_Glow = {
+			{ mesh = 0, tex = "", size = { 13.617, 0.9, 16.163 }, at = { 0, 9.282, 14.572 } },
+		},
+		Bandstand5_Gold = {
+			{ mesh = 0, tex = "", size = { 21.544, 20.958, 24.101 }, at = { 0, 10.971, 12.02 } },
+		},
+		Bandstand5_Leather = {
+			{ mesh = 0, tex = "", size = { 1.56, 0.896, 0.552 }, at = { 2, 5.155, 14.721 } },
+		},
+		Bandstand5_Red = {
+			{ mesh = 0, tex = "", size = { 1.473, 1.29, 1.473 }, at = { -2.3, 2.933, 14.299 } },
+		},
+		Bandstand5_Stone = {
+			{ mesh = 0, tex = "", size = { 18.71, 2.638, 22.804 }, at = { 0, 1.319, 11.252 } },
+		},
+		Bandstand5_Tiles = {
+			{ mesh = 0, tex = "", size = { 21.602, 7.802, 21.602 }, at = { 0, 15.673, 13.299 } },
+		},
+		Bandstand5_Wood = {
+			{ mesh = 0, tex = "", size = { 18.89, 16.732, 18.89 }, at = { 0, 10.654, 13.299 } },
+		},

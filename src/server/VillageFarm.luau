@@ -7,6 +7,8 @@
 --          docs/areas/village-v2/cottage-ref-sheet.jpg; 8 x 10 m, 9 m to the ridge), facing the fire
 --   2  the water tower behind the pasture (WaterTower1-5, tools/blender/village_watertower.py, the owner's sheet
 --          docs/areas/village-v2/watertower-ref-sheet.jpg; about 13 m high)
+--   2, 4, 8, 10 the bandstand, the inn, the forge and the town hall (TownHall1-5 and the rest, tools/blender/village_*.py,
+--          the owner's sheets docs/areas/village-v2/*-ref-sheet.jpg; Config.VillagePlan)
 --   6  the pasture's fence, three paddocks side by side, a gate in each one's front to the hamlet's lane
 --   7  a water trough and a stack of hay in each paddock, and the brook across their middle
 --   8  a slime shelter at the back of each paddock
@@ -20,6 +22,7 @@ local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
 local Architecture = require(script.Parent.Architecture)
 local BreedingStages = require(script.Parent.BreedingStages)
 local PantryStages = require(script.Parent.PantryStages)
+local VillageCivic = require(script.Parent.VillageCivic)
 local YardKit = require(script.Parent.YardKit)
 
 local VillageFarm = {}
@@ -96,6 +99,7 @@ function VillageFarm.zones(era: number, s: number): { { number } }
 	if has(t[3]) then
 		table.insert(z, { t[1] - 14, t[1] + 14, t[2] - 4, t[2] + 22 })
 	end
+	VillageCivic.zones(has, z)
 	if has(6) then
 		table.insert(z, P.Pasture)
 	end
@@ -131,6 +135,8 @@ function VillageFarm.build(m: Instance, frame: CFrame, era: number, s: number)
 	if has(t[3]) then
 		BreedingStages.wear(m, frame, era, `WaterTower{era}`, t[1], 0, t[2], 0, nil, COTTAGE_OWN)
 	end
+	-- the civic buildings: the bandstand, the inn, the forge and the town hall
+	VillageCivic.build(m, frame, era, has)
 	if not has(6) then
 		return
 	end
