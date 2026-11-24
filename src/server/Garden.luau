@@ -325,7 +325,9 @@ local STORE: { { name: string, parts: { StorePart }, lamp: Vector3? } } = {
 		},
 	},
 }
-function Garden.toolStore(m: Instance, cf: CFrame, era: number)
+-- (`k` its size: drawn 9 to 10.5 tall, about 3.3 m; a garden tool store is about 4.5 m at its ridge, the owner's
+-- real-size rule 2026-11-24)
+function Garden.toolStore(m: Instance, cf: CFrame, era: number, k: number)
 	local set = STORE[era - 3]
 	if not set then
 		return
@@ -338,14 +340,15 @@ function Garden.toolStore(m: Instance, cf: CFrame, era: number)
 			return
 		end
 		local colour = s.colour
-		b.mesh(src, cf, Vector3.one, if typeof(colour) == "string" then (L :: any)[colour] else colour, s.mat)
+		b.mesh(src, cf, Vector3.one * k, if typeof(colour) == "string" then (L :: any)[colour] else colour, s.mat)
 	end
 	-- its lamp is the yard's own wall lantern from the kit (the owner, 2026-11-17: the lamps we have are used, not
 	-- modelled again), lit
 	local kit = set.lamp and LibraryKit.find("WallLantern_Iron")
 	if set.lamp and kit then
-		local at = set.lamp
-		local p = b.mesh(kit, b.face(at.X, at.Y, at.Z, FRONT), Vector3.one * 0.8, Color3.new(1, 1, 1), M.SmoothPlastic)
+		local at = set.lamp * k
+		local p =
+			b.mesh(kit, b.face(at.X, at.Y, at.Z, FRONT), Vector3.one * 0.8 * k, Color3.new(1, 1, 1), M.SmoothPlastic)
 		if p then
 			local light = Instance.new("PointLight")
 			light.Color, light.Brightness, light.Range = L.glass, 0.6, 14
@@ -353,7 +356,7 @@ function Garden.toolStore(m: Instance, cf: CFrame, era: number)
 		end
 	end
 	-- (meshes do not collide: one box stands for the walls)
-	local wall = b.box("StoreWall", 9.2, 6.5, 7.2, cf * CFrame.new(0, 3.25, 0), L.wall)
+	local wall = b.box("StoreWall", 9.2 * k, 6.5 * k, 7.2 * k, cf * CFrame.new(0, 3.25 * k, 0), L.wall)
 	wall.Transparency = 1
 	wall.CastShadow = false
 end
@@ -952,54 +955,14 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 				end
 			end
 			b.trim("PergolaBeam", 0.45, 0.5, 7.4, b.at(s * 2.9, ph + 0.25, -6.9), bar)
-			-- (the owner's Meshy trellis of ivy closes each side)
-			for _, z in { -8.4, -5.4 } do
-				painted("Trellis_Ivy", b.face(s * 3.15, FLOOR + 2.3, z, Vector3.new(s, 0, 0)), 0.6, 0.3)
-			end
 		end
 		for i = 0, 6 do
 			b.trim("PergolaRafter", 7.6, 0.4, 0.3, b.at(0, ph + 0.7, -10.2 + i * 1.1), bar)
 		end
-		-- (round clumps of leaves, not flat slabs: a slab read as a mossy lid from the play camera; six light
-		-- clumps with the rafters showing between them: nine dark ones read as shrubs standing beside the beds)
-		for i, p in
-			{
-				{ -2.4, -9.5, 1.1 },
-				{ 2.2, -9, 1.2 },
-				{ -0.2, -7.1, 1.05 },
-				{ 2.7, -6.2, 0.9 },
-				{ -2.5, -4.9, 1.2 },
-				{ 1.6, -4.1, 1.05 },
-			}
-		do
-			b.ball(
-				"PergolaLeaves",
-				p[3],
-				b.at(p[1], ph + 0.85 + (i % 3) * 0.12, p[2]),
-				if i % 2 == 0 then LEAF else LEAF:Lerp(VINE, 0.45),
-				M.Grass
-			)
-		end
-		for i, p in { { -1.7, -9 }, { 1.5, -7.6 }, { -1.2, -5.9 }, { 1.9, -4.6 } } do
-			local x, z = p[1], p[2]
-			b.ball("Grapes", 0.3, b.at(x, ph + 0.2, z), GRAPE)
-			b.ball("Grapes", 0.27, b.at(x + 0.12, ph - 0.15, z + 0.1), GRAPE)
-			b.ball("Grapes", 0.2, b.at(x - 0.05, ph - 0.45, z), GRAPE)
-			b.ball("GrapeLeaf", 0.28, b.at(x + (if i % 2 == 0 then 0.3 else -0.3), ph + 0.35, z), LEAF)
-		end
+		-- (its vine, grapes and side trellises are Blender pieces worn by GardenStages: the round clumps and balls
+		-- drawn here read crude, the owner 2026-11-24)
 	end
-
-	if f >= 9 then
-		-- 9 two round clipped bushes in pots where the path reaches the house (the owner's Meshy bush pot; the
-		-- rose arch that stood here went at his word, 2026-11-17: it did not fit this garden)
-		for _, s in { -1, 1 } do
-			local cf = b.at(s * 3.2, FLOOR, HZ - 3.6)
-			if not painted("BushPot_Round", cf, 1.1) then
-				b.cyl("BushPot", 0.8, 1.1, cf * CFrame.new(0, 0.55, 0), POT, nil, false)
-				b.ball("Bush", 1.2, cf * CFrame.new(0, 2.2, 0), LEAF, M.Grass)
-			end
-		end
-	end
+	-- (9, the two bushes in pots where the path reaches the house, and 21, the topiaries: GardenStages.PLANTS)
 
 	-- THE GARDEN HOUSE -----------------------------------------------------------------------------------------
 	-- ITS BODY FROM BLENDER (the owner, 2026-11-17: "dựng lại tất cả các công trình bằng blender", "chủ yếu là dựng
@@ -1051,42 +1014,10 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		end
 	end
 	shell(true)
-	-- what is seen through the open front, against the back wall at `zBack` on the floor `y`: shelves of pots over
-	-- a potting bench, the tools on their board, seed sacks, a warm light at `lightY`; all of it beside a back door
-	-- `door` wide each side of the middle
-	local function interior(half: number, zBack: number, y: number, lightY: number, door: number?)
-		local z = zBack - 0.45
-		local d = door or 0
-		local mid, wide = (half + d) / 2, half - d -- (each half's middle and width)
-		for i, h in { 2.4, 3.7 } do
-			b.trim("Shelf", wide - 0.6, 0.18, 0.8, b.at(mid, y + h, z), PLANK)
-			for k = 1, 3 do
-				local x = mid + (k - 2) * (wide - 1.6) / 3
-				b.cyl("Pot", 0.3, 0.45, b.at(x, y + h + 0.32, z), POT, nil, false)
-				b.ball(
-					"PotPlant",
-					0.36,
-					b.at(x, y + h + 0.82, z),
-					if (i + k) % 2 == 0 then LEAF else BLOOMS[(i + k) % 3 + 1]
-				)
-			end
-		end
-		b.trim("Bench", wide - 0.6, 0.22, 1.3, b.at(mid, y + 1.2, z - 0.2), PLANK)
-		for _, s in { -1, 1 } do
-			b.trim("BenchLeg", 0.25, 1.1, 1.1, b.at(mid + s * (wide / 2 - 0.5), y + 0.55, z - 0.2), BOX)
-		end
-		b.cyl("Pot", 0.42, 0.6, b.at(mid - 0.6, y + 1.6, z - 0.3), POT, nil, false)
-		b.ball("PotPlant", 0.5, b.at(mid - 0.6, y + 2.2, z - 0.3), LEAF)
-		local bx = -mid
-		b.trim("ToolBoard", wide - 0.8, 2.6, 0.16, b.at(bx, y + 2.9, zBack - 0.1), PLANK)
-		for k = -1, 1 do
-			local x = bx + k * (wide - 1.8) / 3
-			b.rod("ToolHandle", 0.08, Vector3.new(x, y + 2, zBack - 0.3), Vector3.new(x, y + 4, zBack - 0.3), BOX)
-			b.trim("ToolHead", if k == 0 then 0.55 else 0.42, 0.55, 0.1, b.at(x, y + 1.8, zBack - 0.3), IRON)
-		end
-		b.ball("SeedSack", 0.68, b.at(bx - 0.7, y + 0.6, zBack - 1.3), SACK)
-		b.ball("SeedSack", 0.68, b.at(bx + 0.6, y + 0.6, zBack - 1.6), SACK)
-		b.ball("SeedSack", 0.55, b.at(bx, y + 1.5, zBack - 1.45), SACK)
+	-- a warm light hung at `lightY` in the middle of the hall (its potting bench, tools and pots are Blender pieces worn
+	-- by GardenStages.INSIDE: the shelves of balls drawn here read crude, the owner 2026-11-24)
+	local function interior(lightY: number)
+		local zBack = zb - T
 		b.rod(
 			"LightCord",
 			0.05,
@@ -1314,17 +1245,12 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 			for _, z in { lz0 + 0.7, lz1 - 0.7 } do
 				b.trim("BenchLeg", 2, 1.2, 0.25, b.at(x1 - 1.4, FLOOR + 0.6, z), BOX)
 			end
-			for k = 0, 2 do
-				local z = lz0 + 1 + k * (lz1 - lz0 - 2) / 2
-				b.cyl("Pot", 0.34, 0.5, b.at(x1 - 1.4, FLOOR + 1.66, z), POT, nil, false)
-				b.ball("PotPlant", 0.42, b.at(x1 - 1.4, FLOOR + 2.2, z), if k == 1 then BLOOMS[2] else LEAF)
-				b.trim("Herbs", 0.35, 0.8, 0.35, b.at(x2 + 0.1, FLOOR + 2.85, z), if k == 1 then VINE else LEAF)
-			end
+			-- (its pots and hanging herbs: GardenStages.PLANTS)
 		end
 		-- our window in the middle of each side wall (the lean-to's roof starts over the right one)
 		oursBoth(hw, FLOOR + 3.74, zc, LEFT, 0.8)
 		oursBoth(-hw, FLOOR + 3.74, zc, RIGHT, 0.8)
-		interior(hw - T, zb - T, FLOOR + 0.2, top + 0.4, 1.5) -- (the back's plank door)
+		interior(top + 0.4)
 	elseif era == 2 then
 		-- A COTTAGE: cream plaster on teal beams under red tiles, one wide arch in its front
 		local aw, spring, R = 3.64, FLOOR + 4.45, 1.4 -- (measured on the sheet: the body's arch)
@@ -1383,15 +1309,7 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		for _, z in { cz0, czc, cz1 } do
 			b.beam("ColdFrameBar", 0.2, 0.2, Vector3.new(x1, 4.85, z), Vector3.new(x2, 2.9, z), L.beam)
 		end
-		for k = 0, 2 do
-			b.ball(
-				"PotPlant",
-				0.5,
-				b.at(x1 - 1.5, FLOOR + 1.3, cz0 + 1 + k * (cz1 - cz0 - 2) / 2),
-				if k == 1 then BLOOMS[3] else LEAF
-			)
-		end
-		interior(hw - T, zb - T, FLOOR + 0.2, top - 0.9)
+		interior(top - 0.9)
 	elseif era == 3 then
 		-- AN ORANGERY: a stone storey with one wide arch between two lit arched windows; 15 a jettied
 		-- half-timbered storey over it under a higher roof
@@ -1436,13 +1354,8 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		).CastShadow =
 			true
 		ours(b.face((x1 + x2) / 2, FLOOR + 1.7, bz0, FRONT), 0.5)
-		if f >= 13 then
-			-- 13 ivy climbs the orangery's two front corners (the owner's Meshy ivy; he took the green band of
-			-- leaves over the arch and its white blooms out, 2026-11-22: the arch stays clear stone)
-			for _, s in { -1, 1 } do
-				painted("Ivy_Corner", b.face(s * (hw - 0.7), FLOOR + 3.3, HZ, FRONT), 0.42, 0.14)
-			end
-		end
+		-- (13, a vine at each front corner: GardenStages.PLANTS; the owner took the green band of leaves over the arch
+		-- and its white blooms out, 2026-11-22: the arch stays clear stone)
 		local roofY, half, z0, z1 = top, hw, HZ, zb
 		if f >= 15 then
 			-- 15 a jettied half-timbered storey: the house stands a floor taller
@@ -1516,7 +1429,7 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 			end
 			painted("Finial_GoldStone", b.at(0, roofY + 3.5, z0 - 0.3), 0.6)
 		end
-		interior(hw - T, zb - T, FLOOR + 0.2, top - 0.9)
+		interior(top - 0.9)
 	elseif era == 4 then
 		-- A GREENHOUSE: an all-glass hall in a steel frame, the body from Blender (tools/blender/landmark_bodies.py
 		-- `garden4`, measured on views/garden_views_era4.webp): glass walls in a grid on a dark plinth, ONE great arch open
@@ -1533,12 +1446,6 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 			-- a lantern hangs on an arm from the head beam under each gold plate, beside the arch (the sheet's)
 			b.trim("LanternArm", 0.22, 0.22, 0.9, b.at(s * 4.2, FLOOR + 5.35, HZ - 0.95), L.beam)
 			lantern(b.at(s * 4.2, FLOOR + 5.2, HZ - 1.4), true)
-			-- (13, in glass and steel: the owner's Meshy trellis of ivy on each front pier, over its glass)
-			painted("Trellis_Ivy", b.face(s * 6.3, FLOOR + 2.7, HZ - 0.15, FRONT), 0.68, 0.3)
-			for k = 0, 1 do
-				b.cyl("Pot", 0.5, 0.7, b.at(s * (hw - 1.4 - k * 1.6), FLOOR + 0.55, HZ + 2 + k * 2.2), POT, nil, false)
-				b.ball("PotPlant", 0.8, b.at(s * (hw - 1.4 - k * 1.6), FLOOR + 1.5, HZ + 2 + k * 2.2), LEAF)
-			end
 		end
 		if f >= 18 then
 			-- 18 a copper pipe from the tower to the greenhouse: out of the tower's foot through a valve, level over to
@@ -1568,7 +1475,7 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 			painted("PipeValve_Copper", b.face(TX - 2.6, FLOOR + 4.2, pz, RIGHT), 0.55)
 		end
 		-- (the back door's half width 2.05 stays clear of the shelves)
-		interior(hw - 0.4, zb - T, FLOOR + 0.2, top - 1.2, 2.05)
+		interior(top - 1.2)
 	else
 		-- A PALM HOUSE: the body from Blender (tools/blender/landmark_bodies.py `garden5`, measured on
 		-- views/garden_views_era5.webp): white marble 20 wide, ONE great arch in its front between four free columns
@@ -1590,8 +1497,6 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 			end
 			-- a lantern each side of the arch, under the entablature, clear of the opening and its archivolt
 			lamp(b.face(s * 3.75, 4.9, HZ, FRONT), 0.6, true)
-			-- (13, in marble: the owner's Meshy flowering vine up each outer corner, behind its column)
-			painted("Ivy_Corner", b.face(s * 9.3, 3.1, HZ, FRONT), 0.4, 0.14)
 			-- our windows (Window_Palace) on both faces: the wings' front and back, a big and two small in each side (the
 			-- big ones tall in their bays as drawn, about 2.8 by 3.75: at 1 they stood small in the middle of the bay)
 			oursBoth(s * 6.95, 3.0, HZ, FRONT, 1.15, 1.4)
@@ -1644,7 +1549,7 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 			dome(b.at(0, attic + 0.6, dz), 4.4)
 		end
 		-- (the shelves inside the hall's middle bay, clear of the wings' back windows and the back door)
-		interior(4.4, zb - T, FLOOR + 0.2, 6.2, 1.2)
+		interior(6.2)
 	end
 	shell(false)
 
@@ -1782,8 +1687,38 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 	end
 	-- 8 a basin at the tower's foot (its front wall at z `front`), filled from a spout; 12 the water pours from a
 	-- spout `spoutY` high down a stone chute into the basin, which then stands further out
+	-- (the owner, 2026-11-24: the parts-built spout and chute "trông quá là thô kệch": the era's Blender chute,
+	-- tools/blender/garden_interior.py WaterChute3-5, its foot at the wall's foot, real size after the house grows: a
+	-- spout 4.1 m up, a 1 m flume on a pier that stands on the basin's near wall, its water pouring 1.2 units out)
+	local CHUTE: { [number]: { { any } } } = {
+		[3] = { { "Stone", L.stone, M.Slate }, { "Iron", IRON, M.Metal } },
+		[4] = {
+			{ "Steel", C(132, 124, 118), M.Metal },
+			{ "Brass", L.gold, M.Metal },
+			{ "Iron", IRON, M.Metal },
+			{ "Copper", L.accent, M.Metal },
+		},
+		[5] = { { "Marble", C(255, 220, 200), M.Marble }, { "Gold", C(232, 168, 44), M.Metal } },
+	}
+	local function chuteMesh(front: number): boolean
+		local set = CHUTE[era]
+		if not set or not LibraryKit.find(`WaterChute{era}_Water`) then
+			return false
+		end
+		local k = Vector3.one / Architecture.houseScale("Garden", era)
+		local at = b.at(TX, FLOOR, front)
+		for _, s in set do
+			local src = LibraryKit.find(`WaterChute{era}_{s[1]}`)
+			if src then
+				b.mesh(src, at, k, s[2], s[3])
+			end
+		end
+		b.mesh(LibraryKit.find(`WaterChute{era}_Water`) :: any, at, k, WATER, M.Glass)
+		return true
+	end
 	local function basin(front: number, chute: boolean, spoutY: number)
-		local bz = front - (if chute then 3.7 else 1.35)
+		local meshed = chute and chuteMesh(front)
+		local bz = front - (if meshed then 2 elseif chute then 3.7 else 1.35)
 		local body = if era == 5 then L.wall else L.lower
 		local rim = if era == 5 then L.gold else if era == 4 then L.frame else L.stone
 		slab("Basin", TX - 1.9, TX + 1.9, FLOOR, FLOOR + 1.25, bz - 1.25, bz + 1.25, body)
@@ -1793,6 +1728,9 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 		end
 		b.trim("BasinWater", 3.3, 0.14, 1.9, b.at(TX, FLOOR + 1.3, bz), WATER, M.Glass)
 		local metal = if era >= 4 then L.accent else IRON
+		if meshed then
+			return
+		end
 		if not chute then
 			b.trim("Spout", 0.5, 0.4, 1, b.at(TX, FLOOR + 2.7, front - 0.45), metal)
 			b.trim("WaterFall", 0.36, 1.4, 0.14, b.at(TX, FLOOR + 1.95, front - 0.85), WATER, M.Glass)
@@ -2033,15 +1971,6 @@ local function raise(m: Instance, frame: CFrame, level: number, had: { Instance 
 				0.2,
 				hoop
 			)
-		end
-	end
-	if f >= 21 then
-		-- 21 cone topiaries in gold urns at the front corners and beside the house (the owner's Meshy topiary)
-		for _, p in { { -15.6, -9.6 }, { 15.6, -9.6 }, { -11.8, 16.4 }, { 10.6, 15.4 } } do
-			if not painted("ConePot_Topiary", b.at(p[1], FLOOR, p[2]), 1.25) then
-				b.cyl("TopiaryUrn", 0.9, 1.4, b.at(p[1], FLOOR + 0.7, p[2]), L.gold, M.Metal, false)
-				b.cone(b.at(p[1], FLOOR + 1.4, p[2]), 1.2, 4, 4, LEAF)
-			end
 		end
 	end
 	b.finish() -- (our windows opened through the walls behind them)

@@ -13182,5 +13182,4256 @@
    }
   },
   "triangles": 2220
+ },
+ "FruitTree1": {
+  "objects": {
+   "FruitTree1_Bark": {
+    "size_studs_xyz": [
+     4.486,
+     9.769,
+     4.495
+    ],
+    "centre_studs_xyz": [
+     0.141,
+     4.885,
+     0.002
+    ],
+    "triangles": 236,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.292
+   },
+   "FruitTree1_Leaf": {
+    "size_studs_xyz": [
+     9.479,
+     6.75,
+     9.753
+    ],
+    "centre_studs_xyz": [
+     0.142,
+     9.447,
+     0.072
+    ],
+    "triangles": 648,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 14.314
+   },
+   "FruitTree1_Leaf2": {
+    "size_studs_xyz": [
+     7.434,
+     5.811,
+     7.101
+    ],
+    "centre_studs_xyz": [
+     0.173,
+     9.301,
+     0.13
+    ],
+    "triangles": 264,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 80.374
+   },
+   "FruitTree1_Fruit": {
+    "size_studs_xyz": [
+     9.136,
+     10.529,
+     9.179
+    ],
+    "centre_studs_xyz": [
+     0.087,
+     5.581,
+     -0.042
+    ],
+    "triangles": 308,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.636
+   },
+   "FruitTree1_Wood": {
+    "size_studs_xyz": [
+     2.462,
+     8.322,
+     2.312
+    ],
+    "centre_studs_xyz": [
+     2.221,
+     4.146,
+     -1.148
+    ],
+    "triangles": 108,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.284
+   },
+   "FruitTree1_Straw": {
+    "size_studs_xyz": [
+     1.487,
+     1.301,
+     1.414
+    ],
+    "centre_studs_xyz": [
+     -1.716,
+     0.651,
+     -2.002
+    ],
+    "triangles": 152,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.342
+   }
+  },
+  "triangles": 1716
+ },
+ "FruitTree2": {
+  "objects": {
+   "FruitTree2_Bark": {
+    "size_studs_xyz": [
+     6.208,
+     10.042,
+     4.044
+    ],
+    "centre_studs_xyz": [
+     1.084,
+     5.021,
+     0.0
+    ],
+    "triangles": 252,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.238
+   },
+   "FruitTree2_Trim": {
+    "size_studs_xyz": [
+     5.393,
+     6.985,
+     1.91
+    ],
+    "centre_studs_xyz": [
+     2.044,
+     3.471,
+     -0.303
+    ],
+    "triangles": 136,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.252
+   },
+   "FruitTree2_Leaf": {
+    "size_studs_xyz": [
+     8.585,
+     6.649,
+     9.069
+    ],
+    "centre_studs_xyz": [
+     -0.034,
+     9.563,
+     -0.049
+    ],
+    "triangles": 648,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 10.724
+   },
+   "FruitTree2_Leaf2": {
+    "size_studs_xyz": [
+     6.866,
+     5.051,
+     7.295
+    ],
+    "centre_studs_xyz": [
+     0.022,
+     9.412,
+     0.319
+    ],
+    "triangles": 264,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 54.557
+   },
+   "FruitTree2_Fruit": {
+    "size_studs_xyz": [
+     8.19,
+     3.382,
+     8.033
+    ],
+    "centre_studs_xyz": [
+     0.018,
+     8.814,
+     -0.115
+    ],
+    "triangles": 336,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.238
+   }
+  },
+  "triangles": 1636
+ },
+ "FruitTree3": {
+  "objects": {
+   "FruitTree3_Stone": {
+    "size_studs_xyz": [
+     8.841,
+     0.801,
+     8.841
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.4,
+     0.0
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 14.62
+   },
+   "FruitTree3_Soil": {
+    "size_studs_xyz": [
+     6.292,
+     0.686,
+     6.292
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.343,
+     0.0
+    ],
+    "triangles": 36,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 18.116
+   },
+   "FruitTree3_Bark": {
+    "size_studs_xyz": [
+     4.563,
+     10.069,
+     4.48
+    ],
+    "centre_studs_xyz": [
+     -0.062,
+     5.664,
+     -0.163
+    ],
+    "triangles": 268,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.22
+   },
+   "FruitTree3_Iron": {
+    "size_studs_xyz": [
+     2.46,
+     3.432,
+     2.285
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.345,
+     0.0
+    ],
+    "triangles": 216,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.294
+   },
+   "FruitTree3_Leaf": {
+    "size_studs_xyz": [
+     10.017,
+     6.462,
+     10.274
+    ],
+    "centre_studs_xyz": [
+     0.015,
+     10.313,
+     -0.107
+    ],
+    "triangles": 600,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 12.368
+   },
+   "FruitTree3_Leaf2": {
+    "size_studs_xyz": [
+     8.038,
+     5.629,
+     7.3
+    ],
+    "centre_studs_xyz": [
+     -0.026,
+     10.067,
+     0.007
+    ],
+    "triangles": 248,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 90.228
+   },
+   "FruitTree3_Fruit": {
+    "size_studs_xyz": [
+     9.108,
+     3.953,
+     9.071
+    ],
+    "centre_studs_xyz": [
+     -0.02,
+     9.505,
+     -0.075
+    ],
+    "triangles": 252,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.174
+   }
+  },
+  "triangles": 1764
+ },
+ "FruitTree4": {
+  "objects": {
+   "FruitTree4_Iron": {
+    "size_studs_xyz": [
+     4.176,
+     4.29,
+     4.176
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.145,
+     0.0
+    ],
+    "triangles": 240,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 20.893
+   },
+   "FruitTree4_Glass": {
+    "size_studs_xyz": [
+     4.118,
+     3.375,
+     4.118
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.889,
+     0.0
+    ],
+    "triangles": 108,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.077
+   },
+   "FruitTree4_Soil": {
+    "size_studs_xyz": [
+     3.775,
+     0.257,
+     3.775
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.703,
+     0.0
+    ],
+    "triangles": 36,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 11.291
+   },
+   "FruitTree4_Trim": {
+    "size_studs_xyz": [
+     3.379,
+     1.041,
+     2.528
+    ],
+    "centre_studs_xyz": [
+     0.426,
+     2.511,
+     0.0
+    ],
+    "triangles": 160,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.071
+   },
+   "FruitTree4_Glow": {
+    "size_studs_xyz": [
+     0.155,
+     0.172,
+     0.163
+    ],
+    "centre_studs_xyz": [
+     1.438,
+     4.662,
+     -0.858
+    ],
+    "triangles": 10,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   },
+   "FruitTree4_Bark": {
+    "size_studs_xyz": [
+     3.807,
+     6.106,
+     3.825
+    ],
+    "centre_studs_xyz": [
+     0.002,
+     5.856,
+     0.001
+    ],
+    "triangles": 222,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.169
+   },
+   "FruitTree4_Leaf": {
+    "size_studs_xyz": [
+     8.347,
+     5.719,
+     8.802
+    ],
+    "centre_studs_xyz": [
+     0.111,
+     8.64,
+     0.026
+    ],
+    "triangles": 560,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 11.037
+   },
+   "FruitTree4_Leaf2": {
+    "size_studs_xyz": [
+     6.387,
+     4.772,
+     6.167
+    ],
+    "centre_studs_xyz": [
+     -0.085,
+     8.478,
+     0.008
+    ],
+    "triangles": 240,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 51.004
+   },
+   "FruitTree4_Fruit": {
+    "size_studs_xyz": [
+     7.923,
+     3.506,
+     7.901
+    ],
+    "centre_studs_xyz": [
+     -0.033,
+     8.027,
+     0.08
+    ],
+    "triangles": 196,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.493
+   }
+  },
+  "triangles": 1772
+ },
+ "FruitTree5": {
+  "objects": {
+   "FruitTree5_Stone": {
+    "size_studs_xyz": [
+     4.004,
+     2.059,
+     3.904
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.316,
+     0.0
+    ],
+    "triangles": 210,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": -4.743
+   },
+   "FruitTree5_Trim": {
+    "size_studs_xyz": [
+     4.118,
+     2.431,
+     4.015
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.215,
+     0.0
+    ],
+    "triangles": 432,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.487
+   },
+   "FruitTree5_Soil": {
+    "size_studs_xyz": [
+     3.318,
+     0.114,
+     3.234
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.288,
+     0.0
+    ],
+    "triangles": 42,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.748
+   },
+   "FruitTree5_Bark": {
+    "size_studs_xyz": [
+     0.297,
+     3.432,
+     0.343
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.004,
+     0.0
+    ],
+    "triangles": 20,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.221
+   },
+   "FruitTree5_Leaf": {
+    "size_studs_xyz": [
+     7.487,
+     7.036,
+     7.472
+    ],
+    "centre_studs_xyz": [
+     -0.061,
+     7.573,
+     -0.007
+    ],
+    "triangles": 720,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 11.803
+   },
+   "FruitTree5_Leaf2": {
+    "size_studs_xyz": [
+     6.277,
+     6.277,
+     6.277
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     7.293,
+     0.0
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 99.519
+   },
+   "FruitTree5_Fruit": {
+    "size_studs_xyz": [
+     6.453,
+     3.729,
+     6.305
+    ],
+    "centre_studs_xyz": [
+     0.009,
+     7.293,
+     0.109
+    ],
+    "triangles": 156,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.174
+   }
+  },
+  "triangles": 1628
+ },
+ "PotGroup1": {
+  "objects": {
+   "PotGroup1_Pot": {
+    "size_studs_xyz": [
+     3.982,
+     1.716,
+     2.596
+    ],
+    "centre_studs_xyz": [
+     -0.08,
+     0.858,
+     -0.314
+    ],
+    "triangles": 360,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.809
+   },
+   "PotGroup1_Soil": {
+    "size_studs_xyz": [
+     3.709,
+     0.762,
+     2.354
+    ],
+    "centre_studs_xyz": [
+     -0.061,
+     1.198,
+     -0.347
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.57
+   },
+   "PotGroup1_Leaf2": {
+    "size_studs_xyz": [
+     3.057,
+     0.983,
+     2.087
+    ],
+    "centre_studs_xyz": [
+     -0.108,
+     1.443,
+     -0.801
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.035
+   },
+   "PotGroup1_Leaf": {
+    "size_studs_xyz": [
+     2.976,
+     0.824,
+     2.044
+    ],
+    "centre_studs_xyz": [
+     -0.088,
+     1.599,
+     -0.533
+    ],
+    "triangles": 160,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.043
+   },
+   "PotGroup1_Bloom": {
+    "size_studs_xyz": [
+     0.674,
+     0.193,
+     0.874
+    ],
+    "centre_studs_xyz": [
+     -1.259,
+     2.118,
+     0.089
+    ],
+    "triangles": 120,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
+   },
+   "PotGroup1_Straw": {
+    "size_studs_xyz": [
+     0.316,
+     0.239,
+     0.542
+    ],
+    "centre_studs_xyz": [
+     -1.254,
+     2.136,
+     0.111
+    ],
+    "triangles": 30,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   }
+  },
+  "triangles": 918
+ },
+ "PotGroup2": {
+  "objects": {
+   "PotGroup2_Pot": {
+    "size_studs_xyz": [
+     3.755,
+     1.441,
+     2.394
+    ],
+    "centre_studs_xyz": [
+     -0.064,
+     0.721,
+     -0.342
+    ],
+    "triangles": 168,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.656
+   },
+   "PotGroup2_Trim": {
+    "size_studs_xyz": [
+     3.982,
+     1.716,
+     2.596
+    ],
+    "centre_studs_xyz": [
+     -0.08,
+     0.858,
+     -0.314
+    ],
+    "triangles": 384,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.324
+   },
+   "PotGroup2_Soil": {
+    "size_studs_xyz": [
+     3.709,
+     0.762,
+     2.354
+    ],
+    "centre_studs_xyz": [
+     -0.061,
+     1.198,
+     -0.347
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.57
+   },
+   "PotGroup2_Leaf2": {
+    "size_studs_xyz": [
+     3.009,
+     1.004,
+     1.691
+    ],
+    "centre_studs_xyz": [
+     -0.116,
+     1.456,
+     -0.53
+    ],
+    "triangles": 160,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.039
+   },
+   "PotGroup2_Leaf": {
+    "size_studs_xyz": [
+     3.031,
+     1.012,
+     1.857
+    ],
+    "centre_studs_xyz": [
+     -0.13,
+     1.47,
+     -0.311
+    ],
+    "triangles": 168,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.047
+   },
+   "PotGroup2_Bloom": {
+    "size_studs_xyz": [
+     0.674,
+     0.193,
+     0.874
+    ],
+    "centre_studs_xyz": [
+     -1.259,
+     2.118,
+     0.089
+    ],
+    "triangles": 120,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
+   },
+   "PotGroup2_Straw": {
+    "size_studs_xyz": [
+     0.316,
+     0.239,
+     0.542
+    ],
+    "centre_studs_xyz": [
+     -1.254,
+     2.136,
+     0.111
+    ],
+    "triangles": 30,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   }
+  },
+  "triangles": 1102
+ },
+ "PotGroup3": {
+  "objects": {
+   "PotGroup3_Stone": {
+    "size_studs_xyz": [
+     3.982,
+     1.716,
+     2.596
+    ],
+    "centre_studs_xyz": [
+     -0.08,
+     0.858,
+     -0.314
+    ],
+    "triangles": 552,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.006
+   },
+   "PotGroup3_Soil": {
+    "size_studs_xyz": [
+     3.709,
+     0.762,
+     2.354
+    ],
+    "centre_studs_xyz": [
+     -0.061,
+     1.198,
+     -0.347
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.57
+   },
+   "PotGroup3_Leaf2": {
+    "size_studs_xyz": [
+     3.013,
+     0.954,
+     2.035
+    ],
+    "centre_studs_xyz": [
+     -0.135,
+     1.429,
+     -0.828
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.035
+   },
+   "PotGroup3_Leaf": {
+    "size_studs_xyz": [
+     3.035,
+     0.807,
+     2.168
+    ],
+    "centre_studs_xyz": [
+     -0.1,
+     1.59,
+     -0.471
+    ],
+    "triangles": 160,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.043
+   },
+   "PotGroup3_Bloom": {
+    "size_studs_xyz": [
+     0.674,
+     0.193,
+     0.874
+    ],
+    "centre_studs_xyz": [
+     -1.259,
+     2.118,
+     0.089
+    ],
+    "triangles": 120,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
+   },
+   "PotGroup3_Straw": {
+    "size_studs_xyz": [
+     0.316,
+     0.239,
+     0.542
+    ],
+    "centre_studs_xyz": [
+     -1.254,
+     2.136,
+     0.111
+    ],
+    "triangles": 30,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   }
+  },
+  "triangles": 1110
+ },
+ "PotGroup4": {
+  "objects": {
+   "PotGroup4_Iron": {
+    "size_studs_xyz": [
+     3.755,
+     1.441,
+     2.394
+    ],
+    "centre_studs_xyz": [
+     -0.064,
+     0.721,
+     -0.342
+    ],
+    "triangles": 168,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.656
+   },
+   "PotGroup4_Glass": {
+    "size_studs_xyz": [
+     3.982,
+     1.327,
+     2.596
+    ],
+    "centre_studs_xyz": [
+     -0.08,
+     1.052,
+     -0.314
+    ],
+    "triangles": 384,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.298
+   },
+   "PotGroup4_Soil": {
+    "size_studs_xyz": [
+     3.709,
+     0.762,
+     2.354
+    ],
+    "centre_studs_xyz": [
+     -0.061,
+     1.198,
+     -0.347
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.57
+   },
+   "PotGroup4_Leaf2": {
+    "size_studs_xyz": [
+     3.043,
+     1.035,
+     1.679
+    ],
+    "centre_studs_xyz": [
+     -0.105,
+     1.472,
+     -0.536
+    ],
+    "triangles": 160,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.039
+   },
+   "PotGroup4_Leaf": {
+    "size_studs_xyz": [
+     3.178,
+     1.031,
+     1.765
+    ],
+    "centre_studs_xyz": [
+     -0.118,
+     1.479,
+     -0.357
+    ],
+    "triangles": 168,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.047
+   },
+   "PotGroup4_Bloom": {
+    "size_studs_xyz": [
+     0.674,
+     0.193,
+     0.874
+    ],
+    "centre_studs_xyz": [
+     -1.259,
+     2.118,
+     0.089
+    ],
+    "triangles": 120,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
+   },
+   "PotGroup4_Straw": {
+    "size_studs_xyz": [
+     0.316,
+     0.239,
+     0.542
+    ],
+    "centre_studs_xyz": [
+     -1.254,
+     2.136,
+     0.111
+    ],
+    "triangles": 30,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   }
+  },
+  "triangles": 1102
+ },
+ "PotGroup5": {
+  "objects": {
+   "PotGroup5_Stone": {
+    "size_studs_xyz": [
+     3.755,
+     1.441,
+     2.394
+    ],
+    "centre_studs_xyz": [
+     -0.064,
+     0.721,
+     -0.342
+    ],
+    "triangles": 168,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.656
+   },
+   "PotGroup5_Trim": {
+    "size_studs_xyz": [
+     3.982,
+     1.716,
+     2.596
+    ],
+    "centre_studs_xyz": [
+     -0.08,
+     0.858,
+     -0.314
+    ],
+    "triangles": 384,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.302
+   },
+   "PotGroup5_Soil": {
+    "size_studs_xyz": [
+     3.709,
+     0.762,
+     2.354
+    ],
+    "centre_studs_xyz": [
+     -0.061,
+     1.198,
+     -0.347
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.57
+   },
+   "PotGroup5_Leaf2": {
+    "size_studs_xyz": [
+     2.982,
+     0.908,
+     2.203
+    ],
+    "centre_studs_xyz": [
+     -0.139,
+     1.406,
+     -0.742
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.035
+   },
+   "PotGroup5_Leaf": {
+    "size_studs_xyz": [
+     2.987,
+     0.82,
+     2.149
+    ],
+    "centre_studs_xyz": [
+     -0.077,
+     1.597,
+     -0.479
+    ],
+    "triangles": 160,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.043
+   },
+   "PotGroup5_Bloom": {
+    "size_studs_xyz": [
+     0.674,
+     0.193,
+     0.874
+    ],
+    "centre_studs_xyz": [
+     -1.259,
+     2.118,
+     0.089
+    ],
+    "triangles": 120,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
+   },
+   "PotGroup5_Straw": {
+    "size_studs_xyz": [
+     0.316,
+     0.239,
+     0.542
+    ],
+    "centre_studs_xyz": [
+     -1.254,
+     2.136,
+     0.111
+    ],
+    "triangles": 30,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   }
+  },
+  "triangles": 1110
+ },
+ "BushPot1": {
+  "objects": {
+   "BushPot1_Pot": {
+    "size_studs_xyz": [
+     2.78,
+     2.002,
+     2.644
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.001,
+     0.0
+    ],
+    "triangles": 150,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.808
+   },
+   "BushPot1_Soil": {
+    "size_studs_xyz": [
+     2.317,
+     0.16,
+     2.203
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.762,
+     0.0
+    ],
+    "triangles": 30,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.687
+   },
+   "BushPot1_Leaf": {
+    "size_studs_xyz": [
+     3.159,
+     2.806,
+     3.075
+    ],
+    "centre_studs_xyz": [
+     -0.027,
+     3.319,
+     -0.009
+    ],
+    "triangles": 512,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.274
+   },
+   "BushPot1_Leaf2": {
+    "size_studs_xyz": [
+     2.315,
+     2.315,
+     2.315
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.146,
+     0.0
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.995
+   },
+   "BushPot1_Bark": {
+    "size_studs_xyz": [
+     0.163,
+     0.686,
+     0.155
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.088,
+     -0.008
+    ],
+    "triangles": 16,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.012
+   }
+  },
+  "triangles": 756
+ },
+ "BushPot2": {
+  "objects": {
+   "BushPot2_Pot": {
+    "size_studs_xyz": [
+     2.394,
+     1.682,
+     2.277
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.841,
+     0.0
+    ],
+    "triangles": 70,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.835
+   },
+   "BushPot2_Trim": {
+    "size_studs_xyz": [
+     2.78,
+     2.002,
+     2.644
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.001,
+     0.0
+    ],
+    "triangles": 160,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.266
+   },
+   "BushPot2_Soil": {
+    "size_studs_xyz": [
+     2.317,
+     0.16,
+     2.203
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.762,
+     0.0
+    ],
+    "triangles": 30,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.687
+   },
+   "BushPot2_Leaf": {
+    "size_studs_xyz": [
+     3.206,
+     2.731,
+     3.091
+    ],
+    "centre_studs_xyz": [
+     0.032,
+     3.377,
+     0.093
+    ],
+    "triangles": 512,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.292
+   },
+   "BushPot2_Leaf2": {
+    "size_studs_xyz": [
+     2.315,
+     2.315,
+     2.315
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.146,
+     0.0
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.995
+   },
+   "BushPot2_Bark": {
+    "size_studs_xyz": [
+     0.163,
+     0.686,
+     0.155
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.088,
+     -0.008
+    ],
+    "triangles": 16,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.012
+   }
+  },
+  "triangles": 836
+ },
+ "BushPot3": {
+  "objects": {
+   "BushPot3_Stone": {
+    "size_studs_xyz": [
+     2.78,
+     2.002,
+     2.644
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.001,
+     0.0
+    ],
+    "triangles": 230,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 5.145
+   },
+   "BushPot3_Soil": {
+    "size_studs_xyz": [
+     2.317,
+     0.16,
+     2.203
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.762,
+     0.0
+    ],
+    "triangles": 30,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.687
+   },
+   "BushPot3_Leaf": {
+    "size_studs_xyz": [
+     3.154,
+     2.655,
+     2.974
+    ],
+    "centre_studs_xyz": [
+     0.048,
+     3.366,
+     -0.012
+    ],
+    "triangles": 512,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.375
+   },
+   "BushPot3_Leaf2": {
+    "size_studs_xyz": [
+     2.315,
+     2.315,
+     2.315
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.146,
+     0.0
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.995
+   },
+   "BushPot3_Bark": {
+    "size_studs_xyz": [
+     0.163,
+     0.686,
+     0.155
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.088,
+     -0.008
+    ],
+    "triangles": 16,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.012
+   }
+  },
+  "triangles": 836
+ },
+ "BushPot4": {
+  "objects": {
+   "BushPot4_Iron": {
+    "size_studs_xyz": [
+     2.394,
+     1.682,
+     2.277
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.841,
+     0.0
+    ],
+    "triangles": 70,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.835
+   },
+   "BushPot4_Glass": {
+    "size_studs_xyz": [
+     2.78,
+     1.201,
+     2.644
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.401,
+     0.0
+    ],
+    "triangles": 160,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.221
+   },
+   "BushPot4_Soil": {
+    "size_studs_xyz": [
+     2.317,
+     0.16,
+     2.203
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.762,
+     0.0
+    ],
+    "triangles": 30,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.687
+   },
+   "BushPot4_Leaf": {
+    "size_studs_xyz": [
+     3.103,
+     2.711,
+     2.96
+    ],
+    "centre_studs_xyz": [
+     -0.08,
+     3.313,
+     -0.015
+    ],
+    "triangles": 512,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.296
+   },
+   "BushPot4_Leaf2": {
+    "size_studs_xyz": [
+     2.315,
+     2.315,
+     2.315
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.146,
+     0.0
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.995
+   },
+   "BushPot4_Bark": {
+    "size_studs_xyz": [
+     0.163,
+     0.686,
+     0.155
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.088,
+     -0.008
+    ],
+    "triangles": 16,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.012
+   }
+  },
+  "triangles": 836
+ },
+ "BushPot5": {
+  "objects": {
+   "BushPot5_Stone": {
+    "size_studs_xyz": [
+     2.394,
+     1.682,
+     2.277
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.841,
+     0.0
+    ],
+    "triangles": 70,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.835
+   },
+   "BushPot5_Trim": {
+    "size_studs_xyz": [
+     2.78,
+     2.002,
+     2.644
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.001,
+     0.0
+    ],
+    "triangles": 160,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.229
+   },
+   "BushPot5_Soil": {
+    "size_studs_xyz": [
+     2.317,
+     0.16,
+     2.203
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.762,
+     0.0
+    ],
+    "triangles": 30,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.687
+   },
+   "BushPot5_Leaf2": {
+    "size_studs_xyz": [
+     2.974,
+     2.402,
+     2.829
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.432,
+     0.0
+    ],
+    "triangles": 120,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 7.913
+   },
+   "BushPot5_Leaf": {
+    "size_studs_xyz": [
+     3.257,
+     2.435,
+     3.172
+    ],
+    "centre_studs_xyz": [
+     0.143,
+     3.421,
+     -0.083
+    ],
+    "triangles": 264,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.522
+   },
+   "BushPot5_Bark": {
+    "size_studs_xyz": [
+     0.163,
+     0.686,
+     0.155
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.088,
+     -0.008
+    ],
+    "triangles": 16,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.012
+   }
+  },
+  "triangles": 660
+ },
+ "VineTrellis1": {
+  "objects": {
+   "VineTrellis1_Wood": {
+    "size_studs_xyz": [
+     3.432,
+     7.436,
+     1.144
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.718,
+     0.0
+    ],
+    "triangles": 236,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.458
+   },
+   "VineTrellis1_Soil": {
+    "size_studs_xyz": [
+     3.203,
+     0.172,
+     0.915
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.944,
+     0.0
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.503
+   },
+   "VineTrellis1_Bark": {
+    "size_studs_xyz": [
+     3.037,
+     6.023,
+     0.088
+    ],
+    "centre_studs_xyz": [
+     0.083,
+     4.141,
+     -0.136
+    ],
+    "triangles": 184,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.027
+   },
+   "VineTrellis1_Leaf": {
+    "size_studs_xyz": [
+     3.302,
+     5.721,
+     0.068
+    ],
+    "centre_studs_xyz": [
+     0.063,
+     4.48,
+     -0.166
+    ],
+    "triangles": 288,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.054
+   },
+   "VineTrellis1_Leaf2": {
+    "size_studs_xyz": [
+     3.614,
+     5.183,
+     0.068
+    ],
+    "centre_studs_xyz": [
+     0.076,
+     4.668,
+     -0.166
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.027
+   },
+   "VineTrellis1_Bloom": {
+    "size_studs_xyz": [
+     2.661,
+     1.256,
+     0.174
+    ],
+    "centre_studs_xyz": [
+     0.055,
+     6.328,
+     -0.186
+    ],
+    "triangles": 350,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.021
+   }
+  },
+  "triangles": 1214
+ },
+ "VineTrellis2": {
+  "objects": {
+   "VineTrellis2_Wood": {
+    "size_studs_xyz": [
+     3.432,
+     7.436,
+     1.144
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.718,
+     0.0
+    ],
+    "triangles": 288,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.604
+   },
+   "VineTrellis2_Soil": {
+    "size_studs_xyz": [
+     3.203,
+     0.172,
+     0.915
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.944,
+     0.0
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.503
+   },
+   "VineTrellis2_Trim": {
+    "size_studs_xyz": [
+     3.489,
+     0.286,
+     0.034
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.858,
+     -0.586
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.034
+   },
+   "VineTrellis2_Bark": {
+    "size_studs_xyz": [
+     3.037,
+     5.889,
+     0.074
+    ],
+    "centre_studs_xyz": [
+     0.083,
+     4.074,
+     -0.129
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.027
+   },
+   "VineTrellis2_Leaf": {
+    "size_studs_xyz": [
+     3.304,
+     5.686,
+     0.068
+    ],
+    "centre_studs_xyz": [
+     0.127,
+     4.448,
+     -0.166
+    ],
+    "triangles": 288,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.054
+   },
+   "VineTrellis2_Leaf2": {
+    "size_studs_xyz": [
+     3.631,
+     5.13,
+     0.068
+    ],
+    "centre_studs_xyz": [
+     0.087,
+     4.702,
+     -0.166
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.027
+   },
+   "VineTrellis2_Bloom": {
+    "size_studs_xyz": [
+     2.459,
+     3.259,
+     0.139
+    ],
+    "centre_studs_xyz": [
+     0.287,
+     4.685,
+     -0.293
+    ],
+    "triangles": 200,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.002
+   },
+   "VineTrellis2_Straw": {
+    "size_studs_xyz": [
+     2.207,
+     3.004,
+     0.069
+    ],
+    "centre_studs_xyz": [
+     0.273,
+     4.685,
+     -0.32
+    ],
+    "triangles": 50,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.0
+   }
+  },
+  "triangles": 1138
+ },
+ "VineTrellis3": {
+  "objects": {
+   "VineTrellis3_Stone": {
+    "size_studs_xyz": [
+     3.432,
+     1.144,
+     1.144
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.572,
+     0.0
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.647
+   },
+   "VineTrellis3_Soil": {
+    "size_studs_xyz": [
+     3.203,
+     0.172,
+     0.915
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.944,
+     0.0
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.503
+   },
+   "VineTrellis3_Iron": {
+    "size_studs_xyz": [
+     2.946,
+     6.877,
+     0.644
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.439,
+     -0.281
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.024
+   },
+   "VineTrellis3_Wood": {
+    "size_studs_xyz": [
+     3.289,
+     6.349,
+     0.2
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.261,
+     0.0
+    ],
+    "triangles": 168,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.059
+   },
+   "VineTrellis3_Bark": {
+    "size_studs_xyz": [
+     3.037,
+     5.889,
+     0.074
+    ],
+    "centre_studs_xyz": [
+     0.083,
+     4.074,
+     -0.129
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.027
+   },
+   "VineTrellis3_Leaf": {
+    "size_studs_xyz": [
+     3.24,
+     5.662,
+     0.058
+    ],
+    "centre_studs_xyz": [
+     0.088,
+     4.463,
+     -0.165
+    ],
+    "triangles": 288,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.034
+   },
+   "VineTrellis3_Leaf2": {
+    "size_studs_xyz": [
+     3.557,
+     5.186,
+     0.093
+    ],
+    "centre_studs_xyz": [
+     0.093,
+     4.698,
+     -0.182
+    ],
+    "triangles": 216,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.026
+   },
+   "VineTrellis3_Bloom": {
+    "size_studs_xyz": [
+     2.904,
+     3.046,
+     0.109
+    ],
+    "centre_studs_xyz": [
+     0.291,
+     5.541,
+     -0.2
+    ],
+    "triangles": 50,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   }
+  },
+  "triangles": 1010
+ },
+ "VineTrellis4": {
+  "objects": {
+   "VineTrellis4_Iron": {
+    "size_studs_xyz": [
+     3.432,
+     7.436,
+     1.144
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.718,
+     0.0
+    ],
+    "triangles": 264,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.368
+   },
+   "VineTrellis4_Soil": {
+    "size_studs_xyz": [
+     3.203,
+     0.172,
+     0.915
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.944,
+     0.0
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.503
+   },
+   "VineTrellis4_Glass": {
+    "size_studs_xyz": [
+     3.461,
+     0.229,
+     0.034
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.572,
+     -0.586
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.027
+   },
+   "VineTrellis4_Bark": {
+    "size_studs_xyz": [
+     3.037,
+     5.889,
+     0.074
+    ],
+    "centre_studs_xyz": [
+     0.083,
+     4.074,
+     -0.129
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.027
+   },
+   "VineTrellis4_Leaf": {
+    "size_studs_xyz": [
+     3.222,
+     5.704,
+     0.068
+    ],
+    "centre_studs_xyz": [
+     0.066,
+     4.499,
+     -0.166
+    ],
+    "triangles": 288,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.054
+   },
+   "VineTrellis4_Leaf2": {
+    "size_studs_xyz": [
+     3.631,
+     5.251,
+     0.068
+    ],
+    "centre_studs_xyz": [
+     0.079,
+     4.714,
+     -0.166
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.027
+   },
+   "VineTrellis4_Bloom": {
+    "size_studs_xyz": [
+     2.279,
+     4.351,
+     0.17
+    ],
+    "centre_studs_xyz": [
+     0.435,
+     5.143,
+     -0.296
+    ],
+    "triangles": 160,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.004
+   },
+   "VineTrellis4_Glow": {
+    "size_studs_xyz": [
+     1.943,
+     4.005,
+     0.091
+    ],
+    "centre_studs_xyz": [
+     0.417,
+     5.142,
+     -0.32
+    ],
+    "triangles": 40,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   }
+  },
+  "triangles": 1064
+ },
+ "VineTrellis5": {
+  "objects": {
+   "VineTrellis5_Stone": {
+    "size_studs_xyz": [
+     3.432,
+     7.121,
+     1.144
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.561,
+     0.0
+    ],
+    "triangles": 96,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.254
+   },
+   "VineTrellis5_Soil": {
+    "size_studs_xyz": [
+     3.203,
+     0.172,
+     0.915
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.944,
+     0.0
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.503
+   },
+   "VineTrellis5_Trim": {
+    "size_studs_xyz": [
+     3.546,
+     7.322,
+     0.772
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.79,
+     -0.229
+    ],
+    "triangles": 228,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.397
+   },
+   "VineTrellis5_Bark": {
+    "size_studs_xyz": [
+     3.037,
+     5.889,
+     0.088
+    ],
+    "centre_studs_xyz": [
+     0.083,
+     4.074,
+     -0.136
+    ],
+    "triangles": 184,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.027
+   },
+   "VineTrellis5_Leaf": {
+    "size_studs_xyz": [
+     3.234,
+     5.718,
+     0.068
+    ],
+    "centre_studs_xyz": [
+     0.131,
+     4.491,
+     -0.166
+    ],
+    "triangles": 288,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.054
+   },
+   "VineTrellis5_Leaf2": {
+    "size_studs_xyz": [
+     3.67,
+     5.221,
+     0.068
+    ],
+    "centre_studs_xyz": [
+     0.099,
+     4.691,
+     -0.166
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.027
+   },
+   "VineTrellis5_Bloom": {
+    "size_studs_xyz": [
+     2.661,
+     1.256,
+     0.174
+    ],
+    "centre_studs_xyz": [
+     0.055,
+     6.013,
+     -0.186
+    ],
+    "triangles": 350,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.021
+   }
+  },
+  "triangles": 1302
+ },
+ "GrapeBunch": {
+  "objects": {
+   "GrapeBunch_Bark": {
+    "size_studs_xyz": [
+     0.188,
+     0.611,
+     0.063
+    ],
+    "centre_studs_xyz": [
+     -0.063,
+     0.105,
+     0.0
+    ],
+    "triangles": 84,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   },
+   "GrapeBunch_Fruit": {
+    "size_studs_xyz": [
+     0.518,
+     1.144,
+     0.525
+    ],
+    "centre_studs_xyz": [
+     0.007,
+     -0.744,
+     0.0
+    ],
+    "triangles": 700,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.053
+   },
+   "GrapeBunch_Leaf2": {
+    "size_studs_xyz": [
+     1.002,
+     0.398,
+     0.057
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.091,
+     0.0
+    ],
+    "triangles": 32,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.004
+   },
+   "GrapeBunch_Leaf": {
+    "size_studs_xyz": [
+     0.941,
+     0.262,
+     0.057
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.069,
+     0.0
+    ],
+    "triangles": 16,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.002
+   }
+  },
+  "triangles": 832
+ },
+ "PottingBench1": {
+  "objects": {
+   "PottingBench1_Wood": {
+    "size_studs_xyz": [
+     6.864,
+     5.434,
+     1.995
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.717,
+     0.011
+    ],
+    "triangles": 336,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.775
+   },
+   "PottingBench1_Pot": {
+    "size_studs_xyz": [
+     4.59,
+     1.316,
+     1.401
+    ],
+    "centre_studs_xyz": [
+     -0.422,
+     3.232,
+     0.1
+    ],
+    "triangles": 156,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": -0.133
+   },
+   "PottingBench1_Soil": {
+    "size_studs_xyz": [
+     4.776,
+     2.431,
+     1.301
+    ],
+    "centre_studs_xyz": [
+     -0.272,
+     2.703,
+     0.107
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.48
+   },
+   "PottingBench1_Leaf": {
+    "size_studs_xyz": [
+     2.59,
+     1.303,
+     0.901
+    ],
+    "centre_studs_xyz": [
+     -1.216,
+     3.456,
+     0.086
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.005
+   },
+   "PottingBench1_Iron": {
+    "size_studs_xyz": [
+     0.229,
+     0.054,
+     0.772
+    ],
+    "centre_studs_xyz": [
+     2.717,
+     2.656,
+     -0.443
+    ],
+    "triangles": 20,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   },
+   "PottingBench1_Sack": {
+    "size_studs_xyz": [
+     1.284,
+     2.667,
+     1.309
+    ],
+    "centre_studs_xyz": [
+     1.786,
+     1.333,
+     -0.082
+    ],
+    "triangles": 112,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.002
+   }
+  },
+  "triangles": 860
+ },
+ "PottingBench2": {
+  "objects": {
+   "PottingBench2_Wood": {
+    "size_studs_xyz": [
+     6.864,
+     5.434,
+     1.995
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.717,
+     0.011
+    ],
+    "triangles": 336,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.775
+   },
+   "PottingBench2_Trim": {
+    "size_studs_xyz": [
+     6.578,
+     1.373,
+     0.071
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.29,
+     0.143
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.215
+   },
+   "PottingBench2_Pot": {
+    "size_studs_xyz": [
+     4.59,
+     1.316,
+     1.401
+    ],
+    "centre_studs_xyz": [
+     -0.422,
+     3.232,
+     0.1
+    ],
+    "triangles": 156,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": -0.133
+   },
+   "PottingBench2_Soil": {
+    "size_studs_xyz": [
+     4.776,
+     2.431,
+     1.301
+    ],
+    "centre_studs_xyz": [
+     -0.272,
+     2.703,
+     0.107
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.48
+   },
+   "PottingBench2_Leaf": {
+    "size_studs_xyz": [
+     2.59,
+     1.303,
+     0.901
+    ],
+    "centre_studs_xyz": [
+     -1.216,
+     3.456,
+     0.086
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.005
+   },
+   "PottingBench2_Iron": {
+    "size_studs_xyz": [
+     0.229,
+     0.054,
+     0.772
+    ],
+    "centre_studs_xyz": [
+     2.717,
+     2.656,
+     -0.443
+    ],
+    "triangles": 20,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   },
+   "PottingBench2_Sack": {
+    "size_studs_xyz": [
+     1.284,
+     2.667,
+     1.309
+    ],
+    "centre_studs_xyz": [
+     1.786,
+     1.333,
+     -0.082
+    ],
+    "triangles": 112,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.002
+   }
+  },
+  "triangles": 884
+ },
+ "PottingBench3": {
+  "objects": {
+   "PottingBench3_Wood": {
+    "size_studs_xyz": [
+     6.864,
+     5.434,
+     1.995
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.717,
+     0.011
+    ],
+    "triangles": 336,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.775
+   },
+   "PottingBench3_Iron": {
+    "size_studs_xyz": [
+     5.448,
+     2.47,
+     1.687
+    ],
+    "centre_studs_xyz": [
+     0.107,
+     3.566,
+     0.014
+    ],
+    "triangles": 92,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.035
+   },
+   "PottingBench3_Pot": {
+    "size_studs_xyz": [
+     4.59,
+     1.316,
+     1.401
+    ],
+    "centre_studs_xyz": [
+     -0.422,
+     3.232,
+     0.1
+    ],
+    "triangles": 156,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": -0.133
+   },
+   "PottingBench3_Soil": {
+    "size_studs_xyz": [
+     4.776,
+     2.431,
+     1.301
+    ],
+    "centre_studs_xyz": [
+     -0.272,
+     2.703,
+     0.107
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.48
+   },
+   "PottingBench3_Leaf": {
+    "size_studs_xyz": [
+     2.59,
+     1.303,
+     0.901
+    ],
+    "centre_studs_xyz": [
+     -1.216,
+     3.456,
+     0.086
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.005
+   },
+   "PottingBench3_Sack": {
+    "size_studs_xyz": [
+     1.284,
+     2.667,
+     1.309
+    ],
+    "centre_studs_xyz": [
+     1.786,
+     1.333,
+     -0.082
+    ],
+    "triangles": 112,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.002
+   }
+  },
+  "triangles": 932
+ },
+ "PottingBench4": {
+  "objects": {
+   "PottingBench4_Iron": {
+    "size_studs_xyz": [
+     6.864,
+     5.434,
+     2.016
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.717,
+     0.007
+    ],
+    "triangles": 256,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 7.215
+   },
+   "PottingBench4_Glow": {
+    "size_studs_xyz": [
+     6.006,
+     0.057,
+     0.114
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.748,
+     0.458
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.039
+   },
+   "PottingBench4_Pot": {
+    "size_studs_xyz": [
+     4.59,
+     1.316,
+     1.401
+    ],
+    "centre_studs_xyz": [
+     -0.422,
+     3.232,
+     0.1
+    ],
+    "triangles": 156,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": -0.133
+   },
+   "PottingBench4_Soil": {
+    "size_studs_xyz": [
+     4.776,
+     2.431,
+     1.301
+    ],
+    "centre_studs_xyz": [
+     -0.272,
+     2.703,
+     0.107
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.48
+   },
+   "PottingBench4_Leaf": {
+    "size_studs_xyz": [
+     2.59,
+     1.303,
+     0.901
+    ],
+    "centre_studs_xyz": [
+     -1.216,
+     3.456,
+     0.086
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.005
+   },
+   "PottingBench4_Wood": {
+    "size_studs_xyz": [
+     0.086,
+     0.086,
+     0.4
+    ],
+    "centre_studs_xyz": [
+     2.717,
+     2.66,
+     0.143
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
+   },
+   "PottingBench4_Sack": {
+    "size_studs_xyz": [
+     1.284,
+     2.667,
+     1.309
+    ],
+    "centre_studs_xyz": [
+     1.786,
+     1.333,
+     -0.082
+    ],
+    "triangles": 112,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.002
+   }
+  },
+  "triangles": 784
+ },
+ "PottingBench5": {
+  "objects": {
+   "PottingBench5_Trim": {
+    "size_studs_xyz": [
+     6.635,
+     5.434,
+     1.897
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.717,
+     0.024
+    ],
+    "triangles": 264,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.811
+   },
+   "PottingBench5_Stone": {
+    "size_studs_xyz": [
+     6.864,
+     4.633,
+     2.016
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.117,
+     0.007
+    ],
+    "triangles": 92,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 5.153
+   },
+   "PottingBench5_Pot": {
+    "size_studs_xyz": [
+     4.59,
+     1.316,
+     1.401
+    ],
+    "centre_studs_xyz": [
+     -0.422,
+     3.232,
+     0.1
+    ],
+    "triangles": 156,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": -0.133
+   },
+   "PottingBench5_Soil": {
+    "size_studs_xyz": [
+     4.776,
+     2.431,
+     1.301
+    ],
+    "centre_studs_xyz": [
+     -0.272,
+     2.703,
+     0.107
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.48
+   },
+   "PottingBench5_Leaf": {
+    "size_studs_xyz": [
+     2.59,
+     1.303,
+     0.901
+    ],
+    "centre_studs_xyz": [
+     -1.216,
+     3.456,
+     0.086
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.005
+   },
+   "PottingBench5_Wood": {
+    "size_studs_xyz": [
+     0.086,
+     0.086,
+     0.4
+    ],
+    "centre_studs_xyz": [
+     2.717,
+     2.66,
+     0.143
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
+   },
+   "PottingBench5_Iron": {
+    "size_studs_xyz": [
+     0.229,
+     0.054,
+     0.772
+    ],
+    "centre_studs_xyz": [
+     2.717,
+     2.656,
+     -0.443
+    ],
+    "triangles": 20,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   },
+   "PottingBench5_Sack": {
+    "size_studs_xyz": [
+     1.284,
+     2.667,
+     1.309
+    ],
+    "centre_studs_xyz": [
+     1.786,
+     1.333,
+     -0.082
+    ],
+    "triangles": 112,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.002
+   }
+  },
+  "triangles": 892
+ },
+ "GardenTools1": {
+  "objects": {
+   "GardenTools1_Wood": {
+    "size_studs_xyz": [
+     4.29,
+     5.608,
+     1.661
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.788,
+     -0.012
+    ],
+    "triangles": 164,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.119
+   },
+   "GardenTools1_Iron": {
+    "size_studs_xyz": [
+     3.462,
+     2.073,
+     0.762
+    ],
+    "centre_studs_xyz": [
+     -0.015,
+     1.037,
+     -0.286
+    ],
+    "triangles": 316,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.403
+   },
+   "GardenTools1_Straw": {
+    "size_studs_xyz": [
+     1.258,
+     1.158,
+     1.197
+    ],
+    "centre_studs_xyz": [
+     1.144,
+     0.579,
+     -0.286
+    ],
+    "triangles": 152,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.242
+   },
+   "GardenTools1_Fruit": {
+    "size_studs_xyz": [
+     0.573,
+     0.315,
+     0.583
+    ],
+    "centre_studs_xyz": [
+     1.194,
+     0.429,
+     -0.286
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.03
+   }
+  },
+  "triangles": 704
+ },
+ "GardenTools2": {
+  "objects": {
+   "GardenTools2_Wood": {
+    "size_studs_xyz": [
+     4.233,
+     5.72,
+     1.602
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.86,
+     0.0
+    ],
+    "triangles": 136,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.922
+   },
+   "GardenTools2_Trim": {
+    "size_studs_xyz": [
+     4.29,
+     0.586,
+     0.243
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.341,
+     -0.021
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.228
+   },
+   "GardenTools2_Iron": {
+    "size_studs_xyz": [
+     3.462,
+     2.073,
+     0.762
+    ],
+    "centre_studs_xyz": [
+     -0.015,
+     1.037,
+     -0.286
+    ],
+    "triangles": 316,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.403
+   },
+   "GardenTools2_Straw": {
+    "size_studs_xyz": [
+     1.258,
+     1.158,
+     1.197
+    ],
+    "centre_studs_xyz": [
+     1.144,
+     0.579,
+     -0.286
+    ],
+    "triangles": 152,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.242
+   },
+   "GardenTools2_Fruit": {
+    "size_studs_xyz": [
+     0.573,
+     0.315,
+     0.583
+    ],
+    "centre_studs_xyz": [
+     1.194,
+     0.429,
+     -0.286
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.03
+   }
+  },
+  "triangles": 700
+ },
+ "GardenTools3": {
+  "objects": {
+   "GardenTools3_Wood": {
+    "size_studs_xyz": [
+     4.29,
+     5.72,
+     1.602
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.86,
+     0.0
+    ],
+    "triangles": 148,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.094
+   },
+   "GardenTools3_Iron": {
+    "size_studs_xyz": [
+     3.462,
+     5.234,
+     0.762
+    ],
+    "centre_studs_xyz": [
+     -0.015,
+     2.617,
+     -0.286
+    ],
+    "triangles": 364,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.407
+   },
+   "GardenTools3_Straw": {
+    "size_studs_xyz": [
+     1.258,
+     1.158,
+     1.197
+    ],
+    "centre_studs_xyz": [
+     1.144,
+     0.579,
+     -0.286
+    ],
+    "triangles": 152,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.242
+   },
+   "GardenTools3_Fruit": {
+    "size_studs_xyz": [
+     0.573,
+     0.315,
+     0.583
+    ],
+    "centre_studs_xyz": [
+     1.194,
+     0.429,
+     -0.286
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.03
+   }
+  },
+  "triangles": 736
+ },
+ "GardenTools4": {
+  "objects": {
+   "GardenTools4_Iron": {
+    "size_studs_xyz": [
+     4.29,
+     5.72,
+     1.602
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.86,
+     0.0
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.02
+   },
+   "GardenTools4_Trim": {
+    "size_studs_xyz": [
+     3.462,
+     5.505,
+     0.762
+    ],
+    "centre_studs_xyz": [
+     -0.015,
+     2.753,
+     -0.286
+    ],
+    "triangles": 392,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.477
+   },
+   "GardenTools4_Straw": {
+    "size_studs_xyz": [
+     1.258,
+     1.158,
+     1.197
+    ],
+    "centre_studs_xyz": [
+     1.144,
+     0.579,
+     -0.286
+    ],
+    "triangles": 152,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.242
+   },
+   "GardenTools4_Fruit": {
+    "size_studs_xyz": [
+     0.573,
+     0.315,
+     0.583
+    ],
+    "centre_studs_xyz": [
+     1.194,
+     0.429,
+     -0.286
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.03
+   }
+  },
+  "triangles": 688
+ },
+ "GardenTools5": {
+  "objects": {
+   "GardenTools5_Stone": {
+    "size_studs_xyz": [
+     4.633,
+     5.434,
+     0.629
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.717,
+     0.0
+    ],
+    "triangles": 172,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.345
+   },
+   "GardenTools5_Trim": {
+    "size_studs_xyz": [
+     4.301,
+     5.834,
+     0.796
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.917,
+     -0.269
+    ],
+    "triangles": 500,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.679
+   },
+   "GardenTools5_Straw": {
+    "size_studs_xyz": [
+     1.258,
+     1.158,
+     1.197
+    ],
+    "centre_studs_xyz": [
+     1.144,
+     0.579,
+     -0.286
+    ],
+    "triangles": 152,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.242
+   },
+   "GardenTools5_Fruit": {
+    "size_studs_xyz": [
+     0.573,
+     0.315,
+     0.583
+    ],
+    "centre_studs_xyz": [
+     1.194,
+     0.429,
+     -0.286
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.03
+   }
+  },
+  "triangles": 896
+ },
+ "GardenShed1": {
+  "objects": {
+   "GardenShed1_Stone": {
+    "size_studs_xyz": [
+     12.115,
+     0.4,
+     10.399
+    ],
+    "centre_studs_xyz": [
+     -0.0,
+     0.2,
+     -0.0
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.979
+   },
+   "GardenShed1_Wood": {
+    "size_studs_xyz": [
+     11.435,
+     11.368,
+     12.204
+    ],
+    "centre_studs_xyz": [
+     -0.169,
+     5.756,
+     -1.526
+    ],
+    "triangles": 616,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 40.716
+   },
+   "GardenShed1_Bark": {
+    "size_studs_xyz": [
+     10.622,
+     6.035,
+     8.151
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.632,
+     -0.071
+    ],
+    "triangles": 312,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.789
+   },
+   "GardenShed1_Iron": {
+    "size_studs_xyz": [
+     3.351,
+     4.991,
+     0.865
+    ],
+    "centre_studs_xyz": [
+     3.043,
+     2.438,
+     -4.998
+    ],
+    "triangles": 112,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.065
+   },
+   "GardenShed1_Straw": {
+    "size_studs_xyz": [
+     12.82,
+     5.903,
+     10.296
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.903,
+     0.0
+    ],
+    "triangles": 100,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 275.655
+   }
+  },
+  "triangles": 1212
+ },
+ "VineCanopy": {
+  "objects": {
+   "VineCanopy_Wood": {
+    "size_studs_xyz": [
+     5.213,
+     0.354,
+     6.883
+    ],
+    "centre_studs_xyz": [
+     0.023,
+     0.292,
+     0.001
+    ],
+    "triangles": 320,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.061
+   },
+   "VineCanopy_Leaf2": {
+    "size_studs_xyz": [
+     5.723,
+     0.773,
+     6.464
+    ],
+    "centre_studs_xyz": [
+     0.005,
+     0.694,
+     0.006
+    ],
+    "triangles": 384,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.246
+   },
+   "VineCanopy_Leaf": {
+    "size_studs_xyz": [
+     6.053,
+     0.725,
+     7.361
+    ],
+    "centre_studs_xyz": [
+     0.056,
+     0.693,
+     -0.066
+    ],
+    "triangles": 768,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.499
+   }
+  },
+  "triangles": 1472
+ },
+ "HerbRack": {
+  "objects": {
+   "HerbRack_Wood": {
+    "size_studs_xyz": [
+     3.638,
+     0.172,
+     0.129
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "triangles": 68,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.032
+   },
+   "HerbRack_Leaf": {
+    "size_studs_xyz": [
+     2.98,
+     0.936,
+     0.311
+    ],
+    "centre_studs_xyz": [
+     -0.035,
+     -0.55,
+     -0.0
+    ],
+    "triangles": 256,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.047
+   },
+   "HerbRack_Straw": {
+    "size_studs_xyz": [
+     3.043,
+     1.011,
+     0.299
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     -0.506,
+     0.01
+    ],
+    "triangles": 364,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.028
+   },
+   "HerbRack_Bloom": {
+    "size_studs_xyz": [
+     2.356,
+     0.936,
+     0.304
+    ],
+    "centre_studs_xyz": [
+     0.346,
+     -0.55,
+     -0.001
+    ],
+    "triangles": 128,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.011
+   }
+  },
+  "triangles": 816
+ },
+ "WaterChute3": {
+  "objects": {
+   "WaterChute3_Water": {
+    "size_studs_xyz": [
+     2.288,
+     9.364,
+     7.403
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     7.227,
+     -5.328
+    ],
+    "triangles": 132,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.586
+   },
+   "WaterChute3_Stone": {
+    "size_studs_xyz": [
+     3.718,
+     9.152,
+     7.646
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.591,
+     -3.823
+    ],
+    "triangles": 268,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 34.617
+   },
+   "WaterChute3_Iron": {
+    "size_studs_xyz": [
+     3.861,
+     8.219,
+     7.532
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.303,
+     -3.766
+    ],
+    "triangles": 300,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.458
+   }
+  },
+  "triangles": 700
+ },
+ "WaterChute4": {
+  "objects": {
+   "WaterChute4_Water": {
+    "size_studs_xyz": [
+     2.288,
+     9.364,
+     7.403
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     7.227,
+     -5.328
+    ],
+    "triangles": 132,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.586
+   },
+   "WaterChute4_Steel": {
+    "size_studs_xyz": [
+     3.718,
+     5.215,
+     6.376
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     6.626,
+     -4.52
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 7.022
+   },
+   "WaterChute4_Brass": {
+    "size_studs_xyz": [
+     3.947,
+     7.532,
+     7.639
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.995,
+     -4.02
+    ],
+    "triangles": 488,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.247
+   },
+   "WaterChute4_Iron": {
+    "size_studs_xyz": [
+     3.947,
+     8.457,
+     6.807
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.204,
+     -3.36
+    ],
+    "triangles": 312,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.567
+   },
+   "WaterChute4_Copper": {
+    "size_studs_xyz": [
+     1.716,
+     1.716,
+     1.83
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     11.697,
+     -0.915
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.925
+   }
+  },
+  "triangles": 1124
+ },
+ "WaterChute5": {
+  "objects": {
+   "WaterChute5_Water": {
+    "size_studs_xyz": [
+     2.288,
+     9.364,
+     7.403
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     7.227,
+     -5.328
+    ],
+    "triangles": 132,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.586
+   },
+   "WaterChute5_Marble": {
+    "size_studs_xyz": [
+     3.718,
+     13.413,
+     7.642
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     6.707,
+     -3.821
+    ],
+    "triangles": 272,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 26.928
+   },
+   "WaterChute5_Gold": {
+    "size_studs_xyz": [
+     3.947,
+     10.127,
+     7.757
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.495,
+     -3.878
+    ],
+    "triangles": 704,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.687
+   }
+  },
+  "triangles": 1108
  }
 }

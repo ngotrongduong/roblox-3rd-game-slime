@@ -14,6 +14,34 @@ local ServerStorage = game:GetService("ServerStorage")
 local METRE = 5 / 1.75
 -- name pattern (Lua, matched against the model's name) -> real height in metres { lowest, highest }; first match wins
 local SIZES: { { any } } = {
+	-- (the garden's, 2026-11-24: before the general names they contain)
+	{ "VegBin", 0.5, 1.2 }, -- (a harvest crate on legs)
+	{ "CompostBin", 0.8, 1.5 },
+	{ "FruitTree", 3.5, 6 },
+	{ "PottedTree", 1.8, 3.2 }, -- (a young fruit tree in a tub, indoors)
+	{ "BushPot", 1, 2.2 },
+	{ "PotGroup", 0.4, 1.3 },
+	{ "PottingBench", 1.5, 2.3 },
+	{ "GardenTools", 1.6, 2.4 },
+	{ "VineTrellis", 1.6, 3 },
+	{ "VineCanopy", 0.1, 0.6 },
+	{ "GrapeBunch", 0.25, 0.7 }, -- (with its leaves)
+	{ "HerbRack", 0.3, 0.8 },
+	{ "Scarecrow", 1.5, 2.3 },
+	{ "Tumbler", 0.8, 1.6 },
+	{ "Composter", 1.2, 2.2 },
+	{ "Pump", 1, 1.8 },
+	{ "Sprinkler", 0.5, 2.5 },
+	{ "Tiller", 0.8, 1.4 },
+	{ "Spreader", 0.7, 1.4 },
+	{ "Drone", 0.2, 0.8 },
+	{ "GardenBot", 0.8, 1.6 },
+	{ "WateringCan", 0.3, 0.6 },
+	{ "Repeller", 1.5, 3 },
+	{ "Pinwheel", 1.5, 3 },
+	{ "Fern", 0.3, 1.2 },
+	{ "Wildflower", 0.2, 0.8 },
+	{ "Rotor", 4, 15 }, -- (a windmill's sails or wheel)
 	{ "Shelter", 2.8, 5.5 },
 	{ "Shed", 2.8, 5.5 },
 	{ "Hut", 2.8, 5.5 },

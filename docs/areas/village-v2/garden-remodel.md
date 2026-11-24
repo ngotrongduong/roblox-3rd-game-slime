@@ -270,3 +270,38 @@ Config rows: `GardenBody5_Stone`, `_Wall`, `_Beam`, `_Gold`, `_Shutters` (`mesh 
 
 Still differs: the sheet's windows are taller (ours are the standard frame), the wreath smaller, the plan 10 deep not 14,
 the domes are the kit's dome, not the sheet's riveted glass. Not seen: Studio, Play or a phone.
+
+## Plants, the inside and the yard, every era (2026-11-24)
+
+The owner: "thiết kế lại nội thất và ngoại thất của khu nhà vườn ... cây ăn quả, chậu hoa, chậu trồng cây ... dụng cụ
+làm vườn ... phù hợp với từng giai đoạn", then "một số cây và chậu trang trí, dây leo được thiết kế rất sơ sài ... sửa lại
+chúng toàn bộ". Every code-drawn ball plant in `Garden.luau` is gone (pergola ivy, leaf balls and grapes, bush pots,
+lean-to and cold-frame pots, corner ivies, topiaries); the house keeps only its light.
+
+New Blender pieces (`tools/blender/garden_interior.py` / `.ps1`, uploaded, rows in `Config.LibraryKit`;
+`GARDEN_ONLY=Name,Name` rebuilds only the named ones):
+
+| Piece | Where | Real size |
+|---|---|---|
+| FruitTree1-5 (apple, pear, plum, orange, lemon; straw ring to marble tub) | orchard by the seat-side fence; from era 3 two young ones in tubs in the hall (`PottedTree`) | 4.5 / 4.5 / 5.5 / 4.6 / 5.8 m; tubs 2.8 m |
+| PotGroup1-5 (clay, glazed, stone, iron and glass, marble) | by the house front, the lean-to, the cold frame, the hall | 0.8 m |
+| BushPot1-5 | flanking the path at the door (9), cones by the gate (21) | 1.6 m, 2.1 m from era 3 |
+| VineTrellis1-5, VineCanopy, GrapeBunch | the pergola (11), the house's front corners (13) | 1.8-2.6 m; bunch 0.6 m |
+| PottingBench1-5 | the hall, one by the back wall, a second facing it from era 3 | 1.9 m, 2.3 m from era 3 |
+| GardenTools1-5 | before the work yard's shed | 2.0 m, 2.3 m from era 3 |
+| HerbRack, GardenShed1 | era 1's lean-to; the hamlet's own shed | 0.5 m; 4.1 m |
+
+The owner's placement notes (2026-11-24): the side works (shed, bench, lamp, flower beds) stand against the side fence
+and the middle stays open (`WINGS`); "nobody sets pots in the middle of the way in", so the bush pots flank the path
+(`BUSH_X`). Resized to real as well: tool rack, shrubs, storage shed, benches, robot scarecrow (1.7 m), tool store.
+
+Proof: `prop_overlaps` OVERLAPS 0 and `prop_scale` all ok at levels 1 5 10 11 15 20 21 25 30 31 35 40 41 45 50 (only
+the era-5 pediment's slime relief, not a yard statue). `scale-checker` rounds: 1 grew the later eras' trees, bush pots,
+bench and tools; 2 asked for a filled hall (second bench, potted trees, pots: more real-size things, not bigger ones).
+The glasshouse trees stay 4.6 m: wider crowns meet at the orchard's 12-stud spacing.
+
+The water tower's spout and chute (the owner: "trông quá là thô kệch"): Blender `WaterChute3-5` (stone and iron;
+riveted steel, brass and a copper spout with its valve wheel; marble and a gold scallop spout), worn by `basin()` in
+`Garden.luau` at the wall's foot at `1 / houseScale`, so they are real after the house grows: spout 4.1 m up, a 1 m
+flume on a pier standing on the basin's near wall (the basin moved in to 2 units out to catch the pour). The old parts
+remain only if the meshes are missing. Round 3 of `scale-checker`: `SCALE OK`.

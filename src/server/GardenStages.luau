@@ -18,9 +18,11 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Garden = require(script.Parent.Garden)
+local LibraryKit = require(script.Parent.LibraryKit)
 local PantryStages = require(script.Parent.PantryStages)
 local PondStages = require(script.Parent.PondStages)
 local WorkProps = require(script.Parent.WorkProps)
+local YardKit = require(script.Parent.YardKit)
 
 local GardenStages = {}
 
@@ -75,13 +77,14 @@ local SPOT = {
 		{ 0, 4, 0, 1.4, 2.4, 6.6 }, -- watering drone over the work path, well above a player's head
 	},
 	{
-		{ 10.36, 4, -90, 4.6, 3.6 }, -- 1.6 m tool rack beside the left bed, facing it (clear of the next bed out)
+		{ 10.36, 4, -90, 6, 4.6 }, -- 2.1 m tool rack beside the left bed, facing it (clear of the next bed out)
 		-- (the machines' bay: before the tool shed of the work yard (WINGS), beside its door, handles toward
-		-- the beds, clear to pull them out)
-		{ 23.6, -2.9, -120, 2.6, 2.6 }, -- 0.9 m soil cart
-		{ 23.6, -2.9, -120, 3, 3.6 }, -- 1 m seed spreader
-		{ 23.6, -2.9, -120, 3.2, 4.4 }, -- 1.1 m tiller
-		{ 23.6, -2.9, -120, 3.6, 3.4 }, -- 1.25 m garden robot, on its charging pad
+		-- the beds, clear to pull them out; the shed grew to its real size, 2026-11-24, so the bay moved in)
+		-- (the shed went out to the fence, 2026-11-24: the bay with it)
+		{ 27, -2.9, -120, 2.6, 2.6 }, -- 0.9 m soil cart
+		{ 27, -2.9, -120, 3, 3.6 }, -- 1 m seed spreader
+		{ 27, -2.9, -120, 3.2, 4.4 }, -- 1.1 m tiller
+		{ 27, -2.9, -120, 3.6, 3.4 }, -- 1.25 m garden robot, on its charging pad
 	},
 	{
 		-- (the left strip behind the beds: the tower's basin and chute took the back-left corner)
@@ -98,7 +101,7 @@ local SPOT = {
 		{ -11, 3.8, -90, 5.7, 3.6 },
 		{ -11, 3.8, 0, 5.4, 2.8 }, -- pinwheel post
 		{ -11, 3.8, 0, 5.7, 3.2 }, -- bird repeller
-		{ -11, 3.8, -90, 5.6, 3.6 }, -- robot scarecrow
+		{ -11, 3.8, -90, 5.6, 5 }, -- 1.7 m robot scarecrow (as wide as tall: 3.6 held it to 1.3 m)
 	},
 }
 -- Farm life round the garden that grows with the eras and is never taken away (kit model, x, z,
@@ -108,22 +111,23 @@ local SPOT = {
 -- (2026-11-17: the grown house stands where the shrubs behind the old fence were; they line the wide front instead)
 local SURROUND: { { any } } = {
 	-- (2026-11-23: the planters along the front fence take |x| 6..16 from era 2; the flowers stand beyond them)
+	-- (real sizes, 2026-11-24: a flowering shrub 1.1 m, a berry bush 1.2 m, a fern 0.9 m, a planter 0.8 m)
 	{ "WildflowersGrass", 17.5, -11.5, 1.6, 4, 0, 1 },
-	{ "FlowerShrub", -14.5, -11, 2.4, 3, 0, 1 },
-	{ "FlowerShrub", 14.5, -10.5, 2.2, 3, 0, 1 },
-	{ "PineBerryBush", 30.7, -11.1, 2.4, 3, 0, 1 },
-	{ "FernCluster", -30.7, -11.1, 2.2, 3, 0, 1 },
+	{ "FlowerShrub", -14.5, -11, 3.2, 4, 0, 1 },
+	{ "FlowerShrub", 14.5, -10.5, 3.2, 4, 0, 1 },
+	{ "PineBerryBush", 30.7, -11.1, 3.4, 4, 0, 1 },
+	{ "FernCluster", -30.7, -11.1, 2.6, 3.4, 0, 1 },
 	{ "CrateStack_Wood", -6.8, -5.7, 2, 2.2, 20, 2 }, -- harvest waiting inside the gate, low, off the path
 	-- (inside the gate beside the vegetable bin: the owner, 2026-11-23, the yard takes in the whole build; it stood
 	-- before the gate)
 	{ "Wheelbarrow", 8.2, -3.5, 2.2, 3, -30, 2 }, -- (clear of the era 5 topiary at the front corner)
-	{ "FlowerShrub", 21.4, -11.1, 2.2, 3, 0, 2 },
+	{ "FlowerShrub", 21.4, -11.1, 3.2, 4, 0, 2 },
 	{ "WildflowersGrass", -21.4, -11.1, 1.4, 3.5, 0, 2 },
 	-- straw for mulch beside the compost, out of the tower's basin and the later houses
 	{ "HayBales_Stack", 13.9, 6.8, 2.6, 2.9, 90, 3 },
-	{ "Planter", -17.5, -11.5, 1.6, 3, 0, 4 },
-	{ "FlowerShrub", 26.1, -11.1, 2.4, 3, 0, 5 },
-	{ "FlowerShrub", -26.1, -11.1, 2.4, 3, 0, 5 },
+	{ "Planter", -17.5, -11.5, 2.4, 3, 0, 4 },
+	{ "FlowerShrub", 26.1, -11.1, 3.2, 4, 0, 5 },
+	{ "FlowerShrub", -26.1, -11.1, 3.2, 4, 0, 5 },
 }
 -- The two wings of soil beside the beds (the owner, 2026-11-17: about four beds, the rest of the soil for the
 -- garden's side works and ornaments, "each in its right place and at its right size for what it does, not to fill
@@ -138,19 +142,106 @@ local FLOWER_BEDS = { "PropPlanterRiveted", "PropPlanterStone", "PropPlanterCrow
 local WINGS: { { any } } = {
 	-- (the kit's shed is timber under red tiles: right beside the red-tiled houses of the eras 2 and 3, wrong beside
 	-- steel and glass or marble, so the last two eras have a tool store of their own: Garden.toolStore)
-	{ 40.5, 3, 90, 10, { "StorageShed", "StorageShed" }, { 9, 9 } },
-	{ -44.4, 6, -90, 4.4, { "ParkBench", "IronBench", "ModernBench", "MarbleBench" }, { 2.7, 2.7, 1.5, 2.8 } },
+	-- (real size, 2026-11-24: a garden tool shed is about 4.5 m to its ridge, a bench about 0.9 m at its back)
+	-- (the owner, 2026-11-24: the side works stand right against the fence, the middle of the yard stays open)
+	{ 51, 3, 90, 14, { "StorageShed", "StorageShed" }, { 13, 13 } },
+	-- (the modern one is a backless seat 0.45 m high, 1.7 m long: its length is what holds it)
+	{ -50.5, 5.5, -90, 4.9, { "ParkBench", "IronBench", "ModernBench", "MarbleBench" }, { 2.7, 2.7, 2.7, 2.8 } },
 	{
-		-45,
+		-51,
 		9.25,
 		0,
 		4.4,
 		{ "LanternPost", "PropLampStone", "PropLampTech", "PropLampRoyal" },
 		{ 8.6, 9.2, 9.6, 9.2 },
 	},
-	{ -45, -1, -90, 5.4, FLOWER_BEDS, { 4, 4, 4, 4 } },
-	{ -45, 13, -90, 5.4, FLOWER_BEDS, { 4, 4, 4, 4 } },
+	{ -50.5, -1, -90, 5.4, FLOWER_BEDS, { 4, 4, 4, 4 } },
+	{ -50.5, 13, -90, 5.4, FLOWER_BEDS, { 4, 4, 4, 4 } },
 }
+-- The garden's own plants, furniture and the hamlet's shed, Blender pieces (tools/blender/garden_interior.py; the owner,
+-- 2026-11-24: the trees, pots and vines drawn before were crude, "sửa lại chúng toàn bộ"; fruit trees, flower pots,
+-- planters and tools, each of its era), every one at its real size (1 m = 2.86 studs), in REAL positions:
+--   ORCHARD     fruit trees (4.5 m, crown 3.5 m) along the left fence behind the seat: { x, z, from era, turn }
+--   POTS        a group of three pots (to 0.9 m) each side of the house's front, beside the bush pots
+--   HALL        inside, against the back wall: the potting bench (2.4 m long, 0.9 m worktop, 1.9 m back) right of
+--               the back door, pots left of it: { the hall floor's top, the back wall's inner face } an era
+--   CORNER_VINE a vine on its trellis (2.6 m) before each front corner of the house: { x, z } an era
+--   the tool stand (2 m) beside the work yard's shed door; the hamlet's own thatched shed (4.2 m) where the later
+--   sheds stand; the pergola's vine, grapes and side trellises (Garden 11); bush pots (9) and topiaries (21)
+local ORCHARD = { { -47, 22, 1, 0 }, { -47, 34, 2, 120 }, { -47, 46, 1, 240 } }
+-- (the house's floor slab runs 2 out in front of its walls, to z 16; the capital's porch stands on a stylobate to 12.2
+-- with its columns, so its pots stand on the walk between the stylobates, turned along it)
+-- { x, y, z, turn } an era: clear of the rain barrel and the compost (+x, eras 1-3), the glasshouse's irrigation pipes
+-- (down at the beds' middles), and in the capital on the stylobate between its columns
+local POTS: { [number]: { { number } } } = {
+	{ { -14, 0.2, 14, 0 }, { 11.6, 0.2, 14, 180 } },
+	{ { -14, 0.2, 14, 0 }, { 11.6, 0.2, 14, 180 } },
+	{ { -14, 0.2, 14, 0 }, { 11.6, 0.2, 14, 180 } },
+	{ { -14, 0.2, 14, 0 }, { 18.8, 0.2, 14, 180 } },
+	-- (the capital's front is its stylobate and columns down to the beds: its pots stand by the seat's wing)
+	{ { -38.5, 0.2, 14, 0 } },
+}
+local BUSH_Z = { 13.8, 13.8, 13.8, 13.8, 14.9 }
+local BUSH_X = { 5, 5, 4.3, 5, 5 } -- (beside the path; era 3's inside its downpipe at 6.5)
+-- (furniture stands 2 off the back wall: its plinth and sill timbers stand proud of the inner face)
+local HALL = { { 1.2, 47.2 }, { 1.2, 45.9 }, { 1.2, 47.8 }, { 1.2, 48.2 }, { 1.2, 47.1 } }
+local CORNER_VINE: { [number]: { number } } = { [3] = { 20.4, 15.2 }, [4] = { 25.3, 15.2 }, [5] = { 32.2, 11.3 } }
+local STORE_SIZE = 1.4 -- the tool stores of eras 4 and 5 (Garden.toolStore), 3.3 m as drawn
+-- a slot's colour an era ({ era 1 } alone: every era): the pieces' material slots, the game paints them
+local function rgb(r: number, g: number, b: number, mat: Enum.Material): { any }
+	return { Color3.fromRGB(r, g, b), mat }
+end
+local SM, WD, MT = Enum.Material.SmoothPlastic, Enum.Material.Wood, Enum.Material.Metal
+local MARBLE = rgb(240, 236, 228, Enum.Material.Marble)
+local SLOT_PAINT: { [string]: { { any } } } = {
+	Leaf = { rgb(86, 160, 70, SM) },
+	Leaf2 = { rgb(58, 126, 56, SM) },
+	Bark = { rgb(112, 80, 54, WD) },
+	Soil = { rgb(92, 64, 44, SM) },
+	Iron = { rgb(60, 60, 66, MT) },
+	Glass = { rgb(150, 210, 220, Enum.Material.Glass) },
+	Glow = { rgb(120, 255, 150, Enum.Material.Neon) },
+	Straw = { rgb(206, 170, 92, Enum.Material.Sand) },
+	Sack = { rgb(206, 178, 128, Enum.Material.Fabric) },
+	-- (each tree's fruit: apples, pears, plums, oranges, lemons)
+	Fruit = {
+		rgb(214, 52, 46, SM),
+		rgb(200, 214, 90, SM),
+		rgb(120, 40, 90, SM),
+		rgb(250, 150, 40, SM),
+		rgb(250, 226, 70, SM),
+	},
+	Bloom = {
+		rgb(255, 120, 160, SM),
+		rgb(220, 50, 70, SM),
+		rgb(255, 240, 220, SM),
+		rgb(150, 90, 200, SM),
+		rgb(130, 120, 230, SM),
+	},
+	Wood = { rgb(150, 104, 62, WD), rgb(70, 140, 140, SM), rgb(130, 88, 52, WD), rgb(60, 64, 72, MT), MARBLE },
+	Pot = {
+		rgb(196, 112, 74, SM),
+		rgb(70, 150, 150, SM),
+		rgb(200, 196, 184, Enum.Material.Limestone),
+		rgb(54, 58, 66, MT),
+		MARBLE,
+	},
+	Trim = {
+		rgb(196, 164, 110, SM),
+		rgb(240, 230, 210, SM),
+		rgb(60, 60, 66, MT),
+		rgb(190, 110, 60, MT),
+		rgb(232, 168, 44, MT),
+	},
+	Stone = {
+		rgb(150, 146, 138, Enum.Material.Slate),
+		rgb(176, 88, 66, Enum.Material.Brick),
+		rgb(214, 206, 190, Enum.Material.Limestone),
+		rgb(150, 158, 170, MT),
+		MARBLE,
+	},
+}
+
 -- the scenery's two sunflowers stand at the front of the soil, left of the gate (the house took their place at the
 -- back, the third bed their place beside the beds)
 local SUNFLOWERS = { { 20, -9.5 }, { 22, -9.5 } }
@@ -348,9 +439,129 @@ function GardenStages.build(area: Instance, frame: CFrame, level: number): Model
 		Garden.toolStore(
 			m,
 			frame * CFrame.new(shed[1], floorAt(shed[1], shed[2]), shed[2]) * CFrame.Angles(0, math.rad(shed[3]), 0),
-			era
+			era,
+			STORE_SIZE
 		)
 	end
+
+	-- the Blender plants, furniture and the hamlet's shed (PLANTS, INSIDE, YARD above)
+	local _, f = Garden.features(level)
+	local function wear(key: string, x: number, y: number, z: number, yaw: number, k: number?): Model?
+		local list = {}
+		local era_ = tonumber(key:match("(%d)$")) or era
+		for slot, c in SLOT_PAINT do
+			if LibraryKit.find(`{key}_{slot}`) then
+				local paint = c[era_] or c[1]
+				table.insert(list, { slot, paint[1], paint[2] })
+			end
+		end
+		if #list == 0 then
+			return nil
+		end
+		local model =
+			YardKit.prop(m, key, list, frame * CFrame.new(x, y, z) * CFrame.Angles(0, math.rad(yaw), 0), k or 1)
+		if model then
+			for _, p in model:GetChildren() do
+				if p:IsA("BasePart") then
+					p.CastShadow = p.Size.Magnitude > 6
+				end
+			end
+		end
+		return model
+	end
+	-- (scale-checker, 2026-11-24: the later eras' trees and furniture held their drawn size, under the grown house;
+	-- now a mature tree of 5.5-5.8 m, bush pots of 2.1 m, a 2.3 m potting station and a 2.4 m tool stand)
+	-- (the glasshouse era's crowns are wide: more than 1.15 and the orchard's neighbours meet)
+	local TREE_K = { 1, 1, 1.17, 1.15, 1.49 }
+	local GROWN_K = if era >= 3 then 1.2 else 1
+	for _, t in ORCHARD do
+		if era >= t[3] then
+			wear(`FruitTree{era}`, t[1], 0.2, t[2], t[4], TREE_K[era])
+		end
+	end
+	for _, p in POTS[era] do
+		wear(`PotGroup{era}`, p[1], p[2], p[3], p[4])
+	end
+	if era == 1 and f >= 3 then
+		-- 3 the lean-to's potting bench: pots on it, herbs drying under its plate
+		wear("PotGroup1", -20, 4.73, 28, -90)
+		wear("PotGroup1", -20, 4.73, 40, -90)
+		for _, z in { 29, 39 } do
+			wear("HerbRack", -24.8, 9.6, z, 90)
+		end
+	elseif era == 2 then
+		-- the cold frame's plants on its plank foot
+		for _, z in { 22, 31 } do
+			wear("PotGroup2", -22.6, 3.45, z, -90)
+		end
+	end
+	if f >= 9 then
+		-- 9 two clipped bushes in pots where the path reaches the house; 21 cone topiaries at the front corners
+		for _, s in { -1, 1 } do
+			-- (the owner, 2026-11-24: nobody sets pots in the middle of the way in; they flank the path)
+			wear(`BushPot{era}`, s * BUSH_X[era], 0.2, BUSH_Z[era], 0, if era >= 3 then 1.3 else 1)
+		end
+		if f >= 21 then
+			-- (the two that stood beside the house stood in the capital's columns: the path's bush pots are cones now)
+			for _, p in { { -15.6, -8.6 }, { 15.6, -8.6 } } do
+				wear("BushPot5", p[1], 0.2, p[2], 0, 1.3)
+			end
+		end
+	end
+	if f >= 11 then
+		-- 11 the pergola's vine over its rafters, grapes hanging under them, a vine trellis between each side's posts
+		wear("VineCanopy", 0, 6.8, -6.9, 0, 0.93)
+		for _, p in { { -1.7, -9 }, { 1.5, -7.6 }, { -1.2, -5.9 }, { 1.9, -4.6 } } do
+			wear("GrapeBunch", p[1], 6.4, p[2], p[1] * 40)
+		end
+		for _, s in { -1, 1 } do
+			for _, z in { -8.4, -5.4 } do
+				wear(`VineTrellis{era}`, s * 3.45, 0.2, z, s * 90, 0.7)
+			end
+		end
+	end
+	if f >= 13 then
+		-- 13 a vine at each front corner of the house, on its trellis
+		local c = CORNER_VINE[era]
+		for _, s in { -1, 1 } do
+			wear(`VineTrellis{era}`, s * c[1], 0.2, c[2], 0)
+		end
+	end
+	-- the hall: the potting bench right of the back door, a group of pots left of it; the glasshouse's pots by its walls
+	local hall = HALL[era]
+	-- (clear of the back wall's braces: the hamlet's great braces reach down to the bench's back)
+	wear(
+		`PottingBench{era}`,
+		if era == 1 then 7.6 else 8.5,
+		hall[1],
+		hall[2] - (if era == 1 then 4.8 else 3.6),
+		0,
+		GROWN_K
+	)
+	wear(`PotGroup{era}`, -8.5, hall[1], hall[2] - 2.6, 0)
+	if era >= 3 then
+		-- (scale-checker, 2026-11-24: the grown hall is filled with more real-size things, not bigger ones) a second
+		-- potting station facing the first, two 3 m potted fruit trees and pots along the side walls, the middle walk left clear
+		wear(`PottingBench{era}`, -8.5, hall[1], hall[2] - 9, 180, GROWN_K)
+		for _, s in { -1, 1 } do
+			local tree =
+				wear(`FruitTree{era}`, s * 9, hall[1], hall[2] - 15, s * 60, ({ 0.6, 0.6, 0.6, 0.7, 0.72 })[era])
+			if tree then
+				tree.Name = `PottedTree{era}` -- (a young tree in its tub, about 2.8 m, not an orchard tree)
+			end
+			wear(`PotGroup{era}`, s * 9, hall[1], hall[2] - 20.5, s * -90)
+		end
+	end
+	if era == 4 then
+		for _, s in { -1, 1 } do
+			wear("PotGroup4", s * 22, hall[1], 27, s * 90)
+		end
+	end
+	-- the work yard: the hamlet's own shed where the later sheds stand, the era's tool stand beside the door
+	if era == 1 then
+		wear("GardenShed1", WINGS[1][1], 0.2, WINGS[1][2], WINGS[1][3])
+	end
+	wear(`GardenTools{era}`, 42.5, 0.2, if era == 5 then 7.6 else 8.5, 90, if era >= 3 then 1.12 else 1)
 
 	-- the garden props
 	for j = 1, 4 do

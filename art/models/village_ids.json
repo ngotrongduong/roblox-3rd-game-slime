@@ -2129,5 +2129,441 @@
 			"YardShelter4_Stone": 101323291277188,
 			"YardShelter4_Trim": 130803999869830
 		}
+	},
+	"BushPot1": {
+		"model": 87309212701919,
+		"texture": 0,
+		"pieces": {
+			"BushPot1_Bark": 129006409832941,
+			"BushPot1_Leaf": 110621740639893,
+			"BushPot1_Leaf2": 104478842541595,
+			"BushPot1_Pot": 140636419422623,
+			"BushPot1_Soil": 95105520275632
+		}
+	},
+	"BushPot2": {
+		"model": 96452858980697,
+		"texture": 0,
+		"pieces": {
+			"BushPot2_Bark": 129006409832941,
+			"BushPot2_Leaf": 123795383227245,
+			"BushPot2_Leaf2": 104478842541595,
+			"BushPot2_Pot": 132782997248886,
+			"BushPot2_Soil": 95105520275632,
+			"BushPot2_Trim": 131035234640386
+		}
+	},
+	"BushPot3": {
+		"model": 114324949747963,
+		"texture": 0,
+		"pieces": {
+			"BushPot3_Bark": 129006409832941,
+			"BushPot3_Leaf": 139100763137736,
+			"BushPot3_Leaf2": 104478842541595,
+			"BushPot3_Soil": 95105520275632,
+			"BushPot3_Stone": 125544159152421
+		}
+	},
+	"BushPot4": {
+		"model": 122459005104954,
+		"texture": 0,
+		"pieces": {
+			"BushPot4_Bark": 129006409832941,
+			"BushPot4_Glass": 117252105126686,
+			"BushPot4_Iron": 72248590922681,
+			"BushPot4_Leaf": 90768243864777,
+			"BushPot4_Leaf2": 104478842541595,
+			"BushPot4_Soil": 95105520275632
+		}
+	},
+	"BushPot5": {
+		"model": 108454699232686,
+		"texture": 0,
+		"pieces": {
+			"BushPot5_Bark": 129006409832941,
+			"BushPot5_Leaf": 132361165995164,
+			"BushPot5_Leaf2": 95174136830458,
+			"BushPot5_Soil": 95105520275632,
+			"BushPot5_Stone": 72248590922681,
+			"BushPot5_Trim": 98272799171890
+		}
+	},
+	"FruitTree1": {
+		"model": 80041952002337,
+		"texture": 0,
+		"pieces": {
+			"FruitTree1_Bark": 73206424964486,
+			"FruitTree1_Fruit": 77086834826577,
+			"FruitTree1_Leaf": 136109058145125,
+			"FruitTree1_Leaf2": 86723399081290,
+			"FruitTree1_Straw": 127895103397495,
+			"FruitTree1_Wood": 137932578674369
+		}
+	},
+	"FruitTree2": {
+		"model": 84913233726869,
+		"texture": 0,
+		"pieces": {
+			"FruitTree2_Bark": 82869264414638,
+			"FruitTree2_Fruit": 123796241715450,
+			"FruitTree2_Leaf": 90976147409274,
+			"FruitTree2_Leaf2": 125543395098629,
+			"FruitTree2_Trim": 85106338424335
+		}
+	},
+	"FruitTree3": {
+		"model": 119163585811509,
+		"texture": 0,
+		"pieces": {
+			"FruitTree3_Bark": 84523399318438,
+			"FruitTree3_Fruit": 129735772884048,
+			"FruitTree3_Iron": 135855178600050,
+			"FruitTree3_Leaf": 93929053093990,
+			"FruitTree3_Leaf2": 106581992853357,
+			"FruitTree3_Soil": 130925212920467,
+			"FruitTree3_Stone": 133022057597642
+		}
+	},
+	"FruitTree4": {
+		"model": 92923216724657,
+		"texture": 0,
+		"pieces": {
+			"FruitTree4_Bark": 122280481002038,
+			"FruitTree4_Fruit": 140179097080360,
+			"FruitTree4_Glass": 102415625013336,
+			"FruitTree4_Glow": 78197560071777,
+			"FruitTree4_Iron": 106414088450943,
+			"FruitTree4_Leaf": 83285776494574,
+			"FruitTree4_Leaf2": 135618017831191,
+			"FruitTree4_Soil": 88342145209211,
+			"FruitTree4_Trim": 135644637620002
+		}
+	},
+	"FruitTree5": {
+		"model": 134861045264635,
+		"texture": 0,
+		"pieces": {
+			"FruitTree5_Bark": 133351513623779,
+			"FruitTree5_Fruit": 130334426972946,
+			"FruitTree5_Leaf": 118867863801336,
+			"FruitTree5_Leaf2": 85728521961624,
+			"FruitTree5_Soil": 114804757813782,
+			"FruitTree5_Stone": 100115691598853,
+			"FruitTree5_Trim": 111540612010273
+		}
+	},
+	"GardenShed1": {
+		"model": 75089616676361,
+		"texture": 0,
+		"pieces": {
+			"GardenShed1_Bark": 79528603578405,
+			"GardenShed1_Iron": 83879014440503,
+			"GardenShed1_Stone": 83808482753194,
+			"GardenShed1_Straw": 107266893268470,
+			"GardenShed1_Wood": 99442380020611
+		}
+	},
+	"GardenTools1": {
+		"model": 85486360001529,
+		"texture": 0,
+		"pieces": {
+			"GardenTools1_Fruit": 73483298920822,
+			"GardenTools1_Iron": 88442661007687,
+			"GardenTools1_Straw": 109940753360532,
+			"GardenTools1_Wood": 137435289295408
+		}
+	},
+	"GardenTools2": {
+		"model": 137579032608943,
+		"texture": 0,
+		"pieces": {
+			"GardenTools2_Fruit": 73483298920822,
+			"GardenTools2_Iron": 88442661007687,
+			"GardenTools2_Straw": 109940753360532,
+			"GardenTools2_Trim": 116604399002020,
+			"GardenTools2_Wood": 125399169933141
+		}
+	},
+	"GardenTools3": {
+		"model": 139015477854238,
+		"texture": 0,
+		"pieces": {
+			"GardenTools3_Fruit": 73483298920822,
+			"GardenTools3_Iron": 138128426784907,
+			"GardenTools3_Straw": 109940753360532,
+			"GardenTools3_Wood": 108968288505084
+		}
+	},
+	"GardenTools4": {
+		"model": 102473868855158,
+		"texture": 0,
+		"pieces": {
+			"GardenTools4_Fruit": 73483298920822,
+			"GardenTools4_Iron": 113510990647922,
+			"GardenTools4_Straw": 109940753360532,
+			"GardenTools4_Trim": 119546182549831
+		}
+	},
+	"GardenTools5": {
+		"model": 127793567767065,
+		"texture": 0,
+		"pieces": {
+			"GardenTools5_Fruit": 73483298920822,
+			"GardenTools5_Stone": 109019118658949,
+			"GardenTools5_Straw": 109940753360532,
+			"GardenTools5_Trim": 114496517431285
+		}
+	},
+	"GrapeBunch": {
+		"model": 94951087897268,
+		"texture": 0,
+		"pieces": {
+			"GrapeBunch_Bark": 72878570450682,
+			"GrapeBunch_Fruit": 102828846530615,
+			"GrapeBunch_Leaf": 79022478988920,
+			"GrapeBunch_Leaf2": 79824617847042
+		}
+	},
+	"HerbRack": {
+		"model": 83836197505404,
+		"texture": 0,
+		"pieces": {
+			"HerbRack_Bloom": 102826972058854,
+			"HerbRack_Leaf": 97504661381993,
+			"HerbRack_Straw": 93945704171012,
+			"HerbRack_Wood": 90685782224055
+		}
+	},
+	"PotGroup1": {
+		"model": 102356198441916,
+		"texture": 0,
+		"pieces": {
+			"PotGroup1_Bloom": 128463202279628,
+			"PotGroup1_Leaf": 110038489024169,
+			"PotGroup1_Leaf2": 121699745403445,
+			"PotGroup1_Pot": 99625151805284,
+			"PotGroup1_Soil": 115501624622262,
+			"PotGroup1_Straw": 103974218633849
+		}
+	},
+	"PotGroup2": {
+		"model": 98572731308703,
+		"texture": 0,
+		"pieces": {
+			"PotGroup2_Bloom": 128463202279628,
+			"PotGroup2_Leaf": 128542788722217,
+			"PotGroup2_Leaf2": 93823033026120,
+			"PotGroup2_Pot": 138521761569805,
+			"PotGroup2_Soil": 115501624622262,
+			"PotGroup2_Straw": 103974218633849,
+			"PotGroup2_Trim": 127034131021307
+		}
+	},
+	"PotGroup3": {
+		"model": 125975911453104,
+		"texture": 0,
+		"pieces": {
+			"PotGroup3_Bloom": 128463202279628,
+			"PotGroup3_Leaf": 137530053638381,
+			"PotGroup3_Leaf2": 85277661673714,
+			"PotGroup3_Soil": 115501624622262,
+			"PotGroup3_Stone": 120607921074882,
+			"PotGroup3_Straw": 103974218633849
+		}
+	},
+	"PotGroup4": {
+		"model": 96330610080659,
+		"texture": 0,
+		"pieces": {
+			"PotGroup4_Bloom": 128463202279628,
+			"PotGroup4_Glass": 82886682401580,
+			"PotGroup4_Iron": 119238316951434,
+			"PotGroup4_Leaf": 130052088150932,
+			"PotGroup4_Leaf2": 87314647398369,
+			"PotGroup4_Soil": 115501624622262,
+			"PotGroup4_Straw": 103974218633849
+		}
+	},
+	"PotGroup5": {
+		"model": 98318486784922,
+		"texture": 0,
+		"pieces": {
+			"PotGroup5_Bloom": 128463202279628,
+			"PotGroup5_Leaf": 99381536183884,
+			"PotGroup5_Leaf2": 118195154521172,
+			"PotGroup5_Soil": 115501624622262,
+			"PotGroup5_Stone": 119238316951434,
+			"PotGroup5_Straw": 103974218633849,
+			"PotGroup5_Trim": 129066005289478
+		}
+	},
+	"PottingBench1": {
+		"model": 105448838296683,
+		"texture": 0,
+		"pieces": {
+			"PottingBench1_Iron": 105508052158071,
+			"PottingBench1_Leaf": 85711293414866,
+			"PottingBench1_Pot": 130605430624643,
+			"PottingBench1_Sack": 123714016751558,
+			"PottingBench1_Soil": 91236849454059,
+			"PottingBench1_Wood": 112626533053888
+		}
+	},
+	"PottingBench2": {
+		"model": 92565882170674,
+		"texture": 0,
+		"pieces": {
+			"PottingBench2_Iron": 105508052158071,
+			"PottingBench2_Leaf": 85711293414866,
+			"PottingBench2_Pot": 130605430624643,
+			"PottingBench2_Sack": 123714016751558,
+			"PottingBench2_Soil": 91236849454059,
+			"PottingBench2_Trim": 132802650614554,
+			"PottingBench2_Wood": 112626533053888
+		}
+	},
+	"PottingBench3": {
+		"model": 133929753316571,
+		"texture": 0,
+		"pieces": {
+			"PottingBench3_Iron": 131348918379604,
+			"PottingBench3_Leaf": 85711293414866,
+			"PottingBench3_Pot": 130605430624643,
+			"PottingBench3_Sack": 123714016751558,
+			"PottingBench3_Soil": 91236849454059,
+			"PottingBench3_Wood": 112626533053888
+		}
+	},
+	"PottingBench4": {
+		"model": 77326641275715,
+		"texture": 0,
+		"pieces": {
+			"PottingBench4_Glow": 123154883706109,
+			"PottingBench4_Iron": 114813716649353,
+			"PottingBench4_Leaf": 85711293414866,
+			"PottingBench4_Pot": 130605430624643,
+			"PottingBench4_Sack": 123714016751558,
+			"PottingBench4_Soil": 91236849454059,
+			"PottingBench4_Wood": 109742251990924
+		}
+	},
+	"PottingBench5": {
+		"model": 97360487765949,
+		"texture": 0,
+		"pieces": {
+			"PottingBench5_Iron": 105508052158071,
+			"PottingBench5_Leaf": 85711293414866,
+			"PottingBench5_Pot": 130605430624643,
+			"PottingBench5_Sack": 123714016751558,
+			"PottingBench5_Soil": 91236849454059,
+			"PottingBench5_Stone": 131572442696958,
+			"PottingBench5_Trim": 114748543052477,
+			"PottingBench5_Wood": 109742251990924
+		}
+	},
+	"VineCanopy": {
+		"model": 133513097510775,
+		"texture": 0,
+		"pieces": {
+			"VineCanopy_Leaf": 115880895977415,
+			"VineCanopy_Leaf2": 73323277174396,
+			"VineCanopy_Wood": 79475742037406
+		}
+	},
+	"VineTrellis1": {
+		"model": 92797958284738,
+		"texture": 0,
+		"pieces": {
+			"VineTrellis1_Bark": 137268187174737,
+			"VineTrellis1_Bloom": 110565941367192,
+			"VineTrellis1_Leaf": 125640865197059,
+			"VineTrellis1_Leaf2": 132294615216631,
+			"VineTrellis1_Soil": 76817720648329,
+			"VineTrellis1_Wood": 124418603860137
+		}
+	},
+	"VineTrellis2": {
+		"model": 78992831339629,
+		"texture": 0,
+		"pieces": {
+			"VineTrellis2_Bark": 105924484885054,
+			"VineTrellis2_Bloom": 87660141496072,
+			"VineTrellis2_Leaf": 88536406309817,
+			"VineTrellis2_Leaf2": 138853031734633,
+			"VineTrellis2_Soil": 76817720648329,
+			"VineTrellis2_Straw": 124885675679697,
+			"VineTrellis2_Trim": 80009124541061,
+			"VineTrellis2_Wood": 76326228124589
+		}
+	},
+	"VineTrellis3": {
+		"model": 135067966725540,
+		"texture": 0,
+		"pieces": {
+			"VineTrellis3_Bark": 105924484885054,
+			"VineTrellis3_Bloom": 80670802832118,
+			"VineTrellis3_Iron": 75634678774627,
+			"VineTrellis3_Leaf": 103172584355357,
+			"VineTrellis3_Leaf2": 86497849258561,
+			"VineTrellis3_Soil": 76817720648329,
+			"VineTrellis3_Stone": 87576152560123,
+			"VineTrellis3_Wood": 135898089338791
+		}
+	},
+	"VineTrellis4": {
+		"model": 79855874887032,
+		"texture": 0,
+		"pieces": {
+			"VineTrellis4_Bark": 105924484885054,
+			"VineTrellis4_Bloom": 97593067571233,
+			"VineTrellis4_Glass": 86841149685909,
+			"VineTrellis4_Glow": 96613263471142,
+			"VineTrellis4_Iron": 81599869548288,
+			"VineTrellis4_Leaf": 118740957380232,
+			"VineTrellis4_Leaf2": 123548428538302,
+			"VineTrellis4_Soil": 76817720648329
+		}
+	},
+	"VineTrellis5": {
+		"model": 125359181785671,
+		"texture": 0,
+		"pieces": {
+			"VineTrellis5_Bark": 73835695742402,
+			"VineTrellis5_Bloom": 86005116102909,
+			"VineTrellis5_Leaf": 86834091141451,
+			"VineTrellis5_Leaf2": 95935869225738,
+			"VineTrellis5_Soil": 76817720648329,
+			"VineTrellis5_Stone": 116133897057742,
+			"VineTrellis5_Trim": 72249121494555
+		}
+	},
+	"WaterChute3": {
+		"model": 94910443610880,
+		"texture": 0,
+		"pieces": {
+			"WaterChute3_Iron": 111835693796784,
+			"WaterChute3_Stone": 108285831007303,
+			"WaterChute3_Water": 81193897765115
+		}
+	},
+	"WaterChute4": {
+		"model": 71892026855470,
+		"texture": 0,
+		"pieces": {
+			"WaterChute4_Brass": 124450198842612,
+			"WaterChute4_Copper": 129578065750504,
+			"WaterChute4_Iron": 100546880588653,
+			"WaterChute4_Steel": 96306717199231,
+			"WaterChute4_Water": 81193897765115
+		}
+	},
+	"WaterChute5": {
+		"model": 140563318383707,
+		"texture": 0,
+		"pieces": {
+			"WaterChute5_Gold": 84144088084390,
+			"WaterChute5_Marble": 103879249092745,
+			"WaterChute5_Water": 81193897765115
+		}
 	}
 }

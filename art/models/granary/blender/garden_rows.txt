@@ -1,0 +1,33 @@
+		WaterChute3_Iron = {
+			{ mesh = 0, tex = "", size = { 3.861, 8.219, 7.532 }, at = { 0, 8.303, -3.766 } },
+		},
+		WaterChute3_Stone = {
+			{ mesh = 0, tex = "", size = { 3.718, 9.152, 7.646 }, at = { 0, 4.591, -3.823 } },
+		},
+		WaterChute3_Water = {
+			{ mesh = 0, tex = "", size = { 2.288, 9.364, 7.403 }, at = { 0, 7.227, -5.328 } },
+		},
+		WaterChute4_Brass = {
+			{ mesh = 0, tex = "", size = { 3.947, 7.532, 7.639 }, at = { 0, 8.995, -4.02 } },
+		},
+		WaterChute4_Copper = {
+			{ mesh = 0, tex = "", size = { 1.716, 1.716, 1.83 }, at = { 0, 11.697, -0.915 } },
+		},
+		WaterChute4_Iron = {
+			{ mesh = 0, tex = "", size = { 3.947, 8.457, 6.807 }, at = { 0, 4.204, -3.36 } },
+		},
+		WaterChute4_Steel = {
+			{ mesh = 0, tex = "", size = { 3.718, 5.215, 6.376 }, at = { 0, 6.626, -4.52 } },
+		},
+		WaterChute4_Water = {
+			{ mesh = 0, tex = "", size = { 2.288, 9.364, 7.403 }, at = { 0, 7.227, -5.328 } },
+		},
+		WaterChute5_Gold = {
+			{ mesh = 0, tex = "", size = { 3.947, 10.127, 7.757 }, at = { 0, 8.495, -3.878 } },
+		},
+		WaterChute5_Marble = {
+			{ mesh = 0, tex = "", size = { 3.718, 13.413, 7.642 }, at = { 0, 6.707, -3.821 } },
+		},
+		WaterChute5_Water = {
+			{ mesh = 0, tex = "", size = { 2.288, 9.364, 7.403 }, at = { 0, 7.227, -5.328 } },
+		},

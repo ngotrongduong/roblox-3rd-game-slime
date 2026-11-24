@@ -1,5 +1,28 @@
 # Status
 
+## 2026-11-24 — the Garden's plants, inside and yard redesigned for every era, at real size
+
+- **The owner's note**: "thiết kế lại nội thất và ngoại thất của khu nhà vườn ... cây ăn quả, chậu hoa, chậu trồng cây
+  ... dụng cụ làm vườn ... phù hợp với từng giai đoạn". Then: the trees, pots and vines were too crude, so "sửa lại
+  chúng toàn bộ".
+- **38 new Blender pieces** (`tools/blender/garden_interior.py`, rows in `Config.LibraryKit`):
+  - fruit trees and pot groups for each era (apple to lemon, clay to marble);
+  - bush pots, vine trellises, the pergola's vine and grapes;
+  - a potting bench in the hall for each era, a tool stand in the yard for each era;
+  - a herb rack, and the hamlet's shed.
+- **Removed**: every code-drawn ball plant in `Garden.luau`. **Placed** in `GardenStages.luau`: an orchard of three
+  trees, pots by the house and in the hall. **Resized to real**: the tool rack, shrubs, sheds, benches and scarecrow.
+- **The owner's placement notes**: the shed, the bench, the lamp and the flower beds now stand against the side fences.
+  The bush pots flank the path instead of standing in it. The hall's middle walk is clear.
+- **The water tower's spout and chute** are rebuilt in Blender for each era (`WaterChute3-5`), replacing the crude
+  parts. The scale-checker answered `SCALE OK` in round 3.
+- **Proof**:
+  - OVERLAPS 0 and prop_scale all ok at 15 levels;
+  - scale-checker run twice (see `garden-remodel.md`);
+  - shots at levels 10, 30, 40 and 50;
+  - CHECK OK.
+- **Not verified**: a phone view, and the owner's eye.
+
 ## 2026-11-24 — real size, checked every time: a new rule, a tool and an agent
 
 - **The owner's note**: "cần phải đối chiếu với các vật phẩm chung quanh và bản thân công trình chính sao cho tỷ lệ phù
