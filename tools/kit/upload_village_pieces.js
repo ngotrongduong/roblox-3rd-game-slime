@@ -14,7 +14,7 @@ const { open } = require("../studio_mcp_client");
 const ROOT = path.resolve(__dirname, "..", "..");
 const MODELS = path.join(ROOT, "art", "models");
 const IDS = path.join(MODELS, "village_ids.json");
-const CONFIGS = ["ConfigMeshyKit.luau", "Config.luau"].map((f) => path.join(ROOT, "src", "shared", f));
+const CONFIGS = ["ConfigMeshyKit.luau", "Config.luau", "ConfigLibraryKit.luau"].map((f) => path.join(ROOT, "src", "shared", f));
 const OWNER = "2366260872";
 // sheet key -> its name in ConfigMeshyKit's Textures
 const TEXTURE = {

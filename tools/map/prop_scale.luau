@@ -38,6 +38,20 @@ local SIZES: { { any } } = {
 	{ "EggShelf", 1.2, 2.4 },
 	{ "BroodShelter", 2.4, 5 },
 	{ "Incubator", 1.2, 2.6 },
+	-- (the dock's, 2026-11-24)
+	{ "FishCounter", 0.8, 1.6 }, -- (a cleaning table, a canopy pole in the later eras)
+	{ "Workbench", 0.8, 1.2 },
+	{ "BaitShed", 3.4, 7 }, -- (worn larger beside the grown boathouse)
+	{ "BoatRepair", 0.9, 1.8 }, -- (a rowing boat up on trestles)
+	{ "Bollard", 0.4, 1 },
+	{ "TrapStack", 0.6, 1.5 },
+	{ "FishBucket", 0.3, 0.7 },
+	{ "FishBin", 0.5, 1.2 },
+	{ "FishCooler", 0.4, 1 },
+	{ "FishRock", 0.3, 1.5 },
+	{ "RodStand", 0.8, 1.8 },
+	{ "Buoy", -0.5, 1.5 }, -- (floating: its foot under the water)
+	{ "^Dock$", 0.6, 1.6 }, -- (the pier: its rails over its planks)
 	-- (the training ground's, 2026-11-24)
 	{ "StrengthRig", 0.9, 2.4 },
 	{ "AgilityRig", 0.3, 2.8 }, -- (a tyre run lies low, a climbing wall stands tall)
@@ -137,7 +151,10 @@ local changed = ServerStorage.VillageEvents.AreaLevelChanged
 local function frameOf(): CFrame
 	local floor = area:FindFirstChild("Floor") or area:FindFirstChild("PenFloor")
 	if not floor then
-		return area:GetPivot()
+		-- (the pond has no floor part: its lawn is the village's ground)
+		local pivot = area:GetPivot()
+		local groundY = require(game:GetService("ReplicatedStorage").Shared.Config).Map.GroundY or 2
+		return CFrame.new(pivot.X, groundY, pivot.Z) * pivot.Rotation
 	end
 	return CFrame.new(floor.Position.X, floor.Position.Y + floor.Size.Y / 2, floor.Position.Z) * floor.CFrame.Rotation
 end

@@ -304,7 +304,6 @@ local JETTY_Y = -1 -- the small jetty's planks, down on the sand step (the owner
 -- from parts in `build`; the boathouse, the lighthouse and the boat are Boathouse.luau.)
 local SHORE: { { any } } = {
 	{ "LogBench", 8.5, -12, 1.8, 4.6, 180, 1 },
-	{ "NetRack", 7.6, -18.8, 3.2, 3.4, 0, 11 }, -- (by the path, its nets to the way in)
 	{ "FishCooler", 18.6, -8.6, 2, 2, 0, 25 },
 	{ "CrystalBuoy", -14.5, -3.5, 3, 1.4, 0, 41, WATER_Y - 0.8 },
 }
@@ -765,7 +764,19 @@ function PondStages.build(level: number, cell: CFrame, showcase: boolean?): Mode
 					5
 				)]
 				else s[1]
-			local model = place(m, area, name, s[2] * PK, s[3] * PK, s[4], s[5], s[8])
+			-- (the modern bench's kit model is wide and low: worn smaller it stood 0.4 m, so it gets the training
+			-- ground's height and room)
+			local modern = name == "ModernBench"
+			local model = place(
+				m,
+				area,
+				name,
+				s[2] * PK,
+				s[3] * PK,
+				if modern then 2.7 else s[4],
+				if modern then 6.8 else s[5],
+				s[8]
+			)
 			if model and s[6] ~= 0 then
 				local box = model:GetBoundingBox()
 				local centre = CFrame.new(box.Position)
@@ -807,7 +818,6 @@ function PondStages.build(level: number, cell: CFrame, showcase: boolean?): Mode
 	-- back bank from 31. (The boat tied to the dock and the lighthouse are Boathouse.luau's.)
 	local wood, woodMat = Color3.fromRGB(176, 128, 84), Enum.Material.Wood
 	local dark = Color3.fromRGB(110, 76, 48)
-	local rope = Color3.fromRGB(226, 196, 140)
 	-- the shed and the bank path follow the Boathouse's era (they stayed a village shed with a red roof
 	-- beside the era 4 steel and era 5 marble houses): posts, roof, back wall, path, trim
 	-- (colours: post, roof, back, path, path's second plank, trim; then their materials)
@@ -821,28 +831,22 @@ function PondStages.build(level: number, cell: CFrame, showcase: boolean?): Mode
 			{ dark, rgb(176, 70, 54), rgb(190, 184, 172), rgb(170, 164, 152), rgb(150, 144, 134), dark },
 			{ woodMat, M.Slate, M.Cobblestone, M.Slate, woodMat }
 		),
-		[4] = shedLook(
-			{
-				rgb(46, 54, 74),
-				rgb(52, 120, 150),
-				rgb(70, 80, 104),
-				rgb(78, 88, 110),
-				rgb(64, 74, 96),
-				rgb(110, 220, 120),
-			},
-			{ M.Metal, M.DiamondPlate, M.Metal, M.DiamondPlate, M.Neon }
-		),
-		[5] = shedLook(
-			{
-				rgb(238, 236, 232),
-				rgb(44, 66, 150),
-				rgb(232, 226, 214),
-				rgb(240, 238, 232),
-				rgb(214, 210, 200),
-				rgb(226, 182, 64),
-			},
-			{ M.Marble, M.SmoothPlastic, M.Marble, M.Marble, M.Metal }
-		),
+		[4] = shedLook({
+			rgb(46, 54, 74),
+			rgb(52, 120, 150),
+			rgb(70, 80, 104),
+			rgb(78, 88, 110),
+			rgb(64, 74, 96),
+			rgb(110, 220, 120),
+		}, { M.Metal, M.DiamondPlate, M.Metal, M.DiamondPlate, M.Neon }),
+		[5] = shedLook({
+			rgb(238, 236, 232),
+			rgb(44, 66, 150),
+			rgb(232, 226, 214),
+			rgb(240, 238, 232),
+			rgb(214, 210, 200),
+			rgb(226, 182, 64),
+		}, { M.Marble, M.SmoothPlastic, M.Marble, M.Marble, M.Metal }),
 	}
 	local look = SHED_LOOK[math.clamp(math.ceil(level / 10), 1, 5)]
 	local function at2(px: number, py: number, pz: number): CFrame
@@ -869,155 +873,8 @@ function PondStages.build(level: number, cell: CFrame, showcase: boolean?): Mode
 	if level >= 11 then
 		plankRun("BankPath", -0.6, -15.4, 13, -15.4, 2.6)
 	end
-	if level >= 15 then -- (the Dock ladder's level 15: the bait stall)
-		-- the open fishing shed, turned toward the entrance so its open front, counter and net face the
-		-- path and the way in (ChatGPT's 2nd pond review): four posts, a roof sloping to the back, a
-		-- back wall, a bait counter at the front with fish on it, a net hung inside, a rod by a post
-		local shed = area * CFrame.new(16.2 * PK, 0, -19.2 * PK) * CFrame.Angles(0, math.rad(35), 0) -- its -z: the front
-		local function sh(px: number, py: number, pz: number): CFrame
-			return shed * CFrame.new(px, py, pz)
-		end
-		local hw, hd = 3.4, 2.3
-		for _, cx in { -hw, hw } do
-			for _, cz in { -hd, hd } do
-				local h = if cz < 0 then 6.6 else 5.6 -- (high over the open front)
-				part(
-					m,
-					"ShedPost",
-					Vector3.new(0.6, h, 0.6),
-					sh(cx, h / 2, cz),
-					if look then look.col[1] else dark,
-					if look then look.mat[1] else woodMat
-				)
-			end
-		end
-		part(
-			m,
-			"ShedRoof",
-			Vector3.new(hw * 2 + 1.4, 0.4, hd * 2 + 1.8),
-			sh(0, 6.35, 0) * CFrame.Angles(math.atan2(1, hd * 2), 0, 0),
-			if look then look.col[2] else Color3.fromRGB(196, 96, 64),
-			if look then look.mat[2] else woodMat
-		)
-		if look then -- (a trim along the roof's front edge, the era's accent)
-			part(
-				m,
-				"ShedRoofTrim",
-				Vector3.new(hw * 2 + 1.5, 0.3, 0.3),
-				sh(0, 6.35, 0) * CFrame.Angles(math.atan2(1, hd * 2), 0, 0) * CFrame.new(0, 0.1, -(hd + 0.9)),
-				look.col[6],
-				look.mat[5]
-			)
-		end
-		part(
-			m,
-			"ShedBack",
-			Vector3.new(hw * 2, 5, 0.3),
-			sh(0, 2.5, hd),
-			if look then look.col[3] else wood,
-			if look then look.mat[3] else woodMat
-		)
-		-- the fish counter (the owner, 2026-10-28: more detail): a plank front with a trim and a foot, a
-		-- pale top, a cutting board with a fish and a knife, a basin of water, an ice box of fish at one
-		-- end, a crate of fish under the counter, three fish hung from the roof beam, a little fish sign
-		local light, ice = Color3.fromRGB(236, 214, 170), Color3.fromRGB(214, 238, 246)
-		local fishCols = { Color3.fromRGB(110, 170, 210), Color3.fromRGB(240, 150, 90), Color3.fromRGB(160, 200, 120) }
-		local cz = -hd + 0.75
-		local function fish(name: string, cf: CFrame, col: Color3, len: number)
-			local body = part(m, name, Vector3.new(len, len * 0.38, len * 0.42), cf, col) :: Part
-			body.Shape = Enum.PartType.Ball
-			local tail = Instance.new("WedgePart")
-			tail.Name = name .. "Tail"
-			tail.Size = Vector3.new(0.1, len * 0.4, len * 0.3)
-			tail.CFrame = cf * CFrame.new(len * 0.55, 0, 0) * CFrame.Angles(0, math.pi / 2, 0)
-			tail.Color = col
-			tail.Anchored = true
-			tail.CastShadow = false
-			PondStages.studLook(tail, Enum.Material.SmoothPlastic)
-			tail.Parent = m
-		end
-		for k = -2, 2 do -- (planks across the front, with gaps between)
-			part(
-				m,
-				"CounterPlank",
-				Vector3.new(1.18, 2.2, 0.22),
-				sh(k * 1.22, 1.3, -hd + 0.12),
-				if k % 2 == 0 then wood else light,
-				woodMat
-			)
-		end
-		part(m, "CounterFoot", Vector3.new(hw * 2 - 0.2, 0.3, 1.5), sh(0, 0.15, cz), dark, woodMat)
-		part(m, "CounterTop", Vector3.new(hw * 2 - 0.2, 0.3, 1.5), sh(0, 2.55, cz), light, woodMat)
-		part(m, "CounterTrim", Vector3.new(hw * 2 - 0.1, 0.2, 0.25), sh(0, 2.35, -hd + 0.05), dark, woodMat)
-		-- the cutting board, a fish on it, a knife beside it
-		part(m, "CuttingBoard", Vector3.new(1.6, 0.15, 1), sh(0.4, 2.78, cz), Color3.fromRGB(214, 176, 124), woodMat)
-		fish("CounterFish", sh(0.3, 2.98, cz), fishCols[1], 1.2)
-		part(
-			m,
-			"KnifeBlade",
-			Vector3.new(0.7, 0.05, 0.16),
-			sh(1.45, 2.74, cz + 0.4),
-			Color3.fromRGB(200, 206, 214),
-			Enum.Material.Metal
-		)
-		part(m, "KnifeHandle", Vector3.new(0.4, 0.12, 0.14), sh(1.95, 2.76, cz + 0.4), dark, woodMat)
-		-- a basin of water at the right end
-		part(
-			m,
-			"Basin",
-			Vector3.new(1.4, 0.5, 1.1),
-			sh(-2.2, 2.95, cz),
-			Color3.fromRGB(150, 156, 166),
-			Enum.Material.Metal
-		)
-		part(m, "BasinWater", Vector3.new(1.2, 0.08, 0.9), sh(-2.2, 3.18, cz), Color3.fromRGB(110, 190, 220)).CastShadow =
-			false
-		-- the ice box of fish at the left end
-		part(m, "IceBox", Vector3.new(1.5, 0.7, 1.2), sh(2.55, 3.05, cz), Color3.fromRGB(70, 130, 200))
-		part(m, "Ice", Vector3.new(1.3, 0.1, 1), sh(2.55, 3.4, cz), ice).CastShadow = false
-		for k = 1, 3 do
-			fish(
-				"IcedFish",
-				sh(2.25 + k * 0.15, 3.52, cz - 0.4 + k * 0.25) * CFrame.Angles(0, k * 0.5, 0),
-				fishCols[k],
-				0.7
-			)
-		end
-		-- a crate of fish under the counter, at its open side
-		part(m, "FishCrate", Vector3.new(1.4, 0.7, 1), sh(hw + 0.9, 0.35, -hd + 0.4), wood, woodMat)
-		for k = 1, 3 do
-			fish(
-				"CrateFish",
-				sh(hw + 0.6 + k * 0.2, 0.8, -hd + 0.2 + k * 0.15) * CFrame.Angles(0, k, 0),
-				fishCols[k],
-				0.7
-			)
-		end
-		-- three fish hung on a line under the front of the roof
-		part(m, "HangBar", Vector3.new(hw * 2 - 1, 0.15, 0.15), sh(0, 5.8, -hd + 0.4), dark, woodMat)
-		for k = -1, 1 do
-			part(m, "HangCord", Vector3.new(0.05, 0.6, 0.05), sh(k * 1.3, 5.45, -hd + 0.4), rope, Enum.Material.Fabric)
-			fish("HungFish", sh(k * 1.3, 4.85, -hd + 0.4) * CFrame.Angles(0, 0, math.pi / 2), fishCols[k + 2], 0.9)
-		end
-		-- a little sign on the roof's front edge: a fish on a board
-		part(
-			m,
-			"SignBoard",
-			Vector3.new(2.4, 0.9, 0.15),
-			sh(0, 6.95, -hd - 0.95) * CFrame.Angles(-0.25, 0, 0),
-			light,
-			woodMat
-		)
-		fish("SignFish", sh(0, 6.95, -hd - 1.05) * CFrame.Angles(-0.25, 0, 0), fishCols[1], 1.3)
-		part(
-			m,
-			"ShedRod",
-			Vector3.new(0.12, 5, 0.12),
-			sh(hw - 0.4, 2.6, hd - 0.5) * CFrame.Angles(-0.15, 0, -0.15),
-			dark,
-			woodMat
-		)
-	end
+	-- (the code-drawn fishing shed that stood at the path's end from 15 gave way to DockStages' worn bait shed and fish
+	-- counter at their real size, 2026-11-24)
 	if level >= 21 then
 		plankRun("BankPath", 13, -15.4, 15, -9.4, 2.6)
 	end

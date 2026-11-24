@@ -1,5 +1,22 @@
 # Status
 
+## 2026-11-24 — the Dock's yard and boathouse inside redesigned for every era, at real size
+
+- **The owner's note**: "tiếp tục đến phần thiết kế cho bến tàu" (as the Garden, Breeding House and Training Hall).
+- **50 Blender pieces**, ten kinds in five eras (`tools/blender/dock_interior.py`): oar rack, workbench, crate stack,
+  bollard, net drying rack, lobster-trap stack, bait shed, fish counter, boat on repair trestles, quay lamp. Placed by
+  `src/server/DockStages.luau`; the code-drawn shed, counter, fish racks, barrels and landing net are gone. The yard
+  grows by level: a net rack at 2, trees at 3, traps at 4, the bait shed and counter at 5, the repair boat at 6, a
+  bench and lamp at 7, a second bollard at 8, flower beds at 9. Details: `docs/areas/village-v2/dock-remodel.md`,
+  first section.
+- **Proof**:
+  - 0 new overlaps and 0 TOO / UNRATED at 15 levels, measured in Edit;
+  - shots at levels 39 and 50, the yard and inside the boathouse;
+  - the scale-checker answered `SCALE OK` in round 2, after two 2.8 m oar racks and a second crate stack filled the
+    hall and the bait shed grew to 6.2-6.5 m in eras 4-5 (the slip boat measured 5.5-7.5 m, already real);
+  - CHECK OK.
+- **Not verified**: fishing at the pier in Play, a phone view, and the owner's eye.
+
 ## 2026-11-24 — the Training Hall's yard and inside redesigned for every era, at real size
 
 - **The owner's note**: "tiếp tục đến phần thiết kế cho nhà luyện tập" (as the Garden and the Breeding House), and

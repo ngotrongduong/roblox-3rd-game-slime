@@ -25837,5 +25837,4416 @@
    }
   },
   "triangles": 696
+ },
+ "BaitShed1": {
+  "objects": {
+   "BaitShed1_Wood": {
+    "size_studs_xyz": [
+     8.976,
+     9.867,
+     8.837
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.933,
+     -0.472
+    ],
+    "triangles": 416,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 78.35
+   },
+   "BaitShed1_Straw": {
+    "size_studs_xyz": [
+     9.438,
+     4.183,
+     8.58
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.824,
+     0.0
+    ],
+    "triangles": 40,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 60.396
+   },
+   "BaitShed1_Canvas": {
+    "size_studs_xyz": [
+     5.434,
+     0.709,
+     1.605
+    ],
+    "centre_studs_xyz": [
+     -1.359,
+     5.348,
+     -4.505
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.79
+   },
+   "BaitShed1_Clay": {
+    "size_studs_xyz": [
+     1.745,
+     0.572,
+     0.059
+    ],
+    "centre_studs_xyz": [
+     -1.559,
+     6.235,
+     -3.818
+    ],
+    "triangles": 20,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.019
+   },
+   "BaitShed1_Rope": {
+    "size_studs_xyz": [
+     5.823,
+     4.334,
+     8.653
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.709,
+     0.0
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.192
+   }
+  },
+  "triangles": 632
+ },
+ "BaitShed2": {
+  "objects": {
+   "BaitShed2_Paint": {
+    "size_studs_xyz": [
+     8.58,
+     10.01,
+     7.436
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.005,
+     0.0
+    ],
+    "triangles": 124,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 61.397
+   },
+   "BaitShed2_Wood": {
+    "size_studs_xyz": [
+     8.294,
+     6.149,
+     7.15
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.075,
+     0.0
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 11.748
+   },
+   "BaitShed2_Trim": {
+    "size_studs_xyz": [
+     9.438,
+     10.555,
+     9.836
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.278,
+     -0.389
+    ],
+    "triangles": 244,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.814
+   },
+   "BaitShed2_Tiles": {
+    "size_studs_xyz": [
+     9.152,
+     3.419,
+     8.294
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.529,
+     0.0
+    ],
+    "triangles": 20,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 17.367
+   },
+   "BaitShed2_Cloth": {
+    "size_studs_xyz": [
+     1.745,
+     0.572,
+     0.059
+    ],
+    "centre_studs_xyz": [
+     -1.559,
+     6.235,
+     -3.818
+    ],
+    "triangles": 20,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.019
+   }
+  },
+  "triangles": 432
+ },
+ "BaitShed3": {
+  "objects": {
+   "BaitShed3_Stone": {
+    "size_studs_xyz": [
+     8.637,
+     11.898,
+     8.637
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.949,
+     -0.572
+    ],
+    "triangles": 580,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 90.748
+   },
+   "BaitShed3_Wood": {
+    "size_studs_xyz": [
+     7.079,
+     6.95,
+     4.061
+    ],
+    "centre_studs_xyz": [
+     0.536,
+     3.475,
+     -3.175
+    ],
+    "triangles": 84,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.264
+   },
+   "BaitShed3_Tiles": {
+    "size_studs_xyz": [
+     9.438,
+     4.484,
+     8.294
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.996,
+     0.0
+    ],
+    "triangles": 40,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 22.993
+   },
+   "BaitShed3_Cloth": {
+    "size_studs_xyz": [
+     5.434,
+     0.709,
+     1.605
+    ],
+    "centre_studs_xyz": [
+     -1.359,
+     5.348,
+     -4.505
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.79
+   },
+   "BaitShed3_Steel": {
+    "size_studs_xyz": [
+     1.745,
+     0.572,
+     0.059
+    ],
+    "centre_studs_xyz": [
+     -1.559,
+     6.235,
+     -3.818
+    ],
+    "triangles": 20,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.019
+   },
+   "BaitShed3_Iron": {
+    "size_studs_xyz": [
+     4.696,
+     4.519,
+     1.922
+    ],
+    "centre_studs_xyz": [
+     -0.546,
+     3.175,
+     -2.82
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.046
+   }
+  },
+  "triangles": 796
+ },
+ "BaitShed4": {
+  "objects": {
+   "BaitShed4_Steel": {
+    "size_studs_xyz": [
+     9.152,
+     10.208,
+     9.181
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.104,
+     -0.3
+    ],
+    "triangles": 416,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 100.662
+   },
+   "BaitShed4_Brass": {
+    "size_studs_xyz": [
+     8.609,
+     5.802,
+     7.836
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.691,
+     0.0
+    ],
+    "triangles": 264,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.055
+   },
+   "BaitShed4_Glass": {
+    "size_studs_xyz": [
+     5.434,
+     0.709,
+     1.605
+    ],
+    "centre_studs_xyz": [
+     -1.359,
+     5.348,
+     -4.505
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.79
+   },
+   "BaitShed4_Goo": {
+    "size_studs_xyz": [
+     3.649,
+     4.848,
+     7.137
+    ],
+    "centre_studs_xyz": [
+     -2.511,
+     4.097,
+     -0.279
+    ],
+    "triangles": 44,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.058
+   },
+   "BaitShed4_Glow": {
+    "size_studs_xyz": [
+     2.288,
+     0.143,
+     0.034
+    ],
+    "centre_studs_xyz": [
+     2.788,
+     6.635,
+     -3.747
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.011
+   },
+   "BaitShed4_Copper": {
+    "size_studs_xyz": [
+     0.686,
+     3.003,
+     0.594
+    ],
+    "centre_studs_xyz": [
+     3.432,
+     10.082,
+     2.574
+    ],
+    "triangles": 38,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.71
+   }
+  },
+  "triangles": 786
+ },
+ "BaitShed5": {
+  "objects": {
+   "BaitShed5_Marble": {
+    "size_studs_xyz": [
+     9.266,
+     10.582,
+     8.122
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.291,
+     0.0
+    ],
+    "triangles": 388,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 90.206
+   },
+   "BaitShed5_Gold": {
+    "size_studs_xyz": [
+     9.785,
+     11.068,
+     9.409
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.534,
+     -0.186
+    ],
+    "triangles": 768,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 7.632
+   },
+   "BaitShed5_Glass": {
+    "size_studs_xyz": [
+     9.152,
+     3.747,
+     8.866
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.88,
+     0.0
+    ],
+    "triangles": 100,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 25.854
+   },
+   "BaitShed5_Egg2": {
+    "size_studs_xyz": [
+     5.434,
+     0.709,
+     1.605
+    ],
+    "centre_studs_xyz": [
+     -1.359,
+     5.348,
+     -4.505
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.79
+   },
+   "BaitShed5_Wood": {
+    "size_studs_xyz": [
+     0.114,
+     6.006,
+     2.288
+    ],
+    "centre_studs_xyz": [
+     1.659,
+     3.146,
+     -2.288
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.572
+   }
+  },
+  "triangles": 1280
+ },
+ "NetDryRack1": {
+  "objects": {
+   "NetDryRack1_Wood": {
+    "size_studs_xyz": [
+     9.152,
+     7.173,
+     1.144
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.587,
+     0.0
+    ],
+    "triangles": 212,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.213
+   },
+   "NetDryRack1_Rope": {
+    "size_studs_xyz": [
+     8.5,
+     3.558,
+     0.792
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.619,
+     -0.15
+    ],
+    "triangles": 480,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.148
+   },
+   "NetDryRack1_Clay": {
+    "size_studs_xyz": [
+     7.022,
+     0.315,
+     0.236
+    ],
+    "centre_studs_xyz": [
+     -0.343,
+     2.86,
+     -0.506
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.061
+   }
+  },
+  "triangles": 836
+ },
+ "NetDryRack2": {
+  "objects": {
+   "NetDryRack2_Paint": {
+    "size_studs_xyz": [
+     8.58,
+     7.007,
+     1.256
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.503,
+     0.0
+    ],
+    "triangles": 148,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.615
+   },
+   "NetDryRack2_Trim": {
+    "size_studs_xyz": [
+     8.58,
+     7.322,
+     0.572
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.661,
+     0.0
+    ],
+    "triangles": 132,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.459
+   },
+   "NetDryRack2_Rope": {
+    "size_studs_xyz": [
+     6.618,
+     3.558,
+     0.08
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.619,
+     -0.506
+    ],
+    "triangles": 192,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.12
+   },
+   "NetDryRack2_Red": {
+    "size_studs_xyz": [
+     6.12,
+     0.315,
+     0.236
+    ],
+    "centre_studs_xyz": [
+     -0.365,
+     2.86,
+     -0.506
+    ],
+    "triangles": 120,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.051
+   }
+  },
+  "triangles": 592
+ },
+ "NetDryRack3": {
+  "objects": {
+   "NetDryRack3_Stone": {
+    "size_studs_xyz": [
+     8.866,
+     0.686,
+     1.144
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.343,
+     0.0
+    ],
+    "triangles": 132,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.971
+   },
+   "NetDryRack3_Iron": {
+    "size_studs_xyz": [
+     9.152,
+     6.621,
+     0.292
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.997,
+     0.0
+    ],
+    "triangles": 488,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.784
+   },
+   "NetDryRack3_Rope": {
+    "size_studs_xyz": [
+     7.476,
+     3.558,
+     0.08
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.619,
+     -0.506
+    ],
+    "triangles": 288,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.134
+   },
+   "NetDryRack3_Wood": {
+    "size_studs_xyz": [
+     7.022,
+     0.315,
+     0.236
+    ],
+    "centre_studs_xyz": [
+     -0.343,
+     2.86,
+     -0.506
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.061
+   }
+  },
+  "triangles": 1052
+ },
+ "NetDryRack4": {
+  "objects": {
+   "NetDryRack4_Steel": {
+    "size_studs_xyz": [
+     8.58,
+     7.007,
+     1.343
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.503,
+     0.0
+    ],
+    "triangles": 180,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.856
+   },
+   "NetDryRack4_Goo": {
+    "size_studs_xyz": [
+     7.522,
+     2.86,
+     0.481
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.718,
+     -0.384
+    ],
+    "triangles": 168,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.078
+   },
+   "NetDryRack4_Brass": {
+    "size_studs_xyz": [
+     8.828,
+     0.286,
+     0.4
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     6.578,
+     0.0
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.061
+   },
+   "NetDryRack4_Glow": {
+    "size_studs_xyz": [
+     8.008,
+     0.057,
+     0.034
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     6.578,
+     -0.129
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.016
+   },
+   "NetDryRack4_Copper": {
+    "size_studs_xyz": [
+     6.332,
+     3.558,
+     0.08
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.619,
+     -0.506
+    ],
+    "triangles": 216,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.133
+   }
+  },
+  "triangles": 648
+ },
+ "NetDryRack5": {
+  "objects": {
+   "NetDryRack5_Marble": {
+    "size_studs_xyz": [
+     9.438,
+     6.921,
+     0.87
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.461,
+     0.0
+    ],
+    "triangles": 344,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.91
+   },
+   "NetDryRack5_Gold": {
+    "size_studs_xyz": [
+     9.152,
+     6.807,
+     1.025
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.747,
+     -0.112
+    ],
+    "triangles": 804,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.497
+   },
+   "NetDryRack5_Egg2": {
+    "size_studs_xyz": [
+     7.476,
+     3.558,
+     0.08
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.619,
+     -0.506
+    ],
+    "triangles": 288,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.134
+   }
+  },
+  "triangles": 1436
+ },
+ "FishCounter1": {
+  "objects": {
+   "FishCounter1_Wood": {
+    "size_studs_xyz": [
+     5.148,
+     2.895,
+     2.016
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.441,
+     -0.007
+    ],
+    "triangles": 284,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.472
+   },
+   "FishCounter1_Rope": {
+    "size_studs_xyz": [
+     4.278,
+     1.553,
+     1.336
+    ],
+    "centre_studs_xyz": [
+     -0.338,
+     0.98,
+     -0.296
+    ],
+    "triangles": 228,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.021
+   },
+   "FishCounter1_Cloud": {
+    "size_studs_xyz": [
+     2.059,
+     0.243,
+     1.03
+    ],
+    "centre_studs_xyz": [
+     -1.144,
+     2.896,
+     0.0
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.257
+   },
+   "FishCounter1_Clay": {
+    "size_studs_xyz": [
+     3.135,
+     0.232,
+     0.705
+    ],
+    "centre_studs_xyz": [
+     -0.32,
+     2.881,
+     -0.003
+    ],
+    "triangles": 96,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.019
+   },
+   "FishCounter1_Bark": {
+    "size_studs_xyz": [
+     1.43,
+     0.143,
+     1.03
+    ],
+    "centre_studs_xyz": [
+     1.001,
+     2.774,
+     -0.143
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.128
+   },
+   "FishCounter1_Steel": {
+    "size_studs_xyz": [
+     0.572,
+     0.034,
+     0.072
+    ],
+    "centre_studs_xyz": [
+     1.43,
+     2.817,
+     0.0
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   }
+  },
+  "triangles": 788
+ },
+ "FishCounter2": {
+  "objects": {
+   "FishCounter2_Trim": {
+    "size_studs_xyz": [
+     5.148,
+     2.686,
+     2.002
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.546,
+     0.0
+    ],
+    "triangles": 308,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.636
+   },
+   "FishCounter2_Paint": {
+    "size_studs_xyz": [
+     5.048,
+     2.574,
+     1.83
+    ],
+    "centre_studs_xyz": [
+     -0.05,
+     1.287,
+     0.0
+    ],
+    "triangles": 224,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 13.532
+   },
+   "FishCounter2_Brass": {
+    "size_studs_xyz": [
+     1.544,
+     0.286,
+     0.057
+    ],
+    "centre_studs_xyz": [
+     -0.715,
+     1.43,
+     -0.958
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.004
+   },
+   "FishCounter2_Cloud": {
+    "size_studs_xyz": [
+     2.059,
+     0.243,
+     1.03
+    ],
+    "centre_studs_xyz": [
+     -1.144,
+     2.896,
+     0.0
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.257
+   },
+   "FishCounter2_Cloth": {
+    "size_studs_xyz": [
+     1.535,
+     0.103,
+     0.705
+    ],
+    "centre_studs_xyz": [
+     -1.12,
+     2.946,
+     -0.003
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.016
+   },
+   "FishCounter2_Bark": {
+    "size_studs_xyz": [
+     1.43,
+     0.143,
+     1.03
+    ],
+    "centre_studs_xyz": [
+     1.001,
+     2.774,
+     -0.143
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.128
+   },
+   "FishCounter2_Steel": {
+    "size_studs_xyz": [
+     0.572,
+     0.034,
+     0.072
+    ],
+    "centre_studs_xyz": [
+     1.43,
+     2.817,
+     0.0
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   },
+   "FishCounter2_Clay": {
+    "size_studs_xyz": [
+     0.675,
+     0.103,
+     0.168
+    ],
+    "centre_studs_xyz": [
+     0.909,
+     2.817,
+     -0.257
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
+   }
+  },
+  "triangles": 832
+ },
+ "FishCounter3": {
+  "objects": {
+   "FishCounter3_Stone": {
+    "size_studs_xyz": [
+     5.148,
+     0.114,
+     2.002
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.66,
+     0.0
+    ],
+    "triangles": 44,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.162
+   },
+   "FishCounter3_Iron": {
+    "size_studs_xyz": [
+     4.776,
+     2.574,
+     1.922
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.287,
+     0.0
+    ],
+    "triangles": 484,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.666
+   },
+   "FishCounter3_Wood": {
+    "size_studs_xyz": [
+     4.104,
+     1.001,
+     1.43
+    ],
+    "centre_studs_xyz": [
+     -0.236,
+     0.501,
+     0.0
+    ],
+    "triangles": 92,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.529
+   },
+   "FishCounter3_Steel": {
+    "size_studs_xyz": [
+     4.004,
+     0.295,
+     1.201
+    ],
+    "centre_studs_xyz": [
+     -0.286,
+     2.85,
+     0.0
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.314
+   },
+   "FishCounter3_Cloud": {
+    "size_studs_xyz": [
+     2.059,
+     0.243,
+     1.03
+    ],
+    "centre_studs_xyz": [
+     -1.144,
+     2.896,
+     0.0
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.257
+   },
+   "FishCounter3_Bark": {
+    "size_studs_xyz": [
+     1.43,
+     0.143,
+     1.03
+    ],
+    "centre_studs_xyz": [
+     1.001,
+     2.774,
+     -0.143
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.128
+   },
+   "FishCounter3_Clay": {
+    "size_studs_xyz": [
+     0.675,
+     0.103,
+     0.168
+    ],
+    "centre_studs_xyz": [
+     0.909,
+     2.817,
+     -0.257
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
+   }
+  },
+  "triangles": 956
+ },
+ "FishCounter4": {
+  "objects": {
+   "FishCounter4_Steel": {
+    "size_studs_xyz": [
+     5.165,
+     3.947,
+     2.002
+    ],
+    "centre_studs_xyz": [
+     -0.009,
+     1.973,
+     0.0
+    ],
+    "triangles": 348,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 16.808
+   },
+   "FishCounter4_Goo": {
+    "size_studs_xyz": [
+     3.289,
+     2.331,
+     1.979
+    ],
+    "centre_studs_xyz": [
+     -1.072,
+     3.125,
+     0.069
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.034
+   },
+   "FishCounter4_Glass": {
+    "size_studs_xyz": [
+     2.86,
+     0.086,
+     1.43
+    ],
+    "centre_studs_xyz": [
+     -0.858,
+     2.731,
+     0.0
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.351
+   },
+   "FishCounter4_Copper": {
+    "size_studs_xyz": [
+     0.577,
+     2.121,
+     0.143
+    ],
+    "centre_studs_xyz": [
+     2.29,
+     1.347,
+     -0.286
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.034
+   },
+   "FishCounter4_Cloud": {
+    "size_studs_xyz": [
+     2.059,
+     0.243,
+     1.03
+    ],
+    "centre_studs_xyz": [
+     -1.144,
+     2.896,
+     0.0
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.257
+   },
+   "FishCounter4_Clay": {
+    "size_studs_xyz": [
+     3.135,
+     0.232,
+     0.705
+    ],
+    "centre_studs_xyz": [
+     -0.32,
+     2.881,
+     -0.003
+    ],
+    "triangles": 96,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.019
+   },
+   "FishCounter4_Wood": {
+    "size_studs_xyz": [
+     1.43,
+     0.086,
+     1.03
+    ],
+    "centre_studs_xyz": [
+     1.001,
+     2.746,
+     -0.143
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.126
+   },
+   "FishCounter4_Brass": {
+    "size_studs_xyz": [
+     1.029,
+     2.631,
+     1.029
+    ],
+    "centre_studs_xyz": [
+     1.287,
+     1.519,
+     -0.143
+    ],
+    "triangles": 192,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.02
+   },
+   "FishCounter4_Bark": {
+    "size_studs_xyz": [
+     0.286,
+     0.057,
+     0.086
+    ],
+    "centre_studs_xyz": [
+     1.087,
+     2.817,
+     0.0
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   }
+  },
+  "triangles": 936
+ },
+ "FishCounter5": {
+  "objects": {
+   "FishCounter5_Marble": {
+    "size_studs_xyz": [
+     5.148,
+     2.717,
+     2.002
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.359,
+     0.0
+    ],
+    "triangles": 248,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.748
+   },
+   "FishCounter5_Gold": {
+    "size_studs_xyz": [
+     5.148,
+     4.004,
+     1.965
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.002,
+     -0.053
+    ],
+    "triangles": 680,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.584
+   },
+   "FishCounter5_Glow": {
+    "size_studs_xyz": [
+     0.4,
+     0.4,
+     0.4
+    ],
+    "centre_studs_xyz": [
+     -2.431,
+     4.147,
+     0.858
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.026
+   },
+   "FishCounter5_Cloud": {
+    "size_studs_xyz": [
+     2.059,
+     0.243,
+     1.03
+    ],
+    "centre_studs_xyz": [
+     -1.144,
+     2.896,
+     0.0
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.257
+   },
+   "FishCounter5_Bark": {
+    "size_studs_xyz": [
+     1.43,
+     0.143,
+     1.03
+    ],
+    "centre_studs_xyz": [
+     1.001,
+     2.774,
+     -0.143
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.128
+   },
+   "FishCounter5_Steel": {
+    "size_studs_xyz": [
+     0.572,
+     0.034,
+     0.072
+    ],
+    "centre_studs_xyz": [
+     1.43,
+     2.817,
+     0.0
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   },
+   "FishCounter5_Clay": {
+    "size_studs_xyz": [
+     0.675,
+     0.103,
+     0.168
+    ],
+    "centre_studs_xyz": [
+     0.909,
+     2.817,
+     -0.257
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
+   }
+  },
+  "triangles": 1180
+ },
+ "CrateStack1": {
+  "objects": {
+   "CrateStack1_Wood": {
+    "size_studs_xyz": [
+     5.148,
+     3.518,
+     2.002
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.759,
+     0.0
+    ],
+    "triangles": 216,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 22.367
+   },
+   "CrateStack1_Rope": {
+    "size_studs_xyz": [
+     5.228,
+     2.86,
+     1.909
+    ],
+    "centre_studs_xyz": [
+     0.017,
+     1.813,
+     -0.004
+    ],
+    "triangles": 336,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.012
+   }
+  },
+  "triangles": 552
+ },
+ "CrateStack2": {
+  "objects": {
+   "CrateStack2_Wood": {
+    "size_studs_xyz": [
+     4.862,
+     2.717,
+     2.002
+    ],
+    "centre_studs_xyz": [
+     0.143,
+     1.359,
+     0.0
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.225
+   },
+   "CrateStack2_Paint": {
+    "size_studs_xyz": [
+     4.147,
+     3.289,
+     1.827
+    ],
+    "centre_studs_xyz": [
+     -0.5,
+     1.873,
+     0.0
+    ],
+    "triangles": 132,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 16.137
+   },
+   "CrateStack2_Trim": {
+    "size_studs_xyz": [
+     5.161,
+     2.746,
+     1.9
+    ],
+    "centre_studs_xyz": [
+     -0.017,
+     1.87,
+     0.0
+    ],
+    "triangles": 232,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.953
+   }
+  },
+  "triangles": 436
+ },
+ "CrateStack3": {
+  "objects": {
+   "CrateStack3_Wood": {
+    "size_studs_xyz": [
+     5.148,
+     3.518,
+     2.002
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.759,
+     0.0
+    ],
+    "triangles": 204,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 22.362
+   },
+   "CrateStack3_Iron": {
+    "size_studs_xyz": [
+     5.161,
+     2.86,
+     1.908
+    ],
+    "centre_studs_xyz": [
+     -0.017,
+     1.813,
+     -0.004
+    ],
+    "triangles": 268,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.986
+   }
+  },
+  "triangles": 472
+ },
+ "CrateStack4": {
+  "objects": {
+   "CrateStack4_Wood": {
+    "size_studs_xyz": [
+     4.004,
+     0.229,
+     2.002
+    ],
+    "centre_studs_xyz": [
+     -0.286,
+     0.114,
+     0.0
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.834
+   },
+   "CrateStack4_Steel": {
+    "size_studs_xyz": [
+     5.148,
+     3.518,
+     1.827
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.759,
+     0.0
+    ],
+    "triangles": 192,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 20.528
+   },
+   "CrateStack4_Brass": {
+    "size_studs_xyz": [
+     5.188,
+     2.746,
+     1.9
+    ],
+    "centre_studs_xyz": [
+     -0.003,
+     1.87,
+     0.0
+    ],
+    "triangles": 356,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.962
+   },
+   "CrateStack4_Goo": {
+    "size_studs_xyz": [
+     4.16,
+     1.502,
+     0.838
+    ],
+    "centre_studs_xyz": [
+     -0.208,
+     2.138,
+     -0.476
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.012
+   },
+   "CrateStack4_Glow": {
+    "size_studs_xyz": [
+     0.286,
+     0.114,
+     0.079
+    ],
+    "centre_studs_xyz": [
+     -0.429,
+     2.86,
+     -0.801
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   }
+  },
+  "triangles": 620
+ },
+ "CrateStack5": {
+  "objects": {
+   "CrateStack5_Marble": {
+    "size_studs_xyz": [
+     5.148,
+     3.489,
+     2.002
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.745,
+     0.0
+    ],
+    "triangles": 308,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 21.177
+   },
+   "CrateStack5_Gold": {
+    "size_studs_xyz": [
+     4.676,
+     3.017,
+     1.802
+    ],
+    "centre_studs_xyz": [
+     0.064,
+     1.737,
+     -0.014
+    ],
+    "triangles": 596,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.516
+   }
+  },
+  "triangles": 904
+ },
+ "OarRack1": {
+  "objects": {
+   "OarRack1_Bark": {
+    "size_studs_xyz": [
+     3.001,
+     5.007,
+     0.187
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.788,
+     0.019
+    ],
+    "triangles": 80,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.283
+   },
+   "OarRack1_Rope": {
+    "size_studs_xyz": [
+     3.1,
+     0.807,
+     0.208
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.632,
+     0.0
+    ],
+    "triangles": 360,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.025
+   },
+   "OarRack1_Wood": {
+    "size_studs_xyz": [
+     4.576,
+     6.864,
+     0.858
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.432,
+     0.0
+    ],
+    "triangles": 260,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.981
+   }
+  },
+  "triangles": 700
+ },
+ "OarRack2": {
+  "objects": {
+   "OarRack2_Paint": {
+    "size_studs_xyz": [
+     4.347,
+     6.292,
+     0.858
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.146,
+     0.0
+    ],
+    "triangles": 252,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.101
+   },
+   "OarRack2_Trim": {
+    "size_studs_xyz": [
+     4.404,
+     6.793,
+     0.781
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.468,
+     -0.061
+    ],
+    "triangles": 504,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.132
+   },
+   "OarRack2_Egg2": {
+    "size_studs_xyz": [
+     1.516,
+     1.721,
+     0.486
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.861,
+     0.086
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.109
+   }
+  },
+  "triangles": 804
+ },
+ "OarRack3": {
+  "objects": {
+   "OarRack3_Bark": {
+    "size_studs_xyz": [
+     3.001,
+     5.007,
+     0.187
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.788,
+     0.019
+    ],
+    "triangles": 80,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.283
+   },
+   "OarRack3_Rope": {
+    "size_studs_xyz": [
+     3.1,
+     0.807,
+     0.208
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.632,
+     0.0
+    ],
+    "triangles": 360,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.025
+   },
+   "OarRack3_Wood": {
+    "size_studs_xyz": [
+     2.946,
+     2.293,
+     0.486
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.718,
+     0.086
+    ],
+    "triangles": 120,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.272
+   },
+   "OarRack3_Iron": {
+    "size_studs_xyz": [
+     4.341,
+     6.554,
+     1.252
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.601,
+     0.0
+    ],
+    "triangles": 340,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.357
+   },
+   "OarRack3_Stone": {
+    "size_studs_xyz": [
+     4.29,
+     0.343,
+     0.972
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.172,
+     0.0
+    ],
+    "triangles": 44,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.396
+   }
+  },
+  "triangles": 944
+ },
+ "OarRack4": {
+  "objects": {
+   "OarRack4_Steel": {
+    "size_studs_xyz": [
+     4.319,
+     6.864,
+     0.972
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.432,
+     0.0
+    ],
+    "triangles": 404,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.167
+   },
+   "OarRack4_Brass": {
+    "size_studs_xyz": [
+     4.341,
+     3.704,
+     0.484
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.081,
+     -0.138
+    ],
+    "triangles": 424,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.057
+   },
+   "OarRack4_Goo": {
+    "size_studs_xyz": [
+     3.718,
+     6.778,
+     0.643
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.489,
+     -0.187
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.047
+   }
+  },
+  "triangles": 900
+ },
+ "OarRack5": {
+  "objects": {
+   "OarRack5_Marble": {
+    "size_studs_xyz": [
+     4.919,
+     5.292,
+     1.03
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.646,
+     0.0
+    ],
+    "triangles": 276,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.061
+   },
+   "OarRack5_Gold": {
+    "size_studs_xyz": [
+     4.868,
+     6.735,
+     0.887
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.511,
+     -0.094
+    ],
+    "triangles": 632,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.113
+   },
+   "OarRack5_Wood": {
+    "size_studs_xyz": [
+     2.946,
+     2.293,
+     0.486
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.718,
+     0.086
+    ],
+    "triangles": 120,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.272
+   }
+  },
+  "triangles": 1028
+ },
+ "BoatRepair1": {
+  "objects": {
+   "BoatRepair1_Wood": {
+    "size_studs_xyz": [
+     10.296,
+     3.556,
+     3.792
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.74,
+     0.0
+    ],
+    "triangles": 264,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 32.705
+   },
+   "BoatRepair1_Rope": {
+    "size_studs_xyz": [
+     4.29,
+     1.683,
+     3.867
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.643,
+     0.0
+    ],
+    "triangles": 204,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.623
+   },
+   "BoatRepair1_Clay": {
+    "size_studs_xyz": [
+     0.744,
+     0.944,
+     0.744
+    ],
+    "centre_studs_xyz": [
+     4.004,
+     0.472,
+     -2.288
+    ],
+    "triangles": 116,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.064
+   },
+   "BoatRepair1_Red": {
+    "size_studs_xyz": [
+     0.658,
+     0.043,
+     0.658
+    ],
+    "centre_studs_xyz": [
+     4.004,
+     0.508,
+     -2.288
+    ],
+    "triangles": 32,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.013
+   },
+   "BoatRepair1_Bark": {
+    "size_studs_xyz": [
+     0.458,
+     0.223,
+     1.13
+    ],
+    "centre_studs_xyz": [
+     -3.718,
+     0.172,
+     -2.71
+    ],
+    "triangles": 36,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.027
+   }
+  },
+  "triangles": 652
+ },
+ "BoatRepair2": {
+  "objects": {
+   "BoatRepair2_Egg2": {
+    "size_studs_xyz": [
+     10.296,
+     1.788,
+     3.718
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.696,
+     0.0
+    ],
+    "triangles": 124,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 34.54
+   },
+   "BoatRepair2_Trim": {
+    "size_studs_xyz": [
+     9.152,
+     3.739,
+     4.593
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.87,
+     -0.363
+    ],
+    "triangles": 364,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.002
+   },
+   "BoatRepair2_Paint": {
+    "size_studs_xyz": [
+     5.777,
+     1.84,
+     3.792
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.882,
+     0.0
+    ],
+    "triangles": 96,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.129
+   },
+   "BoatRepair2_Red": {
+    "size_studs_xyz": [
+     0.658,
+     0.043,
+     0.658
+    ],
+    "centre_studs_xyz": [
+     4.004,
+     0.508,
+     -2.288
+    ],
+    "triangles": 32,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.013
+   },
+   "BoatRepair2_Bark": {
+    "size_studs_xyz": [
+     0.458,
+     0.223,
+     1.13
+    ],
+    "centre_studs_xyz": [
+     -3.718,
+     0.172,
+     -2.71
+    ],
+    "triangles": 36,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.027
+   }
+  },
+  "triangles": 652
+ },
+ "BoatRepair3": {
+  "objects": {
+   "BoatRepair3_Wood": {
+    "size_studs_xyz": [
+     10.296,
+     1.534,
+     3.718
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.569,
+     0.0
+    ],
+    "triangles": 124,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 31.262
+   },
+   "BoatRepair3_Iron": {
+    "size_studs_xyz": [
+     9.152,
+     3.556,
+     4.593
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.74,
+     -0.363
+    ],
+    "triangles": 460,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.131
+   },
+   "BoatRepair3_Stone": {
+    "size_studs_xyz": [
+     6.006,
+     0.229,
+     4.118
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.114,
+     0.0
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.281
+   },
+   "BoatRepair3_Red": {
+    "size_studs_xyz": [
+     0.658,
+     0.043,
+     0.658
+    ],
+    "centre_studs_xyz": [
+     4.004,
+     0.508,
+     -2.288
+    ],
+    "triangles": 32,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.013
+   },
+   "BoatRepair3_Bark": {
+    "size_studs_xyz": [
+     0.458,
+     0.223,
+     1.13
+    ],
+    "centre_studs_xyz": [
+     -3.718,
+     0.172,
+     -2.71
+    ],
+    "triangles": 36,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.027
+   }
+  },
+  "triangles": 828
+ },
+ "BoatRepair4": {
+  "objects": {
+   "BoatRepair4_Steel": {
+    "size_studs_xyz": [
+     10.296,
+     3.754,
+     3.792
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.839,
+     0.0
+    ],
+    "triangles": 220,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 40.195
+   },
+   "BoatRepair4_Brass": {
+    "size_studs_xyz": [
+     7.866,
+     3.604,
+     4.593
+    ],
+    "centre_studs_xyz": [
+     0.443,
+     1.802,
+     -0.363
+    ],
+    "triangles": 420,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.689
+   },
+   "BoatRepair4_Goo": {
+    "size_studs_xyz": [
+     9.152,
+     3.411,
+     2.717
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.191,
+     -1.258
+    ],
+    "triangles": 76,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.328
+   },
+   "BoatRepair4_Bark": {
+    "size_studs_xyz": [
+     0.103,
+     0.109,
+     1.001
+    ],
+    "centre_studs_xyz": [
+     -3.713,
+     0.114,
+     -2.646
+    ],
+    "triangles": 16,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.008
+   },
+   "BoatRepair4_Iron": {
+    "size_studs_xyz": [
+     0.458,
+     0.223,
+     0.257
+    ],
+    "centre_studs_xyz": [
+     -3.718,
+     0.172,
+     -3.146
+    ],
+    "triangles": 20,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.02
+   }
+  },
+  "triangles": 752
+ },
+ "BoatRepair5": {
+  "objects": {
+   "BoatRepair5_Marble": {
+    "size_studs_xyz": [
+     10.296,
+     3.373,
+     3.792
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.649,
+     0.0
+    ],
+    "triangles": 220,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 32.391
+   },
+   "BoatRepair5_Gold": {
+    "size_studs_xyz": [
+     10.281,
+     4.176,
+     4.593
+    ],
+    "centre_studs_xyz": [
+     -0.565,
+     2.088,
+     -0.363
+    ],
+    "triangles": 460,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.212
+   },
+   "BoatRepair5_Red": {
+    "size_studs_xyz": [
+     0.658,
+     0.043,
+     0.658
+    ],
+    "centre_studs_xyz": [
+     4.004,
+     0.508,
+     -2.288
+    ],
+    "triangles": 32,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.013
+   },
+   "BoatRepair5_Bark": {
+    "size_studs_xyz": [
+     0.103,
+     0.109,
+     1.001
+    ],
+    "centre_studs_xyz": [
+     -3.713,
+     0.114,
+     -2.646
+    ],
+    "triangles": 16,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.008
+   },
+   "BoatRepair5_Iron": {
+    "size_studs_xyz": [
+     0.458,
+     0.223,
+     0.257
+    ],
+    "centre_studs_xyz": [
+     -3.718,
+     0.172,
+     -3.146
+    ],
+    "triangles": 20,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.02
+   }
+  },
+  "triangles": 748
+ },
+ "Bollard1": {
+  "objects": {
+   "Bollard1_Wood": {
+    "size_studs_xyz": [
+     0.972,
+     2.174,
+     0.972
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.087,
+     0.0
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.34
+   },
+   "Bollard1_Rope": {
+    "size_studs_xyz": [
+     1.562,
+     1.859,
+     1.542
+    ],
+    "centre_studs_xyz": [
+     0.152,
+     0.901,
+     -0.172
+    ],
+    "triangles": 420,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.229
+   }
+  },
+  "triangles": 468
+ },
+ "Bollard2": {
+  "objects": {
+   "Bollard2_Paint": {
+    "size_studs_xyz": [
+     1.144,
+     2.116,
+     1.088
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.058,
+     0.0
+    ],
+    "triangles": 120,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.39
+   },
+   "Bollard2_Trim": {
+    "size_studs_xyz": [
+     1.287,
+     1.745,
+     1.224
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.915,
+     0.0
+    ],
+    "triangles": 160,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.066
+   },
+   "Bollard2_Rope": {
+    "size_studs_xyz": [
+     1.501,
+     0.786,
+     1.229
+    ],
+    "centre_studs_xyz": [
+     0.193,
+     0.379,
+     -0.084
+    ],
+    "triangles": 264,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.137
+   }
+  },
+  "triangles": 544
+ },
+ "Bollard3": {
+  "objects": {
+   "Bollard3_Stone": {
+    "size_studs_xyz": [
+     1.602,
+     0.286,
+     1.602
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.143,
+     0.0
+    ],
+    "triangles": 44,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.712
+   },
+   "Bollard3_Iron": {
+    "size_studs_xyz": [
+     1.373,
+     1.83,
+     1.306
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.201,
+     0.0
+    ],
+    "triangles": 220,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.233
+   },
+   "Bollard3_Rope": {
+    "size_studs_xyz": [
+     1.429,
+     1.015,
+     1.161
+    ],
+    "centre_studs_xyz": [
+     0.228,
+     0.722,
+     -0.118
+    ],
+    "triangles": 264,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.122
+   }
+  },
+  "triangles": 528
+ },
+ "Bollard4": {
+  "objects": {
+   "Bollard4_Steel": {
+    "size_studs_xyz": [
+     1.602,
+     1.773,
+     1.602
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.887,
+     0.0
+    ],
+    "triangles": 120,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.492
+   },
+   "Bollard4_Goo": {
+    "size_studs_xyz": [
+     1.001,
+     0.114,
+     1.001
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.858,
+     0.0
+    ],
+    "triangles": 96,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.017
+   },
+   "Bollard4_Brass": {
+    "size_studs_xyz": [
+     1.716,
+     1.945,
+     1.716
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.144,
+     0.0
+    ],
+    "triangles": 288,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.346
+   },
+   "Bollard4_Rope": {
+    "size_studs_xyz": [
+     1.505,
+     1.416,
+     1.386
+    ],
+    "centre_studs_xyz": [
+     0.181,
+     0.694,
+     -0.149
+    ],
+    "triangles": 264,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.151
+   }
+  },
+  "triangles": 768
+ },
+ "Bollard5": {
+  "objects": {
+   "Bollard5_Marble": {
+    "size_studs_xyz": [
+     1.487,
+     1.716,
+     1.487
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.858,
+     0.0
+    ],
+    "triangles": 120,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.378
+   },
+   "Bollard5_Gold": {
+    "size_studs_xyz": [
+     1.613,
+     2.122,
+     1.613
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.17,
+     0.0
+    ],
+    "triangles": 328,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.351
+   },
+   "Bollard5_Rope": {
+    "size_studs_xyz": [
+     1.492,
+     0.901,
+     1.312
+    ],
+    "centre_studs_xyz": [
+     0.189,
+     0.436,
+     -0.126
+    ],
+    "triangles": 264,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.14
+   }
+  },
+  "triangles": 712
+ },
+ "TrapStack1": {
+  "objects": {
+   "TrapStack1_Wood": {
+    "size_studs_xyz": [
+     3.575,
+     2.889,
+     1.773
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.444,
+     0.0
+    ],
+    "triangles": 648,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.922
+   },
+   "TrapStack1_Rope": {
+    "size_studs_xyz": [
+     2.591,
+     2.773,
+     1.547
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.687,
+     -0.101
+    ],
+    "triangles": 324,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.066
+   },
+   "TrapStack1_Clay": {
+    "size_studs_xyz": [
+     0.744,
+     0.744,
+     0.744
+    ],
+    "centre_studs_xyz": [
+     -0.286,
+     3.175,
+     0.0
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.165
+   }
+  },
+  "triangles": 1020
+ },
+ "TrapStack2": {
+  "objects": {
+   "TrapStack2_Wood": {
+    "size_studs_xyz": [
+     3.575,
+     0.257,
+     1.773
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.129,
+     0.0
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.498
+   },
+   "TrapStack2_Paint": {
+    "size_studs_xyz": [
+     3.375,
+     2.631,
+     1.43
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.573,
+     0.0
+    ],
+    "triangles": 576,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.424
+   },
+   "TrapStack2_Trim": {
+    "size_studs_xyz": [
+     2.591,
+     2.583,
+     1.433
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.592,
+     -0.044
+    ],
+    "triangles": 312,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.062
+   },
+   "TrapStack2_Red": {
+    "size_studs_xyz": [
+     0.744,
+     0.744,
+     0.744
+    ],
+    "centre_studs_xyz": [
+     -0.286,
+     3.175,
+     0.0
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.165
+   },
+   "TrapStack2_White": {
+    "size_studs_xyz": [
+     0.858,
+     0.114,
+     0.858
+    ],
+    "centre_studs_xyz": [
+     -0.286,
+     3.175,
+     0.0
+    ],
+    "triangles": 64,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.014
+   },
+   "TrapStack2_Rope": {
+    "size_studs_xyz": [
+     1.222,
+     2.55,
+     0.901
+    ],
+    "centre_studs_xyz": [
+     0.288,
+     1.798,
+     -0.424
+    ],
+    "triangles": 36,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.013
+   }
+  },
+  "triangles": 1108
+ },
+ "TrapStack3": {
+  "objects": {
+   "TrapStack3_Wood": {
+    "size_studs_xyz": [
+     3.575,
+     0.257,
+     1.773
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.129,
+     0.0
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.498
+   },
+   "TrapStack3_Iron": {
+    "size_studs_xyz": [
+     3.461,
+     2.657,
+     1.516
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.586,
+     0.0
+    ],
+    "triangles": 1056,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.352
+   },
+   "TrapStack3_Red": {
+    "size_studs_xyz": [
+     0.744,
+     0.744,
+     0.744
+    ],
+    "centre_studs_xyz": [
+     -0.286,
+     3.175,
+     0.0
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.165
+   },
+   "TrapStack3_Rope": {
+    "size_studs_xyz": [
+     1.222,
+     2.55,
+     0.901
+    ],
+    "centre_studs_xyz": [
+     0.288,
+     1.798,
+     -0.424
+    ],
+    "triangles": 36,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.013
+   }
+  },
+  "triangles": 1212
+ },
+ "TrapStack4": {
+  "objects": {
+   "TrapStack4_Wood": {
+    "size_studs_xyz": [
+     3.575,
+     0.257,
+     1.773
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.129,
+     0.0
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.498
+   },
+   "TrapStack4_Steel": {
+    "size_studs_xyz": [
+     3.375,
+     2.631,
+     1.43
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.573,
+     0.0
+    ],
+    "triangles": 576,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.424
+   },
+   "TrapStack4_Brass": {
+    "size_studs_xyz": [
+     2.591,
+     2.583,
+     1.381
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.592,
+     -0.019
+    ],
+    "triangles": 288,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.053
+   },
+   "TrapStack4_Goo": {
+    "size_studs_xyz": [
+     2.574,
+     0.114,
+     0.034
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.686,
+     -0.749
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.007
+   },
+   "TrapStack4_Glow": {
+    "size_studs_xyz": [
+     0.744,
+     0.744,
+     0.744
+    ],
+    "centre_studs_xyz": [
+     -0.286,
+     3.175,
+     0.0
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.165
+   },
+   "TrapStack4_Rope": {
+    "size_studs_xyz": [
+     1.222,
+     2.55,
+     0.901
+    ],
+    "centre_studs_xyz": [
+     0.288,
+     1.798,
+     -0.424
+    ],
+    "triangles": 36,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.013
+   }
+  },
+  "triangles": 1044
+ },
+ "TrapStack5": {
+  "objects": {
+   "TrapStack5_Marble": {
+    "size_studs_xyz": [
+     3.575,
+     0.257,
+     1.773
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.129,
+     0.0
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.498
+   },
+   "TrapStack5_Gold": {
+    "size_studs_xyz": [
+     3.461,
+     3.289,
+     1.516
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.902,
+     0.0
+    ],
+    "triangles": 1104,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.517
+   },
+   "TrapStack5_Rope": {
+    "size_studs_xyz": [
+     1.222,
+     2.55,
+     0.901
+    ],
+    "centre_studs_xyz": [
+     0.288,
+     1.798,
+     -0.424
+    ],
+    "triangles": 36,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.013
+   }
+  },
+  "triangles": 1212
+ },
+ "DockLamp1": {
+  "objects": {
+   "DockLamp1_Wood": {
+    "size_studs_xyz": [
+     1.659,
+     7.236,
+     1.144
+    ],
+    "centre_studs_xyz": [
+     0.257,
+     3.618,
+     0.0
+    ],
+    "triangles": 88,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.449
+   },
+   "DockLamp1_Rope": {
+    "size_studs_xyz": [
+     0.578,
+     0.092,
+     0.5
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.72,
+     0.0
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.005
+   },
+   "DockLamp1_Iron": {
+    "size_studs_xyz": [
+     0.686,
+     1.444,
+     0.686
+    ],
+    "centre_studs_xyz": [
+     1.087,
+     7.243,
+     0.0
+    ],
+    "triangles": 112,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.151
+   },
+   "DockLamp1_Glow": {
+    "size_studs_xyz": [
+     0.343,
+     0.343,
+     0.343
+    ],
+    "centre_studs_xyz": [
+     1.087,
+     7.007,
+     0.0
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.016
+   }
+  },
+  "triangles": 296
+ },
+ "DockLamp2": {
+  "objects": {
+   "DockLamp2_Paint": {
+    "size_studs_xyz": [
+     1.254,
+     7.436,
+     1.03
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.718,
+     0.0
+    ],
+    "triangles": 84,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.346
+   },
+   "DockLamp2_Trim": {
+    "size_studs_xyz": [
+     1.144,
+     8.151,
+     1.144
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.633,
+     0.0
+    ],
+    "triangles": 168,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.213
+   },
+   "DockLamp2_Glass": {
+    "size_studs_xyz": [
+     0.684,
+     0.629,
+     0.684
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     7.894,
+     0.0
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.294
+   },
+   "DockLamp2_Glow": {
+    "size_studs_xyz": [
+     0.446,
+     0.446,
+     0.446
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     7.836,
+     0.0
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.036
+   }
+  },
+  "triangles": 312
+ },
+ "DockLamp3": {
+  "objects": {
+   "DockLamp3_Stone": {
+    "size_studs_xyz": [
+     1.144,
+     0.572,
+     1.144
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.286,
+     0.0
+    ],
+    "triangles": 44,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.731
+   },
+   "DockLamp3_Iron": {
+    "size_studs_xyz": [
+     1.802,
+     7.508,
+     0.801
+    ],
+    "centre_studs_xyz": [
+     0.5,
+     4.326,
+     0.0
+    ],
+    "triangles": 464,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.917
+   },
+   "DockLamp3_Glass": {
+    "size_studs_xyz": [
+     0.579,
+     0.858,
+     0.579
+    ],
+    "centre_studs_xyz": [
+     1.03,
+     7.15,
+     0.0
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.288
+   },
+   "DockLamp3_Glow": {
+    "size_studs_xyz": [
+     0.378,
+     0.378,
+     0.378
+    ],
+    "centre_studs_xyz": [
+     1.03,
+     7.093,
+     0.0
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.022
+   }
+  },
+  "triangles": 568
+ },
+ "DockLamp4": {
+  "objects": {
+   "DockLamp4_Steel": {
+    "size_studs_xyz": [
+     1.462,
+     7.786,
+     1.144
+    ],
+    "centre_studs_xyz": [
+     0.159,
+     3.893,
+     0.0
+    ],
+    "triangles": 92,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.79
+   },
+   "DockLamp4_Goo": {
+    "size_studs_xyz": [
+     1.323,
+     6.106,
+     0.816
+    ],
+    "centre_studs_xyz": [
+     0.626,
+     4.626,
+     0.0
+    ],
+    "triangles": 104,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.014
+   },
+   "DockLamp4_Brass": {
+    "size_studs_xyz": [
+     0.446,
+     0.103,
+     0.446
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     6.864,
+     0.0
+    ],
+    "triangles": 64,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.005
+   },
+   "DockLamp4_Glass": {
+    "size_studs_xyz": [
+     0.801,
+     0.715,
+     0.762
+    ],
+    "centre_studs_xyz": [
+     0.858,
+     7.651,
+     0.0
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.292
+   },
+   "DockLamp4_Glow": {
+    "size_studs_xyz": [
+     0.458,
+     0.458,
+     0.458
+    ],
+    "centre_studs_xyz": [
+     0.858,
+     7.665,
+     0.0
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.039
+   },
+   "DockLamp4_Copper": {
+    "size_studs_xyz": [
+     0.915,
+     0.343,
+     0.87
+    ],
+    "centre_studs_xyz": [
+     0.858,
+     8.18,
+     0.0
+    ],
+    "triangles": 40,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.096
+   }
+  },
+  "triangles": 408
+ },
+ "DockLamp5": {
+  "objects": {
+   "DockLamp5_Marble": {
+    "size_studs_xyz": [
+     1.258,
+     7.207,
+     1.258
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.604,
+     0.0
+    ],
+    "triangles": 124,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.28
+   },
+   "DockLamp5_Gold": {
+    "size_studs_xyz": [
+     1.373,
+     8.194,
+     1.373
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.655,
+     0.0
+    ],
+    "triangles": 392,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.379
+   },
+   "DockLamp5_Glow": {
+    "size_studs_xyz": [
+     0.762,
+     0.801,
+     0.724
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     7.951,
+     0.0
+    ],
+    "triangles": 80,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.228
+   }
+  },
+  "triangles": 596
+ },
+ "Workbench1": {
+  "objects": {
+   "Workbench1_Wood": {
+    "size_studs_xyz": [
+     6.038,
+     3.146,
+     2.288
+    ],
+    "centre_studs_xyz": [
+     -0.159,
+     1.573,
+     0.0
+    ],
+    "triangles": 216,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.303
+   },
+   "Workbench1_Rope": {
+    "size_studs_xyz": [
+     0.412,
+     0.069,
+     2.073
+    ],
+    "centre_studs_xyz": [
+     2.574,
+     2.288,
+     0.0
+    ],
+    "triangles": 96,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.004
+   },
+   "Workbench1_Bark": {
+    "size_studs_xyz": [
+     4.126,
+     2.09,
+     1.144
+    ],
+    "centre_studs_xyz": [
+     0.49,
+     1.871,
+     0.372
+    ],
+    "triangles": 96,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.483
+   }
+  },
+  "triangles": 408
+ },
+ "Workbench2": {
+  "objects": {
+   "Workbench2_Paint": {
+    "size_studs_xyz": [
+     5.72,
+     2.717,
+     2.288
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.359,
+     0.0
+    ],
+    "triangles": 276,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 14.575
+   },
+   "Workbench2_Trim": {
+    "size_studs_xyz": [
+     2.002,
+     2.002,
+     0.034
+    ],
+    "centre_studs_xyz": [
+     -1.43,
+     1.287,
+     -1.018
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.118
+   },
+   "Workbench2_Brass": {
+    "size_studs_xyz": [
+     0.458,
+     1.23,
+     0.057
+    ],
+    "centre_studs_xyz": [
+     -1.43,
+     1.287,
+     -1.047
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.004
+   },
+   "Workbench2_Iron": {
+    "size_studs_xyz": [
+     1.033,
+     0.415,
+     0.572
+    ],
+    "centre_studs_xyz": [
+     -2.662,
+     2.939,
+     -0.858
+    ],
+    "triangles": 56,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.1
+   },
+   "Workbench2_Bark": {
+    "size_studs_xyz": [
+     3.64,
+     0.198,
+     1.092
+    ],
+    "centre_studs_xyz": [
+     0.733,
+     2.817,
+     0.398
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.202
+   }
+  },
+  "triangles": 440
+ },
+ "Workbench3": {
+  "objects": {
+   "Workbench3_Wood": {
+    "size_studs_xyz": [
+     5.72,
+     0.172,
+     2.288
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.631,
+     0.0
+    ],
+    "triangles": 44,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.227
+   },
+   "Workbench3_Iron": {
+    "size_studs_xyz": [
+     6.038,
+     3.146,
+     2.42
+    ],
+    "centre_studs_xyz": [
+     -0.159,
+     1.573,
+     -0.023
+    ],
+    "triangles": 384,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.212
+   },
+   "Workbench3_Stone": {
+    "size_studs_xyz": [
+     5.606,
+     0.858,
+     2.288
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.429,
+     0.0
+    ],
+    "triangles": 188,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.148
+   },
+   "Workbench3_Bark": {
+    "size_studs_xyz": [
+     4.126,
+     2.09,
+     1.144
+    ],
+    "centre_studs_xyz": [
+     0.49,
+     1.871,
+     0.372
+    ],
+    "triangles": 96,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.483
+   }
+  },
+  "triangles": 712
+ },
+ "Workbench4": {
+  "objects": {
+   "Workbench4_Steel": {
+    "size_studs_xyz": [
+     5.72,
+     2.717,
+     2.288
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.359,
+     0.0
+    ],
+    "triangles": 188,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 8.451
+   },
+   "Workbench4_Brass": {
+    "size_studs_xyz": [
+     5.953,
+     3.146,
+     2.259
+    ],
+    "centre_studs_xyz": [
+     -0.202,
+     1.573,
+     -0.014
+    ],
+    "triangles": 140,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.306
+   },
+   "Workbench4_Glow": {
+    "size_studs_xyz": [
+     5.434,
+     0.086,
+     0.034
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.488,
+     -1.058
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.016
+   },
+   "Workbench4_Goo": {
+    "size_studs_xyz": [
+     3.432,
+     0.086,
+     0.034
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.287,
+     -1.018
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.01
+   },
+   "Workbench4_Bark": {
+    "size_studs_xyz": [
+     4.126,
+     2.072,
+     0.967
+    ],
+    "centre_studs_xyz": [
+     0.49,
+     1.863,
+     0.283
+    ],
+    "triangles": 76,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.468
+   },
+   "Workbench4_Iron": {
+    "size_studs_xyz": [
+     0.229,
+     0.198,
+     0.458
+    ],
+    "centre_studs_xyz": [
+     -0.972,
+     2.817,
+     0.715
+    ],
+    "triangles": 20,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.016
+   }
+  },
+  "triangles": 448
+ },
+ "Workbench5": {
+  "objects": {
+   "Workbench5_Marble": {
+    "size_studs_xyz": [
+     5.834,
+     2.717,
+     2.288
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.359,
+     0.0
+    ],
+    "triangles": 216,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.487
+   },
+   "Workbench5_Gold": {
+    "size_studs_xyz": [
+     6.038,
+     3.026,
+     2.179
+    ],
+    "centre_studs_xyz": [
+     -0.159,
+     1.633,
+     -0.089
+    ],
+    "triangles": 336,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.788
+   },
+   "Workbench5_Bark": {
+    "size_studs_xyz": [
+     4.126,
+     2.072,
+     0.967
+    ],
+    "centre_studs_xyz": [
+     0.49,
+     1.863,
+     0.283
+    ],
+    "triangles": 76,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.468
+   },
+   "Workbench5_Iron": {
+    "size_studs_xyz": [
+     0.229,
+     0.198,
+     0.458
+    ],
+    "centre_studs_xyz": [
+     -0.972,
+     2.817,
+     0.715
+    ],
+    "triangles": 20,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.016
+   }
+  },
+  "triangles": 648
  }
 }

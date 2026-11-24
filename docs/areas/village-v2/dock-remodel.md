@@ -1,5 +1,27 @@
 # The Dock remodelled against its four-side sheet (the owner, 2026-11-19)
 
+## The yard and the boathouse's inside, every era (the owner, 2026-11-24)
+
+"tiếp tục đến phần thiết kế cho bến tàu": the same job as the Garden, Breeding House and Training Hall. Ten Blender
+kinds in five eras (`tools/blender/dock_interior.py`, `art/models/granary/blender/dock_rows.txt`), worn by
+`src/server/DockStages.luau` at real size (1 m = 2.86 studs). One more piece each level of an era:
+
+| Level | Piece | Real size |
+|---|---|---|
+| 1 | two oar racks, a workbench, two crate stacks in the hall; a bollard at the pier's foot | racks 2.8 m, bench 0.9 m |
+| 2 | net drying rack on the near bank | ~2 m |
+| 3 | two shade trees | |
+| 4 | lobster-trap stack by the pier | ~1 m |
+| 5 | bait shed and fish counter at the way in | shed 4-6.5 m (grows with the house), counter 1.1 m |
+| 6 | a boat on repair trestles | |
+| 7 | bench and quay lamp | |
+| 8 | a second bollard | |
+| 9 | flower beds either side of the way in | |
+
+Gone: the code-drawn bait shed and counter (PondStages), the interior fish racks and barrels and the landing net
+(Boathouse). `Boathouse.inside(level)` gives the hall's inner walls and floor so the pieces stand inside every era.
+Proof: 0 new overlaps and 0 TOO / UNRATED at 15 levels; scale-checker `SCALE OK` in round 2.
+
 Same method as the Training Hall's (`training-remodel.md`): measured on `views/dock_views_era1.webp` with a pixel grid
 (`tools/map/sheet_grid.py`, every 10 px and zoomed every 5), then laid half over elevations of the body and gable at
 30 px a stud (`tools/map/sheet_compare.py`; the elevations are painted from the built meshes by a scratch script).

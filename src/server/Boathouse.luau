@@ -281,6 +281,22 @@ function Boathouse.footprint(_level: number): (number, number, number, number)
 	return x0, x1, z0 + dz, z1 + dz
 end
 
+-- The house's inside once grown, in the area's frame: its inner walls (x), its open front and its back wall (z), its
+-- floor (y). DockStages stands its worn pieces in it at their real size.
+function Boathouse.inside(level: number): (number, number, number, number, number)
+	local era = Boathouse.features(level)
+	local L = LOOKS[era]
+	local k = Architecture.houseScale("Boathouse", era)
+	local back = BACK + hold(k)
+	local function gx(x: number): number
+		return PIVOT_X + (x - PIVOT_X) * k
+	end
+	local function gz(z: number): number
+		return PIVOT_Z + (z - PIVOT_Z) * k + back
+	end
+	return gx(BX - L.hw + T), gx(BX + L.hw - T), gz(HZ), gz(HZ + L.depth - T), FLOOR * k
+end
+
 local function raise(m: Instance, area: CFrame, level: number)
 	local era, f = Boathouse.features(level)
 	local step = level - (era - 1) * 10
@@ -793,11 +809,6 @@ local function raise(m: Instance, area: CFrame, level: number)
 				FISH[k + 2],
 				M.SmoothPlastic
 			)
-		end
-	end
-	local function barrel(x: number, y: number, z: number, s: number)
-		if not painted("Barrel_Oak", b.at(x, y, z), s) then
-			b.cyl("Barrel", 1.3 * s, 3 * s, b.at(x, y + 1.5 * s, z), BOX)
 		end
 	end
 	local function urn(x: number, y: number, z: number)
@@ -1361,26 +1372,8 @@ local function raise(m: Instance, area: CFrame, level: number)
 	else
 		net(b.face(BX + hw * 0.5, FLOOR + 4.6, zb - T - 0.15, FRONT), 4.6, 3)
 	end
-	-- the fish rack at half its old size (the owner, 2026-11-23: at 0.95 it stood nearly as tall as the walls, and
-	-- against the back wall it hid a window in every era): against a stretch of wall with no window, facing in
-	local RACK = 0.5
-	local toX = CFrame.Angles(0, -math.pi / 2, 0) -- (its face to +x, off the -x side wall)
-	if era == 1 and bodied then
-		rack(b.at(x0 + T + 0.45, FLOOR, HZ + 2.3) * toX, RACK) -- (between the front corner post and the side window)
-	elseif era == 2 and bodied then
-		rack(b.at(x0 + T + 0.45, FLOOR, zc) * toX, RACK) -- (no window in the side walls)
-	elseif era == 3 and bodied then
-		rack(b.at(x0 + T + 0.45, FLOOR, HZ + 4.8) * toX, RACK * 0.9) -- (between the side wall's two windows)
-	elseif era == 4 and bodied then
-		rack(b.at(x0 + T + 0.45, FLOOR, HZ + 3) * toX, RACK) -- (a braced panel behind the front pylon)
-	elseif era == 5 and bodied then
-		-- (the back wall between the door and the -x window, as the net between the door and the +x one)
-		rack(b.at(BX - 2.65, FLOOR, zb - T - 0.45), RACK)
-	else
-		rack(b.at(BX - hw * 0.52, FLOOR, zb - T - 0.9), RACK)
-	end
-	barrel(x1 - 1.7, FLOOR, HZ + 2.2, 0.6)
-	barrel(x1 - 1.9, FLOOR, HZ + 4.2, 0.6)
+	-- (the fish rack and the barrels gave way to the yard's worn pieces, 2026-11-24: DockStages puts an oar rack and a
+	-- workbench in the house at their real size)
 	for _, z in { zc - 1.6, zc + 1.9 } do
 		b.trim("SlipTrestle", 2.8, 0.9, 0.4, b.at(BX, FLOOR + 0.45, z), L.board)
 	end
@@ -1431,21 +1424,7 @@ local function raise(m: Instance, area: CFrame, level: number)
 				end
 			end
 		end
-		-- the landing's life: barrels and crates at its left end; a net hung to dry between two posts on the grass at the
-		-- house's right, abreast of the side wall's middle. (On the landing it stood across the open front, a third of
-		-- its width and two thirds of the wall's height: the owner's note of 2026-11-23 sent it elsewhere, at the house's
-		-- size. Abreast of the front corner the crane's mast stood before it and the stone era's awning over it. The
-		-- bar's ends sit in the posts, the posts on the ground, the floats clear of it)
-		local nx, nz = x0 - 3.2, HZ + 5.5
-		for _, dx in { -1.4, 1.4 } do
-			b.cyl("NetPost", 0.16, 2.7, b.at(nx + dx, 1.35, nz), L.board)
-		end
-		net(b.face(nx, 2.5, nz, FRONT), 2.4, 1.4)
-		painted("RopeHook_Coil", b.face(nx + 1.4, 1.1, nz - 0.2, FRONT), 0.4)
-		barrel(qx1 - 2.7, FLOOR, QZ + 1.3, 0.6)
-		if not painted("CrateStack_Wood", b.at(qx1 - 5, FLOOR, QZ + 1.5), 0.5) then
-			b.box("Crate", 1.6, 1.4, 1.5, b.at(qx1 - 5, FLOOR + 0.7, QZ + 1.5), BOX)
-		end
+		-- (the landing's barrels, crates and drying net gave way to DockStages' worn pieces at real size, 2026-11-24)
 		if bank >= 5 then -- 45: gold urns of pink flowers on the quay's corners
 			urn(qx0 + 0.9, FLOOR, QZ + 0.9)
 			urn(qx1 - 0.9, FLOOR, QZ + 0.9)
