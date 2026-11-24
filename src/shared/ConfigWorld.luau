@@ -64,6 +64,26 @@ return {
 		-- the bandstand and the cottages stood dark round lit windows.
 		Houses = { "TownHall", "Inn", "Forge", "Bandstand", "Cottage" },
 		HouseLight = { Brightness = 1.1, Range = 20, Out = 2.5 },
+		-- The lighthouse (the Dock's, the part Boathouse marks with the attribute "Lighthouse"): by night its lamp wears a
+		-- big glow (GlowSize studs) and throws Beams beams, evenly round, turning once in Round seconds like a real one;
+		-- each is a bright Core inside a wider faint Haze, Length studs long, Tilt degrees down, widening from the lamp
+		-- (Width: at the lamp, at the far end), fading out along it (Fade), the lamp's own colour mixed White toward
+		-- white, the library's soft band picture (Texture, PackTextures). A spot light runs with each beam over the ground
+		-- and the water. Farther than ShowStuds from the camera the beams rest. (The owner, 2026-11-25: "cho đèn hải đăng
+		-- phát sáng mạnh và chiếu tia sáng như đèn hải đăng thật lúc về tối".)
+		Lighthouse = {
+			Beams = 2,
+			Round = 10,
+			Length = 140,
+			Tilt = 4,
+			Core = { Width = { 1.6, 11 }, Fade = { 0, 1 }, Brightness = 3.5 },
+			Haze = { Width = { 4, 34 }, Fade = { 0.4, 1 }, Brightness = 1.6 },
+			White = 0.55,
+			Texture = "band_white",
+			GlowSize = 9,
+			Spot = { Brightness = 5, Range = 60, Angle = 22 },
+			ShowStuds = 1200,
+		},
 		-- Far off, a lamp's glow (the library's, gone past about 200 studs) gives way to a Bulb: a Neon ball at its head,
 		-- shown only past From studs from the camera, PerStud of that distance wide (at least the glow's size, at most
 		-- Max), so a lit village reads from afar at night for next to nothing; a moving effect only near (the owner,

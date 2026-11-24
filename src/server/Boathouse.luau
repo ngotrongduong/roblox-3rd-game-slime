@@ -1627,6 +1627,8 @@ local function raise(m: Instance, area: CFrame, level: number)
 			b.cyl("LampFloor", lr + 0.15, 0.3, b.at(LX, ly + 0.15, LZ), iron, railMat, false)
 			local panes = b.cyl("LampGlass", lr, lh, b.at(LX, ly + 0.3 + lh / 2, LZ), PANE, M.Glass, false)
 			panes.Transparency = 0.55
+			-- (by night client/LighthouseBeam turns its beams from here)
+			panes:SetAttribute("Lighthouse", true)
 			for k = 0, 5 do
 				local a = k * math.pi / 3
 				local at = b.at(LX + math.cos(a) * lr, ly + 0.3 + lh / 2, LZ + math.sin(a) * lr)
