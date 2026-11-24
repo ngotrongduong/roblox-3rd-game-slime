@@ -4176,5 +4176,70 @@
 			"Cottage5_Leaf": 84414743886276,
 			"Cottage5_Marble": 129499244329748
 		}
+	},
+	"WaterTower1": {
+		"model": 109391592761343,
+		"texture": 0,
+		"pieces": {
+			"WaterTower1_Bark": 75078957062844,
+			"WaterTower1_Copper": 102556376461712,
+			"WaterTower1_Gold": 76632764948994,
+			"WaterTower1_Iron": 84839002213055,
+			"WaterTower1_Stone": 114528541484578,
+			"WaterTower1_Straw": 101758736002847,
+			"WaterTower1_Wood": 137347397705110
+		}
+	},
+	"WaterTower2": {
+		"model": 104560090840392,
+		"texture": 0,
+		"pieces": {
+			"WaterTower2_Bark": 75078957062844,
+			"WaterTower2_Copper": 102556376461712,
+			"WaterTower2_Egg2": 134553171531391,
+			"WaterTower2_Gold": 120485758653728,
+			"WaterTower2_Iron": 93311330199835,
+			"WaterTower2_Paint": 79318782601380,
+			"WaterTower2_Stone": 114528541484578
+		}
+	},
+	"WaterTower3": {
+		"model": 111331659477606,
+		"texture": 0,
+		"pieces": {
+			"WaterTower3_Bark": 77606378383970,
+			"WaterTower3_Copper": 130684069928971,
+			"WaterTower3_Gold": 133014237152729,
+			"WaterTower3_Iron": 88788709860251,
+			"WaterTower3_Stone": 136961584548981,
+			"WaterTower3_Tiles": 116313836870365,
+			"WaterTower3_Wood": 93297092902551
+		}
+	},
+	"WaterTower4": {
+		"model": 79868101093718,
+		"texture": 0,
+		"pieces": {
+			"WaterTower4_Bark": 75078957062844,
+			"WaterTower4_Brass": 87823795853720,
+			"WaterTower4_Copper": 102687655036566,
+			"WaterTower4_Glass": 87525267967345,
+			"WaterTower4_Goo": 101912363470136,
+			"WaterTower4_Iron": 94712895987933,
+			"WaterTower4_Marble": 121786888552120,
+			"WaterTower4_Steel": 81983661082511,
+			"WaterTower4_Stone": 114528541484578
+		}
+	},
+	"WaterTower5": {
+		"model": 117709951903966,
+		"texture": 0,
+		"pieces": {
+			"WaterTower5_Bark": 75078957062844,
+			"WaterTower5_Egg2": 90294218593863,
+			"WaterTower5_Gold": 91981606583023,
+			"WaterTower5_Iron": 104553877549687,
+			"WaterTower5_Marble": 124329161853649
+		}
 	}
 }

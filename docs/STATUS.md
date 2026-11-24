@@ -1,5 +1,19 @@
 # Status
 
+## 2026-11-24 — the village's water tower (its landmark)
+
+- **The owner**: "Làm tháp nước đi", approved the ChatGPT sheet (`docs/areas/village-v2/watertower-ref-sheet.jpg`:
+  "Duyệt, dựng đi").
+- WaterTower1-5 (barrel on timber legs with thatch; painted white and blue; stone tower with red tiles; riveted iron
+  with copper and goo glass; marble, gold and a blue dome) built with the landmarks' builders
+  (`tools/blender/village_watertower.py`), uploaded, rows in `ConfigLibraryKit`; worn by `VillageFarm` from level 2
+  behind the pasture (`Config.VillagePlan.WaterTower`). 13.0 m high. Details: `docs/VILLAGE_SCALE.md` section 7.
+- **Proof**: CHECK OK; measured in the game 13.01 x 5.54 x 6.95 m; shots at L10, L30, L50; the scale-checker answered
+  `SCALE OK`.
+- **Not verified**: Play, a phone view, `prop_scale.luau` (one body, measured by script instead); eras 2 and 4 seen
+  only in Blender previews.
+- **Next**: the owner's call (the site plan's phases are done).
+
 ## 2026-11-24 — the keepers' cottages round the campfire (the site plan, phase 2)
 
 - **The owner**: "Làm phần 2", approved the ChatGPT sheet (`docs/areas/village-v2/cottage-ref-sheet.jpg`: "Duyệt, dựng

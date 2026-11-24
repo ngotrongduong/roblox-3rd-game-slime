@@ -5,6 +5,8 @@
 -- new thing) and stands from each later era's first level in that era's look:
 --   1, 3, 5 a keeper's cottage round the campfire (Cottage1-5, tools/blender/hamlet_cottage.py, the owner's sheet
 --          docs/areas/village-v2/cottage-ref-sheet.jpg; 8 x 10 m, 9 m to the ridge), facing the fire
+--   2  the water tower behind the pasture (WaterTower1-5, tools/blender/village_watertower.py, the owner's sheet
+--          docs/areas/village-v2/watertower-ref-sheet.jpg; about 13 m high)
 --   6  the pasture's fence, three paddocks side by side, a gate in each one's front to the hamlet's lane
 --   7  a water trough and a stack of hay in each paddock, and the brook across their middle
 --   8  a slime shelter at the back of each paddock
@@ -90,6 +92,10 @@ function VillageFarm.zones(era: number, s: number): { { number } }
 			table.insert(z, { mid.X - 20, mid.X + 20, mid.Z - 20, mid.Z + 20 })
 		end
 	end
+	local t = P.WaterTower
+	if has(t[3]) then
+		table.insert(z, { t[1] - 14, t[1] + 14, t[2] - 4, t[2] + 22 })
+	end
 	if has(6) then
 		table.insert(z, P.Pasture)
 	end
@@ -119,6 +125,11 @@ function VillageFarm.build(m: Instance, frame: CFrame, era: number, s: number)
 			local foot, _, yaw = cottage(c)
 			BreedingStages.wear(m, frame, era, `Cottage{era}`, foot.X, 0, foot.Z, yaw, nil, COTTAGE_OWN)
 		end
+	end
+	-- the water tower behind the pasture, facing the gate
+	local t = P.WaterTower
+	if has(t[3]) then
+		BreedingStages.wear(m, frame, era, `WaterTower{era}`, t[1], 0, t[2], 0, nil, COTTAGE_OWN)
 	end
 	if not has(6) then
 		return

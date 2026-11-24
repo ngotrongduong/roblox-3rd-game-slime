@@ -1,0 +1,105 @@
+		WaterTower1_Bark = {
+			{ mesh = 0, tex = "", size = { 1.6, 25.3, 0.4 }, at = { 5.4, 13.15, -0.95 } },
+		},
+		WaterTower1_Copper = {
+			{ mesh = 0, tex = "", size = { 0.6, 21.8, 7.913 }, at = { -5.2, 14.4, 0.606 } },
+		},
+		WaterTower1_Gold = {
+			{ mesh = 0, tex = "", size = { 1.3, 22.13, 7.688 }, at = { -5.2, 14.515, 0.344 } },
+		},
+		WaterTower1_Iron = {
+			{ mesh = 0, tex = "", size = { 13.386, 29.17, 14.893 }, at = { 0, 18.415, 6.396 } },
+		},
+		WaterTower1_Stone = {
+			{ mesh = 0, tex = "", size = { 14.3, 2, 19.1 }, at = { 0, 1, 4.75 } },
+		},
+		WaterTower1_Straw = {
+			{ mesh = 0, tex = "", size = { 15.36, 4.2, 15.36 }, at = { 0, 35.1, 7.15 } },
+		},
+		WaterTower1_Wood = {
+			{ mesh = 0, tex = "", size = { 15.8, 33.471, 15.8 }, at = { 0, 17.564, 7.15 } },
+		},
+		WaterTower2_Bark = {
+			{ mesh = 0, tex = "", size = { 1.6, 25.3, 0.4 }, at = { 5.4, 13.15, -0.95 } },
+		},
+		WaterTower2_Copper = {
+			{ mesh = 0, tex = "", size = { 0.6, 21.8, 7.913 }, at = { -5.2, 14.4, 0.606 } },
+		},
+		WaterTower2_Egg2 = {
+			{ mesh = 0, tex = "", size = { 15.8, 36.391, 15.8 }, at = { 0, 19.025, 7.15 } },
+		},
+		WaterTower2_Gold = {
+			{ mesh = 0, tex = "", size = { 13.386, 29.11, 17.343 }, at = { 0, 18.005, 5.171 } },
+		},
+		WaterTower2_Iron = {
+			{ mesh = 0, tex = "", size = { 11.3, 15.4, 2.379 }, at = { 0.25, 12.5, 0.139 } },
+		},
+		WaterTower2_Paint = {
+			{ mesh = 0, tex = "", size = { 15.44, 11.4, 15.44 }, at = { 0, 28.6, 7.15 } },
+		},
+		WaterTower2_Stone = {
+			{ mesh = 0, tex = "", size = { 14.3, 2, 19.1 }, at = { 0, 1, 4.75 } },
+		},
+		WaterTower3_Bark = {
+			{ mesh = 0, tex = "", size = { 7.898, 25.8, 1.542 }, at = { 1.999, 12.9, 0.841 } },
+		},
+		WaterTower3_Copper = {
+			{ mesh = 0, tex = "", size = { 0.6, 21.8, 5.166 }, at = { -5.2, 14.4, 1.98 } },
+		},
+		WaterTower3_Gold = {
+			{ mesh = 0, tex = "", size = { 1.3, 22.13, 4.941 }, at = { -5.2, 14.515, 1.717 } },
+		},
+		WaterTower3_Iron = {
+			{ mesh = 0, tex = "", size = { 12.751, 32.1, 13.603 }, at = { 0, 16.95, 6.724 } },
+		},
+		WaterTower3_Stone = {
+			{ mesh = 0, tex = "", size = { 15.1, 22.2, 16.753 }, at = { 0, 11.1, 6.323 } },
+		},
+		WaterTower3_Tiles = {
+			{ mesh = 0, tex = "", size = { 15.2, 3.97, 15.2 }, at = { 0, 35.235, 7.15 } },
+		},
+		WaterTower3_Wood = {
+			{ mesh = 0, tex = "", size = { 15.8, 15.849, 15.8 }, at = { 0, 26.376, 7.15 } },
+		},
+		WaterTower4_Bark = {
+			{ mesh = 0, tex = "", size = { 1.6, 25.3, 0.4 }, at = { 5.4, 13.15, -0.95 } },
+		},
+		WaterTower4_Brass = {
+			{ mesh = 0, tex = "", size = { 13.867, 33.065, 17.584 }, at = { 0, 19.142, 5.292 } },
+		},
+		WaterTower4_Copper = {
+			{ mesh = 0, tex = "", size = { 10.783, 33.7, 13.238 }, at = { -0.097, 20.35, 3.281 } },
+		},
+		WaterTower4_Glass = {
+			{ mesh = 0, tex = "", size = { 2.433, 6.8, 1.069 }, at = { -2.49, 28.4, 1.138 } },
+		},
+		WaterTower4_Goo = {
+			{ mesh = 0, tex = "", size = { 2.505, 6.8, 1.244 }, at = { -2.423, 28.4, 1.299 } },
+		},
+		WaterTower4_Iron = {
+			{ mesh = 0, tex = "", size = { 15.8, 32.391, 16.1 }, at = { 0, 17.025, 7 } },
+		},
+		WaterTower4_Marble = {
+			{ mesh = 0, tex = "", size = { 2.297, 6.1, 1.296 }, at = { 2.324, 28.3, 1.539 } },
+		},
+		WaterTower4_Steel = {
+			{ mesh = 0, tex = "", size = { 12.3, 2.9, 12.3 }, at = { 0, 34.55, 7.15 } },
+		},
+		WaterTower4_Stone = {
+			{ mesh = 0, tex = "", size = { 14.3, 2, 19.1 }, at = { 0, 1, 4.75 } },
+		},
+		WaterTower5_Bark = {
+			{ mesh = 0, tex = "", size = { 1.6, 25.3, 0.4 }, at = { 5.4, 13.15, -0.95 } },
+		},
+		WaterTower5_Egg2 = {
+			{ mesh = 0, tex = "", size = { 13, 10.1, 13.09 }, at = { 0, 31.75, 7.105 } },
+		},
+		WaterTower5_Gold = {
+			{ mesh = 0, tex = "", size = { 15.84, 36.88, 18.57 }, at = { 0, 18.76, 5.785 } },
+		},
+		WaterTower5_Iron = {
+			{ mesh = 0, tex = "", size = { 11.3, 15.4, 1.85 }, at = { 0.25, 12.5, -0.125 } },
+		},
+		WaterTower5_Marble = {
+			{ mesh = 0, tex = "", size = { 15.8, 34.3, 19.85 }, at = { 0, 17.15, 5.125 } },
+		},

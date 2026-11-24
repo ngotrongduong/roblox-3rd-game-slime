@@ -234,4 +234,8 @@ The owner approved the site plan ("Làm theo đề xuất", "Ok, dựng đi"). N
   Blender from the landmarks' own builders (`tools/blender/hamlet_cottage.py` imports `landmark_bodies.py`: thatch,
   tiles, windows, timber ranks, era-4 pipes, era-5 pilasters), after the owner asked why the first version did not
   follow the old buildings' structure. Triangles 3.8k-8.8k a body (era 5 the most).
-- Next: a landmark for the village. The Garden already has a windmill, so it is chosen against it.
+- **The water tower**, the village's landmark (the owner: "Làm tháp nước đi", then approved
+  `docs/areas/village-v2/watertower-ref-sheet.jpg`): behind the pasture's shelters at plot (-56, -58), facing the gate,
+  from level 2 (`Config.VillagePlan.WaterTower`). 13.0 m high, a 4.3 x 4.0 m tank on an 8 m frame, a 5 m footing, a
+  ladder on its left and a copper pipe to a tap over a stone basin on its right; era 3 a stone tower with a 2.4 m door.
+  WaterTower1-5 built with the landmarks' builders (`tools/blender/village_watertower.py`), 3.9k-7.1k triangles.

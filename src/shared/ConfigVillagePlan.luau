@@ -29,4 +29,8 @@ return {
 	-- plot's fence (the hamlet's lane comes up from the south at x -130, the pasture lies east)
 	Cottages = { { -154, -130, 1 }, { -130, -106, 3 }, { -160, -160, 5 } },
 	CottageDepth = 29,
+	-- the village's water tower (the owner, 2026-11-24, docs/areas/village-v2/watertower-ref-sheet.jpg; about 13 m high
+	-- on a 5 x 5 m footing): behind the pasture's shelters, inside the ring road, facing the gate; its front-centre foot
+	-- (x, z) and the step of the first era it comes at
+	WaterTower = { -56, -58, 2 },
 }
