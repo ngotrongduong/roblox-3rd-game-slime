@@ -2,7 +2,7 @@
 -- Config.LibraryKit, in a file of its own: Studio refuses a script of 200000 characters or more, so Config's
 -- biggest blocks live apart. Config.luau requires this file; the game reads it as Config.LibraryKit (its notes are there).
 
-return {
+local Kit = {
 	Textures = {
 		F = "rbxassetid://88131378238308", -- wood (T_Trim_Furniture, art/models/props/quaternius)
 		M = "rbxassetid://71855764790861", -- iron
@@ -4132,3 +4132,11 @@ return {
 		Blind = { Colour = { 60, 80, 100 }, Transparency = 0.15, Reflectance = 0.4 },
 	},
 }
+
+-- (the village fair's Blender pieces, a file of their own for Studio's script size limit)
+local fair = if script then require(script.Parent.ConfigFairKit) else require("./ConfigFairKit")
+for name, rows in fair do
+	(Kit.Props :: any)[name] = rows
+end
+
+return Kit

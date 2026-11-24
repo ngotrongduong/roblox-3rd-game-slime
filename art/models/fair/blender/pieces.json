@@ -1,0 +1,3604 @@
+{
+ "FairStallThatch": {
+  "objects": {
+   "FairStallThatch_FootStone": {
+    "size_studs_xyz": [
+     7.6,
+     0.629,
+     5.314
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.314,
+     2.286
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.198
+   },
+   "FairStallThatch_Plank": {
+    "size_studs_xyz": [
+     6.365,
+     1.943,
+     1.571
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.828,
+     0.643
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.236
+   },
+   "FairStallThatch_Straw": {
+    "size_studs_xyz": [
+     9.714,
+     3.078,
+     7.385
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     6.746,
+     2.286
+    ],
+    "triangles": 1576,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 50.995
+   },
+   "FairStallThatch_Timber": {
+    "size_studs_xyz": [
+     8.285,
+     5.485,
+     6.0
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.257,
+     2.286
+    ],
+    "triangles": 440,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 11.82
+   },
+   "FairStallThatch_TimberDark": {
+    "size_studs_xyz": [
+     7.114,
+     1.817,
+     4.828
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.684,
+     2.286
+    ],
+    "triangles": 96,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.808
+   }
+  },
+  "triangles": 2432
+ },
+ "FairStallRed": {
+  "objects": {
+   "FairStallRed_Canvas": {
+    "size_studs_xyz": [
+     7.428,
+     2.257,
+     5.514
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     6.928,
+     1.928
+    ],
+    "triangles": 316,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.738
+   },
+   "FairStallRed_CanvasRed": {
+    "size_studs_xyz": [
+     7.428,
+     1.983,
+     5.189
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     6.791,
+     1.766
+    ],
+    "triangles": 368,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.297
+   },
+   "FairStallRed_Timber": {
+    "size_studs_xyz": [
+     7.028,
+     7.485,
+     4.371
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.743,
+     2.0
+    ],
+    "triangles": 288,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.555
+   },
+   "FairStallRed_TimberDark": {
+    "size_studs_xyz": [
+     6.437,
+     1.359,
+     0.229
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.471,
+     0.0
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.148
+   }
+  },
+  "triangles": 996
+ },
+ "FairStallBlue": {
+  "objects": {
+   "FairStallBlue_Canvas": {
+    "size_studs_xyz": [
+     7.428,
+     2.257,
+     5.514
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     6.928,
+     1.928
+    ],
+    "triangles": 316,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.738
+   },
+   "FairStallBlue_CanvasBlue": {
+    "size_studs_xyz": [
+     7.428,
+     1.983,
+     5.189
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     6.791,
+     1.766
+    ],
+    "triangles": 368,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.297
+   },
+   "FairStallBlue_Timber": {
+    "size_studs_xyz": [
+     7.028,
+     7.485,
+     4.371
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.743,
+     2.0
+    ],
+    "triangles": 288,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.555
+   },
+   "FairStallBlue_TimberDark": {
+    "size_studs_xyz": [
+     6.437,
+     1.359,
+     0.229
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.471,
+     0.0
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.148
+   }
+  },
+  "triangles": 996
+ },
+ "FairStallGlass": {
+  "objects": {
+   "FairStallGlass_Copper": {
+    "size_studs_xyz": [
+     7.542,
+     8.485,
+     5.93
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.243,
+     2.143
+    ],
+    "triangles": 392,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.883
+   },
+   "FairStallGlass_GooGlass": {
+    "size_studs_xyz": [
+     7.428,
+     2.132,
+     5.685
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     7.066,
+     2.143
+    ],
+    "triangles": 252,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.814
+   },
+   "FairStallGlass_Iron": {
+    "size_studs_xyz": [
+     7.714,
+     7.927,
+     5.93
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.307,
+     2.143
+    ],
+    "triangles": 844,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 8.646
+   }
+  },
+  "triangles": 1488
+ },
+ "FairFlowerCart": {
+  "objects": {
+   "FairFlowerCart_BloomPink": {
+    "size_studs_xyz": [
+     3.936,
+     0.086,
+     0.982
+    ],
+    "centre_studs_xyz": [
+     0.018,
+     2.771,
+     1.071
+    ],
+    "triangles": 400,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.02
+   },
+   "FairFlowerCart_BloomViolet": {
+    "size_studs_xyz": [
+     3.732,
+     0.443,
+     1.361
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.593,
+     1.071
+    ],
+    "triangles": 196,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.767
+   },
+   "FairFlowerCart_Canvas": {
+    "size_studs_xyz": [
+     5.143,
+     0.428,
+     3.013
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     6.143,
+     1.071
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.214
+   },
+   "FairFlowerCart_Honey": {
+    "size_studs_xyz": [
+     3.693,
+     0.114,
+     0.854
+    ],
+    "centre_studs_xyz": [
+     0.005,
+     2.786,
+     1.135
+    ],
+    "triangles": 220,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.007
+   },
+   "FairFlowerCart_Timber": {
+    "size_studs_xyz": [
+     5.285,
+     6.4,
+     3.958
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.2,
+     1.465
+    ],
+    "triangles": 1248,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 7.35
+   },
+   "FairFlowerCart_TimberDark": {
+    "size_studs_xyz": [
+     5.085,
+     5.794,
+     3.46
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.012,
+     1.773
+    ],
+    "triangles": 368,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.395
+   }
+  },
+  "triangles": 2444
+ },
+ "FairFruitStall": {
+  "objects": {
+   "FairFruitStall_Apple": {
+    "size_studs_xyz": [
+     2.993,
+     0.607,
+     1.482
+    ],
+    "centre_studs_xyz": [
+     -0.7,
+     2.993,
+     1.086
+    ],
+    "triangles": 540,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.224
+   },
+   "FairFruitStall_Canvas": {
+    "size_studs_xyz": [
+     5.943,
+     7.628,
+     3.6
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.957,
+     0.886
+    ],
+    "triangles": 500,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 5.934
+   },
+   "FairFruitStall_CanvasBlue": {
+    "size_studs_xyz": [
+     5.66,
+     7.553,
+     3.371
+    ],
+    "centre_studs_xyz": [
+     -0.087,
+     3.777,
+     0.771
+    ],
+    "triangles": 352,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 7.319
+   },
+   "FairFruitStall_Leaf": {
+    "size_studs_xyz": [
+     2.284,
+     0.534,
+     1.519
+    ],
+    "centre_studs_xyz": [
+     1.227,
+     3.0,
+     1.12
+    ],
+    "triangles": 408,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.406
+   },
+   "FairFruitStall_Plank": {
+    "size_studs_xyz": [
+     4.8,
+     0.371,
+     1.857
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.814,
+     1.071
+    ],
+    "triangles": 324,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.916
+   },
+   "FairFruitStall_TimberDark": {
+    "size_studs_xyz": [
+     5.257,
+     4.514,
+     2.228
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.885,
+     1.143
+    ],
+    "triangles": 820,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.059
+   }
+  },
+  "triangles": 2944
+ },
+ "FairIceCream": {
+  "objects": {
+   "FairIceCream_Bread": {
+    "size_studs_xyz": [
+     1.006,
+     1.886,
+     0.957
+    ],
+    "centre_studs_xyz": [
+     0.217,
+     1.8,
+     0.364
+    ],
+    "triangles": 32,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.039
+   },
+   "FairIceCream_Canvas": {
+    "size_studs_xyz": [
+     4.351,
+     5.64,
+     4.351
+    ],
+    "centre_studs_xyz": [
+     0.571,
+     3.466,
+     0.714
+    ],
+    "triangles": 472,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.185
+   },
+   "FairIceCream_Scoop": {
+    "size_studs_xyz": [
+     0.967,
+     1.086,
+     1.015
+    ],
+    "centre_studs_xyz": [
+     -0.236,
+     2.2,
+     0.335
+    ],
+    "triangles": 56,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.027
+   },
+   "FairIceCream_Stone": {
+    "size_studs_xyz": [
+     2.686,
+     6.4,
+     2.2
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.314,
+     0.957
+    ],
+    "triangles": 800,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.992
+   },
+   "FairIceCream_TileRed": {
+    "size_studs_xyz": [
+     4.351,
+     6.285,
+     4.351
+    ],
+    "centre_studs_xyz": [
+     0.571,
+     3.143,
+     0.714
+    ],
+    "triangles": 900,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.485
+   },
+   "FairIceCream_TimberDark": {
+    "size_studs_xyz": [
+     0.337,
+     0.577,
+     0.029
+    ],
+    "centre_studs_xyz": [
+     -0.043,
+     1.428,
+     -0.129
+    ],
+    "triangles": 36,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   }
+  },
+  "triangles": 2296
+ },
+ "FairBakery": {
+  "objects": {
+   "FairBakery_Bread": {
+    "size_studs_xyz": [
+     3.92,
+     0.782,
+     1.2
+    ],
+    "centre_studs_xyz": [
+     -0.069,
+     3.219,
+     1.1
+    ],
+    "triangles": 432,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.309
+   },
+   "FairBakery_Canvas": {
+    "size_studs_xyz": [
+     5.943,
+     7.257,
+     3.457
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.6,
+     0.814
+    ],
+    "triangles": 452,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.349
+   },
+   "FairBakery_Plank": {
+    "size_studs_xyz": [
+     5.6,
+     2.828,
+     2.143
+    ],
+    "centre_studs_xyz": [
+     -0.171,
+     1.528,
+     1.071
+    ],
+    "triangles": 508,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.937
+   },
+   "FairBakery_Stone": {
+    "size_studs_xyz": [
+     5.485,
+     0.171,
+     2.486
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.8,
+     1.071
+    ],
+    "triangles": 44,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.308
+   },
+   "FairBakery_TileRed": {
+    "size_studs_xyz": [
+     5.105,
+     1.696,
+     3.224
+    ],
+    "centre_studs_xyz": [
+     -0.364,
+     7.162,
+     0.698
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.535
+   },
+   "FairBakery_Timber": {
+    "size_studs_xyz": [
+     5.5,
+     7.714,
+     2.257
+    ],
+    "centre_studs_xyz": [
+     -0.121,
+     3.857,
+     1.071
+    ],
+    "triangles": 480,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.368
+   }
+  },
+  "triangles": 2092
+ },
+ "FairGooVending": {
+  "objects": {
+   "FairGooVending_Copper": {
+    "size_studs_xyz": [
+     0.171,
+     0.486,
+     1.214
+    ],
+    "centre_studs_xyz": [
+     1.143,
+     6.243,
+     0.55
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.05
+   },
+   "FairGooVending_Gold": {
+    "size_studs_xyz": [
+     3.314,
+     6.571,
+     2.414
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.286,
+     1.021
+    ],
+    "triangles": 436,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.434
+   },
+   "FairGooVending_GooGlass": {
+    "size_studs_xyz": [
+     1.943,
+     2.486,
+     0.143
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.871,
+     -0.014
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.552
+   },
+   "FairGooVending_Iron": {
+    "size_studs_xyz": [
+     1.486,
+     0.571,
+     0.2
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.086,
+     0.071
+    ],
+    "triangles": 44,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.156
+   },
+   "FairGooVending_Marble": {
+    "size_studs_xyz": [
+     3.143,
+     5.628,
+     2.143
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.043,
+     1.071
+    ],
+    "triangles": 44,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 36.244
+   },
+   "FairGooVending_Royal": {
+    "size_studs_xyz": [
+     3.257,
+     4.428,
+     2.286
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.986,
+     1.057
+    ],
+    "triangles": 88,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.427
+   }
+  },
+  "triangles": 708
+ },
+ "FairStallEmpty": {
+  "objects": {
+   "FairStallEmpty_CanvasRed": {
+    "size_studs_xyz": [
+     5.343,
+     2.286,
+     3.028
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.428,
+     1.229
+    ],
+    "triangles": 260,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.943
+   },
+   "FairStallEmpty_Plank": {
+    "size_studs_xyz": [
+     4.537,
+     0.171,
+     2.286
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.857,
+     1.286
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.71
+   },
+   "FairStallEmpty_Timber": {
+    "size_studs_xyz": [
+     5.143,
+     1.343,
+     2.686
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.1,
+     1.229
+    ],
+    "triangles": 220,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.698
+   },
+   "FairStallEmpty_TimberDark": {
+    "size_studs_xyz": [
+     5.143,
+     6.771,
+     2.857
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.386,
+     1.286
+    ],
+    "triangles": 376,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.531
+   }
+  },
+  "triangles": 928
+ },
+ "FairCart1": {
+  "objects": {
+   "FairCart1_CSteel": {
+    "size_studs_xyz": [
+     3.143,
+     1.724,
+     3.609
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.683,
+     1.5
+    ],
+    "triangles": 360,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.012
+   },
+   "FairCart1_CWood": {
+    "size_studs_xyz": [
+     2.914,
+     2.714,
+     5.179
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.357,
+     0.661
+    ],
+    "triangles": 2184,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.565
+   },
+   "FairCart1_CWoodDark": {
+    "size_studs_xyz": [
+     2.343,
+     0.357,
+     0.343
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.021,
+     1.428
+    ],
+    "triangles": 132,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.143
+   },
+   "FairCart1_VBed": {
+    "size_studs_xyz": [
+     1.715,
+     0.395,
+     2.837
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.388,
+     1.59
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.388
+   },
+   "FairCart1_VCabbage": {
+    "size_studs_xyz": [
+     1.038,
+     1.167,
+     1.795
+    ],
+    "centre_studs_xyz": [
+     -0.483,
+     2.847,
+     0.766
+    ],
+    "triangles": 940,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.041
+   },
+   "FairCart1_VCarrot": {
+    "size_studs_xyz": [
+     0.977,
+     0.367,
+     1.357
+    ],
+    "centre_studs_xyz": [
+     0.477,
+     2.606,
+     0.928
+    ],
+    "triangles": 978,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.061
+   },
+   "FairCart1_VFrond": {
+    "size_studs_xyz": [
+     0.79,
+     0.557,
+     1.297
+    ],
+    "centre_studs_xyz": [
+     0.088,
+     2.78,
+     0.913
+    ],
+    "triangles": 780,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
+   },
+   "FairCart1_VHeart": {
+    "size_studs_xyz": [
+     0.901,
+     1.09,
+     1.595
+    ],
+    "centre_studs_xyz": [
+     -0.488,
+     2.786,
+     0.782
+    ],
+    "triangles": 352,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.257
+   },
+   "FairCart1_VLettuce": {
+    "size_studs_xyz": [
+     1.146,
+     0.451,
+     1.306
+    ],
+    "centre_studs_xyz": [
+     0.43,
+     2.718,
+     2.466
+    ],
+    "triangles": 464,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.016
+   },
+   "FairCart1_VLettuceHi": {
+    "size_studs_xyz": [
+     0.537,
+     0.257,
+     0.565
+    ],
+    "centre_studs_xyz": [
+     0.24,
+     2.871,
+     2.294
+    ],
+    "triangles": 180,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
+   },
+   "FairCart1_VPepGreen": {
+    "size_studs_xyz": [
+     0.955,
+     0.816,
+     1.369
+    ],
+    "centre_studs_xyz": [
+     -0.499,
+     2.67,
+     2.408
+    ],
+    "triangles": 1280,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.222
+   },
+   "FairCart1_VPepStem": {
+    "size_studs_xyz": [
+     0.812,
+     0.622,
+     1.199
+    ],
+    "centre_studs_xyz": [
+     -0.531,
+     2.886,
+     2.435
+    ],
+    "triangles": 268,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
+   }
+  },
+  "triangles": 7990
+ },
+ "FairCart2": {
+  "objects": {
+   "FairCart2_CCream": {
+    "size_studs_xyz": [
+     3.306,
+     2.191,
+     2.628
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.524,
+     2.128
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.2
+   },
+   "FairCart2_CPlaque": {
+    "size_studs_xyz": [
+     2.771,
+     0.457,
+     2.0
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.5,
+     2.143
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.081
+   },
+   "FairCart2_CRed": {
+    "size_studs_xyz": [
+     3.306,
+     2.191,
+     4.377
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.524,
+     2.128
+    ],
+    "triangles": 264,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.8
+   },
+   "FairCart2_CSteel": {
+    "size_studs_xyz": [
+     3.771,
+     2.276,
+     4.114
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.088,
+     2.143
+    ],
+    "triangles": 200,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.008
+   },
+   "FairCart2_CTeal": {
+    "size_studs_xyz": [
+     2.6,
+     1.428,
+     4.286
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.428,
+     2.143
+    ],
+    "triangles": 396,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.604
+   },
+   "FairCart2_CWood": {
+    "size_studs_xyz": [
+     3.543,
+     6.743,
+     6.425
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.371,
+     1.273
+    ],
+    "triangles": 2008,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.438
+   },
+   "FairCart2_CWoodDark": {
+    "size_studs_xyz": [
+     2.914,
+     0.229,
+     0.229
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.086,
+     2.543
+    ],
+    "triangles": 44,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.14
+   },
+   "FairCart2_VBed": {
+    "size_studs_xyz": [
+     2.171,
+     0.601,
+     4.0
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.977,
+     2.143
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 10.278
+   },
+   "FairCart2_VCabbage": {
+    "size_studs_xyz": [
+     1.352,
+     1.263,
+     1.737
+    ],
+    "centre_studs_xyz": [
+     0.65,
+     3.443,
+     0.941
+    ],
+    "triangles": 680,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.046
+   },
+   "FairCart2_VHeart": {
+    "size_studs_xyz": [
+     1.156,
+     1.187,
+     1.579
+    ],
+    "centre_studs_xyz": [
+     0.622,
+     3.38,
+     0.949
+    ],
+    "triangles": 400,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.307
+   },
+   "FairCart2_VLeaf": {
+    "size_studs_xyz": [
+     1.368,
+     0.596,
+     1.144
+    ],
+    "centre_studs_xyz": [
+     -0.476,
+     3.352,
+     2.373
+    ],
+    "triangles": 844,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   },
+   "FairCart2_VLettuce": {
+    "size_studs_xyz": [
+     2.378,
+     0.825,
+     1.295
+    ],
+    "centre_studs_xyz": [
+     -0.012,
+     3.226,
+     3.616
+    ],
+    "triangles": 1152,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.039
+   },
+   "FairCart2_VLettuceHi": {
+    "size_studs_xyz": [
+     0.781,
+     0.357,
+     1.043
+    ],
+    "centre_studs_xyz": [
+     -0.393,
+     3.493,
+     3.543
+    ],
+    "triangles": 360,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.006
+   },
+   "FairCart2_VPepRed": {
+    "size_studs_xyz": [
+     0.982,
+     0.806,
+     1.321
+    ],
+    "centre_studs_xyz": [
+     0.699,
+     3.356,
+     2.328
+    ],
+    "triangles": 1280,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.219
+   },
+   "FairCart2_VPepStem": {
+    "size_studs_xyz": [
+     0.85,
+     0.622,
+     1.112
+    ],
+    "centre_studs_xyz": [
+     0.752,
+     3.528,
+     2.348
+    ],
+    "triangles": 268,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
+   },
+   "FairCart2_VPumpkin": {
+    "size_studs_xyz": [
+     1.423,
+     0.958,
+     1.475
+    ],
+    "centre_studs_xyz": [
+     -0.564,
+     3.497,
+     1.066
+    ],
+    "triangles": 552,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.566
+   },
+   "FairCart2_VStem": {
+    "size_studs_xyz": [
+     0.211,
+     0.259,
+     0.199
+    ],
+    "centre_studs_xyz": [
+     -0.207,
+     3.892,
+     1.135
+    ],
+    "triangles": 56,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.002
+   },
+   "FairCart2_VTomato": {
+    "size_studs_xyz": [
+     1.409,
+     0.682,
+     1.217
+    ],
+    "centre_studs_xyz": [
+     -0.461,
+     3.27,
+     2.37
+    ],
+    "triangles": 2184,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.188
+   }
+  },
+  "triangles": 11008
+ },
+ "FairCart3": {
+  "objects": {
+   "FairCart3_CCream": {
+    "size_studs_xyz": [
+     2.888,
+     0.321,
+     0.48
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.482,
+     2.086
+    ],
+    "triangles": 240,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.007
+   },
+   "FairCart3_CGold": {
+    "size_studs_xyz": [
+     3.886,
+     7.085,
+     6.862
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.543,
+     1.31
+    ],
+    "triangles": 2676,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 5.963
+   },
+   "FairCart3_CIron": {
+    "size_studs_xyz": [
+     3.508,
+     2.931,
+     4.537
+    ],
+    "centre_studs_xyz": [
+     -0.354,
+     3.323,
+     2.074
+    ],
+    "triangles": 284,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.706
+   },
+   "FairCart3_CSteel": {
+    "size_studs_xyz": [
+     2.882,
+     0.926,
+     4.274
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.471,
+     2.086
+    ],
+    "triangles": 160,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   },
+   "FairCart3_CTile": {
+    "size_studs_xyz": [
+     3.647,
+     1.852,
+     4.514
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.738,
+     2.086
+    ],
+    "triangles": 480,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.897
+   },
+   "FairCart3_CWood": {
+    "size_studs_xyz": [
+     2.783,
+     1.657,
+     4.628
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.4,
+     1.857
+    ],
+    "triangles": 704,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.044
+   },
+   "FairCart3_CWoodDark": {
+    "size_studs_xyz": [
+     2.914,
+     0.229,
+     0.229
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.157,
+     2.371
+    ],
+    "triangles": 44,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.14
+   },
+   "FairCart3_Copper": {
+    "size_studs_xyz": [
+     0.193,
+     0.223,
+     0.167
+    ],
+    "centre_studs_xyz": [
+     -1.714,
+     4.863,
+     0.2
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.004
+   },
+   "FairCart3_Glow": {
+    "size_studs_xyz": [
+     0.483,
+     0.631,
+     0.483
+    ],
+    "centre_studs_xyz": [
+     -1.714,
+     4.027,
+     0.2
+    ],
+    "triangles": 44,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.145
+   },
+   "FairCart3_VBed": {
+    "size_studs_xyz": [
+     2.171,
+     0.601,
+     3.886
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.062,
+     2.086
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 10.226
+   },
+   "FairCart3_VCabbage": {
+    "size_studs_xyz": [
+     2.719,
+     1.555,
+     1.3
+    ],
+    "centre_studs_xyz": [
+     0.018,
+     3.816,
+     2.094
+    ],
+    "triangles": 1180,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.077
+   },
+   "FairCart3_VHeart": {
+    "size_studs_xyz": [
+     2.469,
+     1.479,
+     1.147
+    ],
+    "centre_studs_xyz": [
+     0.028,
+     3.761,
+     2.1
+    ],
+    "triangles": 608,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.467
+   },
+   "FairCart3_VLeaf": {
+    "size_studs_xyz": [
+     1.891,
+     0.975,
+     1.914
+    ],
+    "centre_studs_xyz": [
+     -0.228,
+     3.459,
+     0.535
+    ],
+    "triangles": 1110,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.071
+   },
+   "FairCart3_VLettuce": {
+    "size_studs_xyz": [
+     1.166,
+     0.533,
+     1.312
+    ],
+    "centre_studs_xyz": [
+     0.65,
+     3.392,
+     3.503
+    ],
+    "triangles": 464,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.016
+   },
+   "FairCart3_VLettuceHi": {
+    "size_studs_xyz": [
+     0.534,
+     0.277,
+     0.533
+    ],
+    "centre_studs_xyz": [
+     0.441,
+     3.584,
+     3.29
+    ],
+    "triangles": 180,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
+   },
+   "FairCart3_VPepGreen": {
+    "size_studs_xyz": [
+     0.826,
+     0.806,
+     1.379
+    ],
+    "centre_studs_xyz": [
+     0.721,
+     3.347,
+     0.841
+    ],
+    "triangles": 1088,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.177
+   },
+   "FairCart3_VPepStem": {
+    "size_studs_xyz": [
+     0.708,
+     0.645,
+     1.175
+    ],
+    "centre_studs_xyz": [
+     0.733,
+     3.542,
+     0.802
+    ],
+    "triangles": 232,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.002
+   },
+   "FairCart3_VPumpkin": {
+    "size_studs_xyz": [
+     1.597,
+     1.298,
+     1.493
+    ],
+    "centre_studs_xyz": [
+     -0.453,
+     3.528,
+     3.483
+    ],
+    "triangles": 648,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.795
+   },
+   "FairCart3_VStem": {
+    "size_studs_xyz": [
+     0.217,
+     0.276,
+     0.255
+    ],
+    "centre_studs_xyz": [
+     -0.853,
+     4.081,
+     3.491
+    ],
+    "triangles": 56,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.002
+   },
+   "FairCart3_VTomato": {
+    "size_studs_xyz": [
+     1.531,
+     1.067,
+     1.444
+    ],
+    "centre_studs_xyz": [
+     -0.412,
+     3.38,
+     0.812
+    ],
+    "triangles": 2766,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.237
+   },
+   "FairCart3_VWhite": {
+    "size_studs_xyz": [
+     1.602,
+     0.085,
+     0.233
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.276,
+     -0.257
+    ],
+    "triangles": 420,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   }
+  },
+  "triangles": 13480
+ },
+ "FairCart4": {
+  "objects": {
+   "FairCart4_CGlass": {
+    "size_studs_xyz": [
+     2.871,
+     3.179,
+     4.248
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.589,
+     2.181
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.907
+   },
+   "FairCart4_CGold": {
+    "size_studs_xyz": [
+     4.171,
+     5.249,
+     6.485
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.775,
+     1.303
+    ],
+    "triangles": 1464,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.345
+   },
+   "FairCart4_CIron": {
+    "size_studs_xyz": [
+     4.108,
+     6.269,
+     6.168
+    ],
+    "centre_studs_xyz": [
+     -0.226,
+     3.134,
+     1.301
+    ],
+    "triangles": 2004,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.474
+   },
+   "FairCart4_CIvy": {
+    "size_studs_xyz": [
+     4.226,
+     3.707,
+     2.685
+    ],
+    "centre_studs_xyz": [
+     -0.0,
+     4.602,
+     3.215
+    ],
+    "triangles": 972,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.404
+   },
+   "FairCart4_CTealLight": {
+    "size_studs_xyz": [
+     2.886,
+     1.457,
+     4.257
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.043,
+     2.128
+    ],
+    "triangles": 220,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.057
+   },
+   "FairCart4_CWood": {
+    "size_studs_xyz": [
+     3.086,
+     1.857,
+     4.543
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.814,
+     2.128
+    ],
+    "triangles": 264,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.78
+   },
+   "FairCart4_CWoodDark": {
+    "size_studs_xyz": [
+     3.486,
+     1.771,
+     1.771
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.057,
+     2.714
+    ],
+    "triangles": 192,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.161
+   },
+   "FairCart4_Copper": {
+    "size_studs_xyz": [
+     0.193,
+     0.223,
+     0.167
+    ],
+    "centre_studs_xyz": [
+     -1.886,
+     4.348,
+     0.114
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.004
+   },
+   "FairCart4_Glow": {
+    "size_studs_xyz": [
+     0.483,
+     0.631,
+     0.483
+    ],
+    "centre_studs_xyz": [
+     -1.886,
+     3.513,
+     0.114
+    ],
+    "triangles": 44,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.145
+   },
+   "FairCart4_VBed": {
+    "size_studs_xyz": [
+     2.457,
+     0.601,
+     3.971
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.605,
+     2.128
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 10.339
+   },
+   "FairCart4_VCabbage": {
+    "size_studs_xyz": [
+     2.939,
+     1.472,
+     1.262
+    ],
+    "centre_studs_xyz": [
+     0.039,
+     3.311,
+     2.386
+    ],
+    "triangles": 1240,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.082
+   },
+   "FairCart4_VCarrot": {
+    "size_studs_xyz": [
+     1.101,
+     0.662,
+     1.215
+    ],
+    "centre_studs_xyz": [
+     -0.745,
+     2.748,
+     3.56
+    ],
+    "triangles": 1116,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.07
+   },
+   "FairCart4_VFrond": {
+    "size_studs_xyz": [
+     0.88,
+     0.723,
+     1.176
+    ],
+    "centre_studs_xyz": [
+     -1.13,
+     2.738,
+     3.561
+    ],
+    "triangles": 864,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.004
+   },
+   "FairCart4_VHeart": {
+    "size_studs_xyz": [
+     2.734,
+     1.429,
+     1.142
+    ],
+    "centre_studs_xyz": [
+     0.036,
+     3.268,
+     2.377
+    ],
+    "triangles": 672,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.533
+   },
+   "FairCart4_VLeaf": {
+    "size_studs_xyz": [
+     1.248,
+     0.666,
+     1.574
+    ],
+    "centre_studs_xyz": [
+     0.647,
+     2.865,
+     0.922
+    ],
+    "triangles": 892,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.002
+   },
+   "FairCart4_VLettuce": {
+    "size_studs_xyz": [
+     1.412,
+     0.646,
+     1.272
+    ],
+    "centre_studs_xyz": [
+     0.595,
+     2.824,
+     3.601
+    ],
+    "triangles": 576,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.019
+   },
+   "FairCart4_VLettuceHi": {
+    "size_studs_xyz": [
+     0.492,
+     0.298,
+     0.537
+    ],
+    "centre_studs_xyz": [
+     0.186,
+     3.085,
+     3.556
+    ],
+    "triangles": 180,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
+   },
+   "FairCart4_VPumpkin": {
+    "size_studs_xyz": [
+     1.228,
+     0.979,
+     1.541
+    ],
+    "centre_studs_xyz": [
+     -0.826,
+     3.091,
+     1.042
+    ],
+    "triangles": 552,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.544
+   },
+   "FairCart4_VStem": {
+    "size_studs_xyz": [
+     3.042,
+     2.908,
+     3.181
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.815,
+     2.545
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.011
+   },
+   "FairCart4_VTomato": {
+    "size_studs_xyz": [
+     1.298,
+     0.753,
+     1.622
+    ],
+    "centre_studs_xyz": [
+     0.623,
+     2.79,
+     0.943
+    ],
+    "triangles": 2220,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.211
+   }
+  },
+  "triangles": 13920
+ },
+ "FairCart5": {
+  "objects": {
+   "FairCart5_CBlue": {
+    "size_studs_xyz": [
+     3.114,
+     5.885,
+     3.934
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.943,
+     1.833
+    ],
+    "triangles": 1200,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 7.492
+   },
+   "FairCart5_CCream": {
+    "size_studs_xyz": [
+     2.457,
+     3.771,
+     3.971
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.686,
+     1.786
+    ],
+    "triangles": 700,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 5.939
+   },
+   "FairCart5_CGold": {
+    "size_studs_xyz": [
+     3.6,
+     6.257,
+     5.779
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.3,
+     1.018
+    ],
+    "triangles": 4328,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.627
+   },
+   "FairCart5_VApple": {
+    "size_studs_xyz": [
+     1.003,
+     0.668,
+     1.317
+    ],
+    "centre_studs_xyz": [
+     -0.462,
+     2.476,
+     0.849
+    ],
+    "triangles": 1848,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.123
+   },
+   "FairCart5_VBed": {
+    "size_studs_xyz": [
+     1.714,
+     0.549,
+     3.0
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.322,
+     1.786
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.853
+   },
+   "FairCart5_VCabbage": {
+    "size_studs_xyz": [
+     0.993,
+     1.194,
+     1.119
+    ],
+    "centre_studs_xyz": [
+     -0.528,
+     2.813,
+     2.864
+    ],
+    "triangles": 500,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.032
+   },
+   "FairCart5_VHeart": {
+    "size_studs_xyz": [
+     0.823,
+     1.124,
+     0.978
+    ],
+    "centre_studs_xyz": [
+     -0.529,
+     2.758,
+     2.849
+    ],
+    "triangles": 208,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.153
+   },
+   "FairCart5_VLeaf": {
+    "size_studs_xyz": [
+     1.512,
+     0.529,
+     1.906
+    ],
+    "centre_studs_xyz": [
+     0.187,
+     2.683,
+     1.426
+    ],
+    "triangles": 502,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
+   },
+   "FairCart5_VPepGreen": {
+    "size_studs_xyz": [
+     1.006,
+     0.864,
+     1.454
+    ],
+    "centre_studs_xyz": [
+     0.454,
+     2.552,
+     0.789
+    ],
+    "triangles": 1280,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.224
+   },
+   "FairCart5_VPepRed": {
+    "size_studs_xyz": [
+     1.031,
+     0.802,
+     0.818
+    ],
+    "centre_studs_xyz": [
+     -0.512,
+     2.679,
+     2.009
+    ],
+    "triangles": 960,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.146
+   },
+   "FairCart5_VPepStem": {
+    "size_studs_xyz": [
+     1.947,
+     0.792,
+     2.251
+    ],
+    "centre_studs_xyz": [
+     -0.042,
+     2.79,
+     1.187
+    ],
+    "triangles": 476,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.005
+   },
+   "FairCart5_VPumpkin": {
+    "size_studs_xyz": [
+     1.084,
+     0.937,
+     1.073
+    ],
+    "centre_studs_xyz": [
+     0.522,
+     2.778,
+     2.914
+    ],
+    "triangles": 456,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.35
+   },
+   "FairCart5_VStem": {
+    "size_studs_xyz": [
+     1.44,
+     0.695,
+     2.318
+    ],
+    "centre_studs_xyz": [
+     0.15,
+     2.962,
+     1.674
+    ],
+    "triangles": 116,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.002
+   },
+   "FairCart5_VTomato": {
+    "size_studs_xyz": [
+     0.975,
+     0.614,
+     0.829
+    ],
+    "centre_studs_xyz": [
+     0.459,
+     2.603,
+     2.007
+    ],
+    "triangles": 1122,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.087
+   }
+  },
+  "triangles": 13768
+ },
+ "FairParasolRed": {
+  "objects": {
+   "FairParasolRed_Canvas": {
+    "size_studs_xyz": [
+     6.637,
+     1.628,
+     6.637
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.985,
+     2.571
+    ],
+    "triangles": 256,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.86
+   },
+   "FairParasolRed_CanvasRed": {
+    "size_studs_xyz": [
+     6.637,
+     1.628,
+     6.637
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.985,
+     2.571
+    ],
+    "triangles": 256,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.86
+   },
+   "FairParasolRed_Iron": {
+    "size_studs_xyz": [
+     1.486,
+     0.2,
+     1.486
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.1,
+     2.571
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.219
+   },
+   "FairParasolRed_Plank": {
+    "size_studs_xyz": [
+     2.857,
+     0.143,
+     4.885
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.271,
+     2.586
+    ],
+    "triangles": 112,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.868
+   },
+   "FairParasolRed_Timber": {
+    "size_studs_xyz": [
+     2.857,
+     0.171,
+     2.857
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.086,
+     2.571
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.049
+   },
+   "FairParasolRed_TimberDark": {
+    "size_studs_xyz": [
+     2.599,
+     7.151,
+     4.828
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.567,
+     2.571
+    ],
+    "triangles": 208,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.451
+   }
+  },
+  "triangles": 928
+ },
+ "FairParasolBlue": {
+  "objects": {
+   "FairParasolBlue_Canvas": {
+    "size_studs_xyz": [
+     6.637,
+     1.628,
+     6.637
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.985,
+     2.571
+    ],
+    "triangles": 256,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.86
+   },
+   "FairParasolBlue_CanvasBlue": {
+    "size_studs_xyz": [
+     6.637,
+     1.628,
+     6.637
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.985,
+     2.571
+    ],
+    "triangles": 256,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.86
+   },
+   "FairParasolBlue_Iron": {
+    "size_studs_xyz": [
+     1.486,
+     0.2,
+     1.486
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.1,
+     2.571
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.219
+   },
+   "FairParasolBlue_Plank": {
+    "size_studs_xyz": [
+     2.857,
+     0.143,
+     4.885
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.271,
+     2.586
+    ],
+    "triangles": 112,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.868
+   },
+   "FairParasolBlue_Timber": {
+    "size_studs_xyz": [
+     2.857,
+     0.171,
+     2.857
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.086,
+     2.571
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.049
+   },
+   "FairParasolBlue_TimberDark": {
+    "size_studs_xyz": [
+     2.599,
+     7.151,
+     4.828
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.567,
+     2.571
+    ],
+    "triangles": 208,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.451
+   }
+  },
+  "triangles": 928
+ },
+ "FairParasolCream": {
+  "objects": {
+   "FairParasolCream_Canvas": {
+    "size_studs_xyz": [
+     6.637,
+     1.628,
+     6.637
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.985,
+     2.571
+    ],
+    "triangles": 512,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.719
+   },
+   "FairParasolCream_Iron": {
+    "size_studs_xyz": [
+     1.486,
+     0.2,
+     1.486
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.1,
+     2.571
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.219
+   },
+   "FairParasolCream_Plank": {
+    "size_studs_xyz": [
+     2.857,
+     0.143,
+     4.885
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.271,
+     2.586
+    ],
+    "triangles": 112,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.868
+   },
+   "FairParasolCream_Timber": {
+    "size_studs_xyz": [
+     2.857,
+     0.171,
+     2.857
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.086,
+     2.571
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.049
+   },
+   "FairParasolCream_TimberDark": {
+    "size_studs_xyz": [
+     2.599,
+     7.151,
+     4.828
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.567,
+     2.571
+    ],
+    "triangles": 208,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.451
+   }
+  },
+  "triangles": 928
+ },
+ "FairLanternTable": {
+  "objects": {
+   "FairLanternTable_Copper": {
+    "size_studs_xyz": [
+     0.267,
+     0.309,
+     0.231
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.92,
+     2.0
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.01
+   },
+   "FairLanternTable_Glow": {
+    "size_studs_xyz": [
+     0.669,
+     0.874,
+     0.669
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.763,
+     2.0
+    ],
+    "triangles": 44,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.387
+   },
+   "FairLanternTable_Iron": {
+    "size_studs_xyz": [
+     1.771,
+     3.76,
+     1.685
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.937,
+     2.0
+    ],
+    "triangles": 116,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.633
+   },
+   "FairLanternTable_Timber": {
+    "size_studs_xyz": [
+     4.888,
+     1.029,
+     4.321
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.657,
+     2.557
+    ],
+    "triangles": 264,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.206
+   },
+   "FairLanternTable_TimberDark": {
+    "size_studs_xyz": [
+     4.715,
+     1.954,
+     4.1
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.966,
+     2.664
+    ],
+    "triangles": 198,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.528
+   }
+  },
+  "triangles": 646
+ },
+ "FairShelfVeg": {
+  "objects": {
+   "FairShelfVeg_Apple": {
+    "size_studs_xyz": [
+     2.762,
+     0.526,
+     0.731
+    ],
+    "centre_studs_xyz": [
+     -0.005,
+     1.901,
+     0.771
+    ],
+    "triangles": 700,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.228
+   },
+   "FairShelfVeg_Carrot": {
+    "size_studs_xyz": [
+     0.857,
+     0.163,
+     0.673
+    ],
+    "centre_studs_xyz": [
+     -0.943,
+     2.886,
+     0.781
+    ],
+    "triangles": 180,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.029
+   },
+   "FairShelfVeg_Leaf": {
+    "size_studs_xyz": [
+     3.026,
+     2.61,
+     0.867
+    ],
+    "centre_studs_xyz": [
+     0.056,
+     1.752,
+     0.752
+    ],
+    "triangles": 504,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.453
+   },
+   "FairShelfVeg_Plank": {
+    "size_studs_xyz": [
+     3.371,
+     2.628,
+     1.286
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.657,
+     0.643
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.28
+   },
+   "FairShelfVeg_Timber": {
+    "size_studs_xyz": [
+     3.343,
+     3.6,
+     1.429
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.8,
+     0.671
+    ],
+    "triangles": 244,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.584
+   },
+   "FairShelfVeg_TimberDark": {
+    "size_studs_xyz": [
+     3.39,
+     0.286,
+     0.214
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.6,
+     1.286
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.015
+   }
+  },
+  "triangles": 1820
+ },
+ "FairShelfJars": {
+  "objects": {
+   "FairShelfJars_Canvas": {
+    "size_studs_xyz": [
+     2.747,
+     3.0,
+     0.719
+    ],
+    "centre_studs_xyz": [
+     0.055,
+     1.957,
+     0.745
+    ],
+    "triangles": 256,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.169
+   },
+   "FairShelfJars_Copper": {
+    "size_studs_xyz": [
+     3.371,
+     3.114,
+     1.286
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.9,
+     0.643
+    ],
+    "triangles": 240,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.3
+   },
+   "FairShelfJars_Honey": {
+    "size_studs_xyz": [
+     2.786,
+     2.937,
+     0.757
+    ],
+    "centre_studs_xyz": [
+     -0.007,
+     1.926,
+     0.764
+    ],
+    "triangles": 320,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.333
+   },
+   "FairShelfJars_Leaf": {
+    "size_studs_xyz": [
+     2.743,
+     2.937,
+     0.757
+    ],
+    "centre_studs_xyz": [
+     0.014,
+     1.926,
+     0.764
+    ],
+    "triangles": 320,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.373
+   },
+   "FairShelfJars_Timber": {
+    "size_studs_xyz": [
+     3.343,
+     3.6,
+     1.429
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.8,
+     0.671
+    ],
+    "triangles": 308,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.598
+   },
+   "FairShelfJars_TimberDark": {
+    "size_studs_xyz": [
+     3.39,
+     2.783,
+     0.961
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.351,
+     0.912
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.035
+   }
+  },
+  "triangles": 1588
+ },
+ "FairCrateApple": {
+  "objects": {
+   "FairCrateApple_Apple": {
+    "size_studs_xyz": [
+     1.618,
+     0.519,
+     1.002
+    ],
+    "centre_studs_xyz": [
+     0.013,
+     0.618,
+     0.643
+    ],
+    "triangles": 460,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.191
+   },
+   "FairCrateApple_Plank": {
+    "size_studs_xyz": [
+     1.886,
+     0.657,
+     1.286
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.329,
+     0.643
+    ],
+    "triangles": 180,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.48
+   },
+   "FairCrateApple_TimberDark": {
+    "size_studs_xyz": [
+     1.871,
+     0.932,
+     1.271
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.466,
+     0.643
+    ],
+    "triangles": 272,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.025
+   }
+  },
+  "triangles": 912
+ },
+ "FairCrateCarrot": {
+  "objects": {
+   "FairCrateCarrot_Carrot": {
+    "size_studs_xyz": [
+     1.537,
+     0.743,
+     0.812
+    ],
+    "centre_studs_xyz": [
+     0.042,
+     0.714,
+     0.468
+    ],
+    "triangles": 540,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.119
+   },
+   "FairCrateCarrot_Leaf": {
+    "size_studs_xyz": [
+     1.615,
+     0.35,
+     0.854
+    ],
+    "centre_studs_xyz": [
+     0.042,
+     1.229,
+     0.468
+    ],
+    "triangles": 648,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.025
+   },
+   "FairCrateCarrot_Plank": {
+    "size_studs_xyz": [
+     1.714,
+     0.543,
+     1.086
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.271,
+     0.543
+    ],
+    "triangles": 156,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.266
+   },
+   "FairCrateCarrot_TimberDark": {
+    "size_studs_xyz": [
+     1.7,
+     0.571,
+     1.071
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.286,
+     0.543
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.02
+   }
+  },
+  "triangles": 1520
+ },
+ "FairBarrelApples": {
+  "objects": {
+   "FairBarrelApples_Apple": {
+    "size_studs_xyz": [
+     1.169,
+     0.397,
+     1.206
+    ],
+    "centre_studs_xyz": [
+     0.037,
+     2.571,
+     1.029
+    ],
+    "triangles": 160,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.066
+   },
+   "FairBarrelApples_Iron": {
+    "size_studs_xyz": [
+     1.98,
+     2.228,
+     1.931
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.314,
+     1.029
+    ],
+    "triangles": 336,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.931
+   },
+   "FairBarrelApples_Plank": {
+    "size_studs_xyz": [
+     1.943,
+     2.628,
+     1.894
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.314,
+     1.029
+    ],
+    "triangles": 252,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.371
+   },
+   "FairBarrelApples_TimberDark": {
+    "size_studs_xyz": [
+     1.911,
+     1.721,
+     1.966
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.964,
+     1.029
+    ],
+    "triangles": 264,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
+   }
+  },
+  "triangles": 1012
+ },
+ "FairBarrelStack": {
+  "objects": {
+   "FairBarrelStack_Iron": {
+    "size_studs_xyz": [
+     3.528,
+     3.726,
+     1.884
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.0,
+     1.057
+    ],
+    "triangles": 1008,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.199
+   },
+   "FairBarrelStack_Plank": {
+    "size_studs_xyz": [
+     3.486,
+     4.0,
+     1.843
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.0,
+     1.057
+    ],
+    "triangles": 756,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 11.786
+   },
+   "FairBarrelStack_TimberDark": {
+    "size_studs_xyz": [
+     3.46,
+     2.32,
+     1.908
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.0,
+     1.057
+    ],
+    "triangles": 504,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.005
+   }
+  },
+  "triangles": 2268
+ }
+}

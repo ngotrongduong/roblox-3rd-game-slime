@@ -16,6 +16,28 @@ local TEXTURES: { [string]: string } = L.Textures :: any
 
 local LibraryKit = {}
 
+-- The village fair's Blender pieces (ConfigFairKit: rows with a `colour`, one mesh a material, `<Key>_<Slot>`) are
+-- also put together whole: a Model `<Key>` of all its meshes, each in its own paint, so the stages place it by name.
+local function keyOf(name: string): string?
+	return string.match(name, "^(%w+)_%w+$")
+end
+local WHOLE: { [string]: boolean } = {}
+for name, parts in PROPS do
+	local key = keyOf(name)
+	if key and (parts[1] :: any).colour then
+		WHOLE[key] = true
+	end
+end
+-- a slot's material: glass and goo see-through, timber in wood, the rest smooth (the colours were set for it)
+local function look(slot: string): (Enum.Material, number)
+	if string.find(slot, "Glass") then
+		return Enum.Material.Glass, 0.4
+	elseif string.find(slot, "Timber") or string.find(slot, "Plank") or string.find(slot, "Wood") then
+		return Enum.Material.Wood, 0
+	end
+	return Enum.Material.SmoothPlastic, 0
+end
+
 local folder: Folder? = nil
 local building = false
 
@@ -72,6 +94,34 @@ local function build(): Folder
 			model:Destroy()
 		end
 	end
+	for key in WHOLE do
+		local whole = Instance.new("Model")
+		whole.Name = key
+		whole.WorldPivot = CFrame.identity
+		local complete = true
+		for name, parts in PROPS do
+			local c = (parts[1] :: any).colour
+			if keyOf(name) == key and c then
+				local piece = out:FindFirstChild(name)
+				if not piece then
+					complete = false
+					break
+				end
+				local material, see = look(string.sub(name, #key + 2))
+				for _, p in piece:GetChildren() do
+					local q = p:Clone() :: BasePart
+					q.Color = Color3.fromRGB(c[1], c[2], c[3])
+					q.Material, q.Transparency = material, see
+					q.Parent = whole
+				end
+			end
+		end
+		if complete then
+			whole.Parent = out
+		else
+			whole:Destroy()
+		end
+	end
 	out.Parent = ServerStorage
 	return out
 end
@@ -92,7 +142,7 @@ end
 
 -- The library prop called `name`, nil if there is none or its meshes did not load in time.
 function LibraryKit.find(name: string): Model?
-	if not PROPS[name] then
+	if not PROPS[name] and not WHOLE[name] then
 		return nil
 	end
 	local f = ready()

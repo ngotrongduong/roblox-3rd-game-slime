@@ -14,7 +14,7 @@ const { open } = require("../studio_mcp_client");
 const ROOT = path.resolve(__dirname, "..", "..");
 const MODELS = path.join(ROOT, "art", "models");
 const IDS = path.join(MODELS, "village_ids.json");
-const CONFIGS = ["ConfigMeshyKit.luau", "Config.luau", "ConfigLibraryKit.luau"].map((f) => path.join(ROOT, "src", "shared", f));
+const CONFIGS = ["ConfigMeshyKit.luau", "Config.luau", "ConfigLibraryKit.luau", "ConfigFairKit.luau"].map((f) => path.join(ROOT, "src", "shared", f));
 const OWNER = "2366260872";
 // sheet key -> its name in ConfigMeshyKit's Textures
 const TEXTURE = {
@@ -58,8 +58,10 @@ function files() {
 		}
 	};
 	for (const dir of ["granary/meshy", "kitchen/meshy", "props/meshy", "windows/meshy", "windows/framed"]) walk(path.join(MODELS, dir));
-	const blender = path.join(MODELS, "granary", "blender");
-	for (const name of fs.readdirSync(blender)) if (name.endsWith(".fbx")) out.push(path.join(blender, name));
+	for (const dir of ["granary", "fair"]) {
+		const blender = path.join(MODELS, dir, "blender");
+		for (const name of fs.readdirSync(blender)) if (name.endsWith(".fbx")) out.push(path.join(blender, name));
+	}
 	for (const sheet of fs.readdirSync(VILLAGE_PROPS, { withFileTypes: true })) {
 		if (!sheet.isDirectory()) continue;
 		const dir = path.join(VILLAGE_PROPS, sheet.name);
@@ -143,7 +145,8 @@ function writeConfig(ids) {
 	const lost = [];
 	for (const [key, entry] of Object.entries(ids)) {
 		for (const [name, mesh] of Object.entries(entry.pieces)) {
-			const row = new RegExp(`(\\b${name} = \\{\\s*\\{ mesh = )\\d+`);
+			// (a long row is wrapped by stylua: `{` and `mesh =` on lines of their own)
+			const row = new RegExp(`(\\b${name} = \\{\\s*\\{\\s*mesh = )\\d+`);
 			const at = sources.findIndex((source) => row.test(source));
 			if (at < 0) lost.push(`${key}: ${name}`);
 			else sources[at] = sources[at].replace(row, `$1${mesh}`);

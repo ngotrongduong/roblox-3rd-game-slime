@@ -4241,5 +4241,338 @@
 			"FruitTree5_Stone": 100115691598853,
 			"FruitTree5_Trim": 111540612010273
 		}
+	},
+	"FairBakery": {
+		"model": 80864688184385,
+		"texture": 0,
+		"pieces": {
+			"FairBakery_Bread": 121417525154924,
+			"FairBakery_Canvas": 105862019249544,
+			"FairBakery_Plank": 90045622532642,
+			"FairBakery_Stone": 111223621401973,
+			"FairBakery_TileRed": 109282573223962,
+			"FairBakery_Timber": 124155858450799
+		}
+	},
+	"FairBarrelApples": {
+		"model": 79148266443713,
+		"texture": 0,
+		"pieces": {
+			"FairBarrelApples_Apple": 76793918745631,
+			"FairBarrelApples_Iron": 79531268020723,
+			"FairBarrelApples_Plank": 126931505933217,
+			"FairBarrelApples_TimberDark": 86444355986184
+		}
+	},
+	"FairBarrelStack": {
+		"model": 124795538355909,
+		"texture": 0,
+		"pieces": {
+			"FairBarrelStack_Iron": 96774747915835,
+			"FairBarrelStack_Plank": 96733051273642,
+			"FairBarrelStack_TimberDark": 119900142906197
+		}
+	},
+	"FairCart1": {
+		"model": 114167855252524,
+		"texture": 0,
+		"pieces": {
+			"FairCart1_CSteel": 91752925399313,
+			"FairCart1_CWood": 98717950914244,
+			"FairCart1_CWoodDark": 131745737998502,
+			"FairCart1_VBed": 90815932415097,
+			"FairCart1_VCabbage": 85310166855289,
+			"FairCart1_VCarrot": 80897192214120,
+			"FairCart1_VFrond": 96409566718579,
+			"FairCart1_VHeart": 93598399850390,
+			"FairCart1_VLettuce": 113039957455951,
+			"FairCart1_VLettuceHi": 114772564799169,
+			"FairCart1_VPepGreen": 100983818888491,
+			"FairCart1_VPepStem": 115817604775376
+		}
+	},
+	"FairCart2": {
+		"model": 136922768981005,
+		"texture": 0,
+		"pieces": {
+			"FairCart2_CCream": 130260311478897,
+			"FairCart2_CPlaque": 73463815399996,
+			"FairCart2_CRed": 129131209730654,
+			"FairCart2_CSteel": 98594426329072,
+			"FairCart2_CTeal": 115408092696988,
+			"FairCart2_CWood": 74492509463558,
+			"FairCart2_CWoodDark": 116359104905118,
+			"FairCart2_VBed": 74453188526531,
+			"FairCart2_VCabbage": 118510932997442,
+			"FairCart2_VHeart": 110030543702055,
+			"FairCart2_VLeaf": 79053243116446,
+			"FairCart2_VLettuce": 139063806219482,
+			"FairCart2_VLettuceHi": 132686583523234,
+			"FairCart2_VPepRed": 138503865732385,
+			"FairCart2_VPepStem": 135557268439081,
+			"FairCart2_VPumpkin": 98969429164988,
+			"FairCart2_VStem": 90015232175251,
+			"FairCart2_VTomato": 107650487977547
+		}
+	},
+	"FairCart3": {
+		"model": 139976527013527,
+		"texture": 0,
+		"pieces": {
+			"FairCart3_CCream": 104530079039869,
+			"FairCart3_CGold": 72591891825130,
+			"FairCart3_CIron": 92232367977675,
+			"FairCart3_CSteel": 115416203086713,
+			"FairCart3_CTile": 85710136748412,
+			"FairCart3_CWood": 78433878362391,
+			"FairCart3_CWoodDark": 87868679060200,
+			"FairCart3_Copper": 90413379960044,
+			"FairCart3_Glow": 130958665569436,
+			"FairCart3_VBed": 92001940320448,
+			"FairCart3_VCabbage": 82639088976655,
+			"FairCart3_VHeart": 75039757887679,
+			"FairCart3_VLeaf": 83885379890813,
+			"FairCart3_VLettuce": 110183699133137,
+			"FairCart3_VLettuceHi": 75016052563093,
+			"FairCart3_VPepGreen": 76148447007370,
+			"FairCart3_VPepStem": 129052160433610,
+			"FairCart3_VPumpkin": 113123131659387,
+			"FairCart3_VStem": 95023234442409,
+			"FairCart3_VTomato": 103321278251206,
+			"FairCart3_VWhite": 85718644801186
+		}
+	},
+	"FairCart4": {
+		"model": 124334623241388,
+		"texture": 0,
+		"pieces": {
+			"FairCart4_CGlass": 82573361997129,
+			"FairCart4_CGold": 85154870654878,
+			"FairCart4_CIron": 113892817939860,
+			"FairCart4_CIvy": 89525197455923,
+			"FairCart4_CTealLight": 120594277998006,
+			"FairCart4_CWood": 113675211695138,
+			"FairCart4_CWoodDark": 96411892883734,
+			"FairCart4_Copper": 120631165271310,
+			"FairCart4_Glow": 115128082189489,
+			"FairCart4_VBed": 74087320734672,
+			"FairCart4_VCabbage": 111272488143136,
+			"FairCart4_VCarrot": 86968271480640,
+			"FairCart4_VFrond": 137545251891170,
+			"FairCart4_VHeart": 86381153130955,
+			"FairCart4_VLeaf": 90317082678502,
+			"FairCart4_VLettuce": 109303803788752,
+			"FairCart4_VLettuceHi": 101451885432556,
+			"FairCart4_VPumpkin": 71767194207610,
+			"FairCart4_VStem": 112789628239303,
+			"FairCart4_VTomato": 119435479925709
+		}
+	},
+	"FairCart5": {
+		"model": 88513142361580,
+		"texture": 0,
+		"pieces": {
+			"FairCart5_CBlue": 116987881027549,
+			"FairCart5_CCream": 119737983018917,
+			"FairCart5_CGold": 127285532290915,
+			"FairCart5_VApple": 79656875309259,
+			"FairCart5_VBed": 126931983185791,
+			"FairCart5_VCabbage": 87327239748776,
+			"FairCart5_VHeart": 127719910971217,
+			"FairCart5_VLeaf": 139370216215220,
+			"FairCart5_VPepGreen": 137283681916227,
+			"FairCart5_VPepRed": 120755745642640,
+			"FairCart5_VPepStem": 117000425886029,
+			"FairCart5_VPumpkin": 137327886466731,
+			"FairCart5_VStem": 112644110095439,
+			"FairCart5_VTomato": 125977697496098
+		}
+	},
+	"FairCrateApple": {
+		"model": 113758501288435,
+		"texture": 0,
+		"pieces": {
+			"FairCrateApple_Apple": 119961063782475,
+			"FairCrateApple_Plank": 123897807575946,
+			"FairCrateApple_TimberDark": 112349308121122
+		}
+	},
+	"FairCrateCarrot": {
+		"model": 76667679681580,
+		"texture": 0,
+		"pieces": {
+			"FairCrateCarrot_Carrot": 123470269549545,
+			"FairCrateCarrot_Leaf": 125914238261523,
+			"FairCrateCarrot_Plank": 82697345339376,
+			"FairCrateCarrot_TimberDark": 107260727039242
+		}
+	},
+	"FairFlowerCart": {
+		"model": 117879034230328,
+		"texture": 0,
+		"pieces": {
+			"FairFlowerCart_BloomPink": 122166492255400,
+			"FairFlowerCart_BloomViolet": 104079835604144,
+			"FairFlowerCart_Canvas": 107056080327639,
+			"FairFlowerCart_Honey": 87848206536252,
+			"FairFlowerCart_Timber": 100690886551917,
+			"FairFlowerCart_TimberDark": 87947780205525
+		}
+	},
+	"FairFruitStall": {
+		"model": 128256418576581,
+		"texture": 0,
+		"pieces": {
+			"FairFruitStall_Apple": 113010085610929,
+			"FairFruitStall_Canvas": 97043045112641,
+			"FairFruitStall_CanvasBlue": 94716727087142,
+			"FairFruitStall_Leaf": 139546779060867,
+			"FairFruitStall_Plank": 134022646883379,
+			"FairFruitStall_TimberDark": 100289349534757
+		}
+	},
+	"FairGooVending": {
+		"model": 118655008297062,
+		"texture": 0,
+		"pieces": {
+			"FairGooVending_Copper": 115131897850669,
+			"FairGooVending_Gold": 123155972128499,
+			"FairGooVending_GooGlass": 71232921380847,
+			"FairGooVending_Iron": 88758051801335,
+			"FairGooVending_Marble": 132713587856973,
+			"FairGooVending_Royal": 95208461116125
+		}
+	},
+	"FairIceCream": {
+		"model": 99682360919170,
+		"texture": 0,
+		"pieces": {
+			"FairIceCream_Bread": 113237781781429,
+			"FairIceCream_Canvas": 97431315097587,
+			"FairIceCream_Scoop": 83967491547649,
+			"FairIceCream_Stone": 73579823541917,
+			"FairIceCream_TileRed": 138049302498518,
+			"FairIceCream_TimberDark": 89970241533580
+		}
+	},
+	"FairLanternTable": {
+		"model": 116460000641332,
+		"texture": 0,
+		"pieces": {
+			"FairLanternTable_Copper": 99295283167164,
+			"FairLanternTable_Glow": 91397196962806,
+			"FairLanternTable_Iron": 114837419622553,
+			"FairLanternTable_Timber": 90480322193253,
+			"FairLanternTable_TimberDark": 72024270144564
+		}
+	},
+	"FairParasolBlue": {
+		"model": 81042870287554,
+		"texture": 0,
+		"pieces": {
+			"FairParasolBlue_Canvas": 135565024321502,
+			"FairParasolBlue_CanvasBlue": 77425893832412,
+			"FairParasolBlue_Iron": 124323639751135,
+			"FairParasolBlue_Plank": 104451096866254,
+			"FairParasolBlue_Timber": 84923080091265,
+			"FairParasolBlue_TimberDark": 125522080191181
+		}
+	},
+	"FairParasolCream": {
+		"model": 140037414354096,
+		"texture": 0,
+		"pieces": {
+			"FairParasolCream_Canvas": 84304677142402,
+			"FairParasolCream_Iron": 124323639751135,
+			"FairParasolCream_Plank": 104451096866254,
+			"FairParasolCream_Timber": 84923080091265,
+			"FairParasolCream_TimberDark": 125522080191181
+		}
+	},
+	"FairParasolRed": {
+		"model": 121039374427975,
+		"texture": 0,
+		"pieces": {
+			"FairParasolRed_Canvas": 135565024321502,
+			"FairParasolRed_CanvasRed": 77425893832412,
+			"FairParasolRed_Iron": 124323639751135,
+			"FairParasolRed_Plank": 104451096866254,
+			"FairParasolRed_Timber": 84923080091265,
+			"FairParasolRed_TimberDark": 125522080191181
+		}
+	},
+	"FairShelfJars": {
+		"model": 109494718671642,
+		"texture": 0,
+		"pieces": {
+			"FairShelfJars_Canvas": 106438109227106,
+			"FairShelfJars_Copper": 78627436673342,
+			"FairShelfJars_Honey": 117427147965048,
+			"FairShelfJars_Leaf": 79084402340174,
+			"FairShelfJars_Timber": 133321665023748,
+			"FairShelfJars_TimberDark": 99472729325012
+		}
+	},
+	"FairShelfVeg": {
+		"model": 137833135240440,
+		"texture": 0,
+		"pieces": {
+			"FairShelfVeg_Apple": 120498498395421,
+			"FairShelfVeg_Carrot": 86106225817141,
+			"FairShelfVeg_Leaf": 124506668083258,
+			"FairShelfVeg_Plank": 87182317749213,
+			"FairShelfVeg_Timber": 93678010244925,
+			"FairShelfVeg_TimberDark": 89628238755863
+		}
+	},
+	"FairStallBlue": {
+		"model": 72147701054172,
+		"texture": 0,
+		"pieces": {
+			"FairStallBlue_Canvas": 89424656936604,
+			"FairStallBlue_CanvasBlue": 71268122933525,
+			"FairStallBlue_Timber": 74193823693696,
+			"FairStallBlue_TimberDark": 84954162550090
+		}
+	},
+	"FairStallEmpty": {
+		"model": 111338700157107,
+		"texture": 0,
+		"pieces": {
+			"FairStallEmpty_CanvasRed": 136592462777969,
+			"FairStallEmpty_Plank": 95829579325209,
+			"FairStallEmpty_Timber": 107220545530746,
+			"FairStallEmpty_TimberDark": 125150469375553
+		}
+	},
+	"FairStallGlass": {
+		"model": 87679256885379,
+		"texture": 0,
+		"pieces": {
+			"FairStallGlass_Copper": 100016357833934,
+			"FairStallGlass_GooGlass": 94656090326393,
+			"FairStallGlass_Iron": 86165419465491
+		}
+	},
+	"FairStallRed": {
+		"model": 73789072803924,
+		"texture": 0,
+		"pieces": {
+			"FairStallRed_Canvas": 89424656936604,
+			"FairStallRed_CanvasRed": 71268122933525,
+			"FairStallRed_Timber": 74193823693696,
+			"FairStallRed_TimberDark": 84954162550090
+		}
+	},
+	"FairStallThatch": {
+		"model": 113795998232582,
+		"texture": 0,
+		"pieces": {
+			"FairStallThatch_FootStone": 100717597977601,
+			"FairStallThatch_Plank": 107202245820471,
+			"FairStallThatch_Straw": 119491706085880,
+			"FairStallThatch_Timber": 99751154514936,
+			"FairStallThatch_TimberDark": 93033260664838
+		}
 	}
 }

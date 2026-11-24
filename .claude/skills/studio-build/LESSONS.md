@@ -1183,6 +1183,24 @@ list is the standard for every Blender building), what closed the gap:
 - ChatGPT pictures: the built-in pane was signed out; the owner's Chrome (claude-in-chrome) works, images back
   through a canvas to `receive.html`.
 
+### The fair's props redrawn in Blender (2026-11-24, village_fair.py, fair_carts.py, fair_veg.py)
+
+- Redrawing old Meshy props "like the old model": import the old GLB itself (`art/models/village_props/...`) next to
+  the new one and render both from front, side, the game's 3/4 and top (`fair_carts_vs.py`); measure the old mesh, do
+  not judge from a picture of it. The owner pointed this out after a round built from his screenshot alone.
+- Copy what the old model got right, never its faults: the old carts' shafts were skewed, so they were rebuilt straight.
+- Vegetables and fruit: each kind its own small model at real size (pumpkin 29 cm, cabbage 22, tomato 8, apple 7.6),
+  then laid in a REAL box with sides on the cart (never loose on a flat deck), packed by kind like a greengrocer's,
+  full-detail pieces on top and cheap copies under them. At real size a cart needs 40-80 pieces to look full.
+- The old Meshy loads were 2-3 times real size; real size reads lower but fuller, and the owner accepted it.
+- Many-material Blender pieces with their own colours: rows with a `colour` in `ConfigFairKit.luau`; `LibraryKit`
+  builds the whole `<Key>` model from its `<Key>_<Slot>` meshes, so `place()` takes it by name like any kit model.
+  ConfigLibraryKit is near Studio's 200k script limit: new row sets go in a file of their own.
+- The uploader's row pattern must allow stylua's wrapped rows (`{` and `mesh =` on their own lines); 19 ids were lost
+  the first time.
+- A slot taken over by a later era's stall can hide an era's own piece: the goo vending machine hid the royal cart.
+  Check every era's special piece actually shows at its era.
+
 ## Bringing a built map into the game
 
 - 2026-10-23. A map went into the game as files, no Studio at build time: in Studio, `CopyRegion` in 128-cell blocks

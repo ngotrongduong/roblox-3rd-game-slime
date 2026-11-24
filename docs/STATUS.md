@@ -1,5 +1,24 @@
 # Status
 
+## 2026-11-24 — the fair's props redrawn in Blender (the owner's notes)
+
+- **The owner**: the fair's Meshy props were uneven in quality and style and loud in colour, "dùng blender dựng lại toàn
+  bộ"; no reference sheet, "dựng lại cho giống với mô hình cũ"; the gate stays the old model. He loved the five old
+  carts: "tập trung mọi khả năng để dựng lại cho đẹp như hình mẫu"; their shafts in the old 3D files are broken, so
+  rebuilt; the vegetables each modelled on their own, real size, in a box on every cart. Approved from the previews
+  ("Duyệt, đưa vào game").
+- 25 pieces (`tools/blender/village_fair.py`, the carts `fair_carts.py`, the vegetable kit `fair_veg.py`; output and
+  previews in `art/models/fair/blender/`): four big stalls, six small stalls and kiosks, five era carts, three parasol
+  tables, the lantern table, two shelves, crates and barrels. Their rows live in `src/shared/ConfigFairKit.luau`
+  (merged into `Config.LibraryKit.Props`: ConfigLibraryKit is at 176k of Studio's 200k script limit), each mesh with its
+  `colour`; `LibraryKit` puts each piece together whole (`FairCart3` and so on), glass see-through, timber in wood.
+  `VillageStages` wears them at their drawn size (`FAIR_NEW`, `fput`), the old model standing in while meshes load.
+- The goo vending machine moved to the flower cart's slot at era 5, so the capital shows the royal cart.
+- **Proof**: CHECK OK; uploaded to the owner's account (`village_ids.json`); in Play at L10, L30, L50 every fair piece
+  is the new one (22-23 a level, no old one left); shots at the game's camera distance at all three; the scale-checker
+  found the barrel stack small (0.7 m barrels), worn 1.33x (1.86 m), then answered `SCALE OK`.
+- **Not verified**: a phone view; the cart's carrots and lettuce up close in the game's light.
+
 ## 2026-11-24 — the village fair rebuilt at real size, with festoon lights (the owner's notes)
 
 - **The owner**: "khu vực hội chợ có các quầy hàng rong nhưng kích thước quá bé, yêu cầu agent kiểm tra kích thước rồi

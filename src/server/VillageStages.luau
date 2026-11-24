@@ -142,8 +142,49 @@ local FAIR_STALLS: { { any } } = {
 	{ "IceCreamCart", 6.6, 3, "out", 1, 1 },
 	{ "BakeryKiosk", 8.3, 3, "out", -1, 1 },
 	{ "Canopy_Glass", 8.3, 4, "in", -1, 2 },
-	{ "GooVending", 6.6, 5, "out", 1, 3 },
+	{ "GooVending", 6.6, 5, "out", 1, 2 }, -- (not the cart's slot: the capital shows its royal cart)
 }
+-- the fair's pieces redrawn in Blender (the owner, 2026-11-24: the Meshy ones were uneven and loud; approved from the
+-- previews, tools/blender/village_fair.py, ConfigFairKit): each old kit model's own, at its drawn real size; the old
+-- one stands in while the new meshes have not loaded
+local FAIR_NEW: { [string]: string } = {
+	Stall_Thatch = "FairStallThatch",
+	Stall_RedStripe = "FairStallRed",
+	Stall_BlueStripe = "FairStallBlue",
+	Canopy_Glass = "FairStallGlass",
+	FlowerCart = "FairFlowerCart",
+	FruitStall = "FairFruitStall",
+	IceCreamCart = "FairIceCream",
+	BakeryKiosk = "FairBakery",
+	GooVending = "FairGooVending",
+	Stall_Empty = "FairStallEmpty",
+	Shelf_Vegetables = "FairShelfVeg",
+	Shelf_Jars = "FairShelfJars",
+	ParasolTable_Red = "FairParasolRed",
+	ParasolTable_Blue = "FairParasolBlue",
+	ParasolTable_Cream = "FairParasolCream",
+	RoundTable_Lantern = "FairLanternTable",
+	FarmCrate_Apple = "FairCrateApple",
+	FarmCrate_Carrot = "FairCrateCarrot",
+	Barrel_Apples = "FairBarrelApples",
+	BarrelStack_Three = "FairBarrelStack",
+}
+for era, key in CARTS do
+	FAIR_NEW[key] = `FairCart{era}`
+end
+-- (the scale-checker, 2026-11-24: the stack was drawn with 0.7 m barrels; one barrel is 0.9-1 m)
+local FAIR_K: { [string]: number } = { FairBarrelStack = 1.33 }
+-- a fair piece's height (studs): the top of its highest mesh, times its FAIR_K
+local function fairHeight(key: string): number
+	local top = 0
+	for name, rows in Config.LibraryKit.Props :: any do
+		if string.sub(name, 1, #key + 1) == key .. "_" then
+			local r = rows[1]
+			top = math.max(top, r.at[2] + r.size[2] / 2)
+		end
+	end
+	return top * (FAIR_K[key] or 1)
+end
 local FAIR_POLE = 12 -- the festoon poles (4.2 m: the bulbs hang well over a player's head)
 -- the bulbs' colours an era: warm white and amber, then the later eras' coloured ones
 local FAIR_BULBS = {
@@ -805,6 +846,20 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 			return MARKET * (FAIR_FROM + along) + MARKET_ACROSS * side
 		end
 		local length = FAIR_TO - FAIR_FROM
+		-- a fair piece: its Blender redraw at its own size, else the old kit model at `height`
+		local function fput(
+			key: string,
+			pos: Vector3,
+			look: Vector3,
+			height: number,
+			foot: number,
+			lift: number?,
+			slide: Vector3?
+		): Model?
+			local new = FAIR_NEW[key]
+			return new and put(new, pos, look, fairHeight(new), 100, lift, slide)
+				or put(key, pos, look, height, foot, lift, slide)
+		end
 		-- how far out a side's outer row stands (36; the -1 side's 31: the dock's bait shed and bench stand beyond
 		-- it), its festoon poles 5.5 in from that, and its square between the big stalls' backs and those poles
 		local function outer(side: number): number
@@ -851,22 +906,16 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 				local off = if inner then lane + 6.5 else outer(side)
 				local look = MARKET_ACROSS * (if inner then -side else side)
 				if st[1] == "Cart" then
-					local _ = put(CARTS[era], m2(along, side * off), look, CART_HEIGHT[era], 9, nil, MARKET)
+					local _ = fput(CARTS[era], m2(along, side * off), look, CART_HEIGHT[era], 9, nil, MARKET)
 						or put("HandCart", m2(along, side * off), look, 3, 3, nil, MARKET)
 				else
-					local stall = put(st[1], m2(along, side * off), look, st[2], if inner then 13 else 10, nil, MARKET)
+					local stall = fput(st[1], m2(along, side * off), look, st[2], if inner then 13 else 10, nil, MARKET)
 					if stall and inner then
 						-- (the big stalls are a roof on posts: their goods under it, a 1.3 m display)
 						local q = frame:PointToObjectSpace(stall:GetPivot().Position)
-						place(
-							m,
-							frame * CFrame.new(q.X, 0, q.Z) * CFrame.lookAt(Vector3.zero, look),
-							if (st[6] + (side + 1) / 2) % 2 == 0 then "Shelf_Vegetables" else "Shelf_Jars",
-							0,
-							0,
-							3.7,
-							7
-						)
+						local shelf = if (st[6] + (side + 1) / 2) % 2 == 0 then "Shelf_Vegetables" else "Shelf_Jars"
+						local under = frame * CFrame.new(q.X, 0, q.Z) * CFrame.lookAt(Vector3.zero, look)
+						local _ = place(m, under, FAIR_NEW[shelf], 0, 0, 3.7, 7) or place(m, under, shelf, 0, 0, 3.7, 7)
 					end
 				end
 			end
@@ -875,10 +924,10 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		-- (1.4 m with its lantern), the era's flower pots at the squares' corners (0.9 m)
 		local parasols = { "ParasolTable_Red", "ParasolTable_Blue", "ParasolTable_Cream" }
 		for k, t in { { 7, 1 }, { 7, -1 }, { 27.5, 1 }, { 27.5, -1 } } do
-			put(parasols[(k + era) % 3 + 1], m2(t[1], t[2] * sqMid(t[2])), MARKET, 7.2, 7.5, nil, MARKET)
+			fput(parasols[(k + era) % 3 + 1], m2(t[1], t[2] * sqMid(t[2])), MARKET, 7.2, 7.5, nil, MARKET)
 		end
 		for _, side in { 1, -1 } do
-			put("RoundTable_Lantern", m2(length / 2, side * sqMid(side)), MARKET, 4, 5.5, nil, MARKET)
+			fput("RoundTable_Lantern", m2(length / 2, side * sqMid(side)), MARKET, 4, 5.5, nil, MARKET)
 			for _, c in { { 1, sqFrom + 2.5 }, { 1, poleOff(side) - 1 } } do
 				for _, a in { c[1], length - c[1] } do
 					local _ = put(POTS[era], m2(a, side * c[2]), MARKET, 2.6, 2.4, nil, MARKET)
@@ -888,13 +937,13 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		end
 		-- the stalls' stock behind the outer rows: crates of apples and carrots, barrels (the free library)
 		local back1, back2 = outer(1) + 6, -(outer(-1) + 5)
-		put("FarmCrate_Apple", m2(11.5, back1), MARKET_ACROSS, 1.3, 2.6)
-		put("FarmCrate_Carrot", m2(11.5, back2), -MARKET_ACROSS, 1.6, 2.6)
-		local _ = put("Barrel_Apples", m2(1, back1), -MARKET_ACROSS, 2.8, 2.2)
+		fput("FarmCrate_Apple", m2(11.5, back1), MARKET_ACROSS, 1.3, 2.6)
+		fput("FarmCrate_Carrot", m2(11.5, back2), -MARKET_ACROSS, 1.6, 2.6)
+		local _ = fput("Barrel_Apples", m2(1, back1), -MARKET_ACROSS, 2.8, 2.2)
 		local _ = put("CrateStack_Wood", m2(1, back2), MARKET_ACROSS, 2.8, 3)
 			or put("CrateStack", m2(1, back2), MARKET_ACROSS, 2.6, 2.4)
 		if era >= 2 then
-			put("BarrelStack_Three", m2(length - 2, back1), MARKET_ACROSS, 4, 7)
+			fput("BarrelStack_Three", m2(length - 2, back1), MARKET_ACROSS, 4, 7)
 		end
 		-- the arch over the way in (3.7 m: well over a player's head)
 		local archAt = frame * CFrame.new(m2(-2.5, 0)) * mFace
