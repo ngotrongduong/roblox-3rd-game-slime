@@ -28,12 +28,19 @@ return {
 	-- of the first era it comes at (every later era has all three). West, then north (the Breeding yard ends at z -56),
 	-- then south-west, 42 off so its eaves (10 m wide with the roof) keep 5 studs from the west one's and 5 from the
 	-- plot's fence (the hamlet's lane comes up from the south at x -130, the pasture lies east)
+	-- (The steps, the owner, 2026-11-25: "có nhiều level là cả 3 tòa nhà phụ trong làng đồng loạt lên cấp. cần phân chia
+	-- lại cho đều từng level". A building's or a farm piece's step is the level of each era it comes at in the first era
+	-- and takes that era's look at in every later one: before it, it keeps the last era's look. One building a level:
+	-- 1, 3, 5 the cottages, 2 the bandstand, 4 the water tower, 6 the pasture, 7 the inn, 8 the forge, 9 the orchard
+	-- and the field, 10 the town hall, the biggest change last; VillageStages keeps the village's own steps between.)
 	Cottages = { { -154, -130, 1 }, { -130, -106, 3 }, { -160, -160, 5 } },
 	CottageDepth = 29,
 	-- the village's water tower (the owner, 2026-11-24, docs/areas/village-v2/watertower-ref-sheet.jpg; about 13 m high
 	-- on a 5 x 5 m footing): behind the pasture's shelters, inside the ring road, facing the gate; its front-centre foot
 	-- (x, z) and the step of the first era it comes at
-	WaterTower = { -56, -58, 2 },
+	WaterTower = { -56, -58, 4 },
+	-- the farm land's steps: the pasture (its fence, troughs, hay, brook and shelters), the orchard, the field
+	FarmSteps = { Pasture = 6, Orchard = 9, Field = 9 },
 	-- the village's civic buildings (the owner, 2026-11-24, approved the sheets docs/areas/village-v2/
 	-- townhall/inn/bandstand/forge-ref-sheet.jpg: "Approved, build them"): their front-centre foot (x, z), the way the
 	-- front looks (degrees; the front looks at -(sin, cos), so a foot's own angle faces the plaza) and the step of the
@@ -45,7 +52,7 @@ return {
 	-- to the plaza (10 degrees short of square on, so it clears the avenue), its steps up to the ring road (the owner,
 	-- 2026-11-25: "nhà thị chính vẫn chưa tiến sát vào lối đi"; its avenue-side corner 1.4 m off the road's edge).
 	TownHall = { 30, -62, 168.5, 10 },
-	Inn = { 26.8, 60.3, 24, 4 },
+	Inn = { 26.8, 60.3, 24, 7 },
 	Bandstand = { -23.7, 61.6, -21, 2 },
 	Forge = { -60.3, 26.8, -66, 8 },
 	-- The village's greenery (server/VillageGreenery; the owner, 2026-11-25: trees and flowers chosen and set with

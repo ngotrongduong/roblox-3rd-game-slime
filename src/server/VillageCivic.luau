@@ -88,15 +88,15 @@ for e = 1, 5 do
 	set("Soil", e, C(92, 66, 46), Mat.Ground)
 end
 
-type Site = { name: string, foot: Vector3, yaw: number }
+type Site = { name: string, foot: Vector3, yaw: number, step: number }
 
--- where each one stands that is up at this level: its name, front-centre foot and the way it turns (degrees)
+-- where each one stands that is up at this level: its name, front-centre foot, the way it turns (degrees) and its step
 local function sites(has: (number) -> boolean): { Site }
 	local out: { Site } = {}
 	for _, name in NAMES do
 		local c = (P :: any)[name] :: { number }
 		if has(c[4]) then
-			table.insert(out, { name = name, foot = Vector3.new(c[1], 0, c[2]), yaw = c[3] })
+			table.insert(out, { name = name, foot = Vector3.new(c[1], 0, c[2]), yaw = c[3], step = c[4] })
 		end
 	end
 	return out
@@ -150,9 +150,11 @@ local function extents(model: Model, spot: CFrame): (Vector3, Vector3)
 	return lo, hi
 end
 
--- The buildings, their solids and the things round them into `m` (frame: the plot's at the ground's top).
-function VillageCivic.build(m: Instance, frame: CFrame, era: number, has: (number) -> boolean)
+-- The buildings, their solids and the things round them into `m` (frame: the plot's at the ground's top); `eraOf` gives
+-- the era look of a building of a step (it takes the new era's at its own step: one building a level).
+function VillageCivic.build(m: Instance, frame: CFrame, eraOf: (number) -> number, has: (number) -> boolean)
 	for _, s in sites(has) do
+		local era = eraOf(s.step)
 		local model = BreedingStages.wear(m, frame, era, `{s.name}{era}`, s.foot.X, 0, s.foot.Z, s.yaw, nil, PALETTE)
 		if not model then
 			continue

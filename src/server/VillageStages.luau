@@ -4,20 +4,22 @@
 -- with the levels; many decorations a level where the kind allows, each placed and turned sensibly).
 -- The village level follows the plot's areas: the average of their six levels, rounded down.
 -- Five eras of ten levels; in each era:
---   level 1 of the era   a new look for the whole village: the fence (era 1 the kit palisade, then
---                        painted timber, a stone wall with battlements, steel and glass, a marble
---                        balustrade), the gate (the kit gate, then a timber gatehouse, a stone
---                        gatehouse, a steel and glass portal, a marble arch), the paths' paving
---                        pattern, the lamp posts (12 of them, in the era's style) and the plaza's
---                        centrepiece (the well, then fountains, bigger every era)
---   level 2              seating: four nooks round the plaza (a bench facing the centrepiece, a
+--   level 1 of the era   a new look for the fence (era 1 the kit palisade, then painted timber, a
+--                        stone wall with battlements, steel and glass, a marble balustrade), the
+--                        gate (the kit gate, then a timber gatehouse, a stone gatehouse, a steel and
+--                        glass portal, a marble arch) and the paths' paving pattern
+--   level 2              the plaza's centrepiece (the well, then fountains, bigger every era) and
+--                        the seating: four nooks round the plaza (a bench facing the centrepiece, a
 --                        lamp, a flower pot), the picnic green and the community green
---   level 3              more light: eight more lamps along the paths' far halves
+--   level 3              the lamp posts in the era's style, and eight more along the paths' far halves
 --   level 4              the market street (one stall more every era, the older ones stay) and
 --                        the notice board at the gate
 --   level 5              the gardens: one garden piece of each era so far, and planters lining
 --                        the gate avenue
---                        (what levels 2-5 add stays in every later era: never smaller)
+--                        (what levels 2-5 add stays in every later era: never smaller; before its
+--                        level a piece keeps the last era's look, so one thing changes a level, the
+--                        owner, 2026-11-25. The houses and the farm land have steps of their own
+--                        between these: Config.VillagePlan)
 --   levels 6-10          the builds move up one material tier, one a level: plaza paving, path
 --                        paving, the fence's footing and walls, its pillars, the gate
 -- Every model stands at its real height (the player is 5 studs). Tiers and helpers are the
@@ -341,6 +343,11 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 	local function has(step: number): boolean
 		return era > 1 or s >= step
 	end
+	-- the era look of the pieces of a step: this era's from its step on, the last era's before it (one change a
+	-- level, never everything at the era's first)
+	local function eraOf(step: number): number
+		return if s >= step then era else math.max(era - 1, 1)
+	end
 	local m = Instance.new("Model")
 	m.Name = "VillageStage"
 	m:SetAttribute("Level", level)
@@ -533,7 +540,7 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		if
 			d.Name == "VillageLamp"
 			or d.Name == "GateSign" -- (no name sign over the gate: the owner, 2026-10-28)
-			or (d.Name == "StoneWell" and era >= 2)
+			or (d.Name == "StoneWell" and eraOf(2) >= 2)
 			or (d.Name == "VillageGate" and era >= 2)
 			or (d.Name == "Fence" and d:IsA("Folder") and era >= 2)
 		then
@@ -647,9 +654,11 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 	end
 
 	-- ===== the plaza's centrepiece: the era's fountain, built with its moving water (VillageFountain)
-	if era >= 2 then
-		VillageFountain.build(m, frame, era, tiers[1])
-		table.insert(taken, { at = Vector3.zero, r = CENTRE_FOOT[era] / 2 })
+	-- (at the era's level 2, with the seating round it)
+	local ec = eraOf(2)
+	if ec >= 2 then
+		VillageFountain.build(m, frame, ec, tiers[1])
+		table.insert(taken, { at = Vector3.zero, r = CENTRE_FOOT[ec] / 2 })
 	end
 
 	-- ===== 3, 4, 5 the fence and the main gate, each era's own (VillageWalls) =====
@@ -685,16 +694,18 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 			lampBeside(i, 0.85, if i % 2 == 0 then -1 else 1)
 		end
 	end
+	-- (all the lamps take the era's look at its level 3)
+	local el = eraOf(3)
 	for _, spot in lampSpots do
 		-- (5 studs of foot: the era lamps' lanterns hang on an arm, a narrower slot shrank them. The arm is the model's
 		-- -X side, so the model turns a quarter for its lantern to hang over the path it lights (the owner, 2026-11-25:
 		-- "xoay các đèn đường ra đúng hướng với đường đi"); it slides along the path, not off it)
 		-- (the stone era's lamp hangs its lantern on the model's +X side: it turns the other way, LAMP_SIDE)
 		local look, along = spot[2], Vector3.new(spot[2].Z, 0, -spot[2].X)
-		local arm = Vector3.new(-look.Z, 0, look.X) * LAMP_SIDE[era]
+		local arm = Vector3.new(-look.Z, 0, look.X) * LAMP_SIDE[el]
 		-- (no light here: client/WorldLights lights every lamp's lantern by night, Config.World.Lights.Lamps)
-		local _ = put(LAMPS[era], spot[1], arm, LAMP_HEIGHT[era], 5, nil, along)
-			or put(OLD_LAMPS[era], spot[1], look, LAMP_HEIGHT[era], 3, nil, along)
+		local _ = put(LAMPS[el], spot[1], arm, LAMP_HEIGHT[el], 5, nil, along)
+			or put(OLD_LAMPS[el], spot[1], look, LAMP_HEIGHT[el], 3, nil, along)
 	end
 
 	local tPath = TIERS[tiers[2]]
@@ -748,19 +759,20 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 	-- had no reason to be there). Four nooks round the plaza, a bench in each facing the centrepiece
 	-- with its lamp on one side and a flower pot on the other; the two front greens =====
 	if has(2) then
+		local e2 = eraOf(2)
 		-- (one system with small local differences, ChatGPT's 3rd village review: the second nook
 		-- has its lamp only, the fourth a pot either side of its bench)
 		for k, gi in NOOKS do
 			local d = dirOf(GAPS[gi])
 			local side = Vector3.new(d.Z, 0, -d.X)
-			local bench = put(BENCHES[era], d * (plazaR + 3.2), -d, BENCH_HEIGHT[era], 4.4, nil, d)
+			local bench = put(BENCHES[e2], d * (plazaR + 3.2), -d, BENCH_HEIGHT[e2], 4.4, nil, d)
 			if bench and k ~= 2 then
 				local q = frame:PointToObjectSpace(bench:GetPivot().Position)
 				local at0 = Vector3.new(q.X, 0, q.Z)
-				local _ = put(POTS[era], at0 - side * 4.3, -d, 2.6, 2.4, nil, d)
+				local _ = put(POTS[e2], at0 - side * 4.3, -d, 2.6, 2.4, nil, d)
 					or put("FlowerPot", at0 - side * 4.3, -d, 2.6, 2.2, nil, d)
 				if k == 4 then
-					local _ = put(POTS[era], at0 + side * 7.4, -d, 2.2, 2, nil, d)
+					local _ = put(POTS[e2], at0 + side * 7.4, -d, 2.2, 2, nil, d)
 						or put("FlowerPot", at0 + side * 7.4, -d, 2.2, 1.9, nil, d)
 				end
 			end
@@ -775,10 +787,10 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		table.insert(taken, { at = gc - across * 9, r = 5 })
 		local tc = gc + g * 3 -- (clear of the avenue's planters)
 		local here = frame * CFrame.new(tc) * CFrame.lookAt(Vector3.zero, g)
-		if PAVILIONS[era] ~= "" then
-			place(m, here, PAVILIONS[era], 0, 0, PAVILION_HEIGHT[era], 15)
+		if PAVILIONS[e2] ~= "" then
+			place(m, here, PAVILIONS[e2], 0, 0, PAVILION_HEIGHT[e2], 15)
 		end
-		table.insert(taken, { at = tc, r = if PAVILIONS[era] ~= "" then 7.5 else 0 })
+		table.insert(taken, { at = tc, r = if PAVILIONS[e2] ~= "" then 7.5 else 0 })
 		-- (the picnic table on the open lawn between the gazebo and the shade tree, not inside the
 		-- gazebo: the owner, 2026-10-28)
 		-- (its top at 0.78 m, the jug and loaf on it above: at 4.6 the top stood 1 m high)
@@ -795,16 +807,16 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		local hAcross = Vector3.new(h.Z, 0, -h.X)
 		for _, row in { 9, 15 } do -- (a walk between the rows: put keeps 1.2 studs round each)
 			for _, side in { -1, 1 } do
-				put(BENCHES[era], stageAt + h * row + hAcross * side * 3, -h, BENCH_HEIGHT[era], 4.4)
+				put(BENCHES[e2], stageAt + h * row + hAcross * side * 3, -h, BENCH_HEIGHT[e2], 4.4)
 			end
 		end
 		local apron = stageAt + h * 5.5
 		table.insert(taken, { at = apron, r = 3.2 }) -- (kept clear: the players' standing room)
-		if era >= 3 then
+		if e2 >= 3 then
 			put("VillageStagePlatform", stageAt, h, 5.5, 6.4)
 		else
-			put(NOTICES[era], stageAt, h, NOTICE_HEIGHT[era], NOTICE_FOOT[era])
-			if era == 2 then
+			put(NOTICES[e2], stageAt, h, NOTICE_HEIGHT[e2], NOTICE_FOOT[e2])
+			if e2 == 2 then
 				local poleA, poleB = hc - h * 7 + hAcross * 7, hc - h * 7 - hAcross * 7
 				pole(poleA.X, poleA.Z, 6)
 				pole(poleB.X, poleB.Z, 6)
@@ -820,6 +832,7 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 	-- rows facing the squares, festoon lights criss-crossing over the lane and the squares, bunting
 	-- along them; the notice board at the gate =====
 	if has(4) then
+		local em = eraOf(4)
 		local mFace = CFrame.lookAt(Vector3.zero, -MARKET)
 		local lane = Config.VillagePlan.LaneWidth / 2
 		local function m2(along: number, side: number): Vector3
@@ -867,7 +880,7 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		local newest: { [string]: { any } } = {}
 		for _, st in FAIR_STALLS do
 			local slot = st[4] .. st[5] .. st[6]
-			if st[3] <= era and (not newest[slot] or newest[slot][3] <= st[3]) then
+			if st[3] <= em and (not newest[slot] or newest[slot][3] <= st[3]) then
 				newest[slot] = st
 			end
 		end
@@ -886,7 +899,7 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 				local off = if inner then lane + 6.5 else outer(side)
 				local look = MARKET_ACROSS * (if inner then -side else side)
 				if st[1] == "Cart" then
-					local _ = fput(CARTS[era], m2(along, side * off), look, CART_HEIGHT[era], 9, nil, MARKET)
+					local _ = fput(CARTS[em], m2(along, side * off), look, CART_HEIGHT[em], 9, nil, MARKET)
 						or put("HandCart", m2(along, side * off), look, 3, 3, nil, MARKET)
 				else
 					local stall = fput(st[1], m2(along, side * off), look, st[2], if inner then 13 else 10, nil, MARKET)
@@ -904,13 +917,13 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		-- (1.4 m with its lantern), the era's flower pots at the squares' corners (0.9 m)
 		local parasols = { "ParasolTable_Red", "ParasolTable_Blue", "ParasolTable_Cream" }
 		for k, t in { { 7, 1 }, { 7, -1 }, { 27.5, 1 }, { 27.5, -1 } } do
-			fput(parasols[(k + era) % 3 + 1], m2(t[1], t[2] * sqMid(t[2])), MARKET, 7.2, 7.5, nil, MARKET)
+			fput(parasols[(k + em) % 3 + 1], m2(t[1], t[2] * sqMid(t[2])), MARKET, 7.2, 7.5, nil, MARKET)
 		end
 		for _, side in { 1, -1 } do
 			fput("RoundTable_Lantern", m2(length / 2, side * sqMid(side)), MARKET, 4, 5.5, nil, MARKET)
 			for _, c in { { 1, sqFrom + 2.5 }, { 1, poleOff(side) - 1 } } do
 				for _, a in { c[1], length - c[1] } do
-					local _ = put(POTS[era], m2(a, side * c[2]), MARKET, 2.6, 2.4, nil, MARKET)
+					local _ = put(POTS[em], m2(a, side * c[2]), MARKET, 2.6, 2.4, nil, MARKET)
 						or put("FlowerPot", m2(a, side * c[2]), MARKET, 2.6, 2.2, nil, MARKET)
 				end
 			end
@@ -922,12 +935,12 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		local _ = fput("Barrel_Apples", m2(1, back1), -MARKET_ACROSS, 2.8, 2.2)
 		local _ = put("CrateStack_Wood", m2(1, back2), MARKET_ACROSS, 2.8, 3)
 			or put("CrateStack", m2(1, back2), MARKET_ACROSS, 2.6, 2.4)
-		if era >= 2 then
+		if em >= 2 then
 			fput("BarrelStack_Three", m2(length - 2, back1), MARKET_ACROSS, 4, 7)
 		end
 		-- the arch over the way in (3.7 m: well over a player's head)
 		local archAt = frame * CFrame.new(m2(-2.5, 0)) * mFace
-		local _ = place(m, archAt, MARKET_GATES[era], 0, 0, 10.5, 15) or place(m, archAt, "MarketArch", 0, 0, 10.5, 15)
+		local _ = place(m, archAt, MARKET_GATES[em], 0, 0, 10.5, 15) or place(m, archAt, "MarketArch", 0, 0, 10.5, 15)
 		table.insert(taken, { at = m2(-2.5, 0), r = 1 })
 
 		-- the festoon poles: three on each edge of the lane, three on each square's outer edge
@@ -949,8 +962,8 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 						Vector3.new(0.45, FAIR_POLE, 0.45),
 						at(p.X, FAIR_POLE / 2, p.Z),
 						-- (timber poles, then dark iron from the steel era)
-						if era >= 4 then Color3.fromRGB(58, 58, 64) else Color3.fromRGB(122, 84, 52),
-						if era >= 4 then Enum.Material.Metal else Enum.Material.Wood
+						if em >= 4 then Color3.fromRGB(58, 58, 64) else Color3.fromRGB(122, 84, 52),
+						if em >= 4 then Enum.Material.Metal else Enum.Material.Wood
 					)
 					table.insert(taken, { at = p, r = 0.5 })
 				end
@@ -958,7 +971,7 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		end
 		-- a festoon from a to b: a sagging cord with a bulb every 1.6 studs, the era's colours in turn, and
 		-- (a few lines only, for cheap phones) one light at its middle
-		local bulbs = FAIR_BULBS[era]
+		local bulbs = FAIR_BULBS[em]
 		local n = 0
 		local function festoon(a: Vector3, b: Vector3, lit: boolean)
 			local h, sag = FAIR_POLE - 0.4, 1.3
@@ -1020,7 +1033,7 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		-- and straight over the lane at its ends
 		bunting(L[1], R[1], 10)
 		bunting(L[3], R[3], 10)
-		put(NOTICES[era], Vector3.new(9.5, 0, -HALF + 10), Vector3.new(-1, 0, 0), NOTICE_HEIGHT[era], NOTICE_FOOT[era])
+		put(NOTICES[em], Vector3.new(9.5, 0, -HALF + 10), Vector3.new(-1, 0, 0), NOTICE_HEIGHT[em], NOTICE_FOOT[em])
 	end
 
 	-- ===== level 5: the garden pieces behind the nooks and in the back gaps, each kind once (the
@@ -1029,8 +1042,9 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 	-- nothing inside): a pair either side of the gate avenue, and one beside every other path where
 	-- it leaves the plaza, along it =====
 	if has(5) then
+		local eg = eraOf(5)
 		for j, gg in ipairs({ 1, 7, 2, 3 }) do
-			local e = era - (j - 1)
+			local e = eg - (j - 1)
 			if e >= 1 then
 				local d = dirOf(GAPS[gg])
 				local _ = put(GARDENS[e], d * (plazaR + 9), -d, GARDEN_HEIGHT[e], 4.5)
@@ -1041,8 +1055,8 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 			-- (the era planters' painted face is the model's back, +Z: turned so it faces the path; the owner,
 			-- 2026-11-24, "các chậu hoa bị đặt ngược")
 			-- (1 m with its plants, the box about 0.55 m: at 1.25 m the box came to a player's waist)
-			return put(BEDS[era], p, -look, 3, BED_LENGTH, nil, along)
-				or put(OLD_BEDS[era], p, look, 4, BED_LENGTH, nil, along)
+			return put(BEDS[eg], p, -look, 3, BED_LENGTH, nil, along)
+				or put(OLD_BEDS[eg], p, look, 4, BED_LENGTH, nil, along)
 		end
 		for _, t in { 0.3, 0.62 } do
 			for _, side in { -1, 1 } do
