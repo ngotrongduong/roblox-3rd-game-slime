@@ -1058,7 +1058,9 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 			end
 		end
 		local function bed(p: Vector3, look: Vector3, along: Vector3): Model?
-			return put(BEDS[era], p, look, 4, BED_LENGTH, nil, along)
+			-- (the era planters' painted face is the model's back, +Z: turned so it faces the path; the owner,
+			-- 2026-11-24, "các chậu hoa bị đặt ngược")
+			return put(BEDS[era], p, -look, 4, BED_LENGTH, nil, along)
 				or put(OLD_BEDS[era], p, look, 4, BED_LENGTH, nil, along)
 		end
 		for _, t in { 0.3, 0.62 } do
