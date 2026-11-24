@@ -168,7 +168,48 @@ local PAINT: { [string]: { { any } } } = {
 		rgb(250, 150, 40, SM),
 		rgb(250, 226, 70, SM),
 	},
+	-- (the training ground's pieces: TrainingStages wears them through BreedingStages.wear)
+	Leather = { rgb(115, 69, 38, Enum.Material.Fabric) },
+	Canvas = { rgb(220, 204, 164, Enum.Material.Fabric) },
+	Red = { rgb(220, 41, 41, SM) },
+	White = { rgb(247, 247, 242, SM) },
+	Rubber = { rgb(38, 38, 43, SM) },
 }
+
+-- the era's Blender piece `key` (its era its name's last digit, or `era`) in `m` at x, y, z of `frame` turned `yaw`
+-- degrees, `k` times its size, each material slot it has painted from PAINT; nil when its meshes have not loaded
+function BreedingStages.wear(
+	m: Instance,
+	frame: CFrame,
+	era: number,
+	key: string,
+	x: number,
+	y: number,
+	z: number,
+	yaw: number,
+	k: number?
+): Model?
+	local e = tonumber(key:match("(%d)$")) or era
+	local list = {}
+	for slot, c in PAINT do
+		if LibraryKit.find(`{key}_{slot}`) then
+			local paint = c[e] or c[1]
+			table.insert(list, { slot, paint[1], paint[2] })
+		end
+	end
+	if #list == 0 then
+		return nil
+	end
+	local model = YardKit.prop(m, key, list, frame * CFrame.new(x, y, z) * CFrame.Angles(0, math.rad(yaw), 0), k or 1)
+	if model then
+		for _, p in model:GetChildren() do
+			if p:IsA("BasePart") then
+				p.CastShadow = p.Size.Magnitude > 6
+			end
+		end
+	end
+	return model
+end
 
 -- What a level holds: the era, how many nests and incubators, each prop slot's era (0: none).
 function BreedingStages.state(level: number): (number, number, number, { number })
@@ -526,30 +567,8 @@ function BreedingStages.build(area: Instance, frame: CFrame, level: number): Mod
 	-- (the paved way from the pen to the incubators' pad)
 	flat("SidePath", INC_X + 3.5, X0, SIDE0, SIDE1, tier.base, tier.baseMat)
 
-	-- the era's Blender piece `key` (its era its name's last digit, or the area's) at x, y, z turned `yaw` degrees,
-	-- each material slot it has painted from PAINT; nil when its meshes have not loaded
 	local function wear(key: string, x: number, y: number, z: number, yaw: number, k: number?): Model?
-		local e = tonumber(key:match("(%d)$")) or era
-		local list = {}
-		for slot, c in PAINT do
-			if LibraryKit.find(`{key}_{slot}`) then
-				local paint = c[e] or c[1]
-				table.insert(list, { slot, paint[1], paint[2] })
-			end
-		end
-		if #list == 0 then
-			return nil
-		end
-		local model =
-			YardKit.prop(m, key, list, frame * CFrame.new(x, y, z) * CFrame.Angles(0, math.rad(yaw), 0), k or 1)
-		if model then
-			for _, p in model:GetChildren() do
-				if p:IsA("BasePart") then
-					p.CastShadow = p.Size.Magnitude > 6
-				end
-			end
-		end
-		return model
+		return BreedingStages.wear(m, frame, era, key, x, y, z, yaw, k)
 	end
 	local lv = (level - 1) % 10 + 1
 	local hy = HALL_Y[era]
@@ -575,7 +594,7 @@ function BreedingStages.build(area: Instance, frame: CFrame, level: number): Mod
 	end
 	-- the hall: the egg shelf against the back wall; 4 and 8 a nursery bed each side of the door
 	wear(`EggShelf{era}`, BX, hy, SHELF_Z[era], 0)
-	for k, p in if era == 5 then NURSERY_WIDE else NURSERY do
+	for k, p in (if era == 5 then NURSERY_WIDE else NURSERY) :: { { number } } do
 		if lv >= (if k == 1 then 4 else 8) then
 			wear(`NurseryBed{era}`, p[1], hy, p[2], 0)
 		end

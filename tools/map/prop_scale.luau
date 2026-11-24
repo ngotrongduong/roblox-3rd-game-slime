@@ -38,6 +38,18 @@ local SIZES: { { any } } = {
 	{ "EggShelf", 1.2, 2.4 },
 	{ "BroodShelter", 2.4, 5 },
 	{ "Incubator", 1.2, 2.6 },
+	-- (the training ground's, 2026-11-24)
+	{ "StrengthRig", 0.9, 2.4 },
+	{ "AgilityRig", 0.3, 2.8 }, -- (a tyre run lies low, a climbing wall stands tall)
+	{ "RestStation", 0.4, 2.2 },
+	{ "GearStand", 1.1, 2.2 },
+	{ "TrainDummy", 1.6, 2.2 }, -- (a person-sized target)
+	{ "ArcheryButt", 1.5, 2.2 },
+	{ "PunchBag", 2, 2.8 },
+	{ "HallRack", 1.8, 3 }, -- (a tall hall's wall rack, spears standing in it)
+	{ "Bleacher", 1.1, 2.4 },
+	{ "GearShed", 2.8, 5.5 },
+	{ "WavingFlag", 3, 8 },
 	{ "Scarecrow", 1.5, 2.3 },
 	{ "Tumbler", 0.8, 1.6 },
 	{ "Composter", 1.2, 2.2 },

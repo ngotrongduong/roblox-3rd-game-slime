@@ -3070,5 +3070,516 @@
 			"WaterTrough5_Marble": 107684639682594,
 			"WaterTrough5_Water": 122829123628944
 		}
+	},
+	"AgilityRig1": {
+		"model": 106639266669164,
+		"texture": 0,
+		"pieces": {
+			"AgilityRig1_Rope": 106667216355752,
+			"AgilityRig1_Rubber": 83499205626522,
+			"AgilityRig1_Wood": 82132996680768
+		}
+	},
+	"AgilityRig2": {
+		"model": 99151007499990,
+		"texture": 0,
+		"pieces": {
+			"AgilityRig2_Paint": 134126662011324,
+			"AgilityRig2_Trim": 131660532786204
+		}
+	},
+	"AgilityRig3": {
+		"model": 130502307990497,
+		"texture": 0,
+		"pieces": {
+			"AgilityRig3_Canvas": 119839384905332,
+			"AgilityRig3_Iron": 130238395096449,
+			"AgilityRig3_Leather": 104054624105938,
+			"AgilityRig3_Stone": 140724259576430,
+			"AgilityRig3_Wood": 114166915563119
+		}
+	},
+	"AgilityRig4": {
+		"model": 139051674854662,
+		"texture": 0,
+		"pieces": {
+			"AgilityRig4_Brass": 123276298870856,
+			"AgilityRig4_Copper": 101867136325601,
+			"AgilityRig4_Cushion": 115931044704058,
+			"AgilityRig4_Glow": 129687072253395,
+			"AgilityRig4_Goo": 98963993841988,
+			"AgilityRig4_Iron": 92953350725439,
+			"AgilityRig4_Red": 115547486424058,
+			"AgilityRig4_Steel": 94786104935157
+		}
+	},
+	"AgilityRig5": {
+		"model": 100729805467737,
+		"texture": 0,
+		"pieces": {
+			"AgilityRig5_Gold": 127473474348839,
+			"AgilityRig5_Marble": 125511702828713
+		}
+	},
+	"ArcheryButt1": {
+		"model": 90053249940925,
+		"texture": 0,
+		"pieces": {
+			"ArcheryButt1_Red": 97849866080948,
+			"ArcheryButt1_Rope": 75314699545124,
+			"ArcheryButt1_Straw": 96234171079457,
+			"ArcheryButt1_White": 114224801611116,
+			"ArcheryButt1_Wood": 84686572058738
+		}
+	},
+	"ArcheryButt2": {
+		"model": 84479592872609,
+		"texture": 0,
+		"pieces": {
+			"ArcheryButt2_Paint": 97036549449229,
+			"ArcheryButt2_Red": 136386803879793,
+			"ArcheryButt2_Trim": 139418579811256,
+			"ArcheryButt2_White": 135919022282727
+		}
+	},
+	"ArcheryButt3": {
+		"model": 110476501252432,
+		"texture": 0,
+		"pieces": {
+			"ArcheryButt3_Iron": 135716031887849,
+			"ArcheryButt3_Red": 119471794658369,
+			"ArcheryButt3_Stone": 130267713483331,
+			"ArcheryButt3_Straw": 79837171738048,
+			"ArcheryButt3_White": 75627886418473
+		}
+	},
+	"ArcheryButt4": {
+		"model": 84630808841442,
+		"texture": 0,
+		"pieces": {
+			"ArcheryButt4_Brass": 90804115331922,
+			"ArcheryButt4_Canvas": 107813355298022,
+			"ArcheryButt4_Copper": 95845133353843,
+			"ArcheryButt4_Glow": 125952730510446,
+			"ArcheryButt4_Goo": 126225647978052,
+			"ArcheryButt4_Red": 89027561894692,
+			"ArcheryButt4_Steel": 73598335508869,
+			"ArcheryButt4_White": 89133555316160
+		}
+	},
+	"ArcheryButt5": {
+		"model": 138100701738156,
+		"texture": 0,
+		"pieces": {
+			"ArcheryButt5_Gold": 91348437067348,
+			"ArcheryButt5_Marble": 107698972899334,
+			"ArcheryButt5_Red": 124666438990074,
+			"ArcheryButt5_Straw": 107813355298022,
+			"ArcheryButt5_White": 120528005146537
+		}
+	},
+	"Bleacher1": {
+		"model": 92597852682433,
+		"texture": 0,
+		"pieces": {
+			"Bleacher1_Rope": 114368705991578,
+			"Bleacher1_Wood": 72669382817108
+		}
+	},
+	"Bleacher2": {
+		"model": 82797207493895,
+		"texture": 0,
+		"pieces": {
+			"Bleacher2_Cushion": 87350589871443,
+			"Bleacher2_Paint": 95116285310040,
+			"Bleacher2_Trim": 103039139470974
+		}
+	},
+	"Bleacher3": {
+		"model": 84928885070354,
+		"texture": 0,
+		"pieces": {
+			"Bleacher3_Iron": 109527596217991,
+			"Bleacher3_Stone": 131869062711852,
+			"Bleacher3_Wood": 86474762680461
+		}
+	},
+	"Bleacher4": {
+		"model": 114252211816717,
+		"texture": 0,
+		"pieces": {
+			"Bleacher4_Brass": 78258548939366,
+			"Bleacher4_Glow": 103583816434792,
+			"Bleacher4_Steel": 95116285310040
+		}
+	},
+	"Bleacher5": {
+		"model": 126796295954720,
+		"texture": 0,
+		"pieces": {
+			"Bleacher5_Cushion": 87350589871443,
+			"Bleacher5_Gold": 121280531412363,
+			"Bleacher5_Marble": 81154865722000
+		}
+	},
+	"GearShed1": {
+		"model": 111373413648879,
+		"texture": 0,
+		"pieces": {
+			"GearShed1_Rope": 72797348983434,
+			"GearShed1_Straw": 81019316295285,
+			"GearShed1_Wood": 104988487620309
+		}
+	},
+	"GearShed2": {
+		"model": 129537382781455,
+		"texture": 0,
+		"pieces": {
+			"GearShed2_Paint": 80560146932128,
+			"GearShed2_Shingle": 113970513204182,
+			"GearShed2_Trim": 90539304203019,
+			"GearShed2_Wood": 92880219782853
+		}
+	},
+	"GearShed3": {
+		"model": 140446239279514,
+		"texture": 0,
+		"pieces": {
+			"GearShed3_Clay": 80560146932128,
+			"GearShed3_Iron": 78400496266741,
+			"GearShed3_Stone": 82710989431960,
+			"GearShed3_Tiles": 104057503197469,
+			"GearShed3_Wood": 71130857297273
+		}
+	},
+	"GearShed4": {
+		"model": 118231819416601,
+		"texture": 0,
+		"pieces": {
+			"GearShed4_Brass": 124685643151811,
+			"GearShed4_Glass": 137764873516430,
+			"GearShed4_Glow": 75219151761403,
+			"GearShed4_Steel": 120402920622031
+		}
+	},
+	"GearShed5": {
+		"model": 124906180038134,
+		"texture": 0,
+		"pieces": {
+			"GearShed5_Glass": 140462025413560,
+			"GearShed5_Gold": 113246985704075,
+			"GearShed5_Marble": 78981461298802,
+			"GearShed5_Wood": 71130857297273
+		}
+	},
+	"GearStand1": {
+		"model": 75214912789413,
+		"texture": 0,
+		"pieces": {
+			"GearStand1_Rope": 86952255266109,
+			"GearStand1_Straw": 134724514685872,
+			"GearStand1_Wood": 119275306793244
+		}
+	},
+	"GearStand2": {
+		"model": 133940145543211,
+		"texture": 0,
+		"pieces": {
+			"GearStand2_Cloth": 96330471717822,
+			"GearStand2_Paint": 120996750419083,
+			"GearStand2_Trim": 82014442893208
+		}
+	},
+	"GearStand3": {
+		"model": 81721527942908,
+		"texture": 0,
+		"pieces": {
+			"GearStand3_Iron": 112906352972273,
+			"GearStand3_Leather": 86272994988136,
+			"GearStand3_Stone": 124153385398945
+		}
+	},
+	"GearStand4": {
+		"model": 115120280534130,
+		"texture": 0,
+		"pieces": {
+			"GearStand4_Brass": 138872523089284,
+			"GearStand4_Cushion": 137064210605459,
+			"GearStand4_Glow": 89007712978145,
+			"GearStand4_Goo": 128267899410908,
+			"GearStand4_Steel": 136159131157753
+		}
+	},
+	"GearStand5": {
+		"model": 78200383254977,
+		"texture": 0,
+		"pieces": {
+			"GearStand5_Cloth": 108280269200708,
+			"GearStand5_Gold": 95385380671593,
+			"GearStand5_Marble": 103678946914758
+		}
+	},
+	"HallRack1": {
+		"model": 101088373316389,
+		"texture": 0,
+		"pieces": {
+			"HallRack1_Iron": 96555267555318,
+			"HallRack1_Rope": 93263898840080,
+			"HallRack1_Wood": 130261248489323
+		}
+	},
+	"HallRack2": {
+		"model": 115533589287495,
+		"texture": 0,
+		"pieces": {
+			"HallRack2_Iron": 96555267555318,
+			"HallRack2_Leather": 98063405055230,
+			"HallRack2_Paint": 76702355951985,
+			"HallRack2_Rope": 138606183762817,
+			"HallRack2_Trim": 108720027039745,
+			"HallRack2_Wood": 91849276337246
+		}
+	},
+	"HallRack3": {
+		"model": 70630346679138,
+		"texture": 0,
+		"pieces": {
+			"HallRack3_Iron": 77543076009885,
+			"HallRack3_Leather": 98063405055230,
+			"HallRack3_Rope": 138606183762817,
+			"HallRack3_Stone": 103174862142399,
+			"HallRack3_Wood": 108963341897801
+		}
+	},
+	"HallRack4": {
+		"model": 84577520455980,
+		"texture": 0,
+		"pieces": {
+			"HallRack4_Brass": 78198492690026,
+			"HallRack4_Glow": 119736197280039,
+			"HallRack4_Leather": 98063405055230,
+			"HallRack4_Rope": 138606183762817,
+			"HallRack4_Steel": 80325513294223,
+			"HallRack4_Wood": 108963341897801
+		}
+	},
+	"HallRack5": {
+		"model": 134047823919067,
+		"texture": 0,
+		"pieces": {
+			"HallRack5_Cloth": 98063405055230,
+			"HallRack5_Gold": 81515575951451,
+			"HallRack5_Marble": 76702355951985,
+			"HallRack5_Rope": 138606183762817,
+			"HallRack5_Wood": 94061479261579
+		}
+	},
+	"PunchBag1": {
+		"model": 86705414888393,
+		"texture": 0,
+		"pieces": {
+			"PunchBag1_Leather": 78285421230873,
+			"PunchBag1_Rope": 101835907650926,
+			"PunchBag1_Wood": 83458849280931
+		}
+	},
+	"PunchBag2": {
+		"model": 105969920430483,
+		"texture": 0,
+		"pieces": {
+			"PunchBag2_Iron": 97126547938102,
+			"PunchBag2_Leather": 78285421230873,
+			"PunchBag2_Paint": 94648270592594,
+			"PunchBag2_Trim": 99202688849322
+		}
+	},
+	"PunchBag3": {
+		"model": 126344246478773,
+		"texture": 0,
+		"pieces": {
+			"PunchBag3_Iron": 111224795376787,
+			"PunchBag3_Leather": 78285421230873,
+			"PunchBag3_Stone": 108577371954321
+		}
+	},
+	"PunchBag4": {
+		"model": 90021153315869,
+		"texture": 0,
+		"pieces": {
+			"PunchBag4_Brass": 83092563385361,
+			"PunchBag4_Goo": 93547287230056,
+			"PunchBag4_Leather": 78285421230873,
+			"PunchBag4_Steel": 81893320469599
+		}
+	},
+	"PunchBag5": {
+		"model": 115352228632401,
+		"texture": 0,
+		"pieces": {
+			"PunchBag5_Cloth": 78285421230873,
+			"PunchBag5_Gold": 126222627152608,
+			"PunchBag5_Marble": 136991157601300
+		}
+	},
+	"RestStation1": {
+		"model": 140336374012346,
+		"texture": 0,
+		"pieces": {
+			"RestStation1_Canvas": 132698149390246,
+			"RestStation1_Rope": 98659331328657,
+			"RestStation1_Water": 140267494880245,
+			"RestStation1_Wood": 108792398634040
+		}
+	},
+	"RestStation2": {
+		"model": 77278783481736,
+		"texture": 0,
+		"pieces": {
+			"RestStation2_Cushion": 119704708430951,
+			"RestStation2_Glass": 135123088690489,
+			"RestStation2_Paint": 89380307830905,
+			"RestStation2_Trim": 122486462185965,
+			"RestStation2_Water": 84813573023374
+		}
+	},
+	"RestStation3": {
+		"model": 117038150121417,
+		"texture": 0,
+		"pieces": {
+			"RestStation3_Cloth": 99508965351861,
+			"RestStation3_Iron": 88610695367173,
+			"RestStation3_Leather": 101862708467536,
+			"RestStation3_Stone": 122877845838666,
+			"RestStation3_Wood": 123473293066725
+		}
+	},
+	"RestStation4": {
+		"model": 129081866161870,
+		"texture": 0,
+		"pieces": {
+			"RestStation4_Brass": 124922957627155,
+			"RestStation4_Copper": 113555885801615,
+			"RestStation4_Glass": 94355232152236,
+			"RestStation4_Glow": 122246645524976,
+			"RestStation4_Goo": 123647128223375,
+			"RestStation4_Iron": 72092748325918,
+			"RestStation4_Steel": 119565763900495,
+			"RestStation4_Water": 86578896221201
+		}
+	},
+	"RestStation5": {
+		"model": 88978209239756,
+		"texture": 0,
+		"pieces": {
+			"RestStation5_Cushion": 95844566866589,
+			"RestStation5_Glass": 129937171780109,
+			"RestStation5_Glow": 111213643921909,
+			"RestStation5_Gold": 118899772678003,
+			"RestStation5_Marble": 139685003498886
+		}
+	},
+	"StrengthRig1": {
+		"model": 128332964857038,
+		"texture": 0,
+		"pieces": {
+			"StrengthRig1_Rope": 88555904614889,
+			"StrengthRig1_Stone": 84445414694890,
+			"StrengthRig1_Wood": 99978675360151
+		}
+	},
+	"StrengthRig2": {
+		"model": 77328580026376,
+		"texture": 0,
+		"pieces": {
+			"StrengthRig2_Iron": 86951523715030,
+			"StrengthRig2_Paint": 117616840944605,
+			"StrengthRig2_Trim": 116578472911264
+		}
+	},
+	"StrengthRig3": {
+		"model": 87059043513306,
+		"texture": 0,
+		"pieces": {
+			"StrengthRig3_Iron": 75315360100699,
+			"StrengthRig3_Stone": 85674356525564
+		}
+	},
+	"StrengthRig4": {
+		"model": 79099278302163,
+		"texture": 0,
+		"pieces": {
+			"StrengthRig4_Brass": 89426425621737,
+			"StrengthRig4_Cushion": 137947362269464,
+			"StrengthRig4_Goo": 75978866541445,
+			"StrengthRig4_Iron": 123597679914475,
+			"StrengthRig4_Steel": 109349336961607
+		}
+	},
+	"StrengthRig5": {
+		"model": 81019685332438,
+		"texture": 0,
+		"pieces": {
+			"StrengthRig5_Gold": 78625444688334,
+			"StrengthRig5_Goo": 75057742314574,
+			"StrengthRig5_Marble": 128844234805985
+		}
+	},
+	"TrainDummy1": {
+		"model": 119871973049221,
+		"texture": 0,
+		"pieces": {
+			"TrainDummy1_Canvas": 98845890073661,
+			"TrainDummy1_Red": 115571785868026,
+			"TrainDummy1_Rope": 93150610980419,
+			"TrainDummy1_Straw": 122010532037342,
+			"TrainDummy1_White": 95808232973535,
+			"TrainDummy1_Wood": 99499807182764
+		}
+	},
+	"TrainDummy2": {
+		"model": 72744475678726,
+		"texture": 0,
+		"pieces": {
+			"TrainDummy2_Cushion": 78084920593526,
+			"TrainDummy2_Paint": 112694052760334,
+			"TrainDummy2_Red": 115571785868026,
+			"TrainDummy2_Trim": 115756867311783,
+			"TrainDummy2_White": 95808232973535
+		}
+	},
+	"TrainDummy3": {
+		"model": 74170347196946,
+		"texture": 0,
+		"pieces": {
+			"TrainDummy3_Clay": 114272460766523,
+			"TrainDummy3_Iron": 124051678515357,
+			"TrainDummy3_Leather": 72339185568105,
+			"TrainDummy3_Red": 110051015398299,
+			"TrainDummy3_Stone": 103022942652358,
+			"TrainDummy3_White": 114822013418716,
+			"TrainDummy3_Wood": 117080947361119
+		}
+	},
+	"TrainDummy4": {
+		"model": 128540414817795,
+		"texture": 0,
+		"pieces": {
+			"TrainDummy4_Brass": 122649164949613,
+			"TrainDummy4_Glow": 112688426763897,
+			"TrainDummy4_Red": 139630916147789,
+			"TrainDummy4_Steel": 134526432676959,
+			"TrainDummy4_White": 75301767323284
+		}
+	},
+	"TrainDummy5": {
+		"model": 105522225719944,
+		"texture": 0,
+		"pieces": {
+			"TrainDummy5_Gold": 134086401240844,
+			"TrainDummy5_Goo": 83241976734155,
+			"TrainDummy5_Marble": 119225313558899,
+			"TrainDummy5_Red": 115571785868026,
+			"TrainDummy5_White": 95808232973535
+		}
 	}
 }

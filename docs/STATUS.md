@@ -1,5 +1,25 @@
 # Status
 
+## 2026-11-24 — the Training Hall's yard and inside redesigned for every era, at real size
+
+- **The owner's note**: "tiếp tục đến phần thiết kế cho nhà luyện tập" (as the Garden and the Breeding House), and
+  "Dựng lại cả 3 cái bia tập bắn, bù nhìn và túi cát nữa nhé".
+- **50 Blender pieces**, ten kinds in five eras (`tools/blender/training_interior.py`):
+  - the dummy, archery butt and punching bag, from every era's first level;
+  - four stations (strength, agility, recovery, gear);
+  - the hall's stand and its two wall racks;
+  - the gear shed.
+  The code-drawn dummy, equipment, racks and benches are gone. The yard grows by level: trees at 3, the gear shed at 5,
+  a bench and lamp at 7, flower beds at 9. Details: `docs/areas/village-v2/training-remodel.md`, first section.
+- **Config.LibraryKit** moved to `src/shared/ConfigLibraryKit.luau`: Config had passed Studio's 200000-character limit.
+- **Proof**:
+  - OVERLAPS 0 and 0 TOO / UNRATED at 15 levels, measured in Edit;
+  - shots at levels 10, 30 and 50 and inside the hall;
+  - the scale-checker answered `SCALE OK` in round 2, after the gear shed grew with the hall (4.1-4.5 m, door
+    2.6 m+) and the wall racks went to 2.6 m, two on each side wall (one in era 3, between its windows);
+  - CHECK OK.
+- **Not verified**: training at the spots in Play, a phone view, and the owner's eye.
+
 ## 2026-11-24 — the Breeding House's nests, incubators, inside and yard redesigned for every era, at real size
 
 - **The owner's note**: "Ổ trứng có thể sắp xếp trong nhà, máy ấp trứng ở bên ngoài ... Các công trình phụ trợ, đồ

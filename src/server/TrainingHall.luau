@@ -1044,31 +1044,9 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 	end
 
 	-- THE HALL -------------------------------------------------------------------------------------------------
-	-- what is seen through the open front, against the back wall at `zBack` on the floor `y`: two weapon racks on
-	-- the left, three tiers of benches with the squad's blue runner on the right, a warm light at `lightY`
-	local function interior(half: number, zBack: number, y: number, lightY: number)
-		local z = zBack - 0.55
-		for _, x in { half * 0.3, half * 0.72 } do
-			for _, k in { -1, 1 } do
-				b.trim("RackPost", 0.25, 2.7, 0.3, b.at(x + k * 1.15, y + 1.35, z), BOX)
-			end
-			for _, h in { 0.9, 2.3 } do
-				b.trim("RackRail", 2.6, 0.22, 0.34, b.at(x, y + h, z), BOX)
-			end
-			for k = -1, 1 do
-				b.rod("Spear", 0.07, V(x + k * 0.7, y + 0.15, z - 0.25), V(x + k * 0.7, y + 3.3, z - 0.25), PLANK)
-				b.trim("SpearHead", 0.22, 0.5, 0.08, b.at(x + k * 0.7, y + 3.5, z - 0.25), STEEL, M.Metal)
-			end
-		end
-		local x0, x1 = -half + 0.3, -0.8
-		local mid = (x0 + x1) / 2
-		for i = 1, 3 do
-			local za = zBack - 5 + i * 1.25
-			local zn = if i < 3 then za + 1.25 else zBack - 0.1
-			slab("Bench", x0, x1, y, y + i * 0.7, za, zn, PLANK)
-			b.trim("Runner", 1.4, 0.06, zn - za, b.at(mid, y + i * 0.7 + 0.03, (za + zn) / 2), L.cloth, M.SmoothPlastic)
-			b.trim("Runner", 1.4, 0.7, 0.06, b.at(mid, y + (i - 0.5) * 0.7, za - 0.03), L.cloth, M.SmoothPlastic)
-		end
+	-- a warm light at `lightY` hung in the middle of the hall, whose back wall is at `zBack` (the racks and the stand
+	-- seen through the open front are TrainingStages' Blender pieces, 2026-11-24)
+	local function interior(zBack: number, lightY: number)
 		b.rod("LightCord", 0.05, V(0, lightY + 0.9, zBack - depth / 2), V(0, lightY, zBack - depth / 2), IRON)
 		light(b.ball("HallLight", 0.32, b.at(0, lightY, zBack - depth / 2), L.glass, M.Neon), L.glass, 18, 0.6)
 	end
@@ -1147,7 +1125,7 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 			oursBoth(s * 5.3, FLOOR + 3.8, zb, BACK, 0.8)
 		end
 		shieldFace = b.face(0, FLOOR + 10, HZ - 0.45, FRONT)
-		interior(hw - T, zb - T, FLOOR + 0.2, top - 1.2)
+		interior(zb - T, top - 1.2)
 	elseif era <= 2 then
 		-- A TIMBER HALL: plank (then plaster) walls framed in timber, its whole front open between two posts, its
 		-- gable to the front
@@ -1269,7 +1247,7 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		shieldFace = if bodied2
 			then b.face(0, top + 2.3, HZ - 0.3, FRONT)
 			else b.face(0, top + rise * 0.46, HZ - 0.3, FRONT)
-		interior(hw - T, zb - T, FLOOR + 0.2, top - 1.2)
+		interior(zb - T, top - 1.2)
 	elseif era == 3 then
 		-- A STONE HALL with one great arch between two square corner towers, the round turret against its right
 		-- wall (remodelled on its four-side sheet: docs/areas/village-v2/training-remodel.md, "Era 3"); 14 a
@@ -1371,7 +1349,7 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		end
 		-- (in the gable on its tie, clear of the arch: the tie's top is the cornice's + 0.45, or the storey's plate)
 		shieldFace = b.face(0, (if f >= 14 then y2 else top + 0.35) + 1.95, HZ - 0.35, FRONT)
-		interior(hw - T, zb - T, FLOOR + 0.2, top - 1.4)
+		interior(zb - T, top - 1.4)
 	elseif era == 4 then
 		-- THE ARMOURED HALL (remodelled on its four-side sheet: docs/areas/village-v2/training-remodel.md, "Era 4"):
 		-- dark stone walls in steel under a glass barrel vault, one great open arch in the front. Under the body every
@@ -1418,7 +1396,7 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		-- the glazed half shows whole, its foot just over the great arch's ring (7.0), in front of the crown so it never
 		-- sinks into it; 0.7 out left a gap seen from aside)
 		shieldFace = b.face(0, FLOOR + 9.3, HZ - 0.5, FRONT)
-		interior(hw - T, zb - T, FLOOR + 0.2, top - 0.6)
+		interior(zb - T, top - 0.6)
 	else
 		-- A MARBLE HALL (remodelled on its four-side sheet: docs/areas/village-v2/training-remodel.md, "Era 5"): one
 		-- great arch behind a portico of two pairs of columns under a pediment, an arcade each side, a balustraded deck
@@ -1469,7 +1447,7 @@ local function raise(m: Instance, area: CFrame, level: number, had: { Instance }
 		end
 		-- (the shield clear inside the tympanum: 6.3 at its foot to about 10.1 at its middle, the slopes at 0.81)
 		shieldFace = b.face(0, 7.65, zp - 0.1, FRONT) -- (in the low pediment's tympanum: its incircle 1.39 at 7.64)
-		interior(hw - RD - 0.1, zb - T, FLOOR + 0.25, top - 1.6)
+		interior(zb - T, top - 1.6)
 	end
 	shell(false)
 

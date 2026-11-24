@@ -2,22 +2,19 @@
 -- The training ground's 50 levels (the owner, 2026-10-28: "the same as the other areas"). Five eras
 -- of ten levels; in each era:
 --   level 1 of the era   the place takes the era's architecture (TrainingHall, village v2: the fence, the gate,
---                        the hall across the back with its benches, the tower) and the yard its floor; era 3
---                        a punching bag with a second training spot; era 4 a third training spot facing the
---                        archery target; era 5 the slime-tech equipment and dummy (no trophy: the owner,
---                        2026-10-28). The dummy is built here and toughens every era.
---   levels 2-5           four training props, one a level, each slot taking its next, better version:
---                        1 strength (stone weights > log barbell > dumbbell rack > weight bench >
---                        gravity press)   2 agility (tyre run > hurdles > balance beam > climbing wall
---                        > holo hoops)   3 recovery (rest bench > water cooler > massage table > ice
---                        bath > heal pod)   4 gear (sword barrel > shield rack > armour stand >
---                        sparring bot > holo trainer)
+--                        the hall across the back, the tower) and the yard its floor, the era's dummy, archery
+--                        butt and punching bag, the hall's weapon racks and stands; level 21 a second training
+--                        spot, 31 a third
+--   levels 2-5           four training stations, one a level, each slot taking the era's version:
+--                        1 strength   2 agility   3 recovery   4 gear
+--   levels 3, 5, 7, 9    the yard fills: shade trees, the gear shed, a bench and a lamp, flower beds
 --   levels 6-10          one feature of the landmark a level (TrainingHall; the ladder is
 --                        docs/areas/village-v2/training-ladder.md)
--- Tiers and helpers are the pantry's. The dummy, the archery target, the weapon rack and the banner
--- stay the area's own; the training spots keep their markers (TrainSpotN with an Attachment
--- WorkSpotN) for the training rules. Positions are in the ground's own frame (x across, z from the
--- front in); every prop stands against the fence facing in.
+-- Every piece is the era's Blender model at its real size (tools/blender/training_interior.py; the owner,
+-- 2026-11-24: "the same as the Garden and the Breeding House", the dummy, butt and bag rebuilt too). Tiers and helpers
+-- are the pantry's; the training spots keep their markers (TrainSpotN with an Attachment WorkSpotN) for the training
+-- rules. Positions are in the ground's own frame (x across, z from the front in).
+local BreedingStages = require(script.Parent.BreedingStages)
 local PantryStages = require(script.Parent.PantryStages)
 local PondStages = require(script.Parent.PondStages)
 local TrainingHall = require(script.Parent.TrainingHall)
@@ -48,39 +45,51 @@ local OUT = (FX1 - FX0) / 2 - XF
 -- station's pad stood 0.6 through the side fence, 2026-11-23)
 local WIDER = 3.8 + OUT
 local DEEP = 1.3
-local LANE_Z = -4 * DEEP + 4 -- how far the side stations' old middle (z -4) moved with the spread
 local FLOOR = 0.4 -- the ground's floor stands this far above the lawn; props stand on its top
 
 -- training spots: where, and from which level (the first is the area's own)
 local SPOTS = { { 0, 1.3, 1 }, { -9.1, -1, 21 }, { 7.7, -3.9, 31 } }
 
-local PROPS = {
-	{ "StoneWeights", "WoodBarbell", "DumbbellRack", "WeightBench", "GravityPress" },
-	{ "TyreRun", "JumpHurdles", "BalanceBeam", "ClimbingWall", "HoloHoops" },
-	{ "RestBench", "WaterCooler", "MassageTable", "IceBath", "HealPod" },
-	{ "SwordBarrel", "ShieldRack", "ArmorStand", "SparringBot", "HoloTrainer" },
-}
--- real heights (studs, the player is 5)
-local HEIGHT = {
-	{ 2.6, 3, 3.6, 3.8, 5.8 }, -- (big enough to read against the player)
-	{ 2.2, 2.4, 2.8, 6.4, 5.4 },
-	{ 1.8, 3.6, 2.6, 2.4, 5 },
-	{ 3, 4, 5.5, 5, 5 },
-}
+-- the stations' pieces, `{name}{era}`: real sizes in tools/blender/training_interior.py
+local STATION = { "StrengthRig", "AgilityRig", "RestStation", "GearStand" }
 -- where each slot stands and which way it faces (degrees; 0 to the front, 90 to -x, -90 to +x):
 -- strength and agility against the side fences, recovery and gear further back before the hall, all
--- facing in
+-- facing in (the agility lane runs along its fence)
 local SLOT_AT = {
 	{ -11.2 - WIDER, -4 * DEEP, -90 },
-	{ 11.2 + WIDER, -3.5 * DEEP, 90 },
+	{ 11.2 + WIDER, -3.5 * DEEP, 0 },
 	{ -11.3 - WIDER, 10 * DEEP, -90 },
 	{ 11.3 + WIDER, 10 * DEEP, 90 },
 }
-local FOOT = { 5, 5.6, 3.8, 3.8 }
+-- the yard's own pieces: the dummy before the gate, the archery butt facing the third spot, the bag over the second
+local DUMMY_AT = { 0, 6 * DEEP, 0 }
+local BUTT_AT = { 13, 6.5, 30 }
+local BAG_AT = { -9.1, 5.5 * DEEP, 0 }
+-- inside the hall an era: the weapon racks' x either way and their z, the stand's x and z (found by probing the
+-- built hall's Blender body for the free floor before its walls, posts and steps, 2026-11-24)
+-- (the racks' z: on the free stretches of the side walls, clear of their posts and windows; the stone era's windows
+-- leave room for one)
+local HALL_IN: { { any } } = {
+	{ 17.5, { 26, 33 }, -9, 37.8 },
+	{ 20.7, { 28, 36 }, -10.5, 40.4 },
+	{ 22.4, { 32.5 }, -10.8, 42 },
+	{ 25.4, { 30, 38 }, -13, 45 }, -- (the stand's rails clear of the back wall's window)
+	{ 20.7, { 30, 38 }, -10.9, 40.2 },
+}
+-- what comes, a small step a level, through each era (the level's place in it, 1 to 10): 3 two shade trees in the
+-- front corners, 5 the gear shed beside the hall, 7 a bench and a lamp by it, 9 flower beds along the front fence
+local TREES = { { -32, -6, 30 }, { 32, -6, 200 } }
+local SHED = { 42, 30, 0 }
+-- (grown with the hall, about a quarter of its height and its door over 2.2 m: the scale check 2026-11-24)
+local SHED_K = { 1.25, 1.4, 1.4, 1.4, 1.3 }
+-- the wall racks 2.6 m tall, two a side wall where it is free: at 2.1 m, one a wall, the tall hall looked bare (the
+-- scale check)
+local RACK_K = 1.25
+local BENCHES = { "LogBench", "ParkBench", "IronBench", "ModernBench", "MarbleBench" } -- (a green park bench by the plank barn read out of its era)
+local LAMPS = { "LanternPost", "LanternPost", "PropLampStone", "PropLampTech", "PropLampRoyal" }
+local BEDS = { "PropPlanterWood", "PropPlanterRiveted", "PropPlanterStone", "PropPlanterCrown", "PropPlanterRoyal" }
 -- how much further out the banner and the area's sign stand before the front fence (its planters reach 2.5 out)
 local FLAG_OUT = 4
--- kit models whose front came out of generate_mesh sideways: the turn (degrees) that brings it to -Z
-local FRONT_TURN: { [string]: number } = {}
 
 -- What a level holds: the era, how many training spots, each prop slot's era (0: none).
 function TrainingStages.state(level: number): (number, number, { number })
@@ -118,144 +127,6 @@ local function turn(model: Model, degrees: number)
 	model:PivotTo(centre * CFrame.Angles(0, math.rad(degrees), 0) * centre:ToObjectSpace(model:GetPivot()))
 end
 
--- Training equipment built from parts at a player's real size where the kit models came out as toys
--- (ChatGPT's 2nd training review): along the left fence the agility course (hurdles across a running
--- lane, a raised balance beam, a tall climbing wall with a landing mat, three upright glowing hoop
--- gates); on the right the log barbell on its rests and the slime-tech gravity press.
-local function equipment(m: Model, frame: CFrame, j: number, e: number, t: any)
-	local wood, woodMat = Color3.fromRGB(150, 104, 62), Enum.Material.Wood
-	-- (built round the old station middle z -4, moved with the spread station)
-	local function at(px: number, y: number, pz: number): CFrame
-		return frame * CFrame.new(px, FLOOR + y, pz + LANE_Z)
-	end
-	local lane = 9.6 + WIDER -- the running lane along the left fence
-	if j == 2 and e == 2 then
-		for _, hz in { -8, -4, 0 } do
-			for _, sx in { -1.2, 1.2 } do
-				part(m, "HurdlePost", Vector3.new(0.25, 1.9, 0.25), at(lane + sx, 0.95, hz), t.frame, t.frameMat)
-				part(m, "HurdleFoot", Vector3.new(0.3, 0.2, 1.1), at(lane + sx, 0.1, hz), t.frame, t.frameMat)
-			end
-			part(m, "HurdleBar", Vector3.new(2.6, 0.3, 0.25), at(lane, 1.75, hz), Color3.fromRGB(240, 80, 70))
-			part(m, "HurdleStripe", Vector3.new(0.6, 0.32, 0.27), at(lane, 1.75, hz), Color3.fromRGB(250, 248, 240))
-		end
-	elseif j == 2 and e == 3 then
-		part(m, "Beam", Vector3.new(0.7, 0.4, 6.4), at(lane, 1.4, -4), wood, woodMat)
-		for _, bz in { -6.6, -1.4 } do
-			part(m, "BeamLeg", Vector3.new(0.5, 1.2, 0.5), at(lane, 0.6, bz), t.frame, t.frameMat)
-			part(m, "BeamFoot", Vector3.new(1.8, 0.25, 0.6), at(lane, 0.12, bz), t.frame, t.frameMat)
-		end
-		part(m, "Mat", Vector3.new(3.2, 0.15, 7.6), at(lane, 0.08, -4), Color3.fromRGB(90, 140, 220))
-	elseif j == 2 and e == 4 then
-		local wx = 12.4 + WIDER
-		part(
-			m,
-			"ClimbWall",
-			Vector3.new(0.5, 5.8, 4.6),
-			at(wx, 2.9, -4),
-			Color3.fromRGB(214, 176, 124),
-			Enum.Material.WoodPlanks
-		)
-		for _, sz in { -1, 1 } do
-			part(m, "ClimbFrame", Vector3.new(0.6, 6.1, 0.35), at(wx, 3.05, -4 + sz * 2.4), t.frame, t.frameMat)
-		end
-		local holds = {
-			Color3.fromRGB(240, 80, 70),
-			Color3.fromRGB(250, 200, 60),
-			Color3.fromRGB(90, 160, 240),
-			Color3.fromRGB(110, 200, 110),
-		}
-		for k = 0, 9 do
-			local hold = part(
-				m,
-				"Hold",
-				Vector3.new(0.4, 0.45, 0.45),
-				at(wx - 0.35, 0.9 + (k % 5) * 1.05, -5.6 + (k * 1.37) % 3.4),
-				holds[k % 4 + 1]
-			) :: Part
-			hold.Shape = Enum.PartType.Ball
-		end
-		part(m, "LandingMat", Vector3.new(3, 0.5, 4.6), at(wx - 1.9, 0.25, -4), Color3.fromRGB(150, 90, 200))
-	elseif j == 2 and e == 5 then
-		local mint = Color3.fromRGB(120, 240, 220)
-		for k, hz in { -8, -4.5, -1 } do
-			local h = 4 + k * 0.3
-			for _, sx in { -1.4, 1.4 } do
-				part(m, "HoopPost", Vector3.new(0.35, h, 0.35), at(lane + sx, h / 2, hz), mint, Enum.Material.Neon).CastShadow =
-					false
-			end
-			part(m, "HoopTop", Vector3.new(3.15, 0.35, 0.35), at(lane, h, hz), mint, Enum.Material.Neon).CastShadow =
-				false
-			part(m, "HoopBase", Vector3.new(3.6, 0.3, 0.9), at(lane, 0.15, hz), t.frame, t.frameMat)
-		end
-	elseif j == 1 and e == 2 then
-		-- a 4.5-stud log barbell resting on two forked posts, a second lying on the pad
-		for _, bz in { -5.6, -2.4 } do
-			part(m, "Rest", Vector3.new(0.4, 1.6, 0.4), at(-10.4 - WIDER, 0.8, bz), wood, woodMat)
-		end
-		local log = part(
-			m,
-			"BarLog",
-			Vector3.new(4.6, 0.4, 0.4),
-			at(-10.4 - WIDER, 1.75, -4) * CFrame.Angles(0, math.pi / 2, 0),
-			Color3.fromRGB(176, 128, 84),
-			woodMat
-		) :: Part
-		log.Shape = Enum.PartType.Cylinder
-		for _, wz in { -6.1, -1.9 } do
-			local w = part(
-				m,
-				"BarWeight",
-				Vector3.new(0.6, 1.5, 1.5),
-				at(-10.4 - WIDER, 1.75, wz) * CFrame.Angles(0, math.pi / 2, 0),
-				wood,
-				woodMat
-			) :: Part
-			w.Shape = Enum.PartType.Cylinder
-		end
-	elseif j == 1 and e == 5 then
-		-- the gravity press: a base, two tall rails, a press bar with weights between them, a glowing
-		-- slime core in the base and a cable up the rail
-		local mint = Color3.fromRGB(120, 240, 220)
-		local px = -10.6 - WIDER
-		part(m, "PressBase", Vector3.new(2.6, 0.6, 4.4), at(px, 0.3, -4), t.frame, t.frameMat)
-		for _, rz in { -1.8, 1.8 } do
-			part(
-				m,
-				"PressRail",
-				Vector3.new(0.45, 6, 0.45),
-				at(px, 3.3, -4 + rz),
-				Color3.fromRGB(150, 156, 166),
-				Enum.Material.Metal
-			)
-		end
-		part(m, "PressTop", Vector3.new(0.6, 0.5, 4.2), at(px, 6.3, -4), t.frame, t.frameMat)
-		part(
-			m,
-			"PressBar",
-			Vector3.new(0.35, 0.35, 3.6),
-			at(px, 3.6, -4),
-			Color3.fromRGB(60, 60, 66),
-			Enum.Material.Metal
-		)
-		for _, wz in { -1.4, 1.4 } do
-			local w = part(
-				m,
-				"PressWeight",
-				Vector3.new(0.5, 1.4, 1.4),
-				at(px, 3.6, -4 + wz) * CFrame.Angles(0, math.pi / 2, 0),
-				Color3.fromRGB(70, 150, 140),
-				Enum.Material.Metal
-			) :: Part
-			w.Shape = Enum.PartType.Cylinder
-		end
-		local core = part(m, "PressCore", Vector3.one * 0.9, at(px - 1.1, 0.75, -4), mint, Enum.Material.Neon) :: Part
-		core.Shape = Enum.PartType.Ball
-		core.CastShadow = false
-		part(m, "PressCable", Vector3.new(0.15, 5.4, 0.15), at(px - 0.35, 3.3, -5.9), mint, Enum.Material.Neon).CastShadow =
-			false
-	end
-end
-
 -- The ground's layer for a level. `area` is the training ground: its kit fence goes (the layer
 -- stands in for it), its floor and border take the era's tier, its weapon rack stands against the
 -- left fence facing in.
@@ -269,14 +140,19 @@ function TrainingStages.build(area: Instance, frame: CFrame, level: number): Mod
 	local at = function(x: number, y: number, z: number): CFrame
 		return frame * CFrame.new(x, y, z)
 	end
+	local function wear(key: string, x: number, y: number, z: number, yaw: number, k: number?): Model?
+		return BreedingStages.wear(m, frame, era, key, x, y, z, yaw, k)
+	end
+	local lv = (level - 1) % 10 + 1
 
 	-- the floor is carried to the landmark's back fence, behind the yard: the hall stands there
 	local _, _, _, back = TrainingHall.fence()
 	local dz = back - ZF
 	local oldFlag: Model? = nil
 	for _, d in area:GetChildren() do
-		-- (the kit fence and dummy go: the layer builds them in the era's materials)
-		local kitGone = (d.Name == "Fence" and d:IsA("Folder")) or (d.Name == "TrainingDummy" and d:IsA("Model"))
+		-- (the kit fence, dummy, archery target and weapon rack go: the layer wears the era's own)
+		local kitGone = (d.Name == "Fence" and d:IsA("Folder"))
+			or (d:IsA("Model") and (d.Name == "TrainingDummy" or d.Name == "ArcheryTarget" or d.Name == "WeaponRack"))
 		if kitGone then
 			d.Parent = nil
 		elseif d.Name == "Floor" and d:IsA("BasePart") then
@@ -325,11 +201,6 @@ function TrainingStages.build(area: Instance, frame: CFrame, level: number): Mod
 		then
 			d:SetAttribute("FrontOut", true)
 			d:PivotTo(d:GetPivot() + frame:VectorToWorldSpace(Vector3.new(0, 0, -FLAG_OUT)))
-		elseif d.Name == "WeaponRack" and d:IsA("Model") and not d:GetAttribute("Turned") then
-			d:SetAttribute("Turned", true)
-			turn(d, -90)
-			local box = d:GetBoundingBox()
-			d:PivotTo(d:GetPivot() + (at(-12 - WIDER, 0, 3.9 * DEEP).Position - box.Position) * Vector3.new(1, 0, 1))
 		end
 	end
 	-- the kit's stiff banner gives way to the waving flag, on the same wooden foot (the owner, 2026-11-03)
@@ -377,10 +248,25 @@ function TrainingStages.build(area: Instance, frame: CFrame, level: number): Mod
 	-- the fence, the gate, the hall across the back, the tower, the shield
 	TrainingHall.build(m, frame, level)
 
-	-- era 3: the punching bag with its spot
-	if era >= 3 then
-		place(m, frame, "PunchingBag", -9.1, 5.5 * DEEP, 5.5, 2.4, FLOOR)
+	-- inside the hall, seen through its open front: the spectators' stand on the left before the back wall, a weapon
+	-- rack against each side wall facing in (on the hall's floor this era)
+	local hf = m:FindFirstChild("HallFloor", true)
+	if hf and hf:IsA("BasePart") then
+		local c = frame:ToObjectSpace(hf.CFrame)
+		local y = c.Y + hf.Size.Y / 2
+		local h = HALL_IN[era]
+		wear(`Bleacher{era}`, h[3], y, h[4], 0)
+		for _, s in { -1, 1 } do
+			for _, z in h[2] do
+				wear(`HallRack{era}`, s * (h[1] - 0.2), y, z, s * 90, RACK_K)
+			end
+		end
 	end
+
+	-- the dummy, the archery butt and the punching bag, the era's own
+	wear(`TrainDummy{era}`, DUMMY_AT[1], FLOOR, DUMMY_AT[2], DUMMY_AT[3])
+	wear(`ArcheryButt{era}`, BUTT_AT[1], FLOOR, BUTT_AT[2], BUTT_AT[3])
+	wear(`PunchBag{era}`, BAG_AT[1], FLOOR, BAG_AT[2], BAG_AT[3])
 
 	-- the training spots beyond the area's own: a straw mat each, with its marker
 	for i = 2, spots do
@@ -447,176 +333,6 @@ function TrainingStages.build(area: Instance, frame: CFrame, level: number): Mod
 			Enum.Material.SmoothPlastic
 		)
 	end
-	-- the training dummy, built here so it grows tougher with the eras in the ground's own materials
-	-- (the owner, 2026-10-28): a cross-shaped dummy on a post, its target on the chest to the gate.
-	--   rustic        a timber post on a plank foot, a straw body and arms tied with rope, a sack head
-	--   painted       painted post, coloured arm bands, a padded head guard
-	--   brick         a brick plinth, iron shoulder plates and a bolted chest board
-	--   steel         a flanged steel post, segmented chest plates, ball joints at the shoulders
-	--   slime tech    a dark tech base with a glowing ring, an armoured housing round a slime core,
-	--                 glowing arm rings and target centre
-	do
-		local dx, dzz = 0, 6 * DEEP
-		local S = 2 / 3 -- (two thirds of the kit dummy's size: the owner, 2026-10-28)
-		local td = TIERS[era]
-		local straw, rope = Color3.fromRGB(232, 196, 120), Color3.fromRGB(150, 110, 70)
-		local sack = Color3.fromRGB(214, 180, 130)
-		local iron, steel = Color3.fromRGB(70, 72, 80), Color3.fromRGB(160, 166, 176)
-		local mint = Color3.fromRGB(120, 240, 220)
-		local red, white = Color3.fromRGB(220, 70, 60), Color3.fromRGB(250, 246, 236)
-		local function d(
-			name: string,
-			size: Vector3,
-			x: number,
-			y: number,
-			z: number,
-			col: Color3,
-			mat: Enum.Material?
-		): BasePart
-			return part(
-				m,
-				name,
-				size * S,
-				at(dx + x * S, FLOOR + y * S, dzz + z * S),
-				col,
-				mat or Enum.Material.SmoothPlastic
-			)
-		end
-		local function disc(name: string, r: number, y: number, z: number, col: Color3, mat: Enum.Material?): Part
-			local p = part(
-				m,
-				name,
-				Vector3.new(0.15, r * S, r * S),
-				at(dx, FLOOR + y * S, dzz + z * S) * CFrame.Angles(0, math.pi / 2, 0),
-				col,
-				mat or Enum.Material.SmoothPlastic
-			) :: Part
-			p.Shape = Enum.PartType.Cylinder
-			return p
-		end
-		-- the foot
-		if era <= 2 then
-			d("DummyFoot", Vector3.new(3.4, 0.4, 0.8), 0, 0.2, 0, td.frame, td.frameMat)
-			d("DummyFoot", Vector3.new(0.8, 0.4, 3.4), 0, 0.2, 0, td.frame, td.frameMat)
-		elseif era <= 4 then
-			d("DummyPlinth", Vector3.new(3, 0.9, 3), 0, 0.45, 0, TIERS[3].walls, TIERS[3].wallMat)
-			d("PlinthCap", Vector3.new(3.3, 0.25, 3.3), 0, 1, 0, TIERS[3].base, TIERS[3].baseMat)
-		else
-			d("DummyBase", Vector3.new(3.2, 0.8, 3.2), 0, 0.4, 0, td.frame, td.frameMat)
-			d("BaseGlow", Vector3.new(3.4, 0.15, 3.4), 0, 0.85, 0, mint, Enum.Material.Neon).CastShadow = false
-		end
-		local foot = if era <= 2 then 0.4 else 1.1
-		-- the post
-		local postCol, postMat = Color3.fromRGB(150, 104, 62), Enum.Material.Wood
-		if era == 2 then
-			postCol, postMat = td.frame, td.frameMat
-		elseif era >= 4 then
-			postCol, postMat = steel, Enum.Material.Metal
-		end
-		d("DummyPost", Vector3.new(0.7, 4.2, 0.7), 0, foot + 2.1, 0, postCol, postMat)
-		if era >= 4 then
-			for _, s in { -1, 1 } do
-				d("PostFlange", Vector3.new(1.1, 4.2, 0.15), 0, foot + 2.1, s * 0.4, postCol, postMat)
-			end
-		end
-		-- the body: straw, tied; plated from steel on
-		local by = foot + 5
-		d("DummyBody", Vector3.new(2.4, 3, 1.6), 0, by, 0, straw)
-		for _, ry in { -1, 0.9 } do
-			d("BodyRope", Vector3.new(2.5, 0.22, 1.7), 0, by + ry, 0, rope)
-		end
-		if era >= 4 then
-			for k = 0, 2 do
-				d(
-					"ChestPlate",
-					Vector3.new(2.6, 0.8, 0.25),
-					0,
-					by - 0.9 + k * 0.9,
-					-0.85,
-					if era == 5 then td.frame else steel,
-					Enum.Material.Metal
-				)
-			end
-		elseif era == 3 then
-			d("ChestBoard", Vector3.new(2, 2, 0.2), 0, by, -0.85, Color3.fromRGB(150, 104, 62), Enum.Material.Wood)
-			for _, b in { { -0.8, 0.8 }, { 0.8, 0.8 }, { -0.8, -0.8 }, { 0.8, -0.8 } } do
-				local bolt = d("Bolt", Vector3.one * 0.25, b[1], by + b[2], -0.97, iron, Enum.Material.Metal) :: Part
-				bolt.Shape = Enum.PartType.Ball
-			end
-		end
-		-- the target on the chest, in front of the plates
-		local tz = if era >= 3 then -1.05 else -0.85
-		disc("Target", 1.7, by, tz, white)
-		disc("Target", 1.15, by, tz - 0.04, red)
-		disc(
-			"Target",
-			0.55,
-			by,
-			tz - 0.08,
-			if era == 5 then mint else white,
-			if era == 5 then Enum.Material.Neon else nil
-		)
-		-- the arms: straw bundles on a crossbar, tied
-		d("ArmBar", Vector3.new(6.4, 0.45, 0.45), 0, by + 0.9, 0, postCol, postMat)
-		for _, s in { -1, 1 } do
-			d("Arm", Vector3.new(2, 0.9, 0.9), s * 2.4, by + 0.9, 0, straw)
-			d("ArmTie", Vector3.new(0.25, 1, 1), s * 3.2, by + 0.9, 0, rope)
-			if era == 2 then
-				d("ArmBand", Vector3.new(0.4, 1, 1), s * 2, by + 0.9, 0, td.frame, td.frameMat)
-			elseif era == 3 then
-				d("ShoulderPlate", Vector3.new(1.6, 0.4, 1.3), s * 1.5, by + 1.55, 0, iron, Enum.Material.Metal)
-			elseif era >= 4 then
-				local joint =
-					d("ShoulderJoint", Vector3.one * 1.1, s * 1.4, by + 0.9, 0, iron, Enum.Material.Metal) :: Part
-				joint.Shape = Enum.PartType.Ball
-				if era == 5 then
-					d("ArmRing", Vector3.new(0.3, 1.05, 1.05), s * 2.6, by + 0.9, 0, mint, Enum.Material.Neon).CastShadow =
-						false
-				end
-			end
-		end
-		-- the head: a sack tied at the neck, a padded guard on painted timber, a helmet from steel on
-		local hy = by + 2.5
-		d("Neck", Vector3.new(0.7, 0.5, 0.7), 0, hy - 0.75, 0, rope)
-		local head = d("Head", Vector3.one * 1.7, 0, hy, 0, sack) :: Part
-		head.Shape = Enum.PartType.Ball
-		if era == 2 then
-			d("HeadGuard", Vector3.new(1.9, 0.5, 1.9), 0, hy + 0.65, 0, td.frame, td.frameMat)
-		elseif era >= 3 then
-			-- (a round helmet down over the head, cheek guards either side, the visor slit across)
-			local helmet = d(
-				"Helmet",
-				Vector3.one * 2,
-				0,
-				hy + 0.2,
-				0,
-				if era == 3 then iron else steel,
-				Enum.Material.Metal
-			) :: Part
-			helmet.Shape = Enum.PartType.Ball
-			for _, s in { -1, 1 } do
-				d(
-					"CheekGuard",
-					Vector3.new(0.3, 1, 1.2),
-					s * 0.85,
-					hy - 0.3,
-					-0.2,
-					if era == 3 then iron else steel,
-					Enum.Material.Metal
-				)
-			end
-			d(
-				"Visor",
-				Vector3.new(1.4, 0.25, 0.2),
-				0,
-				hy + 0.1,
-				-0.98,
-				if era == 5 then mint else iron,
-				if era == 5 then Enum.Material.Neon else Enum.Material.Metal
-			)
-		end
-	end
-
 	-- spectators' benches inside the front fence either side of the path, facing the ground, from the stands' era
 	-- (the owner, 2026-11-23: the yard takes in the whole build; they stood on the lawn 6 before the fence)
 	if era >= 2 then
@@ -624,11 +340,12 @@ function TrainingStages.build(area: Instance, frame: CFrame, level: number): Mod
 		for _, x in { -14, 18 } do
 			-- (the village's bench of the era: a log by the marble hall looked left behind)
 			local kind = ({ "LogBench", "ParkBench", "IronBench", "ModernBench", "MarbleBench" })[era]
-			local bench = place(m, frame, kind, x, bz, 2, 5.6, 0.1)
+			-- (0.9 m tall; the steel era's long low bench needs the wider foot, at 5.6 it stood 0.4 m: 2026-11-24)
+			local bench = place(m, frame, kind, x, bz, 2.7, 6.8, 0.1)
 			part(
 				m,
 				"BenchPad",
-				Vector3.new(6.4, 0.1, 2.4),
+				Vector3.new(7.4, 0.1, 2.6),
 				at(x, 0.05, bz),
 				Color3.fromRGB(176, 170, 160),
 				Enum.Material.Slate
@@ -639,33 +356,46 @@ function TrainingStages.build(area: Instance, frame: CFrame, level: number): Mod
 		end
 	end
 
-	-- the training props
+	-- the training stations, each on its own pad (ChatGPT's 1st training review)
 	for j = 1, 4 do
 		local e = props[j]
 		if e > 0 then
 			local slot = SLOT_AT[j]
-			local z = slot[2]
 			-- (the era 4 floodlight masts take the yard's back corners: the back stations step in beside them)
 			local sx = if era == 4 and j >= 3 then slot[1] - math.sign(slot[1]) * 5 else slot[1]
-			-- each station on its own pad (ChatGPT's 1st training review)
-			part(
-				m,
-				"StationPad",
-				Vector3.new(FOOT[j] + 0.8, 0.08, FOOT[j] + 0.8),
-				at(sx + (if sx > 0 then -0.4 else 0.4), FLOOR + 0.04, z),
-				tier.base,
-				tier.baseMat
-			)
-			local built = (j == 2 and e >= 2) or (j == 1 and (e == 2 or e == 5))
-			if built then
-				equipment(m, frame, j, e, tier)
-			else
-				local prop = place(m, frame, PROPS[j][e], sx, z, HEIGHT[j][e], FOOT[j], FLOOR + 0.08)
-				local yaw = slot[3] + (FRONT_TURN[PROPS[j][e]] or 0)
-				if prop and yaw ~= 0 then
-					turn(prop, yaw)
-				end
+			local station = wear(`{STATION[j]}{e}`, sx, FLOOR + 0.08, slot[2], slot[3])
+			if station then
+				local cf, size = station:GetBoundingBox()
+				local p = frame:PointToObjectSpace(cf.Position)
+				local s = frame:VectorToObjectSpace(cf:VectorToWorldSpace(size))
+				part(
+					m,
+					"StationPad",
+					Vector3.new(math.abs(s.X) + 1.6, 0.08, math.abs(s.Z) + 1.6),
+					at(p.X, FLOOR + 0.04, p.Z),
+					tier.base,
+					tier.baseMat
+				)
 			end
+		end
+	end
+
+	-- the yard fills a level at a time: shade trees, the gear shed, a bench and a lamp beside it, flower beds
+	if lv >= 3 then
+		for _, t in TREES do
+			wear(`FruitTree{era}`, t[1], FLOOR, t[2], t[3])
+		end
+	end
+	if lv >= 5 then
+		wear(`GearShed{era}`, SHED[1], FLOOR, SHED[2], SHED[3], SHED_K[era])
+	end
+	if lv >= 7 then
+		place(m, frame, BENCHES[era], SHED[1] - 3, SHED[2] + 12, 2.7, 4.9, FLOOR)
+		place(m, frame, LAMPS[era], SHED[1] + 4.5, SHED[2] + 12, 9, 6, FLOOR) -- (a 3 m post)
+	end
+	if lv >= 9 then
+		for _, x in { -25, 25 } do
+			place(m, frame, BEDS[era], x, -13.5, 1.6, 4, FLOOR)
 		end
 	end
 	return m

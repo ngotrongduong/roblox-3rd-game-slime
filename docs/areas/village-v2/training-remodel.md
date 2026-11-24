@@ -4,6 +4,29 @@ Same method as the Breeding House's (`breeding-remodel.md`): measured on `views/
 grid (`tools/map/sheet_grid.py`, every 10 px), then laid half over Blender elevations of the body, gable, lookout and
 cabin rendered together at 30 px a stud (`tools/map/sheet_compare.py`). Heights are over the floor (model y 0.4).
 
+## The yard and the inside, redesigned at real size (the owner, 2026-11-24)
+
+Ten Blender kinds in five eras (`tools/blender/training_interior.py`, rows `art/models/granary/blender/training_rows.txt`),
+worn by `TrainingStages` through `BreedingStages.wear`. Each era wears its own materials: rustic timber and straw,
+painted cottage, brick and iron, slime-tech steel with goo, then marble and gold.
+
+| Piece | Real size (m) | Where (ground frame, studs) | From |
+|---|---|---|---|
+| TrainDummy | 1.9 tall, arms 1.6 | (0, 7.8), target to the gate | every level |
+| ArcheryButt | 1.9 tall, face 1.2 | (13, 6.5) turned 30° to the third spot | every level |
+| PunchBag | 2.4 frame, bag 1.0 | (-9.1, 7.15), over the second spot | every level |
+| Bleacher | 4.0 wide, top seat 1.3 | in the hall, left, before the back wall (`HALL_IN`) | every level |
+| HallRack ×2 | 2.1 tall, 1.8 wide | in the hall, one on each side wall, facing in | every level |
+| StrengthRig / AgilityRig / RestStation / GearStand | 1.0-2.6 tall | the four side stations (`SLOT_AT`), on pads sized to them | levels 2-5 of the era |
+| FruitTree ×2 | 3.9-4.7 | front corners (±32, -6) | level 3 |
+| GearShed | 3.2 ridge, door 2.1 | beside the hall (40, 30) | level 5 |
+| bench and lamp | 0.9 / 3.1 | beside the shed | level 7 |
+| planters ×2 | 0.6 | along the front fence (±25, -13.5) | level 9 |
+
+The positions inside the hall were found by probing its Blender body for the free floor, which stands further in than
+its ghost walls. The kit's ArcheryTarget and WeaponRack, and the code-drawn dummy and equipment, are gone. Checked:
+prop_overlaps 0 and prop_scale ok at 15 levels in Edit, plus the scale-checker.
+
 ## Era 1 (levels 1 to 10)
 
 Scale: the front's 470 px between the corner pads' outer faces (x 52 to 522, middle 287) are `hw * 2 + 0.4` (20.4),
