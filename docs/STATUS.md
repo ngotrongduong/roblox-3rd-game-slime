@@ -13,6 +13,10 @@
 - **Proof**: CHECK OK; shots of the orchard at L10, L30, L50; the scale-checker answered `SCALE OK`.
 - **Not verified**: Play, a phone view; the Garden, Breeding, Training and Dock trees not looked at; era-3 fruit is
   painted purple by the era's Fruit colour.
+- **Next (hand-over, 2026-11-24)**: the site plan's three phases are done (roads and farm, cottages, water tower)
+  and the trees rebuilt; the next village step is the owner's call. Open notes: era-3 apples purple (ask if he wants
+  red); the scratchpad shot script's PondStages call is stale (a tool, not the game). Lessons: `studio-build`
+  LESSONS "The village's farm, cottages, water tower and fruit trees", `landmark-build` section 6.
 
 ## 2026-11-24 — the village's water tower (its landmark)
 

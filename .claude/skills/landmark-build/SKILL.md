@@ -894,6 +894,9 @@ it is flat on top, so under a lean roof it stays under the roof's LOW end (the B
 - No review point taken against a standing rule of his (a new floor an era against the stud look): drop it and
   name it in the report.
 - No text, numbers or signs on a building unasked; no baked highlights; nothing copied from another game.
+- No new building (a cottage, a tower, a shed) on a structure of its own: it imports this skill's builders
+  (`landmark_bodies.py`) like the six houses (the owner, 2026-11-24, on the first cottages). And no model goes into the
+  game before the owner has seen its previews and said yes (2026-11-24, on the fruit trees).
 
 ## 7. Ledger
 
@@ -905,4 +908,6 @@ it is flat on top, so under a lean roof it stays under the roof's LOW end (the B
 | Breeding pen -> Breeding House (nest hall to royal hatchery, the spotted egg on its roof) | `BreedingHouse.luau` | `breeding-ref-sheet.jpg`, `breeding-ref-era*.jpg` | `breeding-ladder.md` (walked on paper; seen at each era's last level, not pair by pair) | locked 2026-11-17 (ChatGPT: likeness 83-87, finish 77-85 an era, before the last edit; the last edit seen in the Edit preview only); B12 and B13 uploaded and worn |
 | Training ground -> Training Hall (drill shed to marble arena, the banner tower at its right end) | `TrainingHall.luau` | `training-ref-sheet.jpg`, `training-ref-era*.jpg` | `training-ladder.md` (walked on paper; seen at each era's last level, not pair by pair) | locked 2026-11-17 (ChatGPT: likeness 73-86, finish 72-80 an era, before the last edit; the last edit seen in Play at all five eras, the capital's flank in the Edit preview only); B14 uploaded and worn |
 | Fishing pond -> Dock (fishing shack to marble boathouse, the lighthouse at its left end; the pond stays big: the owner's note) | `Boathouse.luau` | `dock-ref-sheet.jpg`, `dock-ref-era*.jpg` | `dock-ladder.md` (walked on paper) | locked 2026-11-17 at K 2.45 on the 390 plot: pond 3 times its water, the pier restyled per era at its size (seen in the MapWork play test at 50; the bait stall and tubs do not change with the era) |
-| Village pieces and layout | - | - | - | not started |
+| Village site plan: roads, pasture, orchard, field | `VillageFarm.luau`, `ConfigVillagePlan` | the owner's site plan | levels 6-10 of era 1, then every era | built 2026-11-24 (SCALE OK) |
+| Keepers' cottages (three round the campfire) | `VillageFarm.luau`, `tools/blender/hamlet_cottage.py` | `cottage-ref-sheet.jpg` | levels 1, 3, 5 of era 1 | built 2026-11-24 with the landmarks' builders (SCALE OK) |
+| Water tower (the village's landmark) | `VillageFarm.luau`, `tools/blender/village_watertower.py` | `watertower-ref-sheet.jpg` | level 2 on, one look an era | built 2026-11-24, 13 m (SCALE OK) |

@@ -1162,6 +1162,27 @@ list is the standard for every Blender building), what closed the gap:
   (a charcoal frame needs a warm mid grey, 132 124 118); Marble greys a pale colour (pink-cream needs 255 220 200);
   Glass shifts toward cyan (emerald needs 40 205 125).
 
+### The village's farm, cottages, water tower and fruit trees (2026-11-24, VillageFarm.luau)
+
+- A new small building (the keepers' cottages, the water tower) is built with the landmarks' OWN Blender builders,
+  imported from `landmark_bodies.py`, never a new structure of its own: the owner asked "tại sao không xây với cấu trúc
+  giống như những công trình cũ" after the first cottages. `hamlet_cottage.py` and `village_watertower.py` are the
+  pattern (a MAP of landmark slots to PAINT names per era, the front-centre pivot, rows to a `*_rows.txt`).
+- A field is growing plants (carrot tops sunk half in the bed, cabbage heads), never fruit lying on soil ("sao lại có
+  quả cà chua nằm trên đất").
+- Tree crowns: a ball of ~100 spiky faceted leaf lumps reads as a hedgehog from the game camera ("tán lá hơi xấu").
+  What he approved: 13 smooth puffy clumps (a 10 x 4 lathed blob each, squashed, jittered, smoothing angle 68), the
+  lower ones Leaf2, each era's layout seeded differently; ONE trunk for every era (the era-1 gnarled one with its root
+  flare, "đẹp nhất"), scaled to its pot; fruit spread EVENLY over the crown surface (a Fibonacci spread snapped onto
+  the nearest clump, about 16), not only at the lower edges. A prop pole under a branch reads as a stray stick: none.
+  Reference sheet first (`fruittree-ref-sheet.jpg`), two to three rounds of previews, then the owner's yes.
+- The owner approves a new or rebuilt model from its previews BEFORE it goes into the game ("dựng xong thì để tôi
+  duyệt trước khi cho vào game nhé"); his reference sheets the same, before building.
+- A Blender piece's ids are re-uploaded by taking its entries out of `art/models/village_ids.json`; the upload script
+  sometimes fails to open that file ("unknown error, open"): run it again, it carries on.
+- ChatGPT pictures: the built-in pane was signed out; the owner's Chrome (claude-in-chrome) works, images back
+  through a canvas to `receive.html`.
+
 ## Bringing a built map into the game
 
 - 2026-10-23. A map went into the game as files, no Studio at build time: in Studio, `CopyRegion` in 128-cell blocks
