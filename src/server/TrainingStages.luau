@@ -88,6 +88,19 @@ local RACK_K = 1.25
 local BENCHES = { "LogBench", "ParkBench", "IronBench", "ModernBench", "MarbleBench" } -- (a green park bench by the plank barn read out of its era)
 local LAMPS = { "LanternPost", "LanternPost", "PropLampStone", "PropLampTech", "PropLampRoyal" }
 local BEDS = { "PropPlanterWood", "PropPlanterRiveted", "PropPlanterStone", "PropPlanterCrown", "PropPlanterRoyal" }
+-- The hall's own colours where the shared pieces' paint is the Breeding House's pink (the owner, 2026-11-24: "sửa luôn
+-- màu hồng ở nhà Training"): the painted era is the hall's cream plaster, royal-blue beams, plain timber, blue cloth and
+-- red tiles; the capital's cushions its royal blue.
+local function own(r: number, g: number, b: number, mat: Enum.Material): { any }
+	return { Color3.fromRGB(r, g, b), mat }
+end
+local OWN = {
+	Paint = { [2] = own(248, 226, 208, Enum.Material.Plaster) },
+	Trim = { [2] = own(66, 88, 206, Enum.Material.Wood) },
+	Wood = { [2] = own(150, 104, 62, Enum.Material.Wood) },
+	Cushion = { [2] = own(52, 96, 204, Enum.Material.Fabric), [5] = own(40, 70, 160, Enum.Material.Fabric) },
+	Shingle = { [2] = own(198, 70, 58, Enum.Material.ClayRoofTiles) },
+}
 -- how much further out the banner and the area's sign stand before the front fence (its planters reach 2.5 out)
 local FLAG_OUT = 4
 
@@ -141,7 +154,7 @@ function TrainingStages.build(area: Instance, frame: CFrame, level: number): Mod
 		return frame * CFrame.new(x, y, z)
 	end
 	local function wear(key: string, x: number, y: number, z: number, yaw: number, k: number?): Model?
-		return BreedingStages.wear(m, frame, era, key, x, y, z, yaw, k)
+		return BreedingStages.wear(m, frame, era, key, x, y, z, yaw, k, OWN)
 	end
 	local lv = (level - 1) % 10 + 1
 

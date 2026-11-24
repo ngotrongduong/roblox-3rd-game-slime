@@ -11,8 +11,10 @@
   fences, the Training Hall's front fence each side of the gate, the Dock's near-bank fence by the pier.
 - **Proof**: prop_scale and prop_overlaps at 15 levels of the Dock, Breeding House and Training Hall: 0 TOO / UNRATED,
   no overlaps; shots at L19, L49 and L50; the scale-checker answered `SCALE OK`; CHECK OK.
-- **Not verified**: Play, a phone view, the owner's eye. The Training Hall's own era-2 pieces still wear the shared
-  palette (its pink trim was not part of the note).
+- **Not verified**: Play, a phone view, the owner's eye.
+- Then "sửa luôn màu hồng ở nhà Training": the Training Hall's pieces take the hall's own colours too (`TrainingStages`
+  OWN): era 2 cream, royal blue, timber, blue cloth, red tiles on the gear shed; era 5 royal-blue cushions. Shot at L19;
+  CHECK OK.
 
 ## 2026-11-24 — the Dock's yard and boathouse inside redesigned for every era, at real size
 
