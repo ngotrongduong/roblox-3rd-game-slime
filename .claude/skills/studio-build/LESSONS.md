@@ -1201,6 +1201,26 @@ list is the standard for every Blender building), what closed the gap:
 - A slot taken over by a later era's stall can hide an era's own piece: the goo vending machine hid the royal cart.
   Check every era's special piece actually shows at its era.
 
+### The village's decoration re-arranged (2026-11-25, VillageGreenery.luau, the owner: 3 rounds, no plastic)
+
+- Plants from the big world's own family (WildKit: Yasu trees with their leaf maps, Quaternius bushes and flower
+  clumps, warm rocks), never LibraryKit's untextured trees: one family reads as one place, and they carry their own
+  SurfaceAppearance, so they are never shiny plastic.
+- Set by purpose, not scattered: shade trees along the ring road's outside, little beds (a bush, a flower clump either
+  side) inside it, "islands" (a small tree, 3 bushes, 4 clumps) on the lawns, groves (3 trees, bushes, flowers, a rock)
+  on open land. Single plants one by one read as weeds; a lone purple spike was dropped.
+- Fixed-angle spots (an island midway in each gap between paths) all fell on the nooks and garden pieces already set
+  in those gaps: sample a fine grid in a shuffled order and keep what `free()` allows.
+- The ring road's outside is mostly taken by the civic houses' zones (one square each, 57 studs) and the fair: the
+  boulevard grew 3 trees; groves allowed from 70 out on a 6-stud grid filled the gaps instead.
+- Size flower clumps by HEIGHT (0.5-0.8 m): sized by width they stood 1-1.5 m. A stretched tree (YasuTree03) spread
+  17 m over 9 m: dropped.
+- Untextured village parts on Plastic take a material from their colour (`Matte.byColour`: pale plaster, grey concrete,
+  brown wood, green grass); the stud-look floors keep theirs.
+- Seats face what they serve in straight rows (two rows of two benches square to the stage); a cream "worn clearing"
+  of flat discs read as cut card and went.
+- The lamp models' arm is their local -X: turn them so -X points at the path, then check one from the side.
+
 ## Bringing a built map into the game
 
 - 2026-10-23. A map went into the game as files, no Studio at build time: in Studio, `CopyRegion` in 128-cell blocks

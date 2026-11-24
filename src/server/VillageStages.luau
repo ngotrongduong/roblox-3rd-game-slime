@@ -28,6 +28,7 @@ local PondStages = require(script.Parent.PondStages)
 local VillageWalls = require(script.Parent.VillageWalls)
 local VillageFountain = require(script.Parent.VillageFountain)
 local VillageFarm = require(script.Parent.VillageFarm)
+local VillageGreenery = require(script.Parent.VillageGreenery)
 local VillagePlan = require(game:GetService("ReplicatedStorage").Shared.VillagePlan)
 local ServerStorage = game:GetService("ServerStorage")
 local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
@@ -93,7 +94,9 @@ local CART_HEIGHT = { 3.4, 6.6, 6.6, 6.6, 6.6 }
 local BENCHES = { "LogBench", "ParkBench", "IronBench", "ModernBench", "MarbleBench" }
 local BENCH_HEIGHT = { 1.8, 2.7, 2.7, 1.5, 2.8 } -- (the modern bench has no back)
 local NOTICES = { "Signpost", "NoticeBoard", "ClockPost", "InfoKiosk", "HoloBoard" }
-local NOTICE_HEIGHT = { 5.2, 4.6, 8, 5.2, 5.4 }
+-- (the signpost 2.3 m, its boards over a person's eye: at 1.4 m it read as a toy, the scale checker, 2026-11-25)
+local NOTICE_HEIGHT = { 6.6, 4.6, 8, 5.2, 5.4 }
+local NOTICE_FOOT = { 6, 3.6, 3.6, 3.6, 3.6 }
 local GARDENS = { "Birdbath", "ConePot_Topiary", "Sundial", "LightTree", "SlimeCrystal" }
 local OLD_GARDENS = { "Birdbath", "ClippedTopiary", "Sundial", "LightTree", "SlimeCrystal" }
 local GARDEN_HEIGHT = { 3, 4.4, 3, 6.5, 4.6 }
@@ -681,9 +684,13 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		end
 	end
 	for k, spot in lampSpots do
-		-- (5 studs of foot: the era lamps' lanterns hang on an arm, a narrower slot shrank them)
-		local lamp = put(LAMPS[era], spot[1], spot[2], LAMP_HEIGHT[era], 5)
-			or put(OLD_LAMPS[era], spot[1], spot[2], LAMP_HEIGHT[era], 3)
+		-- (5 studs of foot: the era lamps' lanterns hang on an arm, a narrower slot shrank them. The arm is the model's
+		-- -X side, so the model turns a quarter for its lantern to hang over the path it lights (the owner, 2026-11-25:
+		-- "xoay các đèn đường ra đúng hướng với đường đi"); it slides along the path, not off it)
+		local look, along = spot[2], Vector3.new(spot[2].Z, 0, -spot[2].X)
+		local arm = Vector3.new(-look.Z, 0, look.X)
+		local lamp = put(LAMPS[era], spot[1], arm, LAMP_HEIGHT[era], 5, nil, along)
+			or put(OLD_LAMPS[era], spot[1], look, LAMP_HEIGHT[era], 3, nil, along)
 		if lamp and k <= 12 then
 			-- the lamps carry no light of their own: one at the head
 			local model = lamp :: Model
@@ -773,7 +780,7 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		local g = dirOf(GAPS[4])
 		local gc = g * 41
 		local across = Vector3.new(g.Z, 0, -g.X)
-		place(m, frame, "BroadleafTree", gc.X - across.X * 9, gc.Z - across.Z * 9, 13, 11)
+		VillageGreenery.tree(m, frame, gc - across * 9, 20)
 		table.insert(taken, { at = gc - across * 9, r = 5 })
 		local tc = gc + g * 3 -- (clear of the avenue's planters)
 		local here = frame * CFrame.new(tc) * CFrame.lookAt(Vector3.zero, g)
@@ -783,48 +790,30 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		table.insert(taken, { at = tc, r = if PAVILIONS[era] ~= "" then 7.5 else 0 })
 		-- (the picnic table on the open lawn between the gazebo and the shade tree, not inside the
 		-- gazebo: the owner, 2026-10-28)
-		put("PicnicTable", gc - g * 6 - across * 3, across, 4.6, 6.2)
+		-- (its top at 0.78 m, the jug and loaf on it above: at 4.6 the top stood 1 m high)
+		put("PicnicTable", gc - g * 6 - across * 3, across, 3.5, 4.7)
 
 		-- the community green, front-right: a worn clearing in a half ring of benches that face its
 		-- open side, where the notice board stands, and from the brick era a little stage
 		local h = dirOf(GAPS[5])
 		local hc = h * 40
 		local stageAt = hc - h * 6
-		-- (the audience in a fan facing the stage behind a clear apron; ChatGPT's 3rd village
-		-- review: three benches round a blob did not read as a place to watch from)
-		for _, a in { -34, 0, 34 } do
-			local d = (CFrame.Angles(0, math.rad(a), 0) * CFrame.lookAt(Vector3.zero, h)).LookVector
-			put(BENCHES[era], stageAt + d * 11.5, -d, BENCH_HEIGHT[era], 4.4)
-		end
-		-- (the clearing: an uneven worn edge of smaller blobs; ChatGPT's 2nd village review: one flat
-		-- cream disc looked unfinished)
-		local worn = Color3.fromRGB(170, 150, 108)
-		local function disc(centre: Vector3, d: number, y: number)
-			local p = part(
-				m,
-				"GreenPatch",
-				Vector3.new(0.1, d, d),
-				frame * CFrame.new(centre + Vector3.new(0, y, 0)) * CFrame.Angles(0, 0, math.pi / 2),
-				worn,
-				Enum.Material.SmoothPlastic
-			) :: Part
-			p.Shape = Enum.PartType.Cylinder
-			p.CastShadow = false
-			p.CanCollide = false
+		-- (the audience: two short rows of benches square to the stage behind a clear apron, as seats
+		-- in front of a stage stand; the owner, 2026-11-25: benches set in order. The worn cream blobs
+		-- of the clearing read as cut card on the lawn and went)
+		local hAcross = Vector3.new(h.Z, 0, -h.X)
+		for _, row in { 9, 15 } do -- (a walk between the rows: put keeps 1.2 studs round each)
+			for _, side in { -1, 1 } do
+				put(BENCHES[era], stageAt + h * row + hAcross * side * 3, -h, BENCH_HEIGHT[era], 4.4)
+			end
 		end
 		local apron = stageAt + h * 5.5
-		disc(apron, 6, 0.05)
-		for k = 0, 6 do
-			local a = math.rad(k * 51 + 20)
-			disc(apron + Vector3.new(math.cos(a), 0, math.sin(a)) * 2.8, 1.6 + (k % 3) * 0.5, 0.04)
-		end
 		table.insert(taken, { at = apron, r = 3.2 }) -- (kept clear: the players' standing room)
 		if era >= 3 then
 			put("VillageStagePlatform", stageAt, h, 5.5, 6.4)
 		else
-			put(NOTICES[era], stageAt, h, NOTICE_HEIGHT[era], 3.6)
+			put(NOTICES[era], stageAt, h, NOTICE_HEIGHT[era], NOTICE_FOOT[era])
 			if era == 2 then
-				local hAcross = Vector3.new(h.Z, 0, -h.X)
 				local poleA, poleB = hc - h * 7 + hAcross * 7, hc - h * 7 - hAcross * 7
 				pole(poleA.X, poleA.Z, 6)
 				pole(poleB.X, poleB.Z, 6)
@@ -1040,7 +1029,7 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		-- and straight over the lane at its ends
 		bunting(L[1], R[1], 10)
 		bunting(L[3], R[3], 10)
-		put(NOTICES[era], Vector3.new(9.5, 0, -HALF + 10), Vector3.new(-1, 0, 0), NOTICE_HEIGHT[era], 3.6)
+		put(NOTICES[era], Vector3.new(9.5, 0, -HALF + 10), Vector3.new(-1, 0, 0), NOTICE_HEIGHT[era], NOTICE_FOOT[era])
 	end
 
 	-- ===== level 5: the garden pieces behind the nooks and in the back gaps, each kind once (the
@@ -1060,7 +1049,8 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		local function bed(p: Vector3, look: Vector3, along: Vector3): Model?
 			-- (the era planters' painted face is the model's back, +Z: turned so it faces the path; the owner,
 			-- 2026-11-24, "các chậu hoa bị đặt ngược")
-			return put(BEDS[era], p, -look, 4, BED_LENGTH, nil, along)
+			-- (1 m with its plants, the box about 0.55 m: at 1.25 m the box came to a player's waist)
+			return put(BEDS[era], p, -look, 3, BED_LENGTH, nil, along)
 				or put(OLD_BEDS[era], p, look, 4, BED_LENGTH, nil, along)
 		end
 		for _, t in { 0.3, 0.62 } do
@@ -1083,6 +1073,26 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 			end
 		end
 	end
+
+	-- ===== the greenery last, on the ground everything else left free (VillageGreenery): the ring road's shade
+	-- trees and flower border, groves on the open land; never in the fair's street =====
+	local spokes = {}
+	for _, p in PATHS do
+		table.insert(spokes, p[1])
+	end
+	VillageGreenery.build(m, frame, {
+		free = function(p: Vector3, r: number): boolean
+			return free(p, r) and not (has(4) and inMarket(p))
+		end,
+		claim = function(p: Vector3, r: number)
+			table.insert(taken, { at = p, r = r })
+		end,
+		spokes = spokes,
+		ringIn = RING_OUT - Config.VillagePlan.RingWidth,
+		ringOut = RING_OUT,
+		half = HALF,
+		plaza = plazaR,
+	})
 	return m
 end
 

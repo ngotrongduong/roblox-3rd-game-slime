@@ -1,5 +1,30 @@
 # Status
 
+## 2026-11-25 — the village's decoration re-arranged in three rounds (the owner's request)
+
+- **The owner**: no more big buildings. Every decoration should stand where it makes sense:
+  - street lamps turned to their paths;
+  - benches and planters in sensible places;
+  - trees and flowers chosen again and set with sense, no wide bare lawns;
+  - real sizes, and no plastic; three rounds of self-review.
+- **Done:**
+  - **Greenery.** New `src/server/VillageGreenery.luau` (numbers in `Config.VillagePlan.Greenery`) uses the big world's
+    WildKit plants. It places:
+    - shade trees along the ring road;
+    - beds inside the ring (a bush with a flower clump either side);
+    - islands on the inner lawns (a small tree, bushes and flowers);
+    - groves on the open land.
+  - **Lamps.** Each lamp's arm hangs its lantern over the path.
+  - **Benches.** The community green's benches stand in two rows square to the stage, and the cream blobs are gone.
+  - **Real sizes.** The picnic table is 0.78 m to its top, the signpost 2.3 m and the era planters 1 m with their plants.
+  - **Materials.** Untextured village parts take a material from their colour (`Matte.byColour`) instead of plastic.
+- **Proof:**
+  - CHECK OK; TYPES OK on the changed files.
+  - Top-down and ground shots at L10 and L40.
+  - Measured sizes: trees 4.6-9 m, bushes 1-1.6 m, flowers 0.5-0.8 m.
+  - The scale-checker answered `SCALE OK` in round 2.
+- **Not verified:** a phone frame rate. The greenery holds about 80 trees and 340 plant models, with shared meshes.
+
 ## 2026-11-24 — the village's civic buildings: town hall, inn, bandstand, forge (the owner's notes)
 
 - **The owner** approved the four sheets and the Blender bodies, then on the first version:

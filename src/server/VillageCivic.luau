@@ -14,6 +14,7 @@ local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
 local BreedingStages = require(script.Parent.BreedingStages)
 local Granary = require(script.Parent.Granary)
 local PantryStages = require(script.Parent.PantryStages)
+local VillageGreenery = require(script.Parent.VillageGreenery)
 
 local VillageCivic = {}
 
@@ -202,11 +203,19 @@ function VillageCivic.build(m: Instance, frame: CFrame, era: number, has: (numbe
 		end
 		PantryStages.place(m, at(-(w / 2 + 4), 3), BENCHES[era], 0, 0, BENCH_HEIGHT[era], 4.4)
 		-- (the lamp at the front corner, inside the house's width: past it the town hall's stood on the avenue)
-		PantryStages.place(m, at(w / 2 - 3, -2.5), LAMPS[era], 0, 0, LAMP_HEIGHT[era], 5)
-		-- (a grown shade tree half the house's height, 6 m at least: beside the 17 m town hall a 5 m one read as a bush;
-		-- the tree's model stands 0.85 of the height asked)
-		local tree = math.max(6 * M, (hi.Y - lo.Y) / 2) / 0.85
-		PantryStages.place(m, at(w / 2 + 5, d - 6), "BroadleafTree", 0, 0, tree, tree * 0.8)
+		-- (its arm, the model's -X side, turned to hang the lantern toward the plaza: the owner, 2026-11-25)
+		PantryStages.place(
+			m,
+			at(w / 2 - 3, -2.5) * CFrame.Angles(0, -math.pi / 2, 0),
+			LAMPS[era],
+			0,
+			0,
+			LAMP_HEIGHT[era],
+			5
+		)
+		-- (a grown shade tree half the house's height, 6 m at least: beside the 17 m town hall a 5 m one read as a bush)
+		local tree = math.max(6 * M, (hi.Y - lo.Y) / 2)
+		VillageGreenery.tree(m, frame, frame:PointToObjectSpace(at(w / 2 + 5, d - 6).Position), tree)
 	end
 end
 

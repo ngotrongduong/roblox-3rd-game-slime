@@ -61,7 +61,7 @@ local SHELTER_K = 1.3 -- (4.7-4.9 m wide; the kit's shelter grows evenly, so its
 -- plants: the carrot with its root in the bed and its leaves out (0.35 m), and the cabbage head; the tomato, corn and
 -- pumpkin are fruit lying on the soil (the owner, 2026-11-24: "sao lại có quả cà chua nằm trên đất"), the carrot's
 -- first stage a thin seedling
-local CROPS = {
+local CROPS: { { any } } = {
 	{ "Carrot3", 0.7 * M, 1.7, 1.2, 0.5 },
 	{ "Cabbage4", 0.4 * M, 2.3, 1.2, 0 },
 	{ "Carrot3", 0.7 * M, 1.7, 1.2, 0.5 },

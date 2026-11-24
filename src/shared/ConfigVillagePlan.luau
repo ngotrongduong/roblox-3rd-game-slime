@@ -48,4 +48,25 @@ return {
 	Inn = { 26.8, 60.3, 24, 4 },
 	Bandstand = { -23.7, 61.6, -21, 2 },
 	Forge = { -60.3, 26.8, -66, 8 },
+	-- The village's greenery (server/VillageGreenery; the owner, 2026-11-25: trees and flowers chosen and set with
+	-- sense, no wide empty lawns, real sizes). Studs; 1 m = 2.86 studs.
+	Greenery = {
+		-- shade trees along the ring road's outside: out from its outer edge, apart along it, the angle kept clear
+		-- either side of a path (degrees)
+		RingTrees = { 4.5, 16, 10 },
+		-- the flower beds inside the ring road (a bush, a clump of flowers either side): in from its inner edge, apart
+		-- along it, the angle kept clear
+		RingBorder = { 3.2, 12, 8 },
+		-- groves on the open land: the grid looked over, the least distance from the middle, the room one takes
+		-- (radius) and the most of them
+		Groves = { 6, 70, 8, 22 },
+		-- garden islands on the lawns inside the ring road (a small tree, bushes round it, flowers at its edge): the grid
+		-- looked over, the room one takes (radius), the most of them
+		Islands = { 4, 6, 10 },
+		Tree = { 18, 26 }, -- (6.3-9 m)
+		SmallTree = { 13, 16 }, -- (4.5-5.6 m: an ornamental tree on a lawn)
+		Bush = { 3.2, 4.6 }, -- (1.1-1.6 m)
+		Flower = { 1.5, 2.2 }, -- (a clump of garden flowers 0.5-0.8 m high)
+		Rock = { 2.4, 3.6 },
+	},
 }
