@@ -88,11 +88,10 @@ local OLD_LAMPS = { "VillageLamp", "PaintedLampPost", "IronStreetLamp", "SteelSt
 local LAMP_HEIGHT = { 8.6, 9, 9.2, 9.6, 10 }
 local POTS = { "PropPotClay", "PropPotBarrel", "PropPotStone", "PropPotCrown", "PropPotUrn" }
 local CARTS = { "PropCartBarrow", "PropCartAwning", "PropCartRoofed", "PropCartGlass", "PropCartRoyal" }
-local CART_HEIGHT = { 3.4, 5, 5.2, 5.2, 5.4 }
+-- (a barrow 1.2 m; a cart with its awning or roof 2.3 m: its seller stands under it, as the fair's other carts)
+local CART_HEIGHT = { 3.4, 6.6, 6.6, 6.6, 6.6 }
 local BENCHES = { "LogBench", "ParkBench", "IronBench", "ModernBench", "MarbleBench" }
 local BENCH_HEIGHT = { 1.8, 2.7, 2.7, 1.5, 2.8 } -- (the modern bench has no back)
-local STALLS = { "FlowerCart", "FruitStall", "IceCreamCart", "BakeryKiosk", "GooVending" }
-local STALL_HEIGHT = { 3.6, 5.4, 5, 5.6, 5.6 }
 local NOTICES = { "Signpost", "NoticeBoard", "ClockPost", "InfoKiosk", "HoloBoard" }
 local NOTICE_HEIGHT = { 5.2, 4.6, 8, 5.2, 5.4 }
 local GARDENS = { "Birdbath", "ConePot_Topiary", "Sundial", "LightTree", "SlimeCrystal" }
@@ -110,13 +109,65 @@ local PAVILIONS = { "", "PavilionWood", "PavilionWood", "PavilionMarble", "Pavil
 local PAVILION_HEIGHT = { 0, 12.5, 12.5, 15.5, 15.5 }
 -- the plaza's seating nooks, in the path gaps either side of the gate avenue and of the sides
 local NOOKS = { 2, 4, 5, 7 }
--- the market street's way, in the gap between the pantry and the garden paths
-local MARKET = Vector3.new(math.sin(math.rad(GAPS[8])), 0, math.cos(math.rad(GAPS[8])))
+-- the village fair (the owner, 2026-11-24: the market's stalls were toy-sized in a narrow green, the village too
+-- empty): a fair street along the kitchen's lane (path 3) from the ring road to the kitchen's yard, stalls at their
+-- real size either side facing the lane, festoon lights criss-crossing over it
+local MARKET = Vector3.new(math.sin(math.rad(PATHS[3][1])), 0, math.cos(math.rad(PATHS[3][1])))
 local MARKET_ACROSS = Vector3.new(MARKET.Z, 0, -MARKET.X)
+local FAIR_FROM = Config.VillagePlan.RingRadius + Config.VillagePlan.RingWidth / 2 + 3 -- (the lane's outer stretch)
+local FAIR_TO = PATHS[3][2] - 16 -- (the kitchen's grown yard begins there)
+local FAIR_HALF = 44 -- (the stalls, the squares behind them, the outer rows and their stock)
 local function inMarket(p: Vector3): boolean
 	local along = p:Dot(MARKET)
-	return along > 18 and along < 54 and math.abs(p:Dot(MARKET_ACROSS)) < 10
+	return along > FAIR_FROM - 3 and along < FAIR_TO + 2 and math.abs(p:Dot(MARKET_ACROSS)) < FAIR_HALF
 end
+-- The fair ground is the lane's stretch between the ring road and the kitchen's yard (34 studs) and 44 studs either
+-- side of it: the big stalls face the lane, behind them a paved square of parasol tables each side, the small stalls
+-- and carts in the outer rows face the squares across them. Every slot is filled from the fair's first level; a later
+-- era puts a finer stall in a slot (never a smaller one). Each entry: the kit model, its real height in studs (metres
+-- x 2.86: a market stall 2.8-2.9 m, a cart or kiosk 2.0-2.7 m, a display shelf 1.6 m), the era it comes in, its row
+-- ("in" faces the lane, "out" the square), its side and its slot along the row; a slot shows its newest entry.
+-- "Cart" is the era's own market cart (CARTS).
+local FAIR_STALLS: { { any } } = {
+	{ "Stall_Thatch", 8.3, 1, "in", 1, 1 },
+	{ "Stall_RedStripe", 8, 1, "in", -1, 1 },
+	{ "Stall_BlueStripe", 8, 1, "in", 1, 2 },
+	{ "Stall_Thatch", 8.3, 1, "in", -1, 2 },
+	{ "Shelf_Vegetables", 4.6, 1, "out", 1, 1 },
+	{ "Shelf_Jars", 4.6, 1, "out", -1, 1 },
+	{ "FlowerCart", 6.6, 1, "out", 1, 2 },
+	{ "Stall_Empty", 6.9, 1, "out", -1, 2 },
+	{ "Cart", 0, 1, "out", 1, 3 }, -- (the -1 side has two outer slots: the dock's yard comes close beyond)
+	{ "FruitStall", 7.7, 2, "out", -1, 2 },
+	{ "IceCreamCart", 6.6, 3, "out", 1, 1 },
+	{ "BakeryKiosk", 8.3, 3, "out", -1, 1 },
+	{ "Canopy_Glass", 8.3, 4, "in", -1, 2 },
+	{ "GooVending", 6.6, 5, "out", 1, 3 },
+}
+local FAIR_POLE = 12 -- the festoon poles (4.2 m: the bulbs hang well over a player's head)
+-- the bulbs' colours an era: warm white and amber, then the later eras' coloured ones
+local FAIR_BULBS = {
+	{ Color3.fromRGB(255, 226, 160), Color3.fromRGB(255, 180, 90) },
+	{ Color3.fromRGB(255, 226, 160), Color3.fromRGB(255, 150, 120), Color3.fromRGB(255, 200, 90) },
+	{
+		Color3.fromRGB(255, 226, 160),
+		Color3.fromRGB(255, 120, 120),
+		Color3.fromRGB(140, 220, 140),
+		Color3.fromRGB(255, 200, 90),
+	},
+	{
+		Color3.fromRGB(255, 236, 190),
+		Color3.fromRGB(120, 220, 255),
+		Color3.fromRGB(255, 140, 210),
+		Color3.fromRGB(180, 150, 255),
+	},
+	{
+		Color3.fromRGB(255, 220, 120),
+		Color3.fromRGB(255, 150, 200),
+		Color3.fromRGB(150, 230, 255),
+		Color3.fromRGB(255, 255, 230),
+	},
+}
 -- (read by tools/map/village_footprints.luau: no tree, bush or flower is planted in the market street)
 VillageStages.InMarket = inMarket
 
@@ -327,6 +378,10 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 			continue
 		end
 		local small = d.Name == "FlowerPatch" or d.Name == "GrassTuft" or d.Name == "Fern"
+		if not small and has(4) and inMarket(flat) then
+			d.Parent = nil -- (the fair's ground: a tree or a log there goes when the fair comes)
+			continue
+		end
 		if small then
 			-- (they never block: see put; once the plaza has grown, those on paving move: see below)
 			table.insert(smallPlants, { plant = d, at = flat })
@@ -565,14 +620,14 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		local d = dirOf(GAPS[gi])
 		table.insert(lampSpots, { d * (plazaR + 3.2) + Vector3.new(d.Z, 0, -d.X) * 4.8, -d })
 	end
-	-- (a lamp that would stand in the market street goes to the path's other side)
+	-- (no lamp in the fair street: its festoon lights light it)
 	local function lampBeside(i: number, t: number, side: number)
 		if i == 6 then
 			return
 		end
 		local p, look = besidePath(i, t, side, 2.6)
 		if has(4) and inMarket(p) then
-			p, look = besidePath(i, t, -side, 2.6)
+			return
 		end
 		table.insert(lampSpots, { p, look })
 	end
@@ -737,54 +792,205 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		end
 	end
 
-	-- ===== level 4: the market, one place for every stall (ChatGPT's 1st village review): in the
-	-- green between the pantry and the garden paths, a shallow U facing the plaza on its own paved
-	-- square, one stall more each era (the older ones stay), crates, a barrel and a cart behind
-	-- them, the market's arch over the way in, bunting; the notice board at the gate =====
+	-- ===== level 4: the village fair (the owner, 2026-11-24: the stalls too small, the village too
+	-- empty, more decoration and twinkling lights): the kitchen lane's outer stretch is its main aisle,
+	-- the era's arch over the way in from the ring road, the big stalls either side facing the lane, a
+	-- paved square of parasol tables behind each row, the small stalls and the era's cart in the outer
+	-- rows facing the squares, festoon lights criss-crossing over the lane and the squares, bunting
+	-- along them; the notice board at the gate =====
 	if has(4) then
-		-- (a market street: the arch over its way in, stalls either side facing the aisle, the
-		-- newest closing its end; the green between the two paths is only 12-16 studs wide)
 		local mFace = CFrame.lookAt(Vector3.zero, -MARKET)
-		-- (measured from the arch, which stands just beyond the plaza's ring, however big it grew)
-		local start = plazaR + 3 -- (its far end, some 21 studs on, stays inside the ring road)
+		local lane = Config.VillagePlan.LaneWidth / 2
 		local function m2(along: number, side: number): Vector3
-			return MARKET * (start + along) + MARKET_ACROSS * side
+			return MARKET * (FAIR_FROM + along) + MARKET_ACROSS * side
 		end
-		for _, slab in { { 6, 8, 12 }, { 13, 7, 16 } } do
+		local length = FAIR_TO - FAIR_FROM
+		-- how far out a side's outer row stands (36; the -1 side's 31: the dock's bait shed and bench stand beyond
+		-- it), its festoon poles 5.5 in from that, and its square between the big stalls' backs and those poles
+		local function outer(side: number): number
+			return if side == -1 then 31 else 36
+		end
+		local function poleOff(side: number): number
+			return outer(side) - 5.5
+		end
+		local sqFrom = lane + 11
+		local function sqMid(side: number): number
+			return (sqFrom + poleOff(side)) / 2
+		end
+		-- the squares behind the big stalls, paved in the paths' colours
+		for _, side in { 1, -1 } do
 			part(
 				m,
-				"MarketSquare",
-				Vector3.new(slab[3], 0.16, slab[2]),
-				frame * CFrame.new(m2(slab[1], 0)) * mFace * CFrame.new(0, 0.08, 0),
+				"FairSquare",
+				Vector3.new(poleOff(side) - sqFrom + 1, 0.16, length),
+				frame * CFrame.new(m2(length / 2, side * sqMid(side))) * mFace * CFrame.new(0, 0.08, 0),
 				tPath.yard,
 				tPath.baseMat
 			)
 		end
-		-- (the first stalls well inside the arch: the owner, 2026-10-28, a cart touched its post)
-		local stalls = { { 7.5, -4.8 }, { 7.5, 4.8 }, { 13.5, -4.8 }, { 13.5, 4.8 }, { 17.5, 0 } }
-		table.insert(taken, { at = m2(1, 0), r = 3 }) -- (the way in under the arch stays open)
-		for e = 1, era do
-			local sp = stalls[e]
-			local look = if sp[2] < 0 then MARKET_ACROSS elseif sp[2] > 0 then -MARKET_ACROSS else -MARKET
-			put(STALLS[e], m2(sp[1], sp[2]), look, STALL_HEIGHT[e], 5, nil, MARKET)
+		-- the stalls, each slot its newest (the big ones 17 studs apart, the small ones 11)
+		local newest: { [string]: { any } } = {}
+		for _, st in FAIR_STALLS do
+			local slot = st[4] .. st[5] .. st[6]
+			if st[3] <= era and (not newest[slot] or newest[slot][3] <= st[3]) then
+				newest[slot] = st
+			end
 		end
-		-- (the arch spans the way in: placed as planned, only its two posts keep their ground)
-		local archAt = frame * CFrame.new(m2(0, 0)) * mFace
-		local _ = place(m, archAt, MARKET_GATES[era], 0, 0, 8.2, 8) or place(m, archAt, "MarketArch", 0, 0, 8.2, 8)
-		local _ = put("CrateStack_Wood", m2(17.5, -7.5), MARKET_ACROSS, 2.8, 3)
-			or put("CrateStack", m2(17.5, -7.5), MARKET_ACROSS, 2.6, 2.4)
-		local _ = put("Barrel_Oak", m2(17.5, 7.5), -MARKET_ACROSS, 2.4, 2.3)
-			or put("WoodBarrel", m2(17.5, 7.5), -MARKET_ACROSS, 2.4, 1.8)
-		local _ = put(CARTS[era], m2(10.5, -8.5), MARKET_ACROSS, CART_HEIGHT[era], 4.4)
-			or put("HandCart", m2(10.5, -8.5), MARKET_ACROSS, 3, 3)
-		-- (the stalls' stock behind them: crates of apples and carrots, a barrel of apples; the free library, 2026-11-08)
-		put("FarmCrate_Apple", m2(6, -8.5), MARKET_ACROSS, 1.3, 2.6)
-		put("FarmCrate_Carrot", m2(7.5, 8.5), -MARKET_ACROSS, 1.6, 2.6)
-		put("Barrel_Apples", m2(14.5, 8.5), -MARKET_ACROSS, 2.8, 2.2)
-		local ba, bb = m2(10.5, 7), m2(10.5, -7)
-		pole(ba.X, ba.Z, 7)
-		pole(bb.X, bb.Z, 7)
-		bunting(ba, bb, 6.8)
+		-- (in a fixed order, the big stalls first, so a slid stall never takes another's slot)
+		local slots = {}
+		for key in newest do
+			table.insert(slots, key)
+		end
+		table.sort(slots)
+		for _, key in slots do
+			local st = newest[key]
+			do
+				local side = st[5] :: number
+				local inner = st[4] == "in"
+				local along = if inner then 8.5 + (st[6] - 1) * 17 else 6 + (st[6] - 1) * 11
+				local off = if inner then lane + 6.5 else outer(side)
+				local look = MARKET_ACROSS * (if inner then -side else side)
+				if st[1] == "Cart" then
+					local _ = put(CARTS[era], m2(along, side * off), look, CART_HEIGHT[era], 9, nil, MARKET)
+						or put("HandCart", m2(along, side * off), look, 3, 3, nil, MARKET)
+				else
+					local stall = put(st[1], m2(along, side * off), look, st[2], if inner then 13 else 10, nil, MARKET)
+					if stall and inner then
+						-- (the big stalls are a roof on posts: their goods under it, a 1.3 m display)
+						local q = frame:PointToObjectSpace(stall:GetPivot().Position)
+						place(
+							m,
+							frame * CFrame.new(q.X, 0, q.Z) * CFrame.lookAt(Vector3.zero, look),
+							if (st[6] + (side + 1) / 2) % 2 == 0 then "Shelf_Vegetables" else "Shelf_Jars",
+							0,
+							0,
+							3.7,
+							7
+						)
+					end
+				end
+			end
+		end
+		-- the squares' seating: two parasol tables a side (2.5 m parasols) and a lantern table between them
+		-- (1.4 m with its lantern), the era's flower pots at the squares' corners (0.9 m)
+		local parasols = { "ParasolTable_Red", "ParasolTable_Blue", "ParasolTable_Cream" }
+		for k, t in { { 7, 1 }, { 7, -1 }, { 27.5, 1 }, { 27.5, -1 } } do
+			put(parasols[(k + era) % 3 + 1], m2(t[1], t[2] * sqMid(t[2])), MARKET, 7.2, 7.5, nil, MARKET)
+		end
+		for _, side in { 1, -1 } do
+			put("RoundTable_Lantern", m2(length / 2, side * sqMid(side)), MARKET, 4, 5.5, nil, MARKET)
+			for _, c in { { 1, sqFrom + 2.5 }, { 1, poleOff(side) - 1 } } do
+				for _, a in { c[1], length - c[1] } do
+					local _ = put(POTS[era], m2(a, side * c[2]), MARKET, 2.6, 2.4, nil, MARKET)
+						or put("FlowerPot", m2(a, side * c[2]), MARKET, 2.6, 2.2, nil, MARKET)
+				end
+			end
+		end
+		-- the stalls' stock behind the outer rows: crates of apples and carrots, barrels (the free library)
+		local back1, back2 = outer(1) + 6, -(outer(-1) + 5)
+		put("FarmCrate_Apple", m2(11.5, back1), MARKET_ACROSS, 1.3, 2.6)
+		put("FarmCrate_Carrot", m2(11.5, back2), -MARKET_ACROSS, 1.6, 2.6)
+		local _ = put("Barrel_Apples", m2(1, back1), -MARKET_ACROSS, 2.8, 2.2)
+		local _ = put("CrateStack_Wood", m2(1, back2), MARKET_ACROSS, 2.8, 3)
+			or put("CrateStack", m2(1, back2), MARKET_ACROSS, 2.6, 2.4)
+		if era >= 2 then
+			put("BarrelStack_Three", m2(length - 2, back1), MARKET_ACROSS, 4, 7)
+		end
+		-- the arch over the way in (3.7 m: well over a player's head)
+		local archAt = frame * CFrame.new(m2(-2.5, 0)) * mFace
+		local _ = place(m, archAt, MARKET_GATES[era], 0, 0, 10.5, 15) or place(m, archAt, "MarketArch", 0, 0, 10.5, 15)
+		table.insert(taken, { at = m2(-2.5, 0), r = 1 })
+
+		-- the festoon poles: three on each edge of the lane, three on each square's outer edge
+		local alongs = { 0.5, length / 2, length - 0.5 }
+		local lanePoles: { [number]: { Vector3 } } = { [1] = {}, [-1] = {} }
+		local outerPoles: { [number]: { Vector3 } } = { [1] = {}, [-1] = {} }
+		for _, side in { 1, -1 } do
+			for j, a in alongs do
+				lanePoles[side][j] = m2(a, side * (lane + 1))
+				outerPoles[side][j] = m2(a, side * poleOff(side))
+			end
+		end
+		for _, set in { lanePoles, outerPoles } do
+			for _, side in { 1, -1 } do
+				for _, p in set[side] do
+					part(
+						m,
+						"FairPole",
+						Vector3.new(0.45, FAIR_POLE, 0.45),
+						at(p.X, FAIR_POLE / 2, p.Z),
+						-- (timber poles, then dark iron from the steel era)
+						if era >= 4 then Color3.fromRGB(58, 58, 64) else Color3.fromRGB(122, 84, 52),
+						if era >= 4 then Enum.Material.Metal else Enum.Material.Wood
+					)
+					table.insert(taken, { at = p, r = 0.5 })
+				end
+			end
+		end
+		-- a festoon from a to b: a sagging cord with a bulb every 1.6 studs, the era's colours in turn, and
+		-- (a few lines only, for cheap phones) one light at its middle
+		local bulbs = FAIR_BULBS[era]
+		local n = 0
+		local function festoon(a: Vector3, b: Vector3, lit: boolean)
+			local h, sag = FAIR_POLE - 0.4, 1.3
+			local function point(t: number): Vector3
+				return a:Lerp(b, t) + Vector3.new(0, h - sag * 4 * t * (1 - t), 0)
+			end
+			local segs = 8
+			for k = 1, segs do
+				local p0, p1 = point((k - 1) / segs), point(k / segs)
+				bit(
+					"FestoonCord",
+					Vector3.new(0.06, 0.06, (p1 - p0).Magnitude),
+					frame * CFrame.lookAt((p0 + p1) / 2, p1),
+					Color3.fromRGB(60, 55, 50)
+				)
+			end
+			local count = math.floor((b - a).Magnitude / 1.6)
+			for k = 1, count - 1 do
+				n += 1
+				local bulb = part(
+					m,
+					"FestoonBulb",
+					Vector3.new(0.32, 0.32, 0.32),
+					frame * CFrame.new(point(k / count) - Vector3.new(0, 0.3, 0)),
+					bulbs[n % #bulbs + 1],
+					Enum.Material.Neon
+				) :: Part
+				bulb.Shape = Enum.PartType.Ball
+				bulb.CanCollide = false
+				bulb.CastShadow = false
+				bulb:AddTag("Twinkle") -- (client/FairTwinkle)
+			end
+			if lit then
+				local mid = Instance.new("Attachment")
+				mid.Parent = m:FindFirstChild("FairPole") :: BasePart
+				mid.WorldPosition = frame:PointToWorldSpace(point(0.5))
+				local light = Instance.new("PointLight")
+				light.Color = Color3.fromRGB(255, 210, 150)
+				light.Range = 14
+				light.Brightness = 0.7
+				light.Parent = mid
+			end
+		end
+		local L, R = lanePoles[1], lanePoles[-1]
+		for j = 1, 2 do
+			-- criss-cross over the lane
+			festoon(L[j], R[j + 1], true)
+			festoon(R[j], L[j + 1], true)
+		end
+		for _, side in { 1, -1 } do
+			for j = 1, 3 do
+				-- across the square, from the lane's edge to its outer edge
+				festoon(lanePoles[side][j], outerPoles[side][j], j == 2)
+			end
+			-- bunting along the outer edge, over the outer rows' fronts
+			bunting(outerPoles[side][1], outerPoles[side][2], 9.5)
+			bunting(outerPoles[side][2], outerPoles[side][3], 9.5)
+		end
+		-- and straight over the lane at its ends
+		bunting(L[1], R[1], 10)
+		bunting(L[3], R[3], 10)
 		put(NOTICES[era], Vector3.new(9.5, 0, -HALF + 10), Vector3.new(-1, 0, 0), NOTICE_HEIGHT[era], 3.6)
 	end
 
@@ -816,6 +1022,9 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 			if i ~= 5 and i ~= 6 then
 				local side = if i % 2 == 0 then -1 else 1
 				local p, look = besidePath(i, 0.3, side, 3.4)
+				if inMarket(p) then
+					continue -- (the fair street has its stalls)
+				end
 				if not bed(p, look, dirOf(PATHS[i][1])) then
 					p, look = besidePath(i, 0.3, -side, 3.4)
 					bed(p, look, dirOf(PATHS[i][1]))

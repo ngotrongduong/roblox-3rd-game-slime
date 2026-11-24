@@ -1,5 +1,25 @@
 # Status
 
+## 2026-11-24 — the village fair rebuilt at real size, with festoon lights (the owner's notes)
+
+- **The owner**: "khu vực hội chợ có các quầy hàng rong nhưng kích thước quá bé, yêu cầu agent kiểm tra kích thước rồi
+  tăng lên. cần thêm nhiều trang trí, đèn nháy để cho giống một khu chợ hơn. vẫn còn rất nhiều khu đất trống", and the
+  village needs more buildings.
+- Why they were small: the old market sat in a 12-16 stud green and capped every stall at 5 studs (1.75 m) wide.
+- The fair moved to the kitchen lane's outer stretch (ring road to the kitchen's yard, 44 studs either side): the era's
+  arch (3.7 m), four big stalls (2.8-2.9 m, a shelf of goods under each) facing the lane, a paved square of parasol
+  tables and lantern tables behind each row, small stalls and carts (2.0-2.9 m) in the outer rows, stock behind, the
+  era's pots; 12 timber (iron from era 4) poles of 4.2 m with festoon lights criss-crossing the lane and the squares
+  (about 130 bulbs, 6 lights) that twinkle (`client/FairTwinkle`, only near the camera), bunting along them. Every slot
+  is filled from level 4; later eras put finer stalls in (`FAIR_STALLS`). The old market's quadrant is now free.
+- The +z side has two outer slots (the dock's bait shed and bench stand just beyond).
+- **Proof**: CHECK OK; measured in Play at L10, L30, L50 (nothing skipped at L50); shots from the ring road at the
+  game's camera distance and at a player's eye; in the client 109 of 119 bulbs dimmed at some point in 6 s (twinkle
+  runs). The scale-checker answered `SCALE OK` in round 2, after the roofed carts grew from 2.0 m to 2.3 m.
+- **Not verified**: a phone view; the carts at 2.3 m measured at L30 only.
+- **Next**: new buildings for the empty land (proposed to the owner: the old market's quadrant, the land between the
+  ring road and the Breeding house, the back-left lawn between the pond and the Granary).
+
 ## 2026-11-24 — the fruit trees' crowns rebuilt (the owner's notes)
 
 - **The owner**: "mấy cây bạn dựng có tán lá hơi xấu ... và cái cọc màu trắng là để làm gì thế?", then on round 2:
