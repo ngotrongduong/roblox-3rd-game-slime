@@ -1,5 +1,19 @@
 # Status
 
+## 2026-11-24 — the fruit trees' crowns rebuilt (the owner's notes)
+
+- **The owner**: "mấy cây bạn dựng có tán lá hơi xấu ... và cái cọc màu trắng là để làm gì thế?", then on round 2:
+  "cây đầu tiên có thân cây là đẹp nhất, những cây sau hãy dùng thân của cây đầu tiên đi. quả cần phải bố trí lại,
+  phân bố đều trên tán lá"; approved round 3 ("Duyệt, cho vào game"). He wants to approve rebuilt models before they
+  go into the game.
+- FruitTree1-5 (`tools/blender/garden_interior.py`): the crown is 13 smooth puffy leaf clumps (the ChatGPT sheet
+  `docs/areas/village-v2/fruittree-ref-sheet.jpg`), every era on the era-1 gnarled trunk (scaled to its pot), 16
+  fruit spread evenly over the crown; the era-2 prop pole is gone. 2.0k-2.6k triangles; sizes as before. Every place
+  that wears them (village orchard, Garden, Breeding, Training, Dock) gets the new look.
+- **Proof**: CHECK OK; shots of the orchard at L10, L30, L50; the scale-checker answered `SCALE OK`.
+- **Not verified**: Play, a phone view; the Garden, Breeding, Training and Dock trees not looked at; era-3 fruit is
+  painted purple by the era's Fruit colour.
+
 ## 2026-11-24 — the village's water tower (its landmark)
 
 - **The owner**: "Làm tháp nước đi", approved the ChatGPT sheet (`docs/areas/village-v2/watertower-ref-sheet.jpg`:

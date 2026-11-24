@@ -2188,70 +2188,6 @@
 			"BushPot5_Trim": 98272799171890
 		}
 	},
-	"FruitTree1": {
-		"model": 80041952002337,
-		"texture": 0,
-		"pieces": {
-			"FruitTree1_Bark": 73206424964486,
-			"FruitTree1_Fruit": 77086834826577,
-			"FruitTree1_Leaf": 136109058145125,
-			"FruitTree1_Leaf2": 86723399081290,
-			"FruitTree1_Straw": 127895103397495,
-			"FruitTree1_Wood": 137932578674369
-		}
-	},
-	"FruitTree2": {
-		"model": 84913233726869,
-		"texture": 0,
-		"pieces": {
-			"FruitTree2_Bark": 82869264414638,
-			"FruitTree2_Fruit": 123796241715450,
-			"FruitTree2_Leaf": 90976147409274,
-			"FruitTree2_Leaf2": 125543395098629,
-			"FruitTree2_Trim": 85106338424335
-		}
-	},
-	"FruitTree3": {
-		"model": 119163585811509,
-		"texture": 0,
-		"pieces": {
-			"FruitTree3_Bark": 84523399318438,
-			"FruitTree3_Fruit": 129735772884048,
-			"FruitTree3_Iron": 135855178600050,
-			"FruitTree3_Leaf": 93929053093990,
-			"FruitTree3_Leaf2": 106581992853357,
-			"FruitTree3_Soil": 130925212920467,
-			"FruitTree3_Stone": 133022057597642
-		}
-	},
-	"FruitTree4": {
-		"model": 92923216724657,
-		"texture": 0,
-		"pieces": {
-			"FruitTree4_Bark": 122280481002038,
-			"FruitTree4_Fruit": 140179097080360,
-			"FruitTree4_Glass": 102415625013336,
-			"FruitTree4_Glow": 78197560071777,
-			"FruitTree4_Iron": 106414088450943,
-			"FruitTree4_Leaf": 83285776494574,
-			"FruitTree4_Leaf2": 135618017831191,
-			"FruitTree4_Soil": 88342145209211,
-			"FruitTree4_Trim": 135644637620002
-		}
-	},
-	"FruitTree5": {
-		"model": 134861045264635,
-		"texture": 0,
-		"pieces": {
-			"FruitTree5_Bark": 133351513623779,
-			"FruitTree5_Fruit": 130334426972946,
-			"FruitTree5_Leaf": 118867863801336,
-			"FruitTree5_Leaf2": 85728521961624,
-			"FruitTree5_Soil": 114804757813782,
-			"FruitTree5_Stone": 100115691598853,
-			"FruitTree5_Trim": 111540612010273
-		}
-	},
 	"GardenShed1": {
 		"model": 75089616676361,
 		"texture": 0,
@@ -4240,6 +4176,70 @@
 			"WaterTower5_Gold": 91981606583023,
 			"WaterTower5_Iron": 104553877549687,
 			"WaterTower5_Marble": 124329161853649
+		}
+	},
+	"FruitTree1": {
+		"model": 131190849582506,
+		"texture": 0,
+		"pieces": {
+			"FruitTree1_Bark": 74600753214547,
+			"FruitTree1_Fruit": 114766819995691,
+			"FruitTree1_Leaf": 124757660678815,
+			"FruitTree1_Leaf2": 110930583708170,
+			"FruitTree1_Straw": 127895103397495,
+			"FruitTree1_Wood": 137932578674369
+		}
+	},
+	"FruitTree2": {
+		"model": 133397481393560,
+		"texture": 0,
+		"pieces": {
+			"FruitTree2_Bark": 92447668236350,
+			"FruitTree2_Fruit": 74333183192453,
+			"FruitTree2_Leaf": 94035766971662,
+			"FruitTree2_Leaf2": 137694164721941,
+			"FruitTree2_Trim": 137812911937748
+		}
+	},
+	"FruitTree3": {
+		"model": 84158269402115,
+		"texture": 0,
+		"pieces": {
+			"FruitTree3_Bark": 105201245057162,
+			"FruitTree3_Fruit": 97740281263470,
+			"FruitTree3_Iron": 135855178600050,
+			"FruitTree3_Leaf": 93993567591749,
+			"FruitTree3_Leaf2": 128956123477039,
+			"FruitTree3_Soil": 130925212920467,
+			"FruitTree3_Stone": 133022057597642
+		}
+	},
+	"FruitTree4": {
+		"model": 101534952714008,
+		"texture": 0,
+		"pieces": {
+			"FruitTree4_Bark": 117510767376883,
+			"FruitTree4_Fruit": 80616028754901,
+			"FruitTree4_Glass": 102415625013336,
+			"FruitTree4_Glow": 78197560071777,
+			"FruitTree4_Iron": 106414088450943,
+			"FruitTree4_Leaf": 108374194796070,
+			"FruitTree4_Leaf2": 97135544223719,
+			"FruitTree4_Soil": 88342145209211,
+			"FruitTree4_Trim": 135644637620002
+		}
+	},
+	"FruitTree5": {
+		"model": 97874368619183,
+		"texture": 0,
+		"pieces": {
+			"FruitTree5_Bark": 95270669571189,
+			"FruitTree5_Fruit": 105047704816759,
+			"FruitTree5_Leaf": 73149502102924,
+			"FruitTree5_Leaf2": 131122260279338,
+			"FruitTree5_Soil": 114804757813782,
+			"FruitTree5_Stone": 100115691598853,
+			"FruitTree5_Trim": 111540612010273
 		}
 	}
 }

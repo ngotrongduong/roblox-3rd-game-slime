@@ -3,8 +3,10 @@
 # PotGroup1-5, BushPot1-5, VineTrellis1-5, PottingBench1-5, GardenTools1-5, GrapeBunch, GardenShed1, VineCanopy, HerbRack.
 # Built through granary_pieces.build (one object a material slot, the game paints it). Builders work in METRES (the real
 # size, the owner's hard rule: a player is 5 studs = 1.75 m, 1 m = 2.86 studs); `fin` turns them into studs (1 Blender
-# unit = 1 stud, Z up, the front on +Y, every foot's middle at the origin). Leaves are clusters of small faceted leaf
-# lumps (`lump`: a six-corner bipyramid, 8 triangles, both faces), fruit small balls, petals real petals.
+# unit = 1 stud, Z up, the front on +Y, every foot's middle at the origin). Fruit-tree crowns are 13 big soft leaf
+# clumps (`puff`: a smooth-shaded 12 x 6 lathed ball, flattened underneath, vertices nudged; `tree_crown`, fruit in pairs
+# or threes by `hang_fruit`); other plants' leaves are small faceted lumps (`lump`: a six-corner bipyramid, 8 triangles),
+# fruit small balls, petals real petals. GARDEN_ONLY=FruitTree1,FruitTree2 builds only those pieces.
 # Run: tools/blender/garden_interior.ps1. Out: art/models/granary/blender/ (+ garden_rows.txt: the Config.LibraryKit rows).
 import math
 import os
@@ -19,8 +21,8 @@ from mathutils import Vector  # noqa: E402
 PI = math.pi
 TAU = 2 * PI
 S = 2.86
-for k, v in {"Wood": (0.62, 0.42, 0.24), "Trim": (0.95, 0.93, 0.88), "Bark": (0.4, 0.28, 0.18), "Leaf": (0.36, 0.62, 0.22),
-		"Leaf2": (0.2, 0.44, 0.2), "Fruit": (0.85, 0.2, 0.18), "Bloom": (0.95, 0.45, 0.6), "Pot": (0.78, 0.4, 0.27),
+for k, v in {"Wood": (0.62, 0.42, 0.24), "Trim": (0.95, 0.93, 0.88), "Bark": (0.4, 0.28, 0.18), "Leaf": (0.4, 0.68, 0.18),
+		"Leaf2": (0.27, 0.54, 0.17), "Fruit": (0.85, 0.2, 0.18), "Bloom": (0.95, 0.45, 0.6), "Pot": (0.78, 0.4, 0.27),
 		"Soil": (0.33, 0.22, 0.15), "Straw": (0.9, 0.78, 0.4), "Brass": (0.78, 0.62, 0.28), "Water": (0.36, 0.72, 0.95)}.items():
 	G.COL.setdefault(k, v)
 ANG = {"Water": 20,"Leaf": 14, "Leaf2": 22, "Bloom": 14, "Fruit": 60, "Soil": 50, "Pot": 45, "Straw": 30}
@@ -32,13 +34,16 @@ class Slots(dict):
 		return self[k]
 
 
-def fin(prefix, sl):
+TREE_ANG = {"Leaf": 68, "Leaf2": 68}  # the trees' leaf clumps are smooth; other pieces' leaves keep their facets
+
+
+def fin(prefix, sl, ang=None):
 	res = []
 	for name, m in sl.items():
 		if not m.f:
 			continue
 		m.v = [(x * S, y * S, z * S) for x, y, z in m.v]
-		res.append((prefix + "_" + name, m, (0, 0, 0), name, ANG.get(name, 35)))
+		res.append((prefix + "_" + name, m, (0, 0, 0), name, (ang or {}).get(name, ANG.get(name, 35))))
 	return res
 
 
@@ -109,6 +114,16 @@ def trunk(m, H, r0, r1, flare, wob, sides, phase, rough, rng, cut=1.0, grow=0.0,
 	return Vector((cx, cy, z0 + H * cut))
 
 
+def gnarled(sl, k, H, z0=0.0, white=False):
+	# The first tree's trunk (the owner: the most beautiful): gnarled, a wide root flare, 10 sides x 9 rows; every tree wears
+	# the same shape (same seed) scaled by k. white: the lowest 5 rows (5/9 of H) again in the Trim slot, 1.2 cm proud
+	# (era 2's whitewash, 1 m when H = 1.8). Returns the top.
+	args = (0.26 * k, 0.17 * k, 0.9, 0.22 * k, 10, 0.5, 0.2)
+	if white:  # (a fresh generator each, so both walk the same rough rows)
+		trunk(sl["Trim"], H, *args, random.Random(11), steps=5, cut=5 / 9, grow=0.012, z0=z0)
+	return trunk(sl["Bark"], H, *args, random.Random(11), steps=9, z0=z0)
+
+
 def fib(n, zlo, zhi, ph0=0.0):
 	# about n evenly spread unit directions with z in [zlo, zhi]
 	nt = int(n * 2 / (zhi - zlo))
@@ -140,12 +155,99 @@ def crown(sl, sl2, c, rx, ry, rz, n, L, W, rng, tear=0.0, zmin=-0.55, core=0.72,
 	blob(sl2, c, rx * core * (1 - tear * 0.2), ry * core * (1 - tear * 0.2), rz * core, 8, 4)
 
 
-def fruit_pts(c, rx, ry, rz, n, tear=0.0, zlo=-0.5, zhi=0.7, k=1.0):
-	out = []
-	for d in fib(n, zlo, zhi, 0.9):
-		sc = 1 - tear * d.z
-		out.append(Vector((c[0] + d.x * rx * sc * k, c[1] + d.y * ry * sc * k, c[2] + d.z * rz * k)))
-	return out
+def tree_apple(m, p, r):
+	x, y, z = p
+	lat(m, [(0.0, z - r * 0.8), (r * 0.8, z - r * 0.45), (r, z + r * 0.15), (r * 0.5, z + r * 0.7), (0.0, z + r * 0.62)], 6, x, y)
+
+
+def tree_pear(m, p, r):
+	x, y, z = p
+	lat(m, [(0.0, z - r), (r * 0.9, z - r * 0.4), (r * 0.7, z + r * 0.3), (r * 0.35, z + r), (0.0, z + r * 1.3)], 6, x, y)
+
+
+def tree_lemon(m, p, r):
+	x, y, z = p
+	lat(m, [(0.0, z - r * 1.25), (r * 0.7, z - r * 0.65), (r, z), (r * 0.7, z + r * 0.65), (0.0, z + r * 1.25)], 6, x, y)
+
+
+def puff(m, c, rx, ry, rz, rng, jit, sides=10, rings=4):
+	# one soft leaf clump: a lathed ball (10 x 4, 60 triangles), flattened underneath, every vertex nudged `jit` so it is no
+	# perfect ball; the slot's smoothing angle (TREE_ANG) makes it shade softly
+	prof = [(0.0, -1.0)] + [(math.cos(-PI / 2 + PI * k / rings), math.sin(-PI / 2 + PI * k / rings)) for k in range(1, rings)] + [(0.0, 1.0)]
+	span = G.lathe(m, prof, sides)
+
+	def f(p):
+		j = 1 + jit * (rng.random() * 2 - 1)
+		z = p[2] * (0.72 if p[2] < 0 else 1.0)
+		return (c[0] + p[0] * rx * j, c[1] + p[1] * ry * j, c[2] + z * rz * j)
+	G.xform(m, span, f)
+
+
+# the crown is 13 puffs, as fractions of the crown radius: (angle deg, distance from the axis, height, size, dark green)
+PUFFS = [(0, 0.0, 0.5, 0.62, False), (40, 0.36, 0.42, 0.44, False), (200, 0.4, 0.38, 0.46, False)] \
+	+ [(15 + 72 * i, 0.56, 0.05, 0.52, False) for i in range(5)] \
+	+ [(30 + 60 * i, 0.68, -0.3, 0.35, True) for i in range(6)] \
+	+ [(0, 0.0, 0.0, 0.42, True)]  # the last is the dark core that shows between the lower clumps
+
+
+def tree_crown(sl, c, rx, rz, rng, tear=0.0, tidy=False):
+	# A full rounded canopy of soft leaf clumps (the owner, 2026-11-24, from docs/areas/village-v2/fruittree-ref-sheet.jpg):
+	# the big ones on top and at the sides, smaller darker ones under the edges, a dark gap between them where the branches
+	# go in. Returns every clump for `spread_fruit`.
+	lower = []  # every clump: (centre, horizontal radius, vertical radius)
+	rot = rng.random() * 360  # each tree turns its own arrangement and nudges every clump (seeded), so no two crowns match
+	vary = 0.03 if tidy else 0.1
+	for i, (ang, dist, zf, sz, dark) in enumerate(PUFFS):
+		a = math.radians(ang + rot + (0 if tidy else 20 * (rng.random() - 0.5)))
+		d = dist * (1 - tear * zf) * (1 + vary * (rng.random() * 2 - 1))
+		sz = sz * (1 + vary * (rng.random() * 2 - 1))
+		sx, sv = sz * rx * (1 - tear * 0.12 * zf), sz * rx * 0.8
+		p = (c[0] + math.cos(a) * d * rx, c[1] + math.sin(a) * d * rx, c[2] + zf * rz)
+		puff(sl["Leaf2" if dark else "Leaf"], p, sx, sx, sv, rng, 0.02 if tidy else 0.05)
+		lower.append((Vector(p), sx, sv))
+	return lower
+
+
+def canopy_point(c, clumps, d):
+	# where the ray from the crown's middle along d leaves the canopy: the farthest exit over all clumps (each an ellipsoid,
+	# its underside flattened like the mesh); returns (point, outward normal) or None
+	best = None
+	for p, sx, sv in clumps:
+		for flat in (1.0, 0.72):
+			rad = Vector((sx, sx, sv * flat))
+			o = Vector(((c.x - p.x) / rad.x, (c.y - p.y) / rad.y, (c.z - p.z) / rad.z))
+			e = Vector((d.x / rad.x, d.y / rad.y, d.z / rad.z))
+			a, b, k = e.dot(e), 2 * o.dot(e), o.dot(o) - 1
+			disc = b * b - 4 * a * k
+			if disc < 0:
+				continue
+			t = (-b + math.sqrt(disc)) / (2 * a)
+			if t <= 0:
+				continue
+			q = c + d * t
+			if (q.z >= p.z) != (flat == 1.0):
+				continue
+			if best is None or t > best[0]:
+				n = Vector(((q.x - p.x) / rad.x ** 2, (q.y - p.y) / rad.y ** 2, (q.z - p.z) / rad.z ** 2)).normalized()
+				best = (t, q, n)
+	return None if best is None else (best[1], best[2])
+
+
+def spread_fruit(sl, c, clumps, make, r, n=13):
+	# fruit spread evenly over the whole canopy (a Fibonacci spread of directions from the crown's middle, from the lower edge
+	# to near the top), each snapped onto the canopy's outer surface and pushed out so it shows; every 4th site is a pair
+	# (the second fruit leans to the side); each has one small leaf
+	c = Vector(c)
+	for i, d in enumerate(fib(n, -0.5, 0.8, 0.9)):
+		t = Vector((-d.y, d.x, 0)).normalized()
+		for k in range(2 if i % 4 == 1 else 1):
+			dd = (d + t * (0.17 * (k * 2 - 1) if i % 4 == 1 else 0)).normalized()
+			hit = canopy_point(c, clumps, dd)
+			if hit is None:
+				continue
+			q, nrm = hit
+			make(sl["Fruit"], tuple(q + nrm * r * 0.55), r)
+			lump(sl["Leaf"], q + nrm * r * 1.5 + Vector((0, 0, r * 0.8)), nrm * 0.5 + Vector((0, 0, 0.6)), 0.16, 0.075, 0.25, 0.4, ref=(0, 0, 1))
 
 
 def pear(m, p, r=0.07):
@@ -286,20 +388,20 @@ def bush_pot(era):
 def branches(sl, top, c, rx, rz, n, r0, rng, phase=0.4):
 	for k in range(n):
 		a = TAU * k / n + phase
-		tgt = Vector((c[0] + math.cos(a) * rx * 0.55, c[1] + math.sin(a) * rx * 0.55, c[2] + rz * (0.0 + 0.25 * (k % 2))))
-		mid = (top + tgt) / 2 + Vector((0, 0, 0.1))
-		limb(sl, top, mid, r0, r0 * 0.65, 5)
+		tgt = Vector((c[0] + math.cos(a) * rx * 0.6, c[1] + math.sin(a) * rx * 0.6, c[2] + rz * (-0.32 + 0.15 * (k % 2))))
+		st = top - Vector((0, 0, 0.35))  # the fork starts a little down the trunk so it shows under the crown
+		mid = (st + tgt) / 2 + Vector((math.cos(a) * 0.12, math.sin(a) * 0.12, 0.1))
+		limb(sl, st, mid, r0, r0 * 0.65, 5)
 		limb(sl, mid, tgt, r0 * 0.65, r0 * 0.3, 5)
 
 
 def fruit_tree1():
 	sl, rng = Slots(), random.Random(11)
-	top = trunk(sl["Bark"], 1.8, 0.2, 0.15, 0.5, 0.2, 8, 0.5, 0.14, rng)
+	top = gnarled(sl, 1.0, 1.8)  # the thick gnarled trunk with a root flare every tree wears
 	C = (0.05, 0.0, 3.1)
-	branches(sl["Bark"], top, C, 1.5, 1.2, 4, 0.1, rng)
-	crown(sl["Leaf"], sl["Leaf2"], C, 1.5, 1.5, 1.2, 108, 0.62, 0.24, rng)
-	for p in fruit_pts(C, 1.5, 1.5, 1.2, 16, zlo=-0.55, zhi=0.5, k=1.02):
-		apple(sl["Fruit"], tuple(p))
+	branches(sl["Bark"], top, C, 1.5, 1.2, 4, 0.09, rng)
+	clumps = tree_crown(sl, C, 1.5, 1.2, rng)
+	spread_fruit(sl, C, clumps, tree_apple, 0.1)
 	# a wooden ladder leaning into the crown (3 m, 0.45 m wide)
 	F, T = Vector((1.05, 0.6, 0.0)), Vector((0.5, 0.2, 2.9))
 	w = Vector((-(T.y - F.y), T.x - F.x, 0)).normalized() * 0.22
@@ -316,24 +418,17 @@ def fruit_tree1():
 		a = TAU * k / 5
 		apple(sl["Fruit"], (bx + 0.1 * math.cos(a), by + 0.1 * math.sin(a), 0.17), 0.07)
 	apple(sl["Fruit"], (bx, by, 0.25), 0.07)
-	return fin("FruitTree1", sl)
+	return fin("FruitTree1", sl, TREE_ANG)
 
 
 def fruit_tree2():
 	sl, rng = Slots(), random.Random(21)
-	top = trunk(sl["Bark"], 1.8, 0.16, 0.12, 0.35, 0.07, 8, 1.0, 0.04, rng)
-	trunk(sl["Trim"], 1.8, 0.16, 0.12, 0.35, 0.07, 8, 1.0, 0.0, rng, cut=1.0 / 1.8, grow=0.012)  # whitewashed to 1 m
+	top = gnarled(sl, 0.85, 1.8, white=True)  # whitewashed to 1 m
 	C = (0.0, 0.0, 3.2)
-	branches(sl["Bark"], top, C, 1.35, 1.2, 4, 0.085, rng)
-	br_a, br_b = Vector((0.1, 0.0, 1.75)), Vector((1.45, 0.1, 2.5))
-	limb(sl["Bark"], br_a, br_b, 0.06, 0.03, 5)
-	crown(sl["Leaf"], sl["Leaf2"], C, 1.35, 1.35, 1.1, 108, 0.62, 0.22, rng, tear=0.25)
-	for p in fruit_pts(C, 1.35, 1.35, 1.1, 14, tear=0.25, zlo=-0.6, zhi=0.4, k=1.0):
-		pear(sl["Fruit"], tuple(p - Vector((0, 0, 0.05))))
-	pt = br_a + (br_b - br_a) * 0.88
-	limb(sl["Trim"], (1.62, 0.4, 0.0), tuple(pt - Vector((0, 0, 0.03))), 0.04, 0.032, 5)  # the painted prop pole
-	bar(sl["Trim"], tuple(pt - Vector((0.1, 0, 0.0))), tuple(pt + Vector((0.1, 0, 0.0))), 0.05, 0.05)
-	return fin("FruitTree2", sl)
+	branches(sl["Bark"], top, C, 1.35, 1.2, 4, 0.09 * 0.85, rng)
+	clumps = tree_crown(sl, C, 1.35, 1.1, rng, tear=0.25)
+	spread_fruit(sl, C, clumps, tree_pear, 0.1)
+	return fin("FruitTree2", sl, TREE_ANG)
 
 
 def fruit_tree3():
@@ -343,7 +438,7 @@ def fruit_tree3():
 		a = TAU * (k + 0.5) / 12
 		box(sl["Stone"], (1.25 * math.cos(a), 1.25 * math.sin(a), 0.14), (0.3, 0.62, 0.28), a + PI / 2)
 	lat(sl["Soil"], [(1.1, 0.0), (1.1, 0.2), (0.0, 0.24)], 12, 0, 0)
-	top = trunk(sl["Bark"], 2.3, 0.15, 0.11, 0.3, 0.1, 8, 2.0, 0.05, rng, z0=0.22)
+	top = gnarled(sl, 0.7, 2.3, z0=0.22)  # k 0.7 so its root flare clears the guard's bars
 	# an iron tree guard 0.8 m across, 1.1 m high: six bars, two hoops, spear tips
 	for k in range(6):
 		a = TAU * k / 6
@@ -353,11 +448,10 @@ def fruit_tree3():
 	for z in (0.5, 1.2):
 		lat(sl["Iron"], [(0.38, z - 0.02), (0.42, z), (0.38, z + 0.02)], 10, 0, 0, loop=True)
 	C = (0.0, 0.0, 3.4)
-	branches(sl["Bark"], top, C, 1.5, 1.3, 5, 0.085, rng)
-	crown(sl["Leaf"], sl["Leaf2"], C, 1.6, 1.6, 1.2, 100, 0.62, 0.24, rng)
-	for p in fruit_pts(C, 1.55, 1.55, 1.2, 18, zlo=-0.6, zhi=0.5, k=1.0):
-		apple(sl["Fruit"], tuple(p), 0.065)
-	return fin("FruitTree3", sl)
+	branches(sl["Bark"], top, C, 1.5, 1.3, 4, 0.09 * 0.7, rng)
+	clumps = tree_crown(sl, C, 1.6, 1.2, rng)
+	spread_fruit(sl, C, clumps, tree_apple, 0.1)
+	return fin("FruitTree3", sl, TREE_ANG)
 
 
 def fruit_tree4():
@@ -379,13 +473,12 @@ def fruit_tree4():
 	limb(sl["Iron"], (0.5, 0.3, 0.98), (0.5, 0.3, 1.5), 0.016, 0.016, 4)
 	box(sl["Glass"], (0.5, 0.3, 1.55), (0.1, 0.1, 0.1))
 	ball(sl["Glow"], (0.5, 0.3, 1.63), 0.03, 5, 2)
-	top = trunk(sl["Bark"], 1.5, 0.1, 0.075, 0.25, 0.06, 7, 0.3, 0.04, rng, z0=0.98)
+	top = gnarled(sl, 0.8, 1.5, z0=0.98)  # a little slimmer to fit the planter
 	C = (0.0, 0.0, 2.85)
-	branches(sl["Bark"], top, C, 1.3, 1.0, 4, 0.06, rng)
-	crown(sl["Leaf"], sl["Leaf2"], C, 1.3, 1.3, 1.0, 94, 0.6, 0.23, rng)
-	for p in fruit_pts(C, 1.3, 1.3, 1.0, 14, zlo=-0.6, zhi=0.5, k=1.02):
-		apple(sl["Fruit"], tuple(p))
-	return fin("FruitTree4", sl)
+	branches(sl["Bark"], top, C, 1.3, 1.0, 4, 0.09 * 0.8, rng)
+	clumps = tree_crown(sl, C, 1.3, 1.0, rng)
+	spread_fruit(sl, C, clumps, tree_apple, 0.1)
+	return fin("FruitTree4", sl, TREE_ANG)
 
 
 def fruit_tree5():
@@ -400,12 +493,12 @@ def fruit_tree5():
 		a = TAU * k / 4 + PI / 4
 		lat(sl["Trim"], [(0.0, 0.0), (0.08, 0.02), (0.07, 0.1), (0.0, 0.12)], 6, 0.42 * math.cos(a), 0.42 * math.sin(a))
 	lat(sl["Soil"], [(0.58, 0.78), (0.5, 0.8), (0.0, 0.82)], 14, 0, 0)
-	limb(sl["Bark"], (0, 0, 0.8), (0, 0, 2.0), 0.06, 0.05, 6)
+	top = gnarled(sl, 0.75, 1.0, z0=0.78)  # slimmer to fit the tub
 	C = (0.0, 0.0, 2.55)
-	crown(sl["Leaf"], sl["Leaf2"], C, 1.18, 1.18, 1.18, 90, 0.5, 0.24, rng, zmin=-0.8, core=0.93, flat=True)
-	for p in fruit_pts(C, 1.1, 1.1, 1.1, 14, zlo=-0.6, zhi=0.6, k=1.0):
-		lemon(sl["Fruit"], tuple(p))
-	return fin("FruitTree5", sl)
+	branches(sl["Bark"], top, C, 1.18, 1.18, 4, 0.09 * 0.75, rng)
+	clumps = tree_crown(sl, C, 1.18, 1.18, rng, tidy=True)  # a neat clipped shape
+	spread_fruit(sl, C, clumps, tree_lemon, 0.095)
+	return fin("FruitTree5", sl, TREE_ANG)
 
 
 # ---------------------------------------------------------------- vine trellises
@@ -1075,6 +1168,9 @@ def report():
 		for on, o in sorted(v["objects"].items()):
 			sz, at = o["size_studs_xyz"], o["centre_studs_xyz"]
 			lines.append("\t\t%s = {\n\t\t\t{ mesh = 0, tex = \"\", size = { %g, %g, %g }, at = { %g, %g, %g } },\n\t\t}," % (on, *sz, *at))
+	if ONLY:  # a filtered build keeps the full garden_rows.txt and prints its own rows
+		print("[garden] rows:\n" + "\n".join(lines))
+		return
 	with open(G.OUT + "garden_rows.txt", "w") as fh:
 		fh.write("\n".join(lines) + "\n")
 
