@@ -1,5 +1,18 @@
 # Status
 
+## 2026-11-24 — the keepers' cottages round the campfire (the site plan, phase 2)
+
+- **The owner**: "Làm phần 2", approved the ChatGPT sheet (`docs/areas/village-v2/cottage-ref-sheet.jpg`: "Duyệt, dựng
+  đi"), then asked why the first build did not follow the old buildings' structure ("tại sao không xây với cấu trúc
+  giống như những công trình cũ").
+- Three cottages face the campfire (`Config.VillagePlan.Cottages`, `VillageFarm`): levels 1, 3, 5, then all three in
+  every later era. Cottage1-5 rebuilt from the landmarks' own Blender builders (`tools/blender/hamlet_cottage.py`
+  imports `landmark_bodies.py`), uploaded, rows in `ConfigLibraryKit`.
+- **Proof**: CHECK OK; shots at L10, L30, L50 from the campfire; base on the ground, 11.2 m with the era-5 turret;
+  the scale-checker answered `SCALE OK`.
+- **Not verified**: Play, a phone view, eras 2 and 4 seen only in Blender previews; 3.8k-8.8k triangles a body.
+- **Next**: the village landmark (not a windmill: the Garden has one).
+
 ## 2026-11-24 — the village's roads and farm land (the owner's site plan, phase 1)
 
 - **The owner's notes**: "Làm theo đề xuất", "Ok, dựng đi" on the site plan; the houses added later sized against the

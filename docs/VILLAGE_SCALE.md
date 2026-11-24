@@ -228,5 +228,10 @@ The owner approved the site plan ("Làm theo đề xuất", "Ok, dựng đi"). N
   are not used.
 - Real sizes (the scale-checker's round 1 grew the hay, the shelter and the low troughs): trough 0.6-0.8 m, hay stack
   1.9 m, shelter about 4.7 m wide and high, fruit tree 4.7-5.7 m. Props in a zone are kept out (`VillageFarm.zones`).
-- Next: the keepers' cottages round the campfire (8 x 10 m, 9 m high) and a landmark. A windmill already stands
-  behind the Granary, so the landmark is chosen against it.
+- **The keepers' cottages** (phase 2, the owner approved `docs/areas/village-v2/cottage-ref-sheet.jpg`): three round
+  the campfire, facing it, at levels 1, 3 and 5 of era 1 and all three from each later era (`Config.VillagePlan
+  .Cottages`). Walls 8 x 10 m, ridge 9 m, door 2.4 m, chimney 10.5 m: about half a landmark's height. Built in
+  Blender from the landmarks' own builders (`tools/blender/hamlet_cottage.py` imports `landmark_bodies.py`: thatch,
+  tiles, windows, timber ranks, era-4 pipes, era-5 pilasters), after the owner asked why the first version did not
+  follow the old buildings' structure. Triangles 3.8k-8.8k a body (era 5 the most).
+- Next: a landmark for the village. The Garden already has a windmill, so it is chosen against it.

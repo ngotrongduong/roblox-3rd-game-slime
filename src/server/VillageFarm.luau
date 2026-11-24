@@ -3,6 +3,8 @@
 -- pasture right of the gate, the orchard and the field left of the avenue. VillageStages builds it into its layer. It
 -- comes a piece a level in the first era (levels 6 to 10, the era's material steps, so each of those levels shows a
 -- new thing) and stands from each later era's first level in that era's look:
+--   1, 3, 5 a keeper's cottage round the campfire (Cottage1-5, tools/blender/hamlet_cottage.py, the owner's sheet
+--          docs/areas/village-v2/cottage-ref-sheet.jpg; 8 x 10 m, 9 m to the ridge), facing the fire
 --   6  the pasture's fence, three paddocks side by side, a gate in each one's front to the hamlet's lane
 --   7  a water trough and a stack of hay in each paddock, and the brook across their middle
 --   8  a slime shelter at the back of each paddock
@@ -35,6 +37,14 @@ local OWN = {
 	Wood = { [2] = own(240, 234, 220, Enum.Material.SmoothPlastic) },
 	Shingle = { [2] = own(80, 110, 150, Enum.Material.Slate) },
 }
+-- a cottage's blue (its Egg2 slot: the painted era's slate and frames, the capital's royal-blue roof)
+local COTTAGE_OWN = {
+	Paint = OWN.Paint,
+	Trim = OWN.Trim,
+	Wood = OWN.Wood,
+	Shingle = OWN.Shingle,
+	Egg2 = { [2] = own(78, 108, 150, Enum.Material.Slate), [5] = own(40, 72, 168, Enum.Material.SmoothPlastic) },
+}
 -- (a fruit tree's band and stakes are whitewash, whatever the village's trim)
 local TREE_OWN = { Trim = { [2] = own(240, 234, 220, Enum.Material.SmoothPlastic) } }
 local TREE_K = 1.2 -- (an orchard tree 4.5-5.7 m by era, its crown 4.1 m: 1.3 made the era-3 tree 6.2 m)
@@ -59,12 +69,27 @@ local BED_TOP = 0.7 -- (a bed raised 20 cm over its furrows)
 local WATER = Color3.fromRGB(96, 170, 220)
 local BANK = Color3.fromRGB(150, 146, 138)
 
+-- a keeper's cottage: its front-centre foot, its middle and the way it turns to face the campfire
+local CAMP = Vector3.new(-Config.Map.PlotSize / 3, 0, -Config.Map.PlotSize / 3)
+local COTTAGE_TURN = 180 -- (the Blender body's front against the yaw `wear` gives it; at 0 it backed onto the fire)
+local function cottage(c: { number }): (Vector3, Vector3, number)
+	local foot = Vector3.new(c[1], 0, c[2])
+	local out = (foot - CAMP).Unit
+	return foot, foot + out * P.CottageDepth / 2, math.deg(math.atan2(-out.X, -out.Z)) + COTTAGE_TURN
+end
+
 -- the zones that stand at `level`, for VillageStages to keep its props out of
 function VillageFarm.zones(era: number, s: number): { { number } }
 	local function has(step: number): boolean
 		return era > 1 or s >= step
 	end
 	local z = {}
+	for _, c in P.Cottages do
+		if has(c[3]) then
+			local _, mid = cottage(c)
+			table.insert(z, { mid.X - 20, mid.X + 20, mid.Z - 20, mid.Z + 20 })
+		end
+	end
 	if has(6) then
 		table.insert(z, P.Pasture)
 	end
@@ -87,6 +112,13 @@ end
 function VillageFarm.build(m: Instance, frame: CFrame, era: number, s: number)
 	local function has(step: number): boolean
 		return era > 1 or s >= step
+	end
+	-- the keepers' cottages round the campfire, from the village's first levels
+	for _, c in P.Cottages do
+		if has(c[3]) then
+			local foot, _, yaw = cottage(c)
+			BreedingStages.wear(m, frame, era, `Cottage{era}`, foot.X, 0, foot.Z, yaw, nil, COTTAGE_OWN)
+		end
 	end
 	if not has(6) then
 		return

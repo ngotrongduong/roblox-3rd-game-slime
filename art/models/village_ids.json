@@ -4100,5 +4100,81 @@
 			"Workbench5_Iron": 130889123938231,
 			"Workbench5_Marble": 74304142343118
 		}
+	},
+	"Cottage1": {
+		"model": 79266791734666,
+		"texture": 0,
+		"pieces": {
+			"Cottage1_Bark": 87177733861087,
+			"Cottage1_Bloom": 74196955576405,
+			"Cottage1_Glow": 121862936864775,
+			"Cottage1_Iron": 138163819786364,
+			"Cottage1_Leaf": 84414743886276,
+			"Cottage1_Paint": 103542178613762,
+			"Cottage1_Stone": 76316742788495,
+			"Cottage1_Straw": 139076878275727,
+			"Cottage1_Wood": 104182960382574
+		}
+	},
+	"Cottage2": {
+		"model": 83917916555757,
+		"texture": 0,
+		"pieces": {
+			"Cottage2_Bark": 87177733861087,
+			"Cottage2_Bloom": 74196955576405,
+			"Cottage2_Clay": 82747810274650,
+			"Cottage2_Egg2": 138159562744938,
+			"Cottage2_Glow": 121862936864775,
+			"Cottage2_Iron": 135637562949051,
+			"Cottage2_Leaf": 84414743886276,
+			"Cottage2_Paint": 125411642253349,
+			"Cottage2_Stone": 123117593740418
+		}
+	},
+	"Cottage3": {
+		"model": 107236062701223,
+		"texture": 0,
+		"pieces": {
+			"Cottage3_Bark": 87177733861087,
+			"Cottage3_Bloom": 74196955576405,
+			"Cottage3_Glow": 103265610740758,
+			"Cottage3_Iron": 138163819786364,
+			"Cottage3_Leaf": 84414743886276,
+			"Cottage3_Paint": 128083928901844,
+			"Cottage3_Stone": 129218768587865,
+			"Cottage3_Tiles": 121937773940220,
+			"Cottage3_Wood": 77919712953310
+		}
+	},
+	"Cottage4": {
+		"model": 129110252996345,
+		"texture": 0,
+		"pieces": {
+			"Cottage4_Bark": 130640707055195,
+			"Cottage4_Bloom": 96647827601007,
+			"Cottage4_Brass": 87138430167099,
+			"Cottage4_Clay": 139152214540517,
+			"Cottage4_Copper": 114747659757187,
+			"Cottage4_Glass": 86972721389127,
+			"Cottage4_Glow": 112868092755164,
+			"Cottage4_Goo": 73084720668939,
+			"Cottage4_Iron": 124940861926893,
+			"Cottage4_Leaf": 114848215614561,
+			"Cottage4_Steel": 112027053411455,
+			"Cottage4_Stone": 130412287347200
+		}
+	},
+	"Cottage5": {
+		"model": 85970621428039,
+		"texture": 0,
+		"pieces": {
+			"Cottage5_Bark": 87177733861087,
+			"Cottage5_Bloom": 74196955576405,
+			"Cottage5_Egg2": 77022231367281,
+			"Cottage5_Glow": 110998210257513,
+			"Cottage5_Gold": 97253392874736,
+			"Cottage5_Leaf": 84414743886276,
+			"Cottage5_Marble": 129499244329748
+		}
 	}
 }

@@ -168,7 +168,7 @@ def roll(m, p, q, r, sides=8):
 		for c in (p, q)])
 
 
-def thatch(m, eave, top, z0, z1, rows, thick=0.8, lip=0.42, ends=0.0):
+def thatch(m, eave, top, z0, z1, rows, thick=0.8, lip=0.42, ends=0.0, step=0.5):
 	# One slope of thatch from `eave` up to `top` ((x, y) in the module's axes), z0..z1 along the ridge: a slab under
 	# `rows` courses, each standing `lip` proud over the one below, its foot ragged (every other point hangs lower).
 	# `ends` > 0 cuts each course's two ends unevenly, up to that far out (a verge of straw, not a sawn edge).
@@ -181,7 +181,7 @@ def thatch(m, eave, top, z0, z1, rows, thick=0.8, lip=0.42, ends=0.0):
 		return (ex + dx * a + nx * nn, -z, ey + dy * a + ny * nn)
 
 	G.sweep(m, [[at(0, -thick, z), at(0, 0, z), at(run, 0, z), at(run, -thick, z)] for z in (z0, z1)])
-	nz = max(2, round((z1 - z0 + 0.3) / 0.5))
+	nz = max(2, round((z1 - z0 + 0.3) / step))  # (`step` 0.5 for the landmarks; the cottage's small roofs take a coarser one)
 	rnd = random.Random(7)
 	for k in range(rows):
 		a0 = run * k / rows - (0.28 if k == 0 else 0.55)

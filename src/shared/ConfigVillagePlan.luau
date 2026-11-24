@@ -22,4 +22,11 @@ return {
 	-- (x from 15: the avenue's planters stand at 9; the field from -180: the notice board by the gate at -185)
 	Orchard = { 15, 50, -128, -72 },
 	Field = { 15, 50, -180, -134 },
+	-- the keepers' cottages round the campfire (-130, -130), each facing the fire 24 studs off its middle (the owner's
+	-- sheet, docs/areas/village-v2/cottage-ref-sheet.jpg; 8 x 10 m, 9 m high): its front-centre foot (x, z) and the step
+	-- of the first era it comes at (every later era has all three). West, then north (the Breeding yard ends at z -56),
+	-- then south-west, 42 off so its eaves (10 m wide with the roof) keep 5 studs from the west one's and 5 from the
+	-- plot's fence (the hamlet's lane comes up from the south at x -130, the pasture lies east)
+	Cottages = { { -154, -130, 1 }, { -130, -106, 3 }, { -160, -160, 5 } },
+	CottageDepth = 29,
 }
