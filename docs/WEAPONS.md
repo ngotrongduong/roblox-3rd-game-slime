@@ -250,6 +250,29 @@ skill ladder stays.
 
 No monster may need a given class: a counter makes it easier, never possible at all.
 
+### 5b. Where each class stands (class brains, step 1, the owner 2026-11-26)
+
+Before, every slime walked straight to its own target and stood still in reach; the rows only set where it started.
+Now a classed slime moves by its class first (`Combat` `stand`, numbers in `Config.Classes.Stand`), in every fight
+(Dungeon, camps, Arena), both sides alike when both are slimes:
+
+- **Guardian**: with squishy team-mates (Ranger, Mage, Healer, Alchemist) it stands on their side of its target, between
+  the two, instead of the nearest side. It never falls back: it holds the line.
+- **Ranger and Mage**: at their reach, on the line from their target through their shield (the nearest Guardian, else
+  the nearest front-row Warrior or Brawler). Their hop leans toward the shield, so the chaser runs into the Guardian. A
+  Ranger steps back a little at a time from a melee foe after it within 11 studs, as long as its target stays in reach.
+- **Healer and Alchemist**: 6 studs behind their shield on that line (never past their reach), not walking at the
+  foes. A melee foe after one of them within 9 studs: it runs to the far side of its shield (the Guardian's Intercept
+  reaches 9 studs).
+- **Falling back**: a classed slime other than a Guardian or Healer under 30% health, with a living Healer, goes to
+  stand 4 studs from the Healer on its far side from the foes, and comes back once healed past 55%. It strikes whatever
+  comes into its reach meanwhile. With no Healer it fights on.
+
+Measured (`lune run tools/balance/class_sim.luau 20 dungeon`, level 20, best dungeon level reached in half the runs):
+GWRH wood 22 -> 24, GMMH 22 -> 24, GGHA 20 -> 22, WRMA 16 -> 17, RRRR 17 -> 18, GWRH bramble 36 -> 40; teams of one
+class without a Guardian unchanged. Healing done a run +40% (the Healer stays alive and in reach). Monsters unchanged.
+Next: step 2 (whom to strike by score) and step 3 (the team acting together, keeping off marked ground).
+
 ## 6. Team sheet: formation and fight mode
 
 The team sheet (a team chip opens it, 2026-11-12) shows the four slimes where they will stand: front, middle and back

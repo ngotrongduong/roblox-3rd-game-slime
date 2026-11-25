@@ -824,6 +824,90 @@ return function(T: any)
 		end
 	)
 
+	-- ===== Where each class stands (Config.Classes.Stand) =====
+
+	T.test("a Guardian stands between its target and its squishy team-mates", function()
+		local fight = Combat.new({
+			slime("g", "guardian", { x = 8, z = 0 }),
+			slime("h", "healer", { x = -15, z = 0 }),
+		}, { foe("f", { x = 0, z = 0 }) }, Rng.new(11), { moves = true })
+		freeze(unitOf(fight, "f"))
+		run(fight, 4)
+		local g, f = unitOf(fight, "g"), unitOf(fight, "f")
+		T.ok(g.x < f.x, "on the Healer's side: " .. g.x)
+		T.ok(math.sqrt((g.x - f.x) ^ 2 + (g.z - f.z) ^ 2) <= Config.Classes.Kinds.guardian.reach + 1e-6, "in reach")
+	end)
+
+	T.test("a Healer and an Alchemist stand behind their Guardian, on the line from their target", function()
+		local S = Config.Classes.Stand
+		for _, class in { "healer", "alchemist" } do
+			local fight = Combat.new({
+				slime("g", "guardian", { x = -5, z = 0 }),
+				slime("b", class, { x = -10, z = 10 }),
+			}, { foe("f", { x = 0, z = 0 }) }, Rng.new(12), { moves = true })
+			freeze(unitOf(fight, "f"))
+			freeze(unitOf(fight, "g"), unitOf(fight, "f"))
+			unitOf(fight, "b").skillReady.acid_rain = 1e9
+			run(fight, 8)
+			local b = unitOf(fight, "b")
+			local want = -(5 + S.BehindStuds)
+			T.ok(math.sqrt((b.x - want) ^ 2 + b.z ^ 2) <= S.HoldStuds + 0.5, class .. " at " .. b.x .. ", " .. b.z)
+		end
+	end)
+
+	T.test("a Ranger steps back from a melee foe after it while its target stays in reach", function()
+		local fight = Combat.new(
+			{ slime("r", "ranger", { x = 0, z = 0 }) },
+			{ foe("f", { x = 5, z = 0 }) },
+			Rng.new(13),
+			{
+				moves = true,
+				radius = 70,
+			}
+		)
+		local r, f = unitOf(fight, "r"), unitOf(fight, "f")
+		r.hopReady, r.skillReady.piercing_shot = 1e9, 1e9
+		freeze(f, r)
+		local stepped = false
+		for _ = 1, math.floor(1.5 / DT) do
+			for _, event in Combat.step(fight, DT) do
+				if event.kind == "move" and event.from == "r" and not event.hop then
+					stepped = true
+				end
+			end
+			f.x, f.z = r.x + 5, r.z
+		end
+		T.ok(stepped, "a step back")
+		T.ok(r.x < -1, "away from the foe: " .. r.x)
+	end)
+
+	T.test("a slime low on health falls back beside its Healer, and fights on when it has none", function()
+		local R = Config.Classes.Stand.Retreat
+		local fight = Combat.new({
+			slime("w", "warrior", { x = 0, z = 0, hp = 20, maxHp = 100 }),
+			slime("h", "healer", { x = -20, z = 0 }),
+		}, { foe("f", { x = 10, z = 0 }) }, Rng.new(14), { moves = true })
+		freeze(unitOf(fight, "f"))
+		freeze(unitOf(fight, "h"))
+		run(fight, 8)
+		local w = unitOf(fight, "w")
+		T.ok(w.retreating, "falling back")
+		T.ok(
+			math.sqrt((w.x - (-20 - R.besideStuds)) ^ 2 + w.z ^ 2) <= Config.Classes.Stand.HoldStuds + 0.5,
+			"beside the Healer: " .. w.x .. ", " .. w.z
+		)
+		local alone = Combat.new(
+			{ slime("w", "warrior", { x = 0, z = 0, hp = 20, maxHp = 100 }) },
+			{ foe("f", { x = 10, z = 0 }) },
+			Rng.new(14),
+			{ moves = true }
+		)
+		freeze(unitOf(alone, "f"))
+		run(alone, 4)
+		local lone = unitOf(alone, "w")
+		T.ok(lone.x > 3, "with no Healer it goes for the foe: " .. lone.x)
+	end)
+
 	-- ===== Step 4: independent Uncommon and Epic skills =====
 
 	-- Set just one skill ready so each rule can be tested without another unlocked skill stealing the next beat.

@@ -424,4 +424,32 @@ return {
 	InterceptShare = 0.7,
 	InterceptCooldown = 8,
 	InterceptStuds = 9,
+	-- Where each class stands and when it falls back (the class brains, step 1, the owner 2026-11-26; docs/WEAPONS.md §5b).
+	Stand = {
+		-- These classes take their place behind their shield (the nearest Guardian, else the nearest front-row mate of a
+		-- class not listed here), on the line from their target through it: the Far ones at their reach less Margin,
+		-- the others BehindStuds behind the shield (never past their reach less Margin).
+		Behind = { ranger = true, mage = true, healer = true, alchemist = true },
+		Far = { ranger = true, mage = true },
+		BehindStuds = 6,
+		Margin = 1,
+		-- (a Guardian with squishy team-mates stands on their side of its target, between the two)
+		-- A fighter within HoldStuds of its place (and its target in reach) keeps still: small steps do not drag it about.
+		HoldStuds = 2.5,
+		-- A foe that strikes from within MeleeReach is a melee one.
+		MeleeReach = 8,
+		-- A Ranger steps back from a melee foe after it within KiteStuds, KiteStep studs a look, while its target stays in
+		-- reach.
+		KiteStuds = 11,
+		KiteStep = 3,
+		-- A Healer or Alchemist with a melee foe after it within RunStuds runs to its shield, RunBehind studs past it.
+		RunStuds = 9,
+		RunBehind = 3,
+		-- A Ranger's or Mage's hop leans toward its shield by this much (1: as much as straight away from the foe).
+		HopLean = 0.6,
+		-- Falling back: a classed slime (not a Guardian or a Healer) under `below` of its health, with a living Healer on
+		-- its side, goes to stand `besideStuds` from the Healer, on its far side from the nearest foe, until it is healed
+		-- past `back`. It still strikes whatever comes into its reach.
+		Retreat = { below = 0.3, back = 0.55, besideStuds = 4 },
+	},
 }

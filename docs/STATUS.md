@@ -1,5 +1,21 @@
 # Status
 
+## 2026-11-26 — class brains, step 1: where each class stands (the owner: "nâng cấp AI chiến thuật cho từng class")
+
+- The owner approved a 3-step plan (1 where each class stands and falling back, 2 whom to strike by score, 3 the team
+  acting together); he said "Làm bước 1". Rules in `docs/WEAPONS.md` §5b, numbers in `Config.Classes.Stand`, code in
+  `shared/Combat` (`stand`, `placeOf`, `shieldOf`, `chaserOf`, `havenOf`; `walk`'s step became `stepTo`; `hop` leans
+  toward the shield). Guardian between its target and the squishies; Ranger/Mage behind the shield at reach; Healer and
+  Alchemist 6 behind the shield and run to it when chased; Ranger steps back from a melee chaser; under 30% health a
+  slime (not Guardian/Healer) falls back to a living Healer until 55%.
+- Proved: `check.ps1` CHECK OK (885 tests, 4 new in `tests/spec/classes.luau`, each fails without the change);
+  `types.ps1` TYPES OK on Combat; class_sim dungeon before/after (mixed teams +1 to +4 levels, §5b); Play in MapWork, a
+  level-1 run with team 1 of the `late` preset (Warrior, Guardian, Ranger, Mage): no errors, Ranger and Mage kept ~20
+  studs from the foes behind the Guardian.
+- Not verified: falling back and the Healer/Alchemist places in Studio (the test team had no Healer or Alchemist, and the
+  level-1 monsters died before reaching anyone); the Arena replay with the new moves.
+- Next: step 2 when the owner says so.
+
 ## 2026-11-26 — slime work in the village's houses after the landmark rebuild (the owner: "một số hành động của slime không còn hoạt động nữa")
 
 - Training: the trainees stood still. `client/WorkMoves` looked for the old kit's DummyBody / PunchingBag / ArcheryTarget;

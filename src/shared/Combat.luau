@@ -68,6 +68,8 @@ export type Unit = {
 	stunnedUntil: number,
 	hopReady: number,
 	interceptReady: number,
+	-- falling back to its Healer, low on health (Config.Classes.Stand.Retreat)
+	retreating: boolean,
 	-- positional mode only (Fight.moves): where it stands (flat, studs from the arena's middle), the place round its
 	-- target it walks to (its angle round the target, and whose), whether it was walking last step, and when its
 	-- walk was last sent
@@ -337,6 +339,7 @@ local function unit(fighter: Fighter, side: string, rng: Rng, joinedAt: number?)
 		stunnedUntil = 0,
 		hopReady = 0,
 		interceptReady = 0,
+		retreating = false,
 		x = fighter.x or 0,
 		z = fighter.z or 0,
 		slotAngle = 0,
@@ -1922,6 +1925,56 @@ local function free(fight: Fight, mover: Unit, target: Unit?, x: number, z: numb
 	return true
 end
 
+-- One step of a walk toward (x, z), at the fighter's own speed (a stung one slowly), facing `toward`. Given `reach`, it
+-- stops part way where `toward` comes within it, and says whether it is in reach now. A "move" event goes out when it
+-- sets off, or every SyncSeconds of a long walk.
+local function stepTo(
+	fight: Fight,
+	u: Unit,
+	toward: Unit,
+	x: number,
+	z: number,
+	dt: number,
+	events: { Event },
+	reach: number?
+): boolean
+	-- (monsters walk faster; in a fair fight, the Arena's, both sides are slimes and walk alike)
+	local speed = Combat.walkSpeed(u.speed, u.side ~= "squad" and not fight.fair)
+		* (if u.slowUntil > fight.seconds then 1 - u.slowBy else 1)
+		* u.moveMul
+	speed = math.max(speed, 1e-3)
+	local gx, gz = x - u.x, z - u.z
+	local left = math.sqrt(gx * gx + gz * gz)
+	local travel = math.min(speed * dt, left)
+	if left > 1e-6 then
+		u.x += gx / left * travel
+		u.z += gz / left * travel
+	end
+	local remaining = left - travel
+	-- (in reach part way along the walk: it stops there)
+	local near = reach ~= nil
+		and distance(u, toward) <= reach + 1e-4
+		and (remaining <= 1e-3 or free(fight, u, toward, u.x, u.z))
+	if near then
+		remaining = 0
+	end
+	if remaining > 0.05 and (not u.walking or fight.seconds - u.sentAt >= Config.Dungeon.Move.SyncSeconds) then
+		u.sentAt = fight.seconds
+		table.insert(events, {
+			kind = "move",
+			from = u.id,
+			to = toward.id,
+			x = u.x,
+			z = u.z,
+			tx = x,
+			tz = z,
+			seconds = remaining / speed,
+		})
+	end
+	u.walking = remaining > 0.05
+	return near
+end
+
 -- A fighter with a target out of its reach walks toward the place it has picked round it, at its own speed (a stung one
 -- slowly), and stops where it is in reach. True when it is in reach now. A "move" event goes out when it sets off, changes
 -- its mind, or every SyncSeconds of a long walk.
@@ -1960,40 +2013,7 @@ local function walk(fight: Fight, attacker: Unit, target: Unit, dt: number, even
 		slotX = target.x + math.cos(chosen) * reach
 		slotZ = target.z + math.sin(chosen) * reach
 	end
-	-- (monsters walk faster; in a fair fight, the Arena's, both sides are slimes and walk alike)
-	local speed = Combat.walkSpeed(attacker.speed, attacker.side ~= "squad" and not fight.fair)
-		* (if attacker.slowUntil > fight.seconds then 1 - attacker.slowBy else 1)
-		* attacker.moveMul
-	speed = math.max(speed, 1e-3)
-	local gx, gz = slotX - attacker.x, slotZ - attacker.z
-	local left = math.sqrt(gx * gx + gz * gz)
-	local travel = math.min(speed * dt, left)
-	if left > 1e-6 then
-		attacker.x += gx / left * travel
-		attacker.z += gz / left * travel
-	end
-	local remaining = left - travel
-	-- (in reach part way along the walk: it stops there)
-	local near = distance(attacker, target) <= reach + 1e-4
-		and (remaining <= 1e-3 or free(fight, attacker, target, attacker.x, attacker.z))
-	if near then
-		remaining = 0
-	end
-	if remaining > 0.05 and (not attacker.walking or fight.seconds - attacker.sentAt >= m.SyncSeconds) then
-		attacker.sentAt = fight.seconds
-		table.insert(events, {
-			kind = "move",
-			from = attacker.id,
-			to = target.id,
-			x = attacker.x,
-			z = attacker.z,
-			tx = slotX,
-			tz = slotZ,
-			seconds = remaining / speed,
-		})
-	end
-	attacker.walking = remaining > 0.05
-	return near
+	return stepTo(fight, attacker, target, slotX, slotZ, dt, events, reach)
 end
 
 -- A Warrior whose Dash Strike is ready and whose target stands 7-18 studs away rushes to its reach instead of walking,
@@ -2043,6 +2063,222 @@ local function dash(fight: Fight, u: Unit, target: Unit, events: { Event }): boo
 	return true
 end
 
+-- ===== Where each class stands (Config.Classes.Stand) =====
+
+-- A place kept inside the fight's radius, when it has one.
+local function keepIn(fight: Fight, x: number, z: number): (number, number)
+	local radius = fight.radius
+	if radius then
+		local r = math.sqrt(x * x + z * z)
+		if r > radius then
+			return x * radius / r, z * radius / r
+		end
+	end
+	return x, z
+end
+
+-- The team-mate a back-liner stands behind: the nearest living Guardian, else the nearest living front-row mate whose
+-- class does not stand behind; nil when there is none.
+local function shieldOf(fight: Fight, u: Unit): Unit?
+	local S = Config.Classes.Stand
+	local guardian: Unit? = nil
+	local front: Unit? = nil
+	local gd, fd = math.huge, math.huge
+	for _, mate in fight.units do
+		if mate ~= u and mate.side == u.side and mate.hp > 0 then
+			local d = distance(u, mate)
+			if mate.class == "guardian" then
+				if d < gd then
+					guardian, gd = mate, d
+				end
+			elseif mate.row == "front" and not (mate.class and (S.Behind :: any)[mate.class]) and d < fd then
+				front, fd = mate, d
+			end
+		end
+	end
+	return guardian or front
+end
+
+-- The nearest living melee foe that is after `u` within `studs` (further for a back-liner under Protect Backline), or nil.
+local function chaserOf(fight: Fight, u: Unit, studs: number): Unit?
+	local S = Config.Classes.Stand
+	if fight.tactics[u.side] == "protect" and (u.row == "middle" or u.row == "back") then
+		studs *= Config.Classes.Tactics.protect.danger
+	end
+	local best: Unit? = nil
+	local bestD = studs
+	for _, foe in foesOf(fight, u) do
+		if foe.target == u and reachOf(foe) <= S.MeleeReach then
+			local d = distance(u, foe)
+			if d <= bestD then
+				best, bestD = foe, d
+			end
+		end
+	end
+	return best
+end
+
+-- The first free place `ring` from the target, from `bearing` round it (Config.Dungeon.Move.SlotAngles), or nil.
+local function placeRound(fight: Fight, u: Unit, target: Unit, ring: number, bearing: number): (number?, number?)
+	for _, degrees in Config.Dungeon.Move.SlotAngles do
+		local angle = bearing + math.rad(degrees)
+		local x, z = keepIn(fight, target.x + math.cos(angle) * ring, target.z + math.sin(angle) * ring)
+		if free(fight, u, target, x, z) then
+			return x, z
+		end
+	end
+	return nil, nil
+end
+
+-- Its place by its class, or nil to walk to its target as any fighter does: a Guardian on its squishy team-mates' side of
+-- its target, between the two; a back-liner on the line from its target through its shield.
+local function placeOf(fight: Fight, u: Unit, target: Unit): (number?, number?)
+	local S = Config.Classes.Stand
+	local reach = reachOf(u)
+	if u.class == "guardian" then
+		local cx, cz, n = 0, 0, 0
+		for _, mate in fight.units do
+			if mate.side == u.side and mate.hp > 0 and mate.class and (Config.Classes.Squishy :: any)[mate.class] then
+				cx += mate.x
+				cz += mate.z
+				n += 1
+			end
+		end
+		if n == 0 then
+			return nil, nil
+		end
+		return placeRound(fight, u, target, reach - S.Margin, math.atan2(cz / n - target.z, cx / n - target.x))
+	end
+	if not (u.class and (S.Behind :: any)[u.class]) then
+		return nil, nil
+	end
+	local shield = shieldOf(fight, u)
+	if not shield then
+		return nil, nil
+	end
+	local dx, dz = shield.x - target.x, shield.z - target.z
+	local d = math.sqrt(dx * dx + dz * dz)
+	local ring = reach - S.Margin
+	if not (S.Far :: any)[u.class] then
+		ring = math.min(ring, d + S.BehindStuds)
+	end
+	local bearing = if d > 1e-6 then math.atan2(dz, dx) else math.atan2(u.z - target.z, u.x - target.x)
+	return placeRound(fight, u, target, ring, bearing)
+end
+
+-- The Healer a classed slime falls back to now (Config.Classes.Stand.Retreat), or nil: it starts under `below` of its
+-- health and stops past `back`. A Guardian holds its line and a Healer has nobody to fall back to.
+local function havenOf(fight: Fight, u: Unit): Unit?
+	local R = Config.Classes.Stand.Retreat
+	if not u.class or u.class == "guardian" or u.class == "healer" then
+		return nil
+	end
+	local share = u.hp / u.maxHp
+	if u.retreating and share >= R.back then
+		u.retreating = false
+	elseif not u.retreating and share < R.below then
+		u.retreating = true
+	end
+	if not u.retreating then
+		return nil
+	end
+	local best: Unit? = nil
+	local bestD = math.huge
+	for _, mate in fight.units do
+		if mate ~= u and mate.side == u.side and mate.hp > 0 and mate.class == "healer" then
+			local d = distance(u, mate)
+			if d < bestD then
+				best, bestD = mate, d
+			end
+		end
+	end
+	return best
+end
+
+-- How a classed fighter moves this step by its class, before it would walk to its target as any fighter does: falling
+-- back to its Healer, a Ranger stepping back from a melee foe, a Healer or Alchemist running to its shield, or taking
+-- its place. True or false: it moved by its class and its target is (not) in reach; nil: it walks as any fighter does.
+local function stand(fight: Fight, u: Unit, target: Unit, dt: number, events: { Event }): boolean?
+	local S = Config.Classes.Stand
+	local reach = reachOf(u)
+	local haven = havenOf(fight, u)
+	if haven then
+		local foes = foesOf(fight, u)
+		-- (it still strikes whatever comes into its reach)
+		if not u.tauntBy and distance(u, target) > reach + 1e-4 then
+			for _, foe in foes do
+				if distance(u, foe) <= reach then
+					u.target, target = foe, foe
+					break
+				end
+			end
+		end
+		local nearest: Unit? = nil
+		local nearD = math.huge
+		for _, foe in foes do
+			local d = distance(haven, foe)
+			if d < nearD then
+				nearest, nearD = foe, d
+			end
+		end
+		local ax, az = 0, 0
+		if nearest and nearD > 1e-6 then
+			ax, az = (haven.x - nearest.x) / nearD, (haven.z - nearest.z) / nearD
+		end
+		local beside = S.Retreat.besideStuds
+		local x, z = keepIn(fight, haven.x + ax * beside, haven.z + az * beside)
+		if (u.x - x) ^ 2 + (u.z - z) ^ 2 > S.HoldStuds * S.HoldStuds then
+			stepTo(fight, u, target, x, z, dt, events)
+		else
+			u.walking = false
+		end
+		return distance(u, target) <= reach + 1e-4
+	end
+	if u.class == "ranger" then
+		local chaser = chaserOf(fight, u, S.KiteStuds)
+		if chaser then
+			local dx, dz = u.x - chaser.x, u.z - chaser.z
+			local d = math.sqrt(dx * dx + dz * dz)
+			if d > 1e-6 then
+				local x, z = keepIn(fight, u.x + dx / d * S.KiteStep, u.z + dz / d * S.KiteStep)
+				if
+					(x - u.x) ^ 2 + (z - u.z) ^ 2 > 1
+					and (x - target.x) ^ 2 + (z - target.z) ^ 2 <= reach * reach
+					and free(fight, u, nil, x, z)
+				then
+					stepTo(fight, u, chaser, x, z, dt, events)
+					return distance(u, target) <= reach + 1e-4
+				end
+			end
+		end
+	elseif u.class == "healer" or u.class == "alchemist" then
+		local chaser = chaserOf(fight, u, S.RunStuds)
+		local shield = if chaser then shieldOf(fight, u) else nil
+		if chaser and shield then
+			local dx, dz = shield.x - chaser.x, shield.z - chaser.z
+			local d = math.sqrt(dx * dx + dz * dz)
+			if d > 1e-6 then
+				local x, z = keepIn(fight, shield.x + dx / d * S.RunBehind, shield.z + dz / d * S.RunBehind)
+				if (x - u.x) ^ 2 + (z - u.z) ^ 2 > S.HoldStuds * S.HoldStuds then
+					stepTo(fight, u, chaser, x, z, dt, events)
+					return distance(u, target) <= reach + 1e-4
+				end
+			end
+		end
+	end
+	local x, z = placeOf(fight, u, target)
+	if not x or not z then
+		return nil
+	end
+	local inReach = distance(u, target) <= reach + 1e-4
+	if inReach and (u.x - x) ^ 2 + (u.z - z) ^ 2 <= S.HoldStuds * S.HoldStuds then
+		u.walking = false
+		return true
+	end
+	stepTo(fight, u, target, x, z, dt, events)
+	return distance(u, target) <= reach + 1e-4
+end
+
 -- A Ranger's or Mage's Hop: a living foe going for it within DangerStuds, and its hop ready, it jumps up to HopStuds
 -- straight away from that foe to a free spot inside the fight's radius. Its beat runs on.
 local function hop(fight: Fight, u: Unit, events: { Event })
@@ -2071,6 +2307,20 @@ local function hop(fight: Fight, u: Unit, events: { Event })
 		dx, dz, length = 1, 0, 1
 	end
 	dx, dz = dx / length, dz / length
+	-- (it leans toward its shield, so the foe after it runs into the Guardian)
+	local shield = shieldOf(fight, u)
+	if shield then
+		local sx, sz = shield.x - u.x, shield.z - u.z
+		local apart = math.sqrt(sx * sx + sz * sz)
+		if apart > Config.Dungeon.Move.MinApart then
+			local lean = K.Stand.HopLean
+			dx, dz = dx + sx / apart * lean, dz + sz / apart * lean
+			local l = math.sqrt(dx * dx + dz * dz)
+			if l > 1e-6 then
+				dx, dz = dx / l, dz / l
+			end
+		end
+	end
 	for _, share in K.HopTries do
 		local x, z = u.x + dx * K.HopStuds * share, u.z + dz * K.HopStuds * share
 		local radius = fight.radius
@@ -2283,9 +2533,15 @@ function Combat.step(fight: Fight, dt: number): { Event }
 			if fight.moves and not attacker.aimed then
 				local target = targetOf(fight, attacker)
 				if target then
-					inReach = if kind and supportReady(fight, attacker, target)
-						then true
-						else dash(fight, attacker, target, events) or walk(fight, attacker, target, dt, events)
+					if kind and supportReady(fight, attacker, target) then
+						inReach = true
+					else
+						-- (a classed fighter first moves by its class: Config.Classes.Stand)
+						local placed = if kind then stand(fight, attacker, target, dt, events) else nil
+						inReach = if placed ~= nil
+							then placed
+							else dash(fight, attacker, target, events) or walk(fight, attacker, target, dt, events)
+					end
 				else
 					attacker.walking = false
 				end
