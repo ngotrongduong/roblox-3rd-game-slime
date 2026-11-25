@@ -14,7 +14,7 @@ const { open } = require("../studio_mcp_client");
 const ROOT = path.resolve(__dirname, "..", "..");
 const MODELS = path.join(ROOT, "art", "models");
 const IDS = path.join(MODELS, "village_ids.json");
-const CONFIGS = ["ConfigMeshyKit.luau", "Config.luau", "ConfigLibraryKit.luau", "ConfigFairKit.luau", "ConfigCivicKit.luau"].map((f) => path.join(ROOT, "src", "shared", f));
+const CONFIGS = ["ConfigMeshyKit.luau", "Config.luau", "ConfigLibraryKit.luau", "ConfigFairKit.luau", "ConfigCivicKit.luau", "ConfigPolyforkKit.luau"].map((f) => path.join(ROOT, "src", "shared", f));
 const OWNER = "2366260872";
 // sheet key -> its name in ConfigMeshyKit's Textures
 const TEXTURE = {
@@ -58,7 +58,7 @@ function files() {
 		}
 	};
 	for (const dir of ["granary/meshy", "kitchen/meshy", "props/meshy", "windows/meshy", "windows/framed"]) walk(path.join(MODELS, dir));
-	for (const dir of ["granary", "fair"]) {
+	for (const dir of ["granary", "fair", "polyfork"]) {
 		const blender = path.join(MODELS, dir, "blender");
 		for (const name of fs.readdirSync(blender)) if (name.endsWith(".fbx")) out.push(path.join(blender, name));
 	}

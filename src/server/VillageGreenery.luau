@@ -12,6 +12,7 @@
 -- flowers 0.5-0.8 m high, a rock 0.8-1.3 m.
 local ServerStorage = game:GetService("ServerStorage")
 local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
+local LibraryKit = require(script.Parent.LibraryKit)
 
 local VillageGreenery = {}
 
@@ -36,6 +37,9 @@ for _, n in { 1, 5, 6, 13, 15 } do
 	-- (drawn slim; the references' trees are wide)
 	table.insert(TREES, entry(string.format("YasuTree%02d", n), G.Tree, LEAF, false, 1.4))
 end
+-- (the Polyfork birch and maple the owner approved, 2026-11-25, for variety among the round trees)
+table.insert(TREES, entry("PfBirch", G.Tree))
+table.insert(TREES, entry("PfMaple", G.Tree))
 local BUSHES: { Entry } = {
 	entry("YasuBush01", G.Bush, BUSH_GREEN),
 	entry("QtBush_Common_Green", G.Bush, nil, true),
@@ -45,13 +49,14 @@ local FLOWERS: { Entry } = {
 	-- (by their height: sized by their width they stood 1-1.5 m, taller than a garden's flowers)
 	entry("QtFlower_3_Group", G.Flower),
 	entry("QtFlower_4_Group", G.Flower),
+	entry("PfWildflowers", G.Flower), -- (Polyfork wildflowers, a clump of four, the owner, 2026-11-25)
 }
 -- (the lone purple spike, DokiFlower4, read as a stray weed on a lawn: the clumps only)
 local ROCKS: { Entry } = { entry("QtRock_Medium_2", G.Rock, ROCK_WARM), entry("QtRock_Medium_1", G.Rock, ROCK_WARM) }
 
 local function source(name: string): Instance?
 	local kit = ServerStorage:FindFirstChild("WildKit")
-	return kit and kit:FindFirstChild(name)
+	return (kit and kit:FindFirstChild(name)) or LibraryKit.find(name)
 end
 
 local function setTint(p: BasePart, tint: Color3)

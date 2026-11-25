@@ -33,8 +33,9 @@ local DOOR: { [string]: { number } } =
 
 -- the era props round them (VillageStages' own, at its heights)
 local POTS = { "PropPotClay", "PropPotBarrel", "PropPotStone", "PropPotCrown", "PropPotUrn" }
-local BENCHES = { "LogBench", "ParkBench", "IronBench", "ModernBench", "MarbleBench" }
-local BENCH_HEIGHT = { 1.8, 2.7, 2.7, 1.5, 2.8 }
+local BENCHES = { "LogBench", "ParkBench", "IronBench", "PfParkBench", "MarbleBench" }
+local BENCH_HEIGHT = { 1.8, 2.7, 2.7, 2.7, 2.8 }
+local BENCH_FOOT = { 4.4, 4.4, 4.4, 5.2, 4.4 }
 local LAMPS = { "PropLampWood", "PropLampPainted", "PropLampStone", "PropLampTech", "PropLampRoyal" }
 local LAMP_HEIGHT = { 8.6, 9, 9.2, 9.6, 10 }
 
@@ -203,7 +204,7 @@ function VillageCivic.build(m: Instance, frame: CFrame, eraOf: (number) -> numbe
 		for _, sx in { -1, 1 } do
 			PantryStages.place(m, at(door[1] + sx * door[2], -1.6), POTS[era], 0, 0, 2.6, 2.4)
 		end
-		PantryStages.place(m, at(-(w / 2 + 4), 3), BENCHES[era], 0, 0, BENCH_HEIGHT[era], 4.4)
+		PantryStages.place(m, at(-(w / 2 + 4), 3), BENCHES[era], 0, 0, BENCH_HEIGHT[era], BENCH_FOOT[era])
 		-- (the lamp at the front corner, inside the house's width: past it the town hall's stood on the avenue)
 		-- (its arm, the model's -X side, turned to hang the lantern toward the plaza: the owner, 2026-11-25)
 		PantryStages.place(

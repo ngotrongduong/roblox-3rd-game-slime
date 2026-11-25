@@ -902,9 +902,51 @@ function PondStages.build(level: number, cell: CFrame, showcase: boolean?): Mode
 		-- lobes' outer sides, clear of the lobes that come at 21 and 41. Real studs: at2 spreads by PK, so they are
 		-- written divided by it.)
 		for c, r in { { -35, 20.3 }, { -33.1, 16.5 }, { 36.7, 21.1 } } do
+			-- (the Polyfork cattails and lily pads the owner approved, 2026-11-25: reeds 1.0-1.4 m, pads 0.6 m on the
+			-- water off the reeds, toward the pond's middle; the drawn reeds stand in while their meshes have not loaded)
+			local side = if r[1] > 0 then -1 else 1
+			for j = 0, 2 do
+				local pad = place
+					and place(
+						m,
+						at2(r[1], 0, r[2] + (j - 1) * 1.2)
+							* CFrame.new(side * (3.2 + j * 1.9), 0, 0)
+							* CFrame.Angles(0, j * 2.1 + c, 0),
+						"PfLilyPad",
+						0,
+						0,
+						10,
+						1.7 - j * 0.25,
+						WATER_Y + 0.25 -- (the water's surface shows 0.2 over WATER_Y: measured, 2026-11-25)
+					)
+				for _, d in (if pad then pad:GetDescendants() else {}) :: { Instance } do
+					if d:IsA("BasePart") then
+						d.CanCollide, d.CastShadow = false, false
+					end
+				end
+			end
 			for k = 0, 4 do
 				local ang = k * 1.3 + c
 				local px, pz = r[1] + math.cos(ang) * 0.6, r[2] + math.sin(ang) * 0.5
+				local reed = place
+					and place(
+						m,
+						at2(px, 0, pz) * CFrame.Angles(0, ang, 0),
+						"PfCattail",
+						0,
+						0,
+						(1.0 + (k % 3) * 0.2) * 2.86,
+						1.5,
+						WATER_Y + 0.1
+					)
+				if reed then
+					for _, d in reed:GetDescendants() do
+						if d:IsA("BasePart") then
+							d.CanCollide, d.CastShadow = false, false
+						end
+					end
+					continue
+				end
 				local h = 2.4 + (k % 3) * 0.4
 				part(
 					m,
@@ -929,6 +971,17 @@ function PondStages.build(level: number, cell: CFrame, showcase: boolean?): Mode
 			end
 		end
 		for k, st in { { -36.3, 21.5, 0.9 }, { -31.8, 13.6, 0.6 }, { 35.8, 17.5, 0.8 } } do
+			-- (the Polyfork mossy boulder, 0.7-1 m across and low, the owner, 2026-11-25)
+			local spot = at2(st[1], 0, st[2]) * CFrame.Angles(0, k, 0)
+			local boulder = place and place(m, spot, "PfBoulder", 0, 0, 10, st[3] * 3.2, WATER_Y - 0.1)
+			if boulder then
+				for _, d in boulder:GetDescendants() do
+					if d:IsA("BasePart") then
+						d.CastShadow = false
+					end
+				end
+				continue
+			end
 			local stone = part(
 				m,
 				"BankStone",

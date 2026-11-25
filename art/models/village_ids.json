@@ -4994,5 +4994,140 @@
 			"TownHall5_Trim": 111621339781394,
 			"TownHall5_Wood": 133483332864987
 		}
+	},
+	"PfApple": {
+		"model": 89549903653140,
+		"texture": 0,
+		"pieces": {
+			"PfApple_Leaf": 114031948999433,
+			"PfApple_Leaf2": 127090228962569,
+			"PfApple_Leaf3": 82027368342217,
+			"PfApple_Paint": 117291771264350,
+			"PfApple_Wood": 98472959626500
+		}
+	},
+	"PfBirch": {
+		"model": 103481332013938,
+		"texture": 0,
+		"pieces": {
+			"PfBirch_Leaf": 122688392488373,
+			"PfBirch_Leaf2": 115118221764875,
+			"PfBirch_Stone": 104810620551610,
+			"PfBirch_White": 132160660141776,
+			"PfBirch_Wood": 123617992962389
+		}
+	},
+	"PfBirdhouse": {
+		"model": 103532449339179,
+		"texture": 0,
+		"pieces": {
+			"PfBirdhouse_PaintWood": 136035196371065,
+			"PfBirdhouse_Wood": 104845552713677,
+			"PfBirdhouse_Wood2": 79131289017668,
+			"PfBirdhouse_Wood3": 126634933084962
+		}
+	},
+	"PfBoulder": {
+		"model": 106150029551116,
+		"texture": 0,
+		"pieces": {
+			"PfBoulder_Leaf": 75043322672204,
+			"PfBoulder_Leaf2": 140058188665350,
+			"PfBoulder_Stone": 75900129251899
+		}
+	},
+	"PfCattail": {
+		"model": 87462978178786,
+		"texture": 0,
+		"pieces": {
+			"PfCattail_Leaf": 135879583011645,
+			"PfCattail_Leaf2": 118477801932292,
+			"PfCattail_Leaf3": 108351063349061,
+			"PfCattail_Wood": 98275372409590
+		}
+	},
+	"PfFlowerBed": {
+		"model": 73019268610064,
+		"texture": 0,
+		"pieces": {
+			"PfFlowerBed_Paint": 113346816247393,
+			"PfFlowerBed_PaintWood": 128719822019777,
+			"PfFlowerBed_Wood": 138898897962137,
+			"PfFlowerBed_Wood2": 116477891728651,
+			"PfFlowerBed_Wood3": 127308685727619,
+			"PfFlowerBed_Wood4": 89353953514608
+		}
+	},
+	"PfLilyPad": {
+		"model": 100036075597290,
+		"texture": 0,
+		"pieces": {
+			"PfLilyPad_Leaf": 89013358312605,
+			"PfLilyPad_Leaf2": 120697977273600,
+			"PfLilyPad_Leaf3": 127669567079595
+		}
+	},
+	"PfMaple": {
+		"model": 79594033658254,
+		"texture": 0,
+		"pieces": {
+			"PfMaple_Leaf": 99230682843270,
+			"PfMaple_Paint": 139601761012788,
+			"PfMaple_Paint2": 75307054342315,
+			"PfMaple_Wood": 110266666716387
+		}
+	},
+	"PfParkBench": {
+		"model": 94911642786250,
+		"texture": 0,
+		"pieces": {
+			"PfParkBench_PaintWood": 111654966157453,
+			"PfParkBench_Stone": 118459648070872
+		}
+	},
+	"PfPlum": {
+		"model": 98440567497118,
+		"texture": 0,
+		"pieces": {
+			"PfPlum_Leaf": 120658758658123,
+			"PfPlum_Leaf2": 116777428833899,
+			"PfPlum_Paint": 109845440090957,
+			"PfPlum_Wood": 116877820506391
+		}
+	},
+	"PfSunflower": {
+		"model": 99918125622497,
+		"texture": 0,
+		"pieces": {
+			"PfSunflower_Leaf": 109557109134107,
+			"PfSunflower_Leaf2": 111152845188828,
+			"PfSunflower_Leaf3": 128266097509835,
+			"PfSunflower_Paint": 109807176017536,
+			"PfSunflower_Paint2": 121782589468910,
+			"PfSunflower_Wood": 78630185654561
+		}
+	},
+	"PfWell": {
+		"model": 114363045391919,
+		"texture": 0,
+		"pieces": {
+			"PfWell_Stone": 110989477198823,
+			"PfWell_Stone2": 112248602676594,
+			"PfWell_Stone3": 134901775228777,
+			"PfWell_White": 91606603601799,
+			"PfWell_Wood": 129500598938444,
+			"PfWell_Wood2": 117192631861959
+		}
+	},
+	"PfWildflowers": {
+		"model": 89730287279167,
+		"texture": 0,
+		"pieces": {
+			"PfWildflowers_Leaf": 106512439709215,
+			"PfWildflowers_Leaf2": 77734495636821,
+			"PfWildflowers_Leaf3": 134903130176501,
+			"PfWildflowers_Paint": 92303428161924,
+			"PfWildflowers_Paint2": 96883535562167
+		}
 	}
 }

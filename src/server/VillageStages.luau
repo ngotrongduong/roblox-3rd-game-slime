@@ -95,15 +95,21 @@ local POTS = { "PropPotClay", "PropPotBarrel", "PropPotStone", "PropPotCrown", "
 local CARTS = { "PropCartBarrow", "PropCartAwning", "PropCartRoofed", "PropCartGlass", "PropCartRoyal" }
 -- (a barrow 1.2 m; a cart with its awning or roof 2.3 m: its seller stands under it, as the fair's other carts)
 local CART_HEIGHT = { 3.4, 6.6, 6.6, 6.6, 6.6 }
-local BENCHES = { "LogBench", "ParkBench", "IronBench", "ModernBench", "MarbleBench" }
-local BENCH_HEIGHT = { 1.8, 2.7, 2.7, 1.5, 2.8 } -- (the modern bench has no back)
+-- (era 4's backless modern bench gave way to the Polyfork park bench, the owner, 2026-11-25: 1.8 m long, 0.94 m high)
+local BENCHES = { "LogBench", "ParkBench", "IronBench", "PfParkBench", "MarbleBench" }
+local BENCH_HEIGHT = { 1.8, 2.7, 2.7, 2.7, 2.8 }
+local BENCH_FOOT = { 4.4, 4.4, 4.4, 5.2, 4.4 }
 local NOTICES = { "Signpost", "NoticeBoard", "ClockPost", "InfoKiosk", "HoloBoard" }
 -- (the signpost 2.3 m, its boards over a person's eye: at 1.4 m it read as a toy, the scale checker, 2026-11-25)
 local NOTICE_HEIGHT = { 6.6, 4.6, 8, 5.2, 5.4 }
 local NOTICE_FOOT = { 6, 3.6, 3.6, 3.6, 3.6 }
-local GARDENS = { "Birdbath", "ConePot_Topiary", "Sundial", "LightTree", "SlimeCrystal" }
+-- (the first three eras' pieces are the Polyfork ones the owner approved, 2026-11-25, for the birdbath, the cone
+-- topiary and the sundial: a birdhouse on its post 1.8 m, a flower bed 1 x 1 m and 0.4 m high, a stone well 1.6 m
+-- across and 1.86 m to its beam; the old ones stand in while their meshes have not loaded)
+local GARDENS = { "PfBirdhouse", "PfFlowerBed", "PfWell", "LightTree", "SlimeCrystal" }
+local GARDEN_HEIGHT = { 5.15, 1.15, 5.3, 6.5, 4.6 }
 local OLD_GARDENS = { "Birdbath", "ClippedTopiary", "Sundial", "LightTree", "SlimeCrystal" }
-local GARDEN_HEIGHT = { 3, 4.4, 3, 6.5, 4.6 }
+local OLD_GARDEN_HEIGHT = { 3, 4.4, 3, 6.5, 4.6 }
 -- the market street's arch: the era's gate (the village props review, 2026-11-18: one look an era, the owner's sheet)
 local MARKET_GATES = { "PropGateThatch", "PropGateTiled", "PropGateVine", "PropGateTech", "PropGateRoyal" }
 -- the planters lining the gate avenue, each era's own (generated models, the owner, 2026-10-28:
@@ -765,7 +771,7 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		for k, gi in NOOKS do
 			local d = dirOf(GAPS[gi])
 			local side = Vector3.new(d.Z, 0, -d.X)
-			local bench = put(BENCHES[e2], d * (plazaR + 3.2), -d, BENCH_HEIGHT[e2], 4.4, nil, d)
+			local bench = put(BENCHES[e2], d * (plazaR + 3.2), -d, BENCH_HEIGHT[e2], BENCH_FOOT[e2], nil, d)
 			if bench and k ~= 2 then
 				local q = frame:PointToObjectSpace(bench:GetPivot().Position)
 				local at0 = Vector3.new(q.X, 0, q.Z)
@@ -807,7 +813,7 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		local hAcross = Vector3.new(h.Z, 0, -h.X)
 		for _, row in { 9, 15 } do -- (a walk between the rows: put keeps 1.2 studs round each)
 			for _, side in { -1, 1 } do
-				put(BENCHES[e2], stageAt + h * row + hAcross * side * 3, -h, BENCH_HEIGHT[e2], 4.4)
+				put(BENCHES[e2], stageAt + h * row + hAcross * side * 3, -h, BENCH_HEIGHT[e2], BENCH_FOOT[e2])
 			end
 		end
 		local apron = stageAt + h * 5.5
@@ -1047,8 +1053,8 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 			local e = eg - (j - 1)
 			if e >= 1 then
 				local d = dirOf(GAPS[gg])
-				local _ = put(GARDENS[e], d * (plazaR + 9), -d, GARDEN_HEIGHT[e], 4.5)
-					or put(OLD_GARDENS[e], d * (plazaR + 9), -d, GARDEN_HEIGHT[e], 4.5)
+				local _ = put(GARDENS[e], d * (plazaR + 9), -d, GARDEN_HEIGHT[e], 4.8)
+					or put(OLD_GARDENS[e], d * (plazaR + 9), -d, OLD_GARDEN_HEIGHT[e], 4.5)
 			end
 		end
 		local function bed(p: Vector3, look: Vector3, along: Vector3): Model?

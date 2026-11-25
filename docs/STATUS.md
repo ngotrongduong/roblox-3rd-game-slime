@@ -1,5 +1,22 @@
 # Status
 
+## 2026-11-25 — Polyfork models in the village (the owner's request: "Duyệt theo đề xuất")
+
+- The owner found polyfork.dev (free for commercial use, meshes CC BY 4.0; art/library/INDEX.md). From the preview sheet
+  art/library/polyfork/preview_batch1.jpg (each beside a 1.75 m figure) he approved 13: park bench, stone well, flower
+  bed, sunflower, birdhouse post, wildflowers (a clump of four), cattail, lily pad, boulder, birch, maple, apple, plum.
+- tools/blender/polyfork_kit.ps1 splits each GLB by colour into kit pieces (art/models/polyfork/blender/, rows in
+  src/shared/ConfigPolyforkKit.luau, ids by tools/kit/upload_village_pieces.js). LibraryKit gives the `Pf` pieces
+  plaster (wood stays wood): Matte's grass grain made a birch crown read as a hedge.
+- Placed at real size: era 4's bench (VillageStages, VillageCivic) is the park bench; the plaza's era 1-3 garden pieces
+  are the birdhouse, the flower bed and the well; the orchard's potted trees are apple and plum trees in the ground
+  (3.4 / 3.0 m, 0.3 m taller an era); a sunflower row along the field's far side; birch and maple among the shade trees,
+  the wildflowers among the flower clumps; the pond's drawn reeds are cattails, lily pads off them, its bank stones
+  boulders. The old pieces stand in while the meshes load.
+- Verified: CHECK OK; a Play at village level 40 measured every piece (bench 0.95 m, well 1.86 m, apple 4.3 m,
+  sunflowers 1.8-2.0 m, cattails 1.0-1.2 m); the scale-checker answered SCALE OK. Types: 12 findings, all in
+  DockStages and Dungeon (not this change).
+
 ## 2026-11-25 — monster bone clips: Cast, Charge, Leap, Land, Dodge, Knockdown, GetUp, Stagger, Roar (the owner's request)
 
 - `tools/blender/monster_actions.py` adds nine actions to every rig in memory (from each monster's own Attack/Hit/Die

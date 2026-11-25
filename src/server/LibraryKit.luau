@@ -108,6 +108,11 @@ local function build(): Folder
 					break
 				end
 				local material, see = look(string.sub(name, #key + 2))
+				-- (the Polyfork models keep their flat low-poly faces: plaster, not the grass or concrete grain Matte
+				-- would give their leaves and stones by colour; a hedge-like crown, 2026-11-25)
+				if string.sub(key, 1, 2) == "Pf" and material == Enum.Material.SmoothPlastic then
+					material = Enum.Material.Plaster
+				end
 				for _, p in piece:GetChildren() do
 					local q = p:Clone() :: BasePart
 					q.Color = Color3.fromRGB(c[1], c[2], c[3])

@@ -108,7 +108,8 @@ function VillageFarm.zones(era: number, s: number): { { number } }
 		table.insert(z, P.Orchard)
 	end
 	if has(F.Field) then
-		table.insert(z, P.Field)
+		local f = P.Field
+		table.insert(z, { f[1], f[2] + 3, f[3], f[4] }) -- (with its row of sunflowers)
 	end
 	return z
 end
@@ -224,18 +225,66 @@ function VillageFarm.build(m: Instance, frame: CFrame, era: number, s: number)
 	end
 
 	-- ===== the orchard: two rows of trees, 14 studs (5 m) apart =====
+	-- (the owner, 2026-11-25, approved the Polyfork apple and plum trees planted in the ground for the potted ones: an
+	-- apple 3.4 m and a plum 3.0 m when young, each era 0.3 m taller, so the orchard grows with the village; the old
+	-- potted tree stands in while their meshes have not loaded)
 	if has(F.Orchard) then
 		local o = P.Orchard
 		local eo = eraOf(F.Orchard)
-		for _, x in { o[1] + 9, o[2] - 9 } do
+		local grow = 0.3 * (eo - 1)
+		for i, x in { o[1] + 9, o[2] - 9 } do
 			for z = o[3] + 8, o[4] - 6, 14 do
-				wear(eo, `FruitTree{eo}`, x, z, (x * 7 + z * 13) % 360, TREE_K, TREE_OWN)
+				local yaw = (x * 7 + z * 13) % 360
+				local apple = (i + math.floor((z - o[3]) / 14)) % 2 == 0
+				local tree = place(
+					m,
+					frame * CFrame.new(x, 0, z) * CFrame.Angles(0, math.rad(yaw), 0),
+					if apple then "PfApple" else "PfPlum",
+					0,
+					0,
+					((if apple then 3.4 else 3.0) + grow) * M,
+					12
+				)
+				if tree then
+					for _, d in tree:GetDescendants() do
+						if d:IsA("BasePart") then
+							d.CanCollide, d.CanTouch, d.CanQuery = false, false, false
+						end
+					end
+				else
+					wear(eo, `FruitTree{eo}`, x, z, yaw, TREE_K, TREE_OWN)
+				end
 			end
 		end
 	end
 
 	-- ===== the field: five raised beds along the avenue, two close lines of plants on each, dark furrows between
 	-- (the owner, 2026-11-24: "nó phải là cây rau trồng", not fruit lying on the soil) =====
+	-- (a row of sunflowers along the field's far side, 1.6-2.0 m, their faces to the field and the avenue beyond: the
+	-- owner approved the Polyfork sunflower, 2026-11-25)
+	if has(F.Field) then
+		local f = P.Field
+		local k = 0
+		for z = f[3] + 2, f[4] - 2, 2.4 do
+			k += 1
+			local flower = place(
+				m,
+				frame
+					* CFrame.new(f[2] + 1.8, 0, z)
+					* CFrame.lookAt(Vector3.zero, Vector3.new(-1, 0, (k % 3 - 1) * 0.25)),
+				"PfSunflower",
+				0,
+				0,
+				(1.6 + (k * 7 % 5) * 0.1) * M,
+				3
+			)
+			for _, d in (if flower then flower:GetDescendants() else {}) :: { Instance } do
+				if d:IsA("BasePart") then
+					d.CanCollide, d.CastShadow = false, false
+				end
+			end
+		end
+	end
 	local kit = cropKit()
 	if has(F.Field) and kit then
 		local f = P.Field

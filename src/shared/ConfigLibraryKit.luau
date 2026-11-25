@@ -4143,5 +4143,10 @@ local civic = if script then require(script.Parent.ConfigCivicKit) else require(
 for name, rows in civic do
 	(Kit.Props :: any)[name] = rows
 end
+-- (the Polyfork models the owner approved for the village, 2026-11-25: benches, a well, flowers, pond plants, trees)
+local polyfork = if script then require(script.Parent.ConfigPolyforkKit) else require("./ConfigPolyforkKit")
+for name, rows in polyfork do
+	(Kit.Props :: any)[name] = rows
+end
 
 return Kit
