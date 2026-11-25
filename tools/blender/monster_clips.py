@@ -12,7 +12,10 @@ ARGS = sys.argv[sys.argv.index("--") + 1 :]
 REGION = ARGS[0]
 DIR = "C:/Roblox 3rd game/art/models/monster_slimes/" + REGION
 OUT = "C:/Roblox 3rd game/src/shared/MonsterClips"
-ACTIONS = ("Idle", "Move", "Attack", "Hit", "Die")
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+import monster_actions  # the fight actions after the first five, baked here in memory (the .blend is never saved)
+
+ACTIONS = ("Idle", "Move", "Attack", "Hit", "Die") + tuple(monster_actions.NEW)
 ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 STEPS = 4095
 STILL = 1e-5  # a channel that moves less than this is a constant
@@ -64,8 +67,9 @@ for name, spec in info.items():
 	ad = rig.animation_data or rig.animation_data_create()
 	for tr in ad.nla_tracks:
 		tr.mute = True
+	extra = monster_actions.add_actions(rig, ob, spec, scene)
 	lines = [
-		f"-- {name}'s five actions, sampled by tools/blender/monster_clips.py from",
+		f"-- {name}'s actions, sampled by tools/blender/monster_clips.py from",
 		f"-- art/models/monster_slimes/{REGION}/{REGION}_rigged.blend (generated: change the motion there and sample again).",
 		"return {",
 		f"\theight = {num(height)},",
@@ -90,7 +94,7 @@ for name, spec in info.items():
 		ad.action = act
 		if hasattr(ad, "action_slot") and len(act.slots):
 			ad.action_slot = act.slots[0]
-		length, loop = spec["actions"][an]
+		length, loop = spec["actions"][an] if an in spec["actions"] else extra[an]
 		frames = int(round(length * 30)) + 1
 		chans = [[] for _ in range(6 * len(bones))]
 		for fr in range(frames):

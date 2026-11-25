@@ -917,6 +917,18 @@ startMove = function(
 		last = 0,
 		from = actor.layer,
 	}
+	-- a rigged monster's body follows with its bone clips (Config.Moves.Clips; a slime has none and act does nothing)
+	local clips: { { clip: string, at: number } }? = (Moves.Clips :: any)[name]
+	if clips then
+		local length = math.max(seconds, 0.05)
+		for _, entry in clips do
+			task.delay((delay or 0) + entry.at * length, function()
+				if not actor.destroyed then
+					SlimeActor.act(actor, entry.clip)
+				end
+			end)
+		end
+	end
 	if not animLoop then
 		animLoop = RunService.RenderStepped:Connect(stepAnims)
 	end

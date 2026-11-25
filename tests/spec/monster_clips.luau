@@ -95,6 +95,21 @@ return function(T: any)
 		T.ok(p.action == "Die" and math.abs(pose[2] + 1) < 1e-9, "long after, it still lies as it fell")
 	end)
 
+	T.test("a knocked-down monster lies until it gets up; a charge keeps gathering", function()
+		local p = MonsterClip.new(MonsterClip.set(load("Burrling")), 0, 0)
+		local length = MonsterClip.play(p, "Knockdown", 1, 0)
+		T.ok(length > 0, "Knockdown plays")
+		MonsterClip.step(p, 1 + length + 2, 1 / 60, false)
+		T.ok(p.action == "Knockdown", "long after, it still lies")
+		T.ok(MonsterClip.play(p, "GetUp", 4, 0) > 0, "it gets up")
+		MonsterClip.step(p, 6, 1 / 60, false)
+		T.ok(p.action == "Idle", "once up it stands again")
+		MonsterClip.play(p, "Charge", 7, 0)
+		MonsterClip.step(p, 12, 1 / 60, false)
+		T.ok(p.action == "Charge", "a charge loops until the next action")
+		T.ok(MonsterClip.play(p, "Cast", 12, 0) > 0, "the charge is let go into a cast")
+	end)
+
 	T.test("every monster slime's data is whole and its moves a real pose", function()
 		local list = names()
 		for _, name in list do
@@ -111,10 +126,7 @@ return function(T: any)
 							#data.actions[action].ranges == 12 * #data.bones,
 							name .. "." .. action .. " a range a channel"
 						)
-						T.ok(
-							clip.loop == (action == "Idle" or action == "Move"),
-							name .. "." .. action .. " loops or not"
-						)
+						T.ok(clip.loop == (MonsterClip.Loops[action] == true), name .. "." .. action .. " loops or not")
 						local first = MonsterClip.sample(set, action, 0)
 						local last = MonsterClip.sample(set, action, clip.length - 1e-9)
 						local sane, gap = true, 0

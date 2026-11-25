@@ -28,6 +28,33 @@ return {
 	-- the dust a landing throws (an effect the fight already uses), as big as this times the fighter's height / 5
 	Dust = "burst.cghow_dust_shockwave",
 	DustScale = 0.6,
+	-- A rigged monster's bone clips (shared/MonsterClip) played with a move, each at its share `at` of the move. The
+	-- root move carries the travel and the turn, the clip the body; attacks keep their Attack clip and blows their Hit,
+	-- tumbles only land (the root already lays the body down; Knockdown on top would turn it twice). Slimes have none.
+	Clips = {
+		leapSlam = { { clip = "Leap", at = 0 }, { clip = "Land", at = 0.55 } },
+		heavySlam = { { clip = "Leap", at = 0 }, { clip = "Land", at = 0.6 } },
+		heavyCharge = { { clip = "Land", at = 0.55 } },
+		crouchTremble = { { clip = "Charge", at = 0 } },
+		floatTurn = { { clip = "Charge", at = 0 } },
+		gather = { { clip = "Charge", at = 0 } },
+		leapHang = { { clip = "Leap", at = 0 }, { clip = "Land", at = 0.98 } },
+		thrust = { { clip = "Cast", at = 0 } },
+		slamCast = { { clip = "Cast", at = 0 }, { clip = "Land", at = 0.45 } },
+		raise = { { clip = "Cast", at = 0 } },
+		healBloom = { { clip = "Cast", at = 0 } },
+		sideRoll = { { clip = "Dodge", at = 0 } },
+		backFlip = { { clip = "Dodge", at = 0 } },
+		duck = { { clip = "Dodge", at = 0 } },
+		hopOver = { { clip = "Leap", at = 0 }, { clip = "Land", at = 0.9 } },
+		shuffle = { { clip = "Dodge", at = 0 } },
+		stagger = { { clip = "Stagger", at = 0 } },
+		tumble = { { clip = "Land", at = 0.4 } },
+		tumbleTwice = { { clip = "Land", at = 0.42 } },
+		cheerFlip = { { clip = "Roar", at = 0 } },
+		cheerSpin = { { clip = "Roar", at = 0 } },
+		cheerTwirl = { { clip = "Roar", at = 0 } },
+	},
 
 	Library = {
 		-- ===== Melee attacks =====

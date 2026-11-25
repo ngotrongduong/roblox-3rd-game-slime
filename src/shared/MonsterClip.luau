@@ -4,8 +4,9 @@
 -- (tools/blender/monster_clips.py). Each bone's move is from its rest, in the model's own axes (+Y up, front -Z): a
 -- position in studs at the model's built height and a turn as axis times angle (radians). Pure: the client (ClipRig)
 -- steps a player every frame and writes the moves into Bone.Transform. Idle and Move loop and are picked by whether the
--- monster walks; Attack, Hit and Die are played once when the fight says so (Die holds its last frame); every switch
--- blends over Fade seconds.
+-- monster walks; Attack, Hit, Die and the fight moves (Cast, Charge, Leap, Land, Dodge, Knockdown, GetUp, Stagger, Roar:
+-- tools/blender/monster_actions.py) are played when the fight says so (Die holds its last frame, Charge and Knockdown
+-- stay until the next action); every switch blends over Fade seconds.
 local MonsterClip = {}
 
 export type Action = { length: number, loop: boolean, frames: number, ranges: { number }, data: string }
@@ -39,8 +40,41 @@ MonsterClip.Fade = 0.15
 -- a monster keeps walking this long after its last step (a pause between two hops is no stop)
 MonsterClip.StillSeconds = 0.25
 -- the actions played once, and which outranks which (a blow lands during a hit, nothing interrupts dying)
-MonsterClip.Rank = { Attack = 1, Hit = 2, Die = 3 }
-MonsterClip.Actions = { "Idle", "Move", "Attack", "Hit", "Die" }
+-- (the fight moves of tools/blender/monster_actions.py: a blow or a fall cuts a skill, getting up is a fall's end)
+MonsterClip.Rank = {
+	Attack = 1,
+	Cast = 1,
+	Charge = 1,
+	Leap = 1,
+	Land = 1,
+	Dodge = 1,
+	Roar = 1,
+	Hit = 2,
+	Stagger = 2,
+	Knockdown = 2,
+	GetUp = 2,
+	Die = 3,
+}
+-- played actions that stay until the next is played: a wind-up keeps gathering, a fallen monster lies until it gets up
+MonsterClip.Hold = { Charge = true, Knockdown = true }
+MonsterClip.Actions = {
+	"Idle",
+	"Move",
+	"Attack",
+	"Hit",
+	"Die",
+	"Cast",
+	"Charge",
+	"Leap",
+	"Land",
+	"Dodge",
+	"Knockdown",
+	"GetUp",
+	"Stagger",
+	"Roar",
+}
+-- the actions that loop
+MonsterClip.Loops = { Idle = true, Move = true, Charge = true }
 
 local ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
 local STEPS = 4095
@@ -152,6 +186,7 @@ end
 -- One frame: `moving` says whether the monster stepped this frame. Returns the moves (six numbers a bone).
 function MonsterClip.step(p: Player, now: number, dt: number, moving: boolean): { number }
 	local clips = p.set.clips
+	local hold: { [string]: boolean } = MonsterClip.Hold :: any
 	p.still = if moving then 0 else p.still + dt
 	local base = if p.still < MonsterClip.StillSeconds then "Move" else "Idle"
 	-- (a walk starts on its first hop; the idle picks up its own breath)
@@ -160,7 +195,7 @@ function MonsterClip.step(p: Player, now: number, dt: number, moving: boolean): 
 		if p.action ~= base then
 			switch(p, base, baseStart, now)
 		end
-	elseif p.action ~= "Die" and now - p.started >= clips[p.action].length then
+	elseif p.action ~= "Die" and not hold[p.action] and now - p.started >= clips[p.action].length then
 		switch(p, base, baseStart, now)
 	end
 	local pose = p.pose

@@ -1,5 +1,20 @@
 # Status
 
+## 2026-11-25 — monster bone clips: Cast, Charge, Leap, Land, Dodge, Knockdown, GetUp, Stagger, Roar (the owner's request)
+
+- `tools/blender/monster_actions.py` adds nine actions to every rig in memory (from each monster's own Attack/Hit/Die
+  poses, 35 ms follow-through a part, Root never moves); `monster_clips.py` samples them into all 80
+  `src/shared/MonsterClips/*.luau`. Mesh, bones, skin, rest pose unchanged (old lines byte-identical), nothing to upload;
+  largest file Sapcaller 73,363 characters.
+- `MonsterClip`: ranks (Stagger/Knockdown/GetUp 2), Charge loops and Knockdown holds until the next action.
+- Wired: `Config.Moves.Clips` names the clips each fight move plays and when (leap/land on slams and hops, Charge on
+  charges, Cast on casts, Dodge on dodges, Stagger, Roar on cheers, a landing on tumbles); `ZombieFight.startMove`.
+- Previews: `art/models/monster_slimes/previews/clips/` (Stinglob, Magmaw, KingGoo; `_all` sheets).
+- Proof: `CHECK OK` (876 passed), TYPES OK; Studio Play, zone m4 (lv 49) with the 'mid' squad: Rotbloom's clip data
+  lists all 14 actions, a monster seen leaping and a landing dust ring, no script errors.
+- Not verified: each clip at close range; Dodge is not mirrored to the step's side; Knockdown/GetUp are made but not
+  played (tumbles turn the root; playing both would turn the body twice); Cast and Roar are subtle on small monsters.
+
 ## 2026-11-25 — fight motion: leaps, flips, rolls, tumbles for slimes and monsters (the owner's request)
 
 - A move library (`shared/FightMoves`, numbers in `ConfigMoves` read as `Config.Moves`) of body curves (offset and
