@@ -941,6 +941,11 @@ local function playMove(id: string, kind: string, face: Vector3, mirror: number?
 	if not actor or not list then
 		return
 	end
+	-- a light monster with bone clips has its own list where one is given (it falls by its bones, not turned over whole)
+	local creature = (actor :: any).creature
+	if PICKS[kind].rigged and not heavyOf(id) and creature and creature.clip then
+		list = PICKS[kind].rigged
+	end
 	local name = choose(id, list)
 	local slow = if heavyOf(id) then Moves.HeavySlow else 1
 	startMove(id, actor, name, FightMoves.seconds(name, 0, 0.5, slow), face, nil, mirror)

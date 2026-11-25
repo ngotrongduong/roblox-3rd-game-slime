@@ -49,6 +49,7 @@ return {
 		hopOver = { { clip = "Leap", at = 0 }, { clip = "Land", at = 0.9 } },
 		shuffle = { { clip = "Dodge", at = 0 } },
 		stagger = { { clip = "Stagger", at = 0 } },
+		knockdown = { { clip = "Knockdown", at = 0 }, { clip = "GetUp", at = 0.5 } },
 		tumble = { { clip = "Land", at = 0.4 } },
 		tumbleTwice = { { clip = "Land", at = 0.42 } },
 		cheerFlip = { { clip = "Roar", at = 0 } },
@@ -351,6 +352,19 @@ return {
 			},
 		},
 		-- thrown back in an arc, tumbling backward, a bounce, a moment on its back, then up again
+		-- a rigged monster's knock-back: the root only slides it back with a hop and its bones fall on their back (the
+		-- Knockdown clip), lie, and get up (GetUp), instead of the whole body turning over (Clips above)
+		knockdown = {
+			seconds = 2,
+			keys = {
+				{ t = 0 },
+				{ t = 0.15, f = -0.6, u = 0.35, ease = "out" },
+				{ t = 0.3, f = -1, ease = "in", k = -1.5, dust = true },
+				{ t = 0.6, f = -1 },
+				{ t = 0.9, f = -0.3 },
+				{ t = 1 },
+			},
+		},
 		tumble = {
 			seconds = 1.3,
 			keys = {
@@ -471,7 +485,8 @@ return {
 		},
 		dodge = { light = { "sideRoll", "backFlip", "duck", "hopOver" }, heavy = { "shuffle", "duck" } },
 		hit = { light = { "flinch", "leanSlide" }, heavy = { "stagger" } },
-		knock = { light = { "tumble", "tumbleTwice" }, heavy = { "stagger" } },
+		-- (`rigged`: a light monster with bone clips falls and gets up by its bones)
+		knock = { light = { "tumble", "tumbleTwice" }, heavy = { "stagger" }, rigged = { "knockdown" } },
 		cheer = { light = { "cheerFlip", "cheerSpin", "cheerTwirl" }, heavy = { "cheerSpin" } },
 	},
 }

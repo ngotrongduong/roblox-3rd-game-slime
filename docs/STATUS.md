@@ -12,8 +12,13 @@
 - Previews: `art/models/monster_slimes/previews/clips/` (Stinglob, Magmaw, KingGoo; `_all` sheets).
 - Proof: `CHECK OK` (876 passed), TYPES OK; Studio Play, zone m4 (lv 49) with the 'mid' squad: Rotbloom's clip data
   lists all 14 actions, a monster seen leaping and a landing dust ring, no script errors.
-- Not verified: each clip at close range; Dodge is not mirrored to the step's side; Knockdown/GetUp are made but not
-  played (tumbles turn the root; playing both would turn the body twice); Cast and Roar are subtle on small monsters.
+- Not verified: each clip at close range; Dodge is not mirrored to the step's side; Cast and Roar are subtle on small
+  monsters.
+- Later the same day (the owner: "Làm đi"): a light rigged monster knocked back by a crit or strong skill now plays the
+  `knockdown` move (`Config.Moves.Picks.knock.rigged`): the root only slides it back with a hop and dust, its bones fall
+  on their back (Knockdown), lie and get up (GetUp, at half the move's 2 s) instead of the whole body turning over;
+  slimes and heavy monsters unchanged. `CHECK OK`, TYPES OK, a Studio fight ran with no script errors, but the fight
+  was at night and too dark to see the fall itself: not verified by eye.
 
 ## 2026-11-25 — fight motion: leaps, flips, rolls, tumbles for slimes and monsters (the owner's request)
 
