@@ -1,5 +1,17 @@
 # Status
 
+## 2026-11-26 — class brains, step 2: whom each class strikes (the owner: "Làm bước 2")
+
+- A classed slime in a positional fight scores every foe by its class and goes for the best; it looks again every
+  second and changes only for a clearly better foe (`docs/WEAPONS.md` §5c, `Config.Classes.Aim`, `Combat` `aimScore`,
+  `bestFoe`, `pick`, `targetOf`).
+- Proved: `check.ps1` CHECK OK (887 tests, 2 new in `tests/spec/classes.luau`); `types.ps1` TYPES OK on Combat;
+  class_sim dungeon step 1 vs step 2 in §5c (most teams +1, Healer-only 0 -> 9, bramble GWRH 40 -> 37); Play in
+  MapWork: team 1 of the `late` preset (Warrior, Guardian, Ranger, Mage, level 80) against the level-76 pack p3x6 in the
+  open world: no game errors on server or client, the Guardian stood between the pack and the Ranger and Mage.
+- Not verified: a Studio fight long enough to watch a target change or a fall-back (every debug team wins in seconds).
+- Next: step 3 (the team acting together, keeping off marked ground) when the owner says so.
+
 ## 2026-11-26 — class brains, step 1: where each class stands (the owner: "nâng cấp AI chiến thuật cho từng class")
 
 - The owner approved a 3-step plan (1 where each class stands and falling back, 2 whom to strike by score, 3 the team

@@ -70,6 +70,8 @@ export type Unit = {
 	interceptReady: number,
 	-- falling back to its Healer, low on health (Config.Classes.Stand.Retreat)
 	retreating: boolean,
+	-- when a classed fighter next looks again at whom to strike (Config.Classes.Aim)
+	rethinkAt: number,
 	-- positional mode only (Fight.moves): where it stands (flat, studs from the arena's middle), the place round its
 	-- target it walks to (its angle round the target, and whose), whether it was walking last step, and when its
 	-- walk was last sent
@@ -340,6 +342,7 @@ local function unit(fighter: Fighter, side: string, rng: Rng, joinedAt: number?)
 		hopReady = 0,
 		interceptReady = 0,
 		retreating = false,
+		rethinkAt = 0,
 		x = fighter.x or 0,
 		z = fighter.z or 0,
 		slotAngle = 0,
@@ -610,6 +613,77 @@ local function backlineThreat(fight: Fight, fighter: Unit): Unit?
 	return nearest
 end
 
+-- How near a fighter must be its target to strike (defined with the walking, below).
+local reachOf: (Unit) -> number
+
+-- How much a classed fighter wants to strike this foe (Config.Classes.Aim): the higher, the better.
+local function aimScore(fight: Fight, u: Unit, foe: Unit): number
+	local A = Config.Classes.Aim
+	local w = (A.Weights :: any)[u.class or ""] or {}
+	local score = 1 - A.Near * math.max(0, distance(u, foe) - reachOf(u))
+	if w.low then
+		score += w.low * (1 - foe.hp / math.max(foe.maxHp, 1e-6))
+	end
+	local prey = foe.target
+	if prey and prey.hp > 0 and prey.side == u.side then
+		if w.hunts and prey.class and (Config.Classes.Squishy :: any)[prey.class] then
+			score += w.hunts
+		end
+		if w.me and prey == u then
+			score += w.me
+		end
+	end
+	if w.heals and ((Config.Combat.Heals :: any)[foe.role] or foe.class == "healer") then
+		score += w.heals
+	end
+	if w.ranged and reachOf(foe) > Config.Classes.Stand.MeleeReach then
+		score += w.ranged
+	end
+	if w.armour then
+		score += w.armour * foe.defence / (foe.defence + A.ArmourK)
+	end
+	if w.crowd then
+		for _, other in fight.units do
+			if
+				other ~= foe
+				and other.side == foe.side
+				and other.hp > 0
+				and (other.x - foe.x) ^ 2 + (other.z - foe.z) ^ 2 <= A.CrowdStuds * A.CrowdStuds
+			then
+				score += w.crowd
+			end
+		end
+	end
+	if u.class == "warrior" then
+		local cx, cz, n = 0, 0, 0
+		for _, mate in fight.units do
+			if mate.side == u.side and mate.hp > 0 then
+				cx += mate.x
+				cz += mate.z
+				n += 1
+			end
+		end
+		local far = math.sqrt((foe.x - cx / n) ^ 2 + (foe.z - cz / n) ^ 2)
+		score -= A.LeashCost * math.max(0, far - A.Leash)
+	end
+	return score
+end
+
+-- The living foe a classed fighter scores highest, or nil.
+local function bestFoe(fight: Fight, u: Unit): Unit?
+	local best: Unit? = nil
+	local top = -math.huge
+	for _, foe in fight.units do
+		if foe.side ~= u.side and foe.hp > 0 then
+			local score = aimScore(fight, u, foe)
+			if score > top then
+				best, top = foe, score
+			end
+		end
+	end
+	return best
+end
+
 -- Whom a fighter goes for, by its way of fighting (Config.Combat.Aims): the one with the least health left, the one that
 -- hits hardest, or anyone, though a guard draws more of the blows (Config.Combat.Pull). A Guardian goes first for the
 -- nearest foe that is after a squishy team-mate.
@@ -653,6 +727,13 @@ local function pick(fight: Fight, attacker: Unit): Unit?
 			if goal and goal.hp > 0 then
 				return goal
 			end
+		end
+	end
+	-- (a classed fighter, where places count, goes for the foe its class scores highest: Config.Classes.Aim)
+	if attacker.class and fight.moves then
+		local best = bestFoe(fight, attacker)
+		if best then
+			return best
 		end
 	end
 	local aim = (c.Aims :: any)[attacker.role]
@@ -702,6 +783,20 @@ targetOf = function(fight: Fight, a: Unit): Unit?
 	if not target or target.hp <= 0 then
 		target = pick(fight, a)
 		a.target = target
+	elseif a.class and fight.moves and not a.aimed and fight.seconds >= a.rethinkAt then
+		-- (a classed fighter looks again now and then, and changes only for a clearly better foe: Config.Classes.Aim)
+		local A = Config.Classes.Aim
+		a.rethinkAt = fight.seconds + A.Rethink
+		local better = pick(fight, a)
+		local now = aimScore(fight, a, target)
+		if
+			better
+			and better ~= target
+			and aimScore(fight, a, better) > now + A.Switch * math.max(math.abs(now), 1) + 1e-9
+		then
+			target = better
+			a.target = target
+		end
 	end
 	return target
 end
@@ -1898,7 +1993,7 @@ end
 -- ===== Walking (the positional mode) =====
 
 -- How near a fighter must be its target to strike: a classed one by its class, a ranged one keeps its distance.
-local function reachOf(attacker: Unit): number
+reachOf = function(attacker: Unit): number
 	local m = Config.Dungeon.Move
 	local kind = kindOf(attacker)
 	if kind then

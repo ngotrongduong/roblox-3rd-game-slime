@@ -273,6 +273,31 @@ GWRH wood 22 -> 24, GMMH 22 -> 24, GGHA 20 -> 22, WRMA 16 -> 17, RRRR 17 -> 18, 
 class without a Guardian unchanged. Healing done a run +40% (the Healer stays alive and in reach). Monsters unchanged.
 Next: step 2 (whom to strike by score) and step 3 (the team acting together, keeping off marked ground).
 
+### 5c. Whom each class strikes (class brains, step 2, the owner 2026-11-26)
+
+Before, a classed slime picked a foe by a weighted roll (a Guardian's `Pull` drawing more) and kept it until it fell.
+Now, in positional fights, it scores every foe and goes for the best (`Combat` `aimScore`, `bestFoe`; weights in
+`Config.Classes.Aim`): 1, less 0.05 for each stud past its reach, plus by class:
+
+| Class | What raises a foe's score |
+|---|---|
+| Guardian | after a squishy team-mate (3), health gone (0.3) |
+| Warrior | health gone (1.5), heals its side (1), after a squishy team-mate (1), strikes from afar (0.5); less 0.15 a stud past 14 from its team's middle |
+| Ranger | after a squishy team-mate (1.5), health gone, heals, strikes from afar, after the Ranger itself (1 each) |
+| Mage | each other foe within 8 studs (0.6), after a squishy team-mate or itself (1), health gone (0.5) |
+| Healer | after the Healer itself (1), after a squishy team-mate and health gone (0.5) |
+| Alchemist | armour (1 x DEF/(DEF+20)), heals, after itself (1), each foe within 8 (0.4), health gone and after a squishy team-mate (0.5) |
+
+It looks again every second (not during a wind-up) and changes only for a foe that scores 25% more (of its present
+score, at least 0.25), so it does not hop between foes. Taunts, Protect Backline's peel, a Guardian's peel of a foe
+after a squishy team-mate and Focus Fire's leader still come first. A Warrior has no "after itself" weight: it hunts;
+falling back (§5b) keeps it alive. The non-positional quick fights (tools, tests, `ArenaFight.simulate`) keep the roll.
+
+Measured as §5b, step 1 -> step 2: WWWW 15 -> 16, GGGG 12 -> 13, MMMM 16 -> 17, HHHH 0 -> 9, AAAA 5 -> 7, GMMH 24 -> 25,
+GGHA 22 -> 23, RRRR 18, WRMA 17 unchanged, GWRH wood 24 -> 23, GWRH bramble 40 -> 37 (the Warrior's share of the damage
+37% -> 34%). Tried and dropped: a walk cost of 0.1 a stud (HHHH 0, AAAA 3), a Warrior weight for foes after itself
+(it let go of its target), heavier Warrior weights for healers and ranged foes (WRMA 16).
+
 ## 6. Team sheet: formation and fight mode
 
 The team sheet (a team chip opens it, 2026-11-12) shows the four slimes where they will stand: front, middle and back

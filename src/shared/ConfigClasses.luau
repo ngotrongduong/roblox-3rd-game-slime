@@ -452,4 +452,33 @@ return {
 		-- past `back`. It still strikes whatever comes into its reach.
 		Retreat = { below = 0.3, back = 0.55, besideStuds = 4 },
 	},
+	-- Whom each class strikes (the class brains, step 2, the owner 2026-11-26; docs/WEAPONS.md §5c). Positional fights only.
+	-- A foe's score: 1, less `Near` for each stud it stands past the striker's reach, plus by class each weight times:
+	--   low     the share of its health gone (0 to 1)
+	--   hunts   1 when it is after a squishy team-mate (Config.Classes.Squishy)
+	--   me      1 when it is after the striker itself
+	--   heals   1 when it heals its own side (a monster healer, a Healer slime)
+	--   ranged  1 when it strikes from past Stand.MeleeReach
+	--   armour  its DEF / (DEF + ArmourK)
+	--   crowd   each other foe within CrowdStuds of it
+	-- and a Warrior loses LeashCost for each stud the foe stands past Leash from its team's middle.
+	-- Each class looks again every Rethink seconds (not while it winds up a blow) and takes a new target only when it
+	-- scores Switch (a share) more than the one it has, so it does not hop between foes.
+	Aim = {
+		Near = 0.05,
+		ArmourK = 20,
+		CrowdStuds = 8,
+		Leash = 14,
+		LeashCost = 0.15,
+		Rethink = 1,
+		Switch = 0.25,
+		Weights = {
+			guardian = { hunts = 3, low = 0.3 },
+			warrior = { low = 1.5, heals = 1, ranged = 0.5, hunts = 1 },
+			ranger = { low = 1, ranged = 1, hunts = 1.5, me = 1, heals = 1 },
+			mage = { crowd = 0.6, low = 0.5, hunts = 1, me = 1 },
+			healer = { me = 1, hunts = 0.5, low = 0.5 },
+			alchemist = { armour = 1, heals = 1, crowd = 0.4, low = 0.5, me = 1, hunts = 0.5 },
+		},
+	},
 }

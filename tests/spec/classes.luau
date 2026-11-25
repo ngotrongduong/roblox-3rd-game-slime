@@ -908,6 +908,78 @@ return function(T: any)
 		T.ok(lone.x > 3, "with no Healer it goes for the foe: " .. lone.x)
 	end)
 
+	-- ===== Whom each class strikes (Config.Classes.Aim) =====
+
+	-- (each foe stands still, never strikes and goes for `prey`, if given; the fighter's first look picks)
+	local function firstPick(squad: { any }, foes: { any }, who: string, prey: { [string]: string }?): string
+		local fight = Combat.new(squad, foes, Rng.new(21), { moves = true })
+		for _, f in foes do
+			freeze(unitOf(fight, f.id), if prey and prey[f.id] then unitOf(fight, prey[f.id]) else nil)
+		end
+		run(fight, DT)
+		return unitOf(fight, who).target.id
+	end
+
+	T.test("each class goes for the foe its duty asks for", function()
+		-- a Warrior: the foe that heals its side before a fresh brute beside it
+		T.eq(
+			firstPick(
+				{ slime("w", "warrior") },
+				{ foe("a", { x = 8, z = 0 }), foe("h", { x = 8, z = 3, kind = "healer" }) },
+				"w"
+			),
+			"h"
+		)
+		-- a Mage: the bunch before the lone one
+		T.eq(
+			firstPick({ slime("m", "mage") }, {
+				foe("lone", { x = 10, z = -6 }),
+				foe("b1", { x = 10, z = 8 }),
+				foe("b2", { x = 12, z = 9 }),
+				foe("b3", { x = 11, z = 11 }),
+			}, "m"):sub(1, 1),
+			"b"
+		)
+		-- an Alchemist: the armoured one
+		T.eq(
+			firstPick(
+				{ slime("a", "alchemist") },
+				{ foe("soft", { x = 10, z = 0 }), foe("hard", { x = 10, z = 6, defence = 40 }) },
+				"a"
+			),
+			"hard"
+		)
+		-- a Ranger: the one hunting its Healer before one after nobody
+		T.eq(
+			firstPick(
+				{ slime("r", "ranger"), slime("h", "healer", { x = -10, z = 0 }) },
+				{ foe("idle", { x = 12, z = 0 }), foe("hunter", { x = 12, z = 5 }) },
+				"r",
+				{ hunter = "h" }
+			),
+			"hunter"
+		)
+	end)
+
+	T.test("a classed fighter changes target for a clearly better foe only, and not while it winds up", function()
+		local fight = Combat.new(
+			{ slime("r", "ranger"), slime("h", "healer", { x = -10, z = 0 }) },
+			{ foe("f1", { x = 12, z = 0 }), foe("f2", { x = 12, z = 5, hp = 90, maxHp = 100 }) },
+			Rng.new(22),
+			{ moves = true }
+		)
+		local r, h, f1, f2 = unitOf(fight, "r"), unitOf(fight, "h"), unitOf(fight, "f1"), unitOf(fight, "f2")
+		freeze(f1)
+		freeze(f2)
+		r.skillReady.piercing_shot = 1e9
+		r.target = f1
+		run(fight, 2.5)
+		T.eq(r.target, f1, "a little more health gone is no reason to change")
+		f2.target = h
+		run(fight, 2.5)
+		T.eq(r.target, f2, "a foe hunting the Healer is")
+	end)
+
 	-- ===== Step 4: independent Uncommon and Epic skills =====
 
 	-- Set just one skill ready so each rule can be tested without another unlocked skill stealing the next beat.
