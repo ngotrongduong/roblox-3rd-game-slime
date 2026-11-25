@@ -980,6 +980,67 @@ return function(T: any)
 		T.eq(r.target, f2, "a foe hunting the Healer is")
 	end)
 
+	-- ===== The team together (Config.Classes.Stand.DodgeMargin, Aim hurt and mobbed) =====
+
+	T.test("a slime steps off the ground a boss has marked round its target, and a Guardian holds its line", function()
+		local S, M = Config.Classes.Stand, Config.Dungeon.Move
+		local fight = Combat.new({
+			slime("g", "guardian", { x = 0, z = 0 }),
+			slime("g2", "guardian", { x = 1, z = 3 }),
+			slime("w", "warrior", { x = 1, z = -3, speed = 20 }),
+		}, { foe("b", { x = 3, z = 0 }) }, Rng.new(31), { moves = true })
+		local g, g2, w, b = unitOf(fight, "g"), unitOf(fight, "g2"), unitOf(fight, "w"), unitOf(fight, "b")
+		-- (its own blow not yet announced: a fighter winding up stands still)
+		w.skillReady.dash_strike, w.cooldown = 1e9, 5
+		g2.skillReady.taunt = 1e9
+		freeze(b, g)
+		b.skillNext, b.skillKey, b.cooldown = true, "bramblehorn", 1.2
+		run(fight, 1)
+		local function from(u: any): number
+			return math.sqrt((u.x - g.x) ^ 2 + (u.z - g.z) ^ 2)
+		end
+		T.ok(from(w) >= M.SplashStuds, "the Warrior is out: " .. from(w))
+		T.ok(from(w) <= M.SplashStuds + S.DodgeMargin + 0.5, "and only just: " .. from(w))
+		T.ok(from(g2) < M.SplashStuds, "the other Guardian stays: " .. from(g2))
+		-- (ground it cannot leave in time is not worth leaving: it fights on)
+		local late = Combat.new({
+			slime("g", "guardian", { x = 0, z = 0 }),
+			slime("w", "warrior", { x = 1, z = -3, speed = 20 }),
+		}, { foe("b", { x = 3, z = 0 }) }, Rng.new(31), { moves = true })
+		local lw, lb = unitOf(late, "w"), unitOf(late, "b")
+		lw.skillReady.dash_strike, lw.cooldown = 1e9, 5
+		freeze(lb, unitOf(late, "g"))
+		lb.skillNext, lb.skillKey, lb.cooldown = true, "bramblehorn", 0.2
+		local x0, z0 = lw.x, lw.z
+		run(late, 0.15)
+		T.ok(math.sqrt((lw.x - x0) ^ 2 + (lw.z - z0) ^ 2) < 0.2, "it does not run from a blow it cannot get out of")
+	end)
+
+	T.test("a Guardian goes for the foe on a hurt or mobbed team-mate", function()
+		-- two foes on one Warrior, one foe (a little nearer) on the other: the Guardian peels the mobbed one
+		T.eq(
+			firstPick({
+				slime("g", "guardian"),
+				slime("w1", "warrior", { x = 0, z = 10 }),
+				slime("w2", "warrior", { x = 0, z = -10 }),
+			}, {
+				foe("lone", { x = 4, z = -6 }),
+				foe("m1", { x = 4, z = 7 }),
+				foe("m2", { x = -4, z = 7 }),
+			}, "g", { lone = "w2", m1 = "w1", m2 = "w1" }):sub(1, 1),
+			"m"
+		)
+		-- one foe on a hurt Warrior, one on a fresh one, as near: the hurt one's
+		T.eq(
+			firstPick({
+				slime("g", "guardian"),
+				slime("w1", "warrior", { x = 0, z = 10, hp = 30, maxHp = 100 }),
+				slime("w2", "warrior", { x = 0, z = -10 }),
+			}, { foe("on1", { x = 4, z = 6 }), foe("on2", { x = 4, z = -6 }) }, "g", { on1 = "w1", on2 = "w2" }),
+			"on1"
+		)
+	end)
+
 	-- ===== Step 4: independent Uncommon and Epic skills =====
 
 	-- Set just one skill ready so each rule can be tested without another unlocked skill stealing the next beat.

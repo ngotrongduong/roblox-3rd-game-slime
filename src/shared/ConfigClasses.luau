@@ -451,6 +451,10 @@ return {
 		-- its side, goes to stand `besideStuds` from the Healer, on its far side from the nearest foe, until it is healed
 		-- past `back`. It still strikes whatever comes into its reach.
 		Retreat = { below = 0.3, back = 0.55, besideStuds = 4 },
+		-- Marked ground (step 3, docs/WEAPONS.md §5d): a classed slime other than a Guardian steps DodgeMargin studs out of
+		-- a foe's telegraphed special (one with a `windup`) about to land on it, when it can get out before the blow lands,
+		-- and waits there until it has; never out of a blow aimed at itself (it is struck wherever it goes).
+		DodgeMargin = 1.5,
 	},
 	-- Whom each class strikes (the class brains, step 2, the owner 2026-11-26; docs/WEAPONS.md §5c). Positional fights only.
 	-- A foe's score: 1, less `Near` for each stud it stands past the striker's reach, plus by class each weight times:
@@ -461,6 +465,8 @@ return {
 	--   ranged  1 when it strikes from past Stand.MeleeReach
 	--   armour  its DEF / (DEF + ArmourK)
 	--   crowd   each other foe within CrowdStuds of it
+	--   hurt    1 when it is after a team-mate under HurtBelow of its health (step 3: help the one in trouble)
+	--   mobbed  1 when it is after a team-mate that MobCount or more foes are after (step 3)
 	-- and a Warrior loses LeashCost for each stud the foe stands past Leash from its team's middle.
 	-- Each class looks again every Rethink seconds (not while it winds up a blow) and takes a new target only when it
 	-- scores Switch (a share) more than the one it has, so it does not hop between foes.
@@ -472,13 +478,15 @@ return {
 		LeashCost = 0.15,
 		Rethink = 1,
 		Switch = 0.25,
+		HurtBelow = 0.5,
+		MobCount = 2,
 		Weights = {
-			guardian = { hunts = 3, low = 0.3 },
-			warrior = { low = 1.5, heals = 1, ranged = 0.5, hunts = 1 },
-			ranger = { low = 1, ranged = 1, hunts = 1.5, me = 1, heals = 1 },
-			mage = { crowd = 0.6, low = 0.5, hunts = 1, me = 1 },
+			guardian = { hunts = 3, low = 0.3, mobbed = 1.5, hurt = 1 },
+			warrior = { low = 1.5, heals = 1, ranged = 0.5, hunts = 1, mobbed = 0.5 },
+			ranger = { low = 1, ranged = 1, hunts = 1.5, me = 1, heals = 1, hurt = 1 },
+			mage = { crowd = 0.6, low = 0.5, hunts = 1, me = 1, hurt = 0.5 },
 			healer = { me = 1, hunts = 0.5, low = 0.5 },
-			alchemist = { armour = 1, heals = 1, crowd = 0.4, low = 0.5, me = 1, hunts = 0.5 },
+			alchemist = { armour = 1, heals = 1, crowd = 0.4, low = 0.5, me = 1, hunts = 0.5, hurt = 0.5 },
 		},
 	},
 }

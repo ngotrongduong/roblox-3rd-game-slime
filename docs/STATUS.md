@@ -1,5 +1,16 @@
 # Status
 
+## 2026-11-26 — class brains, step 3: the team together (the owner: "Làm bước 3")
+
+- Classed slimes step off the ground a boss or mini-boss marks before its special lands (not the target, not a
+  Guardian, only when they can get out in time) and wait at its edge; Guardians, Warriors, Rangers, Mages and
+  Alchemists favour a foe on a hurt or mobbed team-mate (`docs/WEAPONS.md` §5d, `Config.Classes.Stand.DodgeMargin`,
+  `Config.Classes.Aim` `hurt`/`mobbed`, `Combat` `markedOf`, `walkRate`, `aimScore`).
+- Proved: `check.ps1` CHECK OK (889 tests, 2 new in `tests/spec/classes.luau`); `types.ps1` TYPES OK on Combat;
+  class_sim dungeon step 2 vs step 3 in §5d (RRRR 18 -> 20, bramble GWRH 37 -> 40, GGGG 13 -> 11, the rest unchanged);
+  Play in MapWork: the `late` team through all 10 waves of meadow level 5 with no game error on server or client.
+- Not verified: the dodge seen by eye in Studio (the debug team wins before a boss winds up long enough to watch).
+
 ## 2026-11-26 — class brains, step 2: whom each class strikes (the owner: "Làm bước 2")
 
 - A classed slime in a positional fight scores every foe by its class and goes for the best; it looks again every
@@ -10,7 +21,6 @@
   MapWork: team 1 of the `late` preset (Warrior, Guardian, Ranger, Mage, level 80) against the level-76 pack p3x6 in the
   open world: no game errors on server or client, the Guardian stood between the pack and the Ranger and Mage.
 - Not verified: a Studio fight long enough to watch a target change or a fall-back (every debug team wins in seconds).
-- Next: step 3 (the team acting together, keeping off marked ground) when the owner says so.
 
 ## 2026-11-26 — class brains, step 1: where each class stands (the owner: "nâng cấp AI chiến thuật cho từng class")
 

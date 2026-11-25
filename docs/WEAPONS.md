@@ -298,6 +298,22 @@ GGHA 22 -> 23, RRRR 18, WRMA 17 unchanged, GWRH wood 24 -> 23, GWRH bramble 40 -
 37% -> 34%). Tried and dropped: a walk cost of 0.1 a stud (HHHH 0, AAAA 3), a Warrior weight for foes after itself
 (it let go of its target), heavier Warrior weights for healers and ranged foes (WRMA 16).
 
+### 5d. The team together (class brains, step 3, the owner 2026-11-26)
+
+- **Off marked ground.** When a foe announces a special with a `windup` (a boss's or a mini-boss's: an "all" round
+  itself, a splash or a bomb round its target), every classed slime inside it but the target and the Guardians steps
+  `Config.Classes.Stand.DodgeMargin` (1.5) studs past its edge, if its walk gets it there before the blow lands, and
+  waits there until it has (`Combat` `markedOf`, the first move of `stand`). A blow it cannot get out of in time is not
+  run from; the target is struck wherever it goes; a Guardian holds its line. A slime winding up its own blow stands
+  still as before. A binder's puddle only slows, so it is not run from.
+- **Help for a team-mate** (`Config.Classes.Aim`): a foe after a team-mate under half health (`HurtBelow`) or after a
+  team-mate that 2 foes or more are on (`MobCount`) scores more: Guardian hurt 1 and mobbed 1.5, Warrior mobbed 0.5,
+  Ranger hurt 1, Mage and Alchemist hurt 0.5. A fighter's own trouble counts as `me`, not here.
+
+Measured as §5b, step 2 -> step 3: RRRR 18 -> 20, GWRH bramble 37 -> 40, GGGG 13 -> 11 (Guardians alone gain nothing
+from dodging and now split to help each other); GWRH wood 23, GMMH 25, GGHA 23, WRMA 17, WWWW 16, MMMM 17, HHHH 9,
+AAAA 7 unchanged.
+
 ## 6. Team sheet: formation and fight mode
 
 The team sheet (a team chip opens it, 2026-11-12) shows the four slimes where they will stand: front, middle and back

@@ -632,6 +632,21 @@ local function aimScore(fight: Fight, u: Unit, foe: Unit): number
 		if w.me and prey == u then
 			score += w.me
 		end
+		-- (help for a team-mate; a fighter under attack itself has `me`)
+		if w.hurt and prey ~= u and prey.hp < prey.maxHp * A.HurtBelow then
+			score += w.hurt
+		end
+		if w.mobbed and prey ~= u then
+			local on = 0
+			for _, other in fight.units do
+				if other.side == foe.side and other.hp > 0 and other.target == prey then
+					on += 1
+				end
+			end
+			if on >= A.MobCount then
+				score += w.mobbed
+			end
+		end
 	end
 	if w.heals and ((Config.Combat.Heals :: any)[foe.role] or foe.class == "healer") then
 		score += w.heals
@@ -2020,6 +2035,15 @@ local function free(fight: Fight, mover: Unit, target: Unit?, x: number, z: numb
 	return true
 end
 
+-- How fast a fighter walks now, in studs a second (a stung one slowly).
+local function walkRate(fight: Fight, u: Unit): number
+	-- (monsters walk faster; in a fair fight, the Arena's, both sides are slimes and walk alike)
+	local speed = Combat.walkSpeed(u.speed, u.side ~= "squad" and not fight.fair)
+		* (if u.slowUntil > fight.seconds then 1 - u.slowBy else 1)
+		* u.moveMul
+	return math.max(speed, 1e-3)
+end
+
 -- One step of a walk toward (x, z), at the fighter's own speed (a stung one slowly), facing `toward`. Given `reach`, it
 -- stops part way where `toward` comes within it, and says whether it is in reach now. A "move" event goes out when it
 -- sets off, or every SyncSeconds of a long walk.
@@ -2033,11 +2057,7 @@ local function stepTo(
 	events: { Event },
 	reach: number?
 ): boolean
-	-- (monsters walk faster; in a fair fight, the Arena's, both sides are slimes and walk alike)
-	local speed = Combat.walkSpeed(u.speed, u.side ~= "squad" and not fight.fair)
-		* (if u.slowUntil > fight.seconds then 1 - u.slowBy else 1)
-		* u.moveMul
-	speed = math.max(speed, 1e-3)
+	local speed = walkRate(fight, u)
 	local gx, gz = x - u.x, z - u.z
 	local left = math.sqrt(gx * gx + gz * gz)
 	local travel = math.min(speed * dt, left)
@@ -2290,12 +2310,67 @@ local function havenOf(fight: Fight, u: Unit): Unit?
 	return best
 end
 
+-- The marked ground `u` stands on or just beside (within Config.Classes.Stand.DodgeMargin of its edge, so it does not
+-- walk back in) and can leave in time: the centre and radius of a foe's telegraphed special (one with a `windup`) about
+-- to land round its target (a splash or a bomb; not when `u` is that target: it is struck wherever it goes) or round
+-- itself (an "all"); nil when there is none. (A binder's puddle only slows: not worth leaving the fight for.)
+local function markedOf(fight: Fight, u: Unit): (number?, number?, number?)
+	local margin = Config.Classes.Stand.DodgeMargin
+	for _, foe in fight.units do
+		local s = if foe.side ~= u.side
+				and foe.hp > 0
+				and foe.aimed
+				and foe.skillNext
+			then (Config.Combat.Skills :: any)[foe.skillKey]
+			else nil
+		if s and s.windup then
+			local cx, cz, r = nil, nil, nil
+			local prey = foe.target
+			if s.kind == "all" then
+				cx, cz, r = foe.x, foe.z, Config.Dungeon.Move.AreaStuds
+			elseif prey and prey ~= u and (s.kind == "splash" or s.kind == "bomb") then
+				cx, cz, r = prey.x, prey.z, s.radius or Config.Dungeon.Move.SplashStuds
+			end
+			if cx and cz and r then
+				local d = math.sqrt((u.x - cx) ^ 2 + (u.z - cz) ^ 2)
+				if d < r + margin and r + margin - d <= walkRate(fight, u) * math.max(foe.cooldown, 0) then
+					return cx, cz, r
+				end
+			end
+		end
+	end
+	return nil, nil, nil
+end
+
 -- How a classed fighter moves this step by its class, before it would walk to its target as any fighter does: falling
 -- back to its Healer, a Ranger stepping back from a melee foe, a Healer or Alchemist running to its shield, or taking
 -- its place. True or false: it moved by its class and its target is (not) in reach; nil: it walks as any fighter does.
 local function stand(fight: Fight, u: Unit, target: Unit, dt: number, events: { Event }): boolean?
 	local S = Config.Classes.Stand
 	local reach = reachOf(u)
+	-- (off marked ground first; a Guardian holds its line)
+	if u.class ~= "guardian" then
+		local cx, cz, r = markedOf(fight, u)
+		if cx and cz and r then
+			local dx, dz = u.x - cx, u.z - cz
+			local d = math.sqrt(dx * dx + dz * dz)
+			if d < 1e-6 then
+				dx, dz, d = u.x - target.x, u.z - target.z, distance(u, target)
+				if d < 1e-6 then
+					dx, dz, d = 1, 0, 1
+				end
+			end
+			if d >= r then
+				-- (already off it: it waits at the edge until the blow has landed)
+				u.walking = false
+			else
+				local out = r + S.DodgeMargin
+				local x, z = keepIn(fight, cx + dx / d * out, cz + dz / d * out)
+				stepTo(fight, u, target, x, z, dt, events)
+			end
+			return distance(u, target) <= reach + 1e-4
+		end
+	end
 	local haven = havenOf(fight, u)
 	if haven then
 		local foes = foesOf(fight, u)
