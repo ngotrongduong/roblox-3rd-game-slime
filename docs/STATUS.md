@@ -13,6 +13,10 @@
   (3.4 / 3.0 m, 0.3 m taller an era); a sunflower row along the field's far side; birch and maple among the shade trees,
   the wildflowers among the flower clumps; the pond's drawn reeds are cattails, lily pads off them, its bank stones
   boulders. The old pieces stand in while the meshes load.
+- Then the owner: the many-coloured maple "không hợp với những cây chúng ta đang dùng", so it went, and the apple and
+  plum went too: the orchard is back to the era's own FruitTree, changing with the village's level. Instead of the maple,
+  our own round trees with golden (YasuTree13) and red (YasuTree06) leaves; a grove of three is now one kind (a red tree
+  among green ones read as a red splash in one crown). Seen in Play at level 40.
 - Verified: CHECK OK; a Play at village level 40 measured every piece (bench 0.95 m, well 1.86 m, apple 4.3 m,
   sunflowers 1.8-2.0 m, cattails 1.0-1.2 m); the scale-checker answered SCALE OK. Types: 12 findings, all in
   DockStages and Dungeon (not this change).

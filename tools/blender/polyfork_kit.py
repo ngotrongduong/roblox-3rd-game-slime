@@ -39,9 +39,7 @@ PIECES = [
 	("PfLilyPad", NAT + "lily-pad.glb", 1, False, None),
 	("PfBoulder", NAT + "boulder-large.glb", 1, False, None),
 	("PfBirch", NAT + "birch-tree.glb", 1.2, False, None),
-	("PfMaple", NAT + "maple-tree.glb", 1.2, False, None),
-	("PfApple", FARM + "apple-tree.glb", 1, False, None),
-	("PfPlum", FARM + "plum-tree.glb", 1, False, None),
+	# (the maple, apple and plum went, 2026-11-25: the owner kept our own trees, tinted, and the era fruit trees)
 ]
 COLOURS = {}  # key -> {slot: (r, g, b) 0-255}
 

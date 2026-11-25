@@ -225,35 +225,14 @@ function VillageFarm.build(m: Instance, frame: CFrame, era: number, s: number)
 	end
 
 	-- ===== the orchard: two rows of trees, 14 studs (5 m) apart =====
-	-- (the owner, 2026-11-25, approved the Polyfork apple and plum trees planted in the ground for the potted ones: an
-	-- apple 3.4 m and a plum 3.0 m when young, each era 0.3 m taller, so the orchard grows with the village; the old
-	-- potted tree stands in while their meshes have not loaded)
+	-- (the era's own fruit tree, changing with the village's level: the owner, 2026-11-25, kept these over the Polyfork
+	-- apple and plum trees)
 	if has(F.Orchard) then
 		local o = P.Orchard
 		local eo = eraOf(F.Orchard)
-		local grow = 0.3 * (eo - 1)
-		for i, x in { o[1] + 9, o[2] - 9 } do
+		for _, x in { o[1] + 9, o[2] - 9 } do
 			for z = o[3] + 8, o[4] - 6, 14 do
-				local yaw = (x * 7 + z * 13) % 360
-				local apple = (i + math.floor((z - o[3]) / 14)) % 2 == 0
-				local tree = place(
-					m,
-					frame * CFrame.new(x, 0, z) * CFrame.Angles(0, math.rad(yaw), 0),
-					if apple then "PfApple" else "PfPlum",
-					0,
-					0,
-					((if apple then 3.4 else 3.0) + grow) * M,
-					12
-				)
-				if tree then
-					for _, d in tree:GetDescendants() do
-						if d:IsA("BasePart") then
-							d.CanCollide, d.CanTouch, d.CanQuery = false, false, false
-						end
-					end
-				else
-					wear(eo, `FruitTree{eo}`, x, z, yaw, TREE_K, TREE_OWN)
-				end
+				wear(eo, `FruitTree{eo}`, x, z, (x * 7 + z * 13) % 360, TREE_K, TREE_OWN)
 			end
 		end
 	end

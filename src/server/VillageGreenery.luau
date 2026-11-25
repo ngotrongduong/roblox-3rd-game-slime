@@ -37,9 +37,11 @@ for _, n in { 1, 5, 6, 13, 15 } do
 	-- (drawn slim; the references' trees are wide)
 	table.insert(TREES, entry(string.format("YasuTree%02d", n), G.Tree, LEAF, false, 1.4))
 end
--- (the Polyfork birch and maple the owner approved, 2026-11-25, for variety among the round trees)
+-- (the Polyfork birch, the owner, 2026-11-25, for variety among the round trees; its many-coloured maple went, "không
+-- hợp với những cây chúng ta đang dùng": our own round trees with golden and red leaves instead)
 table.insert(TREES, entry("PfBirch", G.Tree))
-table.insert(TREES, entry("PfMaple", G.Tree))
+table.insert(TREES, entry("YasuTree13", G.Tree, { rgb(240, 192, 64), rgb(230, 172, 50) }, false, 1.4))
+table.insert(TREES, entry("YasuTree06", G.Tree, { rgb(218, 96, 58), rgb(204, 76, 52) }, false, 1.4))
 local BUSHES: { Entry } = {
 	entry("YasuBush01", G.Bush, BUSH_GREEN),
 	entry("QtBush_Common_Green", G.Bush, nil, true),
@@ -279,10 +281,12 @@ function VillageGreenery.build(m: Instance, frame: CFrame, ground: Ground)
 				made += 1
 				ground.claim(p, room)
 				-- three trees round its middle, bushes under them, flowers on its sunny edge, a rock
+				-- (one kind a grove: a red tree among green ones read as a red splash in one crown, 2026-11-25)
+				local kind = { TREES[rng:NextInteger(1, #TREES)] }
 				local turn = rng:NextNumber(0, math.pi * 2)
 				for k = 0, 2 do
 					local a = turn + k * math.pi * 2 / 3
-					stand(folder, frame, TREES, p + Vector3.new(math.cos(a), 0, math.sin(a)) * 4.5, rng)
+					stand(folder, frame, kind, p + Vector3.new(math.cos(a), 0, math.sin(a)) * 4.5, rng)
 				end
 				for k = 0, 2 do
 					local a = turn + math.pi / 3 + k * math.pi * 2 / 3
