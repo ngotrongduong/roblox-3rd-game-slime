@@ -20,9 +20,14 @@
   victory stinger; a sheet opened with its sound. Fixed in the test: the fight preload passed id strings (read as images),
   and one fountain's jets took all six loop slots (sources of a kind within 25 studs now count once).
 - Not verified: anything by ear (the mix, loudness, timing), farm work sounds (the test farm's slimes did no work),
-  hatches, upgrades, the Arena, a phone. Weak picks to replace from free CC0 sources (the owner, 2026-11-25): bow
-  release, kit throw, dark/nature/wind skills, ice voice, curse, stun, war drum, rod cast, hoe, harvest, sizzle, buy,
-  songbirds, gust, frog, mill, forge. No volume or mute setting yet.
+  hatches, upgrades, the Arena, a phone. No volume or mute setting yet.
+- 2026-11-26, the weak picks replaced with free CC0 recordings (the owner: "Yes, replace them"): bow release, kit throw,
+  dark/nature/wind skills, ice voice, curse, stun, war drum, rod cast, dig, harvest, sizzle, buy, songbirds, gust, frog,
+  mill, forge: 64 takes from BigSoundBank, OpenGameArt and Kenney, prepared with ffmpeg, uploaded to the owner's account,
+  all Approved; sources and licences in `art/sounds/SOURCES.md`, originals in `art/library/sounds/` (gitignored).
+  Proved: all 64 load in Studio (PreloadAsync Success), `check.ps1` CHECK OK (881 tests). Not verified by ear. Still
+  approximate: harvest (twig snap + rustle), rod cast (whoosh + reel), stun (bells), mill (a watermill), forge (fire, no
+  bellows), frog (quiet originals boosted).
 
 ## 2026-11-25 — Arena: fights in the Arena scene, the team is a village team (the owner's two bugs)
 

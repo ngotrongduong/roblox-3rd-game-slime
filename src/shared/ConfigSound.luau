@@ -253,16 +253,16 @@ return {
 
 	-- Calls: single sounds, 1-6 s.
 	Calls = {
-		-- Macaw 1 1s, Parakeet Chirps 3 4s, Hawk Bird Screeching Calls 2s (small-bird calls were not found)
-		birds = { 9116332677, 9117236763, 9125598512 },
+		-- Free CC0 BigSoundBank: bsb_robin1, bsb_robin2, bsb_robin5, bsb_blackbird5, bsb_blackcap1
+		birds = { 93976173389703, 123723950700327, 80732099986794, 100470893192652, 99233935211744 },
 		-- Owl Hooting Reverberant Several 1, 2, 3 (5-6s)
 		owl = { 9117181540, 9117181886, 9117181875 },
 		-- Raven 11 1s, 3, 4, 1, 2 2s, 12 3s
 		crow = { 9118066964, 9118066014, 9118066001, 9118065622, 9118065645, 9118067222 },
-		-- Flag Flap Pitched Down 3 6s (no clean wind gust found)
-		gust = { 9114461960 },
-		-- Comic Frog Croaks Ribbit 1 4s, 22 2s, 7 2s, 24 3s
-		frog = { 9113857393, 9113858648, 9113857745, 9113858819 },
+		-- Free CC0 BigSoundBank: bsb_gust_a/b/c/d (real wind, shaped into single gusts)
+		gust = { 91445364257715, 102664667824951, 74258175459970, 111644819132993 },
+		-- Free CC0: oga_croak1, oga_croak3, oga_croak4 (OpenGameArt Frog Croaks), bsb_one_frog
+		frog = { 134705640053584, 114059126186395, 81135519890887, 121865183596234 },
 		-- Wood Door Creak Squeak 2 2s, Wood Strain Stress Creaking 6s, Wood Crack Thick Splintering 6s,
 		-- Wood Groan Creak 1s, Bow Stretches Wood Creaking 1s
 		forest = { 9120839010, 9126282474, 9126239755, 9120881979, 9125407481 },
@@ -280,14 +280,14 @@ return {
 		fountain = { 9120557629, 9120557693 },
 		-- Calm Water Lap 1 44s, Active Water Lap 3 48s
 		pond = { 9113665479, 9112737853 },
-		-- Wooden Gear 2 59s (best wheel creak found)
-		mill = { 9112908255 },
+		-- Free CC0 BigSoundBank: bsb_watermill_a, bsb_watermill_b (Watermill, two 40s cuts)
+		mill = { 75517427340651, 105939188903057 },
 		-- Fireplace Constant Burning Flame 1 36s, 4 43s
 		fire = { 9112780193, 9112780462 },
 		-- Wind Whipped Fire 1 36s, 2 42s
 		torch = { 9112906396, 9112906577 },
-		-- Fireplace Constant Burning Flame 2 36s, Fire Whoosh 2 56s (bellows stand-in)
-		forge = { 9112780438, 9112780691 },
+		-- Free CC0 BigSoundBank: bsb_branching_fire, bsb_wood_stove (roaring fire, two 30s cuts)
+		forge = { 132953785268145, 116425065693594 },
 		-- Fight Crowd Walla 3 66s, Fight Crowd 2 36s, Crowd Cheer And Applause 2 80s
 		crowd = { 9112780037, 9112779997, 9112766203 },
 		-- Giant Flag Flap 2 27s, Flag Flap Pitched Down 4 27s
@@ -307,14 +307,14 @@ return {
 		["swing.shield"] = { 9120729337, 9119594493, 9120720141 },
 		-- Bow Stretches Wood Creaking Ripping Tearing, five takes
 		["bow.draw"] = { 9125407481, 9125406760, 9125405369, 9125406910, 9125407239 },
-		-- Arrow Out Whooshing Pass By 1, Crossbow Fire 2 (no clean bow twang found)
-		["bow.release"] = { 9113166206, 9114002548 },
+		-- Free CC0: oga_longbow (English Longbow Shoot), oga_recurve (Scythian Recurve Shoot), bsb_archery, oga_longbow_hi (longbow pitched up)
+		["bow.release"] = { 131724061756019, 122817274852641, 119282135080860, 135659069747084 },
 		-- Dowel Swish Bamboo Thick, four takes
 		["swing.staff"] = { 9125496397, 9125496394, 9125495641, 9125495901 },
 		-- Magic Zoom Up Sharp Tubular Whoosh, four takes
 		["cast.focus"] = { 9125648149, 9125647922, 9125648137, 9125647528 },
-		-- Knife Swoosh Thick Gunshot Like Throw, Swoosh Pack takes (weak)
-		["throw.kit"] = { 9125620110, 9119738004, 9119737250 },
+		-- Free CC0 BigSoundBank: bsb_whoosh4, bsb_whoosh7, bsb_whoosh8
+		["throw.kit"] = { 133903037390735, 78961672481430, 103600935625223 },
 		-- Whoosh By Fast Airy Swooshing Whipping Thuds x4, Jump Swish 1
 		["swing.body"] = { 9126229280, 9126229490, 9126229255, 9126229005, 9114890978 },
 
@@ -355,10 +355,10 @@ return {
 		["charge.holy"] = { 9125635430, 9125635650, 9125635426 },
 		-- Bubble Magic Many Gurgly Floating By x3 (3s), Bubbles Big Deep Bloop Swells 4s
 		["charge.acid"] = { 9125408740, 9125408763, 9125409068, 9125337817 },
-		-- Wood Creak 5 5s, Wood Strain Stress Creaking 6s, Rope Stress 3 6s (weak)
-		["charge.nature"] = { 9120830213, 9126282474, 9118718984 },
-		-- Pulsing Tone Buzzy Mid Range Synth 9 2s, 3s (synth, weak)
-		["charge.dark"] = { 9117960045, 9117960865 },
+		-- Free CC0 BigSoundBank: bsb_shrub_rustle, bsb_tree_creak, bsb_tall_grass (swelled)
+		["charge.nature"] = { 104249974787487, 71567464568217, 97192192032468 },
+		-- Free CC0 BigSoundBank: bsb_thunder2_low, bsb_thunder3_low, bsb_drone_low (low rumble, swelled)
+		["charge.dark"] = { 111586451299956, 116902638816382, 124939605129372 },
 		-- Blade On Blade Metal Shing Scrape 12, 11, Shing Ringy 2, 4, 1
 		["charge.war"] = { 9113450910, 9113450908, 9119076600, 9119076918, 9119076604 },
 		-- Manacles Metal Clangs 3, 4, Chains And Metal Impacts 4
@@ -377,10 +377,10 @@ return {
 		["release.acid"] = { 9126173489, 9126173487, 9119478389 },
 		-- Wood Crack Snapping Splintering 1 4s, Branch Snap 7, 1, 5
 		["release.nature"] = { 9120827162, 9113582284, 9113581977, 9113582134 },
-		-- Pulsing Tone Buzzy 14 (synth), Thunder With Lion Roar Growl Low Rumble 2s
-		["release.dark"] = { 9117960506, 9126100173 },
-		-- Fast Pass By Airy Whooshes Windy 7 2s, 6 1s, 11 1s
-		["release.wind"] = { 9114375608, 9114373909, 9114375777 },
+		-- Free CC0 BigSoundBank: bsb_dark_a, bsb_dark_b, bsb_dark_c (pitched-down whoosh over thunder)
+		["release.dark"] = { 104872431756840, 93383428986445, 139261397723693 },
+		-- Free CC0 BigSoundBank: bsb_whirl_a (slowed whoosh over wind), bsb_whirl_b, bsb_whirl_c
+		["release.wind"] = { 120634903613828, 74456257705674, 104801702413455 },
 		-- Arrow By And Hit 16, Arrow Pass Bys Zooming Past 8, Arrow Out Whooshing Pass By 1, Arrow By And Hit 11
 		["release.volley"] = { 9113158729, 9113168252, 9113166206, 9113158358 },
 
@@ -402,14 +402,14 @@ return {
 		heal = { 9114369623, 9125635297, 9116395424 },
 		-- Power Up Sweeteners 3, 12, 17, 14
 		buff = { 9117887138, 9117886252, 9117886786, 9117885276 },
-		-- Magic Tone Falling Shimmer Flanged 3, Magic Vocal Hiss Sharp Aggressive Bursts 3, 2 (weak)
-		curse = { 9116418035, 9116427793, 9116428382 },
+		-- Free CC0 BigSoundBank: bsb_hiss_a, bsb_hiss_b, bsb_hiss_c (steam hiss pitched down)
+		curse = { 91451058044706, 93726422173131, 102846304693240 },
 		-- Magic Glow Short Pulsing Bursts x3, Magic Tone Sharp Synthesized Ringing Bursts
 		shield = { 9116393512, 9116393765, 9116393589, 9125643572 },
 		-- Shield Clang 1, Shield Impacts 2 2s, Shield Impacts 14 3s
 		taunt = { 9119072660, 9119074309, 9119075384 },
-		-- Lightning Flashes Quick Electrical Bursts 36, 47, 21 (electric, weak)
-		stun = { 9116274415, 9116278962, 9116276946 },
+		-- Free CC0 BigSoundBank: bsb_bronze_bell, bsb_small_bell (both with vibrato), bsb_chimes_dream
+		stun = { 93161636486775, 129231945398016, 130429307877931 },
 		-- Ice Cracks 2, Ice Crackle Large Block Cracks 1, Ice Freeze Large Piece Crackles 6s
 		slow = { 9114858761, 9114858583, 9125611312 },
 
@@ -434,8 +434,8 @@ return {
 		["voice.bird"] = { 9125598512, 9125598509, 9117889959, 9117890291, 9113981782 },
 		-- Rock Scrape Deep Grinding Impacts 3, 25, 27, 17
 		["voice.stone"] = { 9118664620, 9118667548, 9118667571, 9118666839 },
-		-- Ice Cracks 2 6s, Dry Ice Screams 3 6s, Bowl Lower Pitched 5, Wood Creak 5 (weak)
-		["voice.ice"] = { 9114858761, 9114196127, 9113559651, 9120830213 },
+		-- Free CC0 BigSoundBank: bsb_ice_groan_a/b/c (cracking ice pitched down, a with tree creak)
+		["voice.ice"] = { 90051424368211, 76135175601445, 71283029326090 },
 		-- Fire Whoosh 4 6s, Fire Burst 2 6s, Fireball Burning Whoosh By 2
 		["voice.fire"] = { 9114439216, 9114431677, 9114428748 },
 		-- Wood Creaks 23, Wood Strain Stress Metal Creaking 6s, Wood Door Creak Squeak 1 5s
@@ -447,8 +447,8 @@ return {
 		["voice.boss"] = { 9113987603, 9120029810, 9126101506, 9125629454, 9113980512 },
 
 		-- Flow
-		-- Drum Hollow Hits On Object 2, Drum Tom Tom Single Hits x2, Drum Hollow Hits 8 (war drum stand-ins)
-		["fight.start"] = { 9114189982, 9125514674, 9125514525, 9114190253 },
+		-- Free CC0 BigSoundBank: bsb_bass_tom_a, bsb_bass_tom_b, bsb_medium_tom (toms pitched down into war drums)
+		["fight.start"] = { 83940205086718, 106977246946180, 81475126423826 },
 		-- Horn Blow 6 6s, 12 4s, 1 6s
 		["fight.wave"] = { 9114820307, 9114821239, 9114819248 },
 		-- Gong Hit Resonant Trail 1 7s, Gong Chinese Style Single Hits 7s, Resonant Trail 2, 3
@@ -469,26 +469,26 @@ return {
 		breed = { 9119802022, 9119802009, 9116395089, 9126073001 },
 		-- Pig Gross Effects 4 3s, 2, Eating Chips 1 5s, Oral Foley Mouth Clicks 19
 		eat = { 9117343123, 9117342888, 9114224859, 9117165467 },
-		-- Rope And Water Pulling Out Hard Yanks 1 3s, Rope 1 2s, Rope Stress 3 (weak)
-		["fish.cast"] = { 9118711394, 9118709226, 9118718984 },
+		-- Free CC0 BigSoundBank: bsb_cast_a/b/c (whoosh or whip crack with fishing reel line)
+		["fish.cast"] = { 119795585516606, 97702127103389, 110417893108515 },
 		-- Water Drips Water Plops Into Plastic Tray x4
 		["fish.plop"] = { 9120544295, 9120544548, 9120544541, 9120544305 },
 		-- Fishing Reel 6, 5, 4, 2
 		["fish.reel"] = { 9114452629, 9114451733, 9114452858, 9114451552 },
 		-- Splash Thunking Impact 1, 5, Water Movement Body Out Of Liquid 1, Splash Deep Thunking Impact 3
 		["fish.catch"] = { 9119481909, 9119482201, 9120573000, 9119478389 },
-		-- Dirt Dig Dirt Throws From Shovel 1, 12, 2, 3 (weak: shovel, not hoe)
-		dig = { 9114083260, 9114083746, 9114083394, 9114083373 },
+		-- Free CC0 BigSoundBank: bsb_dig_a/b/c/d (Dig With a Shovel, four strokes)
+		dig = { 99581558124794, 140095025065886, 122774030808864, 84634077823059 },
 		-- Dirt Throw 2, Prop Dirt Drag 2, Prop Dirt Drag 1
 		plant = { 9114116826, 9117932499, 9117932477 },
 		-- Watering Can Slosh Constant 5, 3, 10, 2
 		water = { 9120565938, 9120565787, 9120566187, 9120565620 },
-		-- Prop Dirt Drag 4, 8, 7 (weak)
-		harvest = { 9117932765, 9117937176, 9117934425 },
+		-- Free CC0 BigSoundBank: bsb_pull_a/b/c (root snap over grass rustle; no real pulled-vegetable recording found)
+		harvest = { 133575353798237, 115079958158601, 101363046873441 },
 		-- Wood Chopping Exterior Single Hits 4, Wood Impacts 13, Grill Hits Metal Spatula On Skillet, Pot Lid Hit 12
 		chop = { 9120809783, 9120916820, 9125595336, 9116661148 },
-		-- Termite Sprays Acid Hissing Bursts 2, 3, Water Spray 2 3s (hiss stand-in, weak)
-		sizzle = { 9119991930, 9119991802, 9120591425 },
+		-- Free CC0 BigSoundBank: bsb_fry_a, bsb_fry_b (frying pan), bsb_pan_rissole
+		sizzle = { 140725573511719, 78292222683888, 86125083386446 },
 		-- Punching Bag Hits 22, 20, 14, 7, 3
 		["train.hit"] = { 9117969420, 9117969314, 9117968656, 9117967965, 9117967642 },
 		-- Handsaw Cuts Wood 1 5s, 2 4s, Cu 4 2s, Hammer Nail Into Wood 1 3s, Metal Pole Impact With Wrench 2
@@ -501,8 +501,8 @@ return {
 		["book.open"] = { 9118833698, 9118837363, 9118835414, 9113721446 },
 		-- Scrapbook Open And Turn Pages 6, 10, 5, 12, 13
 		page = { 9118835650, 9118836085, 9118835637, 9118836218, 9118836375 },
-		-- Keys Movement 5, Belt Buckle Handle 3, Pants Metal Fastener Clink 2, Cash Drop 7 (purse stand-ins)
-		buy = { 9116178250, 9113422618, 9117200325, 9113726620 },
+		-- Free CC0 Kenney RPG Audio: kenney_handleCoins, kenney_handleCoins2, kenney_handleSmallLeather
+		buy = { 102036650451459, 108931649096630, 122406105026517 },
 		-- Wooden Chest Open Close Cedar Box 5, 1, 3, 13, 2
 		chest = { 9120873624, 9120873380, 9120872773, 9120873199, 9120872602 },
 		-- Metal Ratchet Small Ratchet Clicks 13, 14
