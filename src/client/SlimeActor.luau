@@ -45,6 +45,8 @@ export type Slime = {
 	hullBones: BoneSet?,
 	scale: number,
 	root: CFrame,
+	-- a fight move's leap, flip or roll, drawn over `root` in its own frame (root stays where the fight logic reads it)
+	layer: CFrame?,
 	motion: SlimeMotion.State,
 	face: SlimeFace.Face,
 	target: Vector3?,
@@ -348,7 +350,9 @@ local function tick(a: Slime, dt: number, write: boolean)
 	if a.hullBones then
 		writeBones(a.hullBones, bones, s)
 	end
-	local feet = a.root * CFrame.new(0, pose.lift * s, 0) * CFrame.Angles(0, pose.yaw, 0)
+	local layer = a.layer
+	local root = if layer then a.root * layer else a.root
+	local feet = root * CFrame.new(0, pose.lift * s, 0) * CFrame.Angles(0, pose.yaw, 0)
 	local bodyCf = feet * CFrame.new(0, C.MeshCentre * s, 0)
 	local n = #parts
 	n += 1
@@ -361,7 +365,7 @@ local function tick(a: Slime, dt: number, write: boolean)
 	end
 	if a.attached then
 		-- Carries share this BulkMoveTo, including lift, squash and the jelly's lean.
-		local top = a.root
+		local top = root
 			* CFrame.new(-pose.leanSide * s, pose.lift * s + s * pose.sy + VC.CarryTopOffset, -pose.leanFwd * s)
 			* CFrame.Angles(pose.leanFwd, pose.yaw, pose.leanSide)
 			* a.attachOffset
@@ -396,7 +400,7 @@ local function tick(a: Slime, dt: number, write: boolean)
 			parts[n] = contact
 			cfs[n] = CFrame.new(at.X, at.Y + 0.06, at.Z) * CFrame.Angles(0, 0, math.pi / 2)
 		end
-		local base = a.root
+		local base = root
 			* CFrame.new(0, rise, 0)
 			* CFrame.Angles(0, pose.yaw, 0)
 			* CFrame.Angles(pose.leanFwd * creature.lean, 0, pose.leanSide * creature.lean)
@@ -428,7 +432,7 @@ local function tick(a: Slime, dt: number, write: boolean)
 	local heldPose = a.heldPose
 	if a.held and heldPose then
 		-- A held tool follows the body's hop and lean; its pose is in studs for a full-size slime.
-		local grip = a.root
+		local grip = root
 			* CFrame.new(-pose.leanSide * s, pose.lift * s, -pose.leanFwd * s)
 			* CFrame.Angles(pose.leanFwd, pose.yaw, pose.leanSide)
 		local held = heldPose(workspace:GetServerTimeNow())
@@ -547,6 +551,7 @@ function Actor.new(model: Model, emotion: string?): Slime?
 		hullBones = if hull then bonesOf(hull) else nil,
 		scale = scale,
 		root = root,
+		layer = nil,
 		motion = SlimeMotion.new(seedCounter * 13 + math.floor(root.Position.X * 7 + root.Position.Z * 3)),
 		face = SlimeFace.new(model, scale, seedCounter * 17),
 		target = nil,

@@ -269,6 +269,8 @@ end
 
 -- The zombie slimes outside the village (the owner, 2026-11-02, docs/ECONOMY.md).
 Config.Zombies = if script then require(script.Parent.ConfigZombies) else require("./ConfigZombies")
+-- The fight move library (the owner, 2026-11-25: leaps, flips, rolls, tumbles), drawn by client/ZombieFight.
+Config.Moves = if script then require(script.Parent.ConfigMoves) else require("./ConfigMoves")
 
 -- The Slime Dungeon (the owner, 2026-11-04): a private arena where the team fights monsters that come in waves; each wave
 -- a set number of them, stronger from wave to wave and from dungeon level to dungeon level. The numbers are the original's

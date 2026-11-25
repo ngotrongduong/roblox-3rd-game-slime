@@ -15,6 +15,7 @@ local TweenService = game:GetService("TweenService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local FightFx = require(script.Parent.FightFx)
+local FightMoves = require(ReplicatedStorage.Shared.FightMoves)
 local SlimeActor = require(script.Parent.SlimeActor)
 local SlimeWeapon = require(script.Parent.SlimeWeapon)
 local UiKit = require(script.Parent.UiKit)
@@ -265,9 +266,27 @@ local function shapeOf(anim: Anim, elapsed: number): number
 	return 1 - t * t * (3 - 2 * t)
 end
 
+-- The moves of the library (Config.Moves, shared/FightMoves) drawn over the bodies: one each, run by the same loop.
+type Run = {
+	id: string,
+	name: string,
+	start: number,
+	seconds: number,
+	-- the move's own frame (flat, facing where it goes), its side (1 or -1), how high its arcs go
+	frame: CFrame,
+	mirror: number,
+	up: number,
+	last: number,
+	-- the layer the body had when this move cut the last one short: faded out over BlendSeconds
+	from: CFrame?,
+}
+local runs: { [SlimeActor.Slime]: Run } = {}
+local stepMoves: (now: number) -> ()
+
 -- The lunges, knock-backs and side-steps: out and back from the standing place, once.
 local function stepAnims()
 	local now = os.clock()
+	stepMoves(now)
 	for index = #anims, 1, -1 do
 		local anim = anims[index]
 		if anim.actor.destroyed then
@@ -288,7 +307,7 @@ local function stepAnims()
 			end
 		end
 	end
-	if #anims == 0 and animLoop then
+	if #anims == 0 and next(runs) == nil and animLoop then
 		animLoop:Disconnect()
 		animLoop = nil
 	end
@@ -566,6 +585,17 @@ local function hash(id: string): number
 	return h / 100003
 end
 
+-- (set with the move library below)
+local startMove: (
+	id: string,
+	actor: SlimeActor.Slime,
+	name: string,
+	seconds: number,
+	face: Vector3,
+	delay: number?,
+	mirror: number?
+) -> ()
+
 -- ===== Moving about the field =====
 
 -- The ground under a place on the field: in the Dungeon's arena the flat floor at the arena's height, kept inside its
@@ -607,6 +637,11 @@ local function moveTo(
 		FightFx.afterImages(actor.body, spot - from)
 	end
 	play(actor, from, spot - from, time, nil, nil, true)
+	-- (a dash leans in, a step back hops away still facing the foe, the rest hop round to the flank, leaning into it)
+	local way = flat(spot - from)
+	local name = if way:Dot(look) < 0 then "retreatHop" elseif time <= M.DashSeconds then "dashIn" else "flankHop"
+	local mirror = if look:Cross(way).Y > 0 then -1 else 1
+	startMove(id, actor, name, time, look, nil, mirror)
 end
 
 -- The guard's place: between its most hurt team-mate and the foe it faces.
@@ -818,6 +853,160 @@ local function onFloor(effect: string?, at: Vector3, tall: number, scale: number
 		variant = variant,
 		size = Vector3.new(wide, tall, wide),
 	})
+end
+
+-- ===== The move library over the bodies (Config.Moves) =====
+
+local Moves = Config.Moves
+local LIBRARY: { [string]: any } = Moves.Library :: any
+local PICKS: { [string]: { [string]: { string } } } = Moves.Picks :: any
+local TURN = 2 * math.pi
+local blows: { [string]: number } = {}
+local lastMove: { [string]: string } = {}
+
+local function heavyOf(id: string): boolean
+	return sizeOf(id) >= Moves.HeavySize
+end
+
+local function weightOf(id: string): string
+	return if heavyOf(id) then "heavy" else "light"
+end
+
+-- The next move of `list` for this fighter: seeded by who it is and how many moves it made, never the last one again.
+local function choose(id: string, list: { string }): string
+	local count = (blows[id] or 0) + 1
+	blows[id] = count
+	local name = FightMoves.pick(list, math.floor(hash(id) * 1000), count, lastMove[id])
+	lastMove[id] = name
+	return name
+end
+
+-- Only a body on the screen and near the camera moves its extras (phones).
+local function seen(actor: SlimeActor.Slime): boolean
+	local camera = workspace.CurrentCamera
+	if not camera then
+		return false
+	end
+	local at = actor.root.Position
+	local _, onScreen = camera:WorldToViewportPoint(at)
+	return onScreen and (camera.CFrame.Position - at).Magnitude <= Config.Zombies.DrawDistance
+end
+
+-- A move starts on `actor` (after `delay`), facing along `face`, over `seconds`; a move running is cut short and blended.
+startMove = function(
+	id: string,
+	actor: SlimeActor.Slime,
+	name: string,
+	seconds: number,
+	face: Vector3,
+	delay: number?,
+	mirror: number?
+)
+	if actor.destroyed or not LIBRARY[name] or not seen(actor) then
+		return
+	end
+	local look = along(face, actor.root.LookVector)
+	runs[actor] = {
+		id = id,
+		name = name,
+		start = os.clock() + (delay or 0),
+		seconds = math.max(seconds, 0.05),
+		frame = CFrame.lookAt(Vector3.zero, look),
+		mirror = mirror or (if math.random() < 0.5 then -1 else 1),
+		up = if heavyOf(id) then Moves.HeavyUp else 1,
+		last = 0,
+		from = actor.layer,
+	}
+	if not animLoop then
+		animLoop = RunService.RenderStepped:Connect(stepAnims)
+	end
+end
+
+-- A move of a timed kind (`kind` of Picks, light or heavy by the fighter), its own length (slower for a heavy one).
+local function playMove(id: string, kind: string, face: Vector3, mirror: number?)
+	local actor = find(id)
+	local list = PICKS[kind] and PICKS[kind][weightOf(id)]
+	if not actor or not list then
+		return
+	end
+	local name = choose(id, list)
+	local slow = if heavyOf(id) then Moves.HeavySlow else 1
+	startMove(id, actor, name, FightMoves.seconds(name, 0, 0.5, slow), face, nil, mirror)
+end
+
+-- A skill goes off: its caster's move by the skill's kind (single, all, team, heal), once for the batch.
+local function castMove(id: string, kind: string, face: Vector3)
+	local actor = find(id)
+	local list = PICKS.cast[kind]
+	local running = if actor then runs[actor] else nil
+	if
+		not actor
+		or not list
+		or (running and running.name == list[1] and os.clock() < running.start + running.seconds)
+	then
+		return
+	end
+	local slow = if heavyOf(id) then Moves.HeavySlow else 1
+	startMove(id, actor, list[1], FightMoves.seconds(list[1], 0, 0.5, slow), face)
+end
+
+local function layerOf(actor: SlimeActor.Slime, run: Run, t: number): CFrame
+	local f, s, u, p, r, y = FightMoves.sample(run.name, t)
+	local h = actor.body.Size.Y
+	local m = run.mirror
+	local mid = h * 0.5
+	-- (turned about the body's middle, offset in the move's frame, given in the root's own frame)
+	local move = CFrame.new(s * m * h, u * run.up * h + mid, -f * h)
+		* CFrame.Angles(p * TURN, y * m * TURN, r * m * TURN)
+		* CFrame.new(0, -mid, 0)
+	local rel = actor.root.Rotation:Inverse() * run.frame
+	return rel * move * rel:Inverse()
+end
+
+stepMoves = function(now: number)
+	for actor, run in runs do
+		local t = (now - run.start) / run.seconds
+		if actor.destroyed then
+			runs[actor] = nil
+		elseif t < 0 then
+			-- (waiting for its start: the last move's pose settles meanwhile)
+			local layer = actor.layer
+			if layer then
+				actor.layer = layer:Lerp(CFrame.identity, Moves.SettleShare)
+				run.from = actor.layer
+			end
+		else
+			safe("move", function()
+				local kick, dust = FightMoves.crossed(run.name, run.last, t)
+				run.last = t
+				if kick ~= 0 then
+					SlimeActor.kick(actor, "squash", kick)
+				end
+				if dust then
+					local tall = actor.body.Size.Y
+					onFloor(Moves.Dust, actor.root.Position, tall, Moves.DustScale * tall / 5)
+				end
+				local layer = layerOf(actor, run, t)
+				local blend = (now - run.start) / Moves.BlendSeconds
+				local from = run.from
+				if from and blend < 1 then
+					layer = from:Lerp(layer, blend * blend * (3 - 2 * blend))
+				end
+				actor.layer = layer
+			end)
+			if t >= 1 and runs[actor] == run then
+				runs[actor] = nil
+				actor.layer = nil
+				-- (back on the ground, facing its foe)
+				local foe = targets[run.id]
+				local foeAt: Vector3? = if foe then (select(2, find(foe))) else nil
+				local at = actor.root.Position
+				if foeAt and not walks[actor] and flat(foeAt - at).Magnitude > 1e-3 then
+					SlimeActor.setCFrame(actor, CFrame.lookAt(at, at + flat(foeAt - at)))
+				end
+			end
+		end
+	end
 end
 
 -- How a skill looks (View.Skill.Looks).
@@ -1240,6 +1429,21 @@ local function onAim(event: { [string]: any })
 	else
 		SlimeActor.kick(attacker, "squash", V.WindupSquash * deeper)
 	end
+	-- (its move: a skill charges through its wind-up, a long one as an ultimate; a blow is an attack of its weapon or
+	-- its way, timed so that its hit comes as the blow lands)
+	if s then
+		local kind = if windup >= Moves.UltimateWindup or burst then "ultimate" else "charge"
+		startMove(event.from, attacker, choose(event.from, PICKS[kind][weightOf(event.from)]), windup, look)
+	else
+		local family = SlimeWeapon.familyOf(attacker.model) or (if shot then "shot" else "melee")
+		if heavyOf(event.from) then
+			family = if shot then "heavyShot" else "heavy"
+		end
+		local name = choose(event.from, PICKS.attack[family] or PICKS.attack.melee)
+		local lead = windup + (if shot then 0 else V.LungeSeconds * V.ContactShare)
+		local seconds = FightMoves.seconds(name, lead, lead, 1)
+		startMove(event.from, attacker, name, seconds, look, math.max(0, lead - LIBRARY[name].hit * seconds))
+	end
 end
 
 -- The blow reaches the target: its mark, the goo, the knock-back, the number. A skill's heavy blow (not a splash, not one
@@ -1319,6 +1523,8 @@ local function impact(event: { [string]: any }, style: FightFx.Style)
 	-- (a big body is heavy: a boss hardly moves)
 	local weight = math.max(1, sizeOf(event.to)) ^ V.KnockWeight
 	play(target, to, dir * V.KnockStuds * (if heavy then V.CritKnock else 1) / weight, V.KnockSeconds, 0.2, stop)
+	-- (a crit or a strong skill throws a light body tumbling back; a heavy one staggers)
+	playMove(event.to, if heavy then "knock" else "hit", -dir)
 	if burst or pop or hard then
 		local flash = if burst then DFx.Burst.HitFlash elseif pop then DFx.Pop.HitFlash else V.Hard.HitFlash
 		fadeTint(tint(target.model, Color3.new(1, 1, 1), flash))
@@ -1668,6 +1874,7 @@ local function onCast(event: { [string]: any })
 	local dir = along((foeAt or from) - from, caster.root.LookVector)
 	local tall = caster.body.Size.Y
 	local wait = 0
+	castMove(event.from, if foeAt then (if look.cast == "middle" then "all" else "single") else "team", dir)
 	if look.cast == "caster" then
 		if foeAt and not style.shot and not look.still then
 			-- (a melee skill: the caster lunges at its foe and the effect opens so that its marker lands with the lunge)
@@ -1752,7 +1959,30 @@ end
 -- After its blow, once back from the lunge, the attacker takes its place again (a fast one circles to a new flank).
 local function afterBlow(event: { [string]: any }, style: FightFx.Style)
 	if byPlaces(event.from) then
-		-- (the fighters keep the place the server walked them to)
+		-- (the fighters keep the place the server walked them to: one there stays on its toes till its next blow)
+		local id: string = event.from
+		task.delay(V.LungeSeconds + Moves.WaitDelay, function()
+			safe("wait", function()
+				local actor = find(id)
+				local foe = targets[id]
+				local foeAt: Vector3? = if foe then (select(2, find(foe))) else nil
+				local extra = extras[id]
+				local fight = fightOf(id)
+				local down = (extra and extra.dead)
+					or (fight and (fight.over or fight.fighters[id].fallen))
+					or (not extra and not fight and ZombieWorld.isDead(id))
+				if actor and not down and not runs[actor] and not walks[actor] and not heavyOf(id) then
+					local at = actor.root.Position
+					startMove(
+						id,
+						actor,
+						"readyHop",
+						LIBRARY.readyHop.seconds,
+						if foeAt then foeAt - at else actor.root.LookVector
+					)
+				end
+			end)
+		end)
 		return
 	end
 	local back = if style.shot then 0 else V.LungeSeconds * (1 - V.ContactShare) + V.HitStopSeconds
@@ -1773,6 +2003,14 @@ local function onHit(event: { [string]: any }, first: boolean)
 		endCharge(event.from, true)
 	elseif first and skillOf(event) then
 		letGo(event.from)
+		local s = skillOf(event)
+		local _, from = find(event.from)
+		local _, to = find(event.to)
+		local drawn = libraryLook(event)
+		-- (a skill drawn from its "cast" event moves in onCast)
+		if from and to and not (drawn and drawn.cast) then
+			castMove(event.from, if s.kind == "all" or s.kind == "splash" then "all" else "single", to - from)
+		end
 	end
 	deliver(event, style, first, function()
 		safe("impact", function()
@@ -1792,6 +2030,7 @@ local function onGuard(event: { [string]: any })
 	end
 	local looks = V.Skill.Looks.defence
 	SlimeActor.kick(guard, "puff", V.WindupPuff * V.Skill.Windup)
+	castMove(event.from, "team", guard.root.LookVector)
 	letGo(event.from)
 	if release(event, nil) then
 		-- (a Dungeon monster's wall is its own art, on itself)
@@ -1814,6 +2053,7 @@ local function onHeal(event: { [string]: any })
 	end
 	if healer then
 		SlimeActor.kick(healer, "puff", V.WindupPuff)
+		castMove(event.from, "heal", healer.root.LookVector)
 		-- (a monster slime healer's own healing move peaks a moment after the mending shows)
 		local peak = SlimeActor.attackPeak(healer)
 		if peak then
@@ -1874,6 +2114,7 @@ local function onTaunt(event: { [string]: any })
 	if guard and at and os.clock() - (taunted[event.from] or -1) > 0.5 then
 		taunted[event.from] = os.clock()
 		SlimeActor.kick(guard, "puff", V.WindupPuff * V.Skill.Windup)
+		castMove(event.from, "team", guard.root.LookVector)
 		if looks.burst then
 			FightFx.burst(looks.burst, at + Vector3.new(0, guard.body.Size.Y * 0.5, 0), V.Skill.Burst, looks.bits)
 		end
@@ -2027,6 +2268,8 @@ local function onDodge(event: { [string]: any }, first: boolean)
 		FightFx.afterImages(target.body, step)
 		play(target, home, step, V.DodgeSeconds)
 		SlimeActor.hop(target, V.LungeHop)
+		-- (rolling, flipping or ducking out of the way, to the side it steps)
+		playMove(event.to, "dodge", target.root.LookVector, side)
 	end
 	deliver(event, style, first, function()
 		safe("miss", function()
@@ -2181,11 +2424,13 @@ local function cheer(fight: Fight)
 					onFloor(V.CheerVfx, actor.body.Position - Vector3.new(0, tall * 0.5, 0), tall, V.CheerVfxScale)
 				end
 			end)
+			-- (flips, spins and twirls, one a hop)
 			for hop = 0, V.CheerHops - 1 do
 				task.delay(start + hop * V.CheerGap, function()
-					if not actor.destroyed then
-						SlimeActor.hop(actor, V.CheerHop)
-					end
+					safe("cheer", function()
+						local list = PICKS.cheer[weightOf(id)]
+						startMove(id, actor, choose(id, list), V.CheerGap, actor.root.LookVector)
+					end)
 				end)
 			end
 		end
@@ -2245,9 +2490,11 @@ local function onEnd(teamIndex: number, event: { [string]: any })
 		end
 		for _, id in fight.order do
 			homes[id], targets[id], placed[id] = nil, nil, nil
+			blows[id], lastMove[id] = nil, nil
 		end
 		for _, id in foes do
 			homes[id], targets[id], placed[id] = nil, nil, nil
+			blows[id], lastMove[id] = nil, nil
 			dropBar(id)
 		end
 	end)
@@ -2474,9 +2721,12 @@ end
 -- The run is over: every body and bar is let go, and the field with it.
 function ZombieFight.endDungeon()
 	table.clear(walks)
-	for id in extras do
+	for id, extra in extras do
 		dropBar(id)
 		homes[id], targets[id] = nil, nil
+		blows[id], lastMove[id] = nil, nil
+		runs[extra.actor] = nil
+		extra.actor.layer = nil
 	end
 	table.clear(extras)
 	table.clear(mended)

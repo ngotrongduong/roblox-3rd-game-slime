@@ -1,5 +1,23 @@
 # Status
 
+## 2026-11-25 — fight motion: leaps, flips, rolls, tumbles for slimes and monsters (the owner's request)
+
+- A move library (`shared/FightMoves`, numbers in `ConfigMoves` read as `Config.Moves`) of body curves (offset and
+  turn over time), drawn on a `layer` over the body's root (`SlimeActor`) inside ZombieFight's one motion loop.
+- Melee: lunge cut, leap slam, spin cut, dash-through, rising cut, double hop, shield bash. Ranged/magic: back-step,
+  strafe, jump and kneel shots, spin cast. Charges: crouch-tremble, float-turn, gather; ultimates leap-hang-slam.
+  Casts: thrust, slam, raise, heal bloom. Dodges: side roll, back flip, duck, hop over. Hits: flinch, lean slide;
+  crits and strong skills tumble back, bounce, lie, get up. Field: dash in, flank hop, retreat hop, ready hops.
+  Victory: cheer flips. Picked by weapon family and moment, seeded, never twice in a row.
+- Monsters share it, scaled: size 1.8+ uses heavy lists (slams, charges, staggers, no flips, lower arcs, slower).
+  Rigged monsters keep their Attack/Hit/Die bone clips under the root move.
+- `docs/fights/MOTION.md`: the move table and the Blender bone clips still to make for monsters.
+- Proof: `CHECK OK` (875 passed, `tests/spec/fight_moves.luau`), TYPES OK; Studio Play in MapWork, zone m3 with the
+  'mid' squad (lv 30): bodies rose up to 7.5 studs and tilted up to 43° in 6 s, a slime seen tumbled on its side, no
+  script errors.
+- Not verified: each move one by one at close range, bosses' heavy moves, the dash-in/flank hops (they rarely play
+  since the server walks fighters), phone frame rate with a full squad.
+
 ## 2026-11-25 — fights upgraded: real materials, slung auras, skill cards, Head/Charm passives, longer fights, damage pops (the owner's request)
 
 - Weapons and fight monsters no longer SmoothPlastic: `client/RealMaterial` gives each family a real material
