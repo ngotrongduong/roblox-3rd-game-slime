@@ -409,7 +409,9 @@ function UiSlimes.card(parent: Instance?, entry: Entry, onClick: ((Configuration
 		level.Text = "Lv " .. tostring(UiSlimes.number(slime, "Level"))
 		name.Text = UiSlimes.name(slime)
 		for _, item in statIcons do
-			values[item[2]].Text = tostring(UiSlimes.number(slime, item[2]))
+			-- (HP as fights show it: Config.Combat.ShowScale)
+			local value = UiSlimes.number(slime, item[2])
+			values[item[2]].Text = if item[1] == "hp" then UiKit.shown(value) else tostring(value)
 		end
 		bars.Fullness.set(
 			UiSlimes.number(slime, "Fullness") / Config.Needs.Max,

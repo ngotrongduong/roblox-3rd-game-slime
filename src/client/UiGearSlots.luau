@@ -239,7 +239,8 @@ function UiGearSlots.new(stage: Instance, slime: Configuration): Slots
 				for _, item in STAT_TAGS do
 					local value = def.stats[item[1]]
 					if value then
-						table.insert(points, "+" .. tostring(value) .. " " .. item[2])
+						local shown = if item[1] == "hp" then UiKit.shown(value) else tostring(value)
+						table.insert(points, "+" .. shown .. " " .. item[2])
 					end
 				end
 				UiKit.label(row, table.concat(points, " "), U.TextTiny, "BrownSoft", {

@@ -1672,7 +1672,7 @@ local function impact(event: { [string]: any }, style: FightFx.Style)
 		FightFx.burst(guard.burst, skin, V.Skill.Burst * 0.5, nil)
 	end
 	local colours = V.NumberColours
-	local hit = math.max(1, math.floor((event.amount or 0) + 0.5))
+	local hit = UiKit.shown(event.amount or 0)
 	floatText(
 		to + Vector3.new(0, height, 0),
 		(if crit then "-" .. hit .. "!" else "-" .. hit),
@@ -2232,7 +2232,7 @@ local function onHeal(event: { [string]: any })
 		local level, scale = levelOf(healer)
 		local source = if foe and foeAt then foeAt + Vector3.new(0, foe.body.Size.Y * 0.5, 0) else nil
 		playOn(siphon, level, scale, healer, to, source)
-		local amount = math.max(1, math.floor((event.amount or 0) + 0.5))
+		local amount = UiKit.shown(event.amount or 0)
 		task.delay(landingOf({ vfx = siphon.vfx, impact = "impact" }, level), function()
 			floatText(
 				to + Vector3.new(0, healer.body.Size.Y, 0),
@@ -2258,7 +2258,7 @@ local function onHeal(event: { [string]: any })
 		end
 	end
 	if target and to then
-		local amount = math.max(1, math.floor((event.amount or 0) + 0.5))
+		local amount = UiKit.shown(event.amount or 0)
 		local P = Config.Dungeon.View
 		local fx = fxOf(event.from)
 		local centre = to + Vector3.new(0, target.body.Size.Y * 0.5, 0)

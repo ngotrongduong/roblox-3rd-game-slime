@@ -247,10 +247,12 @@ local function drawStats(stage: Frame, slime: Configuration, left: number, width
 	return function()
 		local bonus = Gear.bonus({ gear = UiSmithy.decode(slime, "Gear") } :: any)
 		for index, row in statRows do
-			values[index].Text = tostring(UiSlimes.number(slime, row.attribute))
+			-- (HP as fights show it: Config.Combat.ShowScale)
+			local value = UiSlimes.number(slime, row.attribute)
+			values[index].Text = if row.key == "hp" then UiKit.shown(value) else tostring(value)
 			local extra: number = (bonus :: any)[row.key] or 0
 			pills[index].Visible = extra > 0
-			bonusLabels[index].Text = "+" .. tostring(extra)
+			bonusLabels[index].Text = "+" .. (if row.key == "hp" then UiKit.shown(extra) else tostring(extra))
 		end
 	end
 end

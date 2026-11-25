@@ -1,5 +1,16 @@
 # Status
 
+## 2026-11-26 — big fight numbers (the owner: "Nhân 100 lần")
+
+- Blows of 1-3 looked weak (DamageScale 0.18 keeps fights long). Every blow, heal and HP the player sees is now
+  `Config.Combat.ShowScale` (100) times the real one; fights are reckoned as before. `UiKit.shown` formats them; used by
+  the floating numbers (`ZombieFight`) and the HP on the slime sheet, card, list tiles, team sheet, gear and Smithy
+  (`UiSlimeList.stat`). ATK, DEF and SPD are shown as they were.
+- Proved: `check.ps1` CHECK OK; `types.ps1 src/client` TYPES OK; Play in MapWork, meadow level 1: the floating numbers
+  read -498, -505, -657, -712; no client errors.
+- Not verified: a screenshot with the numbers in the air (the team kills too fast for the capture), the HP on each
+  sheet seen by eye.
+
 ## 2026-11-26 — class brains, step 3: the team together (the owner: "Làm bước 3")
 
 - Classed slimes step off the ground a boss or mini-boss marks before its special lands (not the target, not a

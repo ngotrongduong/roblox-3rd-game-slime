@@ -91,6 +91,12 @@ function UiKit.money(amount: number): string
 	return (grouped:gsub("^,", ""))
 end
 
+-- A fight number (a blow, a heal) or an HP as the player sees it: Config.Combat.ShowScale times the real one, whole and
+-- grouped, at least 1.
+function UiKit.shown(amount: number): string
+	return UiKit.money(math.max(1, math.floor(amount * Config.Combat.ShowScale + 0.5)))
+end
+
 function UiKit.colour(name: string): Color3
 	return Color3.fromHex((U.Colours :: any)[name])
 end

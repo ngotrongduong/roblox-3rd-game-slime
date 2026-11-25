@@ -125,6 +125,9 @@ Config.Combat = {
 	-- a fight lasts about 40 s to watch at any level (0.3 gave 25 s; the owner, 2026-11-25: longer, more tense fights).
 	-- Class heals go through the same scale; a monster healer's own heal is scaled by HealScale to keep pace.
 	DamageScale = 0.18,
+	-- Display only: every blow, heal and HP the player sees is this many times the real one, so the numbers feel big
+	-- (the owner, 2026-11-26: "Nhân 100 lần"; blows of 1-3 looked weak). Fights are reckoned unscaled.
+	ShowScale = 100,
 	HealScale = 0.6,
 	MinDamage = 0.05,
 	MinCooldown = 0.25,

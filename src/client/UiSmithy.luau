@@ -227,7 +227,8 @@ function UiSmithy.statRow(parent: Instance?, stats: { [string]: number }, colour
 			}, row)
 			UiKit.make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, pill)
 			UiKit.make("UIPadding", { PaddingLeft = UDim.new(0, 7), PaddingRight = UDim.new(0, 7) }, pill)
-			UiKit.label(pill, "+" .. tostring(points) .. " " .. item[2], U.TextTiny, colour, {
+			local shown = if item[1] == "hp" then UiKit.shown(points) else tostring(points)
+			UiKit.label(pill, "+" .. shown .. " " .. item[2], U.TextTiny, colour, {
 				Size = UDim2.fromScale(0, 1),
 				AutomaticSize = Enum.AutomaticSize.X,
 				TextXAlignment = Enum.TextXAlignment.Center,

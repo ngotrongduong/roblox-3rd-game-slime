@@ -1041,7 +1041,7 @@ local function openMembers(index: number)
 		local slime = member.slime
 		member.name.Text = UiSlimes.name(slime) .. "  Lv " .. tostring(UiSlimes.number(slime, "Level"))
 		for stat, label in member.values do
-			label.Text = UiSlimeList.short(UiSlimes.number(slime, (U.SortAttributes :: any)[stat]))
+			label.Text = UiSlimeList.stat(slime, stat)
 		end
 		local share = UiSlimes.hpShare(slime)
 		member.bar.set(share, share < U.Tile.WoundLow)

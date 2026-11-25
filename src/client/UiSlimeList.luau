@@ -106,6 +106,12 @@ function UiSlimeList.short(amount: number): string
 	return tostring(amount)
 end
 
+-- A slime's stat (a key of ConfigUi SortAttributes) as a tile shows it, its HP as fights show it (Config.Combat.ShowScale).
+function UiSlimeList.stat(slime: Instance, stat: string): string
+	local value = UiSlimes.number(slime, (U.SortAttributes :: any)[stat])
+	return UiSlimeList.short(if stat == "hp" then value * Config.Combat.ShowScale else value)
+end
+
 -- The pieces a slime wears (its `Gear` attribute), one small tile each in the colour of its tier, drawn into `host` (a row);
 -- nothing for an empty slot. (UiSmithy draws the same tile, but it cannot be required from here: it needs UiTeams.)
 function UiSlimeList.drawGear(host: Frame, slime: Instance, size: number)
@@ -381,7 +387,7 @@ local function update(tile: Tile, entry: Entry)
 			tile.statValue.TextColor3 = UiKit.colour(entry.captionColour or "Brown")
 		end
 		for stat, label in tile.values do
-			label.Text = UiSlimeList.short(UiSlimes.number(slime, (U.SortAttributes :: any)[stat]))
+			label.Text = UiSlimeList.stat(slime, stat)
 		end
 		UiSlimeList.drawGear(tile.gear, slime, T.GearIcon)
 		tile.woundTrack.Visible = share < 1
