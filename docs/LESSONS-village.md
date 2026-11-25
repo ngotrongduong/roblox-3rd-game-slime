@@ -28,6 +28,12 @@ What the owner's play rounds taught us. Read before working on the village, its 
 - Reservations and shared targets: two pairs sent to one "breeding" spot jam it. Anything several slimes use needs a spot per user
   (pair k at nest k) or spreading.
 - Scores by trait can silently exclude jobs (lazy and playful never hauled): urgent errands get a flat bonus.
+- Code finds world pieces by name (WorkMoves' dummies, Spots' markers, the client's egg places). Rebuilding an area's
+  props renames them and the code silently finds nothing (2026-11-26: trainees stood still after the Training remodel).
+  When a remodel renames or removes a piece, grep `src/` for its old name; never give a model a marker's name
+  (`Incubator{era}` beside the marker `Incubator2`).
+- An area's work spots must open at the same levels as its work slots (`Config.Work.SlotLevels`); a slot without a spot
+  stands in the area's middle.
 
 ## World and space
 - Slime standard: about 3.5 studs wide, 3 tall (`Config.Map.SlimeWidth/Height`). Design every clearance from it

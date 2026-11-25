@@ -265,8 +265,6 @@ end
 
 -- ===== The trainee =====
 
-local FOOT_NAMES = { DummyFoot = true, DummyPlinth = true, PlinthCap = true, DummyBase = true, BaseGlow = true }
-
 local function stepRock()
 	local now = os.clock()
 	local moves: { BasePart } = {}
@@ -324,40 +322,21 @@ local function rock(target: Target, from: Vector3, heavy: boolean)
 	end
 end
 
--- The dummy's rocking pieces (the post and what it holds; never the foot or the floor round it), or a kit model's.
-local function dummyTarget(body: BasePart): Target?
-	local stage = body.Parent
-	local post = if stage then stage:FindFirstChild("DummyPost") else nil
-	if not stage or not post or not post:IsA("BasePart") then
+-- The era's training pieces (TrainingStages wears TrainDummyN, PunchBagN and ArcheryButtN, N the era).
+local function targetKind(inst: Instance): string?
+	if not inst:IsA("Model") then
 		return nil
 	end
-	local foot = post.Position - Vector3.new(0, post.Size.Y / 2, 0)
-	local parts: { BasePart } = {}
-	for _, child in stage:GetChildren() do
-		if
-			child:IsA("BasePart")
-			and not FOOT_NAMES[child.Name]
-			and flat(child.Position - foot).Magnitude <= T.DummyRadius
-			and child.Position.Y - foot.Y > T.DummyFootClear
-		then
-			table.insert(parts, child)
-		end
+	local name = inst.Name
+	if string.match(name, "^TrainDummy%d+$") or string.match(name, "^PunchBag%d+$") then
+		return "melee"
+	elseif string.match(name, "^ArcheryButt%d+$") then
+		return "ranged"
 	end
-	return {
-		parts = parts,
-		homes = {},
-		pivot = CFrame.new(foot),
-		centre = body.Position,
-		radius = math.max(body.Size.X, body.Size.Z) / 2,
-		hitAt = 0,
-		power = 1,
-		axis = Vector3.zAxis,
-		moved = false,
-		ranged = false,
-	}
+	return nil
 end
 
--- A kit model rocking from the foot of its box. The archery target is only ever shot at, in the middle of its board
+-- A training piece rocking from the foot of its box. The archery butt is only ever shot at, in the middle of its board
 -- (a little above the box's middle: the easel's legs are below).
 local function modelTarget(model: Model): Target
 	local box, size = model:GetBoundingBox()
@@ -367,7 +346,7 @@ local function modelTarget(model: Model): Target
 			table.insert(parts, d)
 		end
 	end
-	local ranged = model.Name == "ArcheryTarget"
+	local ranged = targetKind(model) == "ranged"
 	return {
 		parts = parts,
 		homes = {},
@@ -382,30 +361,24 @@ local function modelTarget(model: Model): Target
 	}
 end
 
--- The nearest of the training ground's dummy, punching bag and archery target to `home` (kept while its pieces stand).
+-- The nearest of the training ground's dummy, punching bag and archery butt to `home` (kept while its pieces stand).
 local function findTarget(state: State, area: Instance, home: Vector3): Target?
 	local key = string.format("%s|%d|%d", area:GetFullName(), math.floor(home.X), math.floor(home.Z))
 	local kept = state.target
 	if kept and state.targetKey == key and kept.parts[1] and kept.parts[1].Parent then
 		return kept
 	end
-	local best: Instance? = nil
+	local best: Model? = nil
 	local bestDistance = math.huge
 	for _, d in area:GetDescendants() do
-		local candidate = (d.Name == "DummyBody" and d:IsA("BasePart"))
-			or ((d.Name == "PunchingBag" or d.Name == "ArcheryTarget") and d:IsA("Model"))
-		if candidate then
-			local at = if d:IsA("Model") then d:GetBoundingBox().Position else (d :: BasePart).Position
-			local distance = flat(at - home).Magnitude
+		if targetKind(d) then
+			local distance = flat((d :: Model):GetBoundingBox().Position - home).Magnitude
 			if distance < bestDistance then
-				best, bestDistance = d, distance
+				best, bestDistance = d :: Model, distance
 			end
 		end
 	end
-	local target = if best and best:IsA("BasePart")
-		then dummyTarget(best)
-		elseif best and best:IsA("Model") then modelTarget(best)
-		else nil
+	local target = if best then modelTarget(best) else nil
 	state.target, state.targetKey = target, key
 	return target
 end

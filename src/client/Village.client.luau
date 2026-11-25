@@ -917,6 +917,7 @@ local function animate(village: Village, entry: Entry, now: number)
 	end
 end
 
+local eggMarks: { [string]: Instance? } = {}
 local function eggPosition(village: Village, egg: Configuration): Vector3
 	-- (a village whose plot is not published yet draws its eggs at the first plot's nest places until it is)
 	local plotNumber = math.max(1, number(village.root, "Plot", 0))
@@ -933,13 +934,27 @@ local function eggPosition(village: Village, egg: Configuration): Vector3
 	end
 	local slot = math.floor(number(egg, "Slot", 1))
 	local prefix = if stringAttr(egg, "Place", "nest") == "incubator" then "Incubator" else "Nest"
-	local mark = if breeding then breeding:FindFirstChild(prefix .. tostring(slot), true) else nil
-	if mark and mark:IsA("Attachment") then
-		return mark.WorldPosition
-	elseif mark and mark:IsA("BasePart") then
-		return mark.Position
-	elseif mark and mark:IsA("Model") then
-		return mark:GetPivot().Position
+	-- (the marker, not the hall's model of the same name: an era's incubators are models `Incubator{era}`; kept until an
+	-- upgrade rebuilds the hall)
+	local name = prefix .. tostring(slot)
+	if breeding then
+		local key = breeding:GetFullName() .. "|" .. name
+		local mark = eggMarks[key]
+		if not mark or not mark:IsDescendantOf(breeding) then
+			mark = nil
+			for _, d in breeding:GetDescendants() do
+				if d.Name == name and (d:IsA("Attachment") or d:IsA("BasePart")) then
+					mark = d
+					break
+				end
+			end
+			eggMarks[key] = mark
+		end
+		if mark and mark:IsA("Attachment") then
+			return mark.WorldPosition
+		elseif mark and mark:IsA("BasePart") then
+			return mark.Position
+		end
 	end
 	local centre = Layout.plotAreaFacing(plotNumber, 1, 0).Position + Vector3.new(0, Config.Map.GroundY, 0)
 	return centre

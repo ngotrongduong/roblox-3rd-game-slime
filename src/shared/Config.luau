@@ -2422,9 +2422,6 @@ Config.VillageClient = {
 		SlimeRadius = 1.3,
 		MaxLungeStuds = 9,
 		HeavyEvery = 4,
-		-- the dummy: its pieces within this far of the post (flat) and this far above its foot rock with it
-		DummyRadius = 3,
-		DummyFootClear = 0.5,
 		RockDegrees = 7,
 		HeavyRock = 1.8,
 		RockHz = 2.2,

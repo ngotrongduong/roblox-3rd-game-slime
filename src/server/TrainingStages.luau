@@ -47,8 +47,11 @@ local WIDER = 3.8 + OUT
 local DEEP = 1.3
 local FLOOR = 0.4 -- the ground's floor stands this far above the lawn; props stand on its top
 
--- training spots: where, and from which level (the first is the area's own)
-local SPOTS = { { 0, 1.3, 1 }, { -9.1, -1, 21 }, { 7.7, -3.9, 31 } }
+-- training spots: where, and from which level (the first is the area's own); the levels are Config.Work.SlotLevels', so
+-- every trainee has its own mat (2026-11-26: the second slot opened at 11 with no mat and stood in the yard's middle)
+local SPOTS = { { 0, 1.3, 1 }, { -9.1, -1, 11 }, { 7.7, -3.9, 21 }, { -2.8, -4.2, 31 } }
+-- a mat 1.8 m across, its light ring 2.0 m (the scale-checker, 2026-11-26: at 1.26 m a slime covered its mat)
+local MAT, RING = 5.2, 5.8
 
 -- the stations' pieces, `{name}{era}`: real sizes in tools/blender/training_interior.py
 local STATION = { "StrengthRig", "AgilityRig", "RestStation", "GearStand" }
@@ -168,6 +171,9 @@ function TrainingStages.build(area: Instance, frame: CFrame, level: number): Mod
 			or (d:IsA("Model") and (d.Name == "TrainingDummy" or d.Name == "ArcheryTarget" or d.Name == "WeaponRack"))
 		if kitGone then
 			d.Parent = nil
+		elseif d.Name == "TrainSpot1" and d:IsA("BasePart") then
+			-- (the map's own mat, as wide as the others)
+			d.Size = Vector3.new(d.Size.X, MAT, MAT)
 		elseif d.Name == "Floor" and d:IsA("BasePart") then
 			skin(d, pt, tier.yard, tier.yardMat)
 		elseif d.Name == "FloorEdge" and d:IsA("BasePart") then
@@ -287,7 +293,7 @@ function TrainingStages.build(area: Instance, frame: CFrame, level: number): Mod
 		local mat = part(
 			m,
 			"TrainSpot" .. i,
-			Vector3.new(0.1, 3.6, 3.6),
+			Vector3.new(0.1, MAT, MAT),
 			at(p[1], 0.45, p[2]) * CFrame.Angles(0, 0, math.rad(90)),
 			tier.base,
 			tier.baseMat
@@ -298,7 +304,7 @@ function TrainingStages.build(area: Instance, frame: CFrame, level: number): Mod
 		local ring = part(
 			m,
 			"SpotRing",
-			Vector3.new(0.06, 4.2, 4.2),
+			Vector3.new(0.06, RING, RING),
 			at(p[1], 0.43, p[2]) * CFrame.Angles(0, 0, math.rad(90)),
 			tier.edge
 		) :: Part
@@ -309,7 +315,7 @@ function TrainingStages.build(area: Instance, frame: CFrame, level: number): Mod
 		mark.Parent = mat
 	end
 
-	-- the practice arena in the middle: a low outline round the three training spots, worn patches
+	-- the practice arena in the middle: a low outline round the training spots, worn patches
 	-- before the dummy, straw fallen from it (ChatGPT's 1st training review)
 	local ax0, ax1, az0, az1 = -12.6, 12.6, -5.5 * DEEP, 8 * DEEP
 	local nearDummy = 6 * DEEP - 6 -- (the patches before the dummy moved with it)

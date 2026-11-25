@@ -175,10 +175,25 @@ local function location(inst: Instance): Vector3?
 	return nil
 end
 
+-- A marker by name; an Attachment or part wins over a model of the same name (the breeding hall wears models
+-- `Incubator{era}` beside its markers IncubatorN, and the model sent eggs to the wrong incubator).
+local function named(container: Instance, name: string): Instance?
+	local model: Instance? = nil
+	for _, d in container:GetDescendants() do
+		if d.Name == name then
+			if d:IsA("Attachment") or d:IsA("BasePart") then
+				return d
+			end
+			model = model or d
+		end
+	end
+	return model
+end
+
 local function marker(container: Instance?, names: { string }): Vector3?
 	if container then
 		for _, name in names do
-			local hit = container:FindFirstChild(name, true)
+			local hit = named(container, name)
 			if hit then
 				local position = location(hit)
 				if position then

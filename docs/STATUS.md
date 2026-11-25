@@ -1,5 +1,20 @@
 # Status
 
+## 2026-11-26 — slime work in the village's houses after the landmark rebuild (the owner: "một số hành động của slime không còn hoạt động nữa")
+
+- Training: the trainees stood still. `client/WorkMoves` looked for the old kit's DummyBody / PunchingBag / ArcheryTarget;
+  the rebuilt yard wears `TrainDummy{era}`, `PunchBag{era}`, `ArcheryButt{era}`. It now finds those (the butt is shot
+  at with goo, the others lunged at and rocked). The yard's mats now open with the work slots (11, 21, 31; a 4th mat
+  at 31): slot 2 had no mat at levels 11-20 and slot 4 never had one. The mats are 1.8 m across (were 1.26 m: the
+  scale-checker found a slime covered its mat), the map's own first mat too.
+- Breeding: the hall's models `Incubator{era}` share their names with the markers `Incubator1/2`, so a spot or an egg
+  could take the model's place (another incubator). `Spots` and the client's egg drawing now prefer the marker.
+- Kitchen, garden, breeding (courting, laying, hatching) checked working in Play at levels 16 and 40; nothing to fix there.
+- Proved: CHECK OK (881), TYPES OK on the changed files; Play in MapWork at village 16 and 40: a trainee lunged 4.85
+  studs at the bag (the code run on the slot-1 trainee lunged at the dummy, 3.9 studs), training spots 2 at level 16 and
+  4 at level 40, incubator spots on their markers; `prop_scale` at Training 31 and 40 all ok; scale-checker on the
+  mats: `SCALE OK`. Not verified: a phone, the owner's own save.
+
 ## 2026-11-25 — sound and music, everywhere (the owner: "tôi muốn chất lượng âm thanh chân thực nhất có thể")
 
 - Design `docs/SOUND.md`. Only Roblox's licensed libraries: Pro Sound Effects (real recordings) for every effect, bed,
