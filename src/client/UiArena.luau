@@ -1,6 +1,6 @@
 --!strict
 -- The Arena sheet (docs/DESIGN.md, the PvP ladder): one modal with five tabs, icons first. Battle (your rank, tickets, five rivals to
--- attack), Team (the slimes that fight for you), Ranking (the season's top and you), Shop (what Arena points buy) and Records
+-- attack), Team (the village team that fights for you), Ranking (the season's top and you), Shop (what Arena points buy) and Records
 -- (quests, defence, the log). It asks the server through Remotes.Arena (a RemoteFunction: { action = ... } -> { ok, reason?, ... })
 -- and draws the answers; every rule is the server's, so a button it would refuse is greyed. An attack closes the sheet, plays the
 -- fight (ArenaReplay) and shows a result card; the points and the new rank appear only when a later `state` shows the match
@@ -12,11 +12,11 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Gear = require(ReplicatedStorage.Shared.Gear)
+local ZombieRules = require(ReplicatedStorage.Shared.Zombies)
 local ArenaReplay = require(script.Parent.ArenaReplay)
 local ArenaStage = require(script.Parent.ArenaStage)
 local UiDungeon = require(script.Parent.UiDungeon)
 local UiKit = require(script.Parent.UiKit)
-local UiSlimeList = require(script.Parent.UiSlimeList)
 local UiSlimes = require(script.Parent.UiSlimes)
 local UiSmithy = require(script.Parent.UiSmithy)
 local ZombieTeams = require(script.Parent.ZombieTeams)
@@ -63,10 +63,9 @@ local REASONS: { [string]: string } = {
 	PENDING = "A match is still confirming.",
 	DONE = "That match is already done.",
 	BAD_TEAM = "That team cannot fight.",
-	TEAM_SIZE = "Pick 1 to " .. A.TeamSize .. " slimes.",
-	DUPLICATE = "A slime is picked twice.",
-	NOT_OWNED = "You do not own that slime.",
-	GHOST = "A fallen slime cannot fight.",
+	LOCKED = "That team is not open yet.",
+	EMPTY_TEAM = "That team has no slimes.",
+	TEAM_AWAY = "That team is out of the village.",
 	UNKNOWN_ITEM = "That item is gone.",
 	SOLD_OUT = "Sold out this week.",
 	NO_POINTS = "Not enough Arena points.",
@@ -696,26 +695,12 @@ end
 
 -- ===== Team =====
 
-local function sameList(a: { any }, b: { any }): boolean
-	if #a ~= #b then
-		return false
-	end
-	for index, value in a do
-		if b[index] ~= value then
-			return false
-		end
-	end
-	return true
-end
+type TeamRow = { root: Frame, body: Frame, portraits: Frame, key: string, mark: GuiObject?, markIcon: string }
 
+-- The Arena fights with one of the village's teams (the owner, 2026-11-25): a row a team that is open, its slimes'
+-- portraits; a tap picks it. A team out of the village (marching, fighting, exploring) shows its state, is greyed and
+-- cannot be picked; the server refuses it again when it attacks.
 local function drawTeam(host: Frame, token: number)
-	local s = state
-	local picked: { string } = {}
-	for _, id in arr(if s then s.team else nil) do
-		if type(id) == "string" then
-			table.insert(picked, id)
-		end
-	end
 	local strip = UiKit.make("Frame", {
 		Name = "Strip",
 		BackgroundTransparency = 1,
@@ -727,93 +712,174 @@ local function drawTeam(host: Frame, token: number)
 		Padding = UDim.new(0, U.Gap * 2),
 		SortOrder = Enum.SortOrder.LayoutOrder,
 	}, strip)
+	local s = state
 	local _, powerLabel = stat(strip, "arenaPower", short(num(if s then s.power else nil, 0)), { LayoutOrder = 1 })
 	powerLabel.TextSize = U.TextNormal
-	local count = UiKit.label(strip, "", U.TextNormal, "BrownSoft", {
-		LayoutOrder = 2,
-		Size = UDim2.new(0, 56, 1, 0),
-	})
-	local set: TextButton
-	local listHost = UiKit.make("Frame", {
-		Name = "Picker",
+	local scroll = UiKit.make("ScrollingFrame", {
+		Name = "Teams",
 		BackgroundTransparency = 1,
+		BorderSizePixel = 0,
 		Position = UDim2.fromOffset(0, U.Touch + U.Gap),
 		Size = UDim2.new(1, 0, 1, -U.Touch - U.Gap),
+		ScrollBarThickness = 5,
+		ScrollBarImageColor3 = UiKit.colour("BrownSoft"),
+		AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		CanvasSize = UDim2.new(),
+		ScrollingDirection = Enum.ScrollingDirection.Y,
 	}, host)
-	local picker: UiSlimeList.List? = nil
-	local function paint()
-		count.Text = #picked .. "/" .. A.TeamSize
-		local saved = arr(if state then state.team else nil)
-		UiKit.setEnabled(set, #picked >= 1 and not sameList(picked, saved))
+	UiKit.make("UIListLayout", { Padding = UDim.new(0, U.Gap), SortOrder = Enum.SortOrder.LayoutOrder }, scroll)
+	UiKit.make("UIPadding", { PaddingRight = UDim.new(0, 8), PaddingBottom = UDim.new(0, 4) }, scroll)
+
+	local rows: { [number]: TeamRow } = {}
+	local asking = false
+	local function chosen(): number
+		local current = state
+		return if current then num(current.squad, 0) else 0
 	end
-	set = UiKit.button(strip, {
-		Name = "SetTeam",
-		Text = "Set",
-		Style = "good",
-		Size = UDim2.fromOffset(U.Touch * 2, U.Touch),
-		LayoutOrder = 3,
-		OnClick = function()
-			UiKit.setEnabled(set, false)
-			task.spawn(function()
-				local answer = call({ action = "setTeam", ids = picked })
-				if answer.ok == true then
-					local current = state
-					if current then
-						current.team = answer.team
-						current.power = answer.power
-					end
-					if live(token) then
-						powerLabel.Text = short(num(answer.power, 0))
-						paint()
-					end
-					UiKit.toast("Team ready!")
-				else
-					UiKit.toast(reasonText(answer.reason))
-					if live(token) then
-						paint()
+	local function away(team: ZombieTeams.Team): boolean
+		return team.state ~= "home" or team.explore > 0
+	end
+	local function pick(index: number)
+		local team = ZombieTeams.get(index)
+		if asking or not team or index == chosen() then
+			return
+		end
+		if away(team) then
+			UiKit.toast(reasonText("TEAM_AWAY"))
+			return
+		end
+		asking = true
+		task.spawn(function()
+			local answer = call({ action = "setTeam", team = index })
+			asking = false
+			if answer.ok == true then
+				local current = state
+				if current then
+					current.team, current.squad, current.power = answer.team, answer.squad, answer.power
+				end
+				if live(token) then
+					powerLabel.Text = short(num(answer.power, 0))
+				end
+				UiKit.toast("Team " .. tostring(index) .. " ready!")
+			else
+				UiKit.toast(reasonText(answer.reason))
+			end
+		end)
+	end
+	for index = 1, Config.Zombies.Teams do
+		local root, body = UiKit.card(scroll, { Size = UDim2.new(1, -8, 0, W.TeamRowHeight), LayoutOrder = index })
+		UiKit.label(body, tostring(index), U.TextNormal, "Brown", {
+			AnchorPoint = Vector2.new(0, 0.5),
+			Position = UDim2.fromScale(0, 0.5),
+			Size = UDim2.fromOffset(16, U.Touch),
+			TextXAlignment = Enum.TextXAlignment.Center,
+		})
+		local portraits = UiKit.make("Frame", {
+			Name = "Portraits",
+			BackgroundTransparency = 1,
+			AnchorPoint = Vector2.new(0, 0.5),
+			Position = UDim2.new(0, 22, 0.5, 0),
+			Size = UDim2.fromOffset(W.TeamPortrait * A.TeamSize + 2 * (A.TeamSize - 1), W.TeamPortrait),
+		}, body)
+		UiKit.make("UIListLayout", {
+			FillDirection = Enum.FillDirection.Horizontal,
+			Padding = UDim.new(0, 2),
+			SortOrder = Enum.SortOrder.LayoutOrder,
+		}, portraits)
+		UiKit.feel(
+			UiKit.make("TextButton", {
+				Name = "Tap",
+				BackgroundTransparency = 1,
+				Text = "",
+				Size = UDim2.fromScale(1, 1),
+				ZIndex = 20,
+			}, root),
+			root
+		).Activated
+			:Connect(function()
+				pick(index)
+			end)
+		rows[index] = { root = root, body = body, portraits = portraits, key = "", mark = nil, markIcon = "" }
+	end
+
+	local stateIcons = Config.Zombies.View.StateIcons
+	local function parkAll(row: TeamRow)
+		for _, child in row.portraits:GetChildren() do
+			if child:IsA("GuiObject") then
+				UiSlimes.park(child)
+			end
+		end
+	end
+	local function paint()
+		local village = ZombieTeams.root()
+		local level = if village then village:GetAttribute("VillageLevel") else nil
+		local open = ZombieRules.teamsOpen(if type(level) == "number" then level else 1, ZombieTeams.extra())
+		local slimes: { [string]: Configuration } = {}
+		for _, slime in UiSlimes.slimes(village) do
+			slimes[slime.Name] = slime
+		end
+		local mine = chosen()
+		for index, row in rows do
+			local team = ZombieTeams.get(index)
+			row.root.Visible = index <= open and team ~= nil
+			if not (team and row.root.Visible) then
+				continue
+			end
+			local key = table.concat(team.members, ",")
+			if key ~= row.key then
+				row.key = key
+				parkAll(row)
+				UiKit.clear(row.portraits)
+				local order = 0
+				for _, id in team.members do
+					local slime = slimes[id]
+					if slime and order < A.TeamSize then
+						order += 1
+						local _, show = UiSlimes.portrait(
+							row.portraits,
+							slime,
+							W.TeamPortrait,
+							{ LayoutOrder = order },
+							"card",
+							true
+						)
+						show()
 					end
 				end
-			end)
-		end,
-	})
-	local list = UiSlimeList.new(listHost, {
-		entries = function()
-			local out: { UiSlimeList.Entry } = {}
-			-- (only slimes that can fight: no babies, no fallen ones)
-			for _, slime in UiSlimes.slimes(ZombieTeams.root()) do
-				if not UiSlimes.isBaby(slime) and not UiSlimes.isGhost(slime) then
-					local place = table.find(picked, slime.Name)
-					table.insert(out, {
-						slime = slime,
-						selected = place ~= nil,
-						mark = if place
-							then { text = tostring(place), colour = "Green" }
-							else UiSlimeList.stateMark(slime),
+			end
+			-- the picked team shows the sword; a team out shows where it is
+			local out = away(team) and #team.members > 0
+			local icon = if not out
+				then (if index == mine then "attack" else "")
+				elseif team.explore > 0 then U.Team.ExploreIcon
+				else (stateIcons :: any)[team.state] or stateIcons.going
+			if icon ~= row.markIcon then
+				row.markIcon = icon
+				if row.mark then
+					row.mark:Destroy()
+					row.mark = nil
+				end
+				if icon ~= "" then
+					row.mark = UiKit.icon(row.body, icon, U.IconNormal, {
+						Name = "State",
+						AnchorPoint = Vector2.new(1, 0.5),
+						Position = UDim2.fromScale(1, 0.5),
 					})
 				end
 			end
-			return out
-		end,
-		onTap = function(slime)
-			local place = table.find(picked, slime.Name)
-			if place then
-				table.remove(picked, place)
-			elseif #picked >= A.TeamSize then
-				UiKit.toast(reasonText("TEAM_SIZE"))
-				return
-			else
-				table.insert(picked, slime.Name)
-			end
-			paint()
-			if picker then
-				picker.refresh()
-			end
-		end,
-	})
-	picker = list
-	table.insert(cleanups, list.destroy)
-	list.refresh()
+			UiKit.setFill(
+				row.root,
+				if index == mine then "GoldLight" elseif out or #team.members == 0 then "CardDeep" else "Card"
+			)
+		end
+	end
 	paint()
+	table.insert(ticks, paint)
+	table.insert(cleanups, function()
+		for _, row in rows do
+			parkAll(row)
+		end
+	end)
 end
 
 -- ===== Ranking =====

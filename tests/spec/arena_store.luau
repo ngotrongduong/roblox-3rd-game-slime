@@ -48,7 +48,8 @@ local function newWorld(start: number): any
 	end
 	function w.player(server: any, userId: number): any
 		local farm = FarmKit.farm(w.now, FarmKit.many(4))
-		assert(Rules.setTeam(farm, { "s1", "s2" }, w.now))
+		farm.teams[1].members = { "s1", "s2" }
+		assert(Rules.setTeam(farm, 1))
 		return { id = userId, name = "P" .. userId, farm = farm, server = server, ladder = 0, granted = 0, confirms = 0 }
 	end
 	-- the attack request of the server service: the fight's result is given; a new match is sent to the queue

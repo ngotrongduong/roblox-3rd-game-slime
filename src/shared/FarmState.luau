@@ -198,13 +198,14 @@ export type ArenaPending = {
 -- One finished season: the final rank (0 for none), its badge and the wins in it.
 export type ArenaSeasonRecord = { season: number, rank: number, badge: string?, wins: number }
 export type ArenaQuestState = typeof(ArenaQuests.new(0))
--- points: the Arena's currency; team: slime ids; day/used: the tickets used that UTC day; seq: the last match number
+-- points: the Arena's currency; squad: the village team (farm.teams) that fights in the Arena, 0 for none (the owner,
+-- 2026-11-25: a team of the village, not slimes picked one by one; saves before held `team`, slime ids); day/used: the tickets used that UTC day; seq: the last match number
 -- (never below the ladder's); claimed: season rewards taken, by tostring(season); season/seasonWins/bestRank: this season's
 -- counters (bestRank 0 for none); defense: defences won, the current and the best run; week/bought: the shop's week and what
 -- was bought in it, by item id; snapshotAt: when the defence team was last published.
 export type Arena = {
 	points: number,
-	team: { string },
+	squad: number,
 	day: number,
 	used: number,
 	seq: number,
@@ -418,7 +419,7 @@ end
 function FarmState.newArena(now: number): Arena
 	return {
 		points = 0,
-		team = {},
+		squad = 0,
 		day = ArenaSeason.dayOf(now),
 		used = 0,
 		seq = 0,
@@ -591,14 +592,6 @@ function FarmState.removeSlime(farm: Farm, id: string): boolean
 			if next(team.formation) == nil then
 				team.formation = nil
 			end
-		end
-	end
-	-- (farms built by hand in older specs may have no arena)
-	local arena = (farm :: any).arena
-	if type(arena) == "table" and type(arena.team) == "table" then
-		local inArena = table.find(arena.team, id)
-		if inArena then
-			table.remove(arena.team, inArena)
 		end
 	end
 	return true
@@ -1702,8 +1695,8 @@ local function validatePending(raw: any, warnings: { string }): ArenaPending?
 	}
 end
 
--- Each part of the Arena is repaired alone; a team keeps only own slimes, at most TeamSize, once each.
-local function validateArena(raw: any, slimeIds: { [string]: boolean }, now: number, warnings: { string }): Arena
+-- Each part of the Arena is repaired alone; the squad is a team number (0 for none).
+local function validateArena(raw: any, now: number, warnings: { string }): Arena
 	local out = FarmState.newArena(now)
 	if type(raw) ~= "table" then
 		if raw ~= nil then
@@ -1712,13 +1705,8 @@ local function validateArena(raw: any, slimeIds: { [string]: boolean }, now: num
 		return out
 	end
 	out.points = nonNegInt(raw.points, 0)
-	local team = stringList(raw.team, function(s)
-		return slimeIds[s] == true
-	end)
-	for i = #team, Config.Arena.TeamSize + 1, -1 do
-		team[i] = nil
-	end
-	out.team = team
+	local squad = nonNegInt(raw.squad, 0)
+	out.squad = if squad <= Config.Zombies.Teams then squad else 0
 	out.day = nonNegInt(raw.day, out.day)
 	out.used = math.min(nonNegInt(raw.used, 0), Config.Arena.TicketsPerDay)
 	out.pending = validatePending(raw.pending, warnings)
@@ -2097,7 +2085,7 @@ function FarmState.repair(data: any, now: number): (Farm, { string }, boolean)
 		rewards = validateRewards(data.rewards, warnings),
 		dungeon = validateDungeon(data.dungeon, warnings),
 		world = validateWorld(data.world, warnings),
-		arena = validateArena(data.arena, slimeIds, now, warnings),
+		arena = validateArena(data.arena, now, warnings),
 		boosts = validateBoosts(data.boosts),
 		robux = validateRobux(data.robux),
 		luckPotionUntil = if isNum(data.luckPotionUntil) and data.luckPotionUntil >= 0
@@ -2110,6 +2098,17 @@ function FarmState.repair(data: any, now: number): (Farm, { string }, boolean)
 			else nil,
 		wbKingSlain = if kingSlain then true else nil,
 	}
+	-- (a save from before squads held the Arena's slime ids: its squad is the village team of the first one in a team)
+	local oldTeam = if type(data.arena) == "table" and data.arena.squad == nil then data.arena.team else nil
+	if type(oldTeam) == "table" then
+		for _, id in oldTeam do
+			local index = if type(id) == "string" then FarmState.teamOf(farm, id) else nil
+			if index then
+				farm.arena.squad = index
+				break
+			end
+		end
+	end
 	local fixed = reconcileItems(farm)
 	if fixed > 0 then
 		table.insert(warnings, "items: " .. fixed .. " ownership mismatch(es) repaired")

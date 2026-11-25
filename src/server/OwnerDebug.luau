@@ -254,7 +254,8 @@ local function fakeServers(): (boolean, string)
 		for j = 1, FAKE_PLAYERS do
 			local farm = FarmState.newFarm(start)
 			DebugPresets.addSlimes(farm, start, A.TeamSize, random:NextInteger(FAKE_LEVELS[1], FAKE_LEVELS[2]))
-			ArenaRules.setTeam(farm, ArenaPlay.bestTeam(farm, start), start)
+			farm.teams[1].members = ArenaPlay.bestTeam(farm, start)
+			ArenaRules.setTeam(farm, 1)
 			table.insert(fakes, {
 				userId = FAKE_ID + i * 10 + j,
 				name = string.format("Fake %d-%d", i, j),

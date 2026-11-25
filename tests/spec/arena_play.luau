@@ -40,7 +40,8 @@ return function(T: any)
 		farm.slimes[5].ghostUntil = NOW + 60
 		T.same(ArenaPlay.bestTeam(farm, NOW), { "s6", "s4", "s3", "s2" })
 		-- a ghost in the team does not fight
-		farm.arena.team = { "s6", "s5" }
+		farm.teams[1].members = { "s6", "s5" }
+		farm.arena.squad = 1
 		T.same(ArenaPlay.fightTeam(farm, NOW), { "s6" })
 		T.same(ArenaPlay.fightTeam(farm, NOW + 61), { "s6", "s5" })
 		T.eq(ArenaPlay.teamKey({ "s6", "s5" }), "s6,s5")

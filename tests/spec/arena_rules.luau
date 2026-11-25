@@ -15,7 +15,8 @@ local DAY = 86400
 
 local function farm(now: number?): any
 	local f = FarmKit.farm(now or NOW, FarmKit.many(6))
-	assert(Rules.setTeam(f, { "s1", "s2" }, now or NOW))
+	f.teams[1].members = { "s1", "s2" }
+	assert(Rules.setTeam(f, 1))
 	return f
 end
 
@@ -51,7 +52,7 @@ return function(T)
 		local f = FarmState.newFarm(NOW)
 		T.same(f.arena, {
 			points = 0,
-			team = {},
+			squad = 0,
 			day = Season.dayOf(NOW),
 			used = 0,
 			seq = 0,
@@ -88,23 +89,25 @@ return function(T)
 		T.eq(f.arena.day, Season.dayOf(tomorrow))
 	end)
 
-	T.test("setTeam takes 1..TeamSize own living slimes, each once", function()
+	T.test("setTeam picks an open village team with slimes; the Arena's slimes are its line-up", function()
 		local f = FarmKit.farm(NOW, FarmKit.many(6))
-		f.slimes[6].ghostUntil = NOW + 60
-		T.same({ Rules.setTeam(f, { "s1", "s2", "s3", "s4" }, NOW) }, { true })
-		T.same(f.arena.team, { "s1", "s2", "s3", "s4" })
-		T.same({ Rules.setTeam(f, {}, NOW) }, { false, "TEAM_SIZE" })
-		T.same({ Rules.setTeam(f, { "s1", "s2", "s3", "s4", "s5" }, NOW) }, { false, "TEAM_SIZE" })
-		T.same({ Rules.setTeam(f, { "s1", "s1" }, NOW) }, { false, "DUPLICATE" })
-		T.same({ Rules.setTeam(f, { "s1", "nobody" }, NOW) }, { false, "NOT_OWNED" })
-		T.same({ Rules.setTeam(f, { "s6" }, NOW) }, { false, "GHOST" })
-		T.same({ Rules.setTeam(f, { "s6" }, NOW + 61) }, { true }, "a ghost that came back may fight")
-		T.same({ Rules.setTeam(f, "s1", NOW) }, { false, "BAD_TEAM" })
-		T.same({ Rules.setTeam(f, { x = "s1" }, NOW) }, { false, "BAD_TEAM" })
-		T.same({ Rules.setTeam(f, { 5 }, NOW) }, { false, "BAD_TEAM" })
-		T.same(f.arena.team, { "s6" }, "a refused team changes nothing")
-		FarmState.removeSlime(f, "s6")
-		T.same(f.arena.team, {}, "a sold slime leaves the Arena team")
+		T.same(Rules.team(f), {}, "no team picked yet")
+		T.same({ Rules.setTeam(f, 1) }, { false, "EMPTY_TEAM" })
+		f.teams[1].members = { "s1", "s2", "s3", "s4" }
+		T.same({ Rules.setTeam(f, 1) }, { true })
+		T.eq(f.arena.squad, 1)
+		T.same(Rules.team(f), { "s1", "s2", "s3", "s4" })
+		f.teams[2].members = { "s5" }
+		T.same({ Rules.setTeam(f, 2) }, { false, "LOCKED" }, "a team the village has not opened")
+		T.same({ Rules.setTeam(f, 0) }, { false, "BAD_TEAM" })
+		T.same({ Rules.setTeam(f, Config.Zombies.Teams + 1) }, { false, "BAD_TEAM" })
+		T.same({ Rules.setTeam(f, 1.5) }, { false, "BAD_TEAM" })
+		T.same({ Rules.setTeam(f, "1") }, { false, "BAD_TEAM" })
+		T.eq(f.arena.squad, 1, "a refused team changes nothing")
+		f.teams[1].members = { "s4", "s1" }
+		T.same(Rules.team(f), { "s4", "s1" }, "the Arena follows the team's line-up as it changes")
+		FarmState.removeSlime(f, "s4")
+		T.same(Rules.team(f), { "s1" }, "a sold slime leaves the Arena with its team")
 	end)
 
 	T.test("beginAttack refuses a second match, no tickets, the season's end and no team", function()
@@ -146,7 +149,8 @@ return function(T)
 
 		local alone = FarmKit.farm(NOW, FarmKit.many(2))
 		T.same({ Rules.beginAttack(alone, NOW, info()) }, { false, "NO_TEAM" })
-		alone.arena.team = { "gone" }
+		alone.teams[1].members = { "gone" }
+		alone.arena.squad = 1
 		T.same({ Rules.beginAttack(alone, NOW, info()) }, { false, "NO_TEAM" }, "a team of sold slimes is no team")
 	end)
 
@@ -289,7 +293,7 @@ return function(T)
 		T.same(FarmState.repair(kept, NOW).arena, kept.arena, "repairing a repaired farm changes nothing")
 
 		local broken: any = farm()
-		broken.arena.team = { "s1", "s1", "ghost", "s2", "s3", "s4", "s5" }
+		broken.arena.squad = 99
 		broken.arena.points = -5
 		broken.arena.used = 99
 		broken.arena.seq = 0
@@ -300,7 +304,14 @@ return function(T)
 		broken.arena.defense = "x"
 		broken.arena.bought = { a = -1, b = 2.5, [3] = 1 }
 		local fixed = FarmState.repair(broken, NOW).arena
-		T.same(fixed.team, { "s1", "s2", "s3", "s4" })
+		T.eq(fixed.squad, 0, "no such team")
+		-- a save from before squads: its slime ids become the team of the first one that stands in a team
+		local old: any = farm()
+		old.arena.squad = nil
+		old.arena.team = { "ghost", "s2", "s1" }
+		T.eq(FarmState.repair(old, NOW).arena.squad, 1)
+		old.arena.team = { "s5" }
+		T.eq(FarmState.repair(old, NOW).arena.squad, 0, "slimes in no team: no squad")
 		T.eq(fixed.points, 0)
 		T.eq(fixed.used, A.TicketsPerDay)
 		T.eq(fixed.seq, 3, "the number catches up with the match in flight")

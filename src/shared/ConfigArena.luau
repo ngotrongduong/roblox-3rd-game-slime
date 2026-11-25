@@ -229,8 +229,9 @@ return {
 		ResultWidth = 340,
 		ResultHeight = 300,
 		ResultTextSize = 34,
-		-- Team: a seat on the strip
-		SlotSize = 52,
+		-- Team: one row a village team (its number, its slimes' portraits, its state when it is out)
+		TeamRowHeight = 56,
+		TeamPortrait = 40,
 		-- Ranking: a row, the rank badge
 		RowHeight = 46,
 		BadgeWidth = 44,

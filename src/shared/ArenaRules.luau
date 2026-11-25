@@ -8,6 +8,7 @@ local ArenaSeason = if script then require(script.Parent.ArenaSeason) else requi
 local Config = if script then require(script.Parent.Config) else require("./Config")
 local FarmState = if script then require(script.Parent.FarmState) else require("./FarmState")
 local Gear = if script then require(script.Parent.Gear) else require("./Gear")
+local Zombies = if script then require(script.Parent.Zombies) else require("./Zombies")
 
 type Farm = typeof(FarmState.newFarm(0))
 type Arena = typeof(FarmState.newArena(0))
@@ -54,53 +55,39 @@ function ArenaRules.ticketsLeft(farm: Farm, now: number): number
 	return math.max(0, A.TicketsPerDay - arena.used)
 end
 
--- The team's slimes that are still on the farm, in order.
+-- The Arena's slimes: the line-up of the village team it fights with (farm.arena.squad), those still on the farm, in order,
+-- at most TeamSize; none while no team is picked or that team is not open (any more).
 function ArenaRules.team(farm: Farm): { string }
 	local out: { string } = {}
-	for _, id in farm.arena.team do
-		if FarmState.findSlime(farm, id) then
+	local index = farm.arena.squad
+	local team = if index > 0 then farm.teams[index] else nil
+	if not team or not Zombies.teamOpen(farm, index) then
+		return out
+	end
+	for _, id in team.members do
+		if #out < A.TeamSize and FarmState.findSlime(farm, id) then
 			table.insert(out, id)
 		end
 	end
 	return out
 end
 
--- Sets the Arena team: own slimes, 1..TeamSize of them, each once, none a ghost. (ok, reason?) with reason "BAD_TEAM",
--- "TEAM_SIZE", "DUPLICATE", "NOT_OWNED" or "GHOST".
-function ArenaRules.setTeam(farm: Farm, ids: any, now: number): (boolean, string?)
-	if type(ids) ~= "table" then
+-- Picks the village team that fights in the Arena (the owner, 2026-11-25: one of the player's teams, not slimes picked
+-- one by one). (ok, reason?) with reason "BAD_TEAM" (no such team), "LOCKED" (not open yet) or "EMPTY_TEAM" (no slimes).
+-- Whether it is at home is asked when it attacks (server/Arena), since it may come and go.
+function ArenaRules.setTeam(farm: Farm, index: any): (boolean, string?)
+	if type(index) ~= "number" or index % 1 ~= 0 or not farm.teams[index] then
 		return false, "BAD_TEAM"
 	end
-	local count = 0
-	for key in ids do
-		count += 1
-		if type(key) ~= "number" or key ~= count then
-			return false, "BAD_TEAM"
-		end
+	if not Zombies.teamOpen(farm, index) then
+		return false, "LOCKED"
 	end
-	if count < 1 or count > A.TeamSize then
-		return false, "TEAM_SIZE"
+	local before = farm.arena.squad
+	farm.arena.squad = index
+	if #ArenaRules.team(farm) == 0 then
+		farm.arena.squad = before
+		return false, "EMPTY_TEAM"
 	end
-	local seen: { [string]: boolean } = {}
-	local team: { string } = {}
-	for _, id in ids do
-		if type(id) ~= "string" then
-			return false, "BAD_TEAM"
-		end
-		if seen[id] then
-			return false, "DUPLICATE"
-		end
-		seen[id] = true
-		local slime = FarmState.findSlime(farm, id)
-		if not slime then
-			return false, "NOT_OWNED"
-		end
-		if slime.ghostUntil and slime.ghostUntil > now then
-			return false, "GHOST"
-		end
-		table.insert(team, id)
-	end
-	farm.arena.team = team
 	return true, nil
 end
 

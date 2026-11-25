@@ -550,6 +550,11 @@ function ArenaStage.enter(onReady: (centre: Vector3, toPlayer: Vector3) -> ())
 	end
 	local template = ReplicatedStorage:FindFirstChild("ArenaStage")
 	if not (template and template:IsA("Model")) then
+		-- (a work place without the scene: build it there with tools/map/build_arena_stage.luau)
+		warn(
+			Config.LogPrefix,
+			"arena stage: no ReplicatedStorage.ArenaStage, the fight is shown in front of the player"
+		)
 		onReady(fallbackField())
 		return
 	end

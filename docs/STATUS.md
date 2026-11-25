@@ -1,5 +1,21 @@
 # Status
 
+## 2026-11-25 — Arena: fights in the Arena scene, the team is a village team (the owner's two bugs)
+
+- "the fight plays right in front of me": the work place MapWork had no `ReplicatedStorage.ArenaStage`, so
+  client/ArenaStage fell back to the field in front of the player. Built it there (`tools/map/build_arena_stage.luau`,
+  preview removed, saved). The fallback now warns in the log. The published game takes the scene from the Rojo build.
+- "pick one of the teams the player has, only teams in the village": `farm.arena.team` (slime ids) became
+  `farm.arena.squad` (a village team number, 0 = none); the Arena's slimes are that team's line-up as it is now.
+  Older saves take the team of the first old Arena slime that stands in one. `setTeam { team }` refuses BAD_TEAM,
+  LOCKED, EMPTY_TEAM; `attack` refuses EXPLORING and TEAM_AWAY (out on a march or a fight, ZombieFights.teamOut).
+  The Team tab is a row a village team; a team out shows its state and cannot be picked.
+- Proved: `check.ps1` CHECK OK (876 tests). `types.ps1` has 12 findings, all in DockStages and Dungeon (not touched here).
+  Studio play test in MapWork ("Mid" preset): team 1 and 2 picked, team 3 LOCKED, team 2 sent exploring -> attack
+  EXPLORING and the screen says "That team is out of the village."; an attack from the Battle tab played in the Arena
+  scene with team 1's four slimes. Not checked: the phone layout of the new Team tab; a team out marching for zombies
+  (TEAM_AWAY) was not tried in Studio, only exploring.
+
 ## 2026-11-25 — the library's 35 class effects wired to their skills (the owner: "hãy gắn chúng vào các skills cho đúng")
 
 - Imported VfxLib aa3fd95 (35 new: 21 skill charges, Arcane Barrage's orb, Acid Rain's flask, hit.arrow / arcane_orb /

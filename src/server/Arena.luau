@@ -6,7 +6,7 @@
 --
 -- Remotes.Arena (RemoteFunction), { action = ... }; every answer is { ok, reason? (a short code), ... }:
 --   "state"                       -> points, tickets, rank (nil off the ladder), season, the match in flight, quests, top
---   "setTeam"   { ids }           -> the Arena team (ArenaRules.setTeam); the defence snapshot follows
+--   "setTeam"   { team }          -> the village team that fights here (ArenaRules.setTeam); the defence snapshot follows
 --   "opponents" { refresh? }      -> the opponents this server offers (a new list at most every Config.Arena.RefreshSeconds)
 --   "attack"    { target, requestId } -> the fight's replay; the match stays "confirming" until the ladder holds it
 --   "log"                         -> the player's own Log_<userId>
@@ -14,8 +14,8 @@
 --                                    again answers the first answer and buys nothing
 -- ("state" also holds shop = ArenaRules.shop rows and weekEndsAt, the second the shop's week ends.)
 -- Reason codes: NOT_READY, RATE_LIMIT, BAD_REQUEST, NO_ACCOUNT, BUSY, SERVER_ERROR, NO_LADDER, NO_LOG, IN_DUNGEON, NO_TEAM,
--- NO_TICKETS, SEASON_ENDING, NOT_OFFERED, PENDING, DONE, ArenaRules.setTeam's BAD_TEAM, TEAM_SIZE, DUPLICATE,
--- NOT_OWNED, GHOST, and ArenaRules.buy's UNKNOWN_ITEM, SOLD_OUT, NO_POINTS.
+-- NO_TICKETS, SEASON_ENDING, NOT_OFFERED, PENDING, DONE, EXPLORING, TEAM_AWAY (the team is out of the village), ArenaRules.setTeam's
+-- BAD_TEAM, LOCKED, EMPTY_TEAM, and ArenaRules.buy's UNKNOWN_ITEM, SOLD_OUT, NO_POINTS.
 -- Player attribute ArenaRank: the rank on this season's ladder (0 = not on it), every Config.Arena.LadderRefreshSeconds.
 -- Arena.debug is the Studio debug menu's way in (server/OwnerDebug); every one of its calls refuses outside Studio.
 local Players = game:GetService("Players")
@@ -34,6 +34,7 @@ local Zombies = require(ReplicatedStorage.Shared.Zombies)
 local ArenaStore = require(script.Parent.ArenaStore)
 local Dungeon = require(script.Parent.Dungeon)
 local PlayerData = require(script.Parent.PlayerData)
+local ZombieFights = require(script.Parent.ZombieFights)
 
 local A = Config.Arena
 local PREFIX = Config.LogPrefix
@@ -534,6 +535,7 @@ local function stateOf(player: Player): Reply
 		seasonEndsAt = ArenaSeason.seasonEnd(season),
 		locked = ArenaSeason.locked(now),
 		team = ArenaRules.team(farm),
+		squad = farm.arena.squad,
 		power = if mine then mine.power else 0,
 		pending = ArenaPlay.pendingSummary(farm),
 		quests = ArenaPlay.quests(farm, now),
@@ -546,7 +548,7 @@ local function setTeam(player: Player, data: any): Reply
 	local now = clock()
 	local ok, why = false, nil :: string?
 	local updated = PlayerData.update(player, function(live: any)
-		ok, why = ArenaRules.setTeam(live, data.ids, now)
+		ok, why = ArenaRules.setTeam(live, data.team)
 	end)
 	if not updated then
 		return fail("NOT_READY")
@@ -556,7 +558,7 @@ local function setTeam(player: Player, data: any): Reply
 	end
 	local farm = PlayerData.get(player)
 	local team = ArenaRules.team(farm)
-	print(PREFIX, "arena:", player.Name, "team", table.concat(team, ","))
+	print(PREFIX, "arena:", player.Name, "team", farm.arena.squad, table.concat(team, ","))
 	PlayerData.markKeyMoment(player, "arena team")
 	-- the defence follows at once, unless one went out moments ago (the refresh loop sends it then)
 	if publishDue(player, farm, now) then
@@ -565,7 +567,7 @@ local function setTeam(player: Player, data: any): Reply
 		end)
 	end
 	local mine = ArenaPlay.snapshotDoc(farm, ArenaPlay.fightTeam(farm, now), "")
-	return { ok = true, team = team, power = if mine then mine.power else 0 }
+	return { ok = true, team = team, squad = farm.arena.squad, power = if mine then mine.power else 0 }
 end
 
 local function listReply(held: Offered, now: number): Reply
@@ -633,6 +635,10 @@ local function attack(player: Player, data: any): Reply
 	-- (a slime of a team set to explore does that and nothing else: the owner, 2026-11-14)
 	if Zombies.exploring(farm, fighters) then
 		return fail("EXPLORING")
+	end
+	-- (only a team at home in the village fights here: one out on a march or a fight does that alone, the owner 2026-11-25)
+	if farm.arena.squad > 0 and ZombieFights.teamOut(player, farm.arena.squad) then
+		return fail("TEAM_AWAY")
 	end
 	local mine = ArenaPlay.snapshotDoc(farm, fighters, name)
 	if not mine then
@@ -930,18 +936,23 @@ local function ready(player: Player): string?
 	return nil
 end
 
--- The Arena team becomes the four strongest slimes, through the remote's own setTeam.
+-- The Arena team becomes the first village team that has slimes, through the remote's own setTeam.
 function Arena.debug.team(player: Player): (boolean, string)
 	local why = ready(player)
 	if why then
 		return false, why
 	end
-	local ids = ArenaPlay.bestTeam(PlayerData.get(player), clock())
-	local answer = setTeam(player, { ids = ids })
+	local answer: Reply = fail("EMPTY_TEAM")
+	for index = 1, Config.Zombies.Teams do
+		answer = setTeam(player, { team = index })
+		if answer.ok then
+			break
+		end
+	end
 	if not answer.ok then
 		return false, "Team refused: " .. tostring(answer.reason)
 	end
-	return true, string.format("Arena team: %d slimes, power %d", #answer.team, answer.power)
+	return true, string.format("Arena team %d: %d slimes, power %d", answer.squad, #answer.team, answer.power)
 end
 
 local function listText(answer: Reply): string
