@@ -1,5 +1,18 @@
 # Status
 
+## 2026-11-25 — the library's 35 class effects wired to their skills (the owner: "hãy gắn chúng vào các skills cho đúng")
+
+- Imported VfxLib aa3fd95 (35 new: 21 skill charges, Arcane Barrage's orb, Acid Rain's flask, hit.arrow / arcane_orb /
+  curse / taunt_mark, the 8 passives). Wired in `Config.Zombies.View.Skill.Looks` / `Traits` / `Status.Looks` and
+  `client/ZombieFight`: every charge, cast hit and passive at lv1-lv3 by the weapon tier (`Skill.Levels`).
+- Lucky Twig / Swift Hands: Combat `quietStep` sends a fight-long "status" as the wearer joins, the client wears the aura.
+- The import brought back older copies of four game-edited monster effects (monster_signature / mark / special /
+  windup, edited in the game in 29cc888, never in the library) and removed four monster hits the library lacks; all
+  eight were restored from HEAD. Those game-side edits still need to go into the library, or the next import drops them again.
+- Proved: `check.ps1` CHECK OK (876 tests), `types.ps1` TYPES OK on ZombieFight, Combat, ConfigZombies; a dungeon fight
+  in Studio (level 21, mid squad) ran with no script errors. Not verified by eye: each new effect up close at the
+  fight camera (the shot was too far, the avatar in front), the passive auras (the test squad wears no such gear).
+
 ## 2026-11-25 — Polyfork models in the village (the owner's request: "Duyệt theo đề xuất")
 
 - The owner found polyfork.dev (free for commercial use, meshes CC BY 4.0; art/library/INDEX.md). From the preview sheet

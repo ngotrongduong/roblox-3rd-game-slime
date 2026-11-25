@@ -349,7 +349,7 @@ return {
 	},
 	-- The Head's and the Charm's passives (the owner, 2026-11-25: they gave bare stats only; Config.Smithy.Gear's
 	-- `passive`). A Head keeps its slime standing, a Charm sharpens how it fights. Each that goes off sends a "trait"
-	-- event (client: Config.Zombies.View.Skill.Traits, its flourish and its name); the always-on ones send none. `blurb`
+	-- event (client: Config.Zombies.View.Skill.Traits, its flourish and its name); the always-on ones send a "status" as their wearer joins, worn `shownSeconds`. `blurb`
 	-- is what the player reads (client/UiSkillInfo), `{name}` filled from the numbers here.
 	Passives = {
 		-- Helms
@@ -385,12 +385,15 @@ return {
 			name = "Lucky Twig",
 			slot = "tail",
 			crit = 0.06,
+			-- (its aura is worn this long from the fight's start: longer than any fight)
+			shownSeconds = 3600,
 			blurb = "+{crit}% chance to land a critical blow.",
 		},
 		swift_hands = {
 			name = "Swift Hands",
 			slot = "tail",
 			cooldown = 0.1,
+			shownSeconds = 3600,
 			blurb = "Its weapon skills come back {cooldown}% sooner.",
 		},
 		life_siphon = {

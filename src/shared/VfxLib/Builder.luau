@@ -2070,6 +2070,17 @@ end
 -- ForceField skin (it lit the rim and the sides) and no faint body under it (it showed as dark glass).
 local domeTemplates = {}
 
+-- The workspace's VfxLib folder: what must stand outside its host (an echo's ghosts, a glazed host's shells).
+local function worldHolder()
+	local holder = workspace:FindFirstChild("VfxLib")
+	if not holder then
+		holder = Instance.new("Folder")
+		holder.Name = "VfxLib"
+		holder.Parent = workspace
+	end
+	return holder
+end
+
 -- (a MeshPart shows its picture's alpha only while it is itself a hair see-through: at 0 the clear parts are opaque,
 -- lesson 338)
 Builder.ShellClear = 0.02
@@ -2109,6 +2120,13 @@ local function wearDome(handle, dome)
 		table.insert(layers, { over.transparency or 0, over.paint, over.scale or 1.03, over.spin, 0.5 })
 	end
 	handle.domeParts = {}
+	-- (a glazed host's Highlight draws every part inside the host: a shell there showed as a tinted wall with a rim,
+	-- its clear picture ignored; its shells stand outside it, lesson 388)
+	if handle.glaze then
+		handle.shells = Instance.new("Folder")
+		handle.shells.Name = `VfxShells_{handle.id}`
+		handle.shells.Parent = worldHolder()
+	end
 	for _, layer in layers do
 		local part = template:Clone()
 		part.Size = template.Size * radius * layer[3]
@@ -2131,7 +2149,7 @@ local function wearDome(handle, dome)
 		else
 			weld(handle.carrier, part)
 		end
-		part.Parent = handle.folder
+		part.Parent = handle.shells or handle.folder
 		table.insert(handle.domeParts, { part, alpha, offset, spun, layer[4], layer[5] })
 	end
 end
@@ -2410,13 +2428,7 @@ local function leaveEcho(handle, echo, clock)
 			end
 		end
 	end
-	local holder = workspace:FindFirstChild("VfxLib")
-	if not holder then
-		holder = Instance.new("Folder")
-		holder.Name = "VfxLib"
-		holder.Parent = workspace
-	end
-	ghost.Parent = holder
+	ghost.Parent = worldHolder()
 	table.insert(handle.echoes, { folder = ghost, parts = parts, born = clock })
 end
 
@@ -2694,6 +2706,9 @@ function Builder.detach(handle)
 	handle.dead = true
 	if handle.folder then
 		handle.folder:Destroy()
+	end
+	if handle.shells then
+		handle.shells:Destroy()
 	end
 	for _, entry in handle.echoes or {} do
 		entry.folder:Destroy()
@@ -3066,6 +3081,19 @@ end
 -- one-shot's own time); each play clones it.
 local statueTemplates = {}
 
+-- (a picture not loaded yet shows a mesh grey: the first flame orb after its upload flew grey wisps, 2026-11-16;
+-- loaded through a Decal as VfxLib.preload does, lesson 359; it yields)
+local function preloadPicture(url)
+	if typeof(game) == "Instance" then
+		pcall(function()
+			local decal = Instance.new("Decal")
+			decal.Texture = url;
+			(game :: any):GetService("ContentProvider"):PreloadAsync({ decal })
+			decal:Destroy()
+		end)
+	end
+end
+
 local function statueTemplate(live, key)
 	local statue = Models.list[key]
 	local template = statueTemplates[key]
@@ -3094,15 +3122,8 @@ local function statueTemplate(live, key)
 			part.Material = Enum.Material.SmoothPlastic
 		end
 		part.Transparency = 1
-		if not statue.look and typeof(game) == "Instance" then
-			-- (a picture not loaded yet shows the mesh grey: the first flame orb after its upload flew grey wisps,
-			-- 2026-11-16; loaded through a Decal as VfxLib.preload does, lesson 359)
-			pcall(function()
-				local decal = Instance.new("Decal")
-				decal.Texture = part.TextureID;
-				(game :: any):GetService("ContentProvider"):PreloadAsync({ decal })
-				decal:Destroy()
-			end)
+		if not statue.look then
+			preloadPicture(if statue.clear then Textures.url(statue.clear) else `rbxassetid://{statue.texture}`)
 		end
 		statueTemplates[key] = part
 		template = part
@@ -3118,8 +3139,7 @@ function Builder.warmStatues(effects)
 		for _, body in effect.bodies or {} do
 			wanted[body.model] = true
 		end
-		local flier = effect.projectile and effect.projectile.model
-		if flier then
+		for _, flier in if effect.projectile then Models.fliers(effect.projectile) else {} do
 			wanted[flier.model] = true
 		end
 	end
@@ -3212,8 +3232,9 @@ local function wearBody(live, body, ctx)
 		return
 	end
 	local part, fill, parts = statueParts(template, statue, (body.size or 1) * ctx.scale, body.color)
-	-- (the part's middle, standing: its feet at `at`)
-	local standing = ctx.cframe
+	-- (the part's middle, standing: its feet at `at`; along the way, from a spot on the path turned as the caster's frame)
+	local base = if body.along then ctx.cframe * ctx.along(body.along) else ctx.cframe
+	local standing = base
 		* CFrame.new(vector(body.at, ctx.scale))
 		* CFrame.Angles(0, math.rad((body.turn or 0) + statue.facing), 0)
 		* CFrame.new(0, part.Size.Y / 2, 0)
@@ -3298,55 +3319,74 @@ local function stepBody(live, entry, t)
 	end
 end
 
--- A projectile's 3D BODY (`projectile.model`): a statue riding the flight, its middle on the flying part (or the
--- statue's `hinge`: the orb a sheaf of flame wisps streams back from), its front (the model's -z once turned by its
--- `facing`) along the way it flies. It shows from the throw to the landing, fading in and out.
+-- A projectile's 3D BODY (one of `projectile.model`): a statue riding the flight, its middle on the flying part (or
+-- the statue's `hinge`: the orb a swirl strip winds back from), its front (the model's -z once turned by its `facing`)
+-- along the way it flies. It shows from the throw to the landing, fading in and out.
 local function wearFlightModel(live, spec, ctx)
 	local statue = Models.list[spec.model]
 	local template = statueTemplate(live, spec.model)
+	if spec.paint then
+		preloadPicture(Textures.url(spec.paint))
+	end
 	if not template or live.dead or live.flight == nil then
 		return
 	end
 	local factor = (spec.size or 1) * ctx.scale
 	local part, fill, parts = statueParts(template, statue, factor, spec.color)
+	-- (`stretch`: longer along the flight alone, its hinge with it: one swirl strip long and gently wound, or short
+	-- and tight)
+	local stretch = spec.stretch or 1
+	part.Size = Vector3.new(part.Size.X, part.Size.Y, part.Size.Z * stretch)
+	if fill then
+		fill.part.Size = part.Size
+	end
+	if spec.paint then
+		-- (another clear picture: copies of one strip never repeat)
+		part.TextureID = Textures.url(spec.paint)
+	end
 	for _, each in parts do
 		each.Parent = live.folder
 	end
-	local hinge = if statue.hinge then Vector3.new(statue.hinge[1], statue.hinge[2], statue.hinge[3]) else Vector3.zero
-	live.flight.model = {
+	local hinge = if statue.hinge
+		then Vector3.new(statue.hinge[1], statue.hinge[2], statue.hinge[3] * stretch)
+		else Vector3.zero
+	live.flight.models = live.flight.models or {}
+	table.insert(live.flight.models, {
 		part = part,
 		fill = fill,
 		spec = spec,
 		alpha = 1,
+		turn = math.rad(spec.turn or 0),
 		back = CFrame.Angles(0, math.rad(statue.facing or 0), 0) * CFrame.new(-hinge * factor),
 		-- (a shell stays a hair see-through, or its clear parts show solid: Builder.ShellClear)
 		least = if statue.clear then Builder.ShellClear else 0,
-	}
+	})
 end
 
--- The flying body at flight share `p` (nil: not flying): its pose from the flying part, its transparency from its keys
--- (it fades in at the throw and out at the landing when it has none).
-local function stepFlightModel(flight, p)
-	local entry = flight.model
-	local alpha = 1
-	if p then
-		alpha = if entry.spec.transparency
-			then Budget.valueAt(entry.spec.transparency, p)
-			else math.max(0, 1 - p * 8, 1 - (1 - p) * 6)
-		-- (`spin`: turns a second about the line of flight, through its hinge)
-		local pose = flight.part.CFrame
-			* CFrame.Angles(0, 0, math.pi * 2 * (entry.spec.spin or 0) * p * flight.seconds)
-			* entry.back
-		entry.part.CFrame = pose
-		if entry.fill then
-			entry.fill.part.CFrame = pose
+-- The flying bodies at flight share `p` (nil: not flying): each one's pose from the flying part, its transparency
+-- from its keys (it fades in at the throw and out at the landing when it has none).
+local function stepFlightModels(flight, p)
+	for _, entry in flight.models do
+		local alpha = 1
+		if p then
+			alpha = if entry.spec.transparency
+				then Budget.valueAt(entry.spec.transparency, p)
+				else math.max(0, 1 - p * 8, 1 - (1 - p) * 6)
+			-- (`turn` at the throw, then `spin` turns a second, about the line of flight through its hinge)
+			local pose = flight.part.CFrame
+				* CFrame.Angles(0, 0, entry.turn + math.pi * 2 * (entry.spec.spin or 0) * p * flight.seconds)
+				* entry.back
+			entry.part.CFrame = pose
+			if entry.fill then
+				entry.fill.part.CFrame = pose
+			end
 		end
-	end
-	if math.abs(alpha - entry.alpha) > 0.005 then
-		entry.alpha = alpha
-		entry.part.Transparency = math.max(alpha, entry.least)
-		if entry.fill then
-			entry.fill.part.Transparency = 1 - (1 - entry.fill.base) * (1 - alpha)
+		if math.abs(alpha - entry.alpha) > 0.005 then
+			entry.alpha = alpha
+			entry.part.Transparency = math.max(alpha, entry.least)
+			if entry.fill then
+				entry.fill.part.Transparency = 1 - (1 - entry.fill.base) * (1 - alpha)
+			end
 		end
 	end
 end
@@ -3911,9 +3951,9 @@ function Builder.play(effect, at, opts)
 				path = path and pathOf(path),
 				done = false,
 			}
-			if projectile.model then
+			for _, flier in Models.fliers(projectile) do
 				-- (a 3D body on the flight: it loads apart and joins the flight when it has)
-				task.spawn(wearFlightModel, live, projectile.model, { scale = scale })
+				task.spawn(wearFlightModel, live, flier, { scale = scale })
 			end
 			local head = projectile.head
 			local back = 0
@@ -4167,7 +4207,7 @@ function Builder.play(effect, at, opts)
 	if (kindBudget.beams or 0) > 0 then
 		for _, body in fields.bodies or {} do
 			-- (the mesh loads apart: it yields)
-			task.spawn(wearBody, live, body, { scale = scale, delay = delay, cframe = cframe })
+			task.spawn(wearBody, live, body, { scale = scale, delay = delay, cframe = cframe, along = alongFrame })
 			last = math.max(last, delay + (body.delay or 0) + body.life)
 		end
 	end
@@ -4265,8 +4305,8 @@ function Builder.step(live, dt)
 			flight.part.CFrame = CFrame.lookAt(position, position + velocity)
 		end
 		local flying = t >= flight.wait and not live.cancelled
-		if flight.model then
-			stepFlightModel(flight, if flying then s / flight.seconds else nil)
+		if flight.models then
+			stepFlightModels(flight, if flying then s / flight.seconds else nil)
 		end
 		if flight.head and flight.head.Enabled ~= flying then
 			flight.head.Enabled = flying
@@ -4303,8 +4343,8 @@ function Builder.step(live, dt)
 		end
 		if t >= flight.wait + flight.seconds or live.cancelled then
 			flight.done = true
-			if flight.model then
-				stepFlightModel(flight, nil)
+			if flight.models then
+				stepFlightModels(flight, nil)
 			end
 			if flight.trail then
 				flight.trail.Enabled = false

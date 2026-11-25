@@ -480,12 +480,12 @@ function Budget.measure(effect, variantOf)
 			total.count += 1
 		end
 		total.beams = (if head then 1 else 0) + slices
-		if flier then
+		for _, each in if flier then Models.fliers(fields.projectile) else {} do
 			-- (a flying statue: one MeshPart, a beam; its front face's area, and its faint copy under it)
-			local statue = Models.list[flier.model]
+			local statue = Models.list[each.model]
 			local layers = if statue.look and statue.fill then 2 else 1
 			total.beams += 1
-			total.burstArea += layers * statue.size[1] * statue.size[2] * (flier.size or 1) ^ 2
+			total.burstArea += layers * statue.size[1] * statue.size[2] * (each.size or 1) ^ 2
 		end
 		for _, beam in fields.beams or {} do
 			-- (a beam paints its length times its width at its widest, once: added to the burst's area)

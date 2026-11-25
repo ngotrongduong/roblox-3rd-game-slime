@@ -1281,6 +1281,7 @@ return {
 	},
 	flare_burst = {
 		id = 243043091,
+		look = "forked purple-blue lightning bolts all over, in its own colours: NOT a flash despite its name (a tint darkens it; seen on the lightning board 2026-11-23)",
 		from = "a free Creator Store pack in the owner's inventory, rebuilt without scripts (inv_aura_hyper/Limit Break/2 Efeito 2 Efeito)",
 	},
 	flare_burst_soft = {

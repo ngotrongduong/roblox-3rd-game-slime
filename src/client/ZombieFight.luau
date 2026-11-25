@@ -1387,11 +1387,11 @@ local function onAim(event: { [string]: any })
 		TweenService:Create(glow, TweenInfo.new(windup, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
 			FillTransparency = V.Skill.Power.GlowMost,
 		}):Play()
-		-- (its class's own charge rides it through the aim)
+		-- (the skill's own charge, else its class's, rides it through the aim at the level of its weapon's tier)
 		charges[event.from] = vfx(
 			looksOf(event).charge or (V.Skill.Power.Charge :: any)[wayOf(event.from)],
 			attacker.model,
-			{ follow = true }
+			{ follow = true, variant = (levelOf(attacker)) }
 		)
 		task.delay(windup + 1, function()
 			if glows[event.from] == glow then
@@ -1509,7 +1509,7 @@ local function impact(event: { [string]: any }, style: FightFx.Style)
 			-- owner, 2026-11-25, every skill has its charge, its cast and its hit)
 			local W = Config.Weapons.Fx
 			vfx(looksOf(event).eachHit, CFrame.lookAt(skin, skin + dir), {
-				variant = SlimeWeapon.tierOf(attacker.model),
+				variant = (levelOf(attacker)),
 				scale = height / W.HitHeight,
 				ground = to.Y,
 			})
@@ -1832,7 +1832,31 @@ local function deliver(event: { [string]: any }, style: FightFx.Style, first: bo
 		end
 		local target, to = find(event.to)
 		local own = fxOf(event.from)
-		if looks.rain and target and to and not specialOf(own, event) then
+		local thrown = looks.fireVfx or looks.rainVfx
+		if thrown and target and to and not own then
+			-- (one of the library's own from the caster's weapon (an orb) or the sky (a flask) at every foe it strikes,
+			-- the splashed ones a beat later; the blow lands on its `impact` marker, at the weapon's level)
+			local caster, from = find(event.from)
+			local level, scale = levelOf(caster)
+			local skin = to + Vector3.new(0, target.body.Size.Y * 0.5, 0)
+			local source = if looks.rainVfx
+				then skin + Vector3.new(0, K.RainHeight, 0)
+				elseif caster and from then muzzle(caster, from, along(to - from, caster.root.LookVector))
+				else skin
+			task.delay(if event.splash then K.MultiGap else 0, function()
+				safe("throw", function()
+					playOn({ vfx = thrown }, level, scale, target, to, source)
+				end)
+				task.delay(landingOf({ vfx = thrown, impact = "impact" }, level), function()
+					if looks.hitVfx then
+						safe("throw", function()
+							vfx(looks.hitVfx, skin, { variant = level, scale = scale })
+						end)
+					end
+					land()
+				end)
+			end)
+		elseif looks.rain and target and to and not specialOf(own, event) then
 			local skin = to + Vector3.new(0, target.body.Size.Y * 0.5, 0)
 			FightFx.shot(looks.rain, skin + Vector3.new(0, K.RainHeight, 0), skin, function()
 				safe("rain", function()
@@ -1950,7 +1974,7 @@ local function onCast(event: { [string]: any })
 	if look.hitVfx and target and to then
 		task.delay(wait + landing, function()
 			safe("cast", function()
-				vfx(look.hitVfx, to + Vector3.new(0, target.body.Size.Y * 0.5, 0), { scale = scale })
+				vfx(look.hitVfx, to + Vector3.new(0, target.body.Size.Y * 0.5, 0), { variant = level, scale = scale })
 			end)
 		end)
 	end
@@ -1963,8 +1987,24 @@ local function onTrait(event: { [string]: any })
 	if not look or not actor or not at then
 		return
 	end
-	local _, scale = levelOf(actor)
-	vfx(look.vfx, actor.body, { follow = true, scale = scale })
+	local level, scale = levelOf(actor)
+	local foe, foeAt = find(event.to)
+	if look.vfx and look.onFoe and foe and foeAt and event.to ~= event.from then
+		-- (on the one it went off against: Executioner's cut on the foe, Spiked Guard's thorns thrown at the attacker)
+		if look.thrown then
+			local wide = 5 * scale
+			vfx(look.vfx, foeAt + Vector3.new(0, foe.body.Size.Y * 0.5, 0), {
+				variant = level,
+				scale = scale,
+				from = at + Vector3.new(0, actor.body.Size.Y * 0.5, 0),
+				size = Vector3.new(wide, foe.body.Size.Y, wide),
+			})
+		else
+			vfx(look.vfx, foe.body, { follow = true, variant = level, scale = scale })
+		end
+	elseif look.vfx then
+		vfx(look.vfx, actor.body, { follow = true, variant = level, scale = scale })
+	end
 	floatText(
 		at + Vector3.new(0, actor.body.Size.Y + 1.5, 0),
 		look.name,
@@ -2063,6 +2103,25 @@ local mended: { [string]: number } = {}
 local function onHeal(event: { [string]: any })
 	local healer = find(event.from)
 	local target, to = find(event.to)
+	local siphon = if type(event.skill) == "string" then (V.Skill.Traits :: any)[event.skill] else nil
+	if siphon and siphon.onHeal and healer and to then
+		-- (a passive that heals with its blow, Life Siphon: its drops fly from the foe struck back into the slime, the
+		-- number as they arrive; no healing move of its own)
+		local foe, foeAt = find(targets[event.from] or "")
+		local level, scale = levelOf(healer)
+		local source = if foe and foeAt then foeAt + Vector3.new(0, foe.body.Size.Y * 0.5, 0) else nil
+		playOn(siphon, level, scale, healer, to, source)
+		local amount = math.max(1, math.floor((event.amount or 0) + 0.5))
+		task.delay(landingOf({ vfx = siphon.vfx, impact = "impact" }, level), function()
+			floatText(
+				to + Vector3.new(0, healer.body.Size.Y, 0),
+				"+" .. amount,
+				UiKit.colour(Config.Dungeon.View.HealColour),
+				V.HitTextSize
+			)
+		end)
+		return
+	end
 	if event.skill and os.clock() - (mended[event.from] or -1) > 0.5 then
 		mended[event.from] = os.clock()
 		letGo(event.from)
@@ -2141,7 +2200,11 @@ local function onTaunt(event: { [string]: any })
 		letGo(event.from)
 		onFloor(looks.lib, at, guard.body.Size.Y, looks.libScale)
 	end
-	if foe and there and looks.mark then
+	if foe and there and looks.markVfx then
+		-- (the library's mark pops over every foe it pulls, at the Guardian's weapon level)
+		local level, scale = levelOf(guard)
+		vfx(looks.markVfx, foe.body, { follow = true, variant = level, scale = scale })
+	elseif foe and there and looks.mark then
 		FightFx.ring(looks.mark, there, foe.body.Size.X * 1.6)
 	end
 end
@@ -2157,6 +2220,11 @@ local function blowLanding(event: { [string]: any }): number
 	local landing = contactSeconds(style)
 	if s and s.kind == "multi" then
 		landing += ((if type(event.n) == "number" then event.n else 1) - 1) * V.Skill.MultiGap
+	elseif s and (s.kind == "all" or s.kind == "splash") and (looksOf(event).fireVfx or looksOf(event).rainVfx) then
+		-- (an orb or a flask of the library's, thrown at each foe: it lands on its marker, as deliver waits for it)
+		local thrown = looksOf(event).fireVfx or looksOf(event).rainVfx
+		landing = landingOf({ vfx = thrown, impact = "impact" }, (levelOf((find(event.from)))))
+			+ (if event.splash then V.Skill.MultiGap else 0)
 	elseif s and (s.kind == "all" or s.kind == "splash") then
 		landing = if looksOf(event).rain
 			then F.ShotSeconds
@@ -2217,14 +2285,17 @@ local function wear(event: { [string]: any }, look: { [string]: any })
 		-- (on the body part, welded, as the village's slimes wear theirs: on the whole model the box of a slime and its
 		-- weapon and wear is far wider than the slime, and the look stood beside it, seen 2026-11-13)
 		local opts: { [string]: any } = {
-			variant = (if look.variants then look.variants[event.skill or ""] else nil) or look.variant,
+			variant = (if look.variants then look.variants[event.skill or ""] else nil)
+				or look.variant
+				or (if look.levelled then (levelOf(caster or actor)) else nil),
 			grade = if look.graded then (V.Status.Grades :: any)[tier or "wood"] else nil,
 			weld = true,
 		}
 		if look.minHeight and actor.body.Size.Y < look.minHeight then
 			opts.height = look.minHeight
 		end
-		local ok, handle = pcall(VfxLib.attach, actor.body, look.vfx, opts)
+		local effect = (if look.bySkill then look.bySkill[event.skill or ""] else nil) or look.vfx
+		local ok, handle = pcall(VfxLib.attach, actor.body, effect, opts)
 		if not ok or not handle then
 			return
 		end

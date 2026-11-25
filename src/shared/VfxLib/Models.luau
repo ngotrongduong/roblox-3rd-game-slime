@@ -101,7 +101,7 @@ Models.list = {
 --             in the frame Roblox gives the part: Import 3D brings a GLB in turned half round about up, so Blender's
 --             x and depth come in negated, lesson 358); a bloom turns each petal by `facing` about this foot, so the
 --             petal's inside faces the flower's middle. A projectile's `model` is held by it on the flying point (the
---             orb its flame wisps stream back from, tools/blender/flame_wisps.py)
+--             orb a swirl strip winds back from, tools/blender/swirl_strip.py)
 --   statue   true: no bones, no `area` (Schema's serpents refuse it)
 Models.list.guardian_knight = {
 	mesh = 85240162598491,
@@ -218,14 +218,55 @@ Models.list.ring_cage = {
 	facing = 0,
 	statue = true,
 }
--- His Orb Trails' swooshes (Ulf_k8w_bBA, Maya meshes): seven half-twisted strips streaming back round the orb's line
--- (tools/blender/flame_wisps.py, models/flame_wisps.glb, Studio Import 3D), a see-through shell wearing a ChatGPT strip
--- of curling flame, white-hot at the head; held at the orb (its hinge), front -z; a projectile's `model`
-Models.list.flame_wisps = {
-	mesh = 82136989369113,
+-- His Orb Trails' swoosh (Ulf_k8w_bBA, a Maya mesh): ONE twisted strip winding a turn back round the orb's line, flaring
+-- from a small ring at its head (tools/blender/swirl_strip.py, models/swirl_strip.glb, Studio Import 3D); an orb wears
+-- it many times over, each copy its own size, `stretch` (long and gently wound, or short and tight), `paint` (other
+-- streaks: none repeats), `turn` and `spin` (the owner's reading of his effect, 2026-11-16). A see-through shell; its
+-- own paint a ChatGPT strip of curling flame, white-hot at the head, fading out over the tail; held at the orb (its
+-- hinge: the strip's origin), front -z; a projectile's `model`. Any element's orb is the same strip in its own pictures.
+Models.list.swirl_strip = {
+	mesh = 78476607009498,
 	clear = "cg_flame_wisp_strip_clear",
-	size = { 1.929, 2.13, 6.06 },
-	hinge = { -0.0866, 0.0231, -2.5375 },
+	size = { 2.062, 2.025, 4.011 },
+	hinge = { -0.0191, 0.063, -1.752 },
+	facing = 0,
+	statue = true,
+}
+-- CGHOW wave 9 (9gLWxlKCdIs, his energy shield, 2026-11-23): the aura dome's open half sphere as a burst's body,
+-- wearing the fire tornado's streaks (white-yellow at the rim on the floor, dark red and clear towards the top); and
+-- the tornado's twisted funnel drawn up into a tall narrow pillar wearing the flame wisps' curling strands, clear
+-- between, so its strands wind up it as spirals while it spins
+Models.list.fire_dome = {
+	mesh = 117271829701905,
+	clear = "cg_fire_funnel_paint_clear",
+	size = { 2, 1, 2 },
+	facing = 0,
+	statue = true,
+}
+Models.list.fire_spiral = {
+	mesh = 75965121013498,
+	clear = "cg_flame_wisp_strip_clear",
+	size = { 2.4, 7, 2.4 },
+	facing = 0,
+	statue = true,
+}
+
+-- The Alchemist's thrown flasks (Goo Lineage, 2026-11-25): a round-bottomed flask with a long neck (a free Creator Store
+-- mesh, "Potion" 4787334062 by evoquarium, no scripts; it has no UVs, so it wears no picture). Worn twice as a projectile
+-- `model`: the flask in ForceField, a glass shell lit at its edges, and the same mesh smaller in Neon, the potion
+-- glowing inside it; each flier's `color` tints them (acid green, tonic pink, curse violet). Checked in Studio: in
+-- Glass the Neon inside does not show; in ForceField it does.
+Models.list.goo_flask_glass = {
+	mesh = 4787334009,
+	look = "ForceField",
+	size = { 0.893, 1.2, 0.893 },
+	facing = 0,
+	statue = true,
+}
+Models.list.goo_flask_potion = {
+	mesh = 4787334009,
+	look = "Neon",
+	size = { 0.893, 1.2, 0.893 },
 	facing = 0,
 	statue = true,
 }
@@ -350,6 +391,15 @@ function Models.addFish(key, entry)
 	if Models.fish[key] == nil and type(entry) == "table" and entry.mesh ~= nil then
 		Models.fish[key] = entry
 	end
+end
+
+-- A projectile's 3D statues as a list: its `model` is one { model = key, ... } or a list of them.
+function Models.fliers(projectile)
+	local model = projectile.model
+	if model == nil then
+		return {}
+	end
+	return if model.model ~= nil then { model } else model
 end
 
 function Models.boneName(index)

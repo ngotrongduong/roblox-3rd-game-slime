@@ -250,6 +250,14 @@ Rain land `hit.weapon_bow` on every foe struck (they had only the owner's 2D mar
 
 ### 8.1 Effects to build in the VFX library (for the owner; each with lv1-lv3 by weapon tier)
 
+**Built and wired 2026-11-25** (library aa3fd95, ids `skill.<class>_<skill>_charge`, `skill.mage_barrage`,
+`skill.alchemist_acid_rain`, `hit.arrow`, `hit.arcane_orb`, `hit.curse`, `hit.taunt_mark`, `burst.hard_hat`,
+`burst.second_wind`, `hit.spiked_guard`, `buff.bramble_ward`, `hit.executioner`, `aura.lucky_twig`, `aura.swift_hands`,
+`hit.life_siphon`): every skill now charges with its own, at the caster's weapon level (`Skill.Levels`); the table above
+is the state before. Lucky Twig and Swift Hands are worn the whole fight (Combat sends a "status" as the wearer joins);
+Bramble Ward's thorns are the barrier's status look; Life Siphon flies from the foe struck back into the slime with
+its heal; Spiked Guard's thorns are thrown at the attacker; Executioner cuts on the foe.
+
 Charges (on the caster, follow it, about 0.5-1.2 s, cancelled softly as the skill fires; read at the fight camera):
 1. `skill.taunt_charge`: the Guardian beats its shield, red pulses swell from it, a crimson ring tightens at its feet.
 2. `skill.bash_charge`: the shield pulled back, gold sparks gather on its face, the ground cracks under the back foot.

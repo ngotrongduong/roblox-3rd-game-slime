@@ -83,10 +83,15 @@
 --             ease = "in": slow, then fast (a fall); head = { texture, length, width, colors | color | role, glow,
 --             zOffset }: the picture on a Beam lying along the flight (its top row behind, its bottom at the front: a
 --             dragon's head, a meteor), in place of the particle; model = { model = statue key, size, color,
---             transparency, spin }: a 3D STATUE (Models.list, `statue = true`) riding the arc, its front (-z, turned by
---             the statue's `facing`) along the way it flies, held at the statue's `hinge` (the orb a sheaf of flame
---             wisps streams back from) or its middle, fading in at the throw and out at the landing (keys over the
---             flight), turning `spin` times a second about the line of flight (-4 to 4), in place of the particle; path = { { f, x, y, z }, ... }: with a head or a body,
+--             transparency, spin, turn, stretch, paint }: a 3D STATUE (Models.list, `statue = true`) riding the arc,
+--             its front (-z, turned by the statue's `facing`) along the way it flies, held at the statue's `hinge` (the
+--             orb a swirl strip winds back from) or its middle, fading in at the throw and out at the landing (keys
+--             over the flight), turned `turn` degrees about the line of flight at the throw and turning `spin` times
+--             a second about it (-4 to 4), in place of the particle; `stretch` (0.25 to 6) lengthens it along the
+--             flight alone (one swirl strip, long and gently wound or short and tight); `paint` (a clear statue only)
+--             is another clear picture of Textures it wears instead of its own (copies of one strip never repeat);
+--             model = { { ... }, { ... } } (up to 6): several, each its own (an orb's swirls of flame, one strip
+--             worn at many lengths and twists, turning opposite ways, the owner 2026-11-16); path = { { f, x, y, z }, ... }: with a head or a body,
 --             it flies a curve through these points (studs in the `along` frame at f of the way from the caster to the
 --             spot), even with no `opts.from`; body = { texture | textures, length, width, taper, colors | color |
 --             role, glow, zOffset } (with a path): a serpent's body, a curved Beam laid on the path just flown behind
@@ -100,7 +105,10 @@
 --   bodies    (one-shot, up to 2) a STATUE: a still 3D model (Models.list, `statue = true`) standing in the play's frame, each
 --             { model = key, at = { x, y, z } (its feet, studs at refHeight from the host's ROOT, its middle: on the
 --             ground is y = -refHeight / 2, lesson 333), turn = degrees about up (on the model's own
---             facing), size = factor (default 1), delay, life (seconds), emerge = seconds it takes to rise out of the
+--             facing), along = f (0 to 1): it stands on the ground at f of the way from the caster (`opts.from`) to
+--             the spot, turned as the caster's frame (its front toward the spot, whichever way the host faces: a beast
+--             that charged in and stopped), `at` then studs from there (y = 0 on the ground),
+--             size = factor (default 1), delay, life (seconds), emerge = seconds it takes to rise out of the
 --             ground (0: no rise), transparency = keys over its life (0 solid, 1 gone; default fades in and out),
 --             color = { r, g, b } (a hologram statue only: the model has a `look` in Models),
 --             spin = turns a second about up (-3 to 3), grow = keys { share of its life, size factor 0.1-6 } swelling
@@ -1536,19 +1544,43 @@ function Schema.problem(effect, variantOf)
 			local projectile = fields.projectile
 			local problem = nil
 			if projectile.model ~= nil then
-				local flier = projectile.model
-				local statue = if type(flier) == "table" then Models.list[flier.model] else nil
-				if statue == nil or not statue.statue then
-					return `{label} projectile: model is a table with a statue key of Models`
+				local fliers = if type(projectile.model) == "table" then Models.fliers(projectile) else {}
+				if #fliers == 0 or #fliers > 6 then
+					return `{label} projectile: model is a table with a statue key of Models, or a list of 1 to 6`
 				end
-				if flier.size ~= nil and (type(flier.size) ~= "number" or flier.size < 0.3 or flier.size > 2) then
-					return `{label} projectile model: size is 0.3 to 2`
-				end
-				if flier.color ~= nil and (not statue.look or not isTriple(flier.color)) then
-					return `{label} projectile model: color is three numbers, on a hologram statue only`
-				end
-				if flier.spin ~= nil and (type(flier.spin) ~= "number" or math.abs(flier.spin) > 4) then
-					return `{label} projectile model: spin is -4 to 4 turns a second`
+				for _, flier in fliers do
+					local statue = if type(flier) == "table" then Models.list[flier.model] else nil
+					if statue == nil or not statue.statue then
+						return `{label} projectile: model is a table with a statue key of Models`
+					end
+					if flier.size ~= nil and (type(flier.size) ~= "number" or flier.size < 0.3 or flier.size > 2) then
+						return `{label} projectile model: size is 0.3 to 2`
+					end
+					if flier.color ~= nil and (not statue.look or not isTriple(flier.color)) then
+						return `{label} projectile model: color is three numbers, on a hologram statue only`
+					end
+					if flier.spin ~= nil and (type(flier.spin) ~= "number" or math.abs(flier.spin) > 4) then
+						return `{label} projectile model: spin is -4 to 4 turns a second`
+					end
+					if flier.turn ~= nil and (type(flier.turn) ~= "number" or math.abs(flier.turn) > 360) then
+						return `{label} projectile model: turn is -360 to 360 degrees about the line`
+					end
+					if
+						flier.stretch ~= nil
+						and (type(flier.stretch) ~= "number" or flier.stretch < 0.25 or flier.stretch > 6)
+					then
+						return `{label} projectile model: stretch is 0.25 to 6 (its length along the flight)`
+					end
+					if
+						flier.paint ~= nil
+						and (
+							not statue.clear
+							or Textures.Images[flier.paint] == nil
+							or not Textures.Images[flier.paint].clear
+						)
+					then
+						return `{label} projectile model: paint is a clear picture of Textures, on a clear statue`
+					end
 				end
 				if projectile.head ~= nil or projectile.body ~= nil or projectile.path ~= nil then
 					return `{label} projectile: a model flies its arc alone (no head, body or path)`
@@ -1747,6 +1779,14 @@ function Schema.problem(effect, variantOf)
 				end
 				if body.turn ~= nil and type(body.turn) ~= "number" then
 					return `{what}: turn is degrees`
+				end
+				if body.along ~= nil then
+					if type(body.along) ~= "number" or body.along < 0 or body.along > 1 then
+						return `{what}: along is 0 to 1 (of the way from the caster to the spot)`
+					end
+					if body.bloom ~= nil or fields.follow then
+						return `{what}: a body along the way neither blooms nor follows a host`
+					end
 				end
 				if body.bloom ~= nil then
 					if type(statue.hinge) ~= "table" or #statue.hinge ~= 3 then

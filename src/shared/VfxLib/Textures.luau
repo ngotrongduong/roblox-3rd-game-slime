@@ -463,11 +463,13 @@ Textures.Images = {
 	cg_fire_funnel_paint_clear = { id = 131933160893454, clear = true, from = SKILL_ART }, -- the fire streaks, clear at the rim
 	-- (a grey picture's colour baked in, `--tint R G B --as`: a MeshPart does not tint its picture, lesson 348)
 	cg_wind_streaks_mint_clear = { id = 118335240599812, clear = true, from = SKILL_ART }, -- the wind streaks in mint, clear at the rim (--gain 2)
+	cg_rays_gold_paint_clear = { id = 82199434949500, clear = true, from = SKILL_ART }, -- the mint rays baked gold (--tint 255 175 50 --gain 2.2 --cut 0.82 --fade 0.5): a tube bright at the foot, clear above
 	-- domes (--cut 0.72 --fade 0.4): the light rises from the rim and dies out before the top
 	cg_aurora_clear = { id = 124575768268489, clear = true, from = SKILL_ART }, -- the aurora curtain, its black clear
 	cg_scifi_grid_paint_clear = { id = 73069102781784, clear = true, from = SKILL_ART }, -- the light grid, its black clear
 	cg_wind_streaks_pink_clear = { id = 99629512123553, clear = true, from = SKILL_ART }, -- the wind streaks in pink (--tint, --gain 2)
-	cg_flame_wisp_strip_clear = { id = 121265068776507, clear = true, from = SKILL_ART }, -- curling flame strands, white-hot at the foot to red at the top, clear between (--cut 1): the flame wisps' paint
+	cg_flame_wisp_strip_clear = { id = 110036855269825, clear = true, from = SKILL_ART }, -- curling flame strands, white-hot at the foot to red at the top, clear between, fading out over the upper half in tongues (--cut 0.95 --fade 0.55): the flame wisps' paint, the tail dying out
+	cg_bolt_strip_clear = { id = 72152283048036, clear = true, from = SKILL_ART }, -- six copies of the ChatGPT bolt (cg_bolt_painted) side by side along the length in a soft orange bloom, white-hot cores (--cut 0.95 --fade 0.55 --gain 2.6): the lightning orb's wisps
 	-- ChatGPT clips, 4 x 4 OneShot (clip_frames.py; --black: light on black turned to alpha, drawn normal, untinted):
 	cg_energy_orb_flip = { id = 87741671916005, from = SKILL_ART }, -- an orange energy ball erodes in holes with pink edges, breaks into wisps (a GIF's frames)
 	cg_flame_crown_flip = { id = 119402574119481, from = SKILL_ART }, -- a ring of flame tongues splaying out round an empty middle, a loop (a GIF's frames)
@@ -517,6 +519,56 @@ Textures.Images = {
 	-- (clips, 4 x 4, clip_frames.py; the cube --black: its light to alpha, worn normal; the smoke unmixed off magenta)
 	cg_cube_flip = { id = 73371530295790, from = SKILL_ART }, -- a glowing wire cube tumbling a quarter turn, pulsing bright twice, a loop (tinted)
 	cg_shadow_swirl_flip = { id = 112279326694770, from = SKILL_ART }, -- a black puff twisting into a smoke swirl, thinning into tendrils, gone
+	-- Origami Tempest (skills wave 5, 2026-11-23), drawn and designed by ChatGPT through tools/gpt (skill chatgpt-studio):
+	-- solid pictures keyed off magenta (unmixed), worn untinted; the crease ring white on black, added
+	origami_seal = { id = 87320072774466, from = SKILL_ART }, -- an ivory parchment charm, chamfered corners, a vermilion diamond knot, gold edging
+	origami_fold_flip = { id = 124856947242065, from = SKILL_ART }, -- 2 x 2: that charm folding into a sharp-winged paper swallow (flat, half folded, bird, bird)
+	origami_dart = { id = 123599082200090, from = SKILL_ART }, -- a paper swallow diving head down, wings swept back, vermilion swirl marks
+	origami_bloom_flip = { id = 80768344883623, from = SKILL_ART }, -- 4 x 4: a paper dart bursts open into a giant folded fan flower, then shreds to scraps, gone
+	origami_scraps = { id = 77769425297162, from = SKILL_ART }, -- 2 x 2: four paper scraps: a folded corner, a curling strip, a creased diamond, a torn shard
+	origami_crease_ring = { id = 75172676382614, black = true, from = SKILL_ART }, -- a thin glowing ring with sharp folded crease spikes round it
+	-- Polar Lockstep (skills wave 6, 2026-11-23), drawn and designed by ChatGPT through tools/gpt: solid steel pictures
+	-- unmixed off magenta, worn untinted; the seam and the field mark white on black, added (tinted)
+	polar_charge_flip = { id = 121770746801141, from = SKILL_ART }, -- 4 x 4: two steel blocks part, turn and become two tapered magnet poles side by side
+	polar_rail = { id = 117425037920574, from = SKILL_ART }, -- one graphite steel pole plate, silver bevels, copper strips, its chamfered tip pointing DOWN
+	polar_clamp_flip = { id = 83903466135976, from = SKILL_ART }, -- 4 x 4: two combs of steel teeth slide past, reverse, zip shut into a tall diamond lock, unlatch
+	polar_splinters = { id = 112556045960768, from = SKILL_ART }, -- 2 x 2: a chipped steel tooth, a curled steel shaving, a steel rhombus, a bent copper tab
+	polar_flux_seam = { id = 84579789136016, black = true, from = SKILL_ART }, -- a slender vertical diamond of broken glowing line segments, empty centre
+	polar_field_mark = { id = 76703048606261, black = true, from = SKILL_ART }, -- top-down: two opposing broken bracket arcs, an empty centre
+	-- Goo Lineage's charges, hits and passives lv1-lv3 (2026-11-25), drawn and designed by ChatGPT through tools/gpt
+	-- (docs/vfx/plans/2026-11-25-goo-*.md): glow pictures white on black, added (tinted); solid ones unmixed off magenta
+	goo_cleave_trace_flip = { id = 124714188813084, black = true, from = SKILL_ART }, -- 4 x 4: a thin crescent sword edge drawn out from a point to a full arc
+	goo_guard_thorn = { id = 102503685481008, from = SKILL_ART }, -- one bone-white curved thorn, its point up and right
+	goo_bramble_panel = { id = 87238634423386, from = SKILL_ART }, -- a shield of woven brown and green thorny branches, a few leaves, open weave
+	goo_spectral_arrow = { id = 92165098179055, black = true, from = SKILL_ART }, -- one slim arrow pointing UP: narrow head, thin shaft, small fletching
+	goo_snare_growth_flip = { id = 87802810800034, from = SKILL_ART }, -- 4 x 4: a pale vine sprouts, curls and grows leaves, rising from the bottom
+	goo_snare_vine_strip = { id = 78220020334110, from = SKILL_ART }, -- one pale curling vine, bottom to top, a few small leaves
+	goo_wood_splinters = { id = 133750572128240, from = SKILL_ART }, -- 2 x 2: four light wood splinters and shavings
+	goo_mend_sun = { id = 139985629709437, black = true, from = SKILL_ART }, -- a soft heart at the centre of curling petal rays, a healing sun
+	goo_holy_petal = { id = 98619484384839, black = true, from = SKILL_ART }, -- one glowing leaf-shaped petal, its tip UP, a soft midrib
+	goo_ward_pearlglass = { id = 75842588772436, black = true, from = SKILL_ART }, -- a ring of glassy crescent arcs set with small pearls, empty centre
+	goo_sanctuary_lotus_flip = { id = 126422654526499, black = true, from = SKILL_ART }, -- 4 x 4: a lotus opens from a bud to full bloom, seen from above
+	goo_sanctuary_crown_flip = { id = 105645063014705, black = true, from = SKILL_ART }, -- 4 x 4: a pointed eight-petal star crown unfolds from a small star
+	goo_lucky_clover = { id = 102514293020430, black = true, from = SKILL_ART }, -- one four-leaf clover, a short stem, soft glowing edges
+	goo_guardian_pressure = { id = 91741495894602, black = true, from = SKILL_ART }, -- 4 x 4: a broken pressure crest swirls out from a dot to a wide open ring, then fades
+	goo_guardian_hex_plate = { id = 77411470450591, black = true, from = SKILL_ART }, -- one flat-topped glass hexagon armour plate, bright bevelled rim, clear centre
+	goo_guardian_wall_edge = { id = 92730848997389, black = true, from = SKILL_ART }, -- one thin horizontal threshold line with small diamond studs, ends tapered
+	goo_guardian_bastion_seal = { id = 80689883817937, black = true, from = SKILL_ART }, -- top-down royal floor seal: a shield in a ring of crowns and scrollwork
+	goo_guardian_bastion_pillar = { id = 128782699730809, black = true, from = SKILL_ART }, -- 4 x 4: a shaft of light rises from the floor, stands tall, thins away
+	goo_volley_fan_flip = { id = 118268507161656, black = true, from = SKILL_ART }, -- 4 x 4: three arrows pointing UP fan out from one point at the bottom
+	goo_rain_crown_flip = { id = 125151314144257, black = true, from = SKILL_ART }, -- 4 x 4: a ring of upward arrows rises round an ellipse, a crown of arrows
+	goo_arcane_satellite = { id = 78042150530534, black = true, from = SKILL_ART }, -- one small arcane orb: a bright heart wrapped by two curling strands
+	goo_arcane_swirl_a_clear = { id = 131352266716911, clear = true, from = SKILL_ART }, -- a broad violet energy stream curling up from the foot, clear above (--cut 0.95 --fade 0.55)
+	goo_arcane_swirl_b_clear = { id = 119403054484967, clear = true, from = SKILL_ART }, -- three fine violet filaments weaving up from the foot, clear above (--gain 2.4)
+	goo_heat_curl_flip = { id = 136391792543716, black = true, from = SKILL_ART }, -- 4 x 4: a faint curl of heat haze rising and fading
+	goo_broken_heart_flip = { id = 96841586966727, black = true, from = SKILL_ART }, -- 4 x 4: a heart outline appears, cracks down the middle, splits and fades
+	goo_glass_shard = { id = 122506724748277, from = SKILL_ART }, -- one curved pale glass shard, bright edges, a drip of green liquid at its foot
+	goo_acid_puddle = { id = 125591346858852, from = SKILL_ART }, -- a bright green acid puddle from above, glossy, bubbles and droplets round it
+	goo_taunt_exclamation = { id = 116589797444109, black = true, from = SKILL_ART }, -- one bold tilted "!" with a spiky anger burst of six rays behind it
+	-- the barrage orb's broad strips: the flame wisps' strip (cg_flame_wisp_strip) baked violet, filling the strip's whole
+	-- width as the flame orb's does (clear_paint --cut 0.95 --fade 0.55 --tint 175 95 255); the swirl_a/b paints are a
+	-- thin curl in an empty square and read as lines on the strip
+	goo_arcane_wisp_strip_clear = { id = 138198340527712, clear = true, from = SKILL_ART }, -- violet curling energy strands up the whole strip, clear between, dying out over the upper half
 }
 
 -- The pictures of the packs that the baker met (tools/bake.luau writes them here: `lune run tools/bake.luau`). Each is

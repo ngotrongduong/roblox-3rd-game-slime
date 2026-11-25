@@ -288,40 +288,53 @@ return {
 				-- Strike's Flash Step streaks along the dash from the aim (`aim`) and its cuts open on the foe as the blow
 				-- lands; Piercing Shot's arrow flies from the bow through every foe it strikes to the farthest (`pierce`:
 				-- its own hit there, a mark on the rest as it passes, each blow landing at its share of the flight, never
-				-- before PierceEarliest of it); Mend's Blessing Light falls from the sky
-				-- on the one mended. A blow lands on the effect's marker (`impact`); the library draws its own hit
-				-- (`ownHit`, no mark of the class's). The rest stand in with the owner's battle art until the library has
-				-- them (docs/weapons/SKILL-VFX.md): Taunt rings out from the shield and rings every foe it pulls (`mark`);
-				-- Arcane Barrage fires an orb from the focus at every foe it strikes (`fire`), each bursting in the
-				-- library's Ether Burst (`hitVfx`); Acid Rain drops flasks out of the sky, each breaking in the library's
-				-- Acid Splat on the foe it falls on; Taunt's shout rolls out of the Guardian in the library's Guardian
-				-- Taunt (`lib`).
+				-- before PierceEarliest of it, the arrow's own hit on the rest, `eachHit`); Mend's Blessing Light falls
+				-- from the sky on the one mended. A blow lands on the effect's marker (`impact`); the library draws its
+				-- own hit (`ownHit`, no mark of the class's). Taunt rings out from the shield with the owner's battle art
+				-- and the library's Guardian Taunt (`lib`); Arcane Barrage fires one orb from the focus at every foe it
+				-- strikes, each bursting in the library's Arcane Orb (`hitVfx`); Acid Rain drops a flask out of the sky
+				-- on every foe it strikes (docs/weapons/SKILL-VFX.md §8).
+				-- (every skill winds up in its own charge, `charge`, at its caster's weapon level: the library's set
+				-- of 2026-11-25. Taunt's `markVfx` pops over every foe it pulls; Arcane Barrage's `fireVfx` is one
+				-- orb thrown from the focus at each foe, landing on its `impact` marker; Acid Rain's `rainVfx` one
+				-- flask falling from the sky on each foe, breaking in its own splash.)
 				taunt = {
 					burst = "shockwave",
 					bits = "sparkStar",
 					ring = "ringShock",
-					mark = "ring",
+					markVfx = "hit.taunt_mark",
 					lib = "skill.guardian_taunt",
+					charge = "skill.guardian_taunt_charge",
 				},
 				dash_strike = {
 					vfx = "skill.flash_step",
 					aim = true,
 					impact = "impact",
 					ownHit = true,
-					charge = "skill.battle_focus",
+					charge = "skill.warrior_dash_charge",
 				},
-				piercing_shot = { vfx = "skill.piercing_arrow", impact = "impact", ownHit = true, pierce = true },
-				arcane_barrage = { fire = "magicOrb", hitVfx = "burst.ether_burst", ownHit = true },
+				piercing_shot = {
+					vfx = "skill.piercing_arrow",
+					impact = "impact",
+					ownHit = true,
+					pierce = true,
+					eachHit = "hit.arrow",
+					charge = "skill.ranger_pierce_charge",
+				},
+				arcane_barrage = {
+					fireVfx = "skill.mage_barrage",
+					hitVfx = "hit.arcane_orb",
+					ownHit = true,
+					charge = "skill.mage_barrage_charge",
+				},
 				acid_rain = {
 					burst = "burstAcid",
 					bits = "acidDrop",
-					rain = "flask",
-					rainRing = "ringAcid",
-					hitVfx = "hit.acid_splat",
-					hitScale = 1.2,
+					rainVfx = "skill.alchemist_acid_rain",
 					ownHit = true,
+					charge = "skill.alchemist_acid_charge",
 				},
-				mend = { vfx = "skill.blessing_light", impact = "heal" },
+				mend = { vfx = "skill.blessing_light", impact = "heal", charge = "skill.healer_mend_charge" },
 				-- The Uncommon and Epic skills (docs/WEAPONS.md §3), each the library's own, drawn once from its "cast"
 				-- event (`cast`, client/ZombieFight onCast) and landing every blow, heal and status on its marker
 				-- (`impact`): "caster" at the caster facing its foe (a melee one lunges first and the effect opens as it
@@ -330,13 +343,19 @@ return {
 				-- everyone its status comes to (riding them). `wide` times its size; `ref`: an effect made for a body that
 				-- tall is sized to the foe it is thrown at; `charge`: its own wind-up in place of the class's; `hitVfx` on
 				-- the foe as the blow lands (Breaker Strike breaks the armour).
-				shield_bash = { vfx = "skill.guardian_bash", cast = "caster", impact = "impact", ownHit = true },
+				shield_bash = {
+					vfx = "skill.guardian_bash",
+					cast = "caster",
+					impact = "impact",
+					ownHit = true,
+					charge = "skill.guardian_bash_charge",
+				},
 				area_slash = {
 					vfx = "skill.great_cleave",
 					cast = "caster",
 					impact = "impact",
 					ownHit = true,
-					charge = "skill.battle_focus",
+					charge = "skill.warrior_cleave_charge",
 				},
 				-- (`eachHit`: a hit of its own on every foe it strikes, at the weapon's tier, where the skill's effect
 				-- draws none; the owner, 2026-11-25: every skill has its charge, its cast and its hit)
@@ -345,7 +364,8 @@ return {
 					cast = "caster",
 					impact = "impact",
 					range = 16,
-					eachHit = "hit.weapon_bow",
+					eachHit = "hit.arrow",
+					charge = "skill.ranger_volley_charge",
 				},
 				frost_burst = {
 					vfx = "skill.mage_frost_burst",
@@ -360,20 +380,54 @@ return {
 					impact = "heal",
 					charge = "skill.renewal_charge",
 				},
-				squad_tonic = { vfx = "skill.alchemist_tonic", cast = "each", impact = "pop" },
-				shield_wall = { vfx = "skill.guardian_wall", cast = "caster", impact = "up" },
+				squad_tonic = {
+					vfx = "skill.alchemist_tonic",
+					cast = "each",
+					impact = "pop",
+					charge = "skill.alchemist_tonic_charge",
+				},
+				shield_wall = {
+					vfx = "skill.guardian_wall",
+					cast = "caster",
+					impact = "up",
+					charge = "skill.guardian_wall_charge",
+				},
 				breaker_strike = {
 					vfx = "skill.cross_cut",
 					cast = "caster",
 					impact = "impact",
 					ownHit = true,
-					charge = "skill.battle_focus",
+					charge = "skill.warrior_breaker_charge",
 					hitVfx = "hit.shield_shatter",
 				},
-				snare_arrow = { vfx = "skill.arrow_ring", cast = "target", impact = "impact", ownHit = true },
-				arcane_lance = { vfx = "skill.arcane_ray", cast = "target", impact = "fire", ownHit = true },
-				ward = { vfx = "skill.healer_ward", cast = "each", impact = "closed" },
-				cursed_flask = { vfx = "skill.alchemist_cursed", cast = "target", impact = "impact", ref = 3 },
+				snare_arrow = {
+					vfx = "skill.arrow_ring",
+					cast = "target",
+					impact = "impact",
+					ownHit = true,
+					charge = "skill.ranger_snare_charge",
+				},
+				arcane_lance = {
+					vfx = "skill.arcane_ray",
+					cast = "target",
+					impact = "fire",
+					ownHit = true,
+					charge = "skill.mage_lance_charge",
+				},
+				ward = {
+					vfx = "skill.healer_ward",
+					cast = "each",
+					impact = "closed",
+					charge = "skill.healer_ward_charge",
+				},
+				cursed_flask = {
+					vfx = "skill.alchemist_cursed",
+					cast = "target",
+					impact = "impact",
+					ref = 3,
+					hitVfx = "hit.curse",
+					charge = "skill.alchemist_curse_charge",
+				},
 				-- The Mythic ultimates (docs/WEAPONS.md §3.6), drawn the same way, each the grandest of its class.
 				-- Bulwark: a seal draws itself under the Guardian (`lead`, riding it; the skill's own effect opens
 				-- `leadSeconds` later) and the spirit knight rises over it, shield up. Whirlwind spins where the Warrior
@@ -387,6 +441,7 @@ return {
 					impact = "guard",
 					lead = "skill.guardian_bulwark",
 					leadSeconds = 0.4,
+					charge = "skill.guardian_bulwark_charge",
 				},
 				whirlwind = {
 					vfx = "skill.whirlwind_slash",
@@ -394,7 +449,7 @@ return {
 					impact = "impact",
 					ownHit = true,
 					still = true,
-					charge = "skill.battle_focus",
+					charge = "skill.warrior_whirlwind_charge",
 				},
 				arrow_rain = {
 					vfx = "skill.arrow_volley",
@@ -402,7 +457,8 @@ return {
 					impact = "impact",
 					wide = 1.5,
 					warn = "skill.ranger_rain_warning",
-					eachHit = "hit.weapon_bow",
+					eachHit = "hit.arrow",
+					charge = "skill.ranger_rain_charge",
 				},
 				meteor = {
 					vfx = "skill.meteor_fall",
@@ -412,20 +468,36 @@ return {
 					ownHit = true,
 					charge = "skill.mage_meteor_windup",
 				},
-				sanctuary = { vfx = "skill.healing_sanctuary", cast = "middle", impact = "heal", wide = 1.6 },
-				catalyst_cloud = { vfx = "skill.alchemist_catalyst", cast = "middle", impact = "cloud", wide = 1.5 },
+				sanctuary = {
+					vfx = "skill.healing_sanctuary",
+					cast = "middle",
+					impact = "heal",
+					wide = 1.6,
+					charge = "skill.healer_sanctuary_charge",
+				},
+				catalyst_cloud = {
+					vfx = "skill.alchemist_catalyst",
+					cast = "middle",
+					impact = "cloud",
+					wide = 1.5,
+					charge = "skill.alchemist_catalyst_charge",
+				},
 			},
 			-- A Legendary weapon's trait going off (a "trait" event of Combat): its flourish on the slime, and its name.
 			Traits = {
 				last_stand = { vfx = "burst.last_stand", name = "Last Stand" },
 				momentum = { vfx = "burst.momentum", name = "Momentum" },
-				-- the Head's and the Charm's passives as they go off (Config.Classes.Passives; stand-ins from the library
-				-- until each has its own: docs/weapons/SKILL-VFX.md §8)
-				hard_hat = { vfx = "hit.forge_strike", name = "Hard Hat" },
-				second_wind = { vfx = "burst.deer_mend", name = "Second Wind" },
-				spiked_guard = { vfx = "hit.shard_nova", name = "Spiked Guard" },
-				bramble_ward = { vfx = "burst.moth_mend", name = "Bramble Ward" },
-				executioner = { vfx = "hit.blade_cross", name = "Executioner" },
+				-- the Head's and the Charm's passives as they go off (Config.Classes.Passives), each the library's own
+				-- (docs/weapons/SKILL-VFX.md §8.1), at the level of the wearer's weapon tier. `onFoe`: on the one it
+				-- was set off against (Executioner's cut on the foe it finishes), `thrown` from the wearer (Spiked
+				-- Guard's thorns fly at the attacker).
+				-- (Bramble Ward's thorn shield is worn as its barrier's status, Status.Looks.warded: none here)
+				hard_hat = { vfx = "burst.hard_hat", name = "Hard Hat" },
+				second_wind = { vfx = "burst.second_wind", name = "Second Wind" },
+				spiked_guard = { vfx = "hit.spiked_guard", name = "Spiked Guard", onFoe = true, thrown = true },
+				-- Life Siphon's drops fly from the foe struck back into the slime as it heals (its "heal" event)
+				life_siphon = { vfx = "hit.life_siphon", onHeal = true },
+				executioner = { vfx = "hit.executioner", name = "Executioner", onFoe = true },
 			},
 			-- a fan of arrows is never stretched further than this many times its size
 			FanMost = 1.6,
@@ -470,8 +542,13 @@ return {
 				empowered = { vfx = "buff.stat_set", variant = "attack", graded = true, minHeight = 4 },
 				-- Shield Wall: the shields breathe on the team-mates it covers
 				walled = { vfx = "buff.stat_set", variant = "defence", graded = true, minHeight = 4 },
-				-- Ward (and a Legendary Healer's Overflow): the bubble stays round the slime while its barrier holds
-				warded = { vfx = "buff.warded" },
+				-- Ward (and a Legendary Healer's Overflow): the bubble stays round the slime while its barrier holds; a
+				-- Bramble Ward's barrier is woven of thorns instead (`bySkill`: the effect by the skill that put it on;
+				-- `levelled`: its level by the weapon tier of the one it is from, Skill.Levels)
+				warded = { vfx = "buff.warded", bySkill = { bramble_ward = "buff.bramble_ward" }, levelled = true },
+				-- the always-on Charms, worn the whole fight (Config.Classes.Passives)
+				lucky_twig = { vfx = "aura.lucky_twig", levelled = true },
+				swift_hands = { vfx = "aura.swift_hands", levelled = true },
 				-- Bulwark: the shields breathe on the whole squad under the spirit knight
 				bulwarked = { vfx = "buff.stat_set", variant = "defence", graded = true, minHeight = 4 },
 				stunned = { vfx = "buff.emote", variant = "confused", minHeight = 6 },

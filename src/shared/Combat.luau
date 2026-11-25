@@ -353,9 +353,13 @@ local function unit(fighter: Fighter, side: string, rng: Rng, joinedAt: number?)
 		splitAt = 0,
 		copy = fighter.copy == true,
 		passives = passives,
-		passiveAt = if passives.bramble_ward
-			then { bramble_ward = (joinedAt or 0) + Config.Classes.Passives.bramble_ward.every }
-			else {},
+		passiveAt = {
+			bramble_ward = if passives.bramble_ward
+				then (joinedAt or 0) + Config.Classes.Passives.bramble_ward.every
+				else nil,
+			-- (the always-on Charms are shown once, as the wearer joins: quietStep)
+			shown = if passives.lucky_twig or passives.swift_hands then joinedAt or 0 else nil,
+		} :: { [string]: number },
 	}
 end
 
@@ -2190,6 +2194,22 @@ local function brambleStep(fight: Fight, events: { Event })
 	end
 end
 
+-- Lucky Twig and Swift Hands never go off: as their wearer joins, a "status" that lasts the fight shows them on it (the
+-- client wears their aura, taken off as the wearer falls).
+local function quietStep(fight: Fight, events: { Event })
+	for _, u in fight.units do
+		local at = u.passiveAt.shown
+		if at and u.hp > 0 and fight.seconds >= at - 1e-6 then
+			u.passiveAt.shown = math.huge
+			for _, key in { "lucky_twig", "swift_hands" } do
+				if u.passives[key] then
+					status(events, u, u, key, Config.Classes.Passives[key].shownSeconds, key)
+				end
+			end
+		end
+	end
+end
+
 -- A binder's puddles: until they run out, every foe of the binder standing inside runs at (1 - slow) speed (a stronger slow
 -- it already has is left), the slow lingering a moment once it steps out. A "slowed" status goes out when it begins.
 local function puddleStep(fight: Fight, events: { Event })
@@ -2227,6 +2247,7 @@ function Combat.step(fight: Fight, dt: number): { Event }
 	splitStep(fight, events)
 	wardStep(fight, events)
 	brambleStep(fight, events)
+	quietStep(fight, events)
 	puddleStep(fight, events)
 	for _, attacker in fight.units do
 		-- (a splitter stands still through its wind-up)
