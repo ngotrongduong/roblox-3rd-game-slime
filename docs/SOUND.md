@@ -56,7 +56,7 @@ mill wheels, torches and campfires, the forge, the Market's crowd.
   heavy landings (once a move, never a hop); monster voices by body (beast, shell, stone, bird, wyrm, plant, slime) on
   their roars, windups and signatures; a fight's start, a boss's arrival, victory and defeat.
 - **Farm and village**: egg cracks growing with the rarity, the reveal; breeding; feeding; the work stations; selling;
-  a building's upgrade (work, then the reveal); level ups; the collection book; shop buys; rewards.
+  a building's upgrade (one short reward jingle, the same every time: the owner, 2026-11-26); level ups; the collection book; shop buys; rewards.
 - **Screens**: press (kept), a sheet opening and closing, tabs, a refusal, a toast.
 
 ## 7. Budgets (cheap phones)
@@ -77,7 +77,7 @@ town), `meadow` (open adventure, hopeful), `mushroom` (mysterious enchanted fore
 `dungeon_lava`, `dungeon_ice` (each its map's mood, with more drive), `fight` (light action, a camp or a wave), `boss`
 (epic orchestral battle), `mega` (the biggest, choir or full orchestra), `arena` (heroic, competitive).
 **Stingers** (`Stingers.<key>`, 1-2 takes, 3-12 s, orchestral): `victory`, `defeat`, `boss_arrive`, `secret`, `dual`,
-`level_up`, `upgrade`, `jackpot`, `new_slime`.
+`level_up`, `jackpot`, `new_slime`.
 
 **Ambience beds** (`Beds.<key>`, 2 takes of 40 s or more, one steady recording, no voices, no music):
 `village_day` (birds, light breeze), `village_night` (crickets, frogs), `meadow_day` (open field, birds, wind in grass),
@@ -117,7 +117,8 @@ flame), `forge` (forge fire, bellows), `crowd` (a small crowd cheering on a figh
 `hatch.sparkle` (soft magic), `breed` (a soft twinkle), `eat` (munching), `fish.cast` (a rod whipped, line out),
 `fish.plop` (a bobber), `fish.reel` (reel clicks), `fish.catch` (a fish splashing out), `dig` (a hoe in soil), `plant`
 (soil patted), `water` (a watering can), `harvest` (a vegetable plucked), `chop` (a knife on a board), `sizzle` (a
-pan), `train.hit` (a punching bag), `build` (hammer and saw), `reveal` (a whoosh and sparkle), `book.open`, `page`,
+pan), `train.hit` (a punching bag), `upgrade` (ONE short reward jingle, 1 take, `Steady`: no pitch or volume change, never
+music or a work sound with it), `book.open`, `page`,
 `buy` (coins and a purse), `chest` (a wooden chest opening), `wheel.tick` (a ratchet click, 1 take), `travel` (a
 whoosh), `ui.open` (paper or cloth swish), `ui.close`, `ui.tab`, `ui.denied` (a dull wooden knock), `toast` (a soft pop);
 `click` and `coins` are kept.

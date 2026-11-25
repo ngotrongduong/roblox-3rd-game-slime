@@ -108,8 +108,9 @@ function SoundKit.play(key: string, where: (BasePart | Attachment | Vector3)?, v
 	local sound = Instance.new("Sound")
 	sound.Name = key
 	sound.SoundId = "rbxassetid://" .. pickId(key, list)
-	sound.Volume = (volume or cue.Volume) * (1 + (math.random() * 2 - 1) * Mix.VolumeJitter)
-	sound.PlaybackSpeed = 1 + (math.random() * 2 - 1) * Mix.PitchJitter
+	local jitter = if cue.Steady then 0 else 1
+	sound.Volume = (volume or cue.Volume) * (1 + (math.random() * 2 - 1) * Mix.VolumeJitter * jitter)
+	sound.PlaybackSpeed = 1 + (math.random() * 2 - 1) * Mix.PitchJitter * jitter
 	sound.SoundGroup = groupOf(cue.Group)
 	sound.RollOffMode = Enum.RollOffMode.InverseTapered
 	sound.RollOffMinDistance = cue.MinDistance

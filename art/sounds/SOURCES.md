@@ -4,6 +4,7 @@ Every take is CC0 (no attribution needed, commercial use and re-upload allowed).
 
 | cue | file | page URL | author | licence | Roblox asset id |
 |---|---|---|---|---|---|
+| upgrade | upgrade/kenney_jingles_PIZZI02.ogg | https://kenney.nl/assets/music-jingles | Kenney | CC0 | 70495962085235 |
 | buy | kenney_handleCoins.ogg | https://kenney.nl/assets/rpg-audio | Kenney | CC0 | 102036650451459 |
 | birds | bsb_blackbird5.ogg | bigsoundbank.com sound s3478 | Joseph Sardin | CC0 | 100470893192652 |
 | birds | bsb_blackcap1.ogg | bigsoundbank.com sound s3466 | Joseph Sardin | CC0 | 99233935211744 |

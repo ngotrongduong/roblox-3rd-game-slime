@@ -59,7 +59,7 @@ return {
 		VoiceCooldown = 3, -- seconds one monster stays quiet after a voice
 		WorkCooldown = 2.5, -- seconds one slime's work or eating sound waits before the next (a busy farm stays calm)
 		PlopDelay = 0.6, -- seconds from a rod's cast to its bobber landing
-		RevealDelay = 0.8, -- seconds from an upgrade's build sound to its reveal (the pieces fade in meanwhile)
+		RevealDelay = 0.8, -- seconds from an upgrade's start to its reward jingle (the pieces fade in meanwhile)
 		-- an egg's cracks through its shaking, more the rarer it is; the stinger of an own hatch by kind (plain: none)
 		EggCracks = { plain = 1, material = 2, dual = 3, secret = 4 },
 		HatchStingers = { dual = "dual", secret = "secret", material = "new_slime" },
@@ -92,6 +92,7 @@ return {
 		["egg.crack"] = { Volume = 0.6, Cooldown = 0.15 },
 		["wheel.tick"] = { Volume = 0.35, Cooldown = 0.03 },
 		["ui.tab"] = { Volume = 0.35 },
+		upgrade = { Volume = 0.6, Group = "Ui", Steady = true, Cooldown = 0.5 },
 		toast = { Volume = 0.35, Cooldown = 0.3 },
 		page = { Volume = 0.45, Cooldown = 0.15 },
 	},
@@ -213,8 +214,6 @@ return {
 		dual = { 1841840839, 1837765739 },
 		-- Ready for Victory 8s, Power To Achieve Sting 10s
 		level_up = { 9043754128, 1836468911 },
-		-- Discovery of Hope 8s, New Discovery (b) 7s
-		upgrade = { 1838007770, 1841997753 },
 		-- Triumphant Fanfare 11s and 5s
 		jackpot = { 1845366156, 1845287239 },
 		-- Delightful Discovery 2 10s, Small Discoveries (b) 4s
@@ -491,10 +490,9 @@ return {
 		sizzle = { 140725573511719, 78292222683888, 86125083386446 },
 		-- Punching Bag Hits 22, 20, 14, 7, 3
 		["train.hit"] = { 9117969420, 9117969314, 9117968656, 9117967965, 9117967642 },
-		-- Handsaw Cuts Wood 1 5s, 2 4s, Cu 4 2s, Hammer Nail Into Wood 1 3s, Metal Pole Impact With Wrench 2
-		build = { 9114769636, 9114769698, 9114770237, 9114755635, 9116767372 },
-		-- Magic Zoom Up Sharp Tubular Whoosh x2, Magic Whooshes Pass Bys, Magic Zoom Up 9125648149
-		reveal = { 9125647873, 9125647866, 9125647212, 9125648149 },
+		-- ONE short reward jingle for every building upgrade, never another take (the owner, 2026-11-26: a different
+		-- sound each upgrade was chaos): Kenney Music Jingles, pizzicato 02, 1 s, CC0 (art/sounds/SOURCES.md)
+		upgrade = { 70495962085235 },
 
 		-- Screens
 		-- Scrapbook Close 5, Scrapbook Placing On Table Turning Pages 7, Scrapbook Open And Turn Pages 2, Cardboard Carton 1

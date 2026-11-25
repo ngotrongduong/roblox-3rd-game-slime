@@ -250,11 +250,10 @@ local function reveal(inst: Instance)
 		return a.Size.Magnitude > b.Size.Magnitude
 	end)
 	flash(parts, focus, area, level)
-	-- (the work on it, then the new piece's whoosh and the upgrade's music)
-	SoundKit.play("build", focus)
+	-- one short reward jingle as the new piece shows, the same every upgrade (the owner: one sound, not a different
+	-- one each time)
 	task.delay(Config.Sound.Mix.RevealDelay, function()
-		SoundKit.play("reveal", focus)
-		SoundKit.stinger("upgrade")
+		SoundKit.play("upgrade")
 	end)
 	local order = table.clone(parts)
 	table.sort(order, function(a: BasePart, b: BasePart): boolean

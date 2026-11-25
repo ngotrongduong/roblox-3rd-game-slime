@@ -11,7 +11,14 @@ local Mix = S.Mix
 
 local SoundRules = {}
 
-export type Cue = { Group: string, Volume: number, Cooldown: number, MinDistance: number, MaxDistance: number }
+export type Cue = {
+	Group: string,
+	Volume: number,
+	Cooldown: number,
+	MinDistance: number,
+	MaxDistance: number,
+	Steady: boolean, -- the same pitch and volume every time (a reward sound the player learns), no jitter
+}
 
 -- A cue's group by the part of its key before the first dot (or the whole key).
 SoundRules.Groups = {
@@ -28,8 +35,6 @@ SoundRules.Groups = {
 		"chop",
 		"sizzle",
 		"train",
-		"build",
-		"reveal",
 	},
 	Ui = { "ui", "page", "book", "buy", "chest", "wheel", "travel", "toast" },
 	Ambience = { "birds", "owl", "crow", "gust", "frog", "forest", "crowd" },
@@ -57,6 +62,7 @@ function SoundRules.cue(key: string): Cue
 		Cooldown = own.Cooldown or Mix.Cooldown,
 		MinDistance = own.MinDistance or Mix.MinDistance,
 		MaxDistance = own.MaxDistance or Mix.MaxDistance,
+		Steady = own.Steady == true,
 	}
 	cues[key] = made
 	return made
