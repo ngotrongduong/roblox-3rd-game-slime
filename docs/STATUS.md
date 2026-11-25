@@ -1,5 +1,29 @@
 # Status
 
+## 2026-11-25 — sound and music, everywhere (the owner: "tôi muốn chất lượng âm thanh chân thực nhất có thể")
+
+- Design `docs/SOUND.md`. Only Roblox's licensed libraries: Pro Sound Effects (real recordings) for every effect, bed,
+  call and loop; APM / DistroKid for music; found by creator with `tools/sound/search.js` (the open store is full of
+  ripped game audio). `src/shared/ConfigSound.luau`: 16 music lists (each place, each Dungeon map, fight, boss, mega,
+  arena), 9 stingers, 13 day/night beds, 6 calls, 12 positional loops, 112 effect keys, 497 ids, all loading.
+- `client/SoundKit` (one way to play: takes never twice running, pitch and volume jitter, cooldowns, 24 voices, 140-stud
+  hearing, ducking, groups Master/Music/Ambience/World/Combat/Ui with a compressor), `client/SoundScape` (music by place
+  with rests and crossfades, fight music over it, beds by day and night crossfaded, calls from random sides, reverb by
+  place, the nearest 6 sound sources: river and sea emitters that follow you, fountains, fires, torches, mills, flags,
+  the forge, portals), pure rules in `shared/SoundRules` (tests/spec/sound.luau). Hooks in fights (swings by weapon,
+  hits by kind and element, crits, guards, skill charge/release/impact by element, heals, statuses, dodges, falls,
+  monster voices by body, boss roars, wave horns, victory/defeat), the Dungeon and Arena, hatches, farm work, upgrades,
+  screens, rewards, levels. Vetoes kept: no sound per slime hop or landing, none when a monster dies.
+- Proved: `CHECK OK` (881 passed); every id preloaded in Studio, 0 failures; a Play in MapWork walked market, mushroom,
+  ember, frost, Heart and meadow: each its own music, night bed and reverb (City, Forest, Quarry, Mountains, Mountains,
+  none); zone fights m1 and b1: 26 kinds of cue heard, at most 26 sounds at once, music back to the place after the
+  victory stinger; a sheet opened with its sound. Fixed in the test: the fight preload passed id strings (read as images),
+  and one fountain's jets took all six loop slots (sources of a kind within 25 studs now count once).
+- Not verified: anything by ear (the mix, loudness, timing), farm work sounds (the test farm's slimes did no work),
+  hatches, upgrades, the Arena, a phone. Weak picks to replace from free CC0 sources (the owner, 2026-11-25): bow
+  release, kit throw, dark/nature/wind skills, ice voice, curse, stun, war drum, rod cast, hoe, harvest, sizzle, buy,
+  songbirds, gust, frog, mill, forge. No volume or mute setting yet.
+
 ## 2026-11-25 — Arena: fights in the Arena scene, the team is a village team (the owner's two bugs)
 
 - "the fight plays right in front of me": the work place MapWork had no `ReplicatedStorage.ArenaStage`, so

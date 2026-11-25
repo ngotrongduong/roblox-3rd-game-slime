@@ -3250,6 +3250,7 @@ Config.Index = {
 -- Every image is the owner's own art from reference/goo-lineage-web/assets, trimmed to its bounds only and uploaded
 -- (art-pipeline). An id of 0 is a picture that does not exist yet: the client logs it once and shows a stand-in.
 Config.Ui = if script then require(script.Parent.ConfigUi) else require("./ConfigUi")
+Config.Sound = if script then require(script.Parent.ConfigSound) else require("./ConfigSound")
 
 -- Asynchronous Arena: a broad beginner ladder, with a small summit for established teams.
 Config.Arena = if script then require(script.Parent.ConfigArena) else require("./ConfigArena")

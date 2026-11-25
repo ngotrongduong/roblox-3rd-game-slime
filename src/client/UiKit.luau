@@ -8,6 +8,7 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
+local SoundKit = require(script.Parent.SoundKit)
 
 local U = Config.Ui
 local FONT = (Enum.Font :: any)[U.Font] :: Enum.Font
@@ -355,6 +356,9 @@ local function pressable(button: GuiButton, target: Instance, hover: number, pre
 	end
 	button.InputBegan:Connect(function(input)
 		if button:GetAttribute("Enabled") == false then
+			if PRESSES[input.UserInputType] then
+				SoundKit.play("ui.denied")
+			end
 			return
 		end
 		if input.UserInputType == Enum.UserInputType.MouseMovement then
@@ -666,6 +670,7 @@ function UiKit.segmented(
 				for id, other in buttons do
 					UiKit.setStyle(other, if id == item.id then "primary" else "secondary")
 				end
+				SoundKit.play("ui.tab")
 				onSelect(item.id)
 			end,
 		})
@@ -727,6 +732,7 @@ function UiKit.closeModal(immediate: boolean?)
 		state.panel:Destroy()
 		return
 	end
+	SoundKit.play("ui.close")
 	UiKit.tween(state.backdrop, U.OpenSeconds, { BackgroundTransparency = 1 })
 	local out = UiKit.tween(state.panel, U.OpenSeconds, {
 		Position = state.final + UDim2.fromOffset(0, U.OpenSlide),
@@ -741,6 +747,7 @@ end
 -- content area. Props: Width, Height (maximums), Bottom (a bottom sheet), Dim (backdrop transparency), OnClose.
 function UiKit.openModal(id: string, props: Props): Modal
 	UiKit.closeModal(true)
+	SoundKit.play("ui.open")
 	local parent = UiKit.root()
 	local backdrop = make("TextButton", {
 		Name = "Backdrop",
@@ -835,6 +842,7 @@ end
 -- A short line at the top. `icon` (a Config.Ui.Icons name) puts that picture in front of the text: a reward is its picture
 -- and a number. Returns the toast (coins of a reward fly out of it, UiKit.coinFly).
 function UiKit.toast(text: string, icon: string?): GuiObject?
+	SoundKit.play("toast")
 	local parent = UiKit.root()
 	if not toastGroup or not toastText then
 		local group = make("CanvasGroup", {

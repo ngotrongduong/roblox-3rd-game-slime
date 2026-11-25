@@ -26,6 +26,7 @@ local Config = require(ReplicatedStorage.Shared.Config)
 local DualDesigns = require(ReplicatedStorage.Shared.DualDesigns)
 local SlimeFace = require(script.Parent.SlimeFace)
 local SlimeLook = require(script.Parent.SlimeLook)
+local SoundKit = require(script.Parent.SoundKit)
 
 local S = Config.Arena.Stage
 local R = Config.Arena.View.Replay
@@ -479,6 +480,7 @@ end
 
 -- Everything this client put up, taken down; each step on its own so one failing leaves the rest done. Safe at any time.
 local function takeDown()
+	SoundKit.setFight(nil)
 	safe("crowd", stopCrowd)
 	if stage then
 		stage.Parent = nil
@@ -577,6 +579,7 @@ function ArenaStage.enter(onReady: (centre: Vector3, toPlayer: Vector3) -> ())
 			state = "out"
 		else
 			state = "in"
+			SoundKit.setFight("arena", centre)
 		end
 		safe("onReady", function()
 			onReady(centre :: Vector3, toPlayer :: Vector3)
@@ -640,6 +643,16 @@ function ArenaStage.cheer(won: boolean)
 		return
 	end
 	local cheer = if won then S.CheerWin else S.CheerLoss
+	-- (the stands roar over their bed: longer and louder on a win)
+	local mix = Config.Sound.Mix
+	local sound = SoundKit.play("crowd", nil, mix.CheerVolume[if won then 1 else 2])
+	if sound then
+		task.delay(mix.CheerSeconds[if won then 1 else 2], function()
+			if sound.Parent then
+				TweenService:Create(sound, TweenInfo.new(1), { Volume = 0 }):Play()
+			end
+		end)
+	end
 	cheerHeight = cheer.Height
 	local now = os.clock()
 	cheerUntil = now + cheer.Seconds

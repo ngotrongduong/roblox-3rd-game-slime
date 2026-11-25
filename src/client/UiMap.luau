@@ -13,6 +13,7 @@ local Config = require(ReplicatedStorage.Shared.Config)
 local MapView = require(ReplicatedStorage.Shared.MapView)
 local WorldPacks = require(ReplicatedStorage.Shared.WorldPacks)
 local WorldPlan = require(ReplicatedStorage.Shared.WorldPlan)
+local SoundKit = require(script.Parent.SoundKit)
 local UiKit = require(script.Parent.UiKit)
 local ZombieTeams = require(script.Parent.ZombieTeams)
 
@@ -440,6 +441,7 @@ local function openSheet()
 				end
 				travelling = false
 				if ok and type(answer) == "table" and answer.ok then
+					SoundKit.play("travel")
 					if UiKit.modalId() == "map" then
 						UiKit.closeModal()
 					end

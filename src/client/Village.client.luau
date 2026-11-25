@@ -12,6 +12,7 @@ local SecretFx = require(ReplicatedStorage.Shared.SecretFx)
 local SlimeActor = require(script.Parent.SlimeActor)
 local SlimeLook = require(script.Parent.SlimeLook)
 local SlimeWeapon = require(script.Parent.SlimeWeapon)
+local SoundKit = require(script.Parent.SoundKit)
 local VfxLib = require(ReplicatedStorage.Shared.VfxLib)
 local VillagePath = require(ReplicatedStorage.Shared.VillagePath)
 local WorkMoves = require(script.Parent.WorkMoves)
@@ -284,6 +285,16 @@ local function refreshLook(entry: Entry)
 	entry.toolName = ""
 	WorkMoves.stopCook(entry.moves)
 end
+
+-- The sound a work step starts with (docs/SOUND.md section 6).
+local WORK_SOUNDS: { [string]: string } = {
+	cast = "fish.cast",
+	reel = "fish.reel",
+	hoe = "dig",
+	plant = "plant",
+	water = "water",
+	harvest = "harvest",
+}
 
 local function actionMotion(action: string, working: string): string?
 	if action == "sleep" or action == "ghost" then
@@ -641,6 +652,30 @@ local function animate(village: Village, entry: Entry, now: number)
 				else actionMotion(action, working)
 			if motion then
 				SlimeActor.playMotion(actor, motion)
+			end
+			-- (one sound as an action or a work step begins, a slime's own cooldown on it: a busy farm stays calm)
+			local cue = if moving
+				then nil
+				elseif action == "eat" then "eat"
+				elseif action == "court" or action == "makeup" then "breed"
+				elseif action == "work" then WORK_SOUNDS[phase]
+				else nil
+			if not moving and string.sub(entry.lastPhase, 1, 4) == "reel" and string.sub(phaseKey, 1, 4) ~= "reel" then
+				cue = "fish.catch"
+			end
+			if
+				cue
+				and entry.lastAction ~= ""
+				and SoundKit.ready(entry.config.Name .. cue, Config.Sound.Mix.WorkCooldown)
+			then
+				SoundKit.play(cue, actor.body)
+				if cue == "fish.cast" then
+					task.delay(Config.Sound.Mix.PlopDelay, function()
+						if not actor.destroyed then
+							SoundKit.play("fish.plop", actor.body)
+						end
+					end)
+				end
 			end
 			entry.lastEmotion, entry.lastAction, entry.lastPhase = face, action, phaseKey
 		end

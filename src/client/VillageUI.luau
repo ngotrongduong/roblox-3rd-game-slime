@@ -14,6 +14,7 @@ local UiBook = require(script.Parent.UiBook)
 local UiFood = require(script.Parent.UiFood)
 local UiGuide = require(script.Parent.UiGuide)
 local UiHud = require(script.Parent.UiHud)
+local SoundKit = require(script.Parent.SoundKit)
 local UiKit = require(script.Parent.UiKit)
 local UiMarket = require(script.Parent.UiMarket)
 local UiRecipes = require(script.Parent.UiRecipes)
@@ -1094,12 +1095,27 @@ local function bind(root: Folder?)
 		return if type(data.n) == "number" then data.n else 0, if type(data.coins) == "number" then data.coins else 0
 	end
 	local seen = gift()
+	-- (the player's or the village's level rising: its music; joining or a reload only sets where it stands)
+	for _, attribute in { "PlayerLevel", "VillageLevel" } do
+		local was = village:GetAttribute(attribute)
+		table.insert(
+			rootConnections,
+			village:GetAttributeChangedSignal(attribute):Connect(function()
+				local now = village:GetAttribute(attribute)
+				if own == village and type(was) == "number" and type(now) == "number" and now > was then
+					SoundKit.stinger("level_up")
+				end
+				was = now
+			end)
+		)
+	end
 	table.insert(
 		rootConnections,
 		village:GetAttributeChangedSignal("IndexGift"):Connect(function()
 			local n, coins = gift()
 			if own == village and n > seen then
 				seen = n
+				SoundKit.stinger("new_slime")
 				if coins > 0 then
 					-- (the owner, 2026-11-16: the find's coins are seen flying home, not only read)
 					local toast = UiKit.toast("New slime! +" .. UiKit.money(coins), "coins")
@@ -1210,6 +1226,7 @@ function VillageUI.start()
 					{ palette = { light = core, glow = { { 255, 255, 255 }, core } } }
 				)
 			end
+			SoundKit.play("chest", if typeof(data.at) == "Vector3" then data.at else nil)
 			local toast = UiKit.toast("Treasure! +" .. UiKit.money(data.coins), "coins")
 			if toast then
 				UiKit.coinFly(toast, data.coins)

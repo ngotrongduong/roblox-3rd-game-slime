@@ -12,6 +12,7 @@ local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 
 local Config = require(ReplicatedStorage.Shared.Config)
+local SoundKit = require(script.Parent.SoundKit)
 local UiDungeon = require(script.Parent.UiDungeon)
 local UiFood = require(script.Parent.UiFood)
 local UiKit = require(script.Parent.UiKit)
@@ -382,6 +383,7 @@ local function claim(data: { [string]: any }, reward: Reward)
 		return
 	end
 	context.request(data, function()
+		SoundKit.play("chest")
 		showPrize(reward, false)
 	end)
 end
@@ -937,6 +939,7 @@ local function celebrate(anchor: Frame?)
 	if not anchor or not anchor.Parent then
 		return
 	end
+	SoundKit.stinger("jackpot")
 	local root = UiKit.root()
 	local scale = root.AbsoluteSize.X / math.max(UiKit.units(root).X, 1)
 	local size = anchor.AbsoluteSize.X / scale
@@ -995,7 +998,21 @@ local function turn(index: number, count: number, onDone: () -> ())
 	-- (a sheet drawn again during the spin shows the wheel where it will stop)
 	wheelAngle = final % 360
 	if face then
-		UiKit.tween(face, W.SpinSeconds, { Rotation = final }, Enum.EasingStyle.Quart)
+		local turning = face
+		UiKit.tween(turning, W.SpinSeconds, { Rotation = final }, Enum.EasingStyle.Quart)
+		-- (a ratchet click each slice that passes the pointer, slowing with the wheel)
+		task.spawn(function()
+			local last = math.floor(turning.Rotation / step)
+			local stopAt = os.clock() + W.SpinSeconds
+			while os.clock() < stopAt and turning.Parent do
+				task.wait()
+				local now = math.floor(turning.Rotation / step)
+				if now ~= last then
+					last = now
+					SoundKit.play("wheel.tick")
+				end
+			end
+		end)
 	end
 	task.delay(W.SpinSeconds + 0.1, onDone)
 end

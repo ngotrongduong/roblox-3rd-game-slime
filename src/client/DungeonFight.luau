@@ -22,7 +22,9 @@ local MonsterLook = require(script.Parent.MonsterLook)
 local SlimeActor = require(script.Parent.SlimeActor)
 local SlimeLook = require(script.Parent.SlimeLook)
 local SlimeWeapon = require(script.Parent.SlimeWeapon)
+local SoundKit = require(script.Parent.SoundKit)
 local UiDungeon = require(script.Parent.UiDungeon)
+local WorldPlan = require(ReplicatedStorage.Shared.WorldPlan)
 local ZombieFight = require(script.Parent.ZombieFight)
 local ZombieTeams = require(script.Parent.ZombieTeams)
 
@@ -105,6 +107,7 @@ local function removeBody(id: string)
 end
 
 local function clearAll()
+	SoundKit.setFight(nil)
 	ZombieFight.endDungeon()
 	UiDungeon.bossHide(nil)
 	for _, body in bodies do
@@ -286,6 +289,16 @@ local function addMonster(event: { [string]: any })
 	if style.title then
 		UiDungeon.entrance(tier, name)
 		UiDungeon.bossShow(tier, name, node)
+		-- (its gong, its roar and its own music: the mega boss's at a mega zone)
+		SoundKit.play("fight.boss")
+		SoundKit.play("voice.boss", actor.body)
+		SoundKit.stinger("boss_arrive")
+		local zoneId = player:GetAttribute("DungeonZone")
+		local mega = false
+		for _, zone in WorldPlan.Zones do
+			mega = mega or (zone.id == zoneId and zone.kind == "mega")
+		end
+		SoundKit.setFight(if mega then "mega" else "boss", centre)
 	end
 	local ways: { [string]: string } = P.Ways :: any
 	ZombieFight.adopt(id, {
@@ -466,6 +479,8 @@ local function onStart(event: { [string]: any })
 	local spot: Vector3 = if typeof(event.spot) == "Vector3" then event.spot else Layout.arenaPlayerSpot(plot).Position
 	centre = middle
 	startedAt = os.clock()
+	SoundKit.setFight("dungeon", middle)
+	SoundKit.preload("voice.")
 	ZombieFight.setArena(middle, if type(event.radius) == "number" then event.radius else D.ArenaRadius)
 	local toPlayer = flat(spot - middle)
 	toPlayer = if toPlayer.Magnitude > 1e-3 then toPlayer.Unit else Vector3.zAxis
@@ -546,6 +561,7 @@ local function onEvents(events: { any })
 				end
 			elseif kind == "wave" then
 				pcall(UiDungeon.banner, event.waveKind, event.wave)
+				SoundKit.play("fight.wave")
 			elseif kind == "hit" then
 				if type(event.to) == "string" and type(event.amount) == "number" then
 					moveHealth(event.to, -event.amount)

@@ -9,6 +9,7 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
+local SoundKit = require(script.Parent.SoundKit)
 local Fx = Config.UpgradeFx
 local player = Players.LocalPlayer
 local startedAt = workspace:GetServerTimeNow()
@@ -249,6 +250,12 @@ local function reveal(inst: Instance)
 		return a.Size.Magnitude > b.Size.Magnitude
 	end)
 	flash(parts, focus, area, level)
+	-- (the work on it, then the new piece's whoosh and the upgrade's music)
+	SoundKit.play("build", focus)
+	task.delay(Config.Sound.Mix.RevealDelay, function()
+		SoundKit.play("reveal", focus)
+		SoundKit.stinger("upgrade")
+	end)
 	local order = table.clone(parts)
 	table.sort(order, function(a: BasePart, b: BasePart): boolean
 		return a.Position.Y < b.Position.Y

@@ -24,6 +24,7 @@ local Config = require(ReplicatedStorage.Shared.Config)
 local DualDesigns = require(ReplicatedStorage.Shared.DualDesigns)
 local Materials = require(ReplicatedStorage.Shared.Materials)
 local SecretRecipes = require(ReplicatedStorage.Shared.SecretRecipes)
+local SoundKit = require(script.Parent.SoundKit)
 
 local H = Config.HatchFx
 local T = H.Textures
@@ -774,6 +775,13 @@ local function flash(live: Live, age: number)
 	if live.tier >= 1 then
 		BURSTS[live.spec.kind](live)
 	end
+	SoundKit.play("egg.burst", live.anchor)
+	SoundKit.play("hatch.sparkle", live.anchor)
+	-- (an own dual, secret or material hatch gets its music; a plain one only the shell)
+	local stinger = (Config.Sound.Mix.HatchStingers :: any)[live.spec.kind]
+	if live.spec.own and stinger then
+		SoundKit.stinger(stinger)
+	end
 	titleFor(live)
 end
 
@@ -986,6 +994,15 @@ function HatchReveal.play(spec: Spec): boolean
 		ghost.Parent = fxFolder()
 		live.ghostCFrame = ghost:GetPivot()
 		live.ghostScale = ghost:GetScale()
+	end
+	-- the shell cracks through the shaking, more often as it goes, more cracks the rarer it is
+	local cracks = (Config.Sound.Mix.EggCracks :: any)[kind] or 1
+	for i = 1, if anticipation > 0 then cracks else 0 do
+		task.delay(anticipation * (1 - 0.6 ^ i) / H.TimeScale, function()
+			if anchor.Parent and not live.flashed then
+				SoundKit.play("egg.crack", anchor)
+			end
+		end)
 	end
 	-- the light that builds in the egg: one a reveal, none on the lowest setting
 	if tier >= 1 and motion.glow > 0 and anticipation > 0 then

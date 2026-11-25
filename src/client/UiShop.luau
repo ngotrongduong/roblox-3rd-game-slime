@@ -16,6 +16,7 @@ local Config = require(ReplicatedStorage.Shared.Config)
 local Luck = require(ReplicatedStorage.Shared.Luck)
 local VillageRules = require(ReplicatedStorage.Shared.Village)
 local UiDungeon = require(script.Parent.UiDungeon)
+local SoundKit = require(script.Parent.SoundKit)
 local UiKit = require(script.Parent.UiKit)
 local UiRewards = require(script.Parent.UiRewards)
 local ZombieTeams = require(script.Parent.ZombieTeams)
@@ -387,6 +388,7 @@ local function buy(product: Product)
 		busy = false
 		if ok and type(answer) == "table" then
 			if answer.ok == true then
+				SoundKit.play("buy")
 				if answer.test == true then
 					UiKit.toast("Added", product.icon)
 				end

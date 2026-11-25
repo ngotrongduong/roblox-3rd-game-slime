@@ -18,6 +18,8 @@ local FightFx = require(script.Parent.FightFx)
 local FightMoves = require(ReplicatedStorage.Shared.FightMoves)
 local SlimeActor = require(script.Parent.SlimeActor)
 local SlimeWeapon = require(script.Parent.SlimeWeapon)
+local SoundKit = require(script.Parent.SoundKit)
+local SoundRules = require(ReplicatedStorage.Shared.SoundRules)
 local UiKit = require(script.Parent.UiKit)
 local UiTeams = require(script.Parent.UiTeams)
 local VfxLib = require(ReplicatedStorage.Shared.VfxLib)
@@ -872,6 +874,104 @@ local function weightOf(id: string): string
 	return if heavyOf(id) then "heavy" else "light"
 end
 
+-- ===== The fight's sounds (docs/SOUND.md section 6; client/SoundKit drops those too far from the camera) =====
+
+local Mix = Config.Sound.Mix
+local monsterIds: { [any]: string } = {}
+for defId, look in Config.Dungeon.Fx.Monsters :: any do
+	monsterIds[look] = defId
+end
+
+-- The Config.Dungeon.Fx.Monsters id of a fighter (nil for a slime or a zombie).
+local function defIdOf(id: string?): string?
+	local fx = fxOf(id)
+	return if fx then monsterIds[fx] else nil
+end
+
+-- A skill's cues (its element's charge, release, hit, impact), or nil for a plain blow.
+local function cuesOf(event: { [string]: any }): SoundRules.SkillCues?
+	local s = skillOf(event)
+	if not s then
+		return nil
+	end
+	local fx = fxOf(event.from)
+	return SoundRules.skillCues(event.skill, s, if fx then fx.element else nil, burstOf(event) ~= nil)
+end
+
+-- A skill goes off: its release on the caster, once a cast.
+local function releaseSound(event: { [string]: any })
+	local caster = find(event.from)
+	local cues = cuesOf(event)
+	if caster and cues and cues.release and SoundKit.ready("release" .. event.from, 0.8) then
+		SoundKit.play(cues.release, caster.body)
+	end
+end
+
+-- A blow is announced: a skill's charge (a boss's roar over it), a weapon's draw, then its swing as it strikes; a
+-- monster's voice now and then.
+local function aimSound(event: { [string]: any }, attacker: SlimeActor.Slime, strikeIn: number)
+	local body = attacker.body
+	local cues = cuesOf(event)
+	if cues then
+		if cues.charge then
+			SoundKit.play(cues.charge, body)
+		end
+		if burstOf(event) then
+			SoundKit.play("voice.boss", body)
+			SoundKit.duck()
+		end
+		return
+	end
+	local family = SlimeWeapon.familyOf(attacker.model)
+	if family == "bow" then
+		SoundKit.play("bow.draw", body)
+	end
+	local foe = fxOf(event.from) ~= nil or ZombieWorld.zombie(event.from) ~= nil
+	local voice = foe and math.random() < Mix.VoiceChance and SoundKit.ready("voice" .. event.from, Mix.VoiceCooldown)
+	task.delay(math.max(0, strikeIn - Mix.SwingLead), function()
+		if attacker.destroyed then
+			return
+		end
+		SoundKit.play(SoundRules.swing(family, heavyOf(event.from)), body)
+		if voice then
+			SoundKit.play(SoundRules.voice(defIdOf(event.from)), body)
+		end
+	end)
+end
+
+-- A blow lands: what struck it on what it struck (a blade, an arrow, a staff, a skill's element), the jelly's squish,
+-- a guard's clang, a crit's punch and the music's breath, the tumble of a heavy one.
+local function hitSound(event: { [string]: any }, target: SlimeActor.Slime, attacker: SlimeActor.Slime?, heavy: boolean)
+	local body = target.body
+	if type(event.guard) == "string" then
+		SoundKit.play("hit.guard", body)
+		return
+	end
+	local cues = cuesOf(event)
+	if cues and cues.impact and SoundKit.ready("impact" .. tostring(event.from), 0.5) then
+		SoundKit.play(cues.impact, body)
+	end
+	local family = if attacker then SlimeWeapon.familyOf(attacker.model) else nil
+	SoundKit.play(if cues and cues.hit then cues.hit else SoundRules.hit(family), body)
+	local voice = SoundRules.voice(defIdOf(event.to))
+	if voice == "voice.stone" or voice == "voice.ice" then
+		SoundKit.play("hit.stone", body)
+	elseif voice == "voice.slime" then
+		SoundKit.play("hit.squish", body)
+	end
+	if event.crit == true then
+		SoundKit.play("hit.crit", body)
+		SoundKit.duck(Mix.CritDuck)
+	end
+	if heavy and SoundKit.ready("fall" .. tostring(event.to), 1) then
+		task.delay(V.KnockSeconds * 0.6, function()
+			if not target.destroyed then
+				SoundKit.play("fall", target.body)
+			end
+		end)
+	end
+end
+
 -- The next move of `list` for this fighter: seeded by who it is and how many moves it made, never the last one again.
 local function choose(id: string, list: { string }): string
 	local count = (blows[id] or 0) + 1
@@ -1278,6 +1378,22 @@ local function onStart(teamIndex: number, event: { [string]: any })
 			end
 		end
 	end
+	-- (a camp fight's drum and music only when it is near enough to hear; the Dungeon and the Arena set their own)
+	local cam = workspace.CurrentCamera
+	local heard = teamIndex == 0
+		or (
+			fight.centre ~= nil
+			and cam ~= nil
+			and flat((fight.centre :: Vector3) - cam.Focus.Position).Magnitude <= Mix.HearRange
+		)
+	if heard then
+		SoundKit.play("fight.start")
+		SoundKit.preload("hit.")
+		SoundKit.preload("swing.")
+		if teamIndex ~= 0 then
+			SoundKit.setFight("fight", fight.centre)
+		end
+	end
 	sync(fight)
 	syncLoop()
 end
@@ -1430,6 +1546,7 @@ local function onAim(event: { [string]: any })
 	if SlimeWeapon.familyOf(attacker.model) then
 		SlimeWeapon.cue(attacker.model, s ~= nil, windup + (if shot then 0 else V.LungeSeconds * V.ContactShare))
 	end
+	aimSound(event, attacker, windup + (if shot then 0 else V.LungeSeconds * V.ContactShare))
 	-- (where the server walks the fighters it announces a blow only once its fighter is in reach: no dash)
 	if
 		not byPlaces(event.from)
@@ -1546,6 +1663,7 @@ local function impact(event: { [string]: any }, style: FightFx.Style)
 		local flash = if burst then DFx.Burst.HitFlash elseif pop then DFx.Pop.HitFlash else V.Hard.HitFlash
 		fadeTint(tint(target.model, Color3.new(1, 1, 1), flash))
 	end
+	hitSound(event, target, attacker, heavy)
 	local side = if math.random() < 0.5 then -1 else 1
 	SlimeActor.kick(target, "side", side * V.FlinchSide * (if heavy then 2 else 1))
 	SlimeActor.kick(target, "squash", V.FlinchSquash * (if heavy then 2 else 1))
@@ -1767,6 +1885,9 @@ local function cast(event: { [string]: any }, looks: { [string]: any })
 			end
 			if looks.leap then
 				SlimeActor.kick(caster, "squash", V.WindupSquash * K.Windup)
+				if heavyOf(event.from) then
+					SoundKit.play("land.heavy", caster.body)
+				end
 			end
 			if release(event, centre) then
 				return
@@ -2452,6 +2573,7 @@ local function fall(event: { [string]: any })
 				fighter.fallen = true
 				dropBar(id)
 				if actor then
+					SoundKit.play("fight.squad_fall", actor.body)
 					SlimeActor.setEmotion(actor, "sad")
 					SlimeActor.kick(actor, "turn", V.FallTurn)
 					SlimeWeapon.fight(actor.model, false)
@@ -2532,6 +2654,13 @@ local function onEnd(teamIndex: number, event: { [string]: any })
 		return
 	end
 	fight.over = true
+	local _, musicAt = SoundKit.fight()
+	if teamIndex == 0 or (musicAt and musicAt == fight.centre) then
+		if event.winner == "squad" or event.winner == "foe" then
+			SoundKit.stinger(if event.winner == "squad" then "victory" else "defeat")
+		end
+		SoundKit.setFight(nil)
+	end
 	-- every zombie of the fight: those it began with and any of the group now
 	local foes = table.clone(fight.foes)
 	local group = ZombieWorld.group(fight.groupId)
@@ -2645,6 +2774,44 @@ local function onSplit(event: { [string]: any })
 	end
 end
 
+-- The sounds of the events that are not a blow's (those ride onAim and impact): a skill going off, a heal, a lasting
+-- effect put on, a taunt, a dodge as the blow comes.
+local function eventSound(event: { [string]: any })
+	local kind = event.kind
+	if type(event.from) ~= "string" then
+		return
+	end
+	if
+		type(event.skill) == "string"
+		and (kind == "hit" or kind == "dodge" or kind == "heal" or kind == "guard" or kind == "cast")
+	then
+		releaseSound(event)
+	end
+	local target = if type(event.to) == "string" then find(event.to) else nil
+	if not target then
+		return
+	end
+	if kind == "heal" then
+		SoundKit.play("heal", target.body)
+	elseif kind == "status" and type(event.seconds) == "number" and event.seconds > 0 then
+		local cue = SoundRules.status(event.status)
+		if cue then
+			SoundKit.play(cue, target.body)
+		end
+	elseif kind == "taunt" and SoundKit.ready("taunt" .. event.from, 0.5) then
+		local guard = find(event.from)
+		if guard then
+			SoundKit.play("taunt", guard.body)
+		end
+	elseif kind == "dodge" then
+		task.delay(math.max(0, blowLanding(event) - Mix.SwingLead), function()
+			if not target.destroyed then
+				SoundKit.play("dodge", target.body)
+			end
+		end)
+	end
+end
+
 local function onEvents(payload: any)
 	if type(payload) ~= "table" or type(payload.team) ~= "number" or type(payload.events) ~= "table" then
 		return
@@ -2683,6 +2850,9 @@ local function onEvents(payload: any)
 				first = not casting[event.from]
 				casting[event.from] = true
 			end
+			safe("sound", function()
+				eventSound(event)
+			end)
 			if kind == "start" then
 				onStart(payload.team, event)
 			elseif kind == "aim" then

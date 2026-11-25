@@ -16,6 +16,7 @@ local RunService = game:GetService("RunService")
 local Config = require(ReplicatedStorage.Shared.Config)
 local FightFx = require(script.Parent.FightFx)
 local SlimeActor = require(script.Parent.SlimeActor)
+local SoundKit = require(script.Parent.SoundKit)
 
 local VC = Config.VillageClient
 local K = VC.Cook
@@ -225,6 +226,9 @@ function WorkMoves.cook(
 		state.toss = index
 		SlimeActor.kick(actor, "lean", K.TossLeanKick)
 		SlimeActor.kick(actor, "squash", K.TossSquashKick)
+		if SoundKit.ready("cook" .. actor.model.Name, Config.Sound.Mix.WorkCooldown) then
+			SoundKit.play(if index % 2 == 0 then "chop" else "sizzle", actor.body)
+		end
 		local list = ingredients(root, slot)
 		local id = if #list > 0 then list[index % #list + 1] else ""
 		if id ~= state.foodId then
@@ -439,6 +443,9 @@ function WorkMoves.train(
 		local skin = target.centre - dir * target.radius
 		FightFx.mark(style, skin, skin - dir * 3, heavy)
 		rock(target, from, heavy)
+		if SoundKit.ready("train" .. actor.model.Name, Config.Sound.Mix.WorkCooldown) then
+			SoundKit.play("train.hit", skin)
+		end
 	end
 	if target.ranged or reach > T.MaxLungeStuds then
 		-- the archery target, or out of reach: spit goo at it

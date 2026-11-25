@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Layout = require(ReplicatedStorage.Shared.Layout)
+local SoundKit = require(script.Parent.SoundKit)
 local UiKit = require(script.Parent.UiKit)
 local UiShop = require(script.Parent.UiShop)
 
@@ -73,6 +74,7 @@ function UiMarket.travel(place: string)
 		end
 		if ok and type(answer) == "table" and answer.ok == true then
 			UiKit.closeModal(true)
+			SoundKit.play("travel")
 			-- the camera comes round behind the character, so a move opens on the view the landing faces
 			local camera = workspace.CurrentCamera
 			local character = game:GetService("Players").LocalPlayer.Character

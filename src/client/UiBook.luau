@@ -4,6 +4,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
+local SoundKit = require(script.Parent.SoundKit)
 local UiIndex = require(script.Parent.UiIndex)
 local UiKit = require(script.Parent.UiKit)
 local UiSlimeList = require(script.Parent.UiSlimeList)
@@ -107,6 +108,7 @@ render = function()
 		page,
 		function(id)
 			page = id
+			SoundKit.play("page")
 			render()
 		end,
 		{ Name = "Pages", ItemWidth = U.Touch, Size = UDim2.fromOffset(U.Touch * 2 + U.Gap, U.Touch) }
@@ -213,6 +215,7 @@ function UiBook.open(context: Context, slimeId: string?)
 		end,
 	})
 	content, header = modal.content, modal.header
+	SoundKit.play("book.open")
 	-- (after the modal: closing an open book on the way clears `detail`)
 	detail = slimeId
 	render()
