@@ -1,5 +1,19 @@
 # Status
 
+## 2026-11-26 — boss skills, step 1: the engine (the owner: "Duyệt, làm bước 1")
+
+- The owner approved the boss skills plan (`docs/BOSS-SKILLS-PLAN.md`: every boss's skill set, each in three phases).
+  Step 1, the server: a special of kind `area` fixes its ground as its charge begins (circle, ring, cone, line, spots),
+  lets go with a "release" event and strikes whoever stands there when its flight ends; monsters with `cooldown`
+  specials pick them by the fight (`Config.Dungeon.BossSkillGap` 3 s); classed slimes step off every shape, the target
+  too (`docs/WEAPONS.md` §5e, `Combat` `zoneOf`, `letGo`, `strikeStep`, `chosenKey`, `markedOf`).
+- Proved: `check.ps1` CHECK OK (895 tests, 6 new in `tests/spec/boss_area.luau`); `types.ps1` TYPES OK on Combat;
+  `class_sim.luau 20 dungeon` the same as §5d for every team (RRRR 20, GWRH wood 23 / bramble 40, GMMH 25, GGHA 23,
+  WRMA 17, WWWW 16, MMMM 17, GGGG 11, HHHH 9, AAAA 7): no boss uses the kind yet.
+- Not verified: anything in Studio (nothing there changes until a boss uses the kind; the client draws the new events
+  in step 2).
+- Next: step 2, the client's three phases, when the owner says so.
+
 ## 2026-11-26 — big fight numbers (the owner: "Nhân 100 lần")
 
 - Blows of 1-3 looked weak (DamageScale 0.18 keeps fights long). Every blow, heal and HP the player sees is now

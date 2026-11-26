@@ -9,6 +9,11 @@ local Config = if script then require(script.Parent.Config) else require("./Conf
 local Rng = if script then require(script.Parent.Rng) else require("./Rng")
 
 type Rng = typeof(Rng.new(0))
+-- A boss's area special (kind "area", docs/WEAPONS.md §5e) is fixed on the ground as its charge begins: one part (a spot
+-- each for "spots"), each at (x, z) facing (dx, dz); `on` the foe a spot was put under (struck alone in a fight with no
+-- places). Its sizes are its skill's (`key`).
+export type Part = { x: number, z: number, dx: number, dz: number, on: string? }
+export type Zone = { key: string, shape: string, parts: { Part } }
 export type Unit = {
 	id: string,
 	side: string,
@@ -40,6 +45,10 @@ export type Unit = {
 	-- when its last wind-up special began, and whether one came too early and waits for the next blow (SpecialGap)
 	specialAt: number,
 	owed: boolean,
+	-- a monster whose specials carry a `cooldown` picks them by the fight (chosenKey); the ground its coming area special
+	-- has fixed, while it winds up
+	picks: boolean,
+	zone: Zone?,
 	-- a guard covers its team-mates until this many seconds into the fight, its defence times guardMul meanwhile
 	guardUntil: number,
 	guardMul: number,
@@ -118,6 +127,8 @@ export type Fight = {
 	tactics: { [string]: string },
 	-- the binders' puddles standing now
 	puddles: { { owner: Unit, x: number, z: number, untilAt: number, key: string } },
+	-- area specials let go and still on their way: each part lands `at` seconds into the fight
+	strikes: { { owner: Unit, key: string, part: Part, at: number } },
 }
 -- `skill` is the way of fighting whose skill struck (a key of Config.Combat.Skills); a new `cast` event starts each
 -- Uncommon, Epic or Mythic skill; `amount` on a hit is health damage, and `absorbed` is barrier damage.
@@ -157,6 +168,8 @@ export type Event = {
 	-- long; a "split" lists its `copies` { id, x, z, hp }
 	radius: number?,
 	copies: { { id: string, x: number, z: number, hp: number } }?,
+	-- an area special's fixed ground: on its "aim" (the charge) and its "release" (`seconds` its flight)
+	zone: Zone?,
 }
 -- `maxHp` is the full health when the fighter starts wounded (hp below it); left out, hp is the full health.
 -- `role` is a slime's way of fighting (Combat.role), `kind` a zombie's kind; either sets whom it goes for.
@@ -284,6 +297,17 @@ local function unit(fighter: Fighter, side: string, rng: Rng, joinedAt: number?)
 	-- (a class skill's first use comes part of its cooldown in, so a fight does not open with six skills at once)
 	local kind = if fighter.class then (Config.Classes.Kinds :: any)[fighter.class] else nil
 	local ready: { [string]: number } = {}
+	-- (a monster's specials with a `cooldown` are picked by the fight, each first ready part of its cooldown in)
+	local picks = false
+	if not kind then
+		for _, key in list do
+			local special = (c.Skills :: any)[key]
+			if special and special.cooldown then
+				picks = true
+				ready[key] = (joinedAt or 0) + c.OpeningCooldown + special.cooldown * Config.Classes.OpeningShare
+			end
+		end
+	end
 	if kind then
 		for index = 1, math.min(fighter.tier or 1, #kind.skills) do
 			local key = kind.skills[index]
@@ -320,6 +344,8 @@ local function unit(fighter: Fighter, side: string, rng: Rng, joinedAt: number?)
 		mends = if isMend then start else 0,
 		specialAt = -math.huge,
 		owed = false,
+		picks = picks,
+		zone = nil,
 		guardUntil = 0,
 		guardMul = 1,
 		slowUntil = 0,
@@ -410,6 +436,7 @@ function Combat.new(
 			foe = "balanced",
 		},
 		puddles = {},
+		strikes = {},
 	}
 end
 
@@ -1143,6 +1170,192 @@ hawkeyeFollowup = function(fight: Fight, attacker: Unit, target: Unit, weight: n
 	end
 end
 
+-- ===== Bosses' area specials (kind "area", docs/WEAPONS.md §5e) =====
+
+-- Whether (x, z) lies on one part of area special `s`'s ground, with `margin` studs more all round.
+local function inPart(s: any, part: Part, x: number, z: number, margin: number): boolean
+	local ox, oz = x - part.x, z - part.z
+	if s.shape == "circle" or s.shape == "spots" or s.shape == "ring" then
+		local d = math.sqrt(ox * ox + oz * oz)
+		return d < s.radius + margin and (s.shape ~= "ring" or d > s.inner - margin)
+	end
+	local along = ox * part.dx + oz * part.dz
+	if along < -margin or along > s.length + margin then
+		return false
+	end
+	local across = math.abs(ox * part.dz - oz * part.dx)
+	local half = if s.shape == "line" then s.width / 2 else math.max(0, along) * math.tan(math.rad(s.angle / 2))
+	return across < half + margin
+end
+
+-- The nearest way off one part, `margin` studs past its edge: straight out of a circle, out of a ring or into its
+-- middle, whichever is nearer, and sideways off a cone or a line.
+local function exitOf(s: any, part: Part, x: number, z: number, margin: number): (number, number)
+	local ox, oz = x - part.x, z - part.z
+	if s.shape == "circle" or s.shape == "spots" or s.shape == "ring" then
+		local d = math.sqrt(ox * ox + oz * oz)
+		if d < 1e-6 then
+			ox, oz, d = part.dx, part.dz, 1
+		end
+		local to = s.radius + margin
+		if s.shape == "ring" and d - s.inner < s.radius - d then
+			to = math.max(0, s.inner - margin)
+		end
+		return part.x + ox / d * to, part.z + oz / d * to
+	end
+	local along = ox * part.dx + oz * part.dz
+	local side = if ox * part.dz - oz * part.dx >= 0 then 1 else -1
+	local half = if s.shape == "line" then s.width / 2 else math.max(0, along) * math.tan(math.rad(s.angle / 2))
+	local out = (half + margin) * side
+	return part.x + part.dx * along + part.dz * out, part.z + part.dz * along - part.dx * out
+end
+
+-- The foe an area special points at: its target, the farthest foe ("far") or the one with most foes round it ("dense").
+local function anchorOf(fight: Fight, u: Unit, target: Unit, s: any): Unit
+	local best, bestScore = target, -math.huge
+	if s.at ~= "far" and s.at ~= "dense" then
+		return target
+	end
+	local foes = foesOf(fight, u)
+	for _, foe in foes do
+		local score = 0
+		if s.at == "far" then
+			score = distance(u, foe)
+		else
+			for _, other in foes do
+				if other ~= foe and within(fight, foe, other, s.radius or 4) then
+					score += 1
+				end
+			end
+		end
+		if score > bestScore then
+			best, bestScore = foe, score
+		end
+	end
+	return best
+end
+
+-- The ground an area special covers, fixed now: round the caster ("self") or the foe it points at, a cone or a line
+-- from the caster toward that foe, or a spot under each of up to `count` foes (the farthest first for "far").
+local function zoneOf(fight: Fight, u: Unit, target: Unit, key: string): Zone
+	local s = (Config.Combat.Skills :: any)[key]
+	local anchor = anchorOf(fight, u, target, s)
+	local dx, dz = anchor.x - u.x, anchor.z - u.z
+	local d = math.sqrt(dx * dx + dz * dz)
+	if d < 1e-6 then
+		dx, dz = 1, 0
+	else
+		dx, dz = dx / d, dz / d
+	end
+	local parts: { Part } = {}
+	if s.shape == "spots" then
+		local foes = foesOf(fight, u)
+		table.sort(foes, function(a, b)
+			if s.at == "far" then
+				return distance(u, a) > distance(u, b)
+			end
+			return distance(u, a) < distance(u, b)
+		end)
+		for index = 1, math.min(s.count, #foes) do
+			table.insert(parts, { x = foes[index].x, z = foes[index].z, dx = dx, dz = dz, on = foes[index].id })
+		end
+	elseif s.shape == "cone" or s.shape == "line" or s.at == "self" then
+		table.insert(parts, { x = u.x, z = u.z, dx = dx, dz = dz })
+	else
+		table.insert(parts, { x = anchor.x, z = anchor.z, dx = dx, dz = dz })
+	end
+	return { key = key, shape = s.shape, parts = parts }
+end
+
+-- Whether `foe` stands on one part of the ground (always outside the positional mode, but for a spot put under another).
+local function onPart(fight: Fight, s: any, part: Part, foe: Unit): boolean
+	if not fight.moves then
+		return part.on == nil or part.on == foe.id
+	end
+	return inPart(s, part, foe.x, foe.z, 0)
+end
+
+-- How many foes of `u` stand on the zone's ground now.
+local function zoneCount(fight: Fight, u: Unit, zone: Zone): number
+	local s = (Config.Combat.Skills :: any)[zone.key]
+	local count = 0
+	for _, foe in foesOf(fight, u) do
+		for _, part in zone.parts do
+			if onPart(fight, s, part, foe) then
+				count += 1
+				break
+			end
+		end
+	end
+	return count
+end
+
+-- One part of an area special lands: every foe of its caster standing there now is struck.
+local function strike(fight: Fight, owner: Unit, key: string, part: Part, events: { Event })
+	local s = (Config.Combat.Skills :: any)[key]
+	for _, foe in foesOf(fight, owner) do
+		if onPart(fight, s, part, foe) then
+			blow(fight, owner, foe, s.factor, events, { skill = key }, s)
+		end
+	end
+end
+
+-- The special a monster that picks by the fight strikes next (its target `u.target`), or nil for a plain blow: the
+-- first of its list that is ready, BossSkillGap after its last began, and, for an area, whose ground fixed now would
+-- catch at least `least` (1) foes.
+local function chosenKey(fight: Fight, u: Unit): string?
+	local target = u.target
+	if not target or target.hp <= 0 or fight.seconds - u.specialAt < Config.Dungeon.BossSkillGap - 1e-6 then
+		return nil
+	end
+	for _, key in u.skills do
+		local s = (Config.Combat.Skills :: any)[key]
+		if s and s.cooldown and (u.skillReady[key] or math.huge) <= fight.seconds + 1e-6 then
+			if s.kind ~= "area" or zoneCount(fight, u, zoneOf(fight, u, target, key)) >= (s.least or 1) then
+				return key
+			end
+		end
+	end
+	return nil
+end
+
+-- An area special lets go as its charge ends: a "release" (its ground and `seconds` of flight), then each part lands
+-- `travel` (and `stagger` a spot) later, at once when that is now.
+local function letGo(fight: Fight, attacker: Unit, target: Unit, key: string, events: { Event })
+	local s = (Config.Combat.Skills :: any)[key]
+	local zone = attacker.zone
+	attacker.zone = nil
+	if not zone then
+		return
+	end
+	local travel = s.travel or 0
+	table.insert(
+		events,
+		{ kind = "release", from = attacker.id, to = target.id, skill = key, seconds = travel, zone = zone }
+	)
+	for index, part in zone.parts do
+		local at = fight.seconds + travel + (index - 1) * (s.stagger or 0)
+		if at <= fight.seconds + 1e-6 then
+			strike(fight, attacker, key, part, events)
+		else
+			table.insert(fight.strikes, { owner = attacker, key = key, part = part, at = at })
+		end
+	end
+end
+
+-- The area specials on their way land when their time comes.
+local function strikeStep(fight: Fight, events: { Event })
+	local kept: { { owner: Unit, key: string, part: Part, at: number } } = {}
+	for _, each in fight.strikes do
+		if each.at <= fight.seconds + 1e-6 then
+			strike(fight, each.owner, each.key, each.part, events)
+		else
+			table.insert(kept, each)
+		end
+	end
+	fight.strikes = kept
+end
+
 -- The fighter's skill (Config.Combat.Skills, by its way of fighting) instead of a plain blow.
 local function skill(fight: Fight, attacker: Unit, target: Unit, events: { Event })
 	local key = attacker.skillKey
@@ -1154,7 +1367,9 @@ local function skill(fight: Fight, attacker: Unit, target: Unit, events: { Event
 	end
 	attacker.specials += 1
 	local extra = { skill = key }
-	if s.kind == "bomb" then
+	if s.kind == "area" then
+		letGo(fight, attacker, target, key, events)
+	elseif s.kind == "bomb" then
 		-- (it bursts round its target and is spent: a "fallen" of its own, so it drops as any monster that falls)
 		explode(fight, attacker, target.x, target.z, s.radius, s.factor, key, events)
 		attacker.hp = 0
@@ -1245,6 +1460,12 @@ end
 -- whose announcement would come sooner than SpecialGap after the last one began stays a plain blow's lead.
 local function leadOf(fight: Fight, fighter: Unit): number
 	local c = Config.Combat
+	if fighter.picks then
+		-- (a monster that picks by the fight announces the special it would pick now, its whole charge ahead)
+		local chosen = chosenKey(fight, fighter)
+		local picked = if chosen then (c.Skills :: any)[chosen] else nil
+		return if picked and picked.windup then picked.windup else c.WindupSeconds
+	end
 	local key = nextKey(fighter)
 	local s = if key then (c.Skills :: any)[key] else nil
 	if s and s.windup and s.kind ~= "mend" then
@@ -2311,11 +2532,33 @@ local function havenOf(fight: Fight, u: Unit): Unit?
 end
 
 -- The marked ground `u` stands on or just beside (within Config.Classes.Stand.DodgeMargin of its edge, so it does not
--- walk back in) and can leave in time: the centre and radius of a foe's telegraphed special (one with a `windup`) about
--- to land round its target (a splash or a bomb; not when `u` is that target: it is struck wherever it goes) or round
--- itself (an "all"); nil when there is none. (A binder's puddle only slows: not worth leaving the fight for.)
-local function markedOf(fight: Fight, u: Unit): (number?, number?, number?)
+-- walk back in) and can leave in time: where it walks to get off, and whether it is still on it (false: it waits just
+-- beside it). The ground: a foe's telegraphed special (one with a `windup`) about to land round its target (a splash or
+-- a bomb; not when `u` is that target: it is struck wherever it goes) or round itself (an "all"), or an area special's
+-- fixed ground, charging or on its way (its target too may step off it). Nil when there is none. (A binder's puddle only
+-- slows: not worth leaving the fight for.)
+local function markedOf(fight: Fight, u: Unit): (number?, number?, boolean?)
 	local margin = Config.Classes.Stand.DodgeMargin
+	local rate = walkRate(fight, u)
+	local function off(s: any, part: Part, left: number): (number?, number?, boolean?)
+		if inPart(s, part, u.x, u.z, margin) then
+			local ex, ez = exitOf(s, part, u.x, u.z, margin)
+			local on = inPart(s, part, u.x, u.z, 0)
+			-- (just off it, it waits there to the end, never walking back in at the last moment)
+			if not on or math.sqrt((ex - u.x) ^ 2 + (ez - u.z) ^ 2) <= rate * math.max(left, 0) then
+				return ex, ez, on
+			end
+		end
+		return nil, nil, nil
+	end
+	for _, each in fight.strikes do
+		if each.owner.side ~= u.side then
+			local ex, ez, on = off((Config.Combat.Skills :: any)[each.key], each.part, each.at - fight.seconds)
+			if ex then
+				return ex, ez, on
+			end
+		end
+	end
 	for _, foe in fight.units do
 		local s = if foe.side ~= u.side
 				and foe.hp > 0
@@ -2324,17 +2567,29 @@ local function markedOf(fight: Fight, u: Unit): (number?, number?, number?)
 			then (Config.Combat.Skills :: any)[foe.skillKey]
 			else nil
 		if s and s.windup then
-			local cx, cz, r = nil, nil, nil
-			local prey = foe.target
-			if s.kind == "all" then
-				cx, cz, r = foe.x, foe.z, Config.Dungeon.Move.AreaStuds
-			elseif prey and prey ~= u and (s.kind == "splash" or s.kind == "bomb") then
-				cx, cz, r = prey.x, prey.z, s.radius or Config.Dungeon.Move.SplashStuds
-			end
-			if cx and cz and r then
-				local d = math.sqrt((u.x - cx) ^ 2 + (u.z - cz) ^ 2)
-				if d < r + margin and r + margin - d <= walkRate(fight, u) * math.max(foe.cooldown, 0) then
-					return cx, cz, r
+			local left = math.max(foe.cooldown, 0)
+			local zone = foe.zone
+			if s.kind == "area" and zone then
+				for index, part in zone.parts do
+					local ex, ez, on = off(s, part, left + (s.travel or 0) + (index - 1) * (s.stagger or 0))
+					if ex then
+						return ex, ez, on
+					end
+				end
+			else
+				local prey = foe.target
+				local part: Part? = nil
+				local r = 0
+				if s.kind == "all" then
+					part, r = { x = foe.x, z = foe.z, dx = 1, dz = 0 }, Config.Dungeon.Move.AreaStuds
+				elseif prey and prey ~= u and (s.kind == "splash" or s.kind == "bomb") then
+					part, r = { x = prey.x, z = prey.z, dx = 1, dz = 0 }, s.radius or Config.Dungeon.Move.SplashStuds
+				end
+				if part then
+					local ex, ez, on = off({ shape = "circle", radius = r }, part, left)
+					if ex then
+						return ex, ez, on
+					end
 				end
 			end
 		end
@@ -2350,22 +2605,13 @@ local function stand(fight: Fight, u: Unit, target: Unit, dt: number, events: { 
 	local reach = reachOf(u)
 	-- (off marked ground first; a Guardian holds its line)
 	if u.class ~= "guardian" then
-		local cx, cz, r = markedOf(fight, u)
-		if cx and cz and r then
-			local dx, dz = u.x - cx, u.z - cz
-			local d = math.sqrt(dx * dx + dz * dz)
-			if d < 1e-6 then
-				dx, dz, d = u.x - target.x, u.z - target.z, distance(u, target)
-				if d < 1e-6 then
-					dx, dz, d = 1, 0, 1
-				end
-			end
-			if d >= r then
+		local ex, ez, on = markedOf(fight, u)
+		if ex and ez then
+			if not on then
 				-- (already off it: it waits at the edge until the blow has landed)
 				u.walking = false
 			else
-				local out = r + S.DodgeMargin
-				local x, z = keepIn(fight, cx + dx / d * out, cz + dz / d * out)
+				local x, z = keepIn(fight, ex, ez)
 				stepTo(fight, u, target, x, z, dt, events)
 			end
 			return distance(u, target) <= reach + 1e-4
@@ -2669,6 +2915,7 @@ function Combat.step(fight: Fight, dt: number): { Event }
 	brambleStep(fight, events)
 	quietStep(fight, events)
 	puddleStep(fight, events)
+	strikeStep(fight, events)
 	for _, attacker in fight.units do
 		-- (a splitter stands still through its wind-up)
 		if attacker.hp > 0 and attacker.splitAt == 0 then
@@ -2754,6 +3001,18 @@ function Combat.step(fight: Fight, dt: number): { Event }
 								attacker.cooldown = math.max(attacker.cooldown, selected.windup)
 							end
 						end
+					elseif attacker.picks then
+						-- (a special picked by the fight: its cooldown starts now and an area fixes its ground)
+						attacker.target, attacker.zone = target, nil
+						key = chosenKey(fight, attacker)
+						attacker.skillNext = key ~= nil
+						local picked = if key then (c.Skills :: any)[key] else nil
+						if key and picked then
+							attacker.specialAt = fight.seconds
+							attacker.skillReady[key] = fight.seconds + picked.cooldown
+							attacker.cooldown = math.max(attacker.cooldown, picked.windup or 0)
+							attacker.zone = if picked.kind == "area" then zoneOf(fight, attacker, target, key) else nil
+						end
 					elseif s and s.kind == "mend" then
 						-- (a mend special is announced on the heal turn; a healer with nobody wounded strikes a plain blow)
 						attacker.skillNext = false
@@ -2794,6 +3053,7 @@ function Combat.step(fight: Fight, dt: number): { Event }
 						from = attacker.id,
 						to = (target :: Unit).id,
 						skill = if attacker.skillNext then key else nil,
+						zone = if attacker.skillNext then attacker.zone else nil,
 					})
 				end
 			end
@@ -2814,6 +3074,8 @@ function Combat.step(fight: Fight, dt: number): { Event }
 					target
 					and not canStrike(fight, attacker, target)
 					and not (kind and attacker.skillNext and noReachNeeded(attacker.skillKey))
+					-- (an area special's ground is fixed: it comes down there wherever its target went)
+					and not (attacker.skillNext and attacker.zone)
 				then
 					-- (positional mode: its target fell or went out of reach during the wind-up; it walks to it and aims again)
 					attacker.cooldown = leadOf(fight, attacker) + 0.001

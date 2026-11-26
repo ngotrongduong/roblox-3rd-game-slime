@@ -314,6 +314,29 @@ Measured as §5b, step 2 -> step 3: RRRR 18 -> 20, GWRH bramble 37 -> 40, GGGG 1
 from dodging and now split to help each other); GWRH wood 23, GMMH 25, GGHA 23, WRMA 17, WWWW 16, MMMM 17, HHHH 9,
 AAAA 7 unchanged.
 
+### 5e. Bosses' area specials in three phases (boss skills, step 1, the owner 2026-11-26)
+
+The owner's plan (every boss skill has a charge, a release and an impact on the slimes; approved 2026-11-26 as written in
+Vietnamese in `docs/BOSS-SKILLS-PLAN.md`, each boss's skill set there) starts with this engine. A special of kind `area` (`Config.Dungeon.Skills`, its fields in
+the comment there; `Combat` `zoneOf`, `letGo`, `strikeStep`):
+
+- **Charge** (`windup` s): as it is announced, its ground is fixed (`Combat.Zone`, sent on the "aim" event): a circle,
+  a ring (safe inside `inner`), a cone or a line from the caster toward the foe it points at, or a spot under each of
+  `count` foes. It does not follow anyone, so even its target can step off.
+- **Release**: a "release" event with the ground and `seconds` of flight (`travel`).
+- **Impact**: after the flight (a spot `stagger` after the one before), every foe standing on that ground then is
+  struck at `factor` (with `stun`, `slow`). A ground nobody stands on strikes nobody.
+- **Picked by the fight**: a monster whose specials carry a `cooldown` (`Unit.picks`) takes the first of its list that
+  is ready, `Config.Dungeon.BossSkillGap` (3 s) after its last began, and whose ground fixed now would catch `least`
+  (1) foes; otherwise a plain blow. The others still take their specials in turn.
+- **Off the ground**: `markedOf` reads every shape, charging or on its way; a classed slime (not a Guardian) walks the
+  nearest way off (out of a circle, out of or into a ring, sideways off a cone or a line), and one just beside the edge
+  now waits there to the end instead of walking back in when the time left is short (this also holds for the old
+  circles).
+
+No boss uses the kind yet: the bosses get their new skill sets region by region (the plan's steps 3-4); the client draws
+the new events in step 2. Tests: `tests/spec/boss_area.luau`.
+
 ## 6. Team sheet: formation and fight mode
 
 The team sheet (a team chip opens it, 2026-11-12) shows the four slimes where they will stand: front, middle and back

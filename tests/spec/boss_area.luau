@@ -1,0 +1,269 @@
+--!strict
+-- Bosses' area specials (kind "area", docs/WEAPONS.md §5e): the charge fixes the ground, the release flies, the blow lands
+-- on whoever stands there; the shapes, the pick by the fight, and slimes stepping off in time. The skills here are made up
+-- for the test (put in Config.Combat.Skills and taken out again): no real boss uses this kind yet.
+local Combat = require("../../src/shared/Combat")
+local Config = require("../../src/shared/Config")
+local Rng = require("../../src/shared/Rng")
+
+local DT = 0.05
+local Skills = Config.Combat.Skills :: any
+
+local function slime(id: string, x: number, z: number, extra: { [string]: any }?): any
+	local out: any = { id = id, attack = 10, defence = 0, speed = 0, hp = 1e6, x = x, z = z }
+	for key, value in extra or {} do
+		out[key] = value
+	end
+	return out
+end
+
+local function unitOf(fight: any, id: string): any
+	for _, each in fight.units do
+		if each.id == id then
+			return each
+		end
+	end
+	error("no unit " .. id)
+end
+
+-- (a slime that stands still and never strikes)
+local function freeze(u: any)
+	u.aimed, u.cooldown = true, 1e9
+end
+
+local function run(fight: any, seconds: number): { any }
+	local all: { any } = {}
+	for _ = 1, math.floor(seconds / DT + 0.5) do
+		for _, event in Combat.step(fight, DT) do
+			(event :: any).at = fight.seconds
+			table.insert(all, event)
+		end
+	end
+	return all
+end
+
+local function area(spec: { [string]: any }): any
+	local out: any = { kind = "area", name = "Test Area", every = 1, factor = 1, windup = 1, cooldown = 6 }
+	for key, value in spec do
+		out[key] = value
+	end
+	return out
+end
+
+local function boss(keys: { string }): any
+	return { id = "b", attack = 10, defence = 0, speed = 0, hp = 1e9, kind = "melee", skills = keys }
+end
+
+-- A boss at the middle with skills `keys` (made up as `specs`), its target the first slime; the slimes stand still unless
+-- named in `moving`.
+local function bossFight(
+	specs: { [string]: any },
+	keys: { string },
+	squad: { any },
+	moving: { [string]: boolean }?
+): any
+	for key, spec in specs do
+		Skills[key] = spec
+	end
+	local fight = Combat.new(squad, { boss(keys) }, Rng.new(5), { moves = true })
+	for _, each in squad do
+		if not (moving and moving[each.id]) then
+			freeze(unitOf(fight, each.id))
+		end
+	end
+	unitOf(fight, "b").target = unitOf(fight, squad[1].id)
+	return fight
+end
+
+local function drop(specs: { [string]: any })
+	for key in specs do
+		Skills[key] = nil
+	end
+end
+
+-- Who the skill struck, and how often.
+local function struck(events: { any }, key: string): { [string]: number }
+	local out: { [string]: number } = {}
+	for _, event in events do
+		if event.kind == "hit" and event.skill == key then
+			out[event.to] = (out[event.to] or 0) + 1
+		end
+	end
+	return out
+end
+
+return function(T: any)
+	T.test("each shape strikes the foes on its ground and nobody off it", function()
+		local function hits(spec: any, squad: { any }): { [string]: number }
+			local specs = { t_area = area(spec) }
+			local fight = bossFight(specs, { "t_area" }, squad)
+			local out = struck(run(fight, 7), "t_area")
+			drop(specs)
+			return out
+		end
+		-- a cone from the boss toward its target: in front yes, beside and behind no
+		local cone = hits({ shape = "cone", length = 10, angle = 60 }, {
+			slime("t", 4, 0),
+			slime("a", 9, 1),
+			slime("s", 0, 8),
+			slime("k", -4, 0),
+		})
+		T.eq(cone.t, 1, "the target in front")
+		T.eq(cone.a, 1, "and one farther in the cone")
+		T.eq(cone.s, nil, "not one beside")
+		T.eq(cone.k, nil, "nor one behind")
+		-- a ring round the boss: its middle is safe
+		local ring = hits(
+			{ shape = "ring", at = "self", inner = 4, radius = 8 },
+			{ slime("t", 3, 0), slime("a", 6, 0), slime("f", 10, 0) }
+		)
+		T.eq(ring.t, nil, "close in is safe")
+		T.eq(ring.a, 1, "on the ring is struck")
+		T.eq(ring.f, nil, "outside is safe")
+		-- a line from the boss through its target, `width` wide
+		local line = hits(
+			{ shape = "line", length = 12, width = 2 },
+			{ slime("t", 4, 0), slime("a", 8, 0.5), slime("s", 8, 3) }
+		)
+		T.eq(line.t, 1)
+		T.eq(line.a, 1, "on the line behind the target")
+		T.eq(line.s, nil, "off the line")
+		-- spots under the two farthest foes
+		local spots = hits(
+			{ shape = "spots", at = "far", count = 2, radius = 2 },
+			{ slime("t", 4, 0), slime("a", 9, 0), slime("f", 12, 4) }
+		)
+		T.eq(spots.t, nil, "the near one has no spot")
+		T.eq(spots.a, 1)
+		T.eq(spots.f, 1)
+	end)
+
+	T.test("the ground is fixed as the charge begins: a target that walks off is missed", function()
+		local specs = { t_area = area({ shape = "circle", at = "target", radius = 3 }) }
+		local fight = bossFight(specs, { "t_area" }, { slime("t", 4, 0), slime("a", 5, 1) })
+		local aimed = false
+		for _ = 1, 200 do
+			for _, event in Combat.step(fight, DT) do
+				if event.kind == "aim" and event.skill == "t_area" then
+					aimed = true
+					T.ok(event.zone ~= nil and (event.zone :: any).shape == "circle", "the aim carries its ground")
+				end
+			end
+			if aimed then
+				break
+			end
+		end
+		T.ok(aimed, "the special was announced")
+		unitOf(fight, "t").x = 10
+		local hit = struck(run(fight, 2), "t_area")
+		drop(specs)
+		T.eq(hit.t, nil, "the target walked off and is missed")
+		T.eq(hit.a, 1, "the one still there is struck")
+	end)
+
+	T.test("the blow lands when the release arrives, a spot `stagger` after the one before", function()
+		local specs = {
+			t_area = area({ shape = "spots", count = 2, radius = 2, windup = 1.2, travel = 0.5, stagger = 0.3 }),
+		}
+		local fight = bossFight(specs, { "t_area" }, { slime("t", 4, 0), slime("a", -6, 0) })
+		local events = run(fight, 7)
+		drop(specs)
+		local aimAt: number?, releaseAt: number? = nil, nil
+		local hits: { number } = {}
+		for _, event in events do
+			if event.skill == "t_area" then
+				if event.kind == "aim" and not aimAt then
+					aimAt = event.at
+				elseif event.kind == "release" and not releaseAt then
+					releaseAt = event.at
+					T.near(event.seconds, 0.5, 1e-9, "the release says how long it flies")
+				elseif event.kind == "hit" then
+					table.insert(hits, event.at)
+				end
+			end
+		end
+		T.ok(aimAt ~= nil and releaseAt ~= nil, "aimed and released")
+		T.near((releaseAt :: number) - (aimAt :: number), 1.2, DT + 1e-6, "the whole charge")
+		T.eq(#hits, 2)
+		T.near(hits[1] - (releaseAt :: number), 0.5, DT + 1e-6, "then its flight")
+		T.near(hits[2] - hits[1], 0.3, DT + 1e-6, "and the next spot after it")
+	end)
+
+	T.test("a boss picks the special the fight asks for, ready, never two within BossSkillGap", function()
+		local specs = {
+			t_ring = area({ shape = "ring", at = "self", inner = 4, radius = 8, cooldown = 5 }),
+			t_bite = { kind = "single", name = "Test Bite", every = 1, factor = 2, windup = 0.6, cooldown = 2 },
+		}
+		-- its target close in, nobody on the ring: the ring is never worth it, the bite is
+		local fight = bossFight(specs, { "t_ring", "t_bite" }, { slime("t", 3, 0) })
+		local aims: { number } = {}
+		for _, event in run(fight, 20) do
+			if event.kind == "aim" and event.skill then
+				T.eq(event.skill, "t_bite", "only the bite")
+				table.insert(aims, event.at)
+			end
+		end
+		T.ok(#aims >= 3, "the bite again and again: " .. #aims)
+		for index = 2, #aims do
+			T.ok(aims[index] - aims[index - 1] >= Config.Dungeon.BossSkillGap - DT - 1e-6, "kept apart")
+		end
+		-- a slime on the ring: the ring, first in the list, comes as soon as it is ready
+		local ringed = bossFight(specs, { "t_ring", "t_bite" }, { slime("t", 3, 0), slime("a", 6, 0) })
+		local ringAt: number? = nil
+		for _, event in run(ringed, 10) do
+			if event.kind == "aim" and event.skill == "t_ring" and not ringAt then
+				ringAt = event.at
+			end
+		end
+		drop(specs)
+		local ready = Config.Combat.OpeningCooldown + 5 * Config.Classes.OpeningShare
+		T.ok(
+			ringAt ~= nil and (ringAt :: number) < ready + Config.Dungeon.BossSkillGap + 1,
+			"the ring at " .. tostring(ringAt)
+		)
+	end)
+
+	T.test("a classed slime steps off an area's ground in time, even the boss's target", function()
+		local specs = { t_area = area({ shape = "circle", at = "target", radius = 4, windup = 1.5 }) }
+		local fight = bossFight(
+			specs,
+			{ "t_area" },
+			{ slime("w", 4, 0, { class = "warrior", role = "warrior", skills = {}, speed = 20 }) },
+			{ w = true }
+		)
+		local w = unitOf(fight, "w")
+		w.skillReady.dash_strike = 1e9
+		local aimed = false
+		local hit = 0
+		for _ = 1, 160 do
+			for _, event in Combat.step(fight, DT) do
+				if event.kind == "aim" and event.skill == "t_area" and not aimed then
+					aimed = true
+					-- (its own blow not yet announced: a fighter winding up stands still)
+					w.aimed, w.cooldown = false, 5
+				elseif event.kind == "hit" and event.skill == "t_area" then
+					hit += 1
+				end
+			end
+		end
+		drop(specs)
+		T.ok(aimed, "the boss charged it")
+		T.eq(hit, 0, "the Warrior was off it as it landed")
+	end)
+
+	T.test("with no places, a spot strikes only the foe it was put under", function()
+		Skills.t_area = area({ shape = "spots", count = 2, radius = 2 })
+		local squad = { slime("a", 0, 0), slime("c", 0, 0), slime("d", 0, 0) }
+		local fight = Combat.new(squad, { boss({ "t_area" }) }, Rng.new(5))
+		for _, each in squad do
+			freeze(unitOf(fight, each.id))
+		end
+		local hit = struck(run(fight, 7), "t_area")
+		Skills.t_area = nil
+		local count = 0
+		for _, n in hit do
+			count += n
+		end
+		T.eq(count, 2, "two spots, two blows")
+	end)
+end

@@ -138,6 +138,15 @@ return {
 		--           round that target at `factor` x its attack and is gone, dropping as any fallen monster does.
 		--   puddle: a ranged blow of `factor`, and a slowing puddle under the target (Config.Dungeon.Binder).
 		--   burst:  the Volatile elite's, on its death (Config.Dungeon.Elite.volatile).
+		--   area:   a boss's special in three phases (docs/WEAPONS.md §5e): its charge (`windup` seconds) marks ground that is
+		--           fixed as it begins, its release flies `travel` seconds, and it strikes `factor` on every foe standing
+		--           there as it lands (`stun`, `slow` + `slowSeconds` as any kind). `shape`: "circle" (`radius`), "ring"
+		--           (`inner` to `radius`, safe inside), "cone" (`length`, `angle` degrees wide), "line" (`length`, `width`)
+		--           or "spots" (a `radius` circle under each of `count` foes, `stagger` seconds apart). `at`: round the
+		--           caster ("self") or the foe it aims at: its target ("target"), the farthest ("far"), the one with most
+		--           foes round it ("dense"); a cone and a line start at the caster and point there; spots go under the
+		--           farthest foes first ("far") or the nearest. It is picked by the fight, not in turn: ready `cooldown`
+		--           seconds after its last, and only when its ground would catch at least `least` (1) foes.
 		bristle_divide = { kind = "split", name = "Bristle Divide", every = 1, windup = 1.2 },
 		spore_burst_rush = {
 			kind = "bomb",
@@ -821,6 +830,9 @@ return {
 	-- A binder's puddle: `radius` studs, `seconds` long; slimes inside run at (1 - slow) speed, the slow lingering `linger`
 	-- seconds once they leave; at most `maxPuddles` of one binder's stand at a time.
 	Binder = { slow = 0.4, seconds = 3, maxPuddles = 2, radius = 4, linger = 1 },
+	-- A monster whose specials carry a `cooldown` picks them by the fight (kind "area" in Skills, docs/WEAPONS.md §5e):
+	-- never two of its specials begun closer than BossSkillGap seconds.
+	BossSkillGap = 3,
 	WaveGrowth = 1.03,
 	-- The Dungeon is not for new players (the owner, 2026-11-04): a farm enters only with at least EnterMinSlimes slimes
 	-- (eggs not counted) and a village of level EnterMinVillageLevel or more (15: the first level whose population limit
