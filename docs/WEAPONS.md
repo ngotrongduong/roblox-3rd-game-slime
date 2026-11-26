@@ -334,8 +334,17 @@ the comment there; `Combat` `zoneOf`, `letGo`, `strikeStep`):
   now waits there to the end instead of walking back in when the time left is short (this also holds for the old
   circles).
 
-No boss uses the kind yet: the bosses get their new skill sets region by region (the plan's steps 3-4). Tests:
-`tests/spec/boss_area.luau`. A special picked by the fight needs no `every` (a Studio run crashed on one without it).
+A charge, a throw and a toss (step 3): an area special's `rush` moves the caster that many studs along its line in the
+flight, `tip` is the factor on the foe struck farthest along, `throw` throws each foe struck that many studs off the
+ground; a `single` special's `toss` throws its target over the caster to land that many studs behind it. Each is a
+"move" event with its `arc` (`Config.Dungeon.Throw`); the client flies it in that arc in exactly its seconds, and a
+walk the server sends meanwhile waits till it lands.
+
+**The Bramblehorn** (the pilot, step 3, `Config.Dungeon.Skills`): Thorn Charge (a lane through its target, it rushes
+down it, the end one hardest, all struck thrown aside), Bramble Burst (a circle round itself when two crowd it, a short
+stun) and Horn Toss (its target tossed over its back). The other bosses get their sets region by region (step 4).
+Tests: `tests/spec/boss_area.luau`. A special picked by the fight needs no `every` (a Studio run crashed on one
+without it).
 
 **Drawn (step 2, `client/ZombieFight.luau`, numbers in `Config.Dungeon.Fx.Area`).** An area special's art in
 `Fx.Monsters[id].skills[key]` is `{ windup, release, variant, fly?, hit?, mark? }`:

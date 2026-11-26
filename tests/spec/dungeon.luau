@@ -512,7 +512,7 @@ return function(T: any)
 		T.ok(stungBlows < plainBlows * 0.6, "stung " .. stungBlows .. " against " .. plainBlows)
 	end)
 
-	T.test("the two bosses strike their skills: Pollen Shockwave on all, Thorn Charge heavy with a splash", function()
+	T.test("the bosses strike their skills: Pollen Shockwave on all, Den Slam heavy with a splash", function()
 		local function squad(): { any }
 			local out = {}
 			for _, id in { "a", "b", "c" } do
@@ -534,7 +534,7 @@ return function(T: any)
 			return out
 		end
 		T.eq(Config.Combat.Skills.bloomshell.name, "Pollen Shockwave")
-		T.eq(Config.Combat.Skills.bramblehorn.name, "Thorn Charge")
+		T.eq(Config.Combat.Skills.bearslam.name, "Den Slam")
 		local shock = skillEvents("bloomshell")
 		local struck: { [string]: boolean } = {}
 		for _, event in shock do
@@ -543,7 +543,7 @@ return function(T: any)
 			end
 		end
 		T.ok(struck.a and struck.b and struck.c, "the shockwave reaches all three")
-		local charge = skillEvents("bramblehorn")
+		local charge = skillEvents("bearslam")
 		local heavy, splash = false, false
 		for _, event in charge do
 			if event.kind == "hit" and event.splash then

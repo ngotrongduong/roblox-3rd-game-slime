@@ -22,8 +22,46 @@ return {
 		bloom_mend = { kind = "mend", name = "Bloom Mend", every = 3, share = 0.6 },
 		bark_wall = { kind = "guard", name = "Bark Wall", every = 5, factor = 1, seconds = 3, defence = 1.3 },
 		root_snare = { kind = "single", name = "Root Snare", every = 5, factor = 1.6, stun = 1, windup = 1.2 },
-		bramble_burst = { kind = "all", name = "Bramble Burst", every = 4, factor = 0.6, stun = 0.4, windup = 1.2 },
-		horn_toss = { kind = "single", name = "Horn Toss", every = 4, factor = 2.6, windup = 1.2 },
+		-- Bramblehorn's three, picked by the fight (the boss skills plan's pilot, 2026-11-26): it charges down a lane through
+		-- its target, throwing aside whoever stands on it (the one at the end hardest), bursts thorns round itself when
+		-- slimes crowd it, and tosses the one in front of it over its back.
+		thorn_charge = {
+			kind = "area",
+			name = "Thorn Charge",
+			shape = "line",
+			at = "target",
+			length = 20,
+			width = 7,
+			windup = 1.4,
+			travel = 0.5,
+			rush = 14,
+			factor = 1.2,
+			tip = 2,
+			throw = 4,
+			cooldown = 10,
+		},
+		bramble_burst = {
+			kind = "area",
+			name = "Bramble Burst",
+			shape = "circle",
+			at = "self",
+			radius = 11,
+			windup = 1.2,
+			travel = 0.3,
+			factor = 0.8,
+			stun = 0.4,
+			cooldown = 9,
+			least = 2,
+		},
+		horn_toss = {
+			kind = "single",
+			name = "Horn Toss",
+			factor = 2.2,
+			windup = 1,
+			toss = 12,
+			stun = 0.8,
+			cooldown = 7,
+		},
 		-- the Mushroom Grove
 		mandible_frenzy = { kind = "multi", name = "Mandible Frenzy", every = 4, factor = 0.45, hits = 3, windup = 0.6 },
 		lure_flash = { kind = "single", name = "Lure Flash", every = 4, factor = 1.5, stun = 0.6, windup = 0.6 },
@@ -146,7 +184,10 @@ return {
 		--           caster ("self") or the foe it aims at: its target ("target"), the farthest ("far"), the one with most
 		--           foes round it ("dense"); a cone and a line start at the caster and point there; spots go under the
 		--           farthest foes first ("far") or the nearest. It is picked by the fight, not in turn: ready `cooldown`
-		--           seconds after its last, and only when its ground would catch at least `least` (1) foes.
+		--           seconds after its last, and only when its ground would catch at least `least` (1) foes. `rush`: the
+		--           caster charges that many studs along its line in the flight; `tip`: the factor on the foe struck
+		--           farthest along; `throw`: each foe struck is thrown that many studs off the ground (Throw below).
+		--   toss:   on a `single` special, its target is tossed over the caster to land that many studs behind it.
 		bristle_divide = { kind = "split", name = "Bristle Divide", every = 1, windup = 1.2 },
 		spore_burst_rush = {
 			kind = "bomb",
@@ -274,7 +315,7 @@ return {
 				},
 				{
 					id = "green_boar",
-					skills = { "bramblehorn", "bramble_burst", "horn_toss" },
+					skills = { "thorn_charge", "bramble_burst", "horn_toss" },
 					name = "Bramblehorn",
 					role = "boss",
 					attack = 7,
@@ -833,6 +874,9 @@ return {
 	-- A monster whose specials carry a `cooldown` picks them by the fight (kind "area" in Skills, docs/WEAPONS.md §5e):
 	-- never two of its specials begun closer than BossSkillGap seconds.
 	BossSkillGap = 3,
+	-- A foe a boss's special throws off its ground (`throw`) flies Seconds in an arc Lift studs high; one tossed over the
+	-- boss (`toss`) TossSeconds, TossLift high (over the Bramblehorn's back, 10 studs).
+	Throw = { Seconds = 0.45, Lift = 3, TossSeconds = 0.8, TossLift = 14 },
 	WaveGrowth = 1.03,
 	-- The Dungeon is not for new players (the owner, 2026-11-04): a farm enters only with at least EnterMinSlimes slimes
 	-- (eggs not counted) and a village of level EnterMinVillageLevel or more (15: the first level whose population limit
@@ -2476,11 +2520,11 @@ return {
 				fall = "hit.green_boar",
 				element = "meadow",
 				skills = {
-					bramblehorn = { windup = "skill.bramble_rage", release = "burst.rock_smash", at = "target" },
+					-- (its charge: it paws the earth, thorns rising, as the lane is marked; rocks burst along the lane behind it)
+					thorn_charge = { windup = "skill.bramble_rage", release = "burst.rock_smash" },
 					bramble_burst = {
 						windup = "skill.monster_windup",
 						release = "skill.monster_special",
-						at = "caster",
 						variant = "bramble_burst",
 					},
 					horn_toss = {

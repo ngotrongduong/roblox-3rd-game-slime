@@ -161,6 +161,8 @@ export type Event = {
 	seconds: number?,
 	dash: boolean?,
 	hop: boolean?,
+	-- a "move" a boss's special makes: a foe thrown or tossed in an arc this many studs high, or a charge (0)
+	arc: number?,
 	status: string?,
 	trait: string?,
 	echo: boolean?,
@@ -1171,6 +1173,65 @@ hawkeyeFollowup = function(fight: Fight, attacker: Unit, target: Unit, weight: n
 	end
 end
 
+-- Nobody else (but the target) stands within MinApart of this place.
+local function free(fight: Fight, mover: Unit, target: Unit?, x: number, z: number): boolean
+	local apart = Config.Dungeon.Move.MinApart
+	for _, other in fight.units do
+		if other ~= mover and other ~= target and other.hp > 0 then
+			if (other.x - x) ^ 2 + (other.z - z) ^ 2 < apart * apart then
+				return false
+			end
+		end
+	end
+	return true
+end
+
+-- A place kept inside the fight's radius, when it has one.
+local function keepIn(fight: Fight, x: number, z: number): (number, number)
+	local radius = fight.radius
+	if radius then
+		local r = math.sqrt(x * x + z * z)
+		if r > radius then
+			return x * radius / r, z * radius / r
+		end
+	end
+	return x, z
+end
+
+-- A foe a boss's special throws (`throw`, `toss`, Config.Dungeon.Throw) flies to (x, z), kept on the field, in an arc
+-- `lift` studs high that lands `seconds` later (a "move" event with its `arc`); it stays put when that place is taken.
+local function throwTo(
+	fight: Fight,
+	owner: Unit,
+	foe: Unit,
+	x: number,
+	z: number,
+	seconds: number,
+	lift: number,
+	events: { Event }
+)
+	if not fight.moves or foe.hp <= 0 then
+		return
+	end
+	x, z = keepIn(fight, x, z)
+	if not free(fight, foe, nil, x, z) then
+		return
+	end
+	table.insert(events, {
+		kind = "move",
+		from = foe.id,
+		to = owner.id,
+		x = foe.x,
+		z = foe.z,
+		tx = x,
+		tz = z,
+		seconds = seconds,
+		arc = lift,
+	})
+	foe.x, foe.z = x, z
+	foe.walking, foe.sentAt = false, -math.huge
+end
+
 -- ===== Bosses' area specials (kind "area", docs/WEAPONS.md §5e) =====
 
 -- Whether (x, z) lies on one part of area special `s`'s ground, with `margin` studs more all round.
@@ -1291,12 +1352,27 @@ local function zoneCount(fight: Fight, u: Unit, zone: Zone): number
 	return count
 end
 
--- One part of an area special lands: every foe of its caster standing there now is struck.
+-- One part of an area special lands: every foe of its caster standing there now is struck, the one farthest along it at
+-- `tip` when it has one (the end of a charge), and each still standing is thrown `throw` studs off its ground.
 local function strike(fight: Fight, owner: Unit, key: string, part: Part, events: { Event })
 	local s = (Config.Combat.Skills :: any)[key]
+	local hit: { Unit } = {}
+	local tip: Unit? = nil
+	local farthest = -math.huge
 	for _, foe in foesOf(fight, owner) do
 		if onPart(fight, s, part, foe) then
-			blow(fight, owner, foe, s.factor, events, { skill = key }, s)
+			table.insert(hit, foe)
+			local along = (foe.x - part.x) * part.dx + (foe.z - part.z) * part.dz
+			if s.tip and along > farthest then
+				tip, farthest = foe, along
+			end
+		end
+	end
+	for _, foe in hit do
+		blow(fight, owner, foe, if foe == tip then s.tip else s.factor, events, { skill = key }, s)
+		if s.throw then
+			local x, z = exitOf(s, part, foe.x, foe.z, s.throw)
+			throwTo(fight, owner, foe, x, z, Config.Dungeon.Throw.Seconds, Config.Dungeon.Throw.Lift, events)
 		end
 	end
 end
@@ -1334,6 +1410,25 @@ local function letGo(fight: Fight, attacker: Unit, target: Unit, key: string, ev
 		events,
 		{ kind = "release", from = attacker.id, to = target.id, skill = key, seconds = travel, zone = zone }
 	)
+	if s.rush and fight.moves then
+		-- (a charge: the caster itself rushes `rush` studs along its ground in the flight, arriving as it lands)
+		local part = zone.parts[1]
+		local x, z = keepIn(fight, part.x + part.dx * s.rush, part.z + part.dz * s.rush)
+		table.insert(events, {
+			kind = "move",
+			from = attacker.id,
+			to = target.id,
+			x = attacker.x,
+			z = attacker.z,
+			tx = x,
+			tz = z,
+			seconds = travel,
+			dash = true,
+			arc = 0,
+		})
+		attacker.x, attacker.z = x, z
+		attacker.walking, attacker.sentAt = false, -math.huge
+	end
 	for index, part in zone.parts do
 		local at = fight.seconds + travel + (index - 1) * (s.stagger or 0)
 		if at <= fight.seconds + 1e-6 then
@@ -1444,6 +1539,14 @@ local function skill(fight: Fight, attacker: Unit, target: Unit, events: { Event
 		end
 	else
 		blow(fight, attacker, target, s.factor, events, extra, s)
+		if s.toss then
+			-- (tossed over the caster: it lands `toss` studs behind it)
+			local dx, dz = target.x - attacker.x, target.z - attacker.z
+			local d = math.max(math.sqrt(dx * dx + dz * dz), 1e-6)
+			local T = Config.Dungeon.Throw
+			local x, z = attacker.x - dx / d * s.toss, attacker.z - dz / d * s.toss
+			throwTo(fight, attacker, target, x, z, T.TossSeconds, T.TossLift, events)
+		end
 	end
 end
 
@@ -2244,19 +2347,6 @@ local function canStrike(fight: Fight, attacker: Unit, target: Unit): boolean
 	return not fight.moves or distance(attacker, target) <= reachOf(attacker) + Config.Dungeon.Move.BlowSlack
 end
 
--- Nobody else (but the target) stands within MinApart of this place.
-local function free(fight: Fight, mover: Unit, target: Unit?, x: number, z: number): boolean
-	local apart = Config.Dungeon.Move.MinApart
-	for _, other in fight.units do
-		if other ~= mover and other ~= target and other.hp > 0 then
-			if (other.x - x) ^ 2 + (other.z - z) ^ 2 < apart * apart then
-				return false
-			end
-		end
-	end
-	return true
-end
-
 -- How fast a fighter walks now, in studs a second (a stung one slowly).
 local function walkRate(fight: Fight, u: Unit): number
 	-- (monsters walk faster; in a fair fight, the Arena's, both sides are slimes and walk alike)
@@ -2401,18 +2491,6 @@ local function dash(fight: Fight, u: Unit, target: Unit, events: { Event }): boo
 end
 
 -- ===== Where each class stands (Config.Classes.Stand) =====
-
--- A place kept inside the fight's radius, when it has one.
-local function keepIn(fight: Fight, x: number, z: number): (number, number)
-	local radius = fight.radius
-	if radius then
-		local r = math.sqrt(x * x + z * z)
-		if r > radius then
-			return x * radius / r, z * radius / r
-		end
-	end
-	return x, z
-end
 
 -- The team-mate a back-liner stands behind: the nearest living Guardian, else the nearest living front-row mate whose
 -- class does not stand behind; nil when there is none.

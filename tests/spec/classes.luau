@@ -378,7 +378,7 @@ return function(T: any)
 	T.test("a wind-up special begins at least SpecialGap after the last, with its full wind-up", function()
 		local fight = Combat.new(
 			{ slime("s") },
-			{ foe("f", { skills = { "horn_toss" }, speed = 40, attack = 1 }) },
+			{ foe("f", { skills = { "gorge_bite" }, speed = 40, attack = 1 }) },
 			Rng.new(5)
 		)
 		local began: { number } = {}
@@ -391,7 +391,7 @@ return function(T: any)
 						table.insert(began, fight.seconds)
 					end
 				elseif event.from == "f" and event.kind == "hit" and event.skill and (event.n or 1) == 1 then
-					T.near(fight.seconds - aimAt, Skills.horn_toss.windup, DT + 1e-6, "full wind-up")
+					T.near(fight.seconds - aimAt, Skills.gorge_bite.windup, DT + 1e-6, "full wind-up")
 				end
 			end
 		end
@@ -994,7 +994,7 @@ return function(T: any)
 		w.skillReady.dash_strike, w.cooldown = 1e9, 5
 		g2.skillReady.taunt = 1e9
 		freeze(b, g)
-		b.skillNext, b.skillKey, b.cooldown = true, "bramblehorn", 1.2
+		b.skillNext, b.skillKey, b.cooldown = true, "bearslam", 1.2
 		run(fight, 1)
 		local function from(u: any): number
 			return math.sqrt((u.x - g.x) ^ 2 + (u.z - g.z) ^ 2)
@@ -1010,7 +1010,7 @@ return function(T: any)
 		local lw, lb = unitOf(late, "w"), unitOf(late, "b")
 		lw.skillReady.dash_strike, lw.cooldown = 1e9, 5
 		freeze(lb, unitOf(late, "g"))
-		lb.skillNext, lb.skillKey, lb.cooldown = true, "bramblehorn", 0.2
+		lb.skillNext, lb.skillKey, lb.cooldown = true, "bearslam", 0.2
 		local x0, z0 = lw.x, lw.z
 		run(late, 0.15)
 		T.ok(math.sqrt((lw.x - x0) ^ 2 + (lw.z - z0) ^ 2) < 0.2, "it does not run from a blow it cannot get out of")

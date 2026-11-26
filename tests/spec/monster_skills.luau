@@ -274,7 +274,8 @@ return function(T: any)
 		for key, skill in Config.Combat.Skills do
 			T.eq(type(skill.name), "string", key .. " has a name")
 			T.ok(skill.name ~= "", key .. " name is not empty")
-			T.eq(type(skill.every), "number", key .. " has every")
+			-- (taken in turn every `every` blows, or picked by the fight by its `cooldown`)
+			T.ok(type(skill.every) == "number" or type(skill.cooldown) == "number", key .. " has every or a cooldown")
 		end
 		for mapId, map in Config.Dungeon.Maps do
 			for _, monster in map.monsters do
@@ -285,7 +286,8 @@ return function(T: any)
 				for _, key in monster.skills do
 					T.ok(Config.Combat.Skills[key] ~= nil, label .. " special " .. key .. " exists")
 				end
-				if want > 1 then
+				-- (a boss whose specials are picked by the fight, the new skill sets, has its own list)
+				if want > 1 and not (Config.Combat.Skills :: any)[monster.skills[1]].cooldown then
 					T.eq(monster.skills[1], monster.kind, label .. " keeps its own first")
 				end
 			end

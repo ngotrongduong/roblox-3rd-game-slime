@@ -1,7 +1,7 @@
 --!strict
 -- Bosses' area specials (kind "area", docs/WEAPONS.md §5e): the charge fixes the ground, the release flies, the blow lands
--- on whoever stands there; the shapes, the pick by the fight, and slimes stepping off in time. The skills here are made up
--- for the test (put in Config.Combat.Skills and taken out again): no real boss uses this kind yet.
+-- on whoever stands there; the shapes, the pick by the fight, slimes stepping off in time, a charge, a throw and a toss.
+-- The skills here are made up for the test (put in Config.Combat.Skills and taken out again).
 local Combat = require("../../src/shared/Combat")
 local Config = require("../../src/shared/Config")
 local Rng = require("../../src/shared/Rng")
@@ -250,6 +250,63 @@ return function(T: any)
 		drop(specs)
 		T.ok(aimed, "the boss charged it")
 		T.eq(hit, 0, "the Warrior was off it as it landed")
+	end)
+
+	T.test("a charge rushes its line, strikes the end one at `tip` and throws everyone struck off it", function()
+		local specs = {
+			t_area = area({
+				shape = "line",
+				length = 20,
+				width = 6,
+				travel = 0.5,
+				rush = 14,
+				tip = 3,
+				throw = 4,
+			}),
+		}
+		local fight = bossFight(specs, { "t_area" }, { slime("t", 5, 0), slime("a", 12, 1) })
+		local events = run(fight, 7)
+		drop(specs)
+		local rushed, thrown, amounts, part = nil, {}, {}, nil
+		for _, event in events do
+			if event.kind == "release" then
+				part = event.zone.parts[1]
+			elseif event.kind == "move" and event.from == "b" and event.dash then
+				rushed = event
+			elseif event.kind == "move" and event.arc and event.arc > 0 then
+				thrown[event.from] = event
+			elseif event.kind == "hit" and event.skill == "t_area" then
+				amounts[event.to] = event.amount
+			end
+		end
+		T.ok(rushed ~= nil and part ~= nil, "the boss charged")
+		local r, p = rushed :: any, part :: any
+		T.near(math.sqrt((r.tx - r.x) ^ 2 + (r.tz - r.z) ^ 2), 14, 1e-6, "14 studs along its line")
+		T.near(r.tx - p.x, p.dx * 14, 1e-6)
+		T.ok(amounts.a > amounts.t * 2, "the one at the end struck hardest")
+		for _, id in { "t", "a" } do
+			local u = unitOf(fight, id)
+			T.ok(thrown[id] ~= nil, id .. " thrown")
+			local across = math.abs((u.x - p.x) * p.dz - (u.z - p.z) * p.dx)
+			T.ok(across > 3 + 4 - 1e-6, id .. " off the line: " .. across)
+		end
+	end)
+
+	T.test("a toss throws its target over the caster to land `toss` studs behind it", function()
+		local specs = {
+			t_toss = { kind = "single", name = "Test Toss", factor = 1, windup = 1, toss = 12, cooldown = 6 },
+		}
+		local fight = bossFight(specs, { "t_toss" }, { slime("t", 5, 0) })
+		local events = run(fight, 7)
+		drop(specs)
+		local tossed = nil
+		for _, event in events do
+			if event.kind == "move" and event.from == "t" and event.arc then
+				tossed = event
+			end
+		end
+		T.ok(tossed ~= nil and (tossed :: any).arc > 10, "tossed high")
+		T.near(unitOf(fight, "t").x, -12, 1e-6, "behind the boss")
 	end)
 
 	T.test("with no places, a spot strikes only the foe it was put under", function()

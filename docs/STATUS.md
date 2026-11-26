@@ -1,5 +1,25 @@
 # Status
 
+## 2026-11-26 — boss skills, step 3: the Bramblehorn pilot (the owner: "Làm bước 3")
+
+- The Bramblehorn fights with its plan's three skills, picked by the fight (`Config.Dungeon.Skills`, `docs/WEAPONS.md`
+  §5e "The Bramblehorn"): **Thorn Charge** (a 20-stud lane through its target, 1.4 s charge; it rushes 14 studs down
+  it in 0.5 s, the one at the end struck at x2, everyone struck thrown 4 studs off the lane), **Bramble Burst** (an
+  11-stud circle round itself, only when 2 slimes crowd it; stun 0.4) and **Horn Toss** (its target, 1 s, tossed over
+  its back to land 12 studs behind it). New in `Combat`: `rush`, `tip`, `throw`, `toss` (a "move" event with its
+  `arc`); the client flies a thrown or tossed body in that arc and a walk sent meanwhile waits till it lands
+  (`ZombieFight.walk`). The old splash Thorn Charge (`Config.Combat.Skills.bramblehorn`) is gone.
+- Proved: `check.ps1` CHECK OK (897; 2 new in `boss_area`, five checks moved off the Bramblehorn's old skills);
+  `types.ps1` TYPES OK on ZombieFight and Combat; `class_sim.luau 40 dungeon` before and after: every team clears the
+  same best level (HHHH 9 to 10), waves a level up within 0.1 but HHHH 6.2 to 5.3. A Studio run in MapWork (the boss
+  on wave 1 and 3000x health in the place only, never committed): the boss used all three in turn about every 3 s,
+  its lane under the charge, the rush along it, the burst's ring and thorns, the toss; no new errors. The first run
+  showed the rush and the toss cut short on screen (the walk the server sends next started at once): fixed and seen
+  again. Video: `C:\tmp\bramblehorn-skills.mp4`.
+- Not verified: the owner's look and approval of the style (the plan's proof of this step); a clear close shot of the
+  toss in the air (the slimes are small beside the boss at the game's camera); phones.
+- Next: the owner looks in Studio and approves or marks changes; then step 4, region by region.
+
 ## 2026-11-26 — boss skills, step 2: the three phases drawn (the owner: "Làm bước 2")
 
 - The client draws an area special (`docs/WEAPONS.md` §5e "Drawn"): the charge marks every part of its ground till the
@@ -16,7 +36,7 @@
   impact under the slimes struck; no new client errors.
 - Not verified: the ring's two edges in a clear shot; any `fly` or `hit` art (no special names one yet); the Grove, Lava
   and Ice lanes by eye; MapWork could not be saved (Studio's file save failed; it only holds the repo's code).
-- To the VFX library: `skill.monster_lane` is new here and must go into `C:\roblox-vfx-library` (session started).
+- To the VFX library: `skill.monster_lane` went into `C:\roblox-vfx-library` unchanged (library main 9614ab8).
 - Next: step 3, the Bramblehorn pilot (its own skill set and art), when the owner says so.
 
 ## 2026-11-26 — boss skills, step 1: the engine (the owner: "Duyệt, làm bước 1")

@@ -183,19 +183,9 @@ Config.Combat = {
 		rotten = { kind = "single", name = "Chomp", every = 5, factor = 1.6 },
 		toxic = { kind = "all", name = "Acid Rain", every = 5, factor = 0.45 },
 		plague = { kind = "all", name = "Plague Burst", every = 4, factor = 0.6, stun = 0.4 },
-		-- The two bosses of the Slime Dungeon's Sunny Meadow (Config.Dungeon): the Rotbloom shakes every slime at once,
-		-- Bramblehorn charges the target with a heavy blow that throws the thorns about it (the original's charge: x2.0 on
-		-- the target, x0.6 beside it).
+		-- The Slime Dungeon's Sunny Meadow mini-boss (Config.Dungeon): the Rotbloom shakes every slime at once. (Its boss,
+		-- the Bramblehorn, has three specials of its own there, picked by the fight.)
 		bloomshell = { kind = "all", name = "Pollen Shockwave", every = 5, factor = 0.5, stun = 0.6, windup = 1.2 },
-		bramblehorn = {
-			kind = "splash",
-			name = "Thorn Charge",
-			every = 4,
-			factor = 2,
-			splash = 0.6,
-			spread = 2,
-			windup = 1.2,
-		},
 		-- The two of the Mushroom Grove: the Sporegorge bursts a cloud of spores over every slime, the Hollowheart slams the
 		-- ground under its target and the slimes beside it.
 		sporeburst = { kind = "all", name = "Spore Burst", every = 4, factor = 0.5, stun = 0.5, windup = 1.2 },

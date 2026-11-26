@@ -331,6 +331,11 @@ type Walk = {
 	duration: number,
 	length: number,
 	hopAt: number,
+	-- how high it flies at the middle (a throw or a toss), 0 for a walk; `forced` a boss's special moves it (a throw, a
+	-- toss, a charge), and a plain walk sent meanwhile waits in `after` till it lands
+	arc: number,
+	forced: boolean,
+	after: { to: Vector3, seconds: number }?,
 }
 local walks: { [SlimeActor.Slime]: Walk } = {}
 local walkLoop: RBXScriptConnection? = nil
@@ -338,6 +343,7 @@ local walkLoop: RBXScriptConnection? = nil
 local function stepWalks()
 	local now = os.clock()
 	local P = Config.Dungeon.View
+	local after: { Walk } = {}
 	for actor, walk in walks do
 		if actor.destroyed then
 			walks[actor] = nil
@@ -345,8 +351,9 @@ local function stepWalks()
 			local t = math.clamp((now - walk.start) / walk.duration, 0, 1)
 			local at = walk.from:Lerp(walk.to, t)
 			homes[walk.id] = at
+			local lifted = at + Vector3.yAxis * (walk.arc * 4 * t * (1 - t))
 			safe("walk", function()
-				SlimeActor.setCFrame(actor, CFrame.lookAt(at, at + walk.dir))
+				SlimeActor.setCFrame(actor, CFrame.lookAt(lifted, lifted + walk.dir))
 				if walk.length * t >= walk.hopAt then
 					walk.hopAt += P.WalkHopStuds
 					SlimeActor.hop(actor, P.WalkHop)
@@ -354,8 +361,16 @@ local function stepWalks()
 			end)
 			if t >= 1 then
 				walks[actor] = nil
+				if walk.after then
+					table.insert(after, walk)
+				end
 			end
 		end
+	end
+	-- (the walk the server sent while it flew starts as it lands)
+	for _, walk in after do
+		local queued = walk.after :: { to: Vector3, seconds: number }
+		ZombieFight.walk(walk.id, queued.to, queued.seconds)
 	end
 	if next(walks) == nil and walkLoop then
 		walkLoop:Disconnect()
@@ -1514,7 +1529,8 @@ local function onMove(teamIndex: number, event: { [string]: any })
 		and type(event.tz) == "number"
 		and type(event.seconds) == "number"
 	then
-		ZombieFight.walk(event.from, Vector3.new(centre.X + event.tx, 0, centre.Z + event.tz), event.seconds)
+		local arc = if type(event.arc) == "number" then event.arc else nil
+		ZombieFight.walk(event.from, Vector3.new(centre.X + event.tx, 0, centre.Z + event.tz), event.seconds, arc)
 	end
 end
 
@@ -3141,10 +3157,18 @@ end
 -- never goes faster than Config.Dungeon.View.WalkCatchUp times the fastest walk, so a fighter that has fallen behind catches
 -- up smoothly and never jumps.
 -- A camp's fighter (a body of the march or a zombie) walks the same way.
-function ZombieFight.walk(id: string, to: Vector3, seconds: number)
+-- `arc`: a boss's special moved it (Combat's "move" `arc`): it flies there in exactly `seconds`, no hops, in an arc that
+-- many studs high (0: a charge along the ground).
+function ZombieFight.walk(id: string, to: Vector3, seconds: number, arc: number?)
 	local extra = extras[id]
 	local actor = if extra then extra.actor else find(id)
 	if not actor or actor.destroyed or (extra and extra.dead) or (not extra and ZombieWorld.isDead(id)) then
+		return
+	end
+	local flying = walks[actor]
+	if not arc and flying and flying.forced then
+		-- (thrown, tossed or charging: the walk waits till it lands, or the flight is cut short)
+		flying.after = { to = to, seconds = seconds }
 		return
 	end
 	-- (from where the body is this frame: mid-walk, mid-lunge or mid-knock alike)
@@ -3164,10 +3188,12 @@ function ZombieFight.walk(id: string, to: Vector3, seconds: number)
 		to = spot,
 		dir = line.Unit,
 		start = os.clock(),
-		duration = math.max(seconds, length / fastest, 0.05),
+		duration = if arc then math.max(seconds, 0.05) else math.max(seconds, length / fastest, 0.05),
 		length = length,
 		-- (a walk renewed on the way keeps its hop going rather than hopping at once)
-		hopAt = if previous then Config.Dungeon.View.WalkHopStuds * 0.5 else 0,
+		hopAt = if arc then math.huge elseif previous then Config.Dungeon.View.WalkHopStuds * 0.5 else 0,
+		arc = arc or 0,
+		forced = arc ~= nil,
 	}
 	homes[id] = from
 	if not walkLoop then
