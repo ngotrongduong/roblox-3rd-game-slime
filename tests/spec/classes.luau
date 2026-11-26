@@ -378,7 +378,7 @@ return function(T: any)
 	T.test("a wind-up special begins at least SpecialGap after the last, with its full wind-up", function()
 		local fight = Combat.new(
 			{ slime("s") },
-			{ foe("f", { skills = { "gorge_bite" }, speed = 40, attack = 1 }) },
+			{ foe("f", { skills = { "lure_flash" }, speed = 40, attack = 1 }) },
 			Rng.new(5)
 		)
 		local began: { number } = {}
@@ -391,7 +391,7 @@ return function(T: any)
 						table.insert(began, fight.seconds)
 					end
 				elseif event.from == "f" and event.kind == "hit" and event.skill and (event.n or 1) == 1 then
-					T.near(fight.seconds - aimAt, Skills.gorge_bite.windup, DT + 1e-6, "full wind-up")
+					T.near(fight.seconds - aimAt, Skills.lure_flash.windup, DT + 1e-6, "full wind-up")
 				end
 			end
 		end
@@ -984,6 +984,11 @@ return function(T: any)
 
 	T.test("a slime steps off the ground a boss has marked round its target, and a Guardian holds its line", function()
 		local S, M = Config.Classes.Stand, Config.Dungeon.Move
+		-- (a splash marked round its target, seen at once here: the slow wits have their own test)
+		Skills.t_splash =
+			{ kind = "splash", name = "Test Splash", every = 4, factor = 1, splash = 0.5, spread = 2, windup = 1.2 }
+		local react = S.DodgeReact
+		S.DodgeReact = 0
 		local fight = Combat.new({
 			slime("g", "guardian", { x = 0, z = 0 }),
 			slime("g2", "guardian", { x = 1, z = 3 }),
@@ -994,7 +999,7 @@ return function(T: any)
 		w.skillReady.dash_strike, w.cooldown = 1e9, 5
 		g2.skillReady.taunt = 1e9
 		freeze(b, g)
-		b.skillNext, b.skillKey, b.cooldown = true, "bearslam", 1.2
+		b.skillNext, b.skillKey, b.cooldown = true, "t_splash", 1.2
 		run(fight, 1)
 		local function from(u: any): number
 			return math.sqrt((u.x - g.x) ^ 2 + (u.z - g.z) ^ 2)
@@ -1010,10 +1015,24 @@ return function(T: any)
 		local lw, lb = unitOf(late, "w"), unitOf(late, "b")
 		lw.skillReady.dash_strike, lw.cooldown = 1e9, 5
 		freeze(lb, unitOf(late, "g"))
-		lb.skillNext, lb.skillKey, lb.cooldown = true, "bearslam", 0.2
+		lb.skillNext, lb.skillKey, lb.cooldown = true, "t_splash", 0.2
 		local x0, z0 = lw.x, lw.z
 		run(late, 0.15)
 		T.ok(math.sqrt((lw.x - x0) ^ 2 + (lw.z - z0) ^ 2) < 0.2, "it does not run from a blow it cannot get out of")
+		-- (slow wits: a mark laid just now is not seen yet)
+		S.DodgeReact = react
+		local slow = Combat.new({
+			slime("g", "guardian", { x = 0, z = 0 }),
+			slime("w", "warrior", { x = 1, z = -3, speed = 20 }),
+		}, { foe("b", { x = 3, z = 0 }) }, Rng.new(31), { moves = true })
+		local sw, sb = unitOf(slow, "w"), unitOf(slow, "b")
+		sw.skillReady.dash_strike, sw.cooldown = 1e9, 5
+		freeze(sb, unitOf(slow, "g"))
+		sb.skillNext, sb.skillKey, sb.cooldown = true, "t_splash", 1.2
+		local sx, sz = sw.x, sw.z
+		run(slow, react - 0.1)
+		T.ok(math.sqrt((sw.x - sx) ^ 2 + (sw.z - sz) ^ 2) < 0.2, "it does not see the mark for DodgeReact seconds")
+		Skills.t_splash = nil
 	end)
 
 	T.test("a Guardian goes for the foe on a hurt or mobbed team-mate", function()

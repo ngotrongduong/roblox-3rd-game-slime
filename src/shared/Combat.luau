@@ -129,6 +129,8 @@ export type Fight = {
 	puddles: { { owner: Unit, x: number, z: number, untilAt: number, key: string } },
 	-- area specials let go and still on their way: each part lands `at` seconds into the fight
 	strikes: { { owner: Unit, key: string, part: Part, at: number } },
+	-- the pools an area special with `linger` left where it landed: they bite every `tick` seconds until `untilAt`
+	pools: { { owner: Unit, key: string, part: Part, untilAt: number, nextAt: number } },
 }
 -- `skill` is the way of fighting whose skill struck (a key of Config.Combat.Skills); a new `cast` event starts each
 -- Uncommon, Epic or Mythic skill; `amount` on a hit is health damage, and `absorbed` is barrier damage.
@@ -440,6 +442,7 @@ function Combat.new(
 		},
 		puddles = {},
 		strikes = {},
+		pools = {},
 	}
 end
 
@@ -1375,6 +1378,36 @@ local function strike(fight: Fight, owner: Unit, key: string, part: Part, events
 			throwTo(fight, owner, foe, x, z, Config.Dungeon.Throw.Seconds, Config.Dungeon.Throw.Lift, events)
 		end
 	end
+	if s.linger then
+		-- (it stays where it landed `linger` seconds: whoever stands in it is bitten `pool` every `tick`)
+		table.insert(fight.pools, {
+			owner = owner,
+			key = key,
+			part = part,
+			untilAt = fight.seconds + s.linger,
+			nextAt = fight.seconds + s.tick,
+		})
+	end
+end
+
+-- The pools left behind bite whoever of the other side stands in them, every `tick` until they dry up.
+local function poolStep(fight: Fight, events: { Event })
+	local kept: { { owner: Unit, key: string, part: Part, untilAt: number, nextAt: number } } = {}
+	for _, pool in fight.pools do
+		local s = (Config.Combat.Skills :: any)[pool.key]
+		while pool.nextAt <= math.min(fight.seconds, pool.untilAt) + 1e-6 do
+			pool.nextAt += s.tick
+			for _, foe in foesOf(fight, pool.owner) do
+				if onPart(fight, s, pool.part, foe) then
+					blow(fight, pool.owner, foe, s.pool, events, { skill = pool.key, pool = true })
+				end
+			end
+		end
+		if pool.untilAt > fight.seconds then
+			table.insert(kept, pool)
+		end
+	end
+	fight.pools = kept
 end
 
 -- The special a monster that picks by the fight strikes next (its target `u.target`), or nil for a plain blow: the
@@ -1538,7 +1571,19 @@ local function skill(fight: Fight, attacker: Unit, target: Unit, events: { Event
 			end
 		end
 	else
+		local before = target.hp
 		blow(fight, attacker, target, s.factor, events, extra, s)
+		if s.drain and attacker.hp > 0 then
+			-- (it draws `drain` of the health it took back into itself)
+			local back = math.min(attacker.maxHp - attacker.hp, math.max(before - target.hp, 0) * s.drain)
+			if back > 0 then
+				attacker.hp += back
+				table.insert(
+					events,
+					{ kind = "heal", from = attacker.id, to = attacker.id, amount = back, skill = key }
+				)
+			end
+		end
 		if s.toss then
 			-- (tossed over the caster: it lands `toss` studs behind it)
 			local dx, dz = target.x - attacker.x, target.z - attacker.z
@@ -2654,6 +2699,16 @@ local function markedOf(fight: Fight, u: Unit): (number?, number?, boolean?)
 			end
 		end
 	end
+	for _, pool in fight.pools do
+		if pool.owner.side ~= u.side then
+			-- (a pool left behind: it walks out of it, if it noticed it, and need not wait beside it)
+			local ex, ez, on =
+				off((Config.Combat.Skills :: any)[pool.key], pool.part, pool.untilAt - fight.seconds, math.huge, true)
+			if ex and on then
+				return ex, ez, on
+			end
+		end
+	end
 	for _, foe in fight.units do
 		local s = if foe.side ~= u.side
 				and foe.hp > 0
@@ -3012,6 +3067,7 @@ function Combat.step(fight: Fight, dt: number): { Event }
 	quietStep(fight, events)
 	puddleStep(fight, events)
 	strikeStep(fight, events)
+	poolStep(fight, events)
 	for _, attacker in fight.units do
 		-- (a splitter stands still through its wind-up)
 		if attacker.hp > 0 and attacker.splitAt == 0 then

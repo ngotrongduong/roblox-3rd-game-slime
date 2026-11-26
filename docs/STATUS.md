@@ -1,5 +1,27 @@
 # Status
 
+## 2026-11-26 — boss skills, step 4: the Mushroom Grove (the owner: "Tiếp tục làm vùng Mushroom Grove đi")
+
+- The Grove's bosses fight with their plan's skill sets (`docs/WEAPONS.md` §5e "The Mushroom Grove"), areas wide from
+  the start: Sporegorge (Spore Burst circle, Gorge Bite spat behind it), Hollowheart (Den Slam on its target's ground,
+  Root Grasp under three, Heart Pulse round itself). Two new: **Duskglob** (mini-boss: Murk Ring, Gloom Flare) and
+  **Veilgullet** (boss: Spore Lance, Veil Spill, Mold Drain). New in `Combat`: pools an area leaves behind (`linger`,
+  `tick`, `pool`; slimes walk out of one they noticed) and `drain` (a blow that heals its caster). A def's `strength`
+  multiplies one boss's attack (the def's `attack` was never read: stats come from level and role).
+- Proved: `check.ps1` CHECK OK (901; boss_area: every Meadow and Grove boss lands each of its specials, the turn-taking,
+  a pool's bites, a drain's heal; four older tests moved off the Grove's old skills); TYPES OK on Combat;
+  `class_sim.luau 40 bosses 20 mushroom` (a boss's strength now counts only in its own fights): Sporegorge beaten
+  about 93%, Duskglob 84%, Hollowheart 50%, Veilgullet 55%. A Studio run in MapWork (the boss and the mini-boss on wave
+  1 with 3000x health, in the place only, never committed, the code put back and checked): the Veilgullet's lance and
+  splats and the Duskglob's ring and flare seen, both on their own meshes, matte Fabric; no new errors. Videos:
+  `C:\tmp\veilgullet-skills.mp4`, `C:\tmp\duskglob-skills.mp4`.
+- To the VFX library: `hit.dark_dusk`, `hit.dark_veil`, `skill.monster_bolt`, five skill variants and a `veil_spill`
+  lob (library main b0933b3).
+- Not verified: the owner's look; Sporegorge and Hollowheart not filmed; a clear shot of a pool lying 3 s and of the
+  drain's glow (the slimes crowd the boss, so the "farthest" spots land close to it); the Veilgullet's texture was
+  still being prepared by Roblox at first load (it showed a moment later); phones.
+- Next: Ember Lava, then Frozen Ice, the same way.
+
 ## 2026-11-26 — bosses: wider areas, slimes dodge less well (the owner, after watching fights)
 
 - The owner: the slimes dodged the bosses so well they were hardly hurt; "tăng diện tích cho những đòn AOE và giảm độ

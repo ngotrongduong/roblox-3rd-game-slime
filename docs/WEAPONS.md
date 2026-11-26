@@ -356,6 +356,16 @@ turns by dungeon level, odd levels the first (`Dungeon.plan`, only those whose l
 Bramble Burst 14, Spine Ring 4 to 16, cones 90° x 15 and 130° x 16, Thorn Charge 24 x 9, spots 5.5 to 6. Their attack
 is x12.5 a mini-boss, x3.8 a boss (`RoleAttack`): a mini-boss beaten about 90%, a boss about 53%. Measure: `lune run
 tools/balance/class_sim.luau 40 bosses [level] [map]`.
+
+**The Mushroom Grove (step 4).** Sporegorge: Spore Burst (a circle round itself, `Config.Combat.Skills.sporeburst`) and
+Gorge Bite (its target bitten and spat 10 studs behind it). Hollowheart: Den Slam (a circle on the ground its target
+stood on, thrown out, `bearslam`), Root Grasp (spots under the three nearest, slowed 50% 3 s) and Heart Pulse (a circle
+round itself, thrown back and stunned, when two stand in it). New: the Duskglob (Mini Boss) with Murk Ring (a ring
+round itself, slowed) and Gloom Flare (a spot under the farthest), and the Veilgullet (boss) with Spore Lance (a thin
+line to the farthest), Veil Spill (two spots under the farthest that stay as pools 3 s, biting `pool` every `tick`:
+`fight.pools`, and the slimes walk out of a pool they noticed) and Mold Drain (its target struck, half the health taken
+back into itself: `drain`). A boss's `strength` multiplies its attack (Sporegorge 1.1, Duskglob 1.2, Veilgullet 1.2):
+mini-bosses beaten about 84-93%, bosses about 50-55%.
 Tests: `tests/spec/boss_area.luau`. A special picked by the fight needs no `every` (a Studio run crashed on one
 without it).
 

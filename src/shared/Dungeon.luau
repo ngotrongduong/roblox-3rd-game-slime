@@ -142,6 +142,8 @@ function Dungeon.monster(
 	affix: string?
 ): Monster
 	local stats = Dungeon.stats(level, def.role, wave, runLevel)
+	-- (one boss a little harder than its role, measured by tools/balance/class_sim.luau `bosses`)
+	stats.attack *= def.strength or 1
 	if power then
 		stats.attack *= power
 		stats.hp *= power

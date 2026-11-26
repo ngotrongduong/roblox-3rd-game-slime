@@ -118,6 +118,10 @@ local POLLEN = { { 215, 235, 95 }, { 180, 215, 70 } }
 local POISON = { { 155, 235, 55 }, { 115, 200, 40 } }
 local BARK = { { 135, 95, 55 }, { 100, 70, 42 } }
 local STILL = { layout = "Grid2x2", mode = "PingPong", fps = { 0, 0 }, random = true }
+-- (the Mushroom Grove's pair of bosses, V2 step 4: violet fire for the Duskglob, toxic green for the Veilgullet)
+local EIGHT = { layout = "Grid8x8", mode = "OneShot" }
+local VIOLET_FIRE = { { 0, { 170, 90, 255 } }, { 1, { 90, 45, 135 } } }
+local TOXIC = { { 175, 245, 70 }, { 120, 210, 50 } }
 
 local variants = {
 	-- THE FOUR NEW REGULARS (2026-11-22): the rings are 10 studs across on a 5-stud box, the game scales them to the studs
@@ -999,6 +1003,257 @@ local variants = {
 			}),
 		},
 	},
+	-- MUSHROOM GROVE BOSSES (V2 step 4): the Duskglob (shadow, violet fire, a spore lamp) and the Veilgullet (a dripping
+	-- fungal veil, a big mouth; toxic green, mould threads). Played like the Meadow bosses' on each part the game draws.
+	-- murk_ring: the shadow ring bursting into violet fire (played at the ring's centre, scaled to its outer radius: at
+	-- scale 1 the ring runs from about 1.4 to 5 studs out, the middle left empty, safe): violet flames standing all
+	-- round it, the owner's violet fire flaring among them, black shadow clinging low over it, violet motes lifting,
+	-- the owner's violet ring at the rim and a burnt torn band left on the ground
+	murk_ring = {
+		pieces = {
+			rise("fire", "fire_black_flip", VIOLET_FIRE, 14, 2.2, 3.3, {
+				role = "keep",
+				shape = "Sphere",
+				height = 0.2,
+				speed = { 0.5, 1.2 },
+				life = { 0.7, 0.9 },
+				size = { { 0, 0.4 }, { 0.2, 2.2 }, { 0.7, 2 }, { 1, 0.8 } },
+				transparency = { { 0, 0.6 }, { 0.12, 0.02 }, { 0.6, 0.15 }, { 1, 1 } },
+				rotation = { -10, 10 },
+				flipbook = FOUR,
+				lightEmission = 0.6,
+			}),
+			rise("flare", "flame_violet_flip", nil, 6, 2.8, 3.6, {
+				role = "keep",
+				shape = "Sphere",
+				height = 0.2,
+				delay = 0.06,
+				speed = { 0.3, 0.8 },
+				life = { 0.6, 0.7 },
+				transparency = { { 0, 0.6 }, { 0.12, 0.02 }, { 0.6, 0.15 }, { 1, 1 } },
+				rotation = { -8, 8 },
+				flipbook = EIGHT,
+				lightEmission = 1,
+			}),
+			-- (the shadow as a dark smoky band lying on the ring: shadow puffs born on the flat Sphere gathered in two
+			-- clumps inside it, seen from above)
+			wave("murk", "ring_smoky", { 45, 22, 70 }, 4.6, {
+				life = { 1.2, 1.2 },
+				size = { { 0, 3 }, { 0.15, 4.4 }, { 1, 4.6 } },
+				transparency = { { 0, 0.1 }, { 0.6, 0.3 }, { 1, 1 } },
+				rotSpeed = { 30, 30 },
+				zOffset = 0.4,
+			}),
+			fling("motes", "moteArcane", nil, 12, { 2, 4 }, {
+				role = "keep",
+				at = "ground",
+				offset = { 0, 0.6, 0 },
+				shape = "Sphere",
+				shapeStyle = "Surface",
+				radius = 3.4,
+				height = 0.2,
+				spread = { 0, 0 },
+				accel = { 0, 6, 0 },
+				drag = 1.5,
+				size = { { 0, 0.6 }, { 1, 0.1 } },
+				lightEmission = 1,
+			}),
+			wave("rim", "ringArcane", nil, 5.4, {
+				role = "keep",
+				life = { 0.9, 0.9 },
+				size = { { 0, 3.5 }, { 0.2, 5.2 }, { 1, 5.4 } },
+				lightEmission = 1,
+			}),
+			wave("scorch", "ring_torn", { 60, 28, 90 }, 5, {
+				life = { 1.2, 1.2 },
+				size = { { 0, 3 }, { 0.2, 4.8 }, { 1, 5 } },
+				transparency = { { 0, 0.2 }, { 0.6, 0.35 }, { 1, 1 } },
+				zOffset = 0.3,
+			}),
+		},
+	},
+	-- gloom_flare: a violet flash-burst at the spot (where skill.monster_bolt lands): the owner's violet star burst, a
+	-- hot violet core, violet streaks shot out, violet fire puffing up, spores scattered, a violet ring
+	gloom_flare = {
+		pieces = {
+			pop("flash", "burstArcane", nil, 5, { role = "keep", life = { 0.35, 0.35 }, lightEmission = 1 }),
+			pop("core", "glow_soft", { 200, 130, 255 }, 3.5, { life = { 0.25, 0.25 }, lightEmission = 1 }),
+			fling("streaks", "needle_glow", { 200, 140, 255 }, 10, { 10, 16 }, {
+				spread = { 180, 90 },
+				orientation = "VelocityParallel",
+				accel = { 0, 0, 0 },
+				drag = 3,
+				life = { 0.25, 0.4 },
+				size = { { 0, 1.2 }, { 1, 0.2 } },
+				rotation = false,
+				rotSpeed = false,
+				lightEmission = 1,
+			}),
+			fling("fire", "fire_black_flip", VIOLET_FIRE, 4, { 3, 6 }, {
+				role = "keep",
+				spread = { 180, 40 },
+				accel = { 0, 4, 0 },
+				drag = 2,
+				life = { 0.5, 0.7 },
+				size = { { 0, 1.5 }, { 1, 3 } },
+				transparency = { { 0, 0.6 }, { 0.12, 0.02 }, { 0.6, 0.15 }, { 1, 1 } },
+				flipbook = FOUR,
+				lightEmission = 0.6,
+			}),
+			fling("spores", "spore", nil, 8, { 4, 8 }, {
+				role = "keep",
+				spread = { 180, 180 },
+				accel = { 0, -2, 0 },
+				drag = 1.5,
+				size = { { 0, 0.8 }, { 1, 0.3 } },
+			}),
+			wave("ring", "ring_wave", { 150, 70, 220 }, 6, { lightEmission = 0.5 }),
+		},
+	},
+	-- veil_spill: a slime splat that stays as a toxic pool for 3 s (the server bites whoever stands in it each second),
+	-- then dries away: a heap of toxic sludge heaving and sinking, the toxic puddle left on the ground, foam fizzing and
+	-- a toxic fume rising off it all along, the owner's toxic drops splashed up
+	veil_spill = {
+		duration = 3.3,
+		pieces = {
+			pop("heap", "sludge_flip", nil, 3.5, {
+				role = "keep",
+				life = { 0.8, 0.8 },
+				rotation = { -15, 15 },
+				flipbook = FOUR,
+			}),
+			wave("pool", "goo_acid_puddle", nil, 4.8, {
+				role = "keep",
+				offset = { 0, 0.06, 0 },
+				life = { 3, 3 },
+				size = { { 0, 2 }, { 0.06, 4.6 }, { 1, 4.8 } },
+				transparency = { { 0, 0.2 }, { 0.08, 0.05 }, { 0.8, 0.15 }, { 1, 1 } },
+				rotation = { 0, 359 },
+				zOffset = 0.3,
+			}),
+			fling("fizz", "acid_fizz_flip", nil, 0, { 0.2, 0.5 }, {
+				role = "keep",
+				at = "ground",
+				shape = "Disc",
+				shapeStyle = "Surface",
+				radius = 1.8,
+				count = false,
+				spread = { 10, 10 },
+				accel = { 0, 0.5, 0 },
+				drag = 1,
+				life = { 0.8, 1 },
+				size = { { 0, 0.9 }, { 1, 1.2 } },
+				rotation = { 0, 0 },
+				rotSpeed = { 0, 0 },
+				flipbook = FOUR,
+				stream = { from = 0.2, to = 2.7, rate = { 4, 4 } },
+			}),
+			fling("fumes", "smoke_wisp_flip", TOXIC, 0, { 0.5, 1 }, {
+				at = "ground",
+				shape = "Disc",
+				shapeStyle = "Surface",
+				radius = 1.6,
+				count = false,
+				spread = { 10, 10 },
+				accel = { 0, 1, 0 },
+				drag = 1,
+				life = { 1, 1.3 },
+				size = { { 0, 1 }, { 1, 2.2 } },
+				transparency = { { 0, 0.8 }, { 0.3, 0.4 }, { 1, 1 } },
+				rotation = { -10, 10 },
+				rotSpeed = { 0, 0 },
+				flipbook = FOUR,
+				lightEmission = 0.2,
+				stream = { from = 0.3, to = 2.6, rate = { 2, 2 } },
+			}),
+			fling("drops", "acidDrop", nil, 8, { 6, 10 }, {
+				role = "keep",
+				accel = { 0, -24, 0 },
+				spread = { 60, 60 },
+				size = { { 0, 0.8 }, { 1, 0.4 } },
+			}),
+		},
+	},
+	-- spore_lance: a toxic green lance burst on each spot along the lane: toxic spiked flames shooting up, toxic
+	-- needles of light, a toxic shard blast, spores flung, a green-scorched smoky ring left
+	spore_lance = {
+		pieces = {
+			pop("lance", "flame_spikes", { 170, 245, 70 }, 4.5, {
+				at = "ground",
+				offset = { 0, 1.8, 0 },
+				orientation = "FacingCameraWorldUp",
+				life = { 0.4, 0.4 },
+				rotation = { 0, 0 },
+				lightEmission = 0.5,
+			}),
+			rise("needles", "needle_glow", { 170, 245, 70 }, 5, 3, 1.2, {
+				speed = { 2, 4 },
+				life = { 0.3, 0.45 },
+				lightEmission = 0.8,
+			}),
+			pop("blast", "impact_shards", { 160, 240, 60 }, 4, { life = { 0.3, 0.3 }, lightEmission = 0.3 }),
+			fling("spores", "spore", nil, 6, { 6, 10 }, { role = "keep", size = { { 0, 0.8 }, { 1, 0.3 } } }),
+			wave("scorch", "ring_smoky", { 90, 150, 40 }, 5, {
+				life = { 1, 1 },
+				transparency = { { 0, 0.2 }, { 0.5, 0.35 }, { 1, 1 } },
+			}),
+		},
+	},
+	-- mold_drain: a single blow on the one in front, played at the target (opts.from = the caster): pale mould threads
+	-- wrapping round the target and drawing tight, a mould web on the ground under it, a green glow pulled out of it
+	-- and back toward the caster (+z of the play's frame), green wisps with it (the caster heals)
+	mold_drain = {
+		pieces = {
+			{
+				name = "wrap",
+				texture = "goo_snare_vine_strip",
+				color = { { 235, 245, 215 }, { 190, 225, 160 } },
+				count = 4,
+				life = { 0.8, 0.9 },
+				size = { { 0, 5.5 }, { 0.4, 4 }, { 1, 3.4 } },
+				transparency = { { 0, 0 }, { 0.7, 0.05 }, { 1, 1 } },
+				rotation = { 0, 359 },
+				rotSpeed = { -260, 260 },
+				lightEmission = 0.25,
+				zOffset = 2,
+			},
+			pop("sap", "glow_soft", { 150, 235, 110 }, 3, { delay = 0.1, lightEmission = 0.6 }),
+			wave("web", "ring_shreds", { 70, 95, 50 }, 5.5, { life = { 0.9, 0.9 } }),
+			{
+				name = "drain",
+				texture = "dot_round",
+				color = { 170, 245, 120 },
+				count = 18,
+				delay = 0.15,
+				life = { 0.5, 0.7 },
+				size = { { 0, 0.75 }, { 1, 0.2 } },
+				transparency = { { 0, 0 }, { 0.8, 0.1 }, { 1, 1 } },
+				speed = { 9, 13 },
+				spread = { 20, 20 },
+				direction = "Back",
+				drag = 0.5,
+				lightEmission = 0.6,
+				zOffset = 2,
+			},
+			{
+				name = "wisps",
+				texture = "smoke_wisp_flip",
+				color = { { 150, 230, 100 }, { 110, 195, 80 } },
+				count = 3,
+				delay = 0.1,
+				life = { 0.6, 0.6 },
+				size = { { 0, 1 }, { 1, 2 } },
+				transparency = { { 0, 0.5 }, { 0.3, 0.3 }, { 1, 1 } },
+				speed = { 5, 7 },
+				spread = { 15, 15 },
+				direction = "Back",
+				drag = 1,
+				flipbook = FOUR,
+				lightEmission = 0.3,
+				zOffset = 1.5,
+			},
+		},
+	},
 
 	-- REGULARS (meadow)
 	-- bloom_mend: Sapcaller's dandelion seeds puffing up, a soft gold-green ring, pollen
@@ -1341,6 +1596,8 @@ return {
 		"guard",
 		"pollen",
 		"thorns",
+		"shadow",
+		"toxic",
 	},
 	blend = "normal",
 	palette = {},
@@ -1351,8 +1608,8 @@ return {
 	defaultVariant = "root_snare",
 	source = {
 		from = "Goo Lineage V2 (2026-11-12): the dungeon monsters' specials",
-		art = "the library's pictures (ASSETS.md families), owner art kept as drawn (acidSplat, acidDrop, ringAcid, burstAcid, spore)",
+		art = "the library's pictures (ASSETS.md families), owner art kept as drawn (acidSplat, acidDrop, ringAcid, burstAcid, spore, burstArcane, ringArcane, moteArcane)",
 		licence = "the owner's own and free Creator Store pictures already in the library",
 	},
-	notes = "Play at the caster's centre (guards, mends, bursts) or at the target's spot (opts.from = the caster), opts.variant = the special's key (Config.Dungeon.Fx.Monsters[id].skills[key].variant); scale by the monster's size. A boss's special has skill.monster_windup of the same variant as its wind-up. The special's blows land as the monster's own hit effect on top. Mossgorge's and Thornmaw's (root_lash, pollen_volley, briar_arc, buried_seed, spine_ring) are played on each ground part the game draws, at the part's scale (scale 1 = a spot about 5 studs across; spine_ring at the ring's centre, scale 1 = an outer radius of 5 with the middle left empty); pollen_volley and buried_seed land from skill.monster_lob.",
+	notes = "Play at the caster's centre (guards, mends, bursts) or at the target's spot (opts.from = the caster), opts.variant = the special's key (Config.Dungeon.Fx.Monsters[id].skills[key].variant); scale by the monster's size. A boss's special has skill.monster_windup of the same variant as its wind-up. The special's blows land as the monster's own hit effect on top. Mossgorge's and Thornmaw's (root_lash, pollen_volley, briar_arc, buried_seed, spine_ring) are played on each ground part the game draws, at the part's scale (scale 1 = a spot about 5 studs across; spine_ring at the ring's centre, scale 1 = an outer radius of 5 with the middle left empty); pollen_volley and buried_seed land from skill.monster_lob. The Mushroom Grove's Duskglob and Veilgullet the same way: murk_ring at the ring's centre (scale 1 = an outer radius of 5, the inner about 1.4 left empty); gloom_flare and veil_spill on each spot (gloom_flare flies in as skill.monster_bolt, veil_spill as skill.monster_lob; veil_spill's pool stays 3 s, then dries); spore_lance on each spot along the lane; mold_drain at the target with opts.from = the caster (its green glow flows back toward the caster).",
 }

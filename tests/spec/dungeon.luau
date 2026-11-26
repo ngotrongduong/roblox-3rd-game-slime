@@ -512,7 +512,7 @@ return function(T: any)
 		T.ok(stungBlows < plainBlows * 0.6, "stung " .. stungBlows .. " against " .. plainBlows)
 	end)
 
-	T.test("the bosses strike their skills: Pollen Shockwave on all, Den Slam heavy with a splash", function()
+	T.test("the Rotbloom strikes its Pollen Shockwave on all", function()
 		local function squad(): { any }
 			local out = {}
 			for _, id in { "a", "b", "c" } do
@@ -534,7 +534,6 @@ return function(T: any)
 			return out
 		end
 		T.eq(Config.Combat.Skills.bloomshell.name, "Pollen Shockwave")
-		T.eq(Config.Combat.Skills.bearslam.name, "Den Slam")
 		local shock = skillEvents("bloomshell")
 		local struck: { [string]: boolean } = {}
 		for _, event in shock do
@@ -543,16 +542,6 @@ return function(T: any)
 			end
 		end
 		T.ok(struck.a and struck.b and struck.c, "the shockwave reaches all three")
-		local charge = skillEvents("bearslam")
-		local heavy, splash = false, false
-		for _, event in charge do
-			if event.kind == "hit" and event.splash then
-				splash = true
-			elseif event.kind == "hit" then
-				heavy = true
-			end
-		end
-		T.ok(heavy and splash, "a heavy blow and thorns beside it")
 	end)
 
 	T.test("four dungeons to pick from, each with a name, a tab, monsters and an arena", function()
@@ -608,7 +597,7 @@ return function(T: any)
 		end
 	)
 
-	T.test("the Grove's bosses strike their skills: Spore Burst on all, Den Slam heavy with a splash", function()
+	T.test("the Grove's bosses strike their skills: Spore Burst and Den Slam on all on their ground", function()
 		local function squad(): { any }
 			local out = {}
 			for _, id in { "a", "b", "c" } do
@@ -638,15 +627,14 @@ return function(T: any)
 			end
 		end
 		T.ok(struck.a and struck.b and struck.c, "the burst reaches all three")
-		local heavy, splash = false, false
+		-- (Den Slam lands on the ground its target stood on: here, with no places, on all three)
+		local slammed: { [string]: boolean } = {}
 		for _, event in skillEvents("bearslam") do
-			if event.kind == "hit" and event.splash then
-				splash = true
-			elseif event.kind == "hit" then
-				heavy = true
+			if event.kind == "hit" then
+				slammed[event.to] = true
 			end
 		end
-		T.ok(heavy and splash, "a heavy blow and a splash beside it")
+		T.ok(slammed.a and slammed.b and slammed.c, "the slam strikes everyone on its ground")
 	end)
 
 	T.test("Ember Lava: the Bull and the Golem lead, the Golem always pays 2 Ember Cores, the skills strike", function()

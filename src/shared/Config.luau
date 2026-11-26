@@ -198,17 +198,32 @@ Config.Combat = {
 			stun = 0.6,
 			cooldown = 8,
 		},
-		-- The two of the Mushroom Grove: the Sporegorge bursts a cloud of spores over every slime, the Hollowheart slams the
-		-- ground under its target and the slimes beside it.
-		sporeburst = { kind = "all", name = "Spore Burst", every = 4, factor = 0.5, stun = 0.5, windup = 1.2 },
-		bearslam = {
-			kind = "splash",
-			name = "Den Slam",
-			every = 4,
-			factor = 2.4,
-			splash = 0.7,
-			spread = 3,
+		-- The two of the Mushroom Grove (the boss skills plan, step 4): the Sporegorge's spore sacs burst a cloud round
+		-- itself, every slime caught coughing off its beat; the Hollowheart leaps onto the ground its target stood on as it
+		-- crouched, throwing the slimes there out. Their other specials are in Config.Dungeon.Skills, picked by the fight.
+		sporeburst = {
+			kind = "area",
+			name = "Spore Burst",
+			shape = "circle",
+			at = "self",
+			radius = 14,
 			windup = 1.2,
+			travel = 0.5,
+			factor = 0.5,
+			stun = 0.5,
+			cooldown = 8,
+		},
+		bearslam = {
+			kind = "area",
+			name = "Den Slam",
+			shape = "circle",
+			at = "target",
+			radius = 8,
+			windup = 1.4,
+			travel = 0.6,
+			factor = 2,
+			throw = 4,
+			cooldown = 8,
 		},
 		-- The two of Ember Lava: the Magmaw stamps its target and the slimes beside it, the Calderos makes the ground
 		-- erupt under every slime at once (a step heavier than the Grove's, as the map's monsters are).

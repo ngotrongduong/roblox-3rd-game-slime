@@ -8,7 +8,8 @@ return {
 	-- fights in Config.Combat (melee strikes anyone; ranged keeps its distance; hunter goes for the slime with the least
 	-- health and stings it slow; healer mends its wounded team-mates; bloomshell and bramblehorn are the two bosses with a
 	-- skill of their own). `drops`: its own coins and food, a list of lines { item, chance, min, max } each rolled on
-	-- its own when the monster falls; the materials come from "Loot" below, by the map and the monster's role.
+	-- its own when the monster falls; the materials come from "Loot" below, by the map and the monster's role. A fight's
+	-- strength comes from the level and the role (Dungeon.stats); `strength` (a boss's) multiplies its attack once more.
 	-- The monsters' specials (docs/MONSTER-SLIMES.md, "Attacks"), copied by Config into Config.Combat.Skills, which says what
 	-- each `kind` does. A monster's `skills` list (Maps) takes them in turn; each comes every `every` blows of the FIRST in
 	-- the list (every mending, for a mend). Numbers are a first guess the owner tunes by playing. A boss's and a mini-boss's
@@ -164,17 +165,101 @@ return {
 		},
 		hex_mend = { kind = "mend", name = "Hex Mend", every = 3, share = 0.6 },
 		rune_ward = { kind = "guard", name = "Rune Ward", every = 5, factor = 1, seconds = 3, defence = 1.3 },
-		gorge_bite = { kind = "single", name = "Gorge Bite", every = 4, factor = 2, windup = 1.2 },
+		-- The Grove's bosses (the boss skills plan, step 4; areas wide from the start, the owner 2026-11-26). The
+		-- Sporegorge's second (its Spore Burst is Config.Combat.Skills.sporeburst): it gapes, lunges, bites the one in front
+		-- of it and spits it out behind itself.
+		gorge_bite = { kind = "single", name = "Gorge Bite", factor = 2, windup = 0.9, toss = 10, cooldown = 7 },
+		-- The Duskglob's (the Grove's second mini-boss): its black eye shuts and shadow spreads into a ring round it (close
+		-- in or far off is safe) that flares violet and slows; its spore lamp glows and shoots a violet bolt at the slime
+		-- farthest away.
+		murk_ring = {
+			kind = "area",
+			name = "Murk Ring",
+			shape = "ring",
+			at = "self",
+			inner = 4.5,
+			radius = 16,
+			windup = 1.3,
+			travel = 0.4,
+			factor = 1.1,
+			slow = 0.4,
+			slowSeconds = 2.5,
+			cooldown = 9,
+			least = 2,
+		},
+		gloom_flare = {
+			kind = "area",
+			name = "Gloom Flare",
+			shape = "spots",
+			at = "far",
+			count = 1,
+			radius = 5.5,
+			windup = 1,
+			travel = 0.6,
+			factor = 1.5,
+			cooldown = 6,
+		},
+		-- The Hollowheart's (its Den Slam is Config.Combat.Skills.bearslam): root hands burst up under the three slimes
+		-- nearest and hold them slow, and its rune heart beats faster till a wave of runes pushes everyone round it away.
 		root_grasp = {
-			kind = "all",
+			kind = "area",
 			name = "Root Grasp",
-			every = 4,
-			factor = 0.45,
+			shape = "spots",
+			count = 3,
+			radius = 5,
+			windup = 1.2,
+			travel = 0.3,
+			factor = 0.8,
 			slow = 0.5,
 			slowSeconds = 3,
-			windup = 1.2,
+			cooldown = 9,
 		},
-		heart_pulse = { kind = "all", name = "Heart Pulse", every = 4, factor = 0.7, stun = 0.5, windup = 1.2 },
+		heart_pulse = {
+			kind = "area",
+			name = "Heart Pulse",
+			shape = "circle",
+			at = "self",
+			radius = 14,
+			windup = 1.5,
+			travel = 0.5,
+			factor = 0.9,
+			throw = 3,
+			stun = 0.5,
+			cooldown = 10,
+			least = 2,
+		},
+		-- The Veilgullet's (the Grove's second boss): its fungal veil drips and two blobs of slime fly onto the slimes
+		-- farthest away, leaving pools that bite whoever stands in them (`pool` a `tick`, for `linger` seconds); its mouth
+		-- gathers a toxic glow and shoots a thin lance down a line to the farthest; and its veil wraps the one in front of
+		-- it, drawing half the health it takes back into itself (`drain`).
+		veil_spill = {
+			kind = "area",
+			name = "Veil Spill",
+			shape = "spots",
+			at = "far",
+			count = 2,
+			radius = 5.5,
+			windup = 1.2,
+			travel = 0.6,
+			factor = 0.8,
+			linger = 3,
+			tick = 1,
+			pool = 0.35,
+			cooldown = 9,
+		},
+		spore_lance = {
+			kind = "area",
+			name = "Spore Lance",
+			shape = "line",
+			at = "far",
+			length = 32,
+			width = 4,
+			windup = 1.4,
+			travel = 0.3,
+			factor = 1.6,
+			cooldown = 8,
+		},
+		mold_drain = { kind = "single", name = "Mold Drain", factor = 1.6, windup = 1, drain = 0.5, cooldown = 7 },
 		-- Ember Lava
 		flare_pop = {
 			kind = "splash",
@@ -558,6 +643,7 @@ return {
 					skills = { "sporeburst", "gorge_bite" },
 					name = "Sporegorge",
 					role = "miniboss",
+					strength = 1.1,
 					attack = 6,
 					defence = 3,
 					speed = 3,
@@ -577,6 +663,38 @@ return {
 					speed = 1.5,
 					hp = 300,
 					kind = "bearslam",
+					drops = {
+						{ item = "coins", chance = 1, min = 300, max = 500 },
+					},
+				},
+				-- The Grove's second mini-boss and boss (the owner's designs, docs/BOSS-SKILLS-PLAN.md §3): they take turns with
+				-- the first two by dungeon level (Dungeon.plan).
+				{
+					id = "dark_dusk",
+					skills = { "murk_ring", "gloom_flare" },
+					name = "Duskglob",
+					role = "miniboss",
+					strength = 1.2,
+					attack = 6,
+					defence = 3,
+					speed = 2.5,
+					hp = 150,
+					kind = "melee",
+					drops = {
+						{ item = "coins", chance = 1, min = 150, max = 275 },
+					},
+				},
+				{
+					id = "dark_veil",
+					skills = { "spore_lance", "veil_spill", "mold_drain" },
+					name = "Veilgullet",
+					role = "boss",
+					strength = 1.2,
+					attack = 7,
+					defence = 5,
+					speed = 1.5,
+					hp = 300,
+					kind = "melee",
 					drops = {
 						{ item = "coins", chance = 1, min = 300, max = 500 },
 					},
@@ -2250,6 +2368,20 @@ return {
 				},
 			},
 		},
+		dark_dusk = {
+			clips = "Duskglob",
+			mesh = 100588038220683,
+			texture = 105809955229242,
+			height = 8,
+			shadow = true,
+		},
+		dark_veil = {
+			clips = "Veilgullet",
+			mesh = 124542667081128,
+			texture = 97404464235028,
+			height = 10,
+			shadow = true,
+		},
 		-- Ember Lava's
 		lava_newt = {
 			clips = "Wickling",
@@ -2844,6 +2976,51 @@ return {
 						release = "skill.monster_special",
 						at = "caster",
 						variant = "heart_pulse",
+					},
+				},
+			},
+			-- The Grove's second mini-boss and boss (2026-11-26), each with its own art: the Duskglob's shadow ring flaring
+			-- violet and its lamp's bolt flying to the back row; the Veilgullet's blobs arcing onto the back row to lie as
+			-- biting pools, its thin toxic lance, and its veil drawing a slime's strength back into itself.
+			dark_dusk = {
+				blow = "hit.dark_dusk",
+				fall = "hit.dark_dusk",
+				element = "grove",
+				skills = {
+					murk_ring = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						variant = "murk_ring",
+					},
+					gloom_flare = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						fly = "skill.monster_bolt",
+						variant = "gloom_flare",
+					},
+				},
+			},
+			dark_veil = {
+				blow = "hit.dark_veil",
+				fall = "hit.dark_veil",
+				element = "grove",
+				skills = {
+					veil_spill = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						fly = "skill.monster_lob",
+						variant = "veil_spill",
+					},
+					spore_lance = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						variant = "spore_lance",
+					},
+					mold_drain = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						at = "target",
+						variant = "mold_drain",
 					},
 				},
 			},

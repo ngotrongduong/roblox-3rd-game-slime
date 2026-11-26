@@ -313,6 +313,12 @@ if PART == "bosses" then
 	end
 	print(head)
 	print(line)
+	-- (a boss's own `strength` counts only in its own fights: off for the level search and for the other role)
+	local strengths = {}
+	for _, def in (D.Maps :: any)[MAP].monsters do
+		strengths[def] = def.strength
+		def.strength = nil
+	end
 	for _, row in { { "GWRH", "wood" }, { "GMMH", "wood" }, { "WRMA", "wood" }, { "GGHA", "wood" } } do
 		-- (the level the team's waves allow: found with the bosses as they were before the boss skills plan, which
 		-- never stopped a run, so the boss's own strength does not move the level it is measured at)
@@ -330,11 +336,13 @@ if PART == "bosses" then
 			local oldHp = { miniboss = 3, boss = 5 }
 			local attack, hp = D.RoleAttack[other], D.RoleHp[other]
 			D.RoleAttack[other], D.RoleHp[other] = 1, oldHp[other]
+			def.strength = strengths[def]
 			for seed = 1, SEEDS do
 				local done = dungeonRun(row[1], row[2], best, seed, tally, { [def.role] = def })
 				reached += if done >= wave - 1 then 1 else 0
 				beaten += if done >= wave then 1 else 0
 			end
+			def.strength = nil
 			D.RoleAttack[other], D.RoleHp[other] = attack, hp
 			local won = math.max(1, tally.bossWon or 0)
 			out ..= string.format(
@@ -349,6 +357,9 @@ if PART == "bosses" then
 			)
 		end
 		print(out)
+	end
+	for def, strength in strengths do
+		def.strength = strength
 	end
 	print("")
 end

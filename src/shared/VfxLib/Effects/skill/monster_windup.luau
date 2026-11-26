@@ -837,6 +837,188 @@ local variants = {
 			swell("glow", { 160, 240, 60 }, 3.4, { lightEmission = 0.35 }),
 		},
 	},
+	-- MUSHROOM GROVE BOSSES (V2 step 4): the Duskglob (a dark goo mini-boss with one black eye and a glowing spore lamp;
+	-- shadow, violet fire) and the Veilgullet (a boss with a dripping fungal veil and a big mouth; toxic green, mould)
+	-- murk_ring: its eye shutting (a darkness closing over its face), black shadow seeping out over the ground all round
+	-- it, a dark ring spreading out, a few violet motes lifting
+	murk_ring = {
+		pieces = {
+			swell("lid", { 40, 20, 60 }, 3.2, {
+				at = "head",
+				transparency = { { 0, 0.95 }, { 0.8, 0.2 }, { 1, 0.15 } },
+				lightEmission = 0,
+				zOffset = 1,
+			}),
+			-- (on a flat Sphere the puffs leave its rim level, out over the ground)
+			{
+				name = "seep",
+				texture = "cg_shadow_swirl_flip",
+				color = { { 70, 35, 105 }, { 30, 18, 50 } },
+				at = "ground",
+				offset = { 0, 0.4, 0 },
+				shape = "Sphere",
+				shapeStyle = "Surface",
+				radius = 1.2,
+				height = 0.2,
+				life = { 1, 1.2 },
+				size = { { 0, 1.6 }, { 1, 3.4 } },
+				transparency = { { 0, 0.6 }, { 0.2, 0.1 }, { 0.8, 0.3 }, { 1, 1 } },
+				speed = { 2.5, 3.5 },
+				spread = { 0, 0 },
+				drag = 0.5,
+				rotation = { 0, 359 },
+				rotSpeed = { -60, 60 },
+				flipbook = FOUR,
+				stream = { from = 0.1, to = 1.15, rate = { 8, 22 }, ease = "in" },
+			},
+			closing("spread", "ring_smoky", { 120, 55, 175 }, 5, {
+				lightEmission = 0.3,
+				size = { { 0, 1.2 }, { 0.6, 4 }, { 1, 5 } },
+				transparency = { { 0, 0.4 }, { 0.2, 0.1 }, { 0.8, 0.3 }, { 1, 1 } },
+				bursts = { { 0.2, 1 }, { 0.6, 1 }, { 0.95, 1 } },
+			}),
+			rising("motes", "moteArcane", nil, {
+				role = "keep",
+				radius = 3.6,
+				size = { { 0, 0 }, { 0.3, 0.5 }, { 1, 0.2 } },
+				lightEmission = 1,
+				stream = { from = 0.2, to = 1.15, rate = { 3, 9 }, ease = "in" },
+			}),
+		},
+	},
+	-- gloom_flare: its spore lamp glowing brighter and brighter, teal-violet glints flickering on it, spores drawn up
+	-- into it, the owner's violet ring closing
+	gloom_flare = {
+		light = light({ 120, 230, 210 }, 12),
+		pieces = {
+			swell("lamp", { 90, 215, 195 }, 4, {
+				at = "head",
+				transparency = { { 0, 0.9 }, { 0.8, 0.15 }, { 1, 0.1 } },
+				lightEmission = 1,
+			}),
+			rising("glints", "star_glint_small", { 200, 150, 255 }, {
+				at = "head",
+				shape = "Sphere",
+				radius = 0.8,
+				speed = { 0.3, 0.8 },
+				life = { 0.2, 0.3 },
+				size = { { 0, 0 }, { 0.4, 0.9 }, { 1, 0 } },
+				rotation = { 0, 359 },
+				lightEmission = 1,
+				stream = { from = 0.1, to = 1.15, rate = { 4, 16 }, ease = "in" },
+			}),
+			pulled("spores", "spore", nil, {
+				role = "keep",
+				at = "head",
+				radius = 2.6,
+				size = { { 0, 0.6 }, { 0.5, 0.45 }, { 1, 0.15 } },
+				stream = { from = 0.1, to = 1.15, rate = { 6, 18 }, ease = "in" },
+			}),
+			closing("ring", "ringArcane", nil, 7, { role = "keep", lightEmission = 1 }),
+		},
+	},
+	-- veil_spill: its veil dripping: the owner's toxic drops falling off its rim faster and faster, toxic runs down its
+	-- sides, a toxic puddle spreading under it
+	veil_spill = {
+		light = light({ 150, 230, 60 }, 8),
+		pieces = {
+			rising("drips", "acidDrop", nil, {
+				role = "keep",
+				at = "body",
+				shape = "Box",
+				radius = false,
+				box = { 0.9, 0.2, 0.9 },
+				direction = "Bottom",
+				orientation = "FacingCameraWorldUp",
+				speed = { 0, 0.5 },
+				accel = { 0, -14, 0 },
+				life = { 0.4, 0.6 },
+				size = { { 0, 0.3 }, { 0.2, 0.7 }, { 1, 0.5 } },
+				transparency = { { 0, 0 }, { 0.8, 0 }, { 1, 1 } },
+				stream = { from = 0.05, to = 1.15, rate = { 6, 22 }, ease = "in" },
+			}),
+			rising("runs", "acid_runs_flip", nil, {
+				role = "keep",
+				at = "body",
+				shape = "Box",
+				radius = false,
+				box = { 0.7, 0.5, 0.7 },
+				speed = { 0, 0 },
+				life = { 0.8, 1 },
+				size = { { 0, 1.2 }, { 1, 1.5 } },
+				transparency = { { 0, 0.2 }, { 0.2, 0 }, { 0.8, 0.1 }, { 1, 1 } },
+				flipbook = FOUR,
+				zOffset = 1,
+				stream = { from = 0.05, to = 1.15, rate = { 2, 6 }, ease = "in" },
+			}),
+			{
+				name = "puddle",
+				texture = "goo_acid_puddle",
+				role = "keep",
+				at = "ground",
+				offset = { 0, 0.1, 0 },
+				flat = true,
+				locked = true,
+				count = 1,
+				life = { 1.3, 1.3 },
+				size = { { 0, 1 }, { 1, 4 } },
+				transparency = { { 0, 0.7 }, { 0.8, 0.2 }, { 1, 0.3 } },
+				rotation = { 0, 359 },
+				zOffset = 0.5,
+			},
+		},
+	},
+	-- spore_lance: its mouth gathering a toxic glow: toxic streaks and specks drawn into its mouth, faster and faster,
+	-- a toxic light swelling in it
+	spore_lance = {
+		light = light({ 150, 235, 60 }, 10),
+		pieces = {
+			pulled("streaks", "needle_glow", { 150, 235, 60 }, {
+				at = "front",
+				radius = 3,
+				orientation = "VelocityParallel",
+				size = { { 0, 0.8 }, { 1, 0.2 } },
+				lightEmission = 0.8,
+				stream = { from = 0.1, to = 1.15, rate = { 6, 18 }, ease = "in" },
+			}),
+			pulled("specks", "dot_round", { 190, 255, 90 }, {
+				at = "front",
+				radius = 2.4,
+				size = { { 0, 0.45 }, { 0.5, 0.35 }, { 1, 0.1 } },
+				lightEmission = 0.6,
+				stream = { from = 0.1, to = 1.15, rate = { 8, 24 }, ease = "in" },
+			}),
+			swell("maw", { 150, 235, 60 }, 3, { at = "front", lightEmission = 0.7 }),
+		},
+	},
+	-- mold_drain: its veil reaching out: pale mould threads stretching out ahead of it, a sickly green light drawn in,
+	-- a green glow swelling
+	mold_drain = {
+		pieces = {
+			rising("threads", "goo_snare_vine_strip", { { 235, 245, 215 }, { 190, 225, 160 } }, {
+				at = "front",
+				shape = "Box",
+				radius = false,
+				box = { 0.6, 0.4, 0.1 },
+				direction = "Front",
+				orientation = "VelocityParallel",
+				speed = { 3, 5 },
+				drag = 2,
+				life = { 0.5, 0.7 },
+				size = { { 0, 1.2 }, { 0.5, 2.8 }, { 1, 2 } },
+				transparency = { { 0, 0.2 }, { 0.2, 0 }, { 0.8, 0.05 }, { 1, 1 } },
+				lightEmission = 0.25,
+				stream = { from = 0.05, to = 1.15, rate = { 6, 16 }, ease = "in" },
+			}),
+			pulled("motes", "dot_round", { 170, 245, 120 }, {
+				radius = 2.8,
+				size = { { 0, 0.6 }, { 0.5, 0.45 }, { 1, 0.1 } },
+				lightEmission = 0.6,
+				stream = { from = 0.1, to = 1.15, rate = { 6, 18 }, ease = "in" },
+			}),
+			swell("glow", { 150, 240, 115 }, 3.8, { lightEmission = 0.6 }),
+		},
+	},
 }
 
 return {
@@ -858,6 +1040,8 @@ return {
 		"purple",
 		"fire",
 		"ice",
+		"shadow",
+		"toxic",
 	},
 	blend = "normal",
 	palette = {},
@@ -869,7 +1053,7 @@ return {
 	defaultVariant = "root_snare",
 	source = {
 		from = "Goo Lineage V2 (2026-11-12): the dungeon monsters' specials",
-		art = "the library's pictures (ASSETS.md families), owner art kept as drawn (acidDrop)",
+		art = "the library's pictures (ASSETS.md families), owner art kept as drawn (acidDrop, moteArcane, spore, ringArcane)",
 		licence = "the owner's own and free Creator Store pictures already in the library",
 	},
 	notes = "The wind-up of a boss's or mini-boss's special, played on the monster with follow = true, opts.variant = the special's key (Config.Dungeon.Fx.Monsters[id].skills[key].variant); cancelled softly as skill.monster_special of the same variant comes down. Holds about 1.2 s.",

@@ -310,8 +310,14 @@ return function(T: any)
 		T.near(unitOf(fight, "t").x, -12, 1e-6, "behind the boss")
 	end)
 
-	T.test("every Meadow boss and mini-boss lands each of its own specials on a squad spread out round it", function()
-		for _, def in Config.Dungeon.Maps.meadow.monsters do
+	T.test("every Meadow and Grove boss and mini-boss lands each of its own specials on a squad spread out", function()
+		local defs = {}
+		for _, map in { "meadow", "mushroom" } do
+			for _, def in Config.Dungeon.Maps[map].monsters do
+				table.insert(defs, def)
+			end
+		end
+		for _, def in defs do
 			if def.role == "boss" or def.role == "miniboss" then
 				-- (they walk and strike as slimes do: a charge's throw must not leave them scattered for good)
 				local squad = {}
@@ -337,6 +343,60 @@ return function(T: any)
 		T.eq(Dungeon.plan("meadow", 3, boss, 1)[1].defId, "green_boar")
 		-- with no models at all, the first of the role
 		T.eq(Dungeon.plan("meadow", 2, boss, 1, { looks = {} })[1].defId, "green_boar")
+		T.eq(Dungeon.plan("mushroom", 1, mini, 1)[1].defId, "dark_wyrm")
+		T.eq(Dungeon.plan("mushroom", 2, mini, 1)[1].defId, "dark_dusk")
+		T.eq(Dungeon.plan("mushroom", 1, boss, 1)[1].defId, "dark_bear")
+		T.eq(Dungeon.plan("mushroom", 2, boss, 1)[1].defId, "dark_veil")
+	end)
+
+	T.test("a pool left behind bites whoever stays in it every tick until it dries up", function()
+		Skills.t_area = area({
+			shape = "spots",
+			count = 1,
+			radius = 3,
+			travel = 0.5,
+			linger = 3,
+			tick = 1,
+			pool = 0.5,
+		})
+		-- (ready 3.5 s in, lands at 5, bites at 6, 7 and 8; ready again only at 9.5)
+		local fight = bossFight({}, { "t_area" }, { slime("t", 6, 0) })
+		local events = run(fight, 9)
+		Skills.t_area = nil
+		local landed, bites = 0, 0
+		for _, event in events do
+			if event.kind == "hit" and event.skill == "t_area" then
+				if event.pool then
+					bites += 1
+				else
+					landed += 1
+				end
+			end
+		end
+		T.eq(landed, 1, "it lands once")
+		T.eq(bites, 3, "then bites once a second for 3 s")
+		T.eq(#fight.pools, 0, "and dries up")
+	end)
+
+	T.test("a drain draws its share of the health it took back into the caster", function()
+		local specs = {
+			t_drain = { kind = "single", name = "Test Drain", factor = 1, windup = 1, drain = 0.5, cooldown = 6 },
+		}
+		local fight = bossFight(specs, { "t_drain" }, { slime("t", 5, 0) })
+		local b = unitOf(fight, "b")
+		b.hp = b.maxHp / 2
+		local events = run(fight, 6)
+		drop(specs)
+		local hit, healed = nil, nil
+		for _, event in events do
+			if event.kind == "hit" and event.skill == "t_drain" then
+				hit = event.amount
+			elseif event.kind == "heal" and event.skill == "t_drain" then
+				healed = event.amount
+			end
+		end
+		T.ok(hit ~= nil and healed ~= nil, "struck and healed")
+		T.near(healed :: any, (hit :: any) * 0.5, 1e-6, "half of it back")
 	end)
 
 	T.test("with no places, a spot strikes only the foe it was put under", function()
