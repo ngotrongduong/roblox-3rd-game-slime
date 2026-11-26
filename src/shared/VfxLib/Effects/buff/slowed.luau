@@ -11,6 +11,9 @@
 --          each; clods of earth kicked up
 --   frost  rime (the Ice map's Icicle Bite, Crystal Burst, Frost Breath, Frost Gale): a crust of ice creeping up its
 --          foot, shards growing out of it; a frosty mist at the ground
+--   ember  cinders (the Ember Lava's Cruciblob, its Molten Fan): small lava crusts bursting up round its foot, glowing
+--          and crumbling into embers, cinders lifting off them (the cinders the one added picture: embers_fly is
+--          dark-backed; on the dark lava floor they glow)
 -- The strands, sludge, fizz, roots and rime are ChatGPT clips (16 frames each, tools/chatgpt/clip_frames.py), each
 -- played once over a particle's life; the honey drop is the game's own: all worn as drawn. At a 3-stud slime.
 
@@ -59,7 +62,19 @@ return {
 	tier = "cheap",
 	host = "slime",
 	refHeight = 3,
-	tags = { "buff", "debuff", "status", "slow", "honey", "acid", "roots", "frost", "goo_lineage", "bright_map" },
+	tags = {
+		"buff",
+		"debuff",
+		"status",
+		"slow",
+		"honey",
+		"acid",
+		"roots",
+		"frost",
+		"ember",
+		"goo_lineage",
+		"bright_map",
+	},
 	blend = "normal",
 	palette = {},
 	tintable = false,
@@ -156,11 +171,39 @@ return {
 				},
 			},
 		},
+		ember = {
+			pieces = {
+				-- (small lava crusts round the foot, a third of the slime: they burst up, glow, cool red and crumble)
+				clinging("crust", "cg_lava_spike_flip", 1.2, 10, { 1, 1.3 }, ONCE),
+				{
+					-- (cinders lifting off the crusts round the foot)
+					name = "cinders",
+					texture = "embers_fly",
+					color = { { 255, 200, 90 }, { 255, 100, 25 } },
+					at = "ground",
+					box = { 1.2, 0.01, 1.2 },
+					shape = "Disc",
+					shapeStyle = "Surface",
+					lift = 0.3,
+					rate = 10,
+					life = { 0.6, 0.9 },
+					size = { { 0, 0 }, { 0.2, 0.3 }, { 1, 0 } },
+					transparency = { { 0, 0 }, { 1, 0.3 } },
+					speed = { 1.5, 3 },
+					direction = "Top",
+					spread = { 20, 20 },
+					accel = { 0, 1, 0 },
+					lightEmission = 1,
+					brightness = 3,
+					locked = false,
+				},
+			},
+		},
 	},
 	source = {
 		from = "the library, for Goo Lineage's status looks (Config.Zombies.View.Status.Looks, 2026-11-13)",
-		art = "honey_flip, sludge_flip, acid_fizz_flip, roots_flip, rime_flip (ChatGPT clips drawn for the library: tools/chatgpt/clip_frames.py); the owner's honey drop (honey_drop: Goo Lineage's own, kept as drawn); free Creator Store pack textures (no scripts: rocks, smoke_frost)",
+		art = "honey_flip, sludge_flip, acid_fizz_flip, roots_flip, rime_flip, cg_lava_spike_flip (ChatGPT clips drawn for the library: tools/chatgpt/clip_frames.py); the owner's honey drop (honey_drop: Goo Lineage's own, kept as drawn); free Creator Store pack textures (no scripts: rocks, smoke_frost)",
 		licence = "the owner's own art; Creator Store free assets (no scripts kept)",
 	},
-	notes = 'VfxLib.attach(slimeModel, "buff.slowed", { variant = "sting" | "acid" | "roots" | "frost" }) as the slow starts; VfxLib.detach(handle) as it ends (1.5 to 3 s). Cheap: two emitters a variant, on up to four slimes at once.',
+	notes = 'VfxLib.attach(slimeModel, "buff.slowed", { variant = "sting" | "acid" | "roots" | "frost" | "ember" }) as the slow starts; VfxLib.detach(handle) as it ends (1.5 to 3 s). Cheap: two emitters a variant, on up to four slimes at once.',
 }

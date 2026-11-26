@@ -282,17 +282,107 @@ return {
 		},
 		pyre_mend = { kind = "mend", name = "Pyre Mend", every = 3, share = 0.6 },
 		basalt_wall = { kind = "guard", name = "Basalt Wall", every = 5, factor = 1, seconds = 3, defence = 1.3 },
-		molten_chomp = { kind = "multi", name = "Molten Chomp", every = 4, factor = 1.2, hits = 2, windup = 1.2 },
-		mane_lash = {
-			kind = "splash",
-			name = "Mane Lash",
-			every = 5,
-			factor = 2,
-			splash = 0.7,
-			spread = 3,
-			windup = 1.2,
+		-- The Magmaw's (its Magma Stomp is Config.Combat.Skills.lavastomp): lava drips from its jaw and it bites the slime in
+		-- front of it twice.
+		molten_chomp = { kind = "multi", name = "Molten Chomp", factor = 1.1, hits = 2, windup = 0.9, cooldown = 6 },
+		-- The Emberclot's (Ember Lava's second mini-boss): its crust cracks and a ring of heat bursts round it (close in or
+		-- far off is safe), throwing; its molten jaw gathers sparks and lobs two fire clots onto the slimes farthest away.
+		heat_ring = {
+			kind = "area",
+			name = "Heat Ring",
+			shape = "ring",
+			at = "self",
+			inner = 4.5,
+			radius = 16,
+			windup = 1.3,
+			travel = 0.4,
+			factor = 1.2,
+			throw = 3,
+			cooldown = 9,
+			least = 2,
 		},
-		meteor_rain = { kind = "multi", name = "Meteor Rain", every = 5, factor = 0.9, hits = 3, windup = 1.2 },
+		spark_lob = {
+			kind = "area",
+			name = "Spark Lob",
+			shape = "spots",
+			at = "far",
+			count = 2,
+			radius = 5.5,
+			windup = 1,
+			travel = 0.7,
+			factor = 1.3,
+			cooldown = 7,
+		},
+		-- The Calderos' (its Eruption is Config.Combat.Skills.eruption): its fiery mane lashes a short fan in front of it,
+		-- throwing; magma floods under its mask and three rocks fall one after another under the slimes nearest.
+		mane_lash = {
+			kind = "area",
+			name = "Mane Lash",
+			shape = "cone",
+			at = "target",
+			angle = 110,
+			length = 13,
+			windup = 1,
+			travel = 0.3,
+			factor = 1.6,
+			throw = 4,
+			cooldown = 7,
+		},
+		meteor_rain = {
+			kind = "area",
+			name = "Meteor Rain",
+			shape = "spots",
+			count = 3,
+			radius = 5.5,
+			stagger = 0.3,
+			windup = 1.2,
+			travel = 0.8,
+			factor = 1.3,
+			cooldown = 9,
+		},
+		-- The Cruciblob's (Ember Lava's second boss): its crown of lava boils over and it spits a long narrow fan of fire
+		-- that slows; two cracks glow under the slimes nearest and a column of lava bursts from each; its black shoulders
+		-- crack and flash back at whoever stands behind it, throwing them.
+		molten_fan = {
+			kind = "area",
+			name = "Molten Fan",
+			shape = "cone",
+			at = "target",
+			angle = 50,
+			length = 26,
+			windup = 1.4,
+			travel = 0.4,
+			factor = 1.6,
+			slow = 0.4,
+			slowSeconds = 2,
+			cooldown = 8,
+		},
+		vent_core = {
+			kind = "area",
+			name = "Vent Core",
+			shape = "spots",
+			count = 2,
+			radius = 5.5,
+			windup = 1,
+			travel = 0.8,
+			factor = 1.5,
+			cooldown = 7,
+		},
+		backflash = {
+			kind = "area",
+			name = "Backflash",
+			shape = "cone",
+			at = "target",
+			back = true,
+			angle = 150,
+			length = 14,
+			windup = 1.2,
+			travel = 0.3,
+			factor = 1.4,
+			throw = 5,
+			cooldown = 8,
+			least = 1,
+		},
 		-- Frozen Ice
 		icicle_bite = {
 			kind = "single",
@@ -317,28 +407,86 @@ return {
 		},
 		frost_mend = { kind = "mend", name = "Frost Mend", every = 3, share = 0.6 },
 		ice_wall = { kind = "guard", name = "Ice Wall", every = 5, factor = 1, seconds = 3, defence = 1.3 },
-		frost_breath = {
-			kind = "splash",
-			name = "Frost Breath",
-			every = 4,
-			factor = 1,
-			splash = 0.6,
-			spread = 3,
+		-- The Rimetusk's (its Tusk Charge is Config.Combat.Skills.tuskcharge): it rears and stamps, ice spikes ringing the
+		-- ground round it and freezing the slimes' feet.
+		rime_stomp = {
+			kind = "area",
+			name = "Rime Stomp",
+			shape = "circle",
+			at = "self",
+			radius = 13,
+			windup = 1.2,
+			travel = 0.3,
+			factor = 1.2,
 			slow = 0.4,
 			slowSeconds = 2,
-			windup = 1.2,
+			cooldown = 8,
 		},
-		glacier_gore = { kind = "single", name = "Glacier Gore", every = 5, factor = 2.8, windup = 1.2 },
-		frost_gale = {
-			kind = "splash",
-			name = "Frost Gale",
-			every = 5,
+		-- The Glazeglut's (Frozen Ice's second mini-boss): it draws breath and blows a cone of frost that slows, and opens
+		-- its jaw of ice teeth on the slime in front of it for a heavy bite.
+		frost_gasp = {
+			kind = "area",
+			name = "Frost Gasp",
+			shape = "cone",
+			at = "target",
+			angle = 90,
+			length = 16,
+			windup = 1.2,
+			travel = 0.4,
 			factor = 1.2,
-			splash = 0.7,
-			spread = 3,
+			slow = 0.3,
+			slowSeconds = 2,
+			cooldown = 8,
+		},
+		ice_bite = { kind = "single", name = "Ice Bite", factor = 2.2, windup = 1, cooldown = 6 },
+		-- The Frostmaw's (its Blizzard is Config.Combat.Skills.blizzard): it lowers its two ice horns and gores the slime in
+		-- front of it, and roars a cold gale down a wide lane in front of it, throwing and slowing.
+		glacier_gore = { kind = "single", name = "Glacier Gore", factor = 2.4, windup = 1.2, toss = 8, cooldown = 7 },
+		frost_gale = {
+			kind = "area",
+			name = "Frost Gale",
+			shape = "line",
+			at = "target",
+			length = 26,
+			width = 11,
+			windup = 1.4,
+			travel = 0.6,
+			factor = 1.2,
+			throw = 4,
 			slow = 0.5,
 			slowSeconds = 2.5,
+			cooldown = 9,
+		},
+		-- The Glaciergut's (Frozen Ice's second boss): the two ridges on its back glow and hail runs down three lanes side
+		-- by side; its chest core cracks and a shell of ice wraps it (a barrier to break first); it rears and crashes down
+		-- on the slime farthest away, a wave of ice slowing the slimes there.
+		hail_rails = {
+			kind = "area",
+			name = "Hail Rails",
+			shape = "line",
+			at = "target",
+			lanes = 3,
+			gap = 8,
+			length = 26,
+			width = 5,
+			windup = 1.5,
+			travel = 0.5,
+			factor = 1.4,
+			cooldown = 8,
+		},
+		frozen_shell = { kind = "shell", name = "Frozen Shell", share = 0.15, seconds = 6, windup = 1, cooldown = 14 },
+		sleet_crash = {
+			kind = "area",
+			name = "Sleet Crash",
+			shape = "circle",
+			at = "far",
+			radius = 8,
 			windup = 1.2,
+			travel = 0.6,
+			factor = 1.4,
+			slow = 0.4,
+			slowSeconds = 2,
+			cooldown = 9,
 		},
 		-- The three new roles (docs/MONSTER-SYSTEM-V2.md §3, shared/Combat). Each is marked on the ground for `windup` seconds.
 		--   split:  a passive, not taken in turn: at Config.Dungeon.Split.at of its health the monster stands the wind-up out
@@ -357,8 +505,12 @@ return {
 		--           farthest foes first ("far") or the nearest. It is picked by the fight, not in turn: ready `cooldown`
 		--           seconds after its last, and only when its ground would catch at least `least` (1) foes. `rush`: the
 		--           caster charges that many studs along its line in the flight; `tip`: the factor on the foe struck
-		--           farthest along; `throw`: each foe struck is thrown that many studs off the ground (Throw below).
-		--   toss:   on a `single` special, its target is tossed over the caster to land that many studs behind it.
+		--           farthest along; `throw`: each foe struck is thrown that many studs off the ground (Throw below);
+		--           `back`: a cone or line points away from the foe it aims at; `lanes`: that many lines side by side,
+		--           `gap` studs apart; `linger`: each part stays as a pool that bites `pool` x attack every `tick` seconds.
+		--   toss:   on a `single` special, its target is tossed over the caster to land that many studs behind it;
+		--           `drain`: the caster heals that share of the health it takes.
+		--   shell:  the caster wraps itself in a barrier of `share` of its health for `seconds`.
 		bristle_divide = { kind = "split", name = "Bristle Divide", every = 1, windup = 1.2 },
 		spore_burst_rush = {
 			kind = "bomb",
@@ -812,6 +964,7 @@ return {
 					skills = { "lavastomp", "molten_chomp" },
 					name = "Magmaw",
 					role = "miniboss",
+					strength = 0.8,
 					attack = 7,
 					defence = 4,
 					speed = 3,
@@ -826,11 +979,43 @@ return {
 					skills = { "eruption", "mane_lash", "meteor_rain" },
 					name = "Calderos",
 					role = "boss",
+					strength = 0.92,
 					attack = 8,
 					defence = 6,
 					speed = 1.5,
 					hp = 340,
 					kind = "eruption",
+					drops = {
+						{ item = "coins", chance = 1, min = 300, max = 500 },
+					},
+				},
+				-- Ember Lava's second mini-boss and boss (the owner's designs, docs/BOSS-SKILLS-PLAN.md §3): they take turns
+				-- with the first two by dungeon level (Dungeon.plan).
+				{
+					id = "lava_ember",
+					skills = { "heat_ring", "spark_lob" },
+					name = "Emberclot",
+					role = "miniboss",
+					strength = 1.07,
+					attack = 7,
+					defence = 4,
+					speed = 2.5,
+					hp = 170,
+					kind = "melee",
+					drops = {
+						{ item = "coins", chance = 1, min = 150, max = 275 },
+					},
+				},
+				{
+					id = "lava_crucible",
+					skills = { "molten_fan", "vent_core", "backflash" },
+					name = "Cruciblob",
+					role = "boss",
+					attack = 8,
+					defence = 6,
+					speed = 1.5,
+					hp = 340,
+					kind = "melee",
 					drops = {
 						{ item = "coins", chance = 1, min = 300, max = 500 },
 					},
@@ -948,7 +1133,7 @@ return {
 				},
 				{
 					id = "ice_mammoth",
-					skills = { "tuskcharge", "frost_breath" },
+					skills = { "tuskcharge", "rime_stomp" },
 					name = "Rimetusk",
 					role = "miniboss",
 					attack = 9,
@@ -965,11 +1150,43 @@ return {
 					skills = { "blizzard", "glacier_gore", "frost_gale" },
 					name = "Frostmaw",
 					role = "boss",
+					strength = 1.4,
 					attack = 10,
 					defence = 7,
 					speed = 1.4,
 					hp = 420,
 					kind = "blizzard",
+					drops = {
+						{ item = "coins", chance = 1, min = 300, max = 500 },
+					},
+				},
+				-- Frozen Ice's second mini-boss and boss (the owner's designs, docs/BOSS-SKILLS-PLAN.md §3).
+				{
+					id = "ice_glaze",
+					skills = { "frost_gasp", "ice_bite" },
+					name = "Glazeglut",
+					role = "miniboss",
+					strength = 1.04,
+					attack = 9,
+					defence = 5,
+					speed = 2.5,
+					hp = 215,
+					kind = "melee",
+					drops = {
+						{ item = "coins", chance = 1, min = 150, max = 275 },
+					},
+				},
+				{
+					id = "ice_glacier",
+					skills = { "hail_rails", "frozen_shell", "sleet_crash" },
+					name = "Glaciergut",
+					role = "boss",
+					strength = 1.35,
+					attack = 10,
+					defence = 7,
+					speed = 1.4,
+					hp = 420,
+					kind = "melee",
 					drops = {
 						{ item = "coins", chance = 1, min = 300, max = 500 },
 					},
@@ -2532,6 +2749,35 @@ return {
 				},
 			},
 		},
+		-- the second mini-bosses and bosses of Ember Lava and Frozen Ice (art/models/monster_slimes/ids.json)
+		lava_ember = {
+			clips = "Emberclot",
+			mesh = 108984082333776,
+			texture = 86593942093818,
+			height = 8,
+			shadow = true,
+		},
+		lava_crucible = {
+			clips = "Cruciblob",
+			mesh = 73187031989114,
+			texture = 89377950764288,
+			height = 10,
+			shadow = true,
+		},
+		ice_glaze = {
+			clips = "Glazeglut",
+			mesh = 76722547025905,
+			texture = 75359723258395,
+			height = 8,
+			shadow = true,
+		},
+		ice_glacier = {
+			clips = "Glaciergut",
+			mesh = 99496160820719,
+			texture = 84867131223282,
+			height = 10,
+			shadow = true,
+		},
 		-- The four new regulars (milestone 1 of docs/MONSTER-SYSTEM-V2.md), from the owner's Tripo models
 		-- (art/models/monster_slimes/ids.json, uploaded 2026-11-23).
 		green_bristle = { clips = "Bristlegoop", mesh = 135038309045544, texture = 132017005564138, height = 4.4 },
@@ -3087,8 +3333,52 @@ return {
 					meteor_rain = {
 						windup = "skill.monster_windup",
 						release = "skill.monster_special",
+						fly = "skill.monster_lob",
 						at = "target",
 						variant = "meteor_rain",
+					},
+				},
+			},
+			-- Ember Lava's second mini-boss and boss (2026-11-26), each with its own art: the Emberclot's ring of heat
+			-- bursting from its cracked crust and its fire clots arcing to the back row; the Cruciblob's long fan of fire,
+			-- its two vents of lava and the flash off its black shoulders behind it.
+			lava_ember = {
+				blow = "hit.lava_ember",
+				fall = "hit.lava_ember",
+				element = "lava",
+				skills = {
+					heat_ring = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						variant = "heat_ring",
+					},
+					spark_lob = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						fly = "skill.monster_lob",
+						variant = "spark_lob",
+					},
+				},
+			},
+			lava_crucible = {
+				blow = "hit.lava_crucible",
+				fall = "hit.lava_crucible",
+				element = "lava",
+				skills = {
+					molten_fan = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						variant = "molten_fan",
+					},
+					vent_core = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						variant = "vent_core",
+					},
+					backflash = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						variant = "backflash",
 					},
 				},
 			},
@@ -3125,11 +3415,11 @@ return {
 				element = "ice",
 				skills = {
 					tuskcharge = { windup = "skill.frost_charge", release = "skill.ice_spear", at = "target" },
-					frost_breath = {
+					rime_stomp = {
 						windup = "skill.monster_windup",
 						release = "skill.monster_special",
-						at = "target",
-						variant = "frost_breath",
+						at = "caster",
+						variant = "rime_stomp",
 					},
 				},
 			},
@@ -3150,6 +3440,49 @@ return {
 						release = "skill.monster_special",
 						at = "target",
 						variant = "frost_gale",
+					},
+				},
+			},
+			-- Frozen Ice's second mini-boss and boss (2026-11-26): the Glazeglut's cone of frost breath and its bite of ice
+			-- teeth; the Glaciergut's hail down three lanes, its shell of ice and its crash of sleet on the back row.
+			ice_glaze = {
+				blow = "hit.ice_glaze",
+				fall = "hit.ice_glaze",
+				element = "ice",
+				skills = {
+					frost_gasp = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						variant = "frost_gasp",
+					},
+					ice_bite = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						at = "target",
+						variant = "ice_bite",
+					},
+				},
+			},
+			ice_glacier = {
+				blow = "hit.ice_glacier",
+				fall = "hit.ice_glacier",
+				element = "ice",
+				skills = {
+					hail_rails = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						variant = "hail_rails",
+					},
+					frozen_shell = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						at = "caster",
+						variant = "frozen_shell",
+					},
+					sleet_crash = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						variant = "sleet_crash",
 					},
 				},
 			},

@@ -366,6 +366,19 @@ line to the farthest), Veil Spill (two spots under the farthest that stay as poo
 `fight.pools`, and the slimes walk out of a pool they noticed) and Mold Drain (its target struck, half the health taken
 back into itself: `drain`). A boss's `strength` multiplies its attack (Sporegorge 1.1, Duskglob 1.2, Veilgullet 1.2):
 mini-bosses beaten about 84-93%, bosses about 50-55%.
+
+**Ember Lava and Frozen Ice (step 4).** Magmaw: Magma Stomp (a circle round itself, thrown, `lavastomp`) and Molten
+Chomp (two bites). Calderos: Eruption (a spot under each of up to five slimes, stunned, `eruption`), Mane Lash (a short
+wide cone, thrown) and Meteor Rain (three spots under the nearest, 0.3 s apart). New: the Emberclot (Mini Boss) with
+Heat Ring (a ring round itself, thrown) and Spark Lob (spots under the two farthest), and the Cruciblob (boss) with
+Molten Fan (a long narrow cone, slowed), Vent Core (spots under the two nearest) and Backflash (a cone behind it,
+`back`, thrown). Rimetusk: Tusk Charge (a lane rushed, thrown, `tuskcharge`) and Rime Stomp (a circle round itself,
+slowed; it replaces Frost Breath). Frostmaw: Blizzard (a big circle round itself, stunned, `blizzard`), Glacier Gore
+(its target gored and tossed behind it) and Frost Gale (a wide lane, thrown and slowed). New: the Glazeglut (Mini
+Boss) with Frost Gasp (a cone, slowed) and Ice Bite, and the Glaciergut (boss) with Hail Rails (three lanes side by
+side: `lanes`, `gap`), Frozen Shell (kind `shell`: a barrier of 15% of its health for 6 s) and Sleet Crash (a circle
+on the farthest, slowed). Strength: Magmaw 0.8, Calderos 0.92, Emberclot 1.07, Glazeglut 1.04, Frostmaw 1.4,
+Glaciergut 1.35 (Rimetusk and Cruciblob 1): mini-bosses beaten about 85-91%, bosses about 47-56%.
 Tests: `tests/spec/boss_area.luau`. A special picked by the fight needs no `every` (a Studio run crashed on one
 without it).
 

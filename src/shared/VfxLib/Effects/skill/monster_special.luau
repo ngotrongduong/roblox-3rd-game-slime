@@ -122,6 +122,11 @@ local STILL = { layout = "Grid2x2", mode = "PingPong", fps = { 0, 0 }, random = 
 local EIGHT = { layout = "Grid8x8", mode = "OneShot" }
 local VIOLET_FIRE = { { 0, { 170, 90, 255 } }, { 1, { 90, 45, 135 } } }
 local TOXIC = { { 175, 245, 70 }, { 120, 210, 50 } }
+-- (the Ember Lava bosses: molten drops and black ash; the Frozen Ice bosses: a deeper ice blue for spikes on the white
+-- floor)
+local MOLTEN = { { 255, 225, 110 }, { 255, 140, 35 }, { 230, 70, 20 } }
+local ASH = { { 70, 55, 50 }, { 45, 38, 36 } }
+local DEEP = { { 80, 160, 250 }, { 40, 105, 220 } }
 
 local variants = {
 	-- THE FOUR NEW REGULARS (2026-11-22): the rings are 10 studs across on a 5-stud box, the game scales them to the studs
@@ -1254,6 +1259,500 @@ local variants = {
 			},
 		},
 	},
+	-- EMBER LAVA BOSSES (V2 step 4): the Emberclot (a cracked crust, a molten core) and the Cruciblob (a crown of boiling
+	-- lava, black cracked shoulders). Played like the others on each part the game draws.
+	-- heat_ring: a ring of heat bursting round the Emberclot (played at the ring's centre, scaled to its outer radius: at
+	-- scale 1 the ring runs from about 1.4 to 5 studs out, the middle left empty, safe): curling flames standing all
+	-- round it, tall fire jets among them, embers lifting, a hot orange rim and a black scorched band left on the ground
+	heat_ring = {
+		pieces = {
+			rise("flames", "fire_curl_d_flip", nil, 14, 2.4, 3.3, {
+				role = "keep",
+				shape = "Sphere",
+				height = 0.2,
+				speed = { 0.5, 1.2 },
+				life = { 0.6, 0.8 },
+				transparency = { { 0, 0.5 }, { 0.12, 0 }, { 0.6, 0.15 }, { 1, 1 } },
+				rotation = { -10, 10 },
+				flipbook = FOUR,
+				lightEmission = 0.4,
+			}),
+			rise("jets", "fire_beautiful_flip", nil, 5, 3.2, 3.6, {
+				role = "keep",
+				shape = "Sphere",
+				height = 0.2,
+				delay = 0.05,
+				speed = { 0.5, 1 },
+				life = { 0.7, 0.8 },
+				rotation = { -8, 8 },
+				flipbook = EIGHT,
+				lightEmission = 0.3,
+			}),
+			fling("embers", "embers_fly", ORANGE, 14, { 2, 4 }, {
+				at = "ground",
+				offset = { 0, 0.6, 0 },
+				shape = "Sphere",
+				shapeStyle = "Surface",
+				radius = 3.4,
+				height = 0.2,
+				spread = { 0, 0 },
+				accel = { 0, 7, 0 },
+				drag = 1.5,
+				size = { { 0, 0.5 }, { 1, 0 } },
+				rotation = false,
+				rotSpeed = false,
+				lightEmission = 1,
+				brightness = 3,
+			}),
+			wave("rim", "ring_crisp", { 255, 120, 40 }, 5.4, {
+				life = { 0.8, 0.8 },
+				size = { { 0, 3.5 }, { 0.2, 5.2 }, { 1, 5.4 } },
+				lightEmission = 0.5,
+			}),
+			wave("scorch", "ring_smoky", { 50, 35, 30 }, 4.6, {
+				life = { 1.3, 1.3 },
+				size = { { 0, 3 }, { 0.15, 4.4 }, { 1, 4.6 } },
+				transparency = { { 0, 0.1 }, { 0.6, 0.3 }, { 1, 1 } },
+				zOffset = 0.3,
+			}),
+		},
+	},
+	-- spark_lob: the Emberclot's fire clot landing on the circle (where skill.monster_lob's spark_lob comes down): the
+	-- lava clot splashing, an ember blast flaring over it, embers and sparks thrown out, the owner's crack on the ground
+	spark_lob = {
+		pieces = {
+			pop(
+				"clot",
+				"cg_lava_blob_flip",
+				nil,
+				4,
+				{ role = "keep", life = { 0.5, 0.5 }, flipbook = FOUR, lightEmission = 0.3 }
+			),
+			pop("blast", "fire_burst_flip", nil, 5.5, {
+				role = "keep",
+				delay = 0.04,
+				life = { 0.55, 0.55 },
+				flipbook = FOUR,
+				lightEmission = 0.3,
+			}),
+			fling("embers", "embers_fly", ORANGE, 14, { 8, 14 }, {
+				spread = { 180, 60 },
+				accel = { 0, 2, 0 },
+				drag = 2,
+				size = { { 0, 0.55 }, { 1, 0 } },
+				rotation = false,
+				rotSpeed = false,
+				lightEmission = 1,
+				brightness = 3,
+			}),
+			fling("sparks", "spark_dot", { 255, 205, 100 }, 10, { 10, 16 }, {
+				spread = { 180, 50 },
+				accel = { 0, -22, 0 },
+				drag = 1,
+				life = { 0.35, 0.55 },
+				size = { { 0, 0.45 }, { 1, 0.1 } },
+				lightEmission = 1,
+			}),
+			wave("crack", "groundCrack", nil, 5, { role = "keep", life = { 1, 1 } }),
+		},
+	},
+	-- molten_fan: a long narrow fan of fire, played on each spot of the cone: a rolling fire burst standing on the spot,
+	-- flames licking up round it, embers, a black scorch with a glowing edge left on the ground
+	molten_fan = {
+		pieces = {
+			pop("burst", "fire_beautiful_flip", nil, 4.5, {
+				role = "keep",
+				at = "ground",
+				offset = { 0, 1.8, 0 },
+				orientation = "FacingCameraWorldUp",
+				life = { 0.6, 0.6 },
+				rotation = { -10, 10 },
+				flipbook = EIGHT,
+				lightEmission = 0.3,
+			}),
+			rise("licks", "flame_beautiful_flip", nil, 4, 2.4, 1.6, {
+				role = "keep",
+				delay = 0.05,
+				life = { 0.55, 0.7 },
+				rotation = { -8, 8 },
+				flipbook = EIGHT,
+				lightEmission = 0.3,
+			}),
+			fling("embers", "embers_fly", ORANGE, 8, { 4, 8 }, {
+				accel = { 0, 4, 0 },
+				drag = 1.5,
+				size = { { 0, 0.5 }, { 1, 0 } },
+				rotation = false,
+				rotSpeed = false,
+				lightEmission = 1,
+				brightness = 3,
+			}),
+			wave("scorch", "cg_toon_scorch_flip", nil, 4.5, {
+				role = "keep",
+				life = { 1.2, 1.2 },
+				size = { { 0, 2 }, { 0.15, 4.2 }, { 1, 4.5 } },
+				transparency = { { 0, 0 }, { 0.7, 0.15 }, { 1, 1 } },
+				rotation = { 0, 359 },
+				flipbook = FOUR,
+				zOffset = 0.3,
+			}),
+		},
+	},
+	-- vent_core: a column of lava bursting up out of the floor crack on the circle, then gone: lava crystals bursting up,
+	-- a molten jet sprayed high, lava lumps thrown out, a lava whirlpool glowing on the ground, a black smoke billow
+	vent_core = {
+		pieces = {
+			pop("column", "cg_lava_spike_flip", nil, 5.5, {
+				role = "keep",
+				at = "ground",
+				offset = { 0, 2.2, 0 },
+				orientation = "FacingCameraWorldUp",
+				life = { 0.8, 0.8 },
+				rotation = { 0, 0 },
+				flipbook = FOUR,
+				lightEmission = 0.3,
+			}),
+			fling("jet", "droplet_gloss", MOLTEN, 14, { 14, 20 }, {
+				at = "ground",
+				spread = { 15, 15 },
+				accel = { 0, -30, 0 },
+				drag = 0.5,
+				life = { 0.6, 0.9 },
+				size = { { 0, 0.6 }, { 1, 0.35 } },
+				orientation = "FacingCameraWorldUp",
+				rotation = false,
+				rotSpeed = false,
+				lightEmission = 0.4,
+			}),
+			fling("lumps", "cg_lava_blob_flip", nil, 5, { 10, 14 }, {
+				role = "keep",
+				delay = 0.08,
+				spread = { 40, 40 },
+				accel = { 0, -28, 0 },
+				size = { { 0, 0.9 }, { 1, 1.2 } },
+				flipbook = FOUR,
+				lightEmission = 0.3,
+			}),
+			wave("pool", "cg_lava_disc", nil, 5, {
+				role = "keep",
+				life = { 1.2, 1.2 },
+				size = { { 0, 1.5 }, { 0.15, 4.6 }, { 1, 5 } },
+				transparency = { { 0, 0.1 }, { 0.6, 0.3 }, { 1, 1 } },
+				rotation = { 0, 359 },
+				rotSpeed = { 40, 40 },
+				lightEmission = 1,
+				zOffset = 0.3,
+			}),
+			fling("smoke", "smoke_billow", ASH, 2, { 2, 3 }, {
+				delay = 0.2,
+				spread = { 15, 15 },
+				accel = { 0, 2, 0 },
+				drag = 1.5,
+				life = { 1.1, 1.3 },
+				size = { { 0, 2.5 }, { 1, 6 } },
+				transparency = { { 0, 0.5 }, { 0.2, 0.25 }, { 1, 1 } },
+				rotSpeed = { -20, 20 },
+				zOffset = 0,
+			}),
+		},
+	},
+	-- backflash: a flash thrown out BEHIND the Cruciblob, played on each spot of the cone at its back: a white-hot
+	-- crescent burning away into embers, a hot glare, black crust chips flung, a puff of black ash
+	backflash = {
+		pieces = {
+			pop("flash", "cg_slash_bright_flip", nil, 5, {
+				role = "keep",
+				at = "ground",
+				offset = { 0, 1.5, 0 },
+				life = { 0.4, 0.4 },
+				rotation = { -30, 30 },
+				flipbook = FOUR,
+				lightEmission = 0.4,
+			}),
+			pop("glare", "glow_soft", { 255, 220, 150 }, 4, {
+				at = "ground",
+				offset = { 0, 1.5, 0 },
+				life = { 0.25, 0.25 },
+				lightEmission = 1,
+			}),
+			fling("chips", "cg_ember_rocks", nil, 6, { 7, 11 }, {
+				role = "keep",
+				accel = { 0, -28, 0 },
+				size = { { 0, 0.6 }, { 1, 0.3 } },
+				transparency = { { 0, 0 }, { 0.85, 0 }, { 1, 1 } },
+				rotSpeed = { -260, 260 },
+				flipbook = ROCKS,
+			}),
+			fling("ash", "smoke_dark_small_flip", ASH, 2, { 1, 2 }, {
+				delay = 0.1,
+				spread = { 30, 30 },
+				accel = { 0, 1.5, 0 },
+				drag = 2,
+				life = { 0.7, 0.9 },
+				size = { { 0, 1.5 }, { 1, 3 } },
+				transparency = { { 0, 0.4 }, { 0.3, 0.3 }, { 1, 1 } },
+				rotSpeed = { -20, 20 },
+				flipbook = EIGHT,
+				zOffset = 0.5,
+			}),
+		},
+	},
+	-- FROZEN ICE BOSSES (V2 step 4): Rimetusk's stomp, the Glazeglut (translucent frost, ice teeth, two horns) and the
+	-- Glaciergut (glowing ice ridges, a cracked glowing chest core). Deep ice blues: the Ice map's floor is near-white.
+	-- rime_stomp: Rimetusk stamps: ice spikes ringing the ground round it (played at its centre, scaled to the circle's
+	-- radius: at scale 1 the spikes stand about 2 to 4 studs out), the owner's stamp wave, frost blown out flat along the
+	-- ground, the owner's crack under its foot, rime mounds rising among the spikes (frozen feet)
+	rime_stomp = {
+		pieces = {
+			rise("spikes", "spikes_cluster", DEEP, 14, 2.4, 3.8, {
+				shape = "Sphere",
+				height = 0.2,
+				speed = { 0.3, 0.8 },
+				life = { 0.9, 1.1 },
+				rotation = { -10, 10 },
+				lightEmission = 0.1,
+			}),
+			rise("rime", "rime_flip", nil, 6, 1.8, 2.6, {
+				role = "keep",
+				shape = "Sphere",
+				height = 0.2,
+				delay = 0.05,
+				speed = { 0, 0.3 },
+				life = { 0.9, 1 },
+				flipbook = FOUR,
+			}),
+			wave("stamp", "ringShock", nil, 5.5, { role = "keep", life = { 0.6, 0.6 } }),
+			fling("frost", "smoke_frost", nil, 6, { 6, 9 }, {
+				role = "keep",
+				at = "ground",
+				offset = { 0, 0.6, 0 },
+				shape = "Sphere",
+				shapeStyle = "Surface",
+				radius = 1.5,
+				height = 0.2,
+				spread = { 0, 0 },
+				accel = { 0, 0, 0 },
+				drag = 2.5,
+				life = { 0.7, 0.9 },
+				size = { { 0, 1.2 }, { 1, 2.8 } },
+				transparency = { { 0, 0.4 }, { 0.3, 0.3 }, { 1, 1 } },
+				rotSpeed = { -30, 30 },
+			}),
+			wave("crack", "groundCrack", nil, 4.5, { role = "keep", life = { 1.2, 1.2 } }),
+		},
+	},
+	-- frost_gasp: the Glazeglut's cone of frost breath, played on each spot of the cone: a frosty cloud rolling over the
+	-- spot, rime mounds rising out of the ground (a rime coat), snow crystals glittering, a deep blue ring
+	frost_gasp = {
+		pieces = {
+			pop("cloud", "smoke_frost", nil, 4.5, { role = "keep", life = { 0.8, 0.8 }, rotSpeed = { -30, 30 } }),
+			rise("rime", "rime_flip", nil, 3, 1.8, 1.4, {
+				role = "keep",
+				speed = { 0, 0.3 },
+				life = { 0.9, 1 },
+				flipbook = FOUR,
+			}),
+			fling("glitter", "snow_crystals_flip", ICE, 6, { 3, 6 }, {
+				accel = { 0, -3, 0 },
+				drag = 1,
+				size = { { 0, 0.6 }, { 1, 0.3 } },
+				flipbook = FLAKES,
+				lightEmission = 0.15,
+			}),
+			wave("ring", "ring_wave", FROST, 4.5, { life = { 0.8, 0.8 }, lightEmission = 0.1 }),
+		},
+	},
+	-- ice_bite: the Glazeglut's heavy bite on one slime, played at the target: two jaws of ice crescents snapping shut on
+	-- it (one turned over), a cold flash, ice chips cracking off, a frost puff, a crack under it
+	ice_bite = {
+		pieces = {
+			pop("upper", "crescent_shards_flip", ICE, 4.5, {
+				offset = { 0, 0.6, 0 },
+				life = { 0.45, 0.45 },
+				rotation = { 170, 190 },
+				flipbook = FOUR,
+				lightEmission = 0.1,
+			}),
+			pop("lower", "crescent_shards_flip", ICE, 4.5, {
+				offset = { 0, -0.6, 0 },
+				life = { 0.45, 0.45 },
+				rotation = { -10, 10 },
+				flipbook = FOUR,
+				lightEmission = 0.1,
+			}),
+			pop(
+				"flash",
+				"glow_soft",
+				{ 120, 190, 255 },
+				3,
+				{ delay = 0.08, life = { 0.25, 0.25 }, lightEmission = 0.8 }
+			),
+			fling("chips", "shard_crystal", DEEP, 8, { 8, 13 }, {
+				delay = 0.08,
+				spread = { 180, 180 },
+				accel = { 0, -22, 0 },
+				drag = 1,
+				size = { { 0, 1.2 }, { 1, 0.4 } },
+				lightEmission = 0.1,
+			}),
+			fling("puff", "smoke_frost", nil, 2, { 1, 2 }, {
+				role = "keep",
+				delay = 0.1,
+				spread = { 180, 180 },
+				accel = { 0, 1, 0 },
+				drag = 2,
+				life = { 0.6, 0.8 },
+				size = { { 0, 1.5 }, { 1, 3 } },
+				transparency = { { 0, 0.4 }, { 0.3, 0.3 }, { 1, 1 } },
+				rotSpeed = { -30, 30 },
+			}),
+			wave("crack", "crack_ground", FROST, 4, { delay = 0.08, life = { 0.9, 0.9 } }),
+		},
+	},
+	-- hail_rails: hail running down the Glaciergut's lanes, played on each spot of the three lanes: crystal shards of hail
+	-- falling hard from high up onto the spot, a shard blast as they land, ice chips, snow, cracked ice left
+	hail_rails = {
+		pieces = {
+			fling("hail", "shard_crystal", ICE, 4, { 28, 34 }, {
+				offset = { 0, 10, 0 },
+				shape = "Disc",
+				shapeStyle = "Surface",
+				radius = 1.4,
+				direction = "Bottom",
+				spread = { 4, 4 },
+				accel = { 0, 0, 0 },
+				drag = 0,
+				life = { 0.3, 0.32 },
+				size = { { 0, 1.4 }, { 1, 1.2 } },
+				transparency = { { 0, 0.2 }, { 0.2, 0 }, { 0.9, 0 }, { 1, 1 } },
+				orientation = "VelocityParallel",
+				rotation = { 0, 0 },
+				rotSpeed = false,
+				lightEmission = 0.2,
+			}),
+			pop("blast", "impact_shards", FROST, 4, { delay = 0.3, life = { 0.3, 0.3 }, lightEmission = 0.15 }),
+			fling("chips", "shard_crystal", DEEP, 5, { 7, 11 }, {
+				delay = 0.3,
+				accel = { 0, -22, 0 },
+				size = { { 0, 1 }, { 1, 0.4 } },
+				lightEmission = 0.1,
+			}),
+			fling("snow", "smoke_frost", nil, 2, { 2, 3 }, {
+				role = "keep",
+				delay = 0.3,
+				spread = { 60, 60 },
+				accel = { 0, 0.5, 0 },
+				drag = 2,
+				life = { 0.6, 0.8 },
+				size = { { 0, 1.5 }, { 1, 3 } },
+				transparency = { { 0, 0.4 }, { 0.3, 0.3 }, { 1, 1 } },
+				rotSpeed = { -30, 30 },
+			}),
+			wave("cracked", "crack_ground", { 50, 120, 225 }, 4.5, { delay = 0.3, life = { 1.1, 1.1 } }),
+		},
+	},
+	-- frozen_shell: a shell of ice wrapping the Glaciergut's body for about 6 s (played on the caster, following it):
+	-- crystal shards standing all over a ball round it, a glassy ice glaze over them, a frost burst as it closes, cold
+	-- glints flickering on it all along, then it melts away
+	frozen_shell = {
+		follow = true,
+		duration = 6.3,
+		pieces = {
+			{
+				name = "shards",
+				texture = "shard_crystal",
+				color = ICE,
+				at = "body",
+				shape = "Sphere",
+				shapeStyle = "Surface",
+				radius = 2.4,
+				count = 14,
+				speed = { 0, 0 },
+				life = { 5.8, 6 },
+				size = { { 0, 0.3 }, { 0.06, 1.4 }, { 0.9, 1.4 }, { 1, 0.6 } },
+				transparency = { { 0, 0.5 }, { 0.06, 0.05 }, { 0.85, 0.2 }, { 1, 1 } },
+				rotation = { 0, 359 },
+				lightEmission = 0.15,
+				zOffset = 1,
+			},
+			{
+				name = "glaze",
+				texture = "bubble_gloss",
+				color = { 120, 190, 255 },
+				at = "body",
+				count = 1,
+				life = { 6, 6 },
+				size = { { 0, 2 }, { 0.06, 5.2 }, { 0.9, 5.2 }, { 1, 5.6 } },
+				transparency = { { 0, 1 }, { 0.06, 0.45 }, { 0.85, 0.55 }, { 1, 1 } },
+				lightEmission = 0.2,
+				zOffset = 1.5,
+			},
+			pop(
+				"burst",
+				"burst_frost_flip",
+				FROST,
+				6,
+				{ at = "body", life = { 0.45, 0.45 }, flipbook = EIGHT, lightEmission = 0.15 }
+			),
+			{
+				name = "glints",
+				texture = "star_glint_small",
+				color = { 150, 215, 255 },
+				at = "body",
+				shape = "Sphere",
+				shapeStyle = "Surface",
+				radius = 2.5,
+				speed = { 0, 0 },
+				life = { 0.2, 0.3 },
+				size = { { 0, 0 }, { 0.4, 0.9 }, { 1, 0 } },
+				rotation = { 0, 359 },
+				lightEmission = 0.8,
+				zOffset = 2,
+				stream = { from = 0.3, to = 5.6, rate = { 3, 3 } },
+			},
+		},
+	},
+	-- sleet_crash: the Glaciergut leaps and crashes down (played at its centre, scaled to the circle's radius): a fringed
+	-- wave of ice racing out, ice shards thrown out flat all round, frost blown out along the ground, the ground cracked
+	sleet_crash = {
+		pieces = {
+			wave("wave", "ring_fringed", { 40, 105, 220 }, 6, { life = { 0.8, 0.8 } }),
+			fling("shards", "shard_crystal", DEEP, 14, { 9, 13 }, {
+				at = "ground",
+				offset = { 0, 0.8, 0 },
+				shape = "Sphere",
+				shapeStyle = "Surface",
+				radius = 1.5,
+				height = 0.2,
+				spread = { 0, 0 },
+				accel = { 0, -6, 0 },
+				drag = 1.5,
+				life = { 0.6, 0.8 },
+				size = { { 0, 1.3 }, { 1, 0.5 } },
+				orientation = "VelocityParallel",
+				rotation = false,
+				rotSpeed = false,
+				lightEmission = 0.1,
+			}),
+			fling("frost", "smoke_frost", nil, 6, { 6, 9 }, {
+				role = "keep",
+				at = "ground",
+				offset = { 0, 0.6, 0 },
+				shape = "Sphere",
+				shapeStyle = "Surface",
+				radius = 1.5,
+				height = 0.2,
+				spread = { 0, 0 },
+				accel = { 0, 0, 0 },
+				drag = 2.5,
+				life = { 0.8, 1 },
+				size = { { 0, 1.2 }, { 1, 3 } },
+				transparency = { { 0, 0.4 }, { 0.3, 0.3 }, { 1, 1 } },
+				rotSpeed = { -30, 30 },
+			}),
+			wave("crack", "crack_ground", { 50, 120, 225 }, 5, { life = { 1.2, 1.2 } }),
+		},
+	},
 
 	-- REGULARS (meadow)
 	-- bloom_mend: Sapcaller's dandelion seeds puffing up, a soft gold-green ring, pollen
@@ -1598,6 +2097,8 @@ return {
 		"thorns",
 		"shadow",
 		"toxic",
+		"lava",
+		"frost",
 	},
 	blend = "normal",
 	palette = {},
@@ -1608,8 +2109,8 @@ return {
 	defaultVariant = "root_snare",
 	source = {
 		from = "Goo Lineage V2 (2026-11-12): the dungeon monsters' specials",
-		art = "the library's pictures (ASSETS.md families), owner art kept as drawn (acidSplat, acidDrop, ringAcid, burstAcid, spore, burstArcane, ringArcane, moteArcane)",
+		art = "the library's pictures (ASSETS.md families), owner art kept as drawn (acidSplat, acidDrop, ringAcid, burstAcid, spore, burstArcane, ringArcane, moteArcane, groundCrack, ringShock)",
 		licence = "the owner's own and free Creator Store pictures already in the library",
 	},
-	notes = "Play at the caster's centre (guards, mends, bursts) or at the target's spot (opts.from = the caster), opts.variant = the special's key (Config.Dungeon.Fx.Monsters[id].skills[key].variant); scale by the monster's size. A boss's special has skill.monster_windup of the same variant as its wind-up. The special's blows land as the monster's own hit effect on top. Mossgorge's and Thornmaw's (root_lash, pollen_volley, briar_arc, buried_seed, spine_ring) are played on each ground part the game draws, at the part's scale (scale 1 = a spot about 5 studs across; spine_ring at the ring's centre, scale 1 = an outer radius of 5 with the middle left empty); pollen_volley and buried_seed land from skill.monster_lob. The Mushroom Grove's Duskglob and Veilgullet the same way: murk_ring at the ring's centre (scale 1 = an outer radius of 5, the inner about 1.4 left empty); gloom_flare and veil_spill on each spot (gloom_flare flies in as skill.monster_bolt, veil_spill as skill.monster_lob; veil_spill's pool stays 3 s, then dries); spore_lance on each spot along the lane; mold_drain at the target with opts.from = the caster (its green glow flows back toward the caster).",
+	notes = "Play at the caster's centre (guards, mends, bursts) or at the target's spot (opts.from = the caster), opts.variant = the special's key (Config.Dungeon.Fx.Monsters[id].skills[key].variant); scale by the monster's size. A boss's special has skill.monster_windup of the same variant as its wind-up. The special's blows land as the monster's own hit effect on top. Mossgorge's and Thornmaw's (root_lash, pollen_volley, briar_arc, buried_seed, spine_ring) are played on each ground part the game draws, at the part's scale (scale 1 = a spot about 5 studs across; spine_ring at the ring's centre, scale 1 = an outer radius of 5 with the middle left empty); pollen_volley and buried_seed land from skill.monster_lob. The Mushroom Grove's Duskglob and Veilgullet the same way: murk_ring at the ring's centre (scale 1 = an outer radius of 5, the inner about 1.4 left empty); gloom_flare and veil_spill on each spot (gloom_flare flies in as skill.monster_bolt, veil_spill as skill.monster_lob; veil_spill's pool stays 3 s, then dries); spore_lance on each spot along the lane; mold_drain at the target with opts.from = the caster (its green glow flows back toward the caster). The Ember Lava and Frozen Ice bosses the same way: heat_ring at the ring's centre (scale 1 = an outer radius of 5, the inner about 1.4 left empty); rime_stomp and sleet_crash at the caster's centre (scale 1 = a radius of 5); spark_lob, vent_core on the circle's spot (spark_lob lands from skill.monster_lob); molten_fan, frost_gasp on each spot of the cone; backflash on each spot of the cone behind the caster; hail_rails on each spot of the three lanes; ice_bite at the target; frozen_shell on the caster's model (it follows it, about 6 s, then melts away).",
 }

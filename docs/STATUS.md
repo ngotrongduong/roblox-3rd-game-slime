@@ -1,5 +1,23 @@
 # Status
 
+## 2026-11-26 — boss skills, step 4: Ember Lava and Frozen Ice (the owner: "ok làm nốt những vùng còn lại đi")
+
+- Every region's bosses now fight with their plan's skill sets (`docs/WEAPONS.md` §5e "Ember Lava and Frozen Ice"):
+  Magmaw, Calderos, Rimetusk and Frostmaw remade as area specials (Rime Stomp replaces Frost Breath); four new, each
+  taking turns by level with the first two: **Emberclot** and **Glazeglut** (mini-bosses), **Cruciblob** and
+  **Glaciergut** (bosses). New in `Combat`: `back` (a cone or line behind the caster), `lanes` + `gap` (lines side by
+  side; with no places a foe is struck once) and kind `shell` (a barrier of `share` of its health, drawn as a guard).
+- Proved: `check.ps1` CHECK OK (903; boss_area: every region's boss lands each of its specials, the Glaciergut's
+  shell, the turn-taking of all four maps, `back` and `lanes`, a shell's barrier; two older Lava and Ice tests moved off
+  the old skills); TYPES OK on Combat; `class_sim.luau 40 bosses 20 lava`: Magmaw beaten about 91%, Emberclot
+  88%, Calderos 47%, Cruciblob 52%; `... ice`: Rimetusk 88%, Glazeglut 85%, Frostmaw 56%, Glaciergut 52%.
+- To the VFX library (main 7b523ed): `hit.lava_ember`, `hit.lava_crucible`, `hit.ice_glaze`, `hit.ice_glacier`, 11
+  wind-up and special variants, two lobs and an ember slow. The library's session found that several older ice effects
+  wear a picture that is really a sheet of eyes (`ice_shards_flip`): left as they were, a job for the library.
+- Not verified: nothing was run in Studio (the owner, 2026-11-26: no clips needed, he looks in game himself); the new
+  bosses' meshes, textures and effects in a real fight; phones.
+- Next: steps 5 and 6 (HP phases, summons) when the owner says so.
+
 ## 2026-11-26 — boss skills, step 4: the Mushroom Grove (the owner: "Tiếp tục làm vùng Mushroom Grove đi")
 
 - The Grove's bosses fight with their plan's skill sets (`docs/WEAPONS.md` §5e "The Mushroom Grove"), areas wide from

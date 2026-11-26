@@ -1577,6 +1577,7 @@ return {
 	},
 	ice_shards_flip = {
 		id = 15441333797,
+		look = "eye-like rings with a pupil, 4 x 4: reads as EYES, never as ice shards (lessons 74, 316, 417); thrown ice is shard_crystal or shard_thin",
 		from = "a free Creator Store pack in the owner's inventory, rebuilt without scripts (inv_sanz_auras/Aura_SnowFlakes/HumanoidRootPart/Attachment1/ParticleEmitter#2 ParticleEmitter)",
 	},
 	impact_nebula = {

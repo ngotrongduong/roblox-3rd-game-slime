@@ -225,23 +225,63 @@ Config.Combat = {
 			throw = 4,
 			cooldown = 8,
 		},
-		-- The two of Ember Lava: the Magmaw stamps its target and the slimes beside it, the Calderos makes the ground
-		-- erupt under every slime at once (a step heavier than the Grove's, as the map's monsters are).
+		-- The two of Ember Lava (docs/BOSS-SKILLS-PLAN.md): the Magmaw stamps a circle round itself, throwing the slimes
+		-- in it; the Calderos makes the ground erupt in a small circle under every slime at once, stunning.
 		lavastomp = {
-			kind = "splash",
+			kind = "area",
 			name = "Magma Stomp",
-			every = 4,
-			factor = 2.6,
-			splash = 0.75,
-			spread = 3,
+			shape = "circle",
+			at = "self",
+			radius = 13,
 			windup = 1.2,
+			travel = 0.3,
+			factor = 2,
+			throw = 4,
+			stun = 0.4,
+			cooldown = 8,
 		},
-		eruption = { kind = "all", name = "Eruption", every = 5, factor = 0.6, stun = 0.6, windup = 1.2 },
-		-- The two of Frozen Ice, each a skill kind of its own: the Rimetusk lowers its tusks and rams its target twice
-		-- (two blows that each weigh a step more than the Magmaw's share of a stomp), the Frostmaw howls a blizzard over every
-		-- slime at once, and the cold holds each one a moment longer than the eruption's heat.
-		tuskcharge = { kind = "multi", name = "Tusk Charge", every = 4, factor = 1.4, hits = 2, windup = 1.2 },
-		blizzard = { kind = "all", name = "Blizzard", every = 5, factor = 0.65, stun = 0.7, windup = 1.2 },
+		eruption = {
+			kind = "area",
+			name = "Eruption",
+			shape = "spots",
+			at = "far",
+			count = 5,
+			radius = 5,
+			windup = 1.6,
+			travel = 0.8,
+			factor = 1.2,
+			stun = 0.6,
+			cooldown = 10,
+		},
+		-- The two of Frozen Ice: the Rimetusk lowers its tusks and rushes down a lane, ramming and throwing what it meets;
+		-- the Frostmaw's blizzard spreads in a big circle round it and stuns a moment longer than the eruption.
+		tuskcharge = {
+			kind = "area",
+			name = "Tusk Charge",
+			shape = "line",
+			at = "target",
+			length = 24,
+			width = 9,
+			windup = 1.2,
+			travel = 0.4,
+			rush = 14,
+			factor = 1.6,
+			tip = 2,
+			throw = 4,
+			cooldown = 9,
+		},
+		blizzard = {
+			kind = "area",
+			name = "Blizzard",
+			shape = "circle",
+			at = "self",
+			radius = 16,
+			windup = 1.6,
+			travel = 0.6,
+			factor = 1,
+			stun = 0.7,
+			cooldown = 10,
+		},
 	},
 }
 

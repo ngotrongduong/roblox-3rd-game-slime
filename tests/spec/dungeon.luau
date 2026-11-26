@@ -666,7 +666,7 @@ return function(T: any)
 			T.ok(lava.hp > grove.hp, role .. " has more health than the Grove's")
 			T.ok(lava.attack >= grove.attack, role .. " hits at least as hard")
 		end
-		-- the skills: a stomp that throws a heavy blow and a splash, an eruption that reaches all three
+		-- the skills: a stomp and an eruption that, with no places, reach all three on their ground
 		local function skillEvents(kind: string): { any }
 			local squad = {}
 			for _, id in { "a", "b", "c" } do
@@ -686,15 +686,13 @@ return function(T: any)
 		end
 		T.eq(Config.Combat.Skills.lavastomp.name, "Magma Stomp")
 		T.eq(Config.Combat.Skills.eruption.name, "Eruption")
-		local heavy, splash = false, false
+		local stamped: { [string]: boolean } = {}
 		for _, event in skillEvents("lavastomp") do
-			if event.kind == "hit" and event.splash then
-				splash = true
-			elseif event.kind == "hit" then
-				heavy = true
+			if event.kind == "hit" then
+				stamped[event.to] = true
 			end
 		end
-		T.ok(heavy and splash, "a heavy blow and a splash beside it")
+		T.ok(stamped.a and stamped.b and stamped.c, "the stomp strikes everyone on its ground")
 		local struck: { [string]: boolean } = {}
 		for _, event in skillEvents("eruption") do
 			if event.kind == "hit" then
@@ -778,7 +776,7 @@ return function(T: any)
 				D.Looks.ice_penguin.clips ~= D.Looks.green_moth.clips,
 				"the healer is the Snowshroud, not the Sapcaller"
 			)
-			-- the skills: a charge that rams its target twice, a blizzard that reaches all three
+			-- the skills: a charge down a lane and a blizzard that, with no places, reach all three on their ground
 			local function skillEvents(kind: string): { any }
 				local squad = {}
 				for _, id in { "a", "b", "c" } do
@@ -798,15 +796,13 @@ return function(T: any)
 			end
 			T.eq(Config.Combat.Skills.tuskcharge.name, "Tusk Charge")
 			T.eq(Config.Combat.Skills.blizzard.name, "Blizzard")
-			local rams, mostRams = 0, 0
+			local rammed: { [string]: boolean } = {}
 			for _, event in skillEvents("tuskcharge") do
 				if event.kind == "hit" then
-					T.ok(not event.splash, "the charge is no splash")
-					rams += 1
-					mostRams = math.max(mostRams, event.n or 0)
+					rammed[event.to] = true
 				end
 			end
-			T.ok(rams >= 2 and mostRams == 2, "the charge rams twice: " .. mostRams)
+			T.ok(rammed.a and rammed.b and rammed.c, "the charge strikes everyone on its lane")
 			local struck: { [string]: boolean } = {}
 			for _, event in skillEvents("blizzard") do
 				if event.kind == "hit" then

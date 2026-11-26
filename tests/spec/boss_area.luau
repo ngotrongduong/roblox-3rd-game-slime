@@ -310,9 +310,9 @@ return function(T: any)
 		T.near(unitOf(fight, "t").x, -12, 1e-6, "behind the boss")
 	end)
 
-	T.test("every Meadow and Grove boss and mini-boss lands each of its own specials on a squad spread out", function()
+	T.test("every region's boss and mini-boss lands each of its own specials on a squad spread out", function()
 		local defs = {}
-		for _, map in { "meadow", "mushroom" } do
+		for _, map in { "meadow", "mushroom", "lava", "ice" } do
 			for _, def in Config.Dungeon.Maps[map].monsters do
 				table.insert(defs, def)
 			end
@@ -321,14 +321,25 @@ return function(T: any)
 			if def.role == "boss" or def.role == "miniboss" then
 				-- (they walk and strike as slimes do: a charge's throw must not leave them scattered for good)
 				local squad = {}
-				for index, at in { { 4, 0 }, { 6, 2 }, { 5, -3 }, { 16, 0 }, { 18, 5 } } do
+				-- (one behind the boss, for a flash thrown back)
+				for index, at in { { 4, 0 }, { 6, 2 }, { 5, -3 }, { 16, 0 }, { 18, 5 }, { -5, 1 } } do
 					table.insert(squad, slime("s" .. index, at[1], at[2], { speed = 3 }))
 				end
 				local fight = Combat.new(squad, { boss(def.skills) }, Rng.new(5), { moves = true })
 				local events = run(fight, 60)
 				for _, key in def.skills do
 					T.ok(Skills[key] ~= nil and Skills[key].cooldown ~= nil, key .. " is picked by the fight")
-					T.ok(next(struck(events, key)) ~= nil, def.name .. " lands " .. key)
+					if Skills[key].kind == "shell" then
+						local wrapped = false
+						for _, event in events do
+							if event.kind == "status" and event.status == "warded" and event.skill == key then
+								wrapped = true
+							end
+						end
+						T.ok(wrapped, def.name .. " wraps itself in " .. key)
+					else
+						T.ok(next(struck(events, key)) ~= nil, def.name .. " lands " .. key)
+					end
 				end
 			end
 		end
@@ -347,6 +358,68 @@ return function(T: any)
 		T.eq(Dungeon.plan("mushroom", 2, mini, 1)[1].defId, "dark_dusk")
 		T.eq(Dungeon.plan("mushroom", 1, boss, 1)[1].defId, "dark_bear")
 		T.eq(Dungeon.plan("mushroom", 2, boss, 1)[1].defId, "dark_veil")
+		T.eq(Dungeon.plan("lava", 1, mini, 1)[1].defId, "lava_bull")
+		T.eq(Dungeon.plan("lava", 2, mini, 1)[1].defId, "lava_ember")
+		T.eq(Dungeon.plan("lava", 1, boss, 1)[1].defId, "lava_golem")
+		T.eq(Dungeon.plan("lava", 2, boss, 1)[1].defId, "lava_crucible")
+		T.eq(Dungeon.plan("ice", 1, mini, 1)[1].defId, "ice_mammoth")
+		T.eq(Dungeon.plan("ice", 2, mini, 1)[1].defId, "ice_glaze")
+		T.eq(Dungeon.plan("ice", 1, boss, 1)[1].defId, "ice_yeti")
+		T.eq(Dungeon.plan("ice", 2, boss, 1)[1].defId, "ice_glacier")
+	end)
+
+	T.test("`back` turns a cone behind the caster and `lanes` lays lines side by side, `gap` apart", function()
+		local function hits(spec: any, squad: { any }): { [string]: number }
+			local specs = { t_area = area(spec) }
+			local fight = bossFight(specs, { "t_area" }, squad)
+			local out = struck(run(fight, 7), "t_area")
+			drop(specs)
+			return out
+		end
+		local back = hits(
+			{ shape = "cone", back = true, length = 10, angle = 90, least = 1 },
+			{ slime("t", 4, 0), slime("k", -5, 0) }
+		)
+		T.eq(back.t, nil, "not the target in front")
+		T.eq(back.k, 1, "the one behind")
+		-- three lanes of 2 studs, 6 apart: on each lane yes, between them no
+		local lanes = hits({ shape = "line", lanes = 3, gap = 6, length = 14, width = 2 }, {
+			slime("t", 6, 0),
+			slime("l", 8, 6),
+			slime("r", 8, -6),
+			slime("m", 8, 3),
+		})
+		T.eq(lanes.t, 1, "the middle lane")
+		T.eq(lanes.l, 1, "one side lane")
+		T.eq(lanes.r, 1, "the other")
+		T.eq(lanes.m, nil, "not between them")
+		-- with no places, the lanes strike each foe once
+		Skills.t_area = area({ shape = "line", lanes = 3, gap = 6, length = 14, width = 2 })
+		local squad = { slime("a", 0, 0) }
+		local fight = Combat.new(squad, { boss({ "t_area" }) }, Rng.new(5))
+		freeze(unitOf(fight, "a"))
+		local once = struck(run(fight, 6), "t_area")
+		Skills.t_area = nil
+		T.eq(once.a, 1, "struck once, not once a lane")
+	end)
+
+	T.test("a shell wraps the caster in a barrier of `share` of its health that blows strike first", function()
+		local specs = {
+			t_shell = { kind = "shell", name = "Test Shell", share = 0.2, seconds = 6, windup = 1, cooldown = 6 },
+		}
+		local fight = bossFight(specs, { "t_shell" }, { slime("t", 3, 0) })
+		local b = unitOf(fight, "b")
+		local events = run(fight, 6)
+		drop(specs)
+		local wrapped = false
+		for _, event in events do
+			if event.kind == "status" and event.status == "warded" and event.skill == "t_shell" then
+				wrapped = true
+			end
+		end
+		T.ok(wrapped, "it wrapped itself")
+		T.near(b.barrier, b.maxHp * 0.2, 1e-6, "a fifth of its health")
+		T.eq(b.hp, b.maxHp, "nothing struck it yet")
 	end)
 
 	T.test("a pool left behind bites whoever stays in it every tick until it dries up", function()

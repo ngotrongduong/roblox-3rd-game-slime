@@ -12,7 +12,7 @@ type Rng = typeof(Rng.new(0))
 -- A boss's area special (kind "area", docs/WEAPONS.md §5e) is fixed on the ground as its charge begins: one part (a spot
 -- each for "spots"), each at (x, z) facing (dx, dz); `on` the foe a spot was put under (struck alone in a fight with no
 -- places). Its sizes are its skill's (`key`).
-export type Part = { x: number, z: number, dx: number, dz: number, on: string? }
+export type Part = { x: number, z: number, dx: number, dz: number, on: string?, beside: boolean? }
 export type Zone = { key: string, shape: string, parts: { Part } }
 export type Unit = {
 	id: string,
@@ -1312,8 +1312,18 @@ local function zoneOf(fight: Fight, u: Unit, target: Unit, key: string): Zone
 	else
 		dx, dz = dx / d, dz / d
 	end
+	if s.back then
+		-- (a cone or a line behind the caster, away from the foe it faces)
+		dx, dz = -dx, -dz
+	end
 	local parts: { Part } = {}
-	if s.shape == "spots" then
+	if s.lanes then
+		-- (`lanes` lines side by side, `gap` studs between their middles, the middle one through its aim)
+		for index = 1, s.lanes do
+			local off = (index - (s.lanes + 1) / 2) * s.gap
+			table.insert(parts, { x = u.x + dz * off, z = u.z - dx * off, dx = dx, dz = dz, beside = off ~= 0 })
+		end
+	elseif s.shape == "spots" then
 		local foes = foesOf(fight, u)
 		table.sort(foes, function(a, b)
 			if s.at == "far" then
@@ -1332,10 +1342,11 @@ local function zoneOf(fight: Fight, u: Unit, target: Unit, key: string): Zone
 	return { key = key, shape = s.shape, parts = parts }
 end
 
--- Whether `foe` stands on one part of the ground (always outside the positional mode, but for a spot put under another).
+-- Whether `foe` stands on one part of the ground (always outside the positional mode, but for a spot put under another
+-- and for the side lanes, so a foe is struck once).
 local function onPart(fight: Fight, s: any, part: Part, foe: Unit): boolean
 	if not fight.moves then
-		return part.on == nil or part.on == foe.id
+		return not part.beside and (part.on == nil or part.on == foe.id)
 	end
 	return inPart(s, part, foe.x, foe.z, 0)
 end
@@ -1498,6 +1509,11 @@ local function skill(fight: Fight, attacker: Unit, target: Unit, events: { Event
 	local extra = { skill = key }
 	if s.kind == "area" then
 		letGo(fight, attacker, target, key, events)
+	elseif s.kind == "shell" then
+		-- (it wraps itself in a shell of `share` of its health for `seconds`: struck off before its health; the client
+		-- draws it as it draws a guard, its release on the caster)
+		table.insert(events, { kind = "guard", from = attacker.id, to = attacker.id, skill = key })
+		giveBarrier(fight, attacker, attacker, attacker.maxHp * s.share, s.seconds, events, key)
 	elseif s.kind == "bomb" then
 		-- (it bursts round its target and is spent: a "fallen" of its own, so it drops as any monster that falls)
 		explode(fight, attacker, target.x, target.z, s.radius, s.factor, key, events)

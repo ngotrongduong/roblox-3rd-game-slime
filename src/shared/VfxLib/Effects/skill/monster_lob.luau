@@ -137,6 +137,78 @@ local variants = {
 			launch("fizz", "acid_fizz_flip", nil, 2, { role = "keep" }),
 		},
 	},
+	-- spark_lob (the Ember Lava's Emberclot): a glossy clot of molten lava spat in an arc, embers streaming off it, a
+	-- little fire pop at its mouth as it leaves
+	spark_lob = {
+		projectile = {
+			name = "clot",
+			texture = "droplet_gloss",
+			color = { { 255, 170, 60 }, { 240, 110, 30 } },
+			size = { { 0, 1.3 }, { 1, 1.4 } },
+			transparency = { { 0, 0 }, { 0.9, 0 }, { 1, 1 } },
+			rotation = { 180, 180 },
+			lightEmission = 0.4,
+			zOffset = 2,
+			seconds = FLIGHT,
+			arc = 5,
+			riders = {
+				{
+					name = "embers",
+					texture = "embers_fly",
+					color = { { 255, 210, 100 }, { 255, 110, 30 } },
+					life = { 0.3, 0.45 },
+					size = { { 0, 0.45 }, { 1, 0 } },
+					transparency = { { 0, 0 }, { 1, 0.3 } },
+					speed = { 0.5, 1.5 },
+					spread = { 180, 180 },
+					accel = { 0, 2, 0 },
+					lightEmission = 1,
+					brightness = 3,
+					stream = { from = 0, to = FLIGHT, rate = { 40, 40 } },
+				},
+			},
+		},
+		pieces = {
+			launch("pop", "fire_pop_small_flip", nil, 2, { role = "keep", lightEmission = 0.3 }),
+		},
+	},
+	-- meteor_rain (the Ember Lava's Calderos): a black rock of glowing crust hurled up in a high arc, tumbling, flames
+	-- curling off it, a dark smoke puff at its mouth (the fireballs of its special then fall on the target)
+	meteor_rain = {
+		projectile = {
+			name = "rock",
+			texture = "cg_ember_rocks",
+			role = "keep",
+			size = { { 0, 1.6 }, { 1, 1.8 } },
+			transparency = { { 0, 0 }, { 0.9, 0 }, { 1, 1 } },
+			rotSpeed = { -240, 240 },
+			flipbook = { layout = "Grid2x2", mode = "Loop", fps = { 0, 0 }, random = true },
+			zOffset = 2,
+			seconds = FLIGHT,
+			arc = 8,
+			riders = {
+				{
+					name = "flames",
+					texture = "fire_curl_d_flip",
+					role = "keep",
+					life = { 0.25, 0.35 },
+					size = { { 0, 1 }, { 1, 0.5 } },
+					transparency = { { 0, 0.2 }, { 0.7, 0.3 }, { 1, 1 } },
+					speed = { 0.3, 1 },
+					spread = { 180, 180 },
+					rotation = { 0, 359 },
+					flipbook = FOUR,
+					lightEmission = 0.3,
+					stream = { from = 0, to = FLIGHT, rate = { 30, 30 } },
+				},
+			},
+		},
+		pieces = {
+			launch("puff", "smoke_dark_small_flip", { { 70, 55, 50 }, { 45, 38, 36 } }, 2.2, {
+				flipbook = { layout = "Grid8x8", mode = "OneShot" },
+			}),
+		},
+	},
 }
 
 return {
@@ -158,6 +230,8 @@ return {
 		"pollen",
 		"seed",
 		"toxic",
+		"lava",
+		"fire",
 	},
 	blend = "normal",
 	palette = {},
@@ -168,9 +242,9 @@ return {
 	variants = variants,
 	defaultVariant = "pollen_volley",
 	source = {
-		from = "Goo Lineage V2 (2026-11-26): Sunny Meadow's and the Mushroom Grove's lobbed boss specials (Mossgorge, Thornmaw, Veilgullet)",
+		from = "Goo Lineage V2 (2026-11-26): Sunny Meadow's and the Mushroom Grove's lobbed boss specials (Mossgorge, Thornmaw, Veilgullet), then the Ember Lava's (Emberclot, Calderos)",
 		art = "the library's pictures (ASSETS.md families), owner art kept as drawn (gooBlob, acidDrop)",
 		licence = "the owner's own, free Creator Store and ChatGPT pictures already in the library",
 	},
-	notes = 'VfxLib.play("skill.monster_lob", landingPosition, { from = mouthPosition, scale = bossScale, variant = key }): flies about 0.3 s (markers.impact) in an arc 5 studs high; play skill.monster_special of the same variant at the landing then. Without opts.from only the mouth puff plays. Variants: pollen_volley (a green pollen pod), buried_seed (a dark seed), veil_spill (a blob of toxic slime; it flies 0.6 s in an arc 6 studs high, its own markers.impact).',
+	notes = 'VfxLib.play("skill.monster_lob", landingPosition, { from = mouthPosition, scale = bossScale, variant = key }): flies about 0.3 s (markers.impact) in an arc 5 studs high; play skill.monster_special of the same variant at the landing then. Without opts.from only the mouth puff plays. Variants: pollen_volley (a green pollen pod), buried_seed (a dark seed), veil_spill (a blob of toxic slime; it flies 0.6 s in an arc 6 studs high, its own markers.impact), spark_lob (a clot of molten lava), meteor_rain (a burning rock in an arc 8 studs high).',
 }
