@@ -15,7 +15,8 @@ return {
 	-- specials carry `windup` (Config.Combat.Skills): they are called that early, so their charge plays whole; a regular
 	-- monster's attacking special a shorter one, for a readable tell before it pops (Fx.Pop).
 	Skills = {
-		-- the Meadow
+		-- the Meadow (its bosses' areas made about 1.3x wider, 2026-11-26, the owner: "tăng diện tích cho những đòn AOE",
+		-- so the slimes at the edge are caught more often)
 		burr_roll = { kind = "multi", name = "Burr Roll", every = 4, factor = 0.7, hits = 2, windup = 0.6 },
 		honey_lance = { kind = "single", name = "Honey Lance", every = 4, factor = 1.8, windup = 0.6 },
 		seed_volley = { kind = "multi", name = "Seed Volley", every = 4, factor = 0.5, hits = 3, windup = 0.6 },
@@ -29,7 +30,7 @@ return {
 			shape = "spots",
 			at = "far",
 			count = 1,
-			radius = 4,
+			radius = 5.5,
 			windup = 1,
 			travel = 0.3,
 			factor = 1.6,
@@ -43,8 +44,8 @@ return {
 			name = "Root Lash",
 			shape = "cone",
 			at = "target",
-			angle = 70,
-			length = 12,
+			angle = 90,
+			length = 15,
 			windup = 1.2,
 			travel = 0.3,
 			factor = 1.3,
@@ -59,7 +60,7 @@ return {
 			shape = "spots",
 			at = "far",
 			count = 2,
-			radius = 4,
+			radius = 5.5,
 			windup = 1.2,
 			travel = 0.7,
 			factor = 1.1,
@@ -73,8 +74,8 @@ return {
 			name = "Briar Arc",
 			shape = "cone",
 			at = "target",
-			angle = 110,
-			length = 13,
+			angle = 130,
+			length = 16,
 			windup = 1.4,
 			travel = 0.3,
 			factor = 1.4,
@@ -87,7 +88,7 @@ return {
 			shape = "spots",
 			at = "far",
 			count = 2,
-			radius = 4.5,
+			radius = 6,
 			windup = 1,
 			travel = 0.8,
 			factor = 1.5,
@@ -98,8 +99,8 @@ return {
 			name = "Spine Ring",
 			shape = "ring",
 			at = "self",
-			inner = 5,
-			radius = 13,
+			inner = 4,
+			radius = 16,
 			windup = 1.5,
 			travel = 0.4,
 			factor = 1.2,
@@ -115,8 +116,8 @@ return {
 			name = "Thorn Charge",
 			shape = "line",
 			at = "target",
-			length = 20,
-			width = 7,
+			length = 24,
+			width = 9,
 			windup = 1.4,
 			travel = 0.5,
 			rush = 14,
@@ -130,7 +131,7 @@ return {
 			name = "Bramble Burst",
 			shape = "circle",
 			at = "self",
-			radius = 11,
+			radius = 14,
 			windup = 1.2,
 			travel = 0.3,
 			factor = 0.8,
@@ -960,7 +961,8 @@ return {
 	-- and its attack times RoleAttack (tools/balance/class_sim.luau `bosses`, at the level a team's waves allow: a
 	-- mini-boss beaten about 90% of the time, a boss about half; the owner, 2026-11-26: "boss khó đánh là đương nhiên ...
 	-- tỷ lệ thắng chừng 50% là được rồi")
-	RoleAttack = { miniboss = 15, boss = 4.5 },
+	-- (lowered after the wider areas and slower dodging: they strike more often, each a little softer)
+	RoleAttack = { miniboss = 12.5, boss = 3.8 },
 	-- ===== Monster system V2, milestone 1 (docs/MONSTER-SYSTEM-V2.md §3-§7; the numbers are first values) =====
 	-- From which dungeon level things join the waves: a monster def with `unlock = "NewRegulars"` (Maps), elites, a second
 	-- elite on TwoEliteWaves.

@@ -1,5 +1,17 @@
 # Status
 
+## 2026-11-26 — bosses: wider areas, slimes dodge less well (the owner, after watching fights)
+
+- The owner: the slimes dodged the bosses so well they were hardly hurt; "tăng diện tích cho những đòn AOE và giảm độ
+  thông minh trong việc né đòn của slime xuống một chút". Done: every Meadow boss area about 1.3x wider (`docs/WEAPONS.md`
+  §5e); a slime sees a mark only 0.5 s after it is laid and an area's part at all 70% of the time
+  (`Config.Classes.Stand.DodgeReact`, `DodgeChance`, `Combat.markedOf`). Each blow a little softer to keep his win rates
+  (`RoleAttack` mini-boss 15 to 12.5, boss 4.5 to 3.8).
+- Proved: `check.ps1` CHECK OK (899); TYPES OK on Combat; `class_sim.luau 40 bosses`: the slimes are struck by a boss's
+  special about twice as often (Bramblehorn 5-7 to 11-13 a fight for GWRH and GMMH), mini-bosses beaten about 90%,
+  bosses about 53%.
+- Not verified: seen in Studio; `class_sim dungeon` best levels not measured again; phones.
+
 ## 2026-11-26 — boss skills, step 4: the Sunny Meadow (the owner: "Duyệt, làm bước 4")
 
 - The Meadow's bosses fight with their plan's skill sets (`docs/WEAPONS.md` §5e "The Sunny Meadow"): Rotbloom's

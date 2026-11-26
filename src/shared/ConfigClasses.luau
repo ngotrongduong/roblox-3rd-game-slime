@@ -455,6 +455,10 @@ return {
 		-- a foe's telegraphed special (one with a `windup`) about to land on it, when it can get out before the blow lands,
 		-- and waits there until it has; never out of a blow aimed at itself (it is struck wherever it goes).
 		DodgeMargin = 1.5,
+		-- Not too sharp (the owner, 2026-11-26: "giảm độ thông minh trong việc né đòn của slime xuống một chút"): it sees
+		-- a mark DodgeReact seconds after it is laid, and an area special's part only DodgeChance of the time.
+		DodgeReact = 0.5,
+		DodgeChance = 0.7,
 	},
 	-- Whom each class strikes (the class brains, step 2, the owner 2026-11-26; docs/WEAPONS.md §5c). Positional fights only.
 	-- A foe's score: 1, less `Near` for each stud it stands past the striker's reach, plus by class each weight times:

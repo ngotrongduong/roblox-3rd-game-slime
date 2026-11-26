@@ -2616,11 +2616,25 @@ end
 -- a bomb; not when `u` is that target: it is struck wherever it goes) or round itself (an "all"), or an area special's
 -- fixed ground, charging or on its way (its target too may step off it). Nil when there is none. (A binder's puddle only
 -- slows: not worth leaving the fight for.)
+-- It is not sharp-witted (the owner, 2026-11-26: the slimes dodged too well): it sees a mark only DodgeReact seconds
+-- after it was laid, and an area special's part at all only DodgeChance of the time (rolled once a slime a part).
 local function markedOf(fight: Fight, u: Unit): (number?, number?, boolean?)
-	local margin = Config.Classes.Stand.DodgeMargin
+	local S = Config.Classes.Stand
+	local margin = S.DodgeMargin
 	local rate = walkRate(fight, u)
-	local function off(s: any, part: Part, left: number): (number?, number?, boolean?)
-		if inPart(s, part, u.x, u.z, margin) then
+	local function off(s: any, part: Part, left: number, laid: number, fixed: boolean?): (number?, number?, boolean?)
+		if laid >= S.DodgeReact - 1e-6 and inPart(s, part, u.x, u.z, margin) then
+			if fixed then
+				local held: any = part
+				local seen = held.seen or {}
+				held.seen = seen
+				if seen[u] == nil then
+					seen[u] = fight.rng:next() < S.DodgeChance
+				end
+				if not seen[u] then
+					return nil, nil, nil
+				end
+			end
 			local ex, ez = exitOf(s, part, u.x, u.z, margin)
 			local on = inPart(s, part, u.x, u.z, 0)
 			-- (just off it, it waits there to the end, never walking back in at the last moment)
@@ -2632,7 +2646,9 @@ local function markedOf(fight: Fight, u: Unit): (number?, number?, boolean?)
 	end
 	for _, each in fight.strikes do
 		if each.owner.side ~= u.side then
-			local ex, ez, on = off((Config.Combat.Skills :: any)[each.key], each.part, each.at - fight.seconds)
+			-- (on its way: its charge is over, long enough to be seen)
+			local ex, ez, on =
+				off((Config.Combat.Skills :: any)[each.key], each.part, each.at - fight.seconds, math.huge, true)
 			if ex then
 				return ex, ez, on
 			end
@@ -2647,10 +2663,11 @@ local function markedOf(fight: Fight, u: Unit): (number?, number?, boolean?)
 			else nil
 		if s and s.windup then
 			local left = math.max(foe.cooldown, 0)
+			local laid = if foe.picks then fight.seconds - foe.specialAt else s.windup - left
 			local zone = foe.zone
 			if s.kind == "area" and zone then
 				for index, part in zone.parts do
-					local ex, ez, on = off(s, part, left + (s.travel or 0) + (index - 1) * (s.stagger or 0))
+					local ex, ez, on = off(s, part, left + (s.travel or 0) + (index - 1) * (s.stagger or 0), laid, true)
 					if ex then
 						return ex, ez, on
 					end
@@ -2665,7 +2682,7 @@ local function markedOf(fight: Fight, u: Unit): (number?, number?, boolean?)
 					part, r = { x = prey.x, z = prey.z, dx = 1, dz = 0 }, s.radius or Config.Dungeon.Move.SplashStuds
 				end
 				if part then
-					local ex, ez, on = off({ shape = "circle", radius = r }, part, left)
+					local ex, ez, on = off({ shape = "circle", radius = r }, part, left, laid)
 					if ex then
 						return ex, ez, on
 					end

@@ -305,7 +305,9 @@ GGHA 22 -> 23, RRRR 18, WRMA 17 unchanged, GWRH wood 24 -> 23, GWRH bramble 40 -
   `Config.Classes.Stand.DodgeMargin` (1.5) studs past its edge, if its walk gets it there before the blow lands, and
   waits there until it has (`Combat` `markedOf`, the first move of `stand`). A blow it cannot get out of in time is not
   run from; the target is struck wherever it goes; a Guardian holds its line. A slime winding up its own blow stands
-  still as before. A binder's puddle only slows, so it is not run from.
+  still as before. A binder's puddle only slows, so it is not run from. Not too sharp (the owner, 2026-11-26: the
+  slimes dodged too well): a slime sees a mark only `DodgeReact` (0.5) s after it is laid, and an area special's part
+  at all `DodgeChance` (0.7) of the time, rolled once a slime a part.
 - **Help for a team-mate** (`Config.Classes.Aim`): a foe after a team-mate under half health (`HurtBelow`) or after a
   team-mate that 2 foes or more are on (`MobCount`) scores more: Guardian hurt 1 and mobbed 1.5, Warrior mobbed 0.5,
   Ranger hurt 1, Mage and Alchemist hurt 0.5. A fighter's own trouble counts as `me`, not here.
@@ -349,7 +351,10 @@ and Root Snare (a spot under the farthest slime). Two new ones from the owner's 
 Root Lash (a cone, knocked back and slowed) and Pollen Volley (two pods lobbed onto the farthest), and the Thornmaw (boss)
 with Briar Arc (a wide cone, knocked back), Spine Ring (a ring round itself, close in or far off safe, when two stand on
 it) and Buried Seed (two seeds onto the farthest that burst 0.8 s later). A map's two mini-bosses and two bosses take
-turns by dungeon level, odd levels the first (`Dungeon.plan`, only those whose look has a mesh). Measure: `lune run
+turns by dungeon level, odd levels the first (`Dungeon.plan`, only those whose look has a mesh). Their areas are wide
+(the owner, 2026-11-26: "tăng diện tích cho những đòn AOE", so the slimes at the edge are caught): Pollen Shockwave 15,
+Bramble Burst 14, Spine Ring 4 to 16, cones 90° x 15 and 130° x 16, Thorn Charge 24 x 9, spots 5.5 to 6. Their attack
+is x12.5 a mini-boss, x3.8 a boss (`RoleAttack`): a mini-boss beaten about 90%, a boss about 53%. Measure: `lune run
 tools/balance/class_sim.luau 40 bosses [level] [map]`.
 Tests: `tests/spec/boss_area.luau`. A special picked by the fight needs no `every` (a Studio run crashed on one
 without it).
