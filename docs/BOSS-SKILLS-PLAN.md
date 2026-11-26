@@ -180,7 +180,7 @@ hình phẳng; máy yếu không có đèn từ hiệu ứng; World Boss giữ t
 | 1 | Động cơ phía máy chủ: 3 giai đoạn, các hình vùng khóa chỗ, chọn chiêu theo tình huống, slime né mọi hình | test Lune (trong vùng trúng, ngoài vùng trượt, bước ra kịp thì né, máu mất đúng lúc va chạm); class_sim trước/sau (trận vẫn ~40 s, tỉ lệ thắng) |
 | 2 | Phía người xem: vẽ 3 giai đoạn từ dữ liệu, các hình đánh dấu, phản ứng trên slime | chạy thử trong Studio, chụp từng giai đoạn |
 | 3 | Làm mẫu trọn Bramblehorn (3 chiêu, hiệu ứng riêng) | chủ game xem trong Studio (tôi mở sẵn trận và đưa nhân vật tới), duyệt kiểu dáng |
-| 4 | Từng vùng: Meadow → Grove → Lava → Ice (boss cũ làm lại + boss mới vào trận) | mỗi vùng: test, class_sim (Mini Boss thắng 80-90%, Boss vùng 65-75%), xem trong Studio, chủ game xem |
+| 4 | Từng vùng: Meadow → Grove → Lava → Ice (boss cũ làm lại + boss mới vào trận) | mỗi vùng: test, class_sim `bosses` (Mini Boss thắng 80-90%, Boss vùng chừng 50%: chủ game 2026-11-26 "boss khó đánh là đương nhiên ... tỷ lệ thắng chừng 50% là được rồi"), xem trong Studio, chủ game xem |
 | 5 | Pha theo máu, gọi quái phụ, nổi điên 120 s | test + class_sim |
 | 6 | King Goo, Queen Nyx cùng Heart Raid | sau khi bước 4-5 xong |
 

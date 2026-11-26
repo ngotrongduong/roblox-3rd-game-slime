@@ -115,13 +115,13 @@ end
 
 -- The stats of a monster of this level and role in this wave: an even slime of the level (every stat level / 4, HP
 -- x HpPerLevel, as the world's packs) times its role's RoleFactor and the power of `runLevel` (its own level when left
--- out), HP times RoleHp, attack and HP x WaveGrowth^(wave - 1).
+-- out), HP times RoleHp and attack times RoleAttack, attack and HP x WaveGrowth^(wave - 1).
 function Dungeon.stats(level: number, role: string?, wave: number, runLevel: number?): typeof(Stats.starter())
 	local factor = (D.RoleFactor :: any)[role or ""] or D.RoleFactor.swarmer
 	local share = level / #Stats.Keys * factor * Dungeon.power(runLevel or level)
 	local grow = D.WaveGrowth ^ (wave - 1)
 	return {
-		attack = share * grow,
+		attack = share * grow * ((D.RoleAttack :: any)[role or ""] or 1),
 		defence = share,
 		speed = share,
 		hp = math.max(1, share * Config.Stats.HpPerLevel * ((D.RoleHp :: any)[role or ""] or 1) * grow),
@@ -173,7 +173,7 @@ function Dungeon.monster(
 end
 
 -- The monsters of one wave of dungeon level `level`, in the order they come. Wave 5 is the mini-boss alone (MiniBossAbove the
--- main level), wave 10 the boss alone (BossAbove); the others draw from every def that is no mini-boss or boss until the
+-- main level), wave 10 the boss alone (BossAbove), a map's two of a role taking turns by level; the others draw from every def that is no mini-boss or boss until the
 -- budget is spent, and stop at the first def that would not fit (it does not look for a cheaper one). A crowd's monster
 -- stands within NearSpread of the main level NearShare of the time, else anywhere in the level's band; never on wave 1, and
 -- at most one a wave above the near levels. The same seed makes the same wave.
@@ -197,11 +197,20 @@ function Dungeon.plan(
 	local main = Dungeon.mainLevel(level)
 	if kind ~= "normal" then
 		local above = if kind == "boss" then D.BossAbove else D.MiniBossAbove
+		-- (a map with two of the role takes them in turn by level, among those whose look has a mesh; the first
+		-- when none has)
+		local first: any, ready: { any } = nil, {}
 		for _, def in defs do
 			if def.role == kind then
-				table.insert(out, Dungeon.monster(def, main + above, wave, "m" .. wave .. "-1", nil, main))
-				break
+				first = first or def
+				if looks[def.id] and looks[def.id].mesh then
+					table.insert(ready, def)
+				end
 			end
+		end
+		local def = if #ready > 0 then ready[(level - 1) % #ready + 1] else first
+		if def then
+			table.insert(out, Dungeon.monster(def, main + above, wave, "m" .. wave .. "-1", nil, main))
 		end
 		return out
 	end

@@ -8,7 +8,8 @@
 --     of wins (it attacks on odd seeds, defends on even ones), its healing as a share of the damage it took, the length.
 --   tiers: each tier's team against the same team with Common weapons, at the same slime stats and at the same Arena power
 --     (the Common slimes get the level points the better weapons add, as the Arena's matching counts them).
---   lune run tools/balance/class_sim.luau [seeds] [part] [slimeLevel]
+--   bosses: each of the map's bosses and mini-bosses met by mixed teams at their best level (the share beaten).
+--   lune run tools/balance/class_sim.luau [seeds] [part] [slimeLevel] [map]
 -- (a team is its letters: G guardian, W warrior, R ranger, M mage, H healer, A alchemist, B a Brawler with no weapon;
 -- `part` is dungeon, teams, tiers or tactics, the first three when left out; the slimes are level 20 when slimeLevel is left out)
 local process = require("@lune/process")
@@ -25,7 +26,7 @@ local LEVEL = tonumber(process.args[3]) or 20
 local D = Config.Dungeon
 local K = Config.Classes
 local STEP = Config.Zombies.FightStepSeconds
-local MAP = "meadow"
+local MAP = process.args[4] or "meadow"
 -- (the squad's tactic in the dungeon runs: the `tactics` part tries each, the others fight Balanced)
 local TACTIC = "balanced"
 local LETTERS = { G = "guardian", W = "warrior", R = "ranger", M = "mage", H = "healer", A = "alchemist" }
@@ -125,8 +126,9 @@ local function count(fight: any, events: { any }, tally: any, classOf: { [string
 	end
 end
 
--- One 10-wave run at this dungeon level, spawning as in play (dungeon_sim): the waves it cleared (D.Waves: all).
-local function dungeonRun(letters: string, tier: string, level: number, seed: number, tally: any): number
+-- One 10-wave run at this dungeon level, spawning as in play (dungeon_sim): the waves it cleared (D.Waves: all). `pick`
+-- names the def that comes on the mini-boss's or the boss's wave instead of the one the level gives (the `bosses` part).
+local function dungeonRun(letters: string, tier: string, level: number, seed: number, tally: any, pick: any?): number
 	local rng = Rng.new(seed)
 	local squad = team(letters, tier, "s", seed, false)
 	local classOf = {}
@@ -137,6 +139,12 @@ local function dungeonRun(letters: string, tier: string, level: number, seed: nu
 	fight.open = true
 	for wave = 1, D.Waves do
 		local queue = Dungeon.plan(MAP, level, wave, seed * 31)
+		local kind = Dungeon.waveKind(wave)
+		if pick and pick[kind] then
+			local main = Dungeon.mainLevel(level)
+			local above = if kind == "boss" then D.BossAbove else D.MiniBossAbove
+			queue = { Dungeon.monster(pick[kind], main + above, wave, "m" .. wave .. "-1", nil, main) }
+		end
 		local next = 1
 		local sinceSpawn = D.SpawnSeconds
 		local started = fight.seconds
@@ -160,10 +168,35 @@ local function dungeonRun(letters: string, tier: string, level: number, seed: nu
 				next += 1
 				sinceSpawn = 0
 			end
-			count(fight, Combat.step(fight, STEP), tally, classOf)
+			local events = Combat.step(fight, STEP)
+			if pick and pick[kind] then
+				for _, event in events do
+					if event.kind == "hit" and event.amount and not classOf[event.from] then
+						tally.bossDamage = (tally.bossDamage or 0) + event.amount
+						tally.bossBlows = (tally.bossBlows or 0) + 1
+						if event.skill then
+							tally.bossSkills = (tally.bossSkills or 0) + 1
+						end
+					end
+				end
+			end
+			count(fight, events, tally, classOf)
 			if fight.winner == "foe" or fight.seconds - started > Config.Zombies.FightMaxSeconds then
 				return wave - 1
 			end
+		end
+		if pick and pick[kind] then
+			-- (how the picked one's wave went: its seconds and the squad's HP left as it fell)
+			local left, most = 0, 0
+			for _, u in fight.units do
+				if u.side ~= "foe" then
+					left += math.max(0, u.hp)
+					most += u.maxHp or u.hp
+				end
+			end
+			tally.bossSeconds = (tally.bossSeconds or 0) + fight.seconds - started
+			tally.bossLeft = (tally.bossLeft or 0) + left / math.max(1e-9, most)
+			tally.bossWon = (tally.bossWon or 0) + 1
 		end
 		for _ = 1, math.floor(D.PauseSeconds / STEP) do
 			Combat.step(fight, STEP)
@@ -257,6 +290,65 @@ if PART == nil or PART == "dungeon" then
 				tally.healed / SEEDS
 			)
 		)
+	end
+	print("")
+end
+
+-- Each boss and mini-boss of the map (the boss skills plan's measure: a mini-boss beaten 80-90% of the time, a boss
+-- 65-75%): mixed teams at their best level, every run meeting that one on its wave; the share of the runs that reach
+-- its wave and beat it. Only asked for by name.
+if PART == "bosses" then
+	print(string.format("## Bosses (%s), slimes level %d, %d seeds; beaten / reached at the team's best level", MAP, LEVEL, SEEDS))
+	print("")
+	local defs = {}
+	for _, def in (D.Maps :: any)[MAP].monsters do
+		if def.role == "miniboss" or def.role == "boss" then
+			table.insert(defs, def)
+		end
+	end
+	local head, line = "| team | best level |", "|---|---|"
+	for _, def in defs do
+		head ..= " " .. def.name .. " (" .. def.role .. ") |"
+		line ..= "---|"
+	end
+	print(head)
+	print(line)
+	for _, row in { { "GWRH", "wood" }, { "GMMH", "wood" }, { "WRMA", "wood" }, { "GGHA", "wood" } } do
+		-- (the level the team's waves allow: found with the bosses as they were before the boss skills plan, which
+		-- never stopped a run, so the boss's own strength does not move the level it is measured at)
+		local roleAttack, roleHp = D.RoleAttack, D.RoleHp
+		D.RoleAttack, D.RoleHp = {}, { miniboss = 3, boss = 5 }
+		local best = math.max(1, bestLevel(row[1], row[2]))
+		D.RoleAttack, D.RoleHp = roleAttack, roleHp
+		local out = string.format("| %s | %d |", row[1], best)
+		for _, def in defs do
+			local wave = if def.role == "boss" then D.BossWave else D.MiniBossWave
+			local reached, beaten = 0, 0
+			local tally = newTally()
+			-- (the other of the two roles as it was before, so the runs reach this one's wave as often as the waves allow)
+			local other = if def.role == "boss" then "miniboss" else "boss"
+			local oldHp = { miniboss = 3, boss = 5 }
+			local attack, hp = D.RoleAttack[other], D.RoleHp[other]
+			D.RoleAttack[other], D.RoleHp[other] = 1, oldHp[other]
+			for seed = 1, SEEDS do
+				local done = dungeonRun(row[1], row[2], best, seed, tally, { [def.role] = def })
+				reached += if done >= wave - 1 then 1 else 0
+				beaten += if done >= wave then 1 else 0
+			end
+			D.RoleAttack[other], D.RoleHp[other] = attack, hp
+			local won = math.max(1, tally.bossWon or 0)
+			out ..= string.format(
+				" %.0f%% (%d), %.0f s, %.0f%% HP left, %.0f blows (%.0f skill) %.0f dmg |",
+				beaten / math.max(1, reached) * 100,
+				reached,
+				(tally.bossSeconds or 0) / won,
+				(tally.bossLeft or 0) / won * 100,
+				(tally.bossBlows or 0) / SEEDS,
+				(tally.bossSkills or 0) / SEEDS,
+				(tally.bossDamage or 0) / SEEDS
+			)
+		end
+		print(out)
 	end
 	print("")
 end

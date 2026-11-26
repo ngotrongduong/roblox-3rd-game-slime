@@ -1,5 +1,28 @@
 # Status
 
+## 2026-11-26 — boss skills, step 4: the Sunny Meadow (the owner: "Duyệt, làm bước 4")
+
+- The Meadow's bosses fight with their plan's skill sets (`docs/WEAPONS.md` §5e "The Sunny Meadow"): Rotbloom's
+  Pollen Shockwave is now a 3-phase circle round itself; two new monsters join, **Mossgorge** (mini-boss: Root Lash
+  cone with a throw and slow, Pollen Volley lobbed onto two far slimes) and **Thornmaw** (boss: Briar Arc cone, Spine
+  Ring round itself, Buried Seed sprouting under two far slimes). A map's two mini-bosses and two bosses take turns by
+  level (`Dungeon.plan`, only the ones whose model is loaded). Their bodies wear a real material, never plastic
+  (the owner: "không dùng texture plastic"): Mossgorge Grass, Thornmaw Wood (a look's `material` in `ClipRig`).
+- Bosses hit harder (the owner: "boss khó đánh là đương nhiên ... tỷ lệ thắng chừng 50% là được rồi"): a new
+  `RoleAttack` (mini-boss x15, boss x4.5), HP unchanged. The dungeon is harder for it and stays so, as he said.
+- Proved: `check.ps1` CHECK OK (899; boss_area: every Meadow boss lands each of its specials, the turn-taking);
+  TYPES OK on Dungeon and ClipRig; `class_sim.luau 40 bosses` (new part, 4 teams at their best level): mini-bosses
+  beaten about 90% (Rotbloom 90-100%, Mossgorge 48-100%), bosses about 50% (Bramblehorn 17-67%, Thornmaw 34-57%),
+  boss fights 45-75 s. `class_sim 40 dungeon` best levels: GWRH 23 to 20, GMMH 25 to 19, GGHA 23 to 19, bramble GWRH
+  40 to 31, AAAA 7 to 12. A Studio run in MapWork (the boss and mini wave on wave 1 in the place only, never
+  committed): Thornmaw's three skills and Mossgorge's two seen in turn, bark matte Wood and moss Grass; no new errors.
+  Videos: `C:\tmp\thornmaw-skills.mp4`, `C:\tmp\mossgorge-skills.mp4`.
+- To the VFX library: `hit.green_moss`, `hit.green_thorn`, `skill.monster_lob` and the five new skill variants went
+  in through a library session (library main 7c48f39), the four regulars' game-only variants folded in first.
+- Not verified: the owner's look; Rotbloom and Bramblehorn not filmed this round; phones. The Mini Boss stays near 90%
+  (the 50% is read as the region boss only).
+- Next: the Mushroom Grove, then Lava and Ice, the same way.
+
 ## 2026-11-26 — boss skills, step 3: the Bramblehorn pilot (the owner: "Làm bước 3")
 
 - The Bramblehorn fights with its plan's three skills, picked by the fight (`Config.Dungeon.Skills`, `docs/WEAPONS.md`

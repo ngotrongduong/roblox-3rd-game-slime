@@ -21,7 +21,92 @@ return {
 		seed_volley = { kind = "multi", name = "Seed Volley", every = 4, factor = 0.5, hits = 3, windup = 0.6 },
 		bloom_mend = { kind = "mend", name = "Bloom Mend", every = 3, share = 0.6 },
 		bark_wall = { kind = "guard", name = "Bark Wall", every = 5, factor = 1, seconds = 3, defence = 1.3 },
-		root_snare = { kind = "single", name = "Root Snare", every = 5, factor = 1.6, stun = 1, windup = 1.2 },
+		-- The Rotbloom's second (its first, Pollen Shockwave, is Config.Combat.Skills.bloomshell): roots burst up under the
+		-- slime farthest from it and hold it fast.
+		root_snare = {
+			kind = "area",
+			name = "Root Snare",
+			shape = "spots",
+			at = "far",
+			count = 1,
+			radius = 4,
+			windup = 1,
+			travel = 0.3,
+			factor = 1.6,
+			stun = 1,
+			cooldown = 7,
+		},
+		-- The Mossgorge's (the Meadow's second mini-boss): its root hooks lash a cone in front of it, knocking the slimes
+		-- back with moss that slows them, and it lobs two pollen pods onto the slimes farthest away.
+		root_lash = {
+			kind = "area",
+			name = "Root Lash",
+			shape = "cone",
+			at = "target",
+			angle = 70,
+			length = 12,
+			windup = 1.2,
+			travel = 0.3,
+			factor = 1.3,
+			throw = 3,
+			slow = 0.3,
+			slowSeconds = 2,
+			cooldown = 7,
+		},
+		pollen_volley = {
+			kind = "area",
+			name = "Pollen Volley",
+			shape = "spots",
+			at = "far",
+			count = 2,
+			radius = 4,
+			windup = 1.2,
+			travel = 0.7,
+			factor = 1.1,
+			cooldown = 8,
+		},
+		-- The Thornmaw's (the Meadow's second boss): a wide arc of thorns in front of it, two seeds spat onto the slimes
+		-- farthest away that burst into brambles a while later, and a ring of spines round itself (close to it or far
+		-- off is safe) when two slimes stand in it.
+		briar_arc = {
+			kind = "area",
+			name = "Briar Arc",
+			shape = "cone",
+			at = "target",
+			angle = 110,
+			length = 13,
+			windup = 1.4,
+			travel = 0.3,
+			factor = 1.4,
+			throw = 3,
+			cooldown = 8,
+		},
+		buried_seed = {
+			kind = "area",
+			name = "Buried Seed",
+			shape = "spots",
+			at = "far",
+			count = 2,
+			radius = 4.5,
+			windup = 1,
+			travel = 0.8,
+			factor = 1.5,
+			cooldown = 9,
+		},
+		spine_ring = {
+			kind = "area",
+			name = "Spine Ring",
+			shape = "ring",
+			at = "self",
+			inner = 5,
+			radius = 13,
+			windup = 1.5,
+			travel = 0.4,
+			factor = 1.2,
+			throw = 2,
+			cooldown = 10,
+			least = 2,
+		},
 		-- Bramblehorn's three, picked by the fight (the boss skills plan's pilot, 2026-11-26): it charges down a lane through
 		-- its target, throwing aside whoever stands on it (the one at the end hardest), bursts thorns round itself when
 		-- slimes crowd it, and tosses the one in front of it over its back.
@@ -323,6 +408,36 @@ return {
 					speed = 2,
 					hp = 280,
 					kind = "bramblehorn",
+					drops = {
+						{ item = "coins", chance = 1, min = 300, max = 500 },
+					},
+				},
+				-- The Meadow's second mini-boss and boss (the owner's designs, docs/BOSS-SKILLS-PLAN.md §3): they take turns with
+				-- the first two by dungeon level (Dungeon.plan).
+				{
+					id = "green_moss",
+					skills = { "root_lash", "pollen_volley" },
+					name = "Mossgorge",
+					role = "miniboss",
+					attack = 5,
+					defence = 6,
+					speed = 1.6,
+					hp = 140,
+					kind = "melee",
+					drops = {
+						{ item = "coins", chance = 1, min = 150, max = 275 },
+					},
+				},
+				{
+					id = "green_thorn",
+					skills = { "briar_arc", "spine_ring", "buried_seed" },
+					name = "Thornmaw",
+					role = "boss",
+					attack = 7,
+					defence = 5,
+					speed = 1.8,
+					hp = 280,
+					kind = "melee",
 					drops = {
 						{ item = "coins", chance = 1, min = 300, max = 500 },
 					},
@@ -841,7 +956,11 @@ return {
 		bomber = 0.55,
 		binder = 0.55,
 	},
-	RoleHp = { miniboss = 3, boss = 5 },
+	RoleHp = { miniboss = 5, boss = 5 },
+	-- and its attack times RoleAttack (tools/balance/class_sim.luau `bosses`, at the level a team's waves allow: a
+	-- mini-boss beaten about 90% of the time, a boss about half; the owner, 2026-11-26: "boss khó đánh là đương nhiên ...
+	-- tỷ lệ thắng chừng 50% là được rồi")
+	RoleAttack = { miniboss = 15, boss = 4.5 },
 	-- ===== Monster system V2, milestone 1 (docs/MONSTER-SYSTEM-V2.md §3-§7; the numbers are first values) =====
 	-- From which dungeon level things join the waves: a monster def with `unlock = "NewRegulars"` (Maps), elites, a second
 	-- elite on TwoEliteWaves.
@@ -1992,7 +2111,8 @@ return {
 	-- client/ClipRig), `mesh` and `texture` its asset ids, `height` how tall it stands in studs (as it was built; a floater's
 	-- hover is in its moves), `shadow` for the mini-bosses and bosses, `turn` the degrees it is turned about its height so
 	-- its face looks where it goes (a few models came turned, as the concept pictures were three-quarter views; + brings a
-	-- face that looks to its left to the front). A look may instead name an Egg Heist creature
+	-- face that looks to its left to the front), `material` the real surface under its picture when Fabric
+	-- (Config.Weapons.Real.Monster) does not fit it (moss, bark; never plastic, the owner 2026-11-26). A look may instead name an Egg Heist creature
 	-- (`model` in ReplicatedStorage.MonsterKit moved by its `motion` module, shared/Creatures and client/CreatureRig, with
 	-- `hover`, `bob` and `bobHz` for a flyer) or `pieces` (rigid pieces turned about their joints, shared/MonsterMotion).
 	-- Every look's `height` (and its hover) is drawn this many times bigger: the monsters read small beside the 3-stud
@@ -2045,6 +2165,22 @@ return {
 			clips = "Bramblehorn",
 			mesh = 123517482780418,
 			texture = 113411905560648,
+			height = 10,
+			shadow = true,
+		},
+		green_moss = {
+			clips = "Mossgorge",
+			mesh = 128949584591581,
+			texture = 98194029347996,
+			material = "Grass",
+			height = 8,
+			shadow = true,
+		},
+		green_thorn = {
+			clips = "Thornmaw",
+			mesh = 117768882050969,
+			texture = 138019726780851,
+			material = "Wood",
 			height = 10,
 			shadow = true,
 		},
@@ -2532,6 +2668,50 @@ return {
 						release = "skill.monster_special",
 						at = "target",
 						variant = "horn_toss",
+					},
+				},
+			},
+			-- The Meadow's second mini-boss and boss (2026-11-26), each with its own art: the Mossgorge's root hooks lash a
+			-- cone and its pollen pods fly in an arc to burst on the back row; the Thornmaw slashes a wide arc of thorns,
+			-- spits seeds that sprout into brambles, and raises a ring of spines round itself.
+			green_moss = {
+				blow = "hit.green_moss",
+				fall = "hit.green_moss",
+				element = "meadow",
+				skills = {
+					root_lash = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						variant = "root_lash",
+					},
+					pollen_volley = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						fly = "skill.monster_lob",
+						variant = "pollen_volley",
+					},
+				},
+			},
+			green_thorn = {
+				blow = "hit.green_thorn",
+				fall = "hit.green_thorn",
+				element = "meadow",
+				skills = {
+					briar_arc = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						variant = "briar_arc",
+					},
+					buried_seed = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						fly = "skill.monster_lob",
+						variant = "buried_seed",
+					},
+					spine_ring = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						variant = "spine_ring",
 					},
 				},
 			},

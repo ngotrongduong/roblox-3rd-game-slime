@@ -110,6 +110,14 @@ local SNOW = { 165, 212, 255 }
 local FROST = { 70, 150, 245 }
 local FROST_CLOUD = { { 150, 200, 255 }, { 95, 160, 245 } }
 local LIME = { { 215, 255, 60 }, { 160, 240, 40 } }
+-- (Sunny Meadow's second pair of bosses, V2 step 4: moss, earth browns and pollen for Mossgorge; Thornmaw adds poison
+-- green and bark)
+local MOSS = { { 85, 135, 50 }, { 120, 165, 60 } }
+local EARTH = { 150, 120, 80 }
+local POLLEN = { { 215, 235, 95 }, { 180, 215, 70 } }
+local POISON = { { 155, 235, 55 }, { 115, 200, 40 } }
+local BARK = { { 135, 95, 55 }, { 100, 70, 42 } }
+local STILL = { layout = "Grid2x2", mode = "PingPong", fps = { 0, 0 }, random = true }
 
 local variants = {
 	-- THE FOUR NEW REGULARS (2026-11-22): the rings are 10 studs across on a 5-stud box, the game scales them to the studs
@@ -658,6 +666,340 @@ local variants = {
 		},
 	},
 
+	-- MOSSGORGE (meadow mini-boss, V2 step 4). Its specials and Thornmaw's are played on each ground part the game draws
+	-- (a spot of a cone, a lobbed spot, a ring), at the game's scale of the part: here a spot about 5 studs across.
+	-- root_lash: a root whip sweeping the ground (up to 4 spots along a cone): one root lying on the floor lashing a third
+	-- of a turn, a dark moss swoosh with it, a scuff of torn earth left behind, moss clumps and leaves flung, dust
+	root_lash = {
+		pieces = {
+			wave("whip", "goo_snare_vine_strip", { { 125, 92, 52 }, { 100, 125, 52 } }, 6.5, {
+				offset = { 0, 0.25, 0 },
+				life = { 0.4, 0.4 },
+				size = { { 0, 5.5 }, { 1, 6.5 } },
+				transparency = { { 0, 0 }, { 0.6, 0.05 }, { 1, 1 } },
+				rotation = { 0, 359 },
+				rotSpeed = { 330, 380 },
+				zOffset = 1,
+			}),
+			wave("swipe", "crescent_swoosh", { 70, 110, 40 }, 7, {
+				offset = { 0, 0.2, 0 },
+				life = { 0.3, 0.3 },
+				size = { { 0, 4.5 }, { 1, 7 } },
+				transparency = { { 0, 0.1 }, { 0.5, 0.3 }, { 1, 1 } },
+				rotation = { 0, 359 },
+				rotSpeed = { 300, 300 },
+			}),
+			wave("scuff", "crack_slit", { 85, 58, 32 }, 5, {
+				offset = { 0, 0.06, 0 },
+				life = { 1.4, 1.4 },
+				size = { { 0, 2 }, { 0.1, 5 }, { 1, 5 } },
+				transparency = { { 0, 0.1 }, { 0.7, 0.2 }, { 1, 1 } },
+				rotation = { 0, 359 },
+				zOffset = 0.3,
+			}),
+			fling("moss", "smoke_tufts_flip", MOSS, 6, { 6, 11 }, {
+				at = "ground",
+				offset = { 0, 0.5, 0 },
+				spread = { 60, 60 },
+				accel = { 0, -16, 0 },
+				size = { { 0, 1.2 }, { 1, 0.6 } },
+				flipbook = FOUR,
+			}),
+			fling(
+				"leaves",
+				"leaves_solid",
+				{ { 95, 160, 50 }, { 145, 190, 60 } },
+				7,
+				{ 7, 12 },
+				{ at = "ground", offset = { 0, 0.5, 0 }, flipbook = LEAVES, size = { { 0, 0.9 }, { 1, 0.4 } } }
+			),
+			fling("dust", "dust_kick_flip", EARTH, 3, { 3, 6 }, {
+				at = "ground",
+				offset = { 0, 0.4, 0 },
+				spread = { 180, 20 },
+				accel = { 0, 0, 0 },
+				drag = 2,
+				size = { { 0, 1.2 }, { 1, 3 } },
+				transparency = { { 0, 0.4 }, { 0.2, 0.2 }, { 1, 1 } },
+				flipbook = FOUR,
+			}),
+		},
+	},
+	-- pollen_volley: a lobbed pod lands (skill.monster_lob flies it): the glossy green pod swells and bursts, husk flakes
+	-- flung, a yellow-green pollen cloud billowing up and hanging on a spot about 4 studs wide, pollen specks and motes,
+	-- a pale haze settling on the ground
+	pollen_volley = {
+		pieces = {
+			pop("pod", "bubble_gloss", { 140, 195, 60 }, 2.2, {
+				at = "ground",
+				offset = { 0, 0.9, 0 },
+				life = { 0.14, 0.14 },
+				size = { { 0, 1.5 }, { 1, 2.4 } },
+				transparency = { { 0, 0 }, { 0.7, 0.1 }, { 1, 1 } },
+				lightEmission = 0.1,
+			}),
+			fling("husk", "shard_flat", { { 120, 170, 55 }, { 95, 140, 45 } }, 6, { 6, 10 }, {
+				at = "ground",
+				offset = { 0, 0.9, 0 },
+				spread = { 75, 75 },
+				accel = { 0, -18, 0 },
+				size = { { 0, 0.9 }, { 1, 0.4 } },
+			}),
+			{
+				name = "cloud",
+				texture = "smoke_puff_solid_flip",
+				color = POLLEN,
+				at = "ground",
+				offset = { 0, 1, 0 },
+				shape = "Disc",
+				radius = 1.2,
+				height = 0.05,
+				count = 6,
+				delay = 0.04,
+				life = { 1.2, 1.6 },
+				size = { { 0, 2 }, { 0.35, 4.6 }, { 1, 5.4 } },
+				transparency = { { 0, 0.3 }, { 0.15, 0.1 }, { 0.6, 0.35 }, { 1, 1 } },
+				speed = { 1, 2.5 },
+				spread = { 70, 70 },
+				direction = "Top",
+				drag = 1.5,
+				rotation = { 0, 359 },
+				rotSpeed = { -25, 25 },
+				flipbook = FOUR,
+				lightEmission = 0.15,
+				zOffset = 1,
+			},
+			fling("specks", "specks_rise_flip", { 230, 245, 120 }, 8, { 2, 5 }, {
+				at = "ground",
+				offset = { 0, 1, 0 },
+				spread = { 180, 180 },
+				accel = { 0, 2, 0 },
+				drag = 1.5,
+				life = { 0.7, 1.1 },
+				size = { { 0, 1.4 }, { 1, 0.6 } },
+				rotSpeed = { -60, 60 },
+				flipbook = { layout = "Grid8x8", mode = "OneShot" },
+				lightEmission = 0.3,
+				zOffset = 2,
+			}),
+			fling("motes", "dot_round", { 235, 250, 140 }, 10, { 2, 6 }, {
+				at = "ground",
+				offset = { 0, 1, 0 },
+				spread = { 180, 180 },
+				accel = { 0, 1.5, 0 },
+				drag = 1.5,
+				life = { 0.8, 1.3 },
+				size = { { 0, 0.45 }, { 1, 0.15 } },
+				lightEmission = 0.3,
+			}),
+			wave("haze", "ring_haze", { 200, 225, 90 }, 6, {
+				delay = 0.05,
+				life = { 1.1, 1.1 },
+				size = { { 0, 2 }, { 0.3, 5.2 }, { 1, 6 } },
+				transparency = { { 0, 0.2 }, { 0.6, 0.4 }, { 1, 1 } },
+			}),
+		},
+	},
+	-- THORNMAW (meadow region boss, V2 step 4)
+	-- briar_arc: a wide arc of thorns slashing (played at spots along a wide cone): a poison-green slash standing over the
+	-- spot, thorns flung through it, poison-green scratch marks left on the ground, bark splinters, poison drops
+	briar_arc = {
+		pieces = {
+			-- (a yellower lime than the poison green: on the Meadow's green floor the green slash was faint)
+			pop("slash", "crescent_slash_flip", { { 205, 250, 80 }, { 170, 235, 55 } }, 5.5, {
+				at = "ground",
+				offset = { 0, 1.4, 0 },
+				life = { 0.28, 0.28 },
+				size = { { 0, 4 }, { 0.3, 5.5 }, { 1, 6 } },
+				transparency = { { 0, 0 }, { 0.5, 0.1 }, { 1, 1 } },
+				rotation = { -30, 30 },
+				flipbook = FOUR,
+				lightEmission = 0.3,
+				zOffset = 3,
+			}),
+			fling("thorns", "goo_guard_thorn", { { 175, 210, 75 }, { 140, 105, 58 } }, 8, { 9, 15 }, {
+				at = "ground",
+				offset = { 0, 1.2, 0 },
+				spread = { 70, 40 },
+				accel = { 0, -18, 0 },
+				size = { { 0, 1.3 }, { 1, 0.7 } },
+				rotSpeed = { -300, 300 },
+			}),
+			{
+				name = "scratches",
+				texture = "slash_zigzag",
+				color = { { 120, 215, 40 }, { 95, 180, 35 } },
+				at = "ground",
+				offset = { 0, 0.08, 0 },
+				flat = true,
+				shape = "Disc",
+				radius = 0.8,
+				height = 0.05,
+				count = 3,
+				delay = 0.05,
+				life = { 1.3, 1.5 },
+				size = { { 0, 1.5 }, { 0.08, 3.4 }, { 1, 3.4 } },
+				transparency = { { 0, 0.1 }, { 0.7, 0.25 }, { 1, 1 } },
+				speed = { 0, 0 },
+				rotation = { 0, 359 },
+				flipbook = { layout = "Grid2x2", mode = "Random" },
+				lightEmission = 0.25,
+				zOffset = 0.4,
+			},
+			fling("splinters", "goo_wood_splinters", BARK, 8, { 8, 13 }, {
+				at = "ground",
+				offset = { 0, 0.8, 0 },
+				spread = { 70, 70 },
+				accel = { 0, -20, 0 },
+				size = { { 0, 1 }, { 1, 0.5 } },
+				flipbook = STILL,
+			}),
+			fling("drops", "droplet_gloss", POISON, 5, { 6, 10 }, {
+				at = "ground",
+				offset = { 0, 1, 0 },
+				orientation = "FacingCameraWorldUp",
+				rotation = { 0, 0 },
+				rotSpeed = { 0, 0 },
+				accel = { 0, -20, 0 },
+				size = { { 0, 0.55 }, { 1, 0.35 } },
+				lightEmission = 0.3,
+			}),
+		},
+	},
+	-- buried_seed: a buried seed bursting up (two delayed spots about 4 studs wide): earth clods thrown, roots breaking out
+	-- and coiling, pale vines sprouting round them, a bramble thicket shooting up in the middle, a puff of dirt
+	buried_seed = {
+		pieces = {
+			{
+				name = "sprouts",
+				texture = "roots_flip",
+				role = "keep",
+				at = "ground",
+				offset = { 0, 1.2, 0 },
+				shape = "Disc",
+				radius = 1.1,
+				height = 0.05,
+				orientation = "FacingCameraWorldUp",
+				count = 3,
+				life = { 1.1, 1.3 },
+				size = { { 0, 3.2 }, { 1, 3.6 } },
+				transparency = { { 0, 0 }, { 0.85, 0 }, { 1, 1 } },
+				speed = { 0, 0 },
+				flipbook = FOUR,
+				-- (in front of the thicket: behind it, the roots breaking out were hidden by the woven brambles)
+				zOffset = 2,
+			},
+			{
+				-- (behind the roots, a beat after them and smaller: the woven panel in front and at full size read as a
+				-- wreath, not a thicket)
+				name = "thicket",
+				texture = "goo_bramble_panel",
+				role = "keep",
+				at = "ground",
+				offset = { 0, 1.3, 0 },
+				orientation = "FacingCameraWorldUp",
+				count = 2,
+				delay = 0.2,
+				life = { 0.9, 1 },
+				size = { { 0, 0.4 }, { 0.2, 2.6 }, { 0.8, 2.8 }, { 1, 2 } },
+				transparency = { { 0, 0 }, { 0.7, 0.05 }, { 1, 1 } },
+				speed = { 0, 0 },
+				rotation = { -18, 18 },
+				zOffset = 0.5,
+			},
+			rise(
+				"vines",
+				"goo_snare_growth_flip",
+				{ { 105, 175, 55 }, { 140, 195, 70 } },
+				4,
+				2.6,
+				1.8,
+				{ delay = 0.05, height = 0.05, flipbook = FOUR, rotation = { -12, 12 }, speed = { 0, 0 } }
+			),
+			fling("clods", "cg_grit_chunks", { 125, 92, 60 }, 7, { 8, 13 }, {
+				at = "ground",
+				offset = { 0, 0.5, 0 },
+				spread = { 55, 55 },
+				accel = { 0, -24, 0 },
+				size = { { 0, 0.8 }, { 1, 0.4 } },
+				flipbook = STILL,
+			}),
+			fling("dirt", "dust_kick_flip", EARTH, 3, { 3, 6 }, {
+				at = "ground",
+				offset = { 0, 0.5, 0 },
+				spread = { 180, 30 },
+				accel = { 0, 0, 0 },
+				drag = 2,
+				size = { { 0, 1.3 }, { 1, 3.2 } },
+				transparency = { { 0, 0.35 }, { 0.2, 0.2 }, { 1, 1 } },
+				flipbook = FOUR,
+			}),
+		},
+	},
+	-- spine_ring: spines erupting all round a ring (played at the ring's centre, scaled to its outer radius: at scale 1
+	-- the ring runs from about 2.5 to 5 studs out and the middle is left empty, safe): bone thorns and ground spikes
+	-- shooting up round it, dirt and bark splinters tossed up off it, a poison-green spiked rim on the ground
+	spine_ring = {
+		pieces = {
+			rise("spines", "goo_guard_thorn", { { 175, 210, 80 }, { 145, 108, 60 } }, 16, 1.9, 4, {
+				-- (a flattened Sphere's surface is the ring itself, most of it at the rim; a flat Cylinder put them in two
+				-- lines, front and back, seen from above)
+				shape = "Sphere",
+				height = 0.2,
+				speed = { 0.5, 1.5 },
+				life = { 0.7, 0.9 },
+				size = { { 0, 0 }, { 0.15, 1.9 }, { 0.8, 1.75 }, { 1, 0 } },
+				rotation = { -12, 12 },
+			}),
+			rise(
+				"spikes",
+				"spikes_row",
+				BARK,
+				7,
+				1.8,
+				4.3,
+				{ shape = "Sphere", height = 0.2, speed = { 0.3, 0.8 }, delay = 0.04, rotation = { -6, 6 } }
+			),
+			-- (on the same flat ring a Sphere flies out level from its centre: lifted by `accel`, the dirt and splinters
+			-- kick out and up off the ring)
+			fling("toss", "dust_kick_flip", EARTH, 8, { 3, 5 }, {
+				at = "ground",
+				offset = { 0, 0.4, 0 },
+				shape = "Sphere",
+				shapeStyle = "Surface",
+				radius = 3.8,
+				height = 0.2,
+				spread = { 0, 0 },
+				accel = { 0, 6, 0 },
+				drag = 2,
+				size = { { 0, 1.2 }, { 1, 2.6 } },
+				transparency = { { 0, 0.35 }, { 0.2, 0.2 }, { 1, 1 } },
+				flipbook = FOUR,
+			}),
+			fling("splinters", "goo_wood_splinters", BARK, 10, { 4, 7 }, {
+				at = "ground",
+				offset = { 0, 0.6, 0 },
+				shape = "Sphere",
+				shapeStyle = "Surface",
+				radius = 3.8,
+				height = 0.2,
+				spread = { 0, 0 },
+				accel = { 0, 12, 0 },
+				drag = 2.5,
+				size = { { 0, 0.9 }, { 1, 0.45 } },
+				flipbook = STILL,
+			}),
+			-- (a deep poison green: a light green rim was lost on the Meadow's green floor)
+			-- (ring_spiky's dark band reaches out to about 0.8 of its size: at 7 it lies under the spines, 4 to 5.5
+			-- studs out; at 10 it spread past them and the spines read as a heap in its middle)
+			wave("rim", "ring_spiky", { 70, 135, 25 }, 7, {
+				life = { 0.9, 0.9 },
+				size = { { 0, 5.6 }, { 0.2, 6.7 }, { 1, 7 } },
+				transparency = { { 0, 0 }, { 0.6, 0.15 }, { 1, 1 } },
+			}),
+		},
+	},
+
 	-- REGULARS (meadow)
 	-- bloom_mend: Sapcaller's dandelion seeds puffing up, a soft gold-green ring, pollen
 	bloom_mend = {
@@ -997,6 +1339,8 @@ return {
 		"ice",
 		"heal",
 		"guard",
+		"pollen",
+		"thorns",
 	},
 	blend = "normal",
 	palette = {},
@@ -1010,5 +1354,5 @@ return {
 		art = "the library's pictures (ASSETS.md families), owner art kept as drawn (acidSplat, acidDrop, ringAcid, burstAcid, spore)",
 		licence = "the owner's own and free Creator Store pictures already in the library",
 	},
-	notes = "Play at the caster's centre (guards, mends, bursts) or at the target's spot (opts.from = the caster), opts.variant = the special's key (Config.Dungeon.Fx.Monsters[id].skills[key].variant); scale by the monster's size. A boss's special has skill.monster_windup of the same variant as its wind-up. The special's blows land as the monster's own hit effect on top.",
+	notes = "Play at the caster's centre (guards, mends, bursts) or at the target's spot (opts.from = the caster), opts.variant = the special's key (Config.Dungeon.Fx.Monsters[id].skills[key].variant); scale by the monster's size. A boss's special has skill.monster_windup of the same variant as its wind-up. The special's blows land as the monster's own hit effect on top. Mossgorge's and Thornmaw's (root_lash, pollen_volley, briar_arc, buried_seed, spine_ring) are played on each ground part the game draws, at the part's scale (scale 1 = a spot about 5 studs across; spine_ring at the ring's centre, scale 1 = an outer radius of 5 with the middle left empty); pollen_volley and buried_seed land from skill.monster_lob.",
 }

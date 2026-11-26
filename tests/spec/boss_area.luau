@@ -4,6 +4,7 @@
 -- The skills here are made up for the test (put in Config.Combat.Skills and taken out again).
 local Combat = require("../../src/shared/Combat")
 local Config = require("../../src/shared/Config")
+local Dungeon = require("../../src/shared/Dungeon")
 local Rng = require("../../src/shared/Rng")
 
 local DT = 0.05
@@ -307,6 +308,35 @@ return function(T: any)
 		end
 		T.ok(tossed ~= nil and (tossed :: any).arc > 10, "tossed high")
 		T.near(unitOf(fight, "t").x, -12, 1e-6, "behind the boss")
+	end)
+
+	T.test("every Meadow boss and mini-boss lands each of its own specials on a squad spread out round it", function()
+		for _, def in Config.Dungeon.Maps.meadow.monsters do
+			if def.role == "boss" or def.role == "miniboss" then
+				-- (they walk and strike as slimes do: a charge's throw must not leave them scattered for good)
+				local squad = {}
+				for index, at in { { 4, 0 }, { 6, 2 }, { 5, -3 }, { 16, 0 }, { 18, 5 } } do
+					table.insert(squad, slime("s" .. index, at[1], at[2], { speed = 3 }))
+				end
+				local fight = Combat.new(squad, { boss(def.skills) }, Rng.new(5), { moves = true })
+				local events = run(fight, 60)
+				for _, key in def.skills do
+					T.ok(Skills[key] ~= nil and Skills[key].cooldown ~= nil, key .. " is picked by the fight")
+					T.ok(next(struck(events, key)) ~= nil, def.name .. " lands " .. key)
+				end
+			end
+		end
+	end)
+
+	T.test("a map's two mini-bosses and two bosses take turns by level, once both have a model", function()
+		local mini, boss = Config.Dungeon.MiniBossWave, Config.Dungeon.BossWave
+		T.eq(Dungeon.plan("meadow", 1, mini, 1)[1].defId, "green_turtle")
+		T.eq(Dungeon.plan("meadow", 2, mini, 1)[1].defId, "green_moss")
+		T.eq(Dungeon.plan("meadow", 1, boss, 1)[1].defId, "green_boar")
+		T.eq(Dungeon.plan("meadow", 2, boss, 1)[1].defId, "green_thorn")
+		T.eq(Dungeon.plan("meadow", 3, boss, 1)[1].defId, "green_boar")
+		-- with no models at all, the first of the role
+		T.eq(Dungeon.plan("meadow", 2, boss, 1, { looks = {} })[1].defId, "green_boar")
 	end)
 
 	T.test("with no places, a spot strikes only the foe it was put under", function()

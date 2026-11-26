@@ -620,6 +620,223 @@ local variants = {
 			}),
 		},
 	},
+
+	-- MOSSGORGE (meadow mini-boss, V2 step 4: mossy green body, two root hooks, a jaw)
+	-- root_lash: its two root hooks raised back over its shoulders, growing taller, moss bristling off its body, leaves
+	-- shaken loose, a dark moss ring closing on the ground
+	root_lash = {
+		pieces = {
+			swell("hookL", { 125, 92, 52 }, 4.2, {
+				texture = "goo_snare_vine_strip",
+				offset = { -1.5, 1.4, 1.1 },
+				orientation = "FacingCameraWorldUp",
+				size = { { 0, 0.8 }, { 0.5, 3.6 }, { 0.85, 4.2 }, { 1, 4.4 } },
+				transparency = { { 0, 0.6 }, { 0.15, 0 }, { 0.9, 0 }, { 1, 0.3 } },
+				rotation = { 28, 28 },
+				lightEmission = 0,
+			}),
+			swell("hookR", { 125, 92, 52 }, 4.2, {
+				texture = "goo_snare_vine_strip",
+				offset = { 1.5, 1.4, 1.1 },
+				orientation = "FacingCameraWorldUp",
+				size = { { 0, 0.8 }, { 0.5, 3.6 }, { 0.85, 4.2 }, { 1, 4.4 } },
+				transparency = { { 0, 0.6 }, { 0.15, 0 }, { 0.9, 0 }, { 1, 0.3 } },
+				rotation = { -28, -28 },
+				lightEmission = 0,
+			}),
+			rising("moss", "smoke_tufts_flip", { { 85, 135, 50 }, { 120, 165, 60 } }, {
+				at = "body",
+				shape = "Sphere",
+				radius = 2.2,
+				direction = false,
+				shapeInOut = "Outward",
+				speed = { 1, 2 },
+				life = { 0.35, 0.5 },
+				size = { { 0, 0.5 }, { 0.4, 1.2 }, { 1, 0.6 } },
+				transparency = { { 0, 0.3 }, { 0.2, 0 }, { 1, 1 } },
+				rotation = { 0, 359 },
+				flipbook = FOUR,
+				stream = { from = 0.05, to = 1.15, rate = { 6, 22 }, ease = "in" },
+			}),
+			rising("leaves", "leaves_solid", { { 95, 160, 50 }, { 145, 190, 60 } }, {
+				at = "head",
+				shape = "Box",
+				radius = false,
+				box = { 0.6, 0, 0.5 },
+				speed = { 1, 2.5 },
+				spread = { 60, 60 },
+				accel = { 0, -6, 0 },
+				life = { 0.6, 0.8 },
+				size = { { 0, 0.9 }, { 1, 0.6 } },
+				transparency = { { 0, 0 }, { 0.8, 0.1 }, { 1, 1 } },
+				rotation = { 0, 359 },
+				rotSpeed = { -200, 200 },
+				flipbook = LEAVES,
+				stream = { from = 0.2, to = 1.15, rate = { 3, 12 }, ease = "in" },
+			}),
+			closing("ring", "ring_torn", { 80, 125, 45 }, 9),
+		},
+	},
+	-- pollen_volley: the moss lumps on its back swelling into glossy pods, yellow-green pollen drawn in to them, a soft
+	-- pollen glow over its back
+	pollen_volley = {
+		pieces = {
+			swell("lumps", { 125, 175, 55 }, 1.6, {
+				texture = "bubble_gloss",
+				at = "head",
+				shape = "Box",
+				-- (spread wide and kept small: three at 1.7 studs on one spot merged into one ball)
+				box = { 0.9, 0, 0.5 },
+				offset = { 0, -0.2, 0.6 },
+				count = 3,
+				size = { { 0, 0.4 }, { 0.6, 0.8 }, { 0.9, 1.1 }, { 1, 1.25 } },
+				transparency = { { 0, 0.3 }, { 0.15, 0 }, { 1, 0 } },
+				lightEmission = 0.1,
+				zOffset = 1,
+			}),
+			pulled("pollen", "dot_round", { 225, 245, 110 }, {
+				at = "head",
+				radius = 3,
+				size = { { 0, 0.5 }, { 0.5, 0.4 }, { 1, 0.1 } },
+				lightEmission = 0.3,
+				stream = { from = 0.1, to = 1.15, rate = { 8, 26 }, ease = "in" },
+			}),
+			pulled("haze", "specks_rise_flip", { 210, 235, 95 }, {
+				at = "head",
+				radius = 3.4,
+				size = { { 0, 1.6 }, { 1, 0.6 } },
+				flipbook = EIGHT,
+				lightEmission = 0.2,
+				stream = { from = 0.15, to = 1.15, rate = { 4, 12 }, ease = "in" },
+			}),
+			swell("glow", { 220, 240, 120 }, 3.6, { at = "head", offset = { 0, 0, 0.6 }, lightEmission = 0.4 }),
+		},
+	},
+	-- THORNMAW (meadow region boss, V2 step 4: three thorn crowns, a saw-tooth mouth, bark)
+	-- briar_arc: its thorn crowns quivering (thorns flickering on its top, leaning back), poison drool off its gaping
+	-- mouth, bark splinters drawn in, a poison-green spiked ring closing, a poison glow in its mouth
+	briar_arc = {
+		pieces = {
+			rising("crowns", "goo_guard_thorn", { { 175, 210, 80 }, { 145, 108, 60 } }, {
+				at = "head",
+				shape = "Box",
+				radius = false,
+				box = { 0.7, 0, 0.4 },
+				orientation = "FacingCameraWorldUp",
+				speed = { 0, 0.4 },
+				life = { 0.14, 0.22 },
+				size = { { 0, 1.5 }, { 1, 1.7 } },
+				transparency = { { 0, 0.1 }, { 0.8, 0.1 }, { 1, 1 } },
+				rotation = { 10, 40 },
+				stream = { from = 0.05, to = 1.15, rate = { 10, 28 }, ease = "in" },
+			}),
+			rising("drool", "droplet_gloss", { { 155, 235, 55 }, { 115, 200, 40 } }, {
+				at = "front",
+				shape = "Box",
+				radius = false,
+				box = { 0.6, 0.15, 0.1 },
+				direction = "Bottom",
+				orientation = "FacingCameraWorldUp",
+				speed = { 0, 0.3 },
+				accel = { 0, -10, 0 },
+				life = { 0.45, 0.6 },
+				size = { { 0, 0.2 }, { 0.2, 0.6 }, { 1, 0.45 } },
+				transparency = { { 0, 0 }, { 0.8, 0 }, { 1, 1 } },
+				rotation = { 0, 0 },
+				lightEmission = 0.3,
+				stream = { from = 0.1, to = 1.15, rate = { 4, 14 }, ease = "in" },
+			}),
+			pulled("splinters", "goo_wood_splinters", { { 135, 95, 55 }, { 100, 70, 42 } }, {
+				radius = 3.4,
+				size = { { 0, 1 }, { 0.5, 0.8 }, { 1, 0.3 } },
+				rotation = { 0, 359 },
+				rotSpeed = { -200, 200 },
+				flipbook = { layout = "Grid2x2", mode = "PingPong", fps = { 0, 0 }, random = true },
+				stream = { from = 0.1, to = 1.15, rate = { 6, 18 }, ease = "in" },
+			}),
+			closing("ring", "ring_spiky", { 120, 205, 45 }, 11, { lightEmission = 0.2 }),
+			swell("maw", { 160, 240, 60 }, 3, { at = "front", lightEmission = 0.4 }),
+		},
+	},
+	-- buried_seed: seeds spat from its mouth in quick spits, each with a little puff, dirt specks drawn in along the
+	-- ground, a brown ring closing
+	buried_seed = {
+		pieces = {
+			{
+				name = "seeds",
+				texture = "droplet_gloss",
+				color = { { 95, 68, 40 }, { 70, 50, 30 } },
+				at = "front",
+				orientation = "VelocityParallel",
+				life = { 0.5, 0.7 },
+				size = { { 0, 0.55 }, { 1, 0.5 } },
+				transparency = { { 0, 0 }, { 0.85, 0 }, { 1, 1 } },
+				speed = { 7, 10 },
+				spread = { 25, 25 },
+				direction = "Top",
+				accel = { 0, -22, 0 },
+				rotation = { 180, 180 },
+				zOffset = 1,
+				bursts = { { 0.25, 3 }, { 0.55, 3 }, { 0.8, 3 }, { 1, 3 }, { 1.12, 3 } },
+			},
+			{
+				name = "spit",
+				texture = "smoke_puff_solid_flip",
+				color = { { 160, 190, 90 }, { 135, 160, 75 } },
+				at = "front",
+				orientation = "FacingCameraWorldUp",
+				life = { 0.3, 0.3 },
+				size = { { 0, 0.8 }, { 1, 2 } },
+				transparency = { { 0, 0.3 }, { 0.3, 0.2 }, { 1, 1 } },
+				rotation = { 0, 359 },
+				flipbook = FOUR,
+				zOffset = 0.5,
+				bursts = { { 0.25, 1 }, { 0.55, 1 }, { 0.8, 1 }, { 1, 1 }, { 1.12, 1 } },
+			},
+			pulled("dirt", "dust_specks_flip", { 110, 82, 50 }, {
+				at = "ground",
+				radius = 3.2,
+				speed = { 4, 5 },
+				size = { { 0, 0.8 }, { 1, 0.2 } },
+				flipbook = FOUR,
+				stream = { from = 0.1, to = 1.15, rate = { 6, 18 }, ease = "in" },
+			}),
+			-- (a faint ring: at full strength it outshone the seeds)
+			closing("ring", "ring_rough", { 130, 100, 60 }, 8.5, {
+				transparency = { { 0, 0.6 }, { 0.2, 0.3 }, { 0.8, 0.4 }, { 1, 1 } },
+			}),
+		},
+	},
+	-- spine_ring: its body clenching: spines rising and standing on its back, bark grit drawn tight round it, a ring
+	-- closing faster and faster, a poison glow swelling
+	spine_ring = {
+		pieces = {
+			rising("spines", "goo_guard_thorn", { { 175, 210, 80 }, { 145, 108, 60 } }, {
+				at = "body",
+				shape = "Sphere",
+				radius = 2.1,
+				shapePartial = 0.5,
+				orientation = "FacingCameraWorldUp",
+				speed = { 0.3, 0.8 },
+				life = { 0.6, 0.8 },
+				size = { { 0, 0 }, { 0.3, 2 }, { 0.8, 2.2 }, { 1, 0 } },
+				transparency = { { 0, 0.2 }, { 0.2, 0 }, { 0.8, 0 }, { 1, 1 } },
+				rotation = { -25, 25 },
+				stream = { from = 0.05, to = 1.15, rate = { 12, 36 }, ease = "in" },
+			}),
+			pulled("grit", "dust_specks_flip", { 125, 92, 55 }, {
+				radius = 3.6,
+				size = { { 0, 0.9 }, { 1, 0.2 } },
+				flipbook = FOUR,
+				stream = { from = 0.1, to = 1.15, rate = { 8, 22 }, ease = "in" },
+			}),
+			closing("clench", "ring_double", { 125, 90, 50 }, 10, {
+				life = { 0.4, 0.4 },
+				bursts = { { 0.1, 1 }, { 0.5, 1 }, { 0.8, 1 }, { 1, 1 }, { 1.12, 1 } },
+			}),
+			swell("glow", { 160, 240, 60 }, 3.4, { lightEmission = 0.35 }),
+		},
+	},
 }
 
 return {

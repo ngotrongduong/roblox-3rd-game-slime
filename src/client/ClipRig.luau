@@ -54,8 +54,8 @@ function ClipRig.prepare(look: any)
 			part.Name = name
 			part.TextureID = "rbxassetid://" .. tostring(look.texture)
 			part.Color = Color3.new(1, 1, 1)
-			-- (a real skin, not varnished plastic: Config.Weapons.Real)
-			part.Material = (Enum.Material :: any)[Config.Weapons.Real.Monster]
+			-- (a real skin, not varnished plastic: Config.Weapons.Real, or the look's own `material`)
+			part.Material = (Enum.Material :: any)[look.material or Config.Weapons.Real.Monster]
 			part.Anchored = true
 			part.CanCollide = false
 			part.CanQuery = false

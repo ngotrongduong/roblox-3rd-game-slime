@@ -343,6 +343,14 @@ walk the server sends meanwhile waits till it lands.
 **The Bramblehorn** (the pilot, step 3, `Config.Dungeon.Skills`): Thorn Charge (a lane through its target, it rushes
 down it, the end one hardest, all struck thrown aside), Bramble Burst (a circle round itself when two crowd it, a short
 stun) and Horn Toss (its target tossed over its back). The other bosses get their sets region by region (step 4).
+
+**The Sunny Meadow (step 4).** Rotbloom: Pollen Shockwave (a circle round itself, `Config.Combat.Skills.bloomshell`)
+and Root Snare (a spot under the farthest slime). Two new ones from the owner's designs: the Mossgorge (Mini Boss) with
+Root Lash (a cone, knocked back and slowed) and Pollen Volley (two pods lobbed onto the farthest), and the Thornmaw (boss)
+with Briar Arc (a wide cone, knocked back), Spine Ring (a ring round itself, close in or far off safe, when two stand on
+it) and Buried Seed (two seeds onto the farthest that burst 0.8 s later). A map's two mini-bosses and two bosses take
+turns by dungeon level, odd levels the first (`Dungeon.plan`, only those whose look has a mesh). Measure: `lune run
+tools/balance/class_sim.luau 40 bosses [level] [map]`.
 Tests: `tests/spec/boss_area.luau`. A special picked by the fight needs no `every` (a Studio run crashed on one
 without it).
 

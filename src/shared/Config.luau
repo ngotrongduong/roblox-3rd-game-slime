@@ -183,9 +183,21 @@ Config.Combat = {
 		rotten = { kind = "single", name = "Chomp", every = 5, factor = 1.6 },
 		toxic = { kind = "all", name = "Acid Rain", every = 5, factor = 0.45 },
 		plague = { kind = "all", name = "Plague Burst", every = 4, factor = 0.6, stun = 0.4 },
-		-- The Slime Dungeon's Sunny Meadow mini-boss (Config.Dungeon): the Rotbloom shakes every slime at once. (Its boss,
-		-- the Bramblehorn, has three specials of its own there, picked by the fight.)
-		bloomshell = { kind = "all", name = "Pollen Shockwave", every = 5, factor = 0.5, stun = 0.6, windup = 1.2 },
+		-- The Slime Dungeon's Sunny Meadow mini-boss (Config.Dungeon): the Rotbloom's bloom bursts a wave of pollen round
+		-- itself, every slime it catches sneezing off its beat (the boss skills plan, step 4). Its Root Snare and the
+		-- Meadow's other bosses' specials are in Config.Dungeon.Skills, picked by the fight.
+		bloomshell = {
+			kind = "area",
+			name = "Pollen Shockwave",
+			shape = "circle",
+			at = "self",
+			radius = 12,
+			windup = 1.2,
+			travel = 0.4,
+			factor = 0.5,
+			stun = 0.6,
+			cooldown = 8,
+		},
 		-- The two of the Mushroom Grove: the Sporegorge bursts a cloud of spores over every slime, the Hollowheart slams the
 		-- ground under its target and the slimes beside it.
 		sporeburst = { kind = "all", name = "Spore Burst", every = 4, factor = 0.5, stun = 0.5, windup = 1.2 },
