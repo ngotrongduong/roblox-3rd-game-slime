@@ -1815,6 +1815,9 @@ return {
 	},
 	rainbow_flare = {
 		id = 96288653875185,
+		-- (its black showed as dark tiles on the Heart's floor under King Goo's Prism Ray, Studio 2026-11-27)
+		black = true,
+		look = "a rainbow glow, black-backed",
 		from = "a free Creator Store pack in the owner's inventory, rebuilt without scripts (inv_angel_aura/Angel Aura/Model#3/Model/natureOrb/middle/Rainbow6 Rainbow6)",
 	},
 	rays = {

@@ -7,6 +7,9 @@ return {
 	-- At most this many court monsters (summons) stand beside the boss at once: a phase with `court = true` calls its
 	-- monster only while fewer stand, and waits for a free place when the court is full.
 	MaxCourt = 2,
+	-- His entrance (seconds): as he comes in his crown's light rises and he roars (client/DungeonFight, the World Boss
+	-- plate's `intro`); he strikes nothing and casts nothing until it ends.
+	Intro = 2,
 	-- A world boss still standing `after` seconds after it came is in a frenzy (instead of a region boss's Enrage): attack
 	-- x `attack`, its specials' cooldowns x `cooldown`; the wind-ups stay as they were (`beat` 1: its blows no quicker).
 	Frenzy = { after = 150, attack = 1.2, beat = 1, cooldown = 0.85 },

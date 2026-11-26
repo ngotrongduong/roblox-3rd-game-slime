@@ -1,5 +1,28 @@
 # Status
 
+## 2026-11-27 — boss skills, step 6b: King Goo looks like a World Boss (the owner: "Làm 6b")
+
+- His own effects (`docs/WEAPONS.md` §5e "His looks"): a new element `royal`, the nine specials of King Goo and his
+  court each with their own wind-up and release, four new hit effects (his goo orb, his fall, his entrance), a goo
+  slow, the Crown Nova's safe ring round him. About 30-50 particles a wind-up and 8-33 a release, under the 120 a
+  special may cost.
+- His entrance: 2 s (`Config.Raid.Intro`) in which he strikes nothing, roars and his crown's light rises, with the
+  World Boss plate and banner. The plate, the bar in four parts and the Heart's music were already there.
+- Found in the Studio runs and fixed: the Prism Ray left dark square tiles on the floor (`rainbow_flare` is drawn on
+  black but was not marked so: now marked, so it is always added, in every effect that wears it); his goo orb flew
+  bigger than two slimes (now about one); a boss whose fight ended inside a wind-up kept its gold glow on (any
+  monster's: the glow now goes a second after, as the slimes' did).
+- Proved: `check.ps1` CHECK OK (921 passed; world_boss: nothing struck or cast through his entrance; monster_fx: his
+  and his court's specials all have looks); a validation script over every new look: 219 ok, 0 failed (textures,
+  variants, flights). Three MapWork plays (the Heart unlocked and King Goo weakened in the place only, put back and
+  saved): his roar and the WORLD BOSS banner as he came in, the Royal Slam's cone and flash, the Prism Ray's line and
+  rainbow, the Crown Barrage's marks, the court called; no script error from this work.
+- Not verified: the Crown Nova (its whole-field mark and safe ring), the Prismatic Ward on him and his fall were not
+  caught on camera; the entrance's light (the roar was seen, the `arrive` look not made out); phones; the owner's look.
+- To the VFX library: still to go in (a session in `C:\roblox-vfx-library`); until then an `import.ps1 --update` would
+  drop the new files.
+- Next: 6c (the Heart Raid for several players) when the owner says so.
+
 ## 2026-11-27 — boss skills, step 6a: King Goo guards the Heart (the owner: "chuẩn bị cho world boss ở trung tâm bản đồ")
 
 - Step 6 is split in five (`docs/BOSS-SKILLS-PLAN.md` §7): 6a his rules (this entry), 6b his effects, plate, intro and

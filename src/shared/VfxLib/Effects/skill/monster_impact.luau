@@ -228,6 +228,62 @@ local variants = {
 			},
 		},
 	},
+	-- The Heart's King Goo (royal, 2026-11-27): a gold crown-star flash, crystal shards, a gold shock ring, then the ground
+	-- left with a ring of royal blue goo in a gold edge, goo drops splashing and gold glints twinkling
+	royal = {
+		pieces = {
+			flash("flash", "star_flare", { 255, 200, 70 }, 10, { lightEmission = 0.5 }),
+			flash(
+				"shards",
+				"impact_shards_b",
+				{ 90, 130, 245 },
+				10,
+				{ life = { 0.24, 0.24 }, lightEmission = 0.25, zOffset = 2.5 }
+			),
+			shock("shock", "ring_crisp", { 245, 180, 45 }, 14, { lightEmission = 0.3 }),
+			scar(
+				"goo",
+				"glow_disc",
+				{ 45, 85, 220 },
+				8,
+				2.2,
+				{ transparency = { { 0, 0.6 }, { 0.1, 0.4 }, { 0.6, 0.5 }, { 1, 1 } }, lightEmission = 0.05 }
+			),
+			scar("edge", "ring_crisp", { 235, 170, 40 }, 8.4, 2.2, { lightEmission = 0.25 }),
+			{
+				name = "drops",
+				texture = "splat_drops_flip",
+				color = { 55, 95, 225 },
+				count = 6,
+				life = { 0.5, 0.8 },
+				size = { { 0, 0.9 }, { 1, 0.4 } },
+				transparency = { { 0, 0 }, { 0.7, 0.15 }, { 1, 1 } },
+				speed = { 7, 12 },
+				spread = { 180, 180 },
+				accel = { 0, -10, 0 },
+				drag = 1,
+				flipbook = FOUR,
+				lightEmission = 0.1,
+				zOffset = 1,
+			},
+			{
+				name = "glints",
+				texture = "star_glint_small",
+				color = { 255, 205, 70 },
+				at = "ground",
+				offset = { 0, 0.6, 0 },
+				shape = "Disc",
+				shapeStyle = "Surface",
+				radius = 1.9,
+				life = { 0.4, 0.6 },
+				size = { { 0, 0 }, { 0.4, 0.8 }, { 1, 0 } },
+				transparency = { { 0, 0 }, { 1, 0.2 } },
+				speed = { 0, 0.3 },
+				lightEmission = 0.6,
+				stream = { from = 0.15, to = 1.9, rate = { 10, 4 } },
+			},
+		},
+	},
 	-- Frozen Ice: a cold four-point flash, blue shards, a blue shock ring, then the ground left frozen in a deep blue web,
 	-- frost mist lying on it and glints twinkling
 	ice = {

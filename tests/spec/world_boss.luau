@@ -274,6 +274,18 @@ return function(T: any)
 		end
 	end)
 
+	T.test("through his entrance he strikes nothing and casts nothing", function()
+		local fight = fightOf(king(nil, true), { slime("t", 12, 0), slime("u", 0, 12) })
+		local first = math.huge
+		for _, event in run(fight, 12) do
+			if event.from == "k" and (event.kind == "hit" or event.kind == "aim" or event.kind == "release") then
+				first = math.min(first, event.at)
+			end
+		end
+		T.ok(first >= Config.Raid.Intro, "nothing before " .. Config.Raid.Intro .. " s (first at " .. first .. ")")
+		T.ok(first < 12, "then he fights")
+	end)
+
 	T.test("his phases at 70, 40 and 15% each pass once: specials taught, the court called, harder, quicker", function()
 		local fight = fightOf(king(nil, true), { slime("t", 20, 0) })
 		local k = unitOf(fight, "k")

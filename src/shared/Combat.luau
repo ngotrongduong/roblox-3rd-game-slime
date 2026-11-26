@@ -334,6 +334,8 @@ local function unit(fighter: Fighter, side: string, rng: Rng, joinedAt: number?)
 	-- (a class skill's first use comes part of its cooldown in, so a fight does not open with six skills at once)
 	local kind = if fighter.class then (Config.Classes.Kinds :: any)[fighter.class] else nil
 	local ready: { [string]: number } = {}
+	-- (a world boss holds still through his entrance, Config.Raid.Intro: no blow and no special before it ends)
+	local hold = if (fighter :: any).defRole == "worldboss" then Config.Raid.Intro else 0
 	-- (a monster's specials with a `cooldown` are picked by the fight, each first ready part of its cooldown in)
 	local picks = false
 	if not kind then
@@ -341,7 +343,7 @@ local function unit(fighter: Fighter, side: string, rng: Rng, joinedAt: number?)
 			local special = (c.Skills :: any)[key]
 			if special and special.cooldown then
 				picks = true
-				ready[key] = (joinedAt or 0) + c.OpeningCooldown + special.cooldown * Config.Classes.OpeningShare
+				ready[key] = (joinedAt or 0) + hold + c.OpeningCooldown + special.cooldown * Config.Classes.OpeningShare
 			end
 		end
 	end
@@ -362,7 +364,7 @@ local function unit(fighter: Fighter, side: string, rng: Rng, joinedAt: number?)
 		speed = fighter.speed,
 		hp = fighter.hp,
 		maxHp = fighter.maxHp or fighter.hp,
-		cooldown = c.OpeningCooldown + rng:next() * c.OpeningSpread,
+		cooldown = hold + c.OpeningCooldown + rng:next() * c.OpeningSpread,
 		aimed = false,
 		role = role,
 		class = fighter.class,

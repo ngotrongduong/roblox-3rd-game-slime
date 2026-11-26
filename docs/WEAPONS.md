@@ -433,7 +433,14 @@ so no dungeon run can pick them. What his role `worldboss` adds to the engine:
 - **Numbers**: `RoleHp.worldboss` 18, `RoleAttack.worldboss` 6.2, `RoleFactor.worldboss` 0.85; fitted with
   `lune run tools/balance/zone_sim.luau 20 plain 0.5 heart` (53% at team level 150, a won fight 143 s).
 
-Not drawn yet: his specials use the engine's plain marks; their own art, his plate, intro and music are step 6b.
+**His looks (step 6b, 2026-11-27).** Element `royal` (royal blue goo, gold, prism colours; `Burst.Glow.royal`) on him
+and his court, each of the nine specials its own wind-up and release (`skill.monster_windup` / `monster_special`
+variants named as the skill; the Crown Barrage's shards and the Shard Halo's rings fly, `monster_lob` / `monster_bolt`),
+hits `hit.king_goo` (a goo orb flown; `death`, `skill`, `arrive`), `hit.royal_lancer`, `hit.gemstone_golem`,
+`hit.ring_keeper`, a goo slow (`buff.slowed` `goo`). The Crown Nova marks the whole field (`royal_field`) and the safe
+ring at its `near` (`royal_safe`). **Entrance**: for `Config.Raid.Intro` (2 s) he strikes and casts nothing
+(`Combat`), roars and wears his `arrive` look while the World Boss plate (black and gold, a floating crown, a bar in
+four parts) and his name come up; the Heart's own music plays (`mega`).
 
 ## 6. Team sheet: formation and fight mode
 

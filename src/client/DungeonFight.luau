@@ -24,6 +24,7 @@ local SlimeLook = require(script.Parent.SlimeLook)
 local SlimeWeapon = require(script.Parent.SlimeWeapon)
 local SoundKit = require(script.Parent.SoundKit)
 local UiDungeon = require(script.Parent.UiDungeon)
+local VfxLib = require(ReplicatedStorage.Shared.VfxLib)
 local WorldPlan = require(ReplicatedStorage.Shared.WorldPlan)
 local ZombieFight = require(script.Parent.ZombieFight)
 local ZombieTeams = require(script.Parent.ZombieTeams)
@@ -299,6 +300,14 @@ local function addMonster(event: { [string]: any })
 			mega = mega or (zone.id == zoneId and zone.kind == "mega")
 		end
 		SoundKit.setFight(if mega then "mega" else "boss", centre)
+		-- (a World Boss's entrance, Config.Raid.Intro long: he roars as his crown's light rises, its `arrive` look)
+		if tier == "world" then
+			SlimeActor.act(actor, "Roar")
+			local fx = if type(event.defId) == "string" then (Config.Dungeon.Fx.Monsters :: any)[event.defId] else nil
+			if fx and fx.blow then
+				pcall(VfxLib.play, fx.blow, look.model, { variant = "arrive" })
+			end
+		end
 	end
 	local ways: { [string]: string } = P.Ways :: any
 	ZombieFight.adopt(id, {

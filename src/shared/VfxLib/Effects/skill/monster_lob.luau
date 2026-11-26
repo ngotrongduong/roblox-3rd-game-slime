@@ -28,7 +28,12 @@ local function launch(name, texture, color, size, over)
 		zOffset = 1,
 	}
 	for key, value in over or {} do
-		piece[key] = value
+		-- (a field set to false is taken off)
+		if value == false then
+			piece[key] = nil
+		else
+			piece[key] = value
+		end
 	end
 	return piece
 end
@@ -170,6 +175,39 @@ local variants = {
 		},
 		pieces = {
 			launch("pop", "fire_pop_small_flip", nil, 2, { role = "keep", lightEmission = 0.3 }),
+		},
+	},
+	-- crown_barrage (King Goo, 2026-11-27): a crystal shard of the crown flung high and coming down point first, gold
+	-- glints streaming off it (a deep royal blue: the Ice map's floor is pale), a gold puff at the crown as it leaves
+	crown_barrage = {
+		projectile = {
+			name = "shard",
+			texture = "shard_crystal",
+			color = { { 55, 100, 235 }, { 35, 70, 200 } },
+			size = { { 0, 2 }, { 1, 2.2 } },
+			transparency = { { 0, 0 }, { 0.9, 0 }, { 1, 1 } },
+			orientation = "VelocityParallel",
+			lightEmission = 0.15,
+			zOffset = 2,
+			seconds = FLIGHT,
+			arc = 14,
+			riders = {
+				{
+					name = "glints",
+					texture = "star_glint_small",
+					color = { 255, 205, 70 },
+					life = { 0.2, 0.35 },
+					size = { { 0, 0.6 }, { 1, 0 } },
+					transparency = { { 0, 0 }, { 1, 0.3 } },
+					speed = { 0.3, 1 },
+					spread = { 180, 180 },
+					lightEmission = 0.8,
+					stream = { from = 0, to = FLIGHT, rate = { 30, 30 } },
+				},
+			},
+		},
+		pieces = {
+			launch("puff", "star_glint_small", { 255, 205, 70 }, 2.4, { flipbook = false, lightEmission = 0.8 }),
 		},
 	},
 	-- meteor_rain (the Ember Lava's Calderos): a black rock of glowing crust hurled up in a high arc, tumbling, flames

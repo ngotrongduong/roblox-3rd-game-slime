@@ -127,6 +127,12 @@ local TOXIC = { { 175, 245, 70 }, { 120, 210, 50 } }
 local MOLTEN = { { 255, 225, 110 }, { 255, 140, 35 }, { 230, 70, 20 } }
 local ASH = { { 70, 55, 50 }, { 45, 38, 36 } }
 local DEEP = { { 80, 160, 250 }, { 40, 105, 220 } }
+-- (the Heart's King Goo and his court: royal blue goo, warm gold, crystal in royal blue and gold, prism colours)
+local ROYAL_DEEP = { { 60, 100, 235 }, { 35, 65, 200 } }
+local ROYAL_SHARDS = { { 245, 185, 50 }, { 65, 105, 240 }, { 40, 75, 210 } }
+local GOLD = { { 255, 205, 70 }, { 240, 160, 35 } }
+local PRISM =
+	{ { 255, 70, 70 }, { 255, 170, 30 }, { 255, 225, 60 }, { 70, 210, 90 }, { 50, 160, 255 }, { 150, 85, 255 } }
 
 local variants = {
 	-- THE FOUR NEW REGULARS (2026-11-22): the rings are 10 studs across on a 5-stud box, the game scales them to the studs
@@ -1751,6 +1757,293 @@ local variants = {
 				rotSpeed = { -30, 30 },
 			}),
 			wave("crack", "crack_ground", { 50, 120, 225 }, 5, { life = { 1.2, 1.2 } }),
+		},
+	},
+
+	-- THE HEART'S KING GOO AND HIS COURT (2026-11-27): deep royal blue, warm gold and saturated prism colours, little
+	-- light on the big pieces (the Ice map's floor is pale). A lane's is played at up to four spots along it, a cone's once.
+	-- royal_slam (King Goo's cone, played once in its middle): a wave of royal blue goo rolling out down the cone with a
+	-- crest of lighter goo, gold flecks flung up in it, goo thrown out in drops
+	royal_slam = {
+		pieces = {
+			wave("goo", "ring_fringed", ROYAL_DEEP, 8, { life = { 0.8, 0.8 } }),
+			wave(
+				"crest",
+				"ring_splash",
+				{ 110, 160, 250 },
+				7,
+				{ delay = 0.1, life = { 0.7, 0.7 }, lightEmission = 0.05 }
+			),
+			fling("drops", "droplet_gloss", ROYAL_DEEP, 10, { 8, 13 }, {
+				at = "ground",
+				offset = { 0, 0.6, 0 },
+				shape = "Disc",
+				shapeStyle = "Surface",
+				radius = 1.5,
+				size = { { 0, 1.3 }, { 1, 0.6 } },
+				orientation = "FacingCameraWorldUp",
+				rotSpeed = false,
+			}),
+			fling("flecks", "star_glint_small", GOLD, 8, { 5, 9 }, {
+				size = { { 0, 1 }, { 1, 0.2 } },
+				lightEmission = 0.8,
+			}),
+		},
+	},
+	-- prism_ray (King Goo's line, played at four spots along it): a flare of a rainbow at the spot, rays of every colour
+	-- shooting out, prism glints flung up
+	prism_ray = {
+		pieces = {
+			-- (both rainbow pictures are drawn on black: worn fully added, or the black lies on the floor as a dark tile;
+			-- seen in Studio 2026-11-27)
+			pop("flare", "rainbow_flare", nil, 5, { role = "keep", life = { 0.4, 0.4 }, lightEmission = 1 }),
+			pop(
+				"rays",
+				"rays_rainbow",
+				nil,
+				6,
+				{ role = "keep", delay = 0.05, life = { 0.4, 0.4 }, lightEmission = 1 }
+			),
+			fling("glints", "star_glint_small", PRISM, 6, { 6, 10 }, {
+				size = { { 0, 1.1 }, { 1, 0.2 } },
+				lightEmission = 0.8,
+			}),
+		},
+	},
+	-- goo_tide (King Goo's circle round himself, 26 studs): a tide of royal blue goo spreading out over the ground with a
+	-- foam crest, drops thrown up along its edge
+	goo_tide = {
+		pieces = {
+			wave("tide", "ring_fringed", ROYAL_DEEP, 10, { life = { 0.9, 0.9 } }),
+			wave(
+				"foam",
+				"ring_splash",
+				{ 120, 170, 250 },
+				10,
+				{ delay = 0.08, life = { 0.8, 0.8 }, lightEmission = 0.05 }
+			),
+			fling("drops", "droplet_gloss", ROYAL_DEEP, 12, { 9, 13 }, {
+				at = "ground",
+				offset = { 0, 0.8, 0 },
+				shape = "Sphere",
+				shapeStyle = "Surface",
+				radius = 1.5,
+				height = 0.2,
+				spread = { 0, 0 },
+				accel = { 0, -6, 0 },
+				drag = 1.5,
+				size = { { 0, 1.3 }, { 1, 0.5 } },
+				orientation = "FacingCameraWorldUp",
+				rotSpeed = false,
+			}),
+			wave("wet", "crack_ground", { 40, 80, 215 }, 5, { delay = 0.1, life = { 1.2, 1.2 } }),
+		},
+	},
+	-- crown_nova (King Goo's whole field, 100 studs): a wave of gold light sweeping out over the ground, a crisp gold ring
+	-- racing after it, a flash of gold at his feet, gold sparks thrown up
+	crown_nova = {
+		pieces = {
+			wave("light", "nova_wave", { 255, 190, 50 }, 10, { life = { 1, 1 }, lightEmission = 0.3 }),
+			wave(
+				"ring",
+				"ring_crisp",
+				{ 240, 170, 35 },
+				10,
+				{ delay = 0.08, life = { 0.9, 0.9 }, lightEmission = 0.3 }
+			),
+			pop("flash", "nova_flare", { 255, 200, 70 }, 5, { at = "body", life = { 0.4, 0.4 }, lightEmission = 0.6 }),
+			fling("sparks", "star_glint_small", GOLD, 10, { 6, 11 }, {
+				size = { { 0, 1.2 }, { 1, 0.2 } },
+				lightEmission = 0.8,
+			}),
+		},
+	},
+	-- crown_barrage (King Goo's spots, one after another): a crystal shard of the crown landing: a burst of blue shards, a
+	-- gold glint flash, crystal pieces flung out, the ground cracked
+	crown_barrage = {
+		pieces = {
+			pop("burst", "impact_shards_b", { 70, 115, 245 }, 5, { life = { 0.3, 0.3 }, lightEmission = 0.15 }),
+			pop(
+				"glint",
+				"star_glint_sharp",
+				{ 255, 205, 70 },
+				4,
+				{ delay = 0.03, life = { 0.3, 0.3 }, lightEmission = 0.8 }
+			),
+			fling("pieces", "shard_crystal", ROYAL_SHARDS, 8, { 8, 13 }, {
+				accel = { 0, -22, 0 },
+				size = { { 0, 1.1 }, { 1, 0.4 } },
+				lightEmission = 0.1,
+			}),
+			wave("crack", "crack_ground", { 235, 170, 40 }, 4.5, { life = { 1.1, 1.1 } }),
+		},
+	},
+	-- prismatic_ward (King Goo's shell, about 6 s, played on him following it): crystal facets standing all over a ball
+	-- round him, a royal blue glaze with a prism sheen over them, a burst as it closes, prism glints flickering all along
+	prismatic_ward = {
+		follow = true,
+		duration = 6.3,
+		pieces = {
+			{
+				name = "facets",
+				texture = "shard_crystal",
+				color = ROYAL_SHARDS,
+				at = "body",
+				shape = "Sphere",
+				shapeStyle = "Surface",
+				radius = 2.7,
+				count = 14,
+				speed = { 0, 0 },
+				life = { 5.8, 6 },
+				size = { { 0, 0.3 }, { 0.06, 1.5 }, { 0.9, 1.5 }, { 1, 0.6 } },
+				transparency = { { 0, 0.5 }, { 0.06, 0.1 }, { 0.85, 0.25 }, { 1, 1 } },
+				rotation = { 0, 359 },
+				lightEmission = 0.15,
+				zOffset = 1,
+			},
+			{
+				name = "glaze",
+				texture = "bubble_gloss",
+				color = { 70, 105, 235 },
+				at = "body",
+				count = 1,
+				life = { 6, 6 },
+				size = { { 0, 2 }, { 0.06, 5.8 }, { 0.9, 5.8 }, { 1, 6.2 } },
+				transparency = { { 0, 1 }, { 0.06, 0.55 }, { 0.85, 0.65 }, { 1, 1 } },
+				lightEmission = 0.1,
+				zOffset = 1.5,
+			},
+			{
+				name = "sheen",
+				texture = "rainbow_flare",
+				role = "keep",
+				at = "body",
+				count = 1,
+				life = { 6, 6 },
+				size = { { 0, 2 }, { 0.06, 5.6 }, { 0.9, 5.6 }, { 1, 6 } },
+				transparency = { { 0, 1 }, { 0.06, 0.75 }, { 0.85, 0.8 }, { 1, 1 } },
+				rotSpeed = { 15, 15 },
+				-- (drawn on black: added, as the Prism Ray's)
+				lightEmission = 1,
+				zOffset = 2,
+			},
+			pop(
+				"burst",
+				"burst_star",
+				{ 255, 200, 70 },
+				6.5,
+				{ at = "body", life = { 0.45, 0.45 }, lightEmission = 0.5 }
+			),
+			{
+				name = "glints",
+				texture = "star_glint_small",
+				color = PRISM,
+				at = "body",
+				shape = "Sphere",
+				shapeStyle = "Surface",
+				radius = 2.8,
+				speed = { 0, 0 },
+				life = { 0.2, 0.3 },
+				size = { { 0, 0 }, { 0.4, 0.9 }, { 1, 0 } },
+				rotation = { 0, 359 },
+				lightEmission = 0.8,
+				zOffset = 2,
+				stream = { from = 0.3, to = 5.6, rate = { 3, 3 } },
+			},
+		},
+	},
+	-- crystal_lance (the Royal Lancer's line, at up to four spots): crystal spikes thrusting up out of the lane, a glint
+	-- at their points, chips flung out
+	crystal_lance = {
+		pieces = {
+			rise("spikes", "spikes_up", ROYAL_SHARDS, 3, 3.4, 1.2, {
+				life = { 0.5, 0.7 },
+				lightEmission = 0.15,
+			}),
+			pop(
+				"glint",
+				"star_glint_sharp",
+				{ 255, 205, 70 },
+				3.5,
+				{ delay = 0.1, life = { 0.3, 0.3 }, lightEmission = 0.8 }
+			),
+			fling("chips", "shard_crystal", ROYAL_SHARDS, 4, { 6, 10 }, {
+				accel = { 0, -20, 0 },
+				size = { { 0, 0.9 }, { 1, 0.3 } },
+				lightEmission = 0.1,
+			}),
+		},
+	},
+	-- facet_quake (the Gemstone Golem's circle round itself): a ring wave of violet, faceted gem shards bursting out of the
+	-- ground all round, grey-blue dust blown out, the ground cracked
+	facet_quake = {
+		pieces = {
+			wave("wave", "ring_fringed", { 120, 70, 215 }, 8, { life = { 0.7, 0.7 } }),
+			fling("gems", "shard_crystal", { { 150, 85, 255 }, { 50, 190, 230 }, { 255, 200, 60 } }, 12, { 8, 12 }, {
+				at = "ground",
+				offset = { 0, 0.8, 0 },
+				shape = "Sphere",
+				shapeStyle = "Surface",
+				radius = 1.5,
+				height = 0.2,
+				spread = { 0, 0 },
+				accel = { 0, -8, 0 },
+				drag = 1.5,
+				life = { 0.6, 0.8 },
+				size = { { 0, 1.4 }, { 1, 0.5 } },
+				orientation = "VelocityParallel",
+				rotation = false,
+				rotSpeed = false,
+				lightEmission = 0.2,
+			}),
+			fling("dust", "smoke_puff_solid_flip", { 120, 125, 165 }, 5, { 5, 8 }, {
+				at = "ground",
+				offset = { 0, 0.6, 0 },
+				shape = "Sphere",
+				shapeStyle = "Surface",
+				radius = 1.5,
+				height = 0.2,
+				spread = { 0, 0 },
+				accel = { 0, 0, 0 },
+				drag = 2.5,
+				life = { 0.8, 1 },
+				size = { { 0, 1.2 }, { 1, 3 } },
+				transparency = { { 0, 0.4 }, { 0.3, 0.35 }, { 1, 1 } },
+				flipbook = FOUR,
+				rotSpeed = { -30, 30 },
+			}),
+			wave("crack", "crack_ground", { 110, 60, 205 }, 5, { life = { 1.2, 1.2 } }),
+		},
+	},
+	-- shard_halo (the Ring Keeper's spots, three): a ring of gold shards snapping shut on the spot, blue shards thrown up
+	-- as it shuts, a glint flash
+	shard_halo = {
+		pieces = {
+			wave("ring", "ring_crisp", { 240, 175, 40 }, 7, {
+				size = { { 0, 8 }, { 0.5, 2.2 }, { 1, 1.4 } },
+				life = { 0.45, 0.45 },
+				transparency = { { 0, 0.2 }, { 0.6, 0 }, { 1, 1 } },
+				lightEmission = 0.3,
+			}),
+			wave("shards", "ring_shatter_flip", { 70, 115, 245 }, 6, {
+				delay = 0.2,
+				life = { 0.4, 0.4 },
+				flipbook = FOUR,
+				lightEmission = 0.1,
+			}),
+			fling("flecks", "shard_crystal", ROYAL_SHARDS, 5, { 6, 10 }, {
+				delay = 0.2,
+				accel = { 0, -20, 0 },
+				size = { { 0, 0.9 }, { 1, 0.3 } },
+				lightEmission = 0.1,
+			}),
+			pop(
+				"glint",
+				"star_glint_small",
+				{ 255, 205, 70 },
+				3,
+				{ delay = 0.2, life = { 0.3, 0.3 }, lightEmission = 0.8 }
+			),
 		},
 	},
 

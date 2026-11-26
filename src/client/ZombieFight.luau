@@ -969,10 +969,16 @@ local function markZone(event: { [string]: any }, s: any, special: any, windup: 
 		else
 			-- (a ring: its outer edge and the edge of the safe middle)
 			local edges: { number } = if s.shape == "ring" then { s.radius, s.inner } else { s.radius }
-			for _, reach in edges do
+			if s.near then
+				-- (a circle with safe ground in its middle, `near`: a faint wash over the field, the safe ring marked)
+				edges = { s.radius, s.near }
+			end
+			for index, reach in edges do
 				local scale = reach / 5
 				holdMark(event.from, "skill.monster_mark", floor + Vector3.new(0, tall * 0.5, 0), {
-					variant = special.mark or element,
+					variant = if s.near
+						then element .. (if index == 1 then "_field" else "_safe")
+						else special.mark or element,
 					scale = scale,
 					size = Vector3.new(5 * scale, tall, 5 * scale),
 				}, windup)
@@ -1621,6 +1627,13 @@ local function onAim(event: { [string]: any })
 		TweenService:Create(glow, TweenInfo.new(windup, Enum.EasingStyle.Quad, Enum.EasingDirection.In), {
 			FillTransparency = if burst then DFx.Burst.GlowMost else DFx.Pop.GlowMost,
 		}):Play()
+		-- (a fight that ends inside the wind-up never lets it go: the glow goes a moment later, or the boss stands
+		-- tinted gold till it leaves; Studio 2026-11-27, King Goo after the squad fell)
+		task.delay(windup + 1, function()
+			if glows[event.from] == glow then
+				endCharge(event.from)
+			end
+		end)
 	end
 	local power = if s and not fx then (V.Skill.Power.Glow :: any)[wayOf(event.from)] else nil
 	if power then

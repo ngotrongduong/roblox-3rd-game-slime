@@ -7,6 +7,52 @@ local FOUR = { layout = "Grid4x4", mode = "OneShot" }
 local FLIGHT = 0.6
 
 local variants = {
+	-- shard_halo (the Ring Keeper, 2026-11-27): a gold ring spinning as it flies straight, crystal shards shed round it, a
+	-- gold glint flash at its mouth as it leaves (deep royal blue and gold: the Ice map's floor is pale)
+	shard_halo = {
+		projectile = {
+			name = "ring",
+			texture = "ring_crisp",
+			color = { 240, 175, 40 },
+			size = { { 0, 1.8 }, { 1, 2 } },
+			transparency = { { 0, 0 }, { 0.9, 0 }, { 1, 1 } },
+			rotSpeed = { 300, 360 },
+			lightEmission = 0.3,
+			zOffset = 2,
+			seconds = FLIGHT,
+			arc = 0,
+			riders = {
+				{
+					name = "shards",
+					texture = "shard_crystal",
+					color = { { 60, 105, 240 }, { 35, 70, 200 } },
+					life = { 0.25, 0.4 },
+					size = { { 0, 0.8 }, { 1, 0.2 } },
+					transparency = { { 0, 0 }, { 1, 0.3 } },
+					speed = { 0.5, 1.5 },
+					spread = { 180, 180 },
+					rotation = { 0, 359 },
+					lightEmission = 0.1,
+					stream = { from = 0, to = FLIGHT, rate = { 20, 20 } },
+				},
+			},
+		},
+		pieces = {
+			{
+				name = "flash",
+				texture = "star_glint_small",
+				color = { 255, 205, 70 },
+				caster = { 0, 0, 0 },
+				cast = true,
+				count = 1,
+				life = { 0.25, 0.25 },
+				size = { { 0, 1 }, { 0.3, 2.4 }, { 1, 2.6 } },
+				transparency = { { 0, 0.2 }, { 0.3, 0.1 }, { 1, 1 } },
+				lightEmission = 0.8,
+				zOffset = 1,
+			},
+		},
+	},
 	-- gloom_flare (Duskglob): the owner's violet star burst flying straight and spinning, a violet streak behind it,
 	-- violet sparks and wisps of violet fire shed along the way; a violet flash at its mouth as it leaves
 	gloom_flare = {

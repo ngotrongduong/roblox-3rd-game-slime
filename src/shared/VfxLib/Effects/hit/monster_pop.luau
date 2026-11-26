@@ -115,6 +115,24 @@ local variants = {
 			}),
 		},
 	},
+	-- The Heart's court (royal): a royal blue goo splat, a crisp gold ring, gold and blue crystal flecks flung out
+	royal = {
+		pieces = {
+			pop(
+				"splat",
+				"impact_splat",
+				{ 50, 90, 225 },
+				6,
+				{ flipbook = false, life = { 0.26, 0.26 }, lightEmission = 0 }
+			),
+			ring("ring", "ring_crisp", { 240, 175, 40 }, 8, { lightEmission = 0.2 }),
+			spray("shards", "shard_crystal", { { 245, 185, 50 }, { 70, 110, 240 } }, 8, {
+				size = { { 0, 1 }, { 1, 0.5 } },
+				speed = { 4, 7 },
+				lightEmission = 0.1,
+			}),
+		},
+	},
 	-- Frozen Ice: a deep blue splat, a thin cracked ring, small crystal shards flung out (pale ice vanishes on the
 	-- near-white floor)
 	ice = {

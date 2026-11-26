@@ -132,6 +132,20 @@ local looks = {
 			glow = 0.6,
 		},
 	},
+	-- The Heart's King Goo (royal): a sheath of royal blue crystal shards with gold light running out down its middle (a
+	-- deep blue and a warm gold: neither vanishes on the Ice map's pale floor)
+	royal = {
+		band = { texture = "cg_beam_shards", colors = { { 45, 85, 220 } }, length = 6, glow = 0.3 },
+		see = 0.25,
+		edge = { texture = "cg_beam_crack", colors = { { 235, 170, 40 }, { 205, 140, 30 } }, length = 4, glow = 0.5 },
+		core = {
+			texture = "goo_arcane_wisp_strip_clear",
+			colors = { { 255, 200, 60 }, { 240, 160, 40 } },
+			length = 5,
+			speed = 3,
+			glow = 0.7,
+		},
+	},
 }
 
 local variants = {}

@@ -3017,7 +3017,7 @@ return {
 		-- flashes white (HitFlash), both fading over FlashSeconds.
 		Burst = {
 			MarkWide = 2,
-			Glow = { meadow = "#9fe05a", grove = "#b48cff", lava = "#ff8c32", ice = "#6ab4ff" },
+			Glow = { meadow = "#9fe05a", grove = "#b48cff", lava = "#ff8c32", ice = "#6ab4ff", royal = "#e6aa2a" },
 			GlowMost = 0.6,
 			FlashFill = 0.3,
 			HitStopSeconds = 0.18,
@@ -3494,6 +3494,87 @@ return {
 						release = "skill.monster_special",
 						at = "target",
 						variant = "frost_gale",
+					},
+				},
+			},
+			-- The Heart's World Boss and his court (2026-11-27), element "royal" (deep blue, gold, prism colours), each with its
+			-- own art: King Goo's slam, ray, tide and nova (the nova's ground mark shows the safe ring), his crown's shards
+			-- lobbed on the back row, his ward; the Lancer's lance, the Golem's quake, the Keeper's halo of shard rings.
+			king_goo = {
+				blow = "hit.king_goo",
+				shot = true,
+				fall = "hit.king_goo",
+				element = "royal",
+				skills = {
+					royal_slam = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						variant = "royal_slam",
+					},
+					prism_ray = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						variant = "prism_ray",
+					},
+					goo_tide = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						variant = "goo_tide",
+					},
+					crown_nova = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						variant = "crown_nova",
+					},
+					crown_barrage = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						fly = "skill.monster_lob",
+						variant = "crown_barrage",
+					},
+					prismatic_ward = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						at = "caster",
+						variant = "prismatic_ward",
+					},
+				},
+			},
+			royal_lancer = {
+				blow = "hit.royal_lancer",
+				fall = "hit.royal_lancer",
+				element = "royal",
+				skills = {
+					crystal_lance = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						variant = "crystal_lance",
+					},
+				},
+			},
+			gemstone_golem = {
+				blow = "hit.gemstone_golem",
+				fall = "hit.gemstone_golem",
+				element = "royal",
+				skills = {
+					facet_quake = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						variant = "facet_quake",
+					},
+				},
+			},
+			ring_keeper = {
+				blow = "hit.ring_keeper",
+				shot = true,
+				fall = "hit.ring_keeper",
+				element = "royal",
+				skills = {
+					shard_halo = {
+						windup = "skill.monster_windup",
+						release = "skill.monster_special",
+						fly = "skill.monster_bolt",
+						variant = "shard_halo",
 					},
 				},
 			},

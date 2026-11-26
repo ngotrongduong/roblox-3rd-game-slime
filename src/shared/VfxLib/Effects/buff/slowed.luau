@@ -171,6 +171,50 @@ return {
 				},
 			},
 		},
+		-- goo: royal blue goo strands holding the slime (King Goo's Royal Slam and Goo Tide, the Gemstone Golem's Facet
+		-- Quake; 2026-11-27): glossy royal blue blobs clinging round the foot, fine drops lifting off them in strands
+		goo = {
+			pieces = {
+				{
+					name = "blobs",
+					texture = "bubble_gloss",
+					color = { { 55, 95, 230 }, { 35, 70, 200 } },
+					at = "ground",
+					box = RING,
+					shape = "Disc",
+					shapeStyle = "Surface",
+					lift = 0.3,
+					rate = 9,
+					life = { 1, 1.3 },
+					size = { { 0, 0.15 }, { 0.2, 0.55 }, { 1, 0.5 } },
+					transparency = { { 0, 0 }, { 0.8, 0 }, { 1, 1 } },
+					speed = { 0, 0.2 },
+					orientation = "FacingCameraWorldUp",
+					zOffset = 0.35,
+					locked = true,
+				},
+				{
+					name = "strands",
+					texture = "streak_drip",
+					color = { { 70, 110, 240 }, { 45, 80, 210 } },
+					at = "ground",
+					box = RING,
+					shape = "Disc",
+					shapeStyle = "Surface",
+					lift = 0.4,
+					rate = 6,
+					life = { 0.6, 0.9 },
+					size = { { 0, 0.4 }, { 0.5, 0.9 }, { 1, 0.5 } },
+					transparency = { { 0, 0.2 }, { 0.8, 0.1 }, { 1, 1 } },
+					speed = { 0.8, 1.6 },
+					direction = "Top",
+					spread = { 15, 15 },
+					orientation = "FacingCameraWorldUp",
+					zOffset = 0.35,
+					locked = false,
+				},
+			},
+		},
 		ember = {
 			pieces = {
 				-- (small lava crusts round the foot, a third of the slime: they burst up, glow, cool red and crumble)

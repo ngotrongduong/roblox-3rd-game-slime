@@ -540,6 +540,9 @@ return {
 						frost_gale = "frost",
 						molten_fan = "ember",
 						frost_burst = "frost",
+						royal_slam = "goo",
+						goo_tide = "goo",
+						facet_quake = "goo",
 					},
 				},
 				-- Squad Tonic: the swords of the attack buff rise from everyone it makes stronger

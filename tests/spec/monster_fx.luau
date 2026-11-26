@@ -294,6 +294,19 @@ return function(T)
 
 	T.test("a monster's special art is for one of its own specials", function()
 		local skillsOf: { [string]: { [string]: boolean } } = {}
+		-- (the World Boss and his court are in no map; he learns more specials as his health falls)
+		for _, monster in Config.Raid.Monsters :: any do
+			local own = {}
+			for _, key in monster.skills or {} do
+				own[key] = true
+			end
+			for _, phase in monster.phases or {} do
+				for _, key in phase.teach or {} do
+					own[key] = true
+				end
+			end
+			skillsOf[monster.id] = own
+		end
 		for _, map in D.Maps do
 			for _, monster in map.monsters do
 				local own = {}

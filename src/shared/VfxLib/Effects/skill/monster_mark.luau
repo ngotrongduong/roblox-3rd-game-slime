@@ -194,6 +194,53 @@ local variants = {
 			}),
 		},
 	},
+	-- The Heart's King Goo and his court (royal, 2026-11-27): a disc of royal blue goo held inside a gold seal edge, gold
+	-- rings closing, gold glints lifting (a deep blue and a warm gold: neither vanishes on the Ice map's pale floor)
+	royal = {
+		pieces = {
+			seal("goo", "glow_disc", { 40, 75, 215 }, 9, {
+				transparency = { { 0, 1 }, { 0.1, 0.45 }, { 0.75, 0.35 }, { 1, 0.35 } },
+				rotSpeed = { 0, 0 },
+				lightEmission = 0.05,
+			}),
+			seal("edge", "ring_crisp", { 235, 170, 40 }, 9.6, {
+				rotSpeed = { -20, -20 },
+				lightEmission = 0.2,
+			}),
+			closing("rings", "ring_neon", { 245, 185, 50 }, 9, { lightEmission = 0.2 }),
+			lifting("glints", "star_glint_small", { 255, 205, 70 }, 1.9, {
+				size = { { 0, 0.3 }, { 0.3, 0.9 }, { 1, 0.2 } },
+				lightEmission = 0.7,
+			}),
+		},
+	},
+	-- The Crown Nova's two marks (the game plays them for a ground that covers the whole field and spares the ones close
+	-- to the boss): `royal_safe` a clear gold ring with a gold light on the safe ground inside it, `royal_field` only a
+	-- faint royal blue wash over the whole field (one flat picture: the 100-stud field costs no more than a small spot)
+	royal_safe = {
+		pieces = {
+			seal("edge", "ring_crisp", { 245, 185, 50 }, 10, {
+				transparency = { { 0, 1 }, { 0.1, 0.05 }, { 1, 0.05 } },
+				rotSpeed = { 0, 0 },
+				lightEmission = 0.3,
+			}),
+			seal("floor", "glow_disc", { 245, 190, 60 }, 9.6, {
+				transparency = { { 0, 1 }, { 0.1, 0.7 }, { 0.75, 0.6 }, { 1, 0.6 } },
+				rotSpeed = { 0, 0 },
+				lightEmission = 0.1,
+			}),
+			closing("rings", "ring_neon", { 255, 205, 70 }, 10, { lightEmission = 0.3 }),
+		},
+	},
+	royal_field = {
+		pieces = {
+			seal("wash", "glow_disc", { 40, 75, 215 }, 10, {
+				transparency = { { 0, 1 }, { 0.1, 0.78 }, { 0.75, 0.7 }, { 1, 0.7 } },
+				rotSpeed = { 0, 0 },
+				lightEmission = 0.05,
+			}),
+		},
+	},
 	-- Frozen Ice (Rimetusk, Frostmaw): frost cracking out from the spot in a deep ice blue, crisp blue rings closing,
 	-- snow crystals lifting (pale blue vanished on the near-white floor)
 	ice = {

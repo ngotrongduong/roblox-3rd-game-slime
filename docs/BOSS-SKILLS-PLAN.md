@@ -196,7 +196,7 @@ tác mỗi con (`art/models/monster_slimes/ids.json`, `src/shared/MonsterClips`)
 | Bước | Làm gì | Chứng minh |
 |---|---|---|
 | 6a | **King Goo giữ Heart** (phía máy chủ): King Goo và 3 tùy tùng thành quái thật, 6 chiêu, 4 pha (70/40/15%), gọi tùy tùng, đứng yên một chỗ, cuồng nộ sau 150 s; trận ở Heart đổi từ 4 boss đứng thay sang King Goo | test Lune từng chiêu, từng pha; class_sim / zone_sim: đội đúng cấp thắng chừng 50%, trận 90-180 s |
-| 6b | **King Goo nhìn cho ra World Boss**: hiệu ứng riêng cho 6 chiêu + 3 chiêu tùy tùng (làm trong thư viện VFX rồi đưa vào game), bảng tên đen-vàng có vương miện bay, thanh máu ngang màn hình chia 4 pha, màn ra mắt 2 s, nhạc riêng | chạy thử ở Heart trong Studio, xem ở khoảng cách camera của game và khung điện thoại; chủ game xem |
+| 6b | (xong 2026-11-27) **King Goo nhìn cho ra World Boss**: hiệu ứng riêng cho 6 chiêu + 3 chiêu tùy tùng (làm trong thư viện VFX rồi đưa vào game), bảng tên đen-vàng có vương miện bay, thanh máu ngang màn hình chia 4 pha, màn ra mắt 2 s, nhạc riêng | chạy thử ở Heart trong Studio, xem ở khoảng cách camera của game và khung điện thoại; chủ game xem |
 | 6c | **Heart Raid, đánh chung**: đồng hồ sự kiện 30 phút một lần, băng báo trước 90 s có nút GO, mỗi người mang 4 slime (tối đa 8 người), máu boss theo số người, tính công, phần thưởng theo người, không nhận hai lần khi rớt mạng | test Lune (máu theo số người, công, thưởng một lần); 2 máy khách trong Studio cùng đánh |
 | 6d | **Queen Nyx**: dịch chuyển, bản sao gương, vòng xoắn, lồng gương, Void Nova; mở sau khi thắng King Goo một lần | như 6a + 6b |
 | 6e | Bảng xếp hạng tuần ở Market (danh hiệu, khung tên; không bao giờ là sức mạnh) | xem bảng trong Studio |
