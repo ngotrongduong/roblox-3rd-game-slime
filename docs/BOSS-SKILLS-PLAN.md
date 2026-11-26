@@ -1,6 +1,7 @@
 # Kế hoạch thiết kế lại đòn đánh của boss (chủ game duyệt 2026-11-26: "Duyệt, làm bước 1")
 
-Số giây và độ rộng là số đầu tiên, chủ game chỉnh khi chơi. Bước 1 (động cơ máy chủ) đã làm: `docs/WEAPONS.md` §5e.
+Số giây và độ rộng là số đầu tiên, chủ game chỉnh khi chơi. Bước 1 (động cơ máy chủ) và bước 2 (client vẽ 3 giai đoạn) đã làm:
+`docs/WEAPONS.md` §5e.
 
 ## 1. Hôm nay đang có gì
 

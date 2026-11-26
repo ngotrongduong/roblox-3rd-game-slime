@@ -34,7 +34,7 @@ return function(T)
 				end
 			end
 			for key, art in fx.skills or {} do
-				for _, field in { "windup", "release" } do
+				for _, field in { "windup", "release", "fly", "hit" } do
 					if art[field] then
 						T.ok(imported(art[field]), `{id}.skills.{key}.{field} {art[field]}`)
 					end
@@ -119,7 +119,7 @@ return function(T)
 				end
 			end
 			for _, art in fx.skills or {} do
-				for _, field in { "windup", "release" } do
+				for _, field in { "windup", "release", "fly", "hit" } do
 					if art[field] then
 						ids[art[field]] = true
 					end
@@ -133,6 +133,7 @@ return function(T)
 		end
 		-- (the bosses' bursts and the regulars' pops, named by client/ZombieFight)
 		ids["skill.monster_mark"] = true
+		ids["skill.monster_lane"] = true
 		ids["skill.monster_impact"] = true
 		ids["hit.monster_pop"] = true
 		for id in ids do
@@ -196,6 +197,7 @@ return function(T)
 	-- a glow)
 	T.test("every boss's burst has its wind-up time, its mark, its impact and its glow", function()
 		local mark = require("../../src/shared/VfxLib/Effects/skill/monster_mark")
+		local lane = require("../../src/shared/VfxLib/Effects/skill/monster_lane")
 		local impact = require("../../src/shared/VfxLib/Effects/skill/monster_impact")
 		for id, fx in D.Fx.Monsters do
 			for key, art in fx.skills or {} do
@@ -207,6 +209,8 @@ return function(T)
 			end
 			if fx.element then
 				T.ok(mark.variants[fx.element] ~= nil, `{id}: skill.monster_mark has {fx.element}`)
+				T.ok(lane.variants[fx.element] ~= nil, `{id}: skill.monster_lane has {fx.element}`)
+				T.ok(lane.variants[fx.element .. "_cone"] ~= nil, `{id}: skill.monster_lane has {fx.element}_cone`)
 				T.ok(impact.variants[fx.element] ~= nil, `{id}: skill.monster_impact has {fx.element}`)
 				T.ok(D.Fx.Burst.Glow[fx.element] ~= nil, `{id}: Fx.Burst.Glow has {fx.element}`)
 			end

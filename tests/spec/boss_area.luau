@@ -43,7 +43,8 @@ local function run(fight: any, seconds: number): { any }
 end
 
 local function area(spec: { [string]: any }): any
-	local out: any = { kind = "area", name = "Test Area", every = 1, factor = 1, windup = 1, cooldown = 6 }
+	-- (no `every`: a special picked by the fight has none, 2026-11-26 a Studio run crashed on it)
+	local out: any = { kind = "area", name = "Test Area", factor = 1, windup = 1, cooldown = 6 }
 	for key, value in spec do
 		out[key] = value
 	end

@@ -2419,6 +2419,19 @@ return {
 			HitStopSeconds = 0.12,
 			HitFlash = 0.55,
 		},
+		-- A boss's area special (Config.Combat.Skills kind "area", docs/WEAPONS.md §5e) in its three phases. Its art:
+		-- { windup, release, variant, fly?, hit?, mark? }. The charge: its `windup` art on the body, the body glowing as a
+		-- burst's, and every part of its ground marked all through the wind-up (skill.monster_mark, its `mark` variant
+		-- or the monster's element, on a circle, a spot and a ring's outer and inner edges, played again every `full` of
+		-- it but not within MarkTail of the release; skill.monster_lane, the element, on a line or a cone). The release:
+		-- the body flashes, and its `fly` art (when it names one) flies from the caster to each part to land as the part
+		-- does. The impact: its `release` art on each part (a lane's at up to LaneSpots spots along it, LaneGap seconds
+		-- apart from the caster out) with skill.monster_impact under it, and its `hit` art on every slime it strikes.
+		Area = {
+			MarkTail = 0.4,
+			LaneSpots = 4,
+			LaneGap = 0.06,
+		},
 		Monsters = {
 			-- Meadow: leaves, wind, pollen, earth
 			green_sprout = { blow = "hit.green_sprout", fall = "hit.green_sprout", element = "meadow" },

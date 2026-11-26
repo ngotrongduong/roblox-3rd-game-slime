@@ -526,6 +526,8 @@ end
 
 local marks: { [string]: any } = {}
 local glows: { [string]: Highlight } = {}
+-- (an area special's marks, one or more a part of its ground, kept till its release)
+local zoneMarks: { [string]: { any } } = {}
 
 -- A tint over a body (no outline, hidden behind walls).
 local function tint(model: Instance, colour: Color3, fill: number): Highlight
@@ -548,10 +550,15 @@ end
 
 -- A skill's wind-up ends: it went off (`fired`: a boss's body flashes as it lets go), or its caster fell.
 local function endCharge(id: string, fired: boolean?)
-	local live, mark, glow = charges[id], marks[id], glows[id]
-	charges[id], marks[id], glows[id] = nil, nil, nil
+	local live, mark, glow, ground = charges[id], marks[id], glows[id], zoneMarks[id]
+	charges[id], marks[id], glows[id], zoneMarks[id] = nil, nil, nil, nil
 	if live then
 		pcall(VfxLib.cancel, live, DFx.WindupFade)
+	end
+	if ground then
+		for _, each in ground do
+			pcall(VfxLib.cancel, each, DFx.WindupFade)
+		end
 	end
 	if mark then
 		pcall(VfxLib.cancel, mark, DFx.WindupFade)
@@ -855,6 +862,103 @@ local function onFloor(effect: string?, at: Vector3, tall: number, scale: number
 		variant = variant,
 		size = Vector3.new(wide, tall, wide),
 	})
+end
+
+-- ===== A boss's area special (kind "area", DFx.Area): its ground marked through the charge, struck part by part =====
+
+-- The area special an event belongs to, or nil.
+local function areaOf(event: { [string]: any }): any
+	local s = skillOf(event)
+	return if s and s.kind == "area" then s else nil
+end
+
+-- Where one part of its ground lies on the floor: under its spot on the Dungeon's field; elsewhere (no places) under the
+-- foe it was put on, else under `fallback`.
+local function partFloor(part: { [string]: any }, fallback: Vector3?): Vector3?
+	if arena and type(part.x) == "number" and type(part.z) == "number" then
+		return arena.centre + Vector3.new(part.x, 0, part.z)
+	end
+	local _, at = find(if type(part.on) == "string" then part.on else "")
+	return at or fallback
+end
+
+-- The way a line or a cone runs: the part's on the field, else from the caster to its target.
+local function partWay(part: { [string]: any }, from: Vector3, to: Vector3?, caster: SlimeActor.Slime): Vector3
+	if arena and type(part.dx) == "number" and type(part.dz) == "number" then
+		return along(Vector3.new(part.dx, 0, part.dz), caster.root.LookVector)
+	end
+	return along((to or from) - from, caster.root.LookVector)
+end
+
+-- How far a lane reaches and how wide it is at `at` studs from the caster (a cone widens from nothing).
+local function laneWide(s: any, at: number): number
+	return if s.shape == "line" then s.width else 2 * at * math.tan(math.rad(s.angle / 2))
+end
+
+-- A mark held through the wind-up: a lane holds by itself; a monster_mark (made for about 1.2 s, its `full`) is played
+-- again every `full` seconds, the ground marked however long the charge.
+local function holdMark(id: string, effect: string, at: Vector3, opts: { [string]: any }, windup: number)
+	local list = zoneMarks[id] or {}
+	zoneMarks[id] = list
+	local info = VfxLib.get(effect)
+	local full = if info and info.markers then info.markers.full else nil
+	local function once()
+		if zoneMarks[id] == list then
+			local live = vfx(effect, at, opts)
+			if live then
+				table.insert(list, live)
+			end
+		end
+	end
+	once()
+	if type(full) == "number" and full > 0 then
+		local t = full
+		while t < windup - DFx.Area.MarkTail do
+			task.delay(t, once)
+			t += full
+		end
+	end
+end
+
+-- The charge of an area special: every part of the ground it fixed is marked till its release.
+local function markZone(event: { [string]: any }, s: any, special: any, windup: number)
+	local caster, from = find(event.from)
+	local _, to = find(event.to)
+	local fx = fxOf(event.from)
+	if not caster or not from or not fx or type(event.zone) ~= "table" then
+		return
+	end
+	local element = fx.element or "meadow"
+	local tall = caster.body.Size.Y
+	local lane = s.shape == "line" or s.shape == "cone"
+	for _, part in event.zone.parts or {} do
+		local floor = partFloor(part, if lane or s.at == "self" then from else to)
+		if not floor then
+			continue
+		end
+		if lane then
+			local wide = laneWide(s, s.length)
+			local scale = wide / 5
+			local far = floor + partWay(part, from, to, caster) * s.length
+			holdMark(event.from, "skill.monster_lane", far + Vector3.new(0, tall * 0.5, 0), {
+				from = floor,
+				variant = if s.shape == "cone" then element .. "_cone" else element,
+				scale = scale,
+				size = Vector3.new(5 * scale, tall, 5 * scale),
+			}, windup)
+		else
+			-- (a ring: its outer edge and the edge of the safe middle)
+			local edges: { number } = if s.shape == "ring" then { s.radius, s.inner } else { s.radius }
+			for _, reach in edges do
+				local scale = reach / 5
+				holdMark(event.from, "skill.monster_mark", floor + Vector3.new(0, tall * 0.5, 0), {
+					variant = special.mark or element,
+					scale = scale,
+					size = Vector3.new(5 * scale, tall, 5 * scale),
+				}, windup)
+			end
+		end
+	end
 end
 
 -- ===== The move library over the bodies (Config.Moves) =====
@@ -1462,7 +1566,11 @@ local function onAim(event: { [string]: any })
 			{ follow = true, variant = special.variant, scale = fxScale(event.from) }
 		)
 	end
-	if burst and special then
+	local area = areaOf(event)
+	if area and special then
+		-- an area special: every part of the ground it fixed now is marked till it lets go (DFx.Area)
+		markZone(event, area, special, windup)
+	elseif burst and special then
 		-- a boss's burst: the ground marked where it comes down (as wide as its release there)
 		-- (a new regular's special names its `reach` in studs and its own mark: drawn that wide, in its own colours)
 		local scale = if special.reach then special.reach / 5 else fxScale(event.from)
@@ -1526,7 +1634,8 @@ local function onAim(event: { [string]: any })
 	-- (a skill that strikes everyone is struck from where its caster stands)
 	local gap = flat(to - from).Magnitude - radius(attacker) - radius(target)
 	local shot = styleOf(event.from).shot ~= nil
-	local reaching = not (s and s.kind == "all")
+	-- (nor one that strikes ground it marked: it lets go from where it stands)
+	local reaching = not (s and (s.kind == "all" or s.kind == "area"))
 	-- (a monster slime plays its own attack, timed so its blow lands as the wind-up and the lunge end: a boss's long
 	-- wind-up waits for its start)
 	local peak = SlimeActor.attackPeak(attacker)
@@ -1913,7 +2022,10 @@ local function deliver(event: { [string]: any }, style: FightFx.Style, first: bo
 	local s = skillOf(event)
 	local K = V.Skill
 	local drawn = if s then libraryLook(event) else nil
-	if drawn and (drawn.cast or (s.kind ~= "multi" and s.kind ~= "all" and s.kind ~= "splash")) then
+	if s and s.kind == "area" then
+		-- (an area special's blow comes as its part of the ground lands, drawn by onRelease: it strikes now)
+		land()
+	elseif drawn and (drawn.cast or (s.kind ~= "multi" and s.kind ~= "all" and s.kind ~= "splash")) then
 		libraryStrike(event, style, drawn, first, land)
 	elseif not s or (s.kind ~= "multi" and s.kind ~= "all" and s.kind ~= "splash") then
 		if s and first and specialOf(fxOf(event.from), event) then
@@ -2176,7 +2288,18 @@ end
 
 local function onHit(event: { [string]: any }, first: boolean)
 	local style = styleOf(event.from)
-	if first and popOf(event) then
+	if areaOf(event) then
+		-- (an area special let go in its "release"; each slime its ground strikes wears its own hit, then the blow)
+		local special = specialOf(fxOf(event.from), event)
+		local target = find(event.to)
+		if special and special.hit and target then
+			vfx(special.hit, target.model, { variant = special.variant, scale = fxScale(event.from) })
+		end
+		safe("impact", function()
+			impact(event, style)
+		end)
+		return
+	elseif first and popOf(event) then
 		-- (a regular's pop lets go: its glow flashes and fades; a burst's goes with its release)
 		endCharge(event.from, true)
 	elseif first and skillOf(event) then
@@ -2337,6 +2460,10 @@ local function blowLanding(event: { [string]: any }): number
 	if s and looksOf(event).cast then
 		-- (a skill drawn from its "cast" event lands on its effect's marker)
 		return math.max((leads[event.from] or 0) - os.clock(), 0)
+	end
+	if s and s.kind == "area" then
+		-- (an area special's blows and what they put on come as its ground lands: now)
+		return 0
 	end
 	local landing = contactSeconds(style)
 	if s and s.kind == "multi" then
@@ -2730,6 +2857,86 @@ local function onHome(payload: { [string]: any }, event: { [string]: any })
 	)
 end
 
+-- One part of an area special's ground lands: its release art there as wide as the part (a lane's at spots along it,
+-- one after another from the caster out), the map's impact under it.
+local function landPart(event: { [string]: any }, s: any, special: any, part: { [string]: any }, element: string?)
+	local caster, from = find(event.from)
+	local _, to = find(event.to)
+	if not caster or not from then
+		return
+	end
+	local tall = caster.body.Size.Y
+	local floor = partFloor(part, if s.shape == "line" or s.shape == "cone" or s.at == "self" then from else to)
+	if not floor then
+		return
+	end
+	local function burstAt(at: Vector3, reach: number, delay: number)
+		local scale = reach / 5
+		local opts = { scale = scale, variant = special.variant, size = Vector3.new(5 * scale, tall, 5 * scale) }
+		task.delay(delay, function()
+			safe("area", function()
+				local middle = at + Vector3.new(0, tall * 0.5, 0)
+				vfx(special.release, middle, opts)
+				if element then
+					vfx("skill.monster_impact", middle, { scale = scale, variant = element, size = opts.size })
+				end
+			end)
+		end)
+	end
+	if s.shape == "line" or s.shape == "cone" then
+		local way = partWay(part, from, to, caster)
+		local spots = math.clamp(math.ceil(s.length / math.max(laneWide(s, s.length), 1)), 1, DFx.Area.LaneSpots)
+		for index = 1, spots do
+			local at = s.length * (index - 0.5) / spots
+			burstAt(floor + way * at, laneWide(s, at) * 0.5, (index - 1) * DFx.Area.LaneGap)
+		end
+	else
+		burstAt(floor, s.radius, 0)
+	end
+end
+
+-- An area special lets go ("release"): its charge ends with the body's flash, its `fly` art (when it has one) flies to
+-- each part to land as the part does, `seconds` (and its `stagger` a spot) on; each part's impact then (landPart). The
+-- slimes it strikes come in their own "hit" events as the server lands each part.
+local function onRelease(event: { [string]: any })
+	endCharge(event.from, true)
+	local s = areaOf(event)
+	local fx = fxOf(event.from)
+	local special = specialOf(fx, event)
+	local caster, from = find(event.from)
+	if not s or not special or not caster or not from or type(event.zone) ~= "table" then
+		return
+	end
+	local _, to = find(event.to)
+	SlimeActor.kick(caster, "squash", V.WindupSquash * V.Skill.Windup)
+	castMove(event.from, "all", (to or from + caster.root.LookVector) - from)
+	local travel = if type(event.seconds) == "number" then event.seconds else 0
+	local mouth = from + Vector3.new(0, caster.body.Size.Y * 0.6, 0)
+	local lane = s.shape == "line" or s.shape == "cone"
+	for index, part in event.zone.parts or {} do
+		local landing = travel + (index - 1) * (s.stagger or 0)
+		if special.fly and landing > 0 then
+			local floor = partFloor(part, if lane or s.at == "self" then from else to)
+			if floor then
+				task.delay(math.max(0, landing - DFx.ShotSeconds), function()
+					safe("area", function()
+						vfx(special.fly, floor + Vector3.new(0, caster.body.Size.Y * 0.5, 0), {
+							from = mouth,
+							scale = fxScale(event.from),
+							variant = special.variant,
+						})
+					end)
+				end)
+			end
+		end
+		task.delay(landing, function()
+			safe("area", function()
+				landPart(event, s, special, part, fx.element)
+			end)
+		end)
+	end
+end
+
 -- A bomber's burst and a binder's puddle (the "burst" and "puddle" events): drawn where the server says, `radius` studs
 -- wide, as the blow lands, in the monster's own colours (its special's art). A burst with no art (a Volatile elite's)
 -- is left to its hits.
@@ -2781,9 +2988,14 @@ local function eventSound(event: { [string]: any })
 	if type(event.from) ~= "string" then
 		return
 	end
+	-- (an area special sounds as it lets go, not at each part it strikes)
+	local area = areaOf(event) ~= nil
 	if
 		type(event.skill) == "string"
-		and (kind == "hit" or kind == "dodge" or kind == "heal" or kind == "guard" or kind == "cast")
+		and (
+			kind == "release"
+			or (not area and (kind == "hit" or kind == "dodge" or kind == "heal" or kind == "guard" or kind == "cast"))
+		)
 	then
 		releaseSound(event)
 	end
@@ -2879,6 +3091,8 @@ local function onEvents(payload: any)
 				onSplit(event)
 			elseif kind == "burst" or kind == "puddle" then
 				onZone(event)
+			elseif kind == "release" then
+				onRelease(event)
 			elseif kind == "move" then
 				onMove(payload.team, event)
 			elseif kind == "end" then

@@ -287,7 +287,8 @@ local function unit(fighter: Fighter, side: string, rng: Rng, joinedAt: number?)
 	local elite = if fighter.affix then (Config.Dungeon.Elite :: any)[fighter.affix] else nil
 	local maxHp = fighter.maxHp or fighter.hp
 	local ward = if elite and elite.shield then maxHp * elite.shield else 0
-	local start = if s then math.floor(rng:next() * s.every) else 0
+	-- (a special picked by the fight, by its cooldown, has no `every`)
+	local start = if s and s.every then math.floor(rng:next() * s.every) else 0
 	local isMend = s ~= nil and s.kind == "mend"
 	local passives: { [string]: boolean } = {}
 	local worn: { string } = fighter.passives or {}

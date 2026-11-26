@@ -334,8 +334,28 @@ the comment there; `Combat` `zoneOf`, `letGo`, `strikeStep`):
   now waits there to the end instead of walking back in when the time left is short (this also holds for the old
   circles).
 
-No boss uses the kind yet: the bosses get their new skill sets region by region (the plan's steps 3-4); the client draws
-the new events in step 2. Tests: `tests/spec/boss_area.luau`.
+No boss uses the kind yet: the bosses get their new skill sets region by region (the plan's steps 3-4). Tests:
+`tests/spec/boss_area.luau`. A special picked by the fight needs no `every` (a Studio run crashed on one without it).
+
+**Drawn (step 2, `client/ZombieFight.luau`, numbers in `Config.Dungeon.Fx.Area`).** An area special's art in
+`Fx.Monsters[id].skills[key]` is `{ windup, release, variant, fly?, hit?, mark? }`:
+
+- **Charge**: its `windup` art rides the body, the body glows its element (as a burst's), and every part of the ground
+  is marked till the release: `skill.monster_mark` (its `mark` variant or the element) on a circle, a spot, and a
+  ring's outer and inner edges, played again every 1.2 s however long the charge; `skill.monster_lane` (new, the
+  element, `<element>_cone` for a cone) on a line or a cone, from the caster to the end of its reach, as wide as the
+  server's shape. The caster does not dash: it lets go from where it stands.
+- **Release** (the "release" event): the marks fade, the body flashes, the caster's cast move; its `fly` art, when it
+  has one, flies from the caster to each part to land as the part does.
+- **Impact**: as each part lands, its `release` art there as wide as the part (a lane's at up to `LaneSpots` spots along
+  it, `LaneGap` s apart from the caster out) with `skill.monster_impact` under it; every slime struck gets its `hit` art,
+  the monster's blow, the hit-stop and white flash of a burst, the knock-back and the number at once (no lunge). The
+  release sound plays once, on the release.
+
+Seen in a Studio run (2026-11-26, a Meadow monster given a test cone, ring and spots, never committed): the spots'
+thorned marks under the slimes, the cone's lane, the impact under the slimes struck. `skill.monster_lane` first used
+pictures on black, which vanished on the bright Meadow floor; its Meadow and Ice lanes now use pictures drawn over the
+ground (dust band, bramble edges; ice-blue shards).
 
 ## 6. Team sheet: formation and fight mode
 

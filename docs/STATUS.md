@@ -1,5 +1,24 @@
 # Status
 
+## 2026-11-26 — boss skills, step 2: the three phases drawn (the owner: "Làm bước 2")
+
+- The client draws an area special (`docs/WEAPONS.md` §5e "Drawn"): the charge marks every part of its ground till the
+  release (`skill.monster_mark` on circles, spots and a ring's two edges, replayed through a long charge; the new
+  `skill.monster_lane` on lines and cones, one design per map and a cone of each), the body's charge art and glow; the
+  "release" event fades them, flashes the body and flies its `fly` art; each part's impact plays its `release` art and
+  `skill.monster_impact` as it lands, and every slime struck its `hit` art, the burst's hit-stop and flash, at once.
+  Numbers in `Config.Dungeon.Fx.Area`.
+- Fixed: a monster whose first special has no `every` (a special picked by the fight) crashed the fight
+  (`Combat` unit start); the boss_area tests now use specials without `every`.
+- Proved: `check.ps1` CHECK OK (895); `types.ps1 src/client/ZombieFight.luau` TYPES OK; a Studio run in MapWork (a
+  Meadow monster given a test cone, ring and spots in the place only, never committed): the cone's lane measured 14
+  studs long, 16.2 wide at its end, lying flat; shots of the spots' marks under the slimes, the cone's lane and the
+  impact under the slimes struck; no new client errors.
+- Not verified: the ring's two edges in a clear shot; any `fly` or `hit` art (no special names one yet); the Grove, Lava
+  and Ice lanes by eye; MapWork could not be saved (Studio's file save failed; it only holds the repo's code).
+- To the VFX library: `skill.monster_lane` is new here and must go into `C:\roblox-vfx-library` (session started).
+- Next: step 3, the Bramblehorn pilot (its own skill set and art), when the owner says so.
+
 ## 2026-11-26 — boss skills, step 1: the engine (the owner: "Duyệt, làm bước 1")
 
 - The owner approved the boss skills plan (`docs/BOSS-SKILLS-PLAN.md`: every boss's skill set, each in three phases).
