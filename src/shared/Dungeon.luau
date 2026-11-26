@@ -26,7 +26,7 @@ export type Monster = {
 	speed: number,
 	hp: number,
 	level: number,
-	-- its rank for the name plates: "regular", "elite", "mini" (a mini-boss) or "local" (a boss); an elite's `affix` ("swift",
+	-- its rank for the name plates: "regular", "elite", "mini" (a mini-boss), "local" (a boss) or "world"; an elite's `affix` ("swift",
 	-- "warded" or "volatile"); `size` times a plain monster's size (an elite's Elite.Size, a split copy's Split.size);
 	-- `copy`: a split copy (drops nothing, never splits)
 	tier: string,
@@ -35,6 +35,10 @@ export type Monster = {
 	copy: boolean?,
 	-- a boss's phases by health (its def's `phases`, Config.Dungeon.Enrage)
 	phases: { any }?,
+	-- a world boss's place (flat, from the fight's middle): it stands there and never walks (Config.Raid)
+	stand: { x: number, z: number }?,
+	-- and how far its skin is from its middle (Combat measures distances to its skin)
+	girth: number?,
 }
 export type Drop = { item: string, amount: number }
 -- A wave's drops wait in the ledger ("open") until the wave is cleared ("committed", once) or lost ("discarded").
@@ -159,6 +163,7 @@ function Dungeon.monster(
 			then "elite"
 			elseif def.role == "miniboss" then "mini"
 			elseif def.role == "boss" then "local"
+			elseif def.role == "worldboss" then "world"
 			else "regular",
 		affix = affix,
 		size = if affix then D.Elite.Size else 1,
@@ -174,6 +179,8 @@ function Dungeon.monster(
 		hp = stats.hp,
 		level = level,
 		phases = def.phases,
+		stand = def.stand,
+		girth = def.girth,
 	}
 end
 
@@ -187,8 +194,10 @@ function Dungeon.summoned(mapId: string, defId: string, boss: any, wave: number,
 	end
 	local monster: any = Dungeon.monster(def, runLevel, wave, boss.id .. "s" .. n, nil, runLevel)
 	monster.copy = true
-	monster.x = boss.x + D.SummonApart * (if n % 2 == 0 then -1 else 1)
-	monster.z = boss.z + D.SummonApart
+	-- (as far outside a big one's body, its `girth`, as beside any other boss's middle)
+	local apart = D.SummonApart + (boss.girth or 0) * math.sqrt(0.5)
+	monster.x = boss.x + apart * (if n % 2 == 0 then -1 else 1)
+	monster.z = boss.z + apart
 	return monster
 end
 
@@ -358,6 +367,12 @@ function Dungeon.defOf(mapId: string, defId: string): any
 			if def.id == defId then
 				return def
 			end
+		end
+	end
+	-- (the Heart's World Boss and his court, Config.Raid: in no dungeon map)
+	for _, def in Config.Raid.Monsters :: { any } do
+		if def.id == defId then
+			return def
 		end
 	end
 	return nil

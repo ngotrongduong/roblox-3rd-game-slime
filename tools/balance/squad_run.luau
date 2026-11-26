@@ -65,8 +65,14 @@ function SquadRun.team(letters: string, level: number): { any }
 end
 
 -- One run of `waves` waves, `plan(wave)` giving each wave's monsters: whether it was won, the waves cleared and its length
--- in seconds.
-function SquadRun.run(squad: { any }, waves: number, plan: (number) -> { any }, seed: number): (boolean, number, number)
+-- in seconds. `calls(event, boss)` (the zones': a world boss's court) gives the monster a "phase" event calls beside `boss`.
+function SquadRun.run(
+	squad: { any },
+	waves: number,
+	plan: (number) -> { any },
+	seed: number,
+	calls: ((any, any) -> any)?
+): (boolean, number, number)
 	local rng = Rng.new(seed)
 	local fight = Combat.new(squad, {}, rng, {
 		moves = true,
@@ -95,11 +101,26 @@ function SquadRun.run(squad: { any }, waves: number, plan: (number) -> { any }, 
 			if next <= #queue and alive < D.MaxAlive and sinceSpawn >= D.SpawnSeconds then
 				local monster = table.clone(queue[next])
 				monster.x, monster.z = Dungeon.spawnPoint(rng, taken)
+				if monster.stand then
+					monster.x, monster.z = monster.stand.x, monster.stand.z
+				end
 				Combat.add(fight, monster, "foe")
 				next += 1
 				sinceSpawn = 0
 			end
-			Combat.step(fight, STEP)
+			for _, event in Combat.step(fight, STEP) do
+				if calls and event.kind == "phase" and event.summon then
+					local called = nil
+					for _, u in fight.units do
+						if u.id == event.to then
+							called = calls(event, u)
+						end
+					end
+					if called then
+						Combat.add(fight, called, "foe")
+					end
+				end
+			end
 			if fight.winner == "foe" or fight.seconds - started > D.WaveMaxSeconds then
 				return false, wave - 1, fight.seconds
 			end

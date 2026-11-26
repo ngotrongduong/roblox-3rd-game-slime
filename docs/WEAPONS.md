@@ -414,6 +414,27 @@ thorned marks under the slimes, the cone's lane, the impact under the slimes str
 pictures on black, which vanished on the bright Meadow floor; its Meadow and Ice lanes now use pictures drawn over the
 ground (dust band, bramble edges; ice-blue shards).
 
+**The World Boss (step 6a, 2026-11-27; `Config.Raid`, `src/shared/ConfigRaid.luau`).** King Goo guards the Heart
+(`Config.World.Zones.heart`). His defs are kept out of the dungeon maps (`Dungeon.defOf` finds them beside any map's),
+so no dungeon run can pick them. What his role `worldboss` adds to the engine:
+
+- **He stands still** (`stand`, studs from the fight's middle): he never walks and his plain blow is a bolt that
+  reaches the whole field. **`girth`** (9 studs: his skin from his middle as drawn, 24 studs tall): `Combat` measures
+  every distance to his skin, so slimes stand and strike outside his body, and his court comes outside it
+  (`Dungeon.summoned`). Every other fighter has girth 0.
+- **Specials**: Royal Slam (cone, throws and slows), Prism Ray (a line `at = "healthiest"`: through the slime with the
+  most health), then taught by his phases Goo Tide (circle round him, slows), Crown Nova (the whole field; a slime within
+  `near` 21 studs of his middle takes `nearFactor` half, and slimes that can run in do), Crown Barrage (spots under the
+  farthest), Prismatic Ward (a shell that `needs` a living Ring Keeper and breaks when it falls).
+- **Phases** at 70 / 40 / 15% of his health: `teach` adds specials, `gap` shortens the wait between two specials,
+  `harder` his attack, `summon` + `court` calls the Royal Lancer (Crystal Lance), the Ring Keeper (Shard Halo) and the
+  Gemstone Golem (Facet Quake). At most `MaxCourt` 2 stand at once (a call waits for room); the court falls with him.
+- **Frenzy** instead of a region boss's Enrage: after 150 s his attack x1.2 and his cooldowns x0.85.
+- **Numbers**: `RoleHp.worldboss` 18, `RoleAttack.worldboss` 6.2, `RoleFactor.worldboss` 0.85; fitted with
+  `lune run tools/balance/zone_sim.luau 20 plain 0.5 heart` (53% at team level 150, a won fight 143 s).
+
+Not drawn yet: his specials use the engine's plain marks; their own art, his plate, intro and music are step 6b.
+
 ## 6. Team sheet: formation and fight mode
 
 The team sheet (a team chip opens it, 2026-11-12) shows the four slimes where they will stand: front, middle and back

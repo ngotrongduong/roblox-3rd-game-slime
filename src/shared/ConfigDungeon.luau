@@ -1310,17 +1310,21 @@ return {
 		armoured = 0.65,
 		miniboss = 0.75,
 		boss = 0.85,
+		-- King Goo (Config.Raid; the World Boss tier)
+		worldboss = 0.85,
 		-- the three new roles (docs/MONSTER-SYSTEM-V2.md §7)
 		splitter = 0.55,
 		bomber = 0.55,
 		binder = 0.55,
 	},
-	RoleHp = { miniboss = 5, boss = 5 },
+	-- (the World Boss's health is fitted so that a won Heart fight lasts 90-180 s: he must live long enough to show his four
+	-- phases; tools/balance/zone_sim.luau)
+	RoleHp = { miniboss = 5, boss = 5, worldboss = 18 },
 	-- and its attack times RoleAttack (tools/balance/class_sim.luau `bosses`, at the level a team's waves allow: a
 	-- mini-boss beaten about 90% of the time, a boss about half; the owner, 2026-11-26: "boss khó đánh là đương nhiên ...
 	-- tỷ lệ thắng chừng 50% là được rồi")
 	-- (lowered after the wider areas and slower dodging: they strike more often, each a little softer)
-	RoleAttack = { miniboss = 12.5, boss = 3.8 },
+	RoleAttack = { miniboss = 12.5, boss = 3.8, worldboss = 6.2 },
 	-- ===== Monster system V2, milestone 1 (docs/MONSTER-SYSTEM-V2.md §3-§7; the numbers are first values) =====
 	-- From which dungeon level things join the waves: a monster def with `unlock = "NewRegulars"` (Maps), elites, a second
 	-- elite on TwoEliteWaves.
@@ -2823,6 +2827,13 @@ return {
 		dark_sporepop = { clips = "Sporepop", mesh = 101862553343856, texture = 80920731047899, height = 4.4 },
 		lava_cinder = { clips = "Cindergob", mesh = 91095546980626, texture = 76865305866656, height = 4.4 },
 		ice_sleet = { clips = "Sleetgrip", mesh = 99077640459939, texture = 131337547348799, height = 4.2 },
+		-- King Goo, the World Boss of the Heart, and his court (Config.Raid; ids.json, 2026-11-26)
+		-- (drawn 24 studs tall: about 8.5 m, 7 slimes, under the Heart's guardian statues; 24 as built was 41 studs and
+		-- filled the screen)
+		king_goo = { clips = "KingGoo", mesh = 104234479987019, texture = 94396991349403, height = 14, shadow = true },
+		royal_lancer = { clips = "RoyalLancer", mesh = 124600403742084, texture = 94580936197837, height = 7 },
+		gemstone_golem = { clips = "GemstoneGolem", mesh = 89828144284406, texture = 70824240867661, height = 7 },
+		ring_keeper = { clips = "RingKeeper", mesh = 96551679541131, texture = 118738545910069, height = 6 },
 	},
 
 	-- ===== The client (client/UiDungeon, DungeonFight, MonsterLook): pixels, studs and seconds =====

@@ -109,6 +109,22 @@ export type Unit = {
 	phase: number,
 	joinedAt: number,
 	enraged: boolean,
+	-- a world boss (Config.Raid: King Goo; it counts as a boss for stuns and slows, is in a frenzy instead of enraged and
+	-- takes its court with it as it falls), its def, whether it stands still (`stand`: it never walks and its blow reaches
+	-- the whole field), the seconds between two of its specials once a phase set them (nil: BossSkillGap), its specials'
+	-- cooldown factor (a frenzy's), the def it needs alive for its shell (the shell breaks when that one falls), the def a
+	-- phase wants to call while the court is full, and whether its court has already fallen with it
+	world: boolean,
+	defId: string,
+	still: boolean,
+	-- how far its skin is from its middle when it is far bigger than a fighter (its def's `girth`, studs; 0 for all the
+	-- others): distances to it are measured to its skin, so its foes stand and strike outside its body
+	girth: number,
+	skillGap: number?,
+	cdMul: number,
+	shellNeeds: string?,
+	calling: string?,
+	courtGone: boolean,
 	-- worn Head/Charm passives (keys of Config.Classes.Passives) and when each last went off (hard_hat, second_wind: once;
 	-- executioner: its 1 s event throttle; bramble_ward: when the next shield is due)
 	passives: { [string]: boolean },
@@ -184,6 +200,12 @@ export type Event = {
 	phase: number?,
 	summon: string?,
 	enraged: boolean?,
+	-- a world boss's "phase": `frenzy` (it is enraged by Config.Raid.Frenzy), `called` (this one only calls its `summon`,
+	-- the phase itself was announced before: nothing to show but the monster); a "status" of `warded` that ends with
+	-- `broken` says its shell broke because the monster it needed fell
+	frenzy: boolean?,
+	called: boolean?,
+	broken: boolean?,
 }
 -- `maxHp` is the full health when the fighter starts wounded (hp below it); left out, hp is the full health.
 -- `role` is a slime's way of fighting (Combat.role), `kind` a zombie's kind; either sets whom it goes for.
@@ -350,7 +372,7 @@ local function unit(fighter: Fighter, side: string, rng: Rng, joinedAt: number?)
 			else (if fighter.class then (Config.Classes.Rows.Default :: any)[fighter.class] else nil)
 				or Config.Classes.Rows.Brawler,
 		-- (a dungeon monster's `defRole`, Dungeon.monster; read loosely so the fighter types elsewhere need not carry it)
-		rank = (fighter :: any).defRole or "",
+		rank = if (fighter :: any).defRole == "worldboss" then "boss" else (fighter :: any).defRole or "",
 		blows = if isMend then 0 else start,
 		skillNext = false,
 		skills = list,
@@ -403,6 +425,15 @@ local function unit(fighter: Fighter, side: string, rng: Rng, joinedAt: number?)
 		phase = 0,
 		joinedAt = joinedAt or 0,
 		enraged = false,
+		world = (fighter :: any).defRole == "worldboss",
+		defId = (fighter :: any).defId or "",
+		still = (fighter :: any).stand ~= nil,
+		girth = (fighter :: any).girth or 0,
+		skillGap = nil,
+		cdMul = 1,
+		shellNeeds = nil,
+		calling = nil,
+		courtGone = false,
 		passives = passives,
 		passiveAt = {
 			bramble_ward = if passives.bramble_ward
@@ -471,13 +502,14 @@ function Combat.add(fight: Fight, fighter: Fighter, side: string): Unit?
 	return joined
 end
 
+-- (skin to skin: a big body's `girth` is taken off)
 local function distance(a: Unit, b: Unit): number
-	return math.sqrt((a.x - b.x) ^ 2 + (a.z - b.z) ^ 2)
+	return math.max(0, math.sqrt((a.x - b.x) ^ 2 + (a.z - b.z) ^ 2) - a.girth - b.girth)
 end
 
 -- Whether `b` is within `studs` of `a`: always outside the positional mode, where nobody has a place.
 local function within(fight: Fight, a: Unit, b: Unit, studs: number): boolean
-	return not fight.moves or (a.x - b.x) ^ 2 + (a.z - b.z) ^ 2 <= studs * studs
+	return not fight.moves or (a.x - b.x) ^ 2 + (a.z - b.z) ^ 2 <= (studs + a.girth + b.girth) ^ 2
 end
 
 -- ===== Effects and stuns (docs/WEAPONS.md §2) =====
@@ -1192,9 +1224,9 @@ end
 
 -- Nobody else (but the target) stands within MinApart of this place.
 local function free(fight: Fight, mover: Unit, target: Unit?, x: number, z: number): boolean
-	local apart = Config.Dungeon.Move.MinApart
 	for _, other in fight.units do
 		if other ~= mover and other ~= target and other.hp > 0 then
+			local apart = Config.Dungeon.Move.MinApart + other.girth
 			if (other.x - x) ^ 2 + (other.z - z) ^ 2 < apart * apart then
 				return false
 			end
@@ -1256,6 +1288,10 @@ local function inPart(s: any, part: Part, x: number, z: number, margin: number):
 	local ox, oz = x - part.x, z - part.z
 	if s.shape == "circle" or s.shape == "spots" or s.shape == "ring" then
 		local d = math.sqrt(ox * ox + oz * oz)
+		-- (a slime well inside `near` is not afraid of a ground that spares the close: it has nothing to leave)
+		if s.near and margin > 0 and d < s.near - margin then
+			return false
+		end
 		return d < s.radius + margin and (s.shape ~= "ring" or d > s.inner - margin)
 	end
 	local along = ox * part.dx + oz * part.dz
@@ -1280,6 +1316,10 @@ local function exitOf(s: any, part: Part, x: number, z: number, margin: number):
 		if s.shape == "ring" and d - s.inner < s.radius - d then
 			to = math.max(0, s.inner - margin)
 		end
+		if s.near then
+			-- (the way off a whole-field ground that spares the close is in toward its middle)
+			to = math.max(0, s.near - margin)
+		end
 		return part.x + ox / d * to, part.z + oz / d * to
 	end
 	local along = ox * part.dx + oz * part.dz
@@ -1289,10 +1329,11 @@ local function exitOf(s: any, part: Part, x: number, z: number, margin: number):
 	return part.x + part.dx * along + part.dz * out, part.z + part.dz * along - part.dx * out
 end
 
--- The foe an area special points at: its target, the farthest foe ("far") or the one with most foes round it ("dense").
+-- The foe an area special points at: its target, the farthest foe ("far"), the one with most foes round it ("dense") or the
+-- one with most health left ("healthiest").
 local function anchorOf(fight: Fight, u: Unit, target: Unit, s: any): Unit
 	local best, bestScore = target, -math.huge
-	if s.at ~= "far" and s.at ~= "dense" then
+	if s.at ~= "far" and s.at ~= "dense" and s.at ~= "healthiest" then
 		return target
 	end
 	local foes = foesOf(fight, u)
@@ -1300,6 +1341,8 @@ local function anchorOf(fight: Fight, u: Unit, target: Unit, s: any): Unit
 		local score = 0
 		if s.at == "far" then
 			score = distance(u, foe)
+		elseif s.at == "healthiest" then
+			score = foe.hp
 		else
 			for _, other in foes do
 				if other ~= foe and within(fight, foe, other, s.radius or 4) then
@@ -1397,7 +1440,11 @@ local function strike(fight: Fight, owner: Unit, key: string, part: Part, events
 		end
 	end
 	for _, foe in hit do
-		blow(fight, owner, foe, if foe == tip then s.tip else s.factor, events, { skill = key }, s)
+		local weight = if foe == tip then s.tip else s.factor
+		if s.near and fight.moves and (foe.x - part.x) ^ 2 + (foe.z - part.z) ^ 2 < s.near * s.near then
+			weight *= s.nearFactor
+		end
+		blow(fight, owner, foe, weight, events, { skill = key }, s)
 		if s.throw then
 			local x, z = exitOf(s, part, foe.x, foe.z, s.throw)
 			throwTo(fight, owner, foe, x, z, Config.Dungeon.Throw.Seconds, Config.Dungeon.Throw.Lift, events)
@@ -1435,17 +1482,36 @@ local function poolStep(fight: Fight, events: { Event })
 	fight.pools = kept
 end
 
+-- Whether a monster of def `defId` stands (alive) on `u`'s side.
+local function livingDef(fight: Fight, u: Unit, defId: string): boolean
+	for _, other in fight.units do
+		if other.side == u.side and other.hp > 0 and other.defId == defId then
+			return true
+		end
+	end
+	return false
+end
+
 -- The special a monster that picks by the fight strikes next (its target `u.target`), or nil for a plain blow: the
 -- first of its list that is ready, BossSkillGap after its last began, and, for an area, whose ground fixed now would
 -- catch at least `least` (1) foes.
 local function chosenKey(fight: Fight, u: Unit): string?
 	local target = u.target
-	if not target or target.hp <= 0 or fight.seconds - u.specialAt < Config.Dungeon.BossSkillGap - 1e-6 then
+	if
+		not target
+		or target.hp <= 0
+		or fight.seconds - u.specialAt < (u.skillGap or Config.Dungeon.BossSkillGap) - 1e-6
+	then
 		return nil
 	end
 	for _, key in u.skills do
 		local s = (Config.Combat.Skills :: any)[key]
-		if s and s.cooldown and (u.skillReady[key] or math.huge) <= fight.seconds + 1e-6 then
+		if
+			s
+			and s.cooldown
+			and (u.skillReady[key] or math.huge) <= fight.seconds + 1e-6
+			and (not s.needs or livingDef(fight, u, s.needs))
+		then
 			if s.kind ~= "area" or zoneCount(fight, u, zoneOf(fight, u, target, key)) >= (s.least or 1) then
 				return key
 			end
@@ -1528,6 +1594,7 @@ local function skill(fight: Fight, attacker: Unit, target: Unit, events: { Event
 		-- draws it as it draws a guard, its release on the caster)
 		table.insert(events, { kind = "guard", from = attacker.id, to = attacker.id, skill = key })
 		giveBarrier(fight, attacker, attacker, attacker.maxHp * s.share, s.seconds, events, key)
+		attacker.shellNeeds = s.needs
 	elseif s.kind == "bomb" then
 		-- (it bursts round its target and is spent: a "fallen" of its own, so it drops as any monster that falls)
 		explode(fight, attacker, target.x, target.z, s.radius, s.factor, key, events)
@@ -2414,6 +2481,10 @@ reachOf = function(attacker: Unit): number
 	if kind then
 		return kind.reach
 	end
+	-- (a world boss never walks: its bolt reaches the whole field)
+	if attacker.still then
+		return math.huge
+	end
 	return if (Config.Combat.Ranged :: any)[attacker.role] then m.RangedStuds else m.MeleeStuds
 end
 
@@ -2483,27 +2554,27 @@ end
 local function walk(fight: Fight, attacker: Unit, target: Unit, dt: number, events: { Event }): boolean
 	local m = Config.Dungeon.Move
 	local reach = reachOf(attacker)
+	-- (its places round the target are `span` from the target's middle: outside a big one's body)
+	local span = reach + target.girth
 	local dx, dz = attacker.x - target.x, attacker.z - target.z
 	local d = math.sqrt(dx * dx + dz * dz)
 	-- (in reach: it stops, unless it is still on its way and has come within MinApart of somebody)
-	if d <= reach + 1e-4 and (not attacker.walking or free(fight, attacker, target, attacker.x, attacker.z)) then
+	if d <= span + 1e-4 and (not attacker.walking or free(fight, attacker, target, attacker.x, attacker.z)) then
 		attacker.walking = false
 		return true
 	end
 	local picked = attacker.slotOf == target.id
 	local slotX, slotZ = 0, 0
 	if picked then
-		slotX = target.x + math.cos(attacker.slotAngle) * reach
-		slotZ = target.z + math.sin(attacker.slotAngle) * reach
+		slotX = target.x + math.cos(attacker.slotAngle) * span
+		slotZ = target.z + math.sin(attacker.slotAngle) * span
 	end
 	if not picked or not free(fight, attacker, target, slotX, slotZ) then
 		local bearing = if d > 1e-6 then math.atan2(dz, dx) else 0
 		local chosen = bearing
 		for _, degrees in m.SlotAngles do
 			local angle = bearing + math.rad(degrees)
-			if
-				free(fight, attacker, target, target.x + math.cos(angle) * reach, target.z + math.sin(angle) * reach)
-			then
+			if free(fight, attacker, target, target.x + math.cos(angle) * span, target.z + math.sin(angle) * span) then
 				chosen = angle
 				break
 			end
@@ -2512,8 +2583,8 @@ local function walk(fight: Fight, attacker: Unit, target: Unit, dt: number, even
 			attacker.sentAt = -math.huge
 		end
 		attacker.slotAngle, attacker.slotOf = chosen, target.id
-		slotX = target.x + math.cos(chosen) * reach
-		slotZ = target.z + math.sin(chosen) * reach
+		slotX = target.x + math.cos(chosen) * span
+		slotZ = target.z + math.sin(chosen) * span
 	end
 	return stepTo(fight, attacker, target, slotX, slotZ, dt, events, reach)
 end
@@ -2543,9 +2614,9 @@ local function dash(fight: Fight, u: Unit, target: Unit, events: { Event }): boo
 			end
 		end
 	end
-	local reach = reachOf(u)
+	local span = reachOf(u) + target.girth
 	local bearing = math.atan2(u.z - target.z, u.x - target.x)
-	local tx, tz = target.x + math.cos(bearing) * reach, target.z + math.sin(bearing) * reach
+	local tx, tz = target.x + math.cos(bearing) * span, target.z + math.sin(bearing) * span
 	table.insert(events, {
 		kind = "move",
 		from = u.id,
@@ -2610,6 +2681,8 @@ end
 
 -- The first free place `ring` from the target, from `bearing` round it (Config.Dungeon.Move.SlotAngles), or nil.
 local function placeRound(fight: Fight, u: Unit, target: Unit, ring: number, bearing: number): (number?, number?)
+	-- (`ring` is from the target's skin)
+	ring += target.girth
 	for _, degrees in Config.Dungeon.Move.SlotAngles do
 		local angle = bearing + math.rad(degrees)
 		local x, z = keepIn(fight, target.x + math.cos(angle) * ring, target.z + math.sin(angle) * ring)
@@ -2650,7 +2723,7 @@ local function placeOf(fight: Fight, u: Unit, target: Unit): (number?, number?)
 	local d = math.sqrt(dx * dx + dz * dz)
 	local ring = reach - S.Margin
 	if not (S.Far :: any)[u.class] then
-		ring = math.min(ring, d + S.BehindStuds)
+		ring = math.min(ring, d - target.girth + S.BehindStuds)
 	end
 	local bearing = if d > 1e-6 then math.atan2(dz, dx) else math.atan2(u.z - target.z, u.x - target.x)
 	return placeRound(fight, u, target, ring, bearing)
@@ -2840,7 +2913,7 @@ local function stand(fight: Fight, u: Unit, target: Unit, dt: number, events: { 
 				local x, z = keepIn(fight, u.x + dx / d * S.KiteStep, u.z + dz / d * S.KiteStep)
 				if
 					(x - u.x) ^ 2 + (z - u.z) ^ 2 > 1
-					and (x - target.x) ^ 2 + (z - target.z) ^ 2 <= reach * reach
+					and (x - target.x) ^ 2 + (z - target.z) ^ 2 <= (reach + target.girth) ^ 2
 					and free(fight, u, nil, x, z)
 				then
 					stepTo(fight, u, chaser, x, z, dt, events)
@@ -3019,20 +3092,42 @@ local function splitStep(fight: Fight, events: { Event })
 	end
 end
 
+-- Whether a world boss's court has room for one more: fewer than Config.Raid.MaxCourt of its side's summons stand.
+local function courtRoom(fight: Fight, u: Unit): boolean
+	local standing = 0
+	for _, other in fight.units do
+		if other.copy and other.side == u.side and other.hp > 0 then
+			standing += 1
+		end
+	end
+	return standing < Config.Raid.MaxCourt
+end
+
 -- A boss passes each of its phases as its health falls to the phase's `at` (Config.Dungeon.Phases): it may strike harder
 -- (`harder` times its attack), trade a special for a stronger one (`swap`, the new one ready when the old one would be)
 -- and call a monster (`summon`, a def id: the caller adds it, Dungeon.summoned). A region boss still standing Enrage.after
 -- seconds after it joined is enraged: harder and quicker. Each says so in a "phase" event.
 local function phaseStep(fight: Fight, events: { Event })
-	local E = Config.Dungeon.Enrage
 	for _, u in fight.units do
 		if u.hp <= 0 then
+			if u.world and not u.courtGone then
+				-- (a world boss falls: its court falls with it)
+				u.courtGone = true
+				for _, other in fight.units do
+					if other.copy and other.side == u.side and other.hp > 0 then
+						other.hp = 0
+						table.insert(events, { kind = "fallen", from = u.id, to = other.id })
+					end
+				end
+			end
 			continue
 		end
+		local E: any = if u.world then Config.Raid.Frenzy else Config.Dungeon.Enrage
 		local next = u.phases[u.phase + 1]
 		if next and u.hp <= u.maxHp * next.at then
 			u.phase += 1
 			u.attack *= next.harder or 1
+			u.skillGap = next.gap or u.skillGap
 			for old, new in next.swap or {} do
 				local index = table.find(u.skills, old)
 				if index then
@@ -3040,13 +3135,50 @@ local function phaseStep(fight: Fight, events: { Event })
 					u.skillReady[new] = u.skillReady[old]
 				end
 			end
-			table.insert(events, { kind = "phase", from = u.id, to = u.id, phase = u.phase, summon = next.summon })
+			-- (new specials, each ready part of its cooldown in, as at the opening)
+			for _, key in next.teach or {} do
+				table.insert(u.skills, key)
+				u.skillReady[key] = fight.seconds
+					+ (Config.Combat.Skills :: any)[key].cooldown * Config.Classes.OpeningShare * u.cdMul
+			end
+			-- (a monster of a `court` phase is called below, once the court has room)
+			if next.court then
+				u.calling = next.summon
+			end
+			table.insert(events, {
+				kind = "phase",
+				from = u.id,
+				to = u.id,
+				phase = u.phase,
+				summon = if next.court then nil else next.summon,
+			})
+		end
+		if u.calling and courtRoom(fight, u) then
+			table.insert(
+				events,
+				{ kind = "phase", from = u.id, to = u.id, phase = u.phase, summon = u.calling, called = true }
+			)
+			u.calling = nil
 		end
 		if u.rank == "boss" and not u.enraged and fight.seconds - u.joinedAt >= E.after then
 			u.enraged = true
 			u.attack *= E.attack
 			u.beatMul *= E.beat
-			table.insert(events, { kind = "phase", from = u.id, to = u.id, enraged = true })
+			u.cdMul *= E.cooldown or 1
+			table.insert(
+				events,
+				{ kind = "phase", from = u.id, to = u.id, enraged = true, frenzy = if u.world then true else nil }
+			)
+		end
+		-- (its shell breaks at once when the monster it needed falls)
+		if
+			u.shellNeeds
+			and u.barrier > 0
+			and u.barrierUntil > fight.seconds
+			and not livingDef(fight, u, u.shellNeeds)
+		then
+			u.barrier, u.shellNeeds = 0, nil
+			table.insert(events, { kind = "status", to = u.id, status = "warded", seconds = 0, broken = true })
 		end
 	end
 end
@@ -3224,7 +3356,7 @@ function Combat.step(fight: Fight, dt: number): { Event }
 						local picked = if key then (c.Skills :: any)[key] else nil
 						if key and picked then
 							attacker.specialAt = fight.seconds
-							attacker.skillReady[key] = fight.seconds + picked.cooldown
+							attacker.skillReady[key] = fight.seconds + picked.cooldown * attacker.cdMul
 							attacker.cooldown = math.max(attacker.cooldown, picked.windup or 0)
 							attacker.zone = if picked.kind == "area" then zoneOf(fight, attacker, target, key) else nil
 						end

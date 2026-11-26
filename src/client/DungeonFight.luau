@@ -594,6 +594,13 @@ local function prepareMap()
 		for _, entry in if zone then zone.waves else {} do
 			if entry.guard then
 				table.insert(ids, entry.guard)
+				-- (the monsters a guard's phases call, King Goo's court)
+				local def = DungeonRules.defOf(zone.map, entry.guard)
+				for _, phase in if def then def.phases or {} else {} do
+					if phase.summon then
+						table.insert(ids, phase.summon)
+					end
+				end
 			end
 		end
 		MonsterLook.prepare(ids)

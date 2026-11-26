@@ -134,7 +134,7 @@ credits, no Remesh needed); import into Roblox as one MeshPart.
 | 7 | Ruin set (broken column, fallen arch, wall end) | Sunken Ruins | 8-20 | 600 each | RuinArch, DryStoneWall |
 | 8 | Hub town houses | a small town round the Market | - | - | Quaternius / Kenney packs first (`art/library/`), no generation |
 | 9 | Crownfall's moving water and mist | the waterfall | - | - | water sheets with moving streak Beams (2026-11-14, `build_heart.luau`); mist still to come from the VFX library |
-| 10 | King Goo | the Heart's own boss (M5 left him out) | about 3 x a region boss | 8,000 | the four region bosses in turn (`Config.World.Zones.heart`); from the owner's `reference/goo-lineage-web/assets/enemy-goo-king.png` through skill `meshy-multiview`, then a def in `Config.Dungeon` and one wave in `heart` |
+| 10 | King Goo | the Heart's own boss (M5 left him out) | 24 studs tall, about 1.75 x a region boss (3 x filled the screen, 2026-11-27) | 8,000 | **in the game 2026-11-27** as the Heart's guard (`Config.Raid`); it was the four region bosses in turn (`Config.World.Zones.heart`); from the owner's `reference/goo-lineage-web/assets/enemy-goo-king.png` through skill `meshy-multiview`, then a def in `Config.Dungeon` and one wave in `heart` |
 
 ### ChatGPT image prompts (one message each, image generator, highest thinking; attach `world_ref_2.webp` as the style lock)
 
@@ -242,8 +242,8 @@ A finished model replaces its interim by one line in `tools/world/build_sites.lu
     come in at 30-44; b3's middle is 30 studs north of its pad's, a mound fills the south-west).
   - Guards: m1 Bramblehorn (green_boar), m2 green_turtle, m3 dark_wyrm, m4 dark_deer, b1 dark_wyrm then dark_bear,
     m5 lava_bull, m6 lava_tortoise, b2 lava_bull then lava_golem, m7 dark_totem, m8 lava_phoenix, m9 ice_golem,
-    m10 ice_mammoth, b3 ice_mammoth then ice_yeti. **The Heart (interim)**: the four region bosses in turn, until
-    King Goo has a model.
+    m10 ice_mammoth, b3 ice_mammoth then ice_yeti. **The Heart**: King Goo alone (since 2026-11-27, `Config.Raid`,
+    `docs/WEAPONS.md` §5e "The World Boss"); before that the four region bosses in turn.
   - Pay: only the last guard pays the zone's reward (`Config.World.Reward` by kind; its coins, mini 1000-1600, boss 3000-4500,
     mega 8000-12000 at level 0, are raised by the zone's level as a pack monster's are, x `1 + level x 0.05`: m1 pays
     1300-2080, m9 8400-13440, b3 20550-30825, the Heart 68000-102000 (the owner, 2026-11-14; they were 10-120 x a

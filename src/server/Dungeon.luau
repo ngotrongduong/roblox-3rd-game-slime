@@ -677,7 +677,7 @@ local function guardOf(run: Run): any?
 		return nil
 	end
 	for _, unit in fight.units do
-		if unit.side == "foe" and unit.hp > 0 then
+		if unit.side == "foe" and unit.hp > 0 and not unit.copy then
 			return unit
 		end
 	end
@@ -725,6 +725,10 @@ local function spawnFoe(run: Run, fight: Fight)
 		if run.zone then W.SpawnInner else nil,
 		if run.zone then W.SpawnOuter else nil
 	)
+	-- (a world boss stands where its def says and never walks)
+	if monster.stand then
+		lx, lz = monster.stand.x, monster.stand.z
+	end
 	local fighter: any = table.clone(monster)
 	fighter.x, fighter.z = lx, lz
 	local joined = Combat.add(fight, fighter, "foe")
@@ -984,7 +988,7 @@ local function stepActive(run: Run, fight: Fight, now: number)
 			else
 				table.insert(fallenSquad, entry)
 			end
-		elseif event.kind == "phase" and event.summon and not run.zone and run.foes[event.to] then
+		elseif event.kind == "phase" and event.summon and run.foes[event.to] then
 			-- (a boss's phase calls a monster of its map beside it: it fights in this wave and drops nothing)
 			local caller: any = nil
 			for _, unit in fight.units do
@@ -1050,7 +1054,12 @@ local function stepActive(run: Run, fight: Fight, now: number)
 		if foe.alive then
 			foe.alive = false
 			run.alive -= 1
-			entry.drops = if run.zone and run.wave >= run.waves then guardDown(run, foe) else dropsOf(run, foe)
+			-- (a zone's guard pays the zone; a monster it called pays nothing)
+			entry.drops = if run.zone
+					and run.wave >= run.waves
+					and not foe.monster.copy
+				then guardDown(run, foe)
+				else dropsOf(run, foe)
 			fade(foe)
 		end
 	end

@@ -1,5 +1,32 @@
 # Status
 
+## 2026-11-27 — boss skills, step 6a: King Goo guards the Heart (the owner: "chuẩn bị cho world boss ở trung tâm bản đồ")
+
+- Step 6 is split in five (`docs/BOSS-SKILLS-PLAN.md` §7): 6a his rules (this entry), 6b his effects, plate, intro and
+  music, 6c the Heart Raid for several players, 6d Queen Nyx, 6e the weekly board.
+- The Heart's fight is King Goo alone (`Config.World.Zones.heart`, still locked behind the three Thrones), no longer the
+  four region bosses in turn. He and his court live in `Config.Raid` (`src/shared/ConfigRaid.luau`; `docs/WEAPONS.md`
+  §5e "The World Boss"): role `worldboss`, he never walks (his bolt reaches the whole field), six specials (Royal Slam,
+  Prism Ray through the healthiest slime, Goo Tide, Crown Nova over the whole field that spares the slimes close to
+  him, Crown Barrage, Prismatic Ward), phases at 70 / 40 / 15% that teach specials and call the Royal Lancer, the Ring
+  Keeper and the Gemstone Golem (at most 2 at once; they fall with him), a frenzy after 150 s.
+- Found in the Studio run and fixed: he was drawn 41 studs tall (look height 24 x 1.725), filling the screen with the
+  slimes fighting inside his body. Now 24 studs tall (look height 14: 7 slimes, about the Heart's guardian statues) with
+  a `girth` of 9 studs: `Combat` measures distances to his skin, so slimes stand and strike outside his body and his
+  court comes outside it. That made the fight harder (win 45% -> 25%), so his blow went from x6.7 to x6.2.
+- Proved: `check.ps1` CHECK OK (920 passed, 0 failed; new `tests/spec/world_boss.luau`); `lune run
+  tools/balance/zone_sim.luau 20 plain 0.5 heart`: win 53% at team level, 27% four levels below, 63% four above, a won
+  fight 143 s. In a MapWork play (the Heart unlocked and King Goo weakened in the work place only, both put back
+  before saving): he stands at the Heart 25.8 x 24.1 x 22.7 studs with his name and a bar in four parts; living slimes
+  13-16 studs from his middle; the Royal Lancer came at 70% 14.7 studs from his middle and the Ring Keeper at 40%;
+  no script error from this work in the console.
+- Not verified: the Gemstone Golem's call at 15%, the frenzy and a full-strength win in Studio; his six specials have
+  no art of their own yet (6b); phones; the court is called at plain strength, without the zone's `power`; `types.ps1`
+  still reports 8 findings, all in `src/server/DockStages.luau` (not this work). The Royal Lancer was grey for a moment
+  as it appeared (its picture loading, or the white flash of a hit: not looked into).
+- Next: 6b (effects for his six specials and the court's three through the VFX library, his plate, a 2 s intro, his
+  music) when the owner says so.
+
 ## 2026-11-26 — boss skills, step 5: phases by health, monsters called, enraged after 120 s (the owner: "làm tiếp đi")
 
 - Bosses change as their health falls (`docs/WEAPONS.md` §5e "Phases"): a special traded for a wider or quicker one,

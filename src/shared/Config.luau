@@ -353,6 +353,12 @@ for key, change: any in Config.Dungeon.Stronger :: any do
 	(Config.Combat.Skills :: any)[key] = skill
 end
 
+-- The World Boss of the Heart, King Goo, and his court; their specials join the skills Combat looks up, by their key.
+Config.Raid = if script then require(script.Parent.ConfigRaid) else require("./ConfigRaid")
+for key, skill in Config.Raid.Skills do
+	(Config.Combat.Skills :: any)[key] = skill
+end
+
 -- The fights of the big world's zones (docs/WORLD.md §7, M5): short Dungeon runs in the open; the rules are shared/ZoneFights.
 Config.World = if script then require(script.Parent.ConfigWorld) else require("./ConfigWorld")
 

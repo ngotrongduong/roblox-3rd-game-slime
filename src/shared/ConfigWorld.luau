@@ -338,16 +338,13 @@ return {
 			-- (a mound fills the pad's south-west)
 			offset = { x = 0, z = -30 },
 		}, -- team 117
-		-- The Heart. King Goo has no model yet (docs/WORLD.md §5): until he does, the four region bosses hold it in turn.
+		-- The Heart: King Goo alone (Config.Raid, 2026-11-27), the immovable World Boss, who calls his court through his four
+		-- phases (it was four region bosses in turn while he had no model). Its `map` only names the Ice floor the fight
+		-- stands on; the guard is found among Config.Raid's monsters.
 		heart = {
 			map = "ice",
-			power = 2.8,
-			waves = {
-				{ wave = 3, guard = "green_boar" },
-				{ wave = 4, guard = "dark_bear" },
-				{ wave = 6, guard = "lava_golem" },
-				{ wave = 7, guard = "ice_yeti" },
-			},
+			power = 1,
+			waves = { { wave = 7, guard = "king_goo" } },
 			needs = { "b1", "b2", "b3" },
 		}, -- team 150
 	},

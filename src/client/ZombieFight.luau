@@ -3006,7 +3006,8 @@ end
 -- the Dungeon's "spawn" in this batch.
 local function onPhase(event: { [string]: any })
 	local boss, at = find(event.from)
-	if not boss or not at then
+	-- (a world boss's call of its court comes after the phase was shown: nothing more to draw than the monster's spawn)
+	if event.called or not boss or not at then
 		return
 	end
 	SlimeActor.kick(boss, "puff", V.WindupPuff * 2)

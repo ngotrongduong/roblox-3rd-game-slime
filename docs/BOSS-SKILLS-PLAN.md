@@ -185,3 +185,20 @@ hình phẳng; máy yếu không có đèn từ hiệu ứng; World Boss giữ t
 | 6 | King Goo, Queen Nyx cùng Heart Raid | sau khi bước 4-5 xong |
 
 Ba vùng sau (Reef, Storm, Crystal): thiết kế chiêu khi thiết kế vùng.
+
+## 7. Bước 6 chia nhỏ: World Boss ở trung tâm (chủ game 2026-11-27: "chuẩn bị cho world boss ở trung tâm bản đồ")
+
+**Đã sẵn (đọc 2026-11-27):** khu Heart ở giữa bản đồ (đảo, sân đấu lát đá, đền Crown Shrine, 3 cổng mở sau 3 boss
+vùng); mô hình King Goo, Queen Nyx, Royal Lancer, Gemstone Golem, Ring Keeper đã tải lên Roblox, có xương và 14 động
+tác mỗi con (`art/models/monster_slimes/ids.json`, `src/shared/MonsterClips`). **Chưa có:** luật trận, bộ chiêu, hiệu
+ứng riêng, sự kiện đánh chung cả máy chủ. Hôm nay trận ở Heart do 4 boss vùng đứng thay.
+
+| Bước | Làm gì | Chứng minh |
+|---|---|---|
+| 6a | **King Goo giữ Heart** (phía máy chủ): King Goo và 3 tùy tùng thành quái thật, 6 chiêu, 4 pha (70/40/15%), gọi tùy tùng, đứng yên một chỗ, cuồng nộ sau 150 s; trận ở Heart đổi từ 4 boss đứng thay sang King Goo | test Lune từng chiêu, từng pha; class_sim / zone_sim: đội đúng cấp thắng chừng 50%, trận 90-180 s |
+| 6b | **King Goo nhìn cho ra World Boss**: hiệu ứng riêng cho 6 chiêu + 3 chiêu tùy tùng (làm trong thư viện VFX rồi đưa vào game), bảng tên đen-vàng có vương miện bay, thanh máu ngang màn hình chia 4 pha, màn ra mắt 2 s, nhạc riêng | chạy thử ở Heart trong Studio, xem ở khoảng cách camera của game và khung điện thoại; chủ game xem |
+| 6c | **Heart Raid, đánh chung**: đồng hồ sự kiện 30 phút một lần, băng báo trước 90 s có nút GO, mỗi người mang 4 slime (tối đa 8 người), máu boss theo số người, tính công, phần thưởng theo người, không nhận hai lần khi rớt mạng | test Lune (máu theo số người, công, thưởng một lần); 2 máy khách trong Studio cùng đánh |
+| 6d | **Queen Nyx**: dịch chuyển, bản sao gương, vòng xoắn, lồng gương, Void Nova; mở sau khi thắng King Goo một lần | như 6a + 6b |
+| 6e | Bảng xếp hạng tuần ở Market (danh hiệu, khung tên; không bao giờ là sức mạnh) | xem bảng trong Studio |
+
+Số giây, độ rộng, máu là số đầu tiên; chủ game chỉnh khi chơi.
