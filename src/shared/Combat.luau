@@ -103,6 +103,12 @@ export type Unit = {
 	splitKey: string,
 	splitAt: number,
 	copy: boolean,
+	-- a boss's phases by health (its def's `phases`, Config.Dungeon.Phases), how many it has passed, when it joined and
+	-- whether it is enraged (Config.Dungeon.Enrage)
+	phases: { any },
+	phase: number,
+	joinedAt: number,
+	enraged: boolean,
 	-- worn Head/Charm passives (keys of Config.Classes.Passives) and when each last went off (hard_hat, second_wind: once;
 	-- executioner: its 1 s event throttle; bramble_ward: when the next shield is due)
 	passives: { [string]: boolean },
@@ -174,6 +180,10 @@ export type Event = {
 	copies: { { id: string, x: number, z: number, hp: number } }?,
 	-- an area special's fixed ground: on its "aim" (the charge) and its "release" (`seconds` its flight)
 	zone: Zone?,
+	-- a boss's "phase": the one it passed and the def it calls, or `enraged`
+	phase: number?,
+	summon: string?,
+	enraged: boolean?,
 }
 -- `maxHp` is the full health when the fighter starts wounded (hp below it); left out, hp is the full health.
 -- `role` is a slime's way of fighting (Combat.role), `kind` a zombie's kind; either sets whom it goes for.
@@ -389,6 +399,10 @@ local function unit(fighter: Fighter, side: string, rng: Rng, joinedAt: number?)
 		splitKey = splitKey,
 		splitAt = 0,
 		copy = fighter.copy == true,
+		phases = (fighter :: any).phases or {},
+		phase = 0,
+		joinedAt = joinedAt or 0,
+		enraged = false,
 		passives = passives,
 		passiveAt = {
 			bramble_ward = if passives.bramble_ward
@@ -3005,6 +3019,38 @@ local function splitStep(fight: Fight, events: { Event })
 	end
 end
 
+-- A boss passes each of its phases as its health falls to the phase's `at` (Config.Dungeon.Phases): it may strike harder
+-- (`harder` times its attack), trade a special for a stronger one (`swap`, the new one ready when the old one would be)
+-- and call a monster (`summon`, a def id: the caller adds it, Dungeon.summoned). A region boss still standing Enrage.after
+-- seconds after it joined is enraged: harder and quicker. Each says so in a "phase" event.
+local function phaseStep(fight: Fight, events: { Event })
+	local E = Config.Dungeon.Enrage
+	for _, u in fight.units do
+		if u.hp <= 0 then
+			continue
+		end
+		local next = u.phases[u.phase + 1]
+		if next and u.hp <= u.maxHp * next.at then
+			u.phase += 1
+			u.attack *= next.harder or 1
+			for old, new in next.swap or {} do
+				local index = table.find(u.skills, old)
+				if index then
+					u.skills[index] = new
+					u.skillReady[new] = u.skillReady[old]
+				end
+			end
+			table.insert(events, { kind = "phase", from = u.id, to = u.id, phase = u.phase, summon = next.summon })
+		end
+		if u.rank == "boss" and not u.enraged and fight.seconds - u.joinedAt >= E.after then
+			u.enraged = true
+			u.attack *= E.attack
+			u.beatMul *= E.beat
+			table.insert(events, { kind = "phase", from = u.id, to = u.id, enraged = true })
+		end
+	end
+end
+
 -- A Warded elite's shield comes back whole after `back` seconds without taking a blow.
 local function wardStep(fight: Fight, events: { Event })
 	for _, u in fight.units do
@@ -3078,6 +3124,7 @@ function Combat.step(fight: Fight, dt: number): { Event }
 	local c = Config.Combat
 	fight.seconds += dt
 	splitStep(fight, events)
+	phaseStep(fight, events)
 	wardStep(fight, events)
 	brambleStep(fight, events)
 	quietStep(fight, events)

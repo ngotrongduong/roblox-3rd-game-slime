@@ -169,6 +169,21 @@ local function dungeonRun(letters: string, tier: string, level: number, seed: nu
 				sinceSpawn = 0
 			end
 			local events = Combat.step(fight, STEP)
+			-- (a boss's phase calls a monster beside it, as the Dungeon does)
+			for _, event in events do
+				if event.kind == "phase" and event.summon then
+					for _, u in fight.units do
+						if u.id == event.to then
+							local main = Dungeon.mainLevel(level)
+							local called =
+								Dungeon.summoned(MAP, event.summon, u, wave, main, event.phase or 1)
+							if called then
+								Combat.add(fight, called :: any, "foe")
+							end
+						end
+					end
+				end
+			end
 			if pick and pick[kind] then
 				for _, event in events do
 					if event.kind == "hit" and event.amount and not classOf[event.from] then

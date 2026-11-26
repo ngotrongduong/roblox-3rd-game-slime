@@ -627,6 +627,8 @@ return {
 					skills = { "bloomshell", "root_snare" },
 					name = "Rotbloom",
 					role = "miniboss",
+					phases = { { at = 0.5, swap = { bloomshell = "bloomshell_wide" } } },
+					strength = 1.05,
 					attack = 5,
 					defence = 7,
 					speed = 1.5,
@@ -641,6 +643,10 @@ return {
 					skills = { "thorn_charge", "bramble_burst", "horn_toss" },
 					name = "Bramblehorn",
 					role = "boss",
+					phases = {
+						{ at = 0.6, swap = { thorn_charge = "thorn_charge_fast" } },
+						{ at = 0.3, harder = 1.2 },
+					} :: { any },
 					attack = 7,
 					defence = 4,
 					speed = 2,
@@ -657,6 +663,7 @@ return {
 					skills = { "root_lash", "pollen_volley" },
 					name = "Mossgorge",
 					role = "miniboss",
+					phases = { { at = 0.5, swap = { root_lash = "root_lash_wide" } } },
 					attack = 5,
 					defence = 6,
 					speed = 1.6,
@@ -671,6 +678,12 @@ return {
 					skills = { "briar_arc", "spine_ring", "buried_seed" },
 					name = "Thornmaw",
 					role = "boss",
+					-- (the plan's Vineclot at 60% waits for its model)
+					phases = {
+						{ at = 0.6, swap = { briar_arc = "briar_arc_wide" } },
+						{ at = 0.3, summon = "green_bristle", harder = 1.2 },
+					} :: { any },
+					strength = 0.9,
 					attack = 7,
 					defence = 5,
 					speed = 1.8,
@@ -810,6 +823,7 @@ return {
 					skills = { "bearslam", "root_grasp", "heart_pulse" },
 					name = "Hollowheart",
 					role = "boss",
+					strength = 1.1,
 					attack = 7,
 					defence = 5,
 					speed = 1.5,
@@ -826,7 +840,8 @@ return {
 					skills = { "murk_ring", "gloom_flare" },
 					name = "Duskglob",
 					role = "miniboss",
-					strength = 1.2,
+					phases = { { at = 0.5, swap = { murk_ring = "murk_ring_wide" } } },
+					strength = 1.16,
 					attack = 6,
 					defence = 3,
 					speed = 2.5,
@@ -841,7 +856,9 @@ return {
 					skills = { "spore_lance", "veil_spill", "mold_drain" },
 					name = "Veilgullet",
 					role = "boss",
-					strength = 1.2,
+					-- (the plan's Mucogrip at 60% waits for its model)
+					phases = { { at = 0.3, summon = "dark_sporepop" } },
+					strength = 1.25,
 					attack = 7,
 					defence = 5,
 					speed = 1.5,
@@ -1011,6 +1028,9 @@ return {
 					skills = { "molten_fan", "vent_core", "backflash" },
 					name = "Cruciblob",
 					role = "boss",
+					-- (the plan's Slagspawn at 30% waits for its model)
+					phases = { { at = 0.6, summon = "lava_cinder" } },
+					strength = 0.92,
 					attack = 8,
 					defence = 6,
 					speed = 1.5,
@@ -1150,7 +1170,7 @@ return {
 					skills = { "blizzard", "glacier_gore", "frost_gale" },
 					name = "Frostmaw",
 					role = "boss",
-					strength = 1.4,
+					strength = 1.55,
 					attack = 10,
 					defence = 7,
 					speed = 1.4,
@@ -1166,6 +1186,7 @@ return {
 					skills = { "frost_gasp", "ice_bite" },
 					name = "Glazeglut",
 					role = "miniboss",
+					phases = { { at = 0.5, swap = { frost_gasp = "frost_gasp_long" } } },
 					strength = 1.04,
 					attack = 9,
 					defence = 5,
@@ -1181,6 +1202,8 @@ return {
 					skills = { "hail_rails", "frozen_shell", "sleet_crash" },
 					name = "Glaciergut",
 					role = "boss",
+					-- (the plan's Hailburst at 30% waits for its model)
+					phases = { { at = 0.6, summon = "ice_sleet" } },
 					strength = 1.35,
 					attack = 10,
 					defence = 7,
@@ -1330,6 +1353,22 @@ return {
 	-- A monster whose specials carry a `cooldown` picks them by the fight (kind "area" in Skills, docs/WEAPONS.md §5e):
 	-- never two of its specials begun closer than BossSkillGap seconds.
 	BossSkillGap = 3,
+	-- A boss's phases (docs/BOSS-SKILLS-PLAN.md §2, step 5) are its def's `phases`, in order: at `at` of its health it
+	-- strikes `harder` times as hard, trades specials (`swap` { old = new }, the new ones in Stronger) and calls a monster
+	-- of its map (`summon`, a def id; Dungeon.summoned). A region boss still standing `after` seconds after it joined is
+	-- enraged: `attack` times its attack, its beat `beat` times as quick.
+	Enrage = { after = 120, attack = 1.5, beat = 1.5 },
+	-- A monster a phase calls comes in this many studs beside the boss and in front of it.
+	SummonApart = 4,
+	-- The stronger specials of a phase: `from` with these numbers (Config.luau copies them into Combat's skills).
+	Stronger = {
+		bloomshell_wide = { from = "bloomshell", radius = 18 },
+		root_lash_wide = { from = "root_lash", angle = 104, length = 17 },
+		thorn_charge_fast = { from = "thorn_charge", windup = 1.1, travel = 0.35 },
+		briar_arc_wide = { from = "briar_arc", angle = 150, length = 18 },
+		murk_ring_wide = { from = "murk_ring", radius = 19 },
+		frost_gasp_long = { from = "frost_gasp", length = 22 },
+	},
 	-- A foe a boss's special throws off its ground (`throw`) flies Seconds in an arc Lift studs high; one tossed over the
 	-- boss (`toss`) TossSeconds, TossLift high (over the Bramblehorn's back, 10 studs).
 	Throw = { Seconds = 0.45, Lift = 3, TossSeconds = 0.8, TossLift = 14 },
@@ -2924,6 +2963,10 @@ return {
 		-- A healer's mending: the picture over the one healed (studs across).
 		HealBurst = 4,
 		HealColour = "Green",
+		-- A boss's phase (Combat "phase"): the word that rises over it, in this colour (a Config.Ui colour).
+		PhaseWord = "Stronger!",
+		EnragedWord = "Enraged!",
+		PhaseColour = "Red",
 		-- A monster slime healer's own healing move peaks this many seconds after the mending shows.
 		ClipHealLead = 0.15,
 		-- How often the portal prompts are looked at.

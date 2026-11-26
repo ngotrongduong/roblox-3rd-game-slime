@@ -472,6 +472,94 @@ return function(T: any)
 		T.near(healed :: any, (hit :: any) * 0.5, 1e-6, "half of it back")
 	end)
 
+	T.test("a boss passes each phase once as its health falls: harder, a special traded, a monster called", function()
+		local fighter = boss({ "briar_arc", "spine_ring" })
+		fighter.phases = {
+			{ at = 0.6, swap = { briar_arc = "briar_arc_wide" } },
+			{ at = 0.3, summon = "green_bristle", harder = 1.2 },
+		}
+		local fight = Combat.new({ slime("t", 30, 0) }, { fighter }, Rng.new(5), { moves = true })
+		freeze(unitOf(fight, "t"))
+		local b = unitOf(fight, "b")
+		local attack = b.attack
+		b.hp = b.maxHp * 0.5
+		local first = run(fight, 0.1)
+		b.hp = b.maxHp * 0.2
+		local second = run(fight, 0.1)
+		local later = run(fight, 1)
+		local function phases(events: { any }): { any }
+			local out = {}
+			for _, event in events do
+				if event.kind == "phase" then
+					table.insert(out, event)
+				end
+			end
+			return out
+		end
+		T.eq(#phases(first), 1, "the first phase")
+		T.ok(table.find(b.skills, "briar_arc_wide") ~= nil and table.find(b.skills, "briar_arc") == nil, "traded")
+		T.eq(#phases(second), 1, "the second phase")
+		T.eq(phases(second)[1].summon, "green_bristle")
+		T.near(b.attack, attack * 1.2, 1e-6, "harder")
+		T.eq(#phases(later), 0, "each once")
+		-- the monster it calls stands beside it, drops nothing, and is of its map
+		local called = Dungeon.summoned("meadow", "green_bristle", b, 10, 20, 2) :: any
+		T.ok(called ~= nil and called.copy == true and called.defId == "green_bristle", "a copy of the def")
+		T.ok(math.abs(called.x - b.x) > 1, "beside the boss")
+		T.eq(Dungeon.summoned("meadow", "no_such", b, 10, 20, 1), nil)
+	end)
+
+	T.test("a region boss still standing Enrage.after seconds after it came is enraged, a mini-boss never", function()
+		local E = Config.Dungeon.Enrage
+		-- (how often it was enraged, and its attack after against before)
+		local function after(role: string): (number, number)
+			local fighter = boss({})
+			fighter.defRole = role
+			local fight = Combat.new({ slime("t", 30, 0) }, { fighter }, Rng.new(5), { moves = true })
+			freeze(unitOf(fight, "t"))
+			local b = unitOf(fight, "b")
+			local attack = b.attack
+			local enraged = 0
+			for _, event in run(fight, E.after + 1) do
+				if event.kind == "phase" and event.enraged then
+					enraged += 1
+					T.ok(event.at >= E.after - 1e-6, "not before")
+				end
+			end
+			return enraged, b.attack / attack
+		end
+		local count, grew = after("boss")
+		T.eq(count, 1, "the boss is enraged once")
+		T.near(grew, E.attack, 1e-6)
+		T.eq((after("miniboss")), 0, "a mini-boss is not")
+	end)
+
+	T.test(
+		"every phase of every map's bosses trades for a stronger special it has and calls a monster of its map",
+		function()
+			for mapId, map in Config.Dungeon.Maps do
+				for _, def in map.monsters do
+					local last = 1
+					for _, phase in def.phases or {} do
+						T.ok(phase.at < last, def.id .. " phases go down")
+						last = phase.at
+						for old, new in phase.swap or {} do
+							T.ok(table.find(def.skills, old) ~= nil, def.id .. " has " .. old)
+							T.eq(Skills[new].look, old, new .. " wears " .. old .. "'s art")
+						end
+						if phase.summon then
+							local called = Dungeon.defOf(mapId, phase.summon)
+							T.ok(
+								called ~= nil and Config.Dungeon.Looks[phase.summon].mesh ~= nil,
+								def.id .. " calls " .. phase.summon
+							)
+						end
+					end
+				end
+			end
+		end
+	)
+
 	T.test("with no places, a spot strikes only the foe it was put under", function()
 		Skills.t_area = area({ shape = "spots", count = 2, radius = 2 })
 		local squad = { slime("a", 0, 0), slime("c", 0, 0), slime("d", 0, 0) }

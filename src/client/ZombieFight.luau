@@ -514,7 +514,12 @@ local function specialOf(fx: any, event: { [string]: any }): any
 	if not fx or type(event.skill) ~= "string" then
 		return nil
 	end
-	return if fx.skills then fx.skills[event.skill] else fx.skill
+	if not fx.skills then
+		return fx.skill
+	end
+	-- (a special a boss's phase trades in for a stronger one wears the art of the one it stands for, its `look`)
+	local s = (Config.Combat.Skills :: any)[event.skill]
+	return fx.skills[event.skill] or (if s and s.look then fx.skills[s.look] else nil)
 end
 
 local function fxScale(id: string?): number
@@ -2997,6 +3002,24 @@ local function onSplit(event: { [string]: any })
 	end
 end
 
+-- A boss passes a phase or is enraged ("phase"): it swells and one word rises over it; a monster it calls came in with
+-- the Dungeon's "spawn" in this batch.
+local function onPhase(event: { [string]: any })
+	local boss, at = find(event.from)
+	if not boss or not at then
+		return
+	end
+	SlimeActor.kick(boss, "puff", V.WindupPuff * 2)
+	local view = Config.Dungeon.View
+	floatText(
+		at + Vector3.new(0, boss.body.Size.Y * 1.2, 0),
+		if event.enraged then view.EnragedWord else view.PhaseWord,
+		UiKit.colour(view.PhaseColour),
+		V.HitTextSize,
+		true
+	)
+end
+
 -- The sounds of the events that are not a blow's (those ride onAim and impact): a skill going off, a heal, a lasting
 -- effect put on, a taunt, a dodge as the blow comes.
 local function eventSound(event: { [string]: any })
@@ -3105,6 +3128,8 @@ local function onEvents(payload: any)
 				onStatus(event)
 			elseif kind == "split" then
 				onSplit(event)
+			elseif kind == "phase" then
+				onPhase(event)
 			elseif kind == "burst" or kind == "puddle" then
 				onZone(event)
 			elseif kind == "release" then

@@ -984,6 +984,38 @@ local function stepActive(run: Run, fight: Fight, now: number)
 			else
 				table.insert(fallenSquad, entry)
 			end
+		elseif event.kind == "phase" and event.summon and not run.zone and run.foes[event.to] then
+			-- (a boss's phase calls a monster of its map beside it: it fights in this wave and drops nothing)
+			local caller: any = nil
+			for _, unit in fight.units do
+				if unit.id == event.to then
+					caller = unit
+				end
+			end
+			local monster = if caller
+				then DungeonRules.summoned(
+					run.mapId,
+					event.summon,
+					caller,
+					run.wave,
+					DungeonRules.mainLevel(run.level),
+					event.phase or 1
+				)
+				else nil
+			if monster and Combat.add(fight, table.clone(monster) :: any, "foe") then
+				local foe: Foe = {
+					monster = monster,
+					def = DungeonRules.defOf(run.mapId, event.summon),
+					part = nil,
+					lx = (monster :: any).x,
+					lz = (monster :: any).z,
+					alive = true,
+				}
+				run.foes[monster.id] = foe
+				run.alive += 1
+				standIn(run, foe)
+				table.insert(out, spawnEvent(run, foe))
+			end
 		elseif event.kind == "split" and run.foes[event.to] then
 			-- (a splitter divides: its copies stand in its place, and it pays once as a monster that fell, in a "fallen" of its
 			-- own after the "split" with `split = true`; the copies drop nothing)
@@ -991,7 +1023,7 @@ local function stepActive(run: Run, fight: Fight, now: number)
 			local gone: { [string]: any } = { kind = "fallen", from = event.to, to = event.to, split = true }
 			table.insert(out, gone)
 			table.insert(fallenFoes, gone)
-			for _, copy in event.copies or {} do
+			for _, copy in (event.copies or {}) :: { any } do
 				local monster = table.clone(parent.monster)
 				monster.id, monster.hp, monster.copy = copy.id, copy.hp, true
 				monster.tier, monster.affix, monster.size = "regular", nil, D.Split.size

@@ -33,6 +33,8 @@ export type Monster = {
 	affix: string?,
 	size: number,
 	copy: boolean?,
+	-- a boss's phases by health (its def's `phases`, Config.Dungeon.Enrage)
+	phases: { any }?,
 }
 export type Drop = { item: string, amount: number }
 -- A wave's drops wait in the ledger ("open") until the wave is cleared ("committed", once) or lost ("discarded").
@@ -171,7 +173,23 @@ function Dungeon.monster(
 		speed = stats.speed,
 		hp = stats.hp,
 		level = level,
+		phases = def.phases,
 	}
+end
+
+-- The monster a boss's phase calls (Combat's "phase" event with `summon`): a monster of its map as strong as one of
+-- the boss's wave at the run's main level, the `n`th it called, standing beside it. Like a split copy it drops nothing.
+-- Nil when the map has no such def.
+function Dungeon.summoned(mapId: string, defId: string, boss: any, wave: number, runLevel: number, n: number): Monster?
+	local def = Dungeon.defOf(mapId, defId)
+	if not def then
+		return nil
+	end
+	local monster: any = Dungeon.monster(def, runLevel, wave, boss.id .. "s" .. n, nil, runLevel)
+	monster.copy = true
+	monster.x = boss.x + D.SummonApart * (if n % 2 == 0 then -1 else 1)
+	monster.z = boss.z + D.SummonApart
+	return monster
 end
 
 -- The monsters of one wave of dungeon level `level`, in the order they come. Wave 5 is the mini-boss alone (MiniBossAbove the

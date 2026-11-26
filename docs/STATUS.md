@@ -1,5 +1,20 @@
 # Status
 
+## 2026-11-26 — boss skills, step 5: phases by health, monsters called, enraged after 120 s (the owner: "làm tiếp đi")
+
+- Bosses change as their health falls (`docs/WEAPONS.md` §5e "Phases"): a special traded for a wider or quicker one,
+  harder blows, a monster of the map called beside them; a region boss still up after 120 s is enraged. The client
+  swells the boss and floats "Stronger!" / "Enraged!". The server adds a called monster to the wave (no drops, not in
+  a zone's guard fight).
+- Proved: `check.ps1` CHECK OK (906; boss_area: each phase once, traded, harder, called; enraged once after 120 s and
+  never a mini-boss; every phase's swap and summon exist on its map); TYPES OK on Combat, server Dungeon, ZombieFight;
+  `class_sim.luau 40 bosses 20 <map>` with the phases: Meadow mini 87/80%, bosses 52/46%; Grove 93/84%, 49/52%; Lava
+  91/88%, 47/56%; Ice 88/85%, 56/51%.
+- Not verified: nothing run in Studio (the owner looks in game himself): the swell and the words, a called monster
+  coming in beside its boss; phones. The plan's Vineclot, Mucogrip, Slagspawn and Hailburst have no model yet, so
+  those four calls are left out.
+- Next: step 6 (King Goo and Queen Nyx with the Heart Raid) when the owner says so.
+
 ## 2026-11-26 — boss skills, step 4: Ember Lava and Frozen Ice (the owner: "ok làm nốt những vùng còn lại đi")
 
 - Every region's bosses now fight with their plan's skill sets (`docs/WEAPONS.md` §5e "Ember Lava and Frozen Ice"):

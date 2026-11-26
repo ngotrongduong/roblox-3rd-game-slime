@@ -340,6 +340,18 @@ Config.Dungeon = if script then require(script.Parent.ConfigDungeon) else requir
 for key, skill in Config.Dungeon.Skills do
 	(Config.Combat.Skills :: any)[key] = skill
 end
+-- The stronger specials a boss's phase trades in (Config.Dungeon.Stronger): each is its own special `from`, with the
+-- numbers given changed, wearing that one's art (`look`).
+for key, change: any in Config.Dungeon.Stronger :: any do
+	local skill = table.clone((Config.Combat.Skills :: any)[change.from])
+	for field, value in change do
+		if field ~= "from" then
+			skill[field] = value
+		end
+	end
+	skill.look = change.from;
+	(Config.Combat.Skills :: any)[key] = skill
+end
 
 -- The fights of the big world's zones (docs/WORLD.md §7, M5): short Dungeon runs in the open; the rules are shared/ZoneFights.
 Config.World = if script then require(script.Parent.ConfigWorld) else require("./ConfigWorld")

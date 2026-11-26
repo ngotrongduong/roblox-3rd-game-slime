@@ -535,6 +535,7 @@ return {
 						crystal_burst = "frost",
 						rime_stomp = "frost",
 						frost_gasp = "frost",
+						frost_gasp_long = "frost",
 						sleet_crash = "frost",
 						frost_gale = "frost",
 						molten_fan = "ember",

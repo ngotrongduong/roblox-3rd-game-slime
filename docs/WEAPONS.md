@@ -379,6 +379,18 @@ Boss) with Frost Gasp (a cone, slowed) and Ice Bite, and the Glaciergut (boss) w
 side: `lanes`, `gap`), Frozen Shell (kind `shell`: a barrier of 15% of its health for 6 s) and Sleet Crash (a circle
 on the farthest, slowed). Strength: Magmaw 0.8, Calderos 0.92, Emberclot 1.07, Glazeglut 1.04, Frostmaw 1.4,
 Glaciergut 1.35 (Rimetusk and Cruciblob 1): mini-bosses beaten about 85-91%, bosses about 47-56%.
+
+**Phases (step 5).** A boss def's `phases` (in order, `at` a share of its health): `harder` multiplies its attack,
+`swap` trades a special for a stronger one of `Config.Dungeon.Stronger` (a copy of the special with numbers changed,
+wearing its art: `look`), `summon` calls a monster of its map beside it (`Dungeon.summoned`: it drops nothing; the
+server and `class_sim` add it on the "phase" event). A region boss still standing 120 s after it came is enraged
+(`Config.Dungeon.Enrage`: x1.5 attack, a beat x1.5 quicker). The client swells the boss and floats "Stronger!" or
+"Enraged!". Rotbloom, Mossgorge, Duskglob, Glazeglut at 50%: Pollen Shockwave, Root Lash, Murk Ring wider, Frost Gasp
+longer; Bramblehorn 60% a quicker charge, 30% harder; Thornmaw 60% a wider Briar Arc, 30% a Bristlegoop and harder;
+Veilgullet 30% a Sporepop; Cruciblob 60% a Cindergob; Glaciergut 60% a Sleetgrip. The plan's Vineclot, Mucogrip,
+Slagspawn and Hailburst wait for their models. Strengths after: Rotbloom 1.05, Thornmaw 0.9, Hollowheart 1.1,
+Duskglob 1.16, Veilgullet 1.25, Cruciblob 0.92, Frostmaw 1.55: every map's mini-bosses beaten about 80-93%, bosses
+about 46-56%.
 Tests: `tests/spec/boss_area.luau`. A special picked by the fight needs no `every` (a Studio run crashed on one
 without it).
 
