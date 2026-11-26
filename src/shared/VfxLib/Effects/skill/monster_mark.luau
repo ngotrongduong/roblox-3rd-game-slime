@@ -76,6 +76,47 @@ local function lifting(name, texture, color, radius, over)
 	}, over)
 end
 
+-- A flat beam lying on the spot's ground, square, `side` studs (at refHeight) a side, its picture stretched over it.
+local MARK_LIFE = 1.5 -- (the game plays a mark again every markers.full seconds: each lasts a little longer)
+local function flatSquare(name, texture, color, side, transparency, zOffset)
+	return {
+		zOffset = zOffset,
+		name = name,
+		texture = texture,
+		colors = color,
+		along = 1,
+		from = { -side / 2, 0.12, 0 },
+		to = { side / 2, 0.12, 0 },
+		flat = true,
+		width = { side, side },
+		segments = 4,
+		delay = 0,
+		life = MARK_LIFE,
+		transparency = transparency,
+		glow = 0,
+	}
+end
+
+-- The circle's soft disc: glow_disc_b's disc fills about the middle 55% of its square (seen in Studio 2026-11-27), so the
+-- square is drawn wide enough that what shows ends on the circle's edge (10 studs across on the 5-stud box).
+local function disc(name, color, see, zOffset, glow)
+	local beam = flatSquare(name, "glow_disc_b", color, 10 * 1.9, { { 0, 1 }, { 0.08, see }, { 1, see } }, zOffset)
+	beam.glow = glow or 0
+	return beam
+end
+
+-- The circle's soft edge, pulsing: ring_soft's soft band lies a little inside its square's edge, so the square is drawn
+-- a tenth wider than the circle (its middle then on the edge, checked against marks on the floor in Studio).
+local function edge(name, color, see, zOffset)
+	return flatSquare(name, "ring_soft", color, 11.4, {
+		{ 0, 1 },
+		{ 0.08, see },
+		{ 0.4, see + 0.35 },
+		{ 0.8, see },
+		{ 1, see },
+	}, zOffset)
+end
+
 local variants = {
 	-- THE FOUR NEW REGULARS (2026-11-22): a circle 10 studs across on a 5-stud box, the game scales it to the studs the
 	-- special reaches (Config.Dungeon.Fx `reach`); each in its creature's colours, never its map's boss mark
@@ -141,6 +182,9 @@ local variants = {
 	-- the Meadow (Rotbloom, Bramblehorn): a thorned seal of amber and gold, gold spiky rings closing, leaves and pollen
 	-- lifting (green would vanish on the green floor, and brown read as its shadow)
 	meadow = {
+		-- (each map's soft edge beam draws the circle at its true size: a boss's circle reaches 13 to 19 studs and its
+		-- particles are held to 20 studs across, so the seal alone showed about half the ground it hits, 2026-11-27)
+		beams = { edge("edge", { 235, 170, 50 }, 0) },
 		pieces = {
 			seal("seal", "ring_thorned", { 230, 165, 50 }, 9, { lightEmission = 0.25 }),
 			closing("rings", "ring_spiky", { 255, 215, 70 }, 9, { lightEmission = 0.35 }),
@@ -163,6 +207,7 @@ local variants = {
 	-- the Mushroom Grove (Sporegorge, Hollowheart): a violet rune seal, a teal split ring turning the other way inside
 	-- it, the owner's spores lifting
 	grove = {
+		beams = { edge("edge", { 165, 100, 240 }, 0) },
 		pieces = {
 			seal("seal", "rune_circle_violet", { 160, 95, 235 }, 9, { lightEmission = 0.3 }),
 			seal("inner", "ring_split", { 60, 225, 195 }, 5.5, {
@@ -177,6 +222,7 @@ local variants = {
 	},
 	-- Ember Lava (Magmaw, Calderos): a web of cracks splitting open and glowing, fat fire rings closing, embers lifting
 	lava = {
+		beams = { edge("edge", { 255, 125, 35 }, 0) },
 		pieces = {
 			seal("cracks", "crack_web", { 255, 105, 30 }, 9, {
 				size = { { 0, 2 }, { 0.6, 8 }, { 1, 9.5 } },
@@ -194,56 +240,42 @@ local variants = {
 			}),
 		},
 	},
-	-- The Heart's King Goo and his court (royal, 2026-11-27): a disc of royal blue goo held inside a gold seal edge, gold
-	-- rings closing, gold glints lifting (a deep blue and a warm gold: neither vanishes on the Ice map's pale floor)
+	-- The Heart's King Goo and his court (royal, 2026-11-27): a soft disc of royal blue goo filling the circle, a soft gold
+	-- edge pulsing on its rim, small gold glints lifting (a deep blue and a warm gold: neither vanishes on the pale floor).
+	-- (The disc and the edge are flat BEAMS lying on the spot's ground (`along = 1`), not particles: a particle is held to
+	-- the budget's 20 studs, so Goo Tide's warning, a 52-stud circle, showed 20 studs wide and the Crown Nova's 200-stud
+	-- field the same, the slimes in the outer ground never warned, Studio 2026-11-27. A beam is drawn at any size.)
 	royal = {
 		pieces = {
-			seal("goo", "glow_disc", { 40, 75, 215 }, 9, {
-				transparency = { { 0, 1 }, { 0.1, 0.45 }, { 0.75, 0.35 }, { 1, 0.35 } },
-				rotSpeed = { 0, 0 },
-				lightEmission = 0.05,
-			}),
-			seal("edge", "ring_crisp", { 235, 170, 40 }, 9.6, {
-				rotSpeed = { -20, -20 },
-				lightEmission = 0.2,
-			}),
-			closing("rings", "ring_neon", { 245, 185, 50 }, 9, { lightEmission = 0.2 }),
-			lifting("glints", "star_glint_small", { 255, 205, 70 }, 1.9, {
-				size = { { 0, 0.3 }, { 0.3, 0.9 }, { 1, 0.2 } },
+			lifting("glints", "star_glint_small", { 255, 205, 70 }, 4.4, {
+				size = { { 0, 0.15 }, { 0.3, 0.45 }, { 1, 0.1 } },
 				lightEmission = 0.7,
 			}),
 		},
+		beams = { disc("goo", { 40, 75, 215 }, 0.35), edge("edge", { 235, 170, 40 }, 0.1) },
 	},
 	-- The Crown Nova's two marks (the game plays them for a ground that covers the whole field and spares the ones close
-	-- to the boss): `royal_safe` a clear gold ring with a gold light on the safe ground inside it, `royal_field` only a
-	-- faint royal blue wash over the whole field (one flat picture: the 100-stud field costs no more than a small spot)
+	-- to the boss): `royal_safe` a clear gold edge with a faint gold light on the safe ground inside it, `royal_field` only a
+	-- faint royal blue wash over the whole field
 	royal_safe = {
-		pieces = {
-			seal("edge", "ring_crisp", { 245, 185, 50 }, 10, {
-				transparency = { { 0, 1 }, { 0.1, 0.05 }, { 1, 0.05 } },
-				rotSpeed = { 0, 0 },
-				lightEmission = 0.3,
-			}),
-			seal("floor", "glow_disc", { 245, 190, 60 }, 9.6, {
-				transparency = { { 0, 1 }, { 0.1, 0.7 }, { 0.75, 0.6 }, { 1, 0.6 } },
-				rotSpeed = { 0, 0 },
-				lightEmission = 0.1,
-			}),
-			closing("rings", "ring_neon", { 255, 205, 70 }, 10, { lightEmission = 0.3 }),
-		},
+		pieces = {},
+		-- (drawn toward the camera, over the field's wash: the two lie on the same floor, the safe ground showed through
+		-- it barely; a gold disc over the blue wash came out a muddy brown, so the safe ground is a warm light, lit (its
+		-- glow brightens it, the one place a glow on this floor is wanted), Studio 2026-11-27)
+		beams = { disc("floor", { 255, 235, 160 }, 0.35, 1, 0.7), edge("edge", { 240, 165, 30 }, 0, 1.2) },
 	},
 	royal_field = {
-		pieces = {
-			seal("wash", "glow_disc", { 40, 75, 215 }, 10, {
-				transparency = { { 0, 1 }, { 0.1, 0.78 }, { 0.75, 0.7 }, { 1, 0.7 } },
-				rotSpeed = { 0, 0 },
-				lightEmission = 0.05,
-			}),
+		pieces = {},
+		-- (its lift grows with its scale like every number here: at the field's scale of 20 the wash floated 2.4 studs up
+		-- and covered the safe ground's marks from above, Studio 2026-11-27. So it lies a twentieth as high, on the floor)
+		beams = {
+			with(disc("wash", { 40, 75, 215 }, 0.65), { from = { -9.5, 0.006, 0 }, to = { 9.5, 0.006, 0 } }),
 		},
 	},
 	-- Frozen Ice (Rimetusk, Frostmaw): frost cracking out from the spot in a deep ice blue, crisp blue rings closing,
 	-- snow crystals lifting (pale blue vanished on the near-white floor)
 	ice = {
+		beams = { edge("edge", { 55, 120, 235 }, 0) },
 		pieces = {
 			seal("frost", "crack_star", { 60, 130, 235 }, 9, {
 				size = { { 0, 2.5 }, { 0.7, 8.5 }, { 1, 9.5 } },

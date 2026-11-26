@@ -1,5 +1,36 @@
 # Status
 
+## 2026-11-27 — King Goo's effects soft, round and deep (the owner: "một số hiệu ứng có góc cạnh rất rõ ràng ... hãy làm mờ dần ở phần rìa mép và chuyển phần hình ảnh sang dạng hình tròn đều ... nhiều skills không có chiều sâu")
+
+- Ground warnings drawn only in soft round pictures that fade at their rims:
+  - Lanes and cones (`skill.monster_lane`, every map): a chain of soft stretched discs, no straight side.
+  - King Goo's circles (`skill.monster_mark` royal, `royal_safe`, `royal_field`): flat beams, so they are drawn at their true size.
+- Found and fixed: a particle is held to the budget's 20 studs, so every circle wider than 20 showed about half its real ground.
+  - Goo Tide showed 20 of 52 studs, the Crown Nova 20 of 200, and the other maps' boss circles (13 to 19 studs radius) about 10.
+  - The other maps now get a soft edge ring beam in their own colour at the true size; their seals are unchanged.
+- His nine specials (`monster_special`) and his wind-ups (`monster_windup`) are written in real studs at the scale the game plays them. Each has three layers:
+  - a soft round ground (beams);
+  - things standing up (splashes, crystals, light shafts);
+  - bits in the air.
+  - Wind-up pieces start outside his body instead of inside it.
+- Studio lessons:
+  - A Decal on a Transparency=1 part is sorted with the effects and hid them from an oblique camera. The Heart's medallion now sits on its opaque stone.
+  - LightEmission on a deep colour over a pale floor washes it to white: 0 there.
+  - A flat beam's lift grows with its scale: at scale 20 the field's wash floated 2.4 studs up and covered the safe ring.
+  - A whole-field disc at the usual see-through turned the arena into one flat gold sheet: now faint, and the racing rings carry the wave.
+- Proved:
+  - `check.ps1` CHECK OK (921 passed).
+  - The validation script: 580 ok, 0 failed. It checks real sizes, ground discs against their ground, and budgets.
+  - In MapWork, shot from the game's camera with red guides at the real radius: the lane and cone, the royal circle, the Crown Nova's field and safe ring (21), Goo Tide (52 across, on the guides), a boss circle of 16 on two maps, the Royal Slam, the Crown Nova burst, the Prism Ray, Facet Quake and Crown Barrage.
+- Not verified:
+  - The wind-ups and the Prismatic Ward on his body.
+  - The other maps' edge rings on their own floors.
+  - The particles' timing (stills catch beams better than bursts).
+  - Phones, and the owner's look.
+- Found, not done:
+  - `StandIn.Sizes` has no `worldboss`, so King Goo counts as a normal-size monster for knockback weight, heavy moves and death size, and his ward and wind-ups play at scale 1.
+  - Adding `worldboss = 10` would also need the King Goo wind-ups and `WARD` divided by 2.2.
+
 ## 2026-11-27 — boss skills, step 6b: King Goo looks like a World Boss (the owner: "Làm 6b")
 
 - His own effects (`docs/WEAPONS.md` §5e "His looks"): a new element `royal`, the nine specials of King Goo and his

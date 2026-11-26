@@ -1,157 +1,179 @@
 -- Monster Lane: the warning on the ground where a dungeon boss's line or cone special will sweep (Goo Lineage V2,
 -- 2026-11-26, boss skills step 2: every special has three phases, its charge, its release and its impact on the slimes).
--- skill.monster_mark marks a circle; this marks a lane from the caster to the end of its reach: a wide see-through band
--- of the map's ground cracking open, and a bright crack running out down its middle, held all through the wind-up; the
--- game cancels it softly as the release comes. One variant per map, each its own pictures and colours, and a `_cone`
--- of each that widens from the caster. Numbers are studs on a 5-stud box: the game plays it at the far end with
--- opts.from = the caster's spot and opts.scale = the lane's width (a cone's far width) / 5.
+-- skill.monster_mark marks a circle; this marks a lane from the caster to the end of its reach, held all through the
+-- wind-up; the game cancels it softly as the release comes. One variant per map, each in its own colours and its own
+-- soft ring, and a `_cone` of each that widens from the caster. Numbers are studs on a 5-stud box: the game plays it at
+-- the far end with opts.from = the caster's spot and opts.scale = the lane's width (a cone's far width) / 5.
+--
+-- The owner, 2026-11-27, on King Goo's cone (it was flat sheets of shards with straight hard sides): "some effects have
+-- very sharp corners and edges: fade them out softly at their edges and make the pictures even round shapes". So the
+-- lane is drawn ONLY in soft round pictures: overlapping soft discs stretched down its length (four on a line, two on a
+-- cone: see CONE_SPANS; a chain of soft
+-- ovals, each fading to nothing at its rim, so the path has a soft outline and no straight side or cut end anywhere),
+-- brightening one after another from the caster out (a gentle pulse running down the lane). A line also has soft round
+-- lights down its middle and soft rings rippling out of them in turn. (A cone has no particles: its pictures are sized
+-- by its far width, and a wide cone is shorter than it is wide, so a disc sized to its width would spill behind the
+-- caster; the stretched discs follow its real length.)
 local HOLD = 4 -- (cancelled as the release comes: no wind-up is longer)
+local PERIOD = 1 -- seconds between two pulses of one oval
+local RUN = 0.16 -- seconds the pulse takes from one oval to the next
 
-local function with(base, over)
-	local out = table.clone(base)
-	for key, value in over do
-		out[key] = value
+-- (the shares of the lane each oval covers. glow_disc_b's disc fills only about the middle 55% of its square, seen in
+-- Studio 2026-11-27: drawn the lane's own size the warning showed half as wide as the ground it hits, a thin wobbly
+-- chain. So each oval runs past its share at both ends and is drawn PAD times as wide; what shows of them meets end to
+-- end, from just off the caster to the lane's end)
+local SPANS = { { -0.06, 0.36 }, { 0.18, 0.6 }, { 0.41, 0.83 }, { 0.62, 1.08 } }
+-- (a cone: four ovals stacked down a wide cone, shorter than it is wide, showed as horizontal streaks like blinds and
+-- spilled a blob behind the caster, Studio 2026-11-27. So two: a soft egg from the caster to the end, widening as the
+-- cone does, and a wide soft oval over its far half filling the far corners)
+local CONE_SPANS = { { 0, 1.1 }, { 0.42, 1.12 } }
+local PAD = 1.75
+
+-- An oval's see-through over its life: in, then a pulse every PERIOD seconds from `phase`, out at the end.
+local function pulse(see, phase)
+	local keys = { { 0, 1 }, { 0.05, see } }
+	local t = phase
+	while t + PERIOD * 0.5 < HOLD * 0.96 do
+		local peak = t / HOLD
+		if peak > 0.05 then
+			table.insert(keys, { peak, math.max(see - 0.22, 0) })
+		end
+		table.insert(keys, { (t + PERIOD * 0.5) / HOLD, see })
+		t += PERIOD
 	end
-	return out
+	table.insert(keys, { 0.97, see })
+	table.insert(keys, { 1, 1 })
+	return keys
 end
 
--- One map's lane: its `band` over the whole lane, its `edge` along both sides, its `core` crack running out down the
--- middle. `wide` = { atFrom, atTo } of the lane (5 = the whole lane at the far end).
-local function lane(look, wide)
-	local narrow = { wide[1] * 0.32, wide[2] * 0.32 }
+-- The lane's width (studs at refHeight, 5 = all of it at the far end) at `f` of the way out.
+local function widthAt(wide, f)
+	return wide[1] + (wide[2] - wide[1]) * f
+end
+
+-- One map's lane. `look` = { colors, see, glow, ring = { texture, colors, glow }, light = colors }.
+local function lane(look, wide, line)
 	local beams = {}
-	if look.band then
-		table.insert(
-			beams,
-			with(look.band, {
-				name = "band",
-				along = { 0, 1 },
-				from = { 0, 0.1, 0 },
-				to = { 0, 0.1, 0 },
-				flat = true,
-				width = wide,
-				delay = 0,
-				life = HOLD,
-				transparency = { { 0, 1 }, { 0.06, look.see or 0.45 }, { 0.97, look.see or 0.4 }, { 1, 1 } },
-				edge = { 0.25, 0 },
-				zOffset = 0.5,
-			})
-		)
+	for index, span in if line then SPANS else CONE_SPANS do
+		table.insert(beams, {
+			name = "oval" .. index,
+			texture = "glow_disc_b",
+			colors = look.colors,
+			along = span,
+			from = { 0, 0.1, 0 },
+			to = { 0, 0.1, 0 },
+			flat = true,
+			width = { PAD * widthAt(wide, math.max(span[1], 0)), PAD * widthAt(wide, math.min(span[2], 1)) },
+			-- (a cone's oval lies on a trapezoid: enough segments that the picture is not bent along its diagonal)
+			segments = 8,
+			delay = 0,
+			life = HOLD,
+			transparency = pulse(look.see, 0.15 + (index - 1) * (if line then RUN else RUN * 2)),
+			glow = look.glow,
+			zOffset = 0.5 + index * 0.02,
+		})
 	end
-	if look.edge then
-		-- (its sides drawn out from the caster: on a bright floor the shape is read by its edges)
-		for _, side in { -1, 1 } do
-			table.insert(
-				beams,
-				with(look.edge, {
-					name = if side < 0 then "edgeLeft" else "edgeRight",
-					along = { 0, 1 },
-					from = { side * wide[1] / 2, 0.12, 0 },
-					to = { side * wide[2] / 2, 0.12, 0 },
-					flat = true,
-					width = { 0.9, 0.9 },
-					delay = 0,
-					life = HOLD,
-					transparency = { { 0, 1 }, { 0.06, 0.05 }, { 0.97, 0.05 }, { 1, 1 } },
-					zOffset = 0.55,
-				})
-			)
+	local pieces = {}
+	if line then
+		for index, f in { 0.25, 0.5, 0.75 } do
+			local wave = 0.2 + (index - 1) * 0.25
+			-- a soft round light lying down the middle, swelling with the pulse
+			table.insert(pieces, {
+				name = "light" .. index,
+				texture = "glow_soft_round",
+				color = look.light,
+				along = f,
+				offset = { 0, 0.14, 0 },
+				flat = true,
+				count = 1,
+				life = { HOLD, HOLD },
+				size = { { 0, 1.2 }, { 0.06, 2.2 }, { 0.5, 2.5 }, { 1, 2.5 } },
+				transparency = pulse(0.35, wave + 0.1),
+				lightEmission = look.ring.glow,
+				zOffset = 0.62,
+			})
+			-- a soft ring rippling out of it to the lane's sides, one after another from the caster out
+			local bursts = {}
+			local t = wave
+			while t < HOLD - 0.9 do
+				table.insert(bursts, { t, 1 })
+				t += PERIOD
+			end
+			table.insert(pieces, {
+				name = "ripple" .. index,
+				texture = look.ring.texture,
+				color = look.ring.colors,
+				along = f,
+				offset = { 0, 0.16, 0 },
+				flat = true,
+				bursts = bursts,
+				life = { 0.9, 0.9 },
+				size = { { 0, 1.2 }, { 1, 4.7 } },
+				transparency = { { 0, 0.6 }, { 0.25, 0.25 }, { 1, 1 } },
+				rotation = { 0, 359 },
+				lightEmission = look.ring.glow,
+				zOffset = 0.66,
+			})
 		end
 	end
-	local core = look.core
-	-- (the crack runs out from the caster in two lengths, the second as the first has reached halfway; one length with
-	-- edges, to keep within the mid tier's beams)
-	local spans = if look.edge then { { 0, 1 } } else { { 0, 0.5 }, { 0.5, 1 } }
-	for index, span in spans do
-		table.insert(
-			beams,
-			with(core, {
-				name = "crack" .. index,
-				along = span,
-				from = { 0, 0.15, 0 },
-				to = { 0, 0.15, 0 },
-				flat = true,
-				width = {
-					narrow[1] + (narrow[2] - narrow[1]) * span[1],
-					narrow[1] + (narrow[2] - narrow[1]) * span[2],
-				},
-				delay = 0.12 + (index - 1) * 0.3,
-				life = HOLD - 0.12 - (index - 1) * 0.3,
-				transparency = { { 0, 1 }, { 0.05, 0.05 }, { 0.97, 0.05 }, { 1, 1 } },
-				zOffset = 0.6,
-			})
-		)
-	end
-	return { pieces = {}, beams = beams }
+	return { pieces = pieces, beams = beams }
 end
 
 local LINE = { 5, 5 }
 local CONE = { 0.75, 5 }
 
--- (pictures on black are added: they vanish on a bright floor, so the Meadow's and the Ice's lanes are drawn in
--- pictures laid over the ground, seen in Studio 2026-11-26)
+-- (every picture drawn normal in a deep colour of its own: a glow added on black vanishes on the bright floors, and pale
+-- colours on the Ice map's and the Heart's near-white floor. The ovals' `glow` is their LightEmission: any on a pale
+-- floor brightens the blue to the floor's own white and the lane vanished, Studio 2026-11-27; 0 there, a little on the
+-- mid floors, more only on the dark lava)
 local looks = {
-	-- the Meadow: a band of amber dust, amber bramble vines along both sides, a gold crack running out (green would
-	-- vanish on its green floor)
+	-- the Meadow: a path of amber dust, a soft ring of gold spikes rippling (green would vanish on its green floor)
 	meadow = {
-		band = { texture = "cg_smoke_ribbon", colors = { { 235, 180, 70 }, { 205, 140, 50 } }, length = 8, glow = 0.3 },
-		see = 0.35,
-		edge = {
-			texture = "goo_snare_vine_strip",
-			colors = { { 225, 160, 55 }, { 180, 115, 40 } },
-			length = 4,
-			glow = 0.4,
-		},
-		core = { texture = "cg_beam_crack", colors = { { 255, 225, 110 }, { 255, 190, 60 } }, length = 4, glow = 1.6 },
+		colors = { { 225, 165, 60 }, { 205, 140, 50 } },
+		see = 0.4,
+		glow = 0.1,
+		light = { 255, 215, 90 },
+		ring = { texture = "ring_spiky_soft", colors = { 255, 205, 70 }, glow = 0.4 },
 	},
-	-- the Mushroom Grove: a sheath of violet shards round the lane, teal spore-light flowing out down its middle
+	-- the Mushroom Grove: a violet path, teal spore haze rippling
 	grove = {
-		band = { texture = "cg_beam_shards", colors = { { 175, 120, 255 } }, length = 6, glow = 0.4 },
-		core = {
-			texture = "arcane_band",
-			colors = { { 70, 230, 200 }, { 150, 110, 255 } },
-			length = 5,
-			speed = 3,
-			glow = 1.4,
-		},
+		colors = { { 160, 105, 245 }, { 135, 85, 225 } },
+		see = 0.4,
+		glow = 0.1,
+		light = { 70, 230, 200 },
+		ring = { texture = "ring_haze", colors = { 70, 225, 195 }, glow = 0.45 },
 	},
-	-- Ember Lava: the ground splitting in its own lava colours, a white-hot lava crack running out
+	-- Ember Lava: a molten path, orange to red, a fat soft fire ring rippling
 	lava = {
-		band = { texture = "cg_lava_crack", role = "keep", length = 7, glow = 0.5 },
-		core = { texture = "cg_lava_crack", role = "keep", length = 4, glow = 2 },
+		colors = { { 255, 140, 35 }, { 225, 70, 20 } },
+		see = 0.35,
+		glow = 0.6,
+		light = { 255, 215, 100 },
+		ring = { texture = "ring_donut", colors = { 255, 165, 50 }, glow = 0.7 },
 	},
-	-- Frozen Ice: a sheath of deep ice-blue shards (pale blue vanished on the near-white floor), blue energy running out
+	-- Frozen Ice: a deep ice-blue path (pale blue vanished on the near-white floor), a double frost ring rippling
 	ice = {
-		band = { texture = "cg_beam_shards", colors = { { 70, 140, 245 } }, length = 6, glow = 0.3 },
-		see = 0.2,
-		core = {
-			texture = "goo_arcane_wisp_strip_clear",
-			colors = { { 80, 150, 250 }, { 50, 110, 230 } },
-			length = 5,
-			speed = 3,
-			glow = 0.6,
-		},
+		colors = { { 70, 140, 245 }, { 50, 110, 230 } },
+		see = 0.3,
+		glow = 0,
+		light = { 80, 150, 250 },
+		ring = { texture = "ring_double", colors = { 55, 120, 240 }, glow = 0.2 },
 	},
-	-- The Heart's King Goo (royal): a sheath of royal blue crystal shards with gold light running out down its middle (a
-	-- deep blue and a warm gold: neither vanishes on the Ice map's pale floor)
+	-- The Heart's King Goo (royal): a path of royal blue goo, gold lights down its middle, a soft gold ring rippling (a
+	-- deep blue and a warm gold: neither vanishes on the pale floor)
 	royal = {
-		band = { texture = "cg_beam_shards", colors = { { 45, 85, 220 } }, length = 6, glow = 0.3 },
-		see = 0.25,
-		edge = { texture = "cg_beam_crack", colors = { { 235, 170, 40 }, { 205, 140, 30 } }, length = 4, glow = 0.5 },
-		core = {
-			texture = "goo_arcane_wisp_strip_clear",
-			colors = { { 255, 200, 60 }, { 240, 160, 40 } },
-			length = 5,
-			speed = 3,
-			glow = 0.7,
-		},
+		colors = { { 50, 90, 225 }, { 40, 75, 210 } },
+		see = 0.3,
+		glow = 0,
+		light = { 245, 185, 50 },
+		ring = { texture = "ring_soft", colors = { 240, 175, 40 }, glow = 0.3 },
 	},
 }
 
 local variants = {}
 for map, look in looks do
-	variants[map] = lane(look, LINE)
-	variants[map .. "_cone"] = lane(look, CONE)
+	variants[map] = lane(look, LINE, true)
+	variants[map .. "_cone"] = lane(look, CONE, false)
 end
 
 return {
@@ -170,6 +192,7 @@ return {
 		"ground",
 		"line",
 		"cone",
+		"soft",
 		"green",
 		"purple",
 		"fire",
@@ -184,9 +207,9 @@ return {
 	variants = variants,
 	defaultVariant = "meadow",
 	source = {
-		from = "Goo Lineage V2 (2026-11-26): the dungeon bosses' line and cone warnings",
-		art = "the library's pictures (cg_smoke_ribbon, goo_snare_vine_strip, cg_beam_crack, cg_beam_shards, arcane_band, cg_lava_crack, goo_arcane_wisp_strip_clear)",
-		licence = "ChatGPT pictures drawn for the library, owned by the owner",
+		from = "Goo Lineage V2 (2026-11-26, soft and round since 2026-11-27): the dungeon bosses' line and cone warnings",
+		art = "the library's soft pictures (glow_disc_b, glow_soft_round, ring_soft, ring_spiky_soft, ring_haze, ring_donut, ring_double)",
+		licence = "free Creator Store pictures already in the library",
 	},
-	notes = "Play at the far end of the lane with opts.from = the caster's spot, opts.variant = the map (meadow, grove, lava, ice; <map>_cone for a cone), opts.scale = the lane's width (a cone's far width) / 5 and opts.size = the box standing on the floor there; it holds up to 4 s, cancel it softly (VfxLib.cancel) as the release comes.",
+	notes = "Play at the far end of the lane with opts.from = the caster's spot, opts.variant = the map (meadow, grove, lava, ice, royal; <map>_cone for a cone), opts.scale = the lane's width (a cone's far width) / 5 and opts.size = the box standing on the floor there; it holds up to 4 s, cancel it softly (VfxLib.cancel) as the release comes. Only soft round pictures (the owner, 2026-11-27): no straight side, no cut end.",
 }

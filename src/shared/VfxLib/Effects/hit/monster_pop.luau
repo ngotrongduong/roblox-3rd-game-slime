@@ -115,17 +115,13 @@ local variants = {
 			}),
 		},
 	},
-	-- The Heart's court (royal): a royal blue goo splat, a crisp gold ring, gold and blue crystal flecks flung out
+	-- The Heart's court (royal): a royal blue goo splat bursting, a soft gold ring, gold and blue crystal flecks flung out
+	-- (2026-11-27: impact_splat is drawn on black, so drawn normal its black showed as a hard dark square; ring_crisp's
+	-- hard line went too, the owner wants soft edges)
 	royal = {
 		pieces = {
-			pop(
-				"splat",
-				"impact_splat",
-				{ 50, 90, 225 },
-				6,
-				{ flipbook = false, life = { 0.26, 0.26 }, lightEmission = 0 }
-			),
-			ring("ring", "ring_crisp", { 240, 175, 40 }, 8, { lightEmission = 0.2 }),
+			pop("splat", "splat_burst_flip", { 50, 90, 225 }, 6, { life = { 0.3, 0.3 }, lightEmission = 0 }),
+			ring("ring", "ring_bright", { 240, 175, 40 }, 8, { lightEmission = 0.2 }),
 			spray("shards", "shard_crystal", { { 245, 185, 50 }, { 70, 110, 240 } }, 8, {
 				size = { { 0, 1 }, { 1, 0.5 } },
 				speed = { 4, 7 },

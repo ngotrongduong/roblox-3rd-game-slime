@@ -240,7 +240,8 @@ local variants = {
 				10,
 				{ life = { 0.24, 0.24 }, lightEmission = 0.25, zOffset = 2.5 }
 			),
-			shock("shock", "ring_crisp", { 245, 180, 45 }, 14, { lightEmission = 0.3 }),
+			-- (soft-edged rings only, the owner 2026-11-27: ring_crisp's hard line went)
+			shock("shock", "ring_bright", { 245, 180, 45 }, 14, { lightEmission = 0.3 }),
 			scar(
 				"goo",
 				"glow_disc",
@@ -249,7 +250,7 @@ local variants = {
 				2.2,
 				{ transparency = { { 0, 0.6 }, { 0.1, 0.4 }, { 0.6, 0.5 }, { 1, 1 } }, lightEmission = 0.05 }
 			),
-			scar("edge", "ring_crisp", { 235, 170, 40 }, 8.4, 2.2, { lightEmission = 0.25 }),
+			scar("edge", "ring_soft", { 235, 170, 40 }, 8.4, 2.2, { lightEmission = 0.25 }),
 			{
 				name = "drops",
 				texture = "splat_drops_flip",

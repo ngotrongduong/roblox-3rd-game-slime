@@ -3,9 +3,10 @@
 -- flies to the target first). The `death` variant is his fall (played on his own body), the `skill` variant his
 -- skills' heavier blow, the `arrive` variant his entrance. 2026-11-27. Deep royal blue and warm gold, never near-white
 -- (the Ice map's floor is pale).
--- The blow: a royal goo orb with gold sparks flying in; where it lands a goo splat, gold sparks, a few drops.
+-- The blow: a royal goo orb with gold sparks flying in; where it lands a goo splat, a soft goo pool on the ground, gold
+-- sparks, a few drops.
 -- The fall (the big moment of the game): the crown's gold light flaring and dying, a fountain of goo, crystal shards
--- flung, a cracked gold ring on the ground.
+-- flung, a soft gold ring spreading on the ground.
 -- The skill blow: a gold flash with drops of goo and crystal chips round the target.
 -- The entrance (about 1.6 s, on his own body): a column of gold light climbing from his feet past his crown, gold
 -- glints round the crown, beads of royal goo lifting off his body, a gold ring opening on the ground.
@@ -64,16 +65,32 @@ return {
 		},
 	},
 	pieces = {
+		-- (2026-11-27: impact_splat is drawn on black, so drawn normal its black showed as a hard dark square; a soft splat
+		-- bursting in its place, and a soft goo pool on the ground under it)
 		{
 			name = "splat",
-			texture = "impact_splat",
+			texture = "splat_burst_flip",
 			color = { 50, 90, 225 },
 			count = 1,
-			life = { 0.3, 0.3 },
+			life = { 0.35, 0.35 },
 			size = { { 0, 2.4 }, { 1, 5 } },
 			transparency = { { 0, 0 }, { 0.6, 0.15 }, { 1, 1 } },
 			rotation = { 0, 359 },
+			flipbook = { layout = "Grid4x4", mode = "OneShot" },
 			zOffset = 2,
+		},
+		{
+			name = "pool",
+			texture = "glow_disc_b",
+			color = { 45, 80, 215 },
+			at = "ground",
+			offset = { 0, 0.1, 0 },
+			flat = true,
+			count = 1,
+			life = { 0.7, 0.7 },
+			size = { { 0, 1.5 }, { 0.25, 4.5 }, { 1, 5 } },
+			transparency = { { 0, 0.3 }, { 0.5, 0.4 }, { 1, 1 } },
+			zOffset = 0.4,
 		},
 		{
 			name = "sparks",
@@ -146,7 +163,7 @@ return {
 					radius = 1.2,
 					orientation = "FacingCameraWorldUp",
 					direction = "Top",
-					count = 16,
+					count = 15,
 					life = { 0.8, 1.1 },
 					size = { { 0, 1.1 }, { 1, 0.5 } },
 					transparency = { { 0, 0 }, { 0.8, 0.1 }, { 1, 1 } },
@@ -173,9 +190,10 @@ return {
 					lightEmission = 0.15,
 					zOffset = 3,
 				},
+				-- (a soft gold ring: ring_cracked's hard thin line went, the owner 2026-11-27)
 				{
 					name = "cracked",
-					texture = "ring_cracked",
+					texture = "ring_soft",
 					color = { 240, 175, 40 },
 					at = "ground",
 					flat = true,
@@ -222,7 +240,7 @@ return {
 		},
 		-- (his entrance: the pieces of the blow are all dropped, only these play, on his own body)
 		arrive = {
-			drop = { "splat", "sparks", "drops" },
+			drop = { "splat", "pool", "sparks", "drops" },
 			markers = { full = 1.6, peak = 1 },
 			extra = {
 				{
@@ -275,7 +293,7 @@ return {
 				},
 				{
 					name = "ring",
-					texture = "ring_crisp",
+					texture = "ring_bright",
 					color = { 240, 175, 40 },
 					at = "ground",
 					offset = { 0, 0.1, 0 },

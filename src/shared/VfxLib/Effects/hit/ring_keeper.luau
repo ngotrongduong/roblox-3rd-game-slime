@@ -18,9 +18,10 @@ return {
 	blend = "normal",
 	palette = {},
 	tintable = false,
+	-- (soft-edged rings only, the owner 2026-11-27: ring_crisp's hard line went)
 	projectile = {
 		name = "ring",
-		texture = "ring_crisp",
+		texture = "ring_bright",
 		color = { 240, 175, 40 },
 		size = { { 0, 1.6 }, { 1, 1.8 } },
 		transparency = { { 0, 0 }, { 0.85, 0 }, { 1, 1 } },
@@ -33,7 +34,7 @@ return {
 	pieces = {
 		{
 			name = "snap",
-			texture = "ring_crisp",
+			texture = "ring_bright",
 			color = { 245, 185, 50 },
 			count = 1,
 			life = { 0.28, 0.28 },
@@ -83,7 +84,7 @@ return {
 				},
 				{
 					name = "ring",
-					texture = "ring_crisp",
+					texture = "ring_bright",
 					color = { 240, 175, 40 },
 					at = "ground",
 					flat = true,

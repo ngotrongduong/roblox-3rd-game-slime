@@ -82,8 +82,9 @@ return {
 					zOffset = 3,
 				},
 				{
+					-- (a soft ring: ring_cracked's hard thin line went, the owner 2026-11-27)
 					name = "cracked",
-					texture = "ring_cracked",
+					texture = "ring_soft",
 					color = { 240, 175, 40 },
 					at = "ground",
 					flat = true,

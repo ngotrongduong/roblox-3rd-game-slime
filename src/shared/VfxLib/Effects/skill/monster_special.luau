@@ -101,6 +101,31 @@ local function rise(name, texture, color, count, height, radius, over)
 	}, over)
 end
 
+-- Sparks hanging in the air over the spot, `lift` studs up in a ball `radius` wide, twinkling one after another (the
+-- top layer of a release seen in 3D: the owner, 2026-11-27, "many skills have no depth, only 2D pictures on one plane").
+local function glitter(name, texture, color, count, lift, radius, over)
+	return with({
+		name = name,
+		texture = texture,
+		color = color,
+		at = "ground",
+		offset = { 0, lift, 0 },
+		shape = "Sphere",
+		shapeStyle = "Volume",
+		radius = radius,
+		speed = { 0.3, 1 },
+		spread = { 180, 180 },
+		accel = { 0, 1.5, 0 },
+		life = { 0.35, 0.6 },
+		size = { { 0, 0 }, { 0.3, 1 }, { 1, 0 } },
+		transparency = { { 0, 0 }, { 0.7, 0.1 }, { 1, 1 } },
+		rotation = { 0, 359 },
+		lightEmission = 0.8,
+		zOffset = 2,
+		stream = { from = 0.05, to = 0.6, rate = { count * 2.4, count * 1.2 } },
+	}, over)
+end
+
 local ORANGE = { { 255, 225, 110 }, { 255, 140, 35 } }
 local GREENS = { { 110, 190, 60 }, { 70, 150, 50 } }
 -- (ice and frost in a deep ice blue with little light of their own, never near-white: the Ice map's floor is near-white
@@ -133,6 +158,98 @@ local ROYAL_SHARDS = { { 245, 185, 50 }, { 65, 105, 240 }, { 40, 75, 210 } }
 local GOLD = { { 255, 205, 70 }, { 240, 160, 35 } }
 local PRISM =
 	{ { 255, 70, 70 }, { 255, 170, 30 }, { 255, 225, 60 }, { 70, 210, 90 }, { 50, 160, 255 }, { 150, 85, 255 } }
+
+-- THE REAL SIZE OF THE HEART'S RELEASES (2026-11-27). The game plays an area special's release as wide as the ground it
+-- hits (client ZombieFight landPart: scale = reach / 5, the reach a circle's or a spot's radius, half a lane's width at
+-- its spot), so the Heart's play at 0.5 to 20 times what they say; authored for a 5-stud box, King Goo's tide threw
+-- 7-stud drops and its ground was cut by the budget's 20-stud cap. So they are written in the studs the player sees (a
+-- player is 5 studs, a slime 3 to 5) and divided here by the scale they play at: a piece's size, speed, accel, offset,
+-- radius, height and zOffset, a beam's from, to and width (a beam's zOffset is not scaled).
+local SLAM = 2 * 22 * math.tan(math.rad(50)) / 2 / 5 -- royal_slam: a 100 degree cone 44 long, one spot 22 out, reach 26.2
+local TIDE = 26 / 5 -- goo_tide: a circle of 26 round him
+local NOVA = 100 / 5 -- crown_nova: a circle of 100, the whole field
+local BARRAGE = 5 / 5 -- crown_barrage: spots of 5
+local RAY = 7 / 2 / 5 -- prism_ray: a lane 7 wide (90 long: four spots 22.5 apart)
+local LANCE = 5 / 2 / 5 -- crystal_lance: a lane 5 wide (30 long: four spots 7.5 apart)
+local QUAKE = 10 / 5 -- facet_quake: a circle of 10 round the Gemstone Golem
+local HALO = 3.5 / 5 -- shard_halo: spots of 3.5
+-- prismatic_ward: played at his feet at his fxScale, his look's size against a plain one (MonsterLook: StandIn.Sizes has no
+-- "worldboss", so 1); his body is 24 studs tall and 9 from his middle to his skin (Config.Raid girth)
+local WARD = 1
+local KING_MIDDLE = 12
+
+local function divided(keys, k)
+	local out = {}
+	for index, key in keys do
+		out[index] = { key[1], key[2] / k, if key[3] then key[3] / k else nil }
+	end
+	return out
+end
+
+local function each(triple, k)
+	return { triple[1] / k, triple[2] / k, triple[3] / k }
+end
+
+-- A variant written in real studs, as it is authored for scale `k`.
+local function real(k, variant)
+	local out = table.clone(variant)
+	out.pieces = {}
+	for index, given in variant.pieces do
+		local piece = table.clone(given)
+		piece.size = divided(piece.size, k)
+		if piece.speed then
+			piece.speed = { piece.speed[1] / k, (piece.speed[2] or piece.speed[1]) / k }
+		end
+		for _, field in { "accel", "offset" } do
+			if piece[field] then
+				piece[field] = each(piece[field], k)
+			end
+		end
+		for _, field in { "radius", "height", "zOffset" } do
+			if piece[field] then
+				piece[field] /= k
+			end
+		end
+		out.pieces[index] = piece
+	end
+	if variant.beams then
+		out.beams = {}
+		for index, given in variant.beams do
+			local beam = table.clone(given)
+			beam.from = each(beam.from, k)
+			beam.to = each(beam.to, k)
+			beam.width = { beam.width[1] / k, (beam.width[2] or beam.width[1]) / k }
+			out.beams[index] = beam
+		end
+	end
+	return out
+end
+
+-- A soft round picture lying on the ground as one flat BEAM, `radius` studs to its visible rim (a particle stops at the
+-- budget's 20 studs). glow_disc_b's soft disc fills only about the middle 55% of its square (monster_lane, seen in
+-- Studio 2026-11-27), a soft ring about 90% of its (Schema.Edge): the square is drawn that much wider. Its `glow` is its
+-- LightEmission: 0 to 0.1, or a deep colour on the Heart's pale floor burns to the floor's white and vanishes.
+local FILL = { glow_disc_b = 0.55, ring_soft = 0.9 }
+
+local function lying(name, texture, color, radius, over)
+	local side = 2 * radius / FILL[texture]
+	return with({
+		name = name,
+		texture = texture,
+		colors = color,
+		along = 1,
+		from = { -side / 2, 0.12, 0 },
+		to = { side / 2, 0.12, 0 },
+		flat = true,
+		width = { side, side },
+		segments = 1,
+		delay = 0,
+		life = 1,
+		transparency = { { 0, 1 }, { 0.12, 0.3 }, { 0.6, 0.4 }, { 1, 1 } },
+		glow = 0,
+		zOffset = if texture == "ring_soft" then 0.5 else 0.4,
+	}, over)
+end
 
 local variants = {
 	-- THE FOUR NEW REGULARS (2026-11-22): the rings are 10 studs across on a 5-stud box, the game scales them to the studs
@@ -1762,125 +1879,454 @@ local variants = {
 
 	-- THE HEART'S KING GOO AND HIS COURT (2026-11-27): deep royal blue, warm gold and saturated prism colours, little
 	-- light on the big pieces (the Ice map's floor is pale). A lane's is played at up to four spots along it, a cone's once.
-	-- royal_slam (King Goo's cone, played once in its middle): a wave of royal blue goo rolling out down the cone with a
-	-- crest of lighter goo, gold flecks flung up in it, goo thrown out in drops
-	royal_slam = {
+	-- (2026-11-27, the owner: "fade them out softly at their edges, make the pictures even round shapes; many skills have
+	-- no depth, all 2D pictures on one plane". So every release here is three layers seen from the game's high camera:
+	-- soft round pictures on the ground, things standing up or thrown up off it, and sparks or drops in the air above.)
+	-- royal_slam (King Goo's cone, played once in its middle, 22 studs out: scale 5.24, real studs below): a soft pool of
+	-- royal blue goo spreading under a lighter crest, walls of goo splashing up all round it, goo thrown high in drops that
+	-- fall back, a low goo mist billowing, gold flecks hanging in the air over it
+	--   pool (beams)  a deeper disc 24 across, then the pool 46 across (the cone is 52 wide there; 4 of it under his body)
+	--   ripples       a soft ring 4 -> 19 across racing out (a particle), soft ring beams 30 and 44 across after it
+	--   heave         goo heaving up near the middle, 3.2 tall      splash  walls of goo round 17 out, 3.5 to 5.5 tall
+	--   drops         glossy drops 0.8 to 1.4, thrown 3 to 7 up      beads   fine beads 0.5 to 0.9, thrown higher
+	--   mist          goo mist puffs 3 -> 8                          flecks  gold flecks 1.4, hanging 4 to 10 up, 28 across
+	royal_slam = real(SLAM, {
 		pieces = {
-			wave("goo", "ring_fringed", ROYAL_DEEP, 8, { life = { 0.8, 0.8 } }),
-			wave(
-				"crest",
-				"ring_splash",
-				{ 110, 160, 250 },
-				7,
-				{ delay = 0.1, life = { 0.7, 0.7 }, lightEmission = 0.05 }
-			),
-			fling("drops", "droplet_gloss", ROYAL_DEEP, 10, { 8, 13 }, {
+			wave("crest", "ring_soft", { 100, 150, 250 }, 19, {
+				life = { 0.35, 0.35 },
+				size = { { 0, 4 }, { 0.5, 15 }, { 1, 19 } },
+				transparency = { { 0, 0.1 }, { 0.6, 0.25 }, { 1, 1 } },
+				lightEmission = 0.05,
+			}),
+			rise("heave", "splash_water", { 50, 90, 225 }, 7, 3.2, 8, {
+				delay = 0.04,
+				life = { 0.4, 0.55 },
+				speed = { 1, 2 },
+				size = { { 0, 0.8, 0.2 }, { 0.25, 3.2, 0.6 }, { 0.8, 3.2, 0.6 }, { 1, 2.4, 0.5 } },
+				rotation = { -20, 20 },
+				lightEmission = 0.05,
+			}),
+			rise("splash", "splash_water", { 65, 110, 240 }, 14, 4.5, 17, {
+				delay = 0.12,
+				life = { 0.45, 0.6 },
+				speed = { 1, 2.5 },
+				size = { { 0, 1, 0.3 }, { 0.25, 4.5, 1 }, { 0.8, 4.5, 1 }, { 1, 3.6, 0.8 } },
+				rotation = { -15, 15 },
+				lightEmission = 0.05,
+			}),
+			fling("drops", "droplet_gloss", ROYAL_DEEP, 26, { 18, 26 }, {
 				at = "ground",
-				offset = { 0, 0.6, 0 },
+				offset = { 0, 0.8, 0 },
 				shape = "Disc",
-				shapeStyle = "Surface",
-				radius = 1.5,
-				size = { { 0, 1.3 }, { 1, 0.6 } },
+				shapeStyle = "Volume",
+				radius = 18,
+				height = 0.5,
+				spread = { 30, 30 },
+				delay = 0.1,
+				accel = { 0, -50, 0 },
+				drag = 0.3,
+				life = { 0.7, 1 },
+				size = { { 0, 1.1, 0.3 }, { 1, 0.6, 0.2 } },
 				orientation = "FacingCameraWorldUp",
+				rotation = false,
 				rotSpeed = false,
 			}),
-			fling("flecks", "star_glint_small", GOLD, 8, { 5, 9 }, {
-				size = { { 0, 1 }, { 1, 0.2 } },
-				lightEmission = 0.8,
+			fling("beads", "dot_round_b", ROYAL_DEEP, 20, { 20, 30 }, {
+				at = "ground",
+				offset = { 0, 0.5, 0 },
+				shape = "Disc",
+				shapeStyle = "Volume",
+				radius = 20,
+				height = 0.5,
+				spread = { 35, 35 },
+				delay = 0.12,
+				accel = { 0, -55, 0 },
+				drag = 0.3,
+				life = { 0.6, 0.9 },
+				size = { { 0, 0.7, 0.2 }, { 1, 0.3 } },
+				rotSpeed = false,
+			}),
+			fling("mist", "smoke_puff_solid_flip", { { 90, 130, 240 }, { 60, 95, 220 } }, 7, { 2, 4 }, {
+				at = "ground",
+				offset = { 0, 1.5, 0 },
+				shape = "Disc",
+				shapeStyle = "Volume",
+				radius = 16,
+				height = 0.5,
+				direction = "Top",
+				spread = { 50, 50 },
+				delay = 0.08,
+				accel = { 0, 1, 0 },
+				drag = 1.5,
+				life = { 0.8, 1.1 },
+				size = { { 0, 3, 0.6 }, { 1, 7, 1 } },
+				transparency = { { 0, 0.5 }, { 0.3, 0.4 }, { 1, 1 } },
+				rotSpeed = { -30, 30 },
+				flipbook = FOUR,
+				zOffset = 1,
+			}),
+			-- (a flat ball: 28 across, 4 to 10 up, none under the floor)
+			glitter(
+				"flecks",
+				"star_glint_small",
+				GOLD,
+				12,
+				7,
+				14,
+				{ height = 6, size = { { 0, 0 }, { 0.3, 1.4 }, { 1, 0 } } }
+			),
+		},
+		beams = {
+			lying("core", "glow_disc_b", { 35, 65, 200 }, 12, {
+				life = 0.9,
+				transparency = { { 0, 1 }, { 0.1, 0.2 }, { 0.55, 0.3 }, { 1, 1 } },
+				zOffset = 0.45,
+			}),
+			lying("pool", "glow_disc_b", { 45, 80, 220 }, 23, { delay = 0.06, life = 1.1 }),
+			lying("ripple", "ring_soft", { 100, 150, 250 }, 15, {
+				delay = 0.12,
+				life = 0.45,
+				transparency = { { 0, 1 }, { 0.2, 0.3 }, { 1, 1 } },
+				glow = 0.05,
+			}),
+			lying("edge", "ring_soft", { 110, 160, 250 }, 22, {
+				delay = 0.25,
+				life = 0.6,
+				transparency = { { 0, 1 }, { 0.2, 0.25 }, { 1, 1 } },
+				glow = 0.05,
 			}),
 		},
-	},
+	}),
 	-- prism_ray (King Goo's line, played at four spots along it): a flare of a rainbow at the spot, rays of every colour
-	-- shooting out, prism glints flung up
-	prism_ray = {
+	-- shooting out, prism glints flung up; under it a soft round glow running through the prism's colours, and needles of
+	-- coloured light shooting up off the ground into the flare
+	-- (scale 0.7, real studs below: each spot is the lane's 7-stud width; a needle under a stud reads as nothing from the
+	-- game's camera 50 studs off, so nothing here is drawn thinner than that)
+	--   floor   a soft round glow 3 -> 12.5 square, its disc about 7 across (the lane's width), running through the colours
+	--   shafts  needles of light 6 to 10.5 tall rising up into the flare   flare  a rainbow flare 8   rays  rainbow rays 10
+	--   glints  prism glints 1.1 to 1.7 flung up 3 to 6                     motes  prism motes 0.7 to 1.1
+	prism_ray = real(RAY, {
 		pieces = {
+			wave("floor", "glow_disc_b", PRISM, 12.5, {
+				life = { 0.7, 0.7 },
+				size = { { 0, 3 }, { 0.3, 10 }, { 1, 12.5 } },
+				transparency = { { 0, 0.2 }, { 0.5, 0.35 }, { 1, 1 } },
+				lightEmission = 0.1,
+			}),
+			rise("shafts", "needle_soft", PRISM, 7, 9, 2.2, {
+				offset = { 0, 4, 0 },
+				shapeStyle = "Volume",
+				speed = { 5, 9 },
+				drag = 2,
+				life = { 0.45, 0.65 },
+				size = { { 0, 2, 0.5 }, { 0.2, 9, 1.5 }, { 1, 6, 1 } },
+				transparency = { { 0, 0.3 }, { 0.2, 0 }, { 0.7, 0.2 }, { 1, 1 } },
+				lightEmission = 0.5,
+			}),
 			-- (both rainbow pictures are drawn on black: worn fully added, or the black lies on the floor as a dark tile;
 			-- seen in Studio 2026-11-27)
-			pop("flare", "rainbow_flare", nil, 5, { role = "keep", life = { 0.4, 0.4 }, lightEmission = 1 }),
+			pop("flare", "rainbow_flare", nil, 7, { role = "keep", life = { 0.4, 0.4 }, lightEmission = 1 }),
 			pop(
 				"rays",
 				"rays_rainbow",
 				nil,
-				6,
+				9,
 				{ role = "keep", delay = 0.05, life = { 0.4, 0.4 }, lightEmission = 1 }
 			),
-			fling("glints", "star_glint_small", PRISM, 6, { 6, 10 }, {
-				size = { { 0, 1.1 }, { 1, 0.2 } },
-				lightEmission = 0.8,
+			fling("glints", "star_glint_small", PRISM, 10, { 8, 13 }, {
+				accel = { 0, -20, 0 },
+				size = { { 0, 1.4, 0.3 }, { 1, 0.4 } },
+				lightEmission = 0.7,
+			}),
+			fling("motes", "glow_dot_small", PRISM, 8, { 4, 8 }, {
+				accel = { 0, -6, 0 },
+				size = { { 0, 0.9, 0.2 }, { 1, 0.2 } },
+				rotSpeed = false,
+				lightEmission = 0.5,
 			}),
 		},
-	},
-	-- goo_tide (King Goo's circle round himself, 26 studs): a tide of royal blue goo spreading out over the ground with a
-	-- foam crest, drops thrown up along its edge
-	goo_tide = {
+	}),
+	-- goo_tide (King Goo's circle round himself, 26 studs): a soft tide of royal blue goo spreading out over the ground
+	-- under a soft foam crest, a ring of goo surging up into standing splashes where it reaches the edge, goo thrown up
+	-- along the edge and falling back, a fine spray high over it all, the ground left wet a moment
+	-- (scale 5.2, real studs below; his body covers the middle 18 across, so nothing lies only there)
+	--   tide (beams)  a deeper pool 32 across, then the tide 52 across lingering wet; soft foam rings 34 and 52 across
+	--   swell         goo swelling up 15 out, 2.8 to 4.2 tall        surge  standing splashes at the edge, 24 out, 4 to 6
+	--   drops         glossy drops 0.8 to 1.5 thrown 3 to 7 up       beads  fine spray 0.5 to 0.9 thrown higher
+	--   mist          goo mist puffs 3 -> 8 along the edge
+	goo_tide = real(TIDE, {
 		pieces = {
-			wave("tide", "ring_fringed", ROYAL_DEEP, 10, { life = { 0.9, 0.9 } }),
-			wave(
-				"foam",
-				"ring_splash",
-				{ 120, 170, 250 },
-				10,
-				{ delay = 0.08, life = { 0.8, 0.8 }, lightEmission = 0.05 }
-			),
-			fling("drops", "droplet_gloss", ROYAL_DEEP, 12, { 9, 13 }, {
+			rise("swell", "splash_water", { 50, 90, 225 }, 10, 3.5, 15, {
+				delay = 0.1,
+				life = { 0.4, 0.55 },
+				speed = { 1, 2 },
+				size = { { 0, 0.8, 0.2 }, { 0.25, 3.5, 0.7 }, { 0.8, 3.5, 0.7 }, { 1, 2.6, 0.5 } },
+				rotation = { -20, 20 },
+				lightEmission = 0.05,
+			}),
+			rise("surge", "splash_water", { 65, 110, 240 }, 16, 5, 24, {
+				delay = 0.22,
+				life = { 0.45, 0.65 },
+				speed = { 1, 2.5 },
+				size = { { 0, 1, 0.3 }, { 0.25, 5, 1 }, { 0.8, 5, 1 }, { 1, 4, 0.8 } },
+				rotation = { -15, 15 },
+				lightEmission = 0.05,
+			}),
+			fling("drops", "droplet_gloss", ROYAL_DEEP, 30, { 18, 26 }, {
 				at = "ground",
 				offset = { 0, 0.8, 0 },
-				shape = "Sphere",
+				shape = "Disc",
 				shapeStyle = "Surface",
-				radius = 1.5,
-				height = 0.2,
-				spread = { 0, 0 },
-				accel = { 0, -6, 0 },
-				drag = 1.5,
-				size = { { 0, 1.3 }, { 1, 0.5 } },
+				radius = 23,
+				height = 0.5,
+				spread = { 30, 30 },
+				delay = 0.2,
+				accel = { 0, -50, 0 },
+				drag = 0.3,
+				life = { 0.7, 1 },
+				size = { { 0, 1.2, 0.3 }, { 1, 0.6, 0.2 } },
 				orientation = "FacingCameraWorldUp",
+				rotation = false,
 				rotSpeed = false,
 			}),
-			wave("wet", "crack_ground", { 40, 80, 215 }, 5, { delay = 0.1, life = { 1.2, 1.2 } }),
-		},
-	},
-	-- crown_nova (King Goo's whole field, 100 studs): a wave of gold light sweeping out over the ground, a crisp gold ring
-	-- racing after it, a flash of gold at his feet, gold sparks thrown up
-	crown_nova = {
-		pieces = {
-			wave("light", "nova_wave", { 255, 190, 50 }, 10, { life = { 1, 1 }, lightEmission = 0.3 }),
-			wave(
-				"ring",
-				"ring_crisp",
-				{ 240, 170, 35 },
-				10,
-				{ delay = 0.08, life = { 0.9, 0.9 }, lightEmission = 0.3 }
-			),
-			pop("flash", "nova_flare", { 255, 200, 70 }, 5, { at = "body", life = { 0.4, 0.4 }, lightEmission = 0.6 }),
-			fling("sparks", "star_glint_small", GOLD, 10, { 6, 11 }, {
-				size = { { 0, 1.2 }, { 1, 0.2 } },
-				lightEmission = 0.8,
+			fling("beads", "dot_round_b", ROYAL_DEEP, 24, { 22, 32 }, {
+				at = "ground",
+				offset = { 0, 0.5, 0 },
+				shape = "Disc",
+				shapeStyle = "Surface",
+				radius = 24,
+				height = 0.5,
+				spread = { 25, 25 },
+				delay = 0.22,
+				accel = { 0, -55, 0 },
+				drag = 0.3,
+				life = { 0.7, 1 },
+				size = { { 0, 0.7, 0.2 }, { 1, 0.3 } },
+				rotSpeed = false,
+			}),
+			fling("mist", "smoke_puff_solid_flip", { { 90, 130, 240 }, { 60, 95, 220 } }, 8, { 2, 4 }, {
+				at = "ground",
+				offset = { 0, 1.5, 0 },
+				shape = "Disc",
+				shapeStyle = "Surface",
+				radius = 22,
+				height = 0.5,
+				direction = "Top",
+				spread = { 50, 50 },
+				delay = 0.2,
+				accel = { 0, 1, 0 },
+				drag = 1.5,
+				life = { 0.8, 1.1 },
+				size = { { 0, 3, 0.6 }, { 1, 7, 1 } },
+				transparency = { { 0, 0.5 }, { 0.3, 0.4 }, { 1, 1 } },
+				rotSpeed = { -30, 30 },
+				flipbook = FOUR,
+				zOffset = 1,
 			}),
 		},
-	},
-	-- crown_barrage (King Goo's spots, one after another): a crystal shard of the crown landing: a burst of blue shards, a
-	-- gold glint flash, crystal pieces flung out, the ground cracked
-	crown_barrage = {
+		beams = {
+			lying("pool", "glow_disc_b", { 35, 65, 200 }, 16, {
+				life = 0.9,
+				transparency = { { 0, 1 }, { 0.1, 0.2 }, { 0.55, 0.3 }, { 1, 1 } },
+				zOffset = 0.45,
+			}),
+			-- (the ground left wet a moment)
+			lying("tide", "glow_disc_b", { 45, 80, 220 }, 26, {
+				delay = 0.1,
+				life = 1.4,
+				transparency = { { 0, 1 }, { 0.1, 0.3 }, { 0.5, 0.4 }, { 1, 1 } },
+			}),
+			lying("foam", "ring_soft", { 110, 160, 250 }, 17, {
+				delay = 0.06,
+				life = 0.4,
+				transparency = { { 0, 1 }, { 0.2, 0.3 }, { 1, 1 } },
+				glow = 0.05,
+			}),
+			lying("crest", "ring_soft", { 110, 160, 250 }, 26, {
+				delay = 0.2,
+				life = 0.6,
+				transparency = { { 0, 1 }, { 0.2, 0.25 }, { 1, 1 } },
+				glow = 0.05,
+			}),
+		},
+	}),
+	-- crown_nova (King Goo's whole field, 100 studs): a soft wave of gold light sweeping out over the ground, a soft gold
+	-- ring racing after it, a column of gold light standing up out of his feet, shafts of gold light shooting up all over
+	-- the field behind the wave, a flash of gold, gold sparks thrown up
+	-- (scale 20, real studs below: the wave across the field's 200 studs is beams, the rest is spread over it)
+	--   wave (beams)  a soft gold disc 90 across, then 200 across; soft gold rings 96 and 196 across racing after them
+	--   column        a column of gold light 19.5 standing up out of his feet (drawn in front of his body)
+	--   shafts        shafts of gold light 4 to 12 tall shooting up all over the field (85 round him) behind the wave
+	--   flash         a gold flash 16 at his middle               sparks  gold sparks 0.4 to 1.9 thrown up all over the field
+	--   motes         gold motes 1.2 hanging over the field, drifting up
+	crown_nova = real(NOVA, {
 		pieces = {
-			pop("burst", "impact_shards_b", { 70, 115, 245 }, 5, { life = { 0.3, 0.3 }, lightEmission = 0.15 }),
-			pop(
-				"glint",
-				"star_glint_sharp",
-				{ 255, 205, 70 },
-				4,
-				{ delay = 0.03, life = { 0.3, 0.3 }, lightEmission = 0.8 }
-			),
-			fling("pieces", "shard_crystal", ROYAL_SHARDS, 8, { 8, 13 }, {
-				accel = { 0, -22, 0 },
-				size = { { 0, 1.1 }, { 1, 0.4 } },
+			-- a column of gold light standing up out of his feet past his middle
+			{
+				name = "column",
+				texture = "goo_guardian_bastion_pillar",
+				color = { 255, 195, 60 },
+				at = "ground",
+				offset = { 0, 10, 0 },
+				orientation = "FacingCameraWorldUp",
+				count = 1,
+				life = { 0.8, 0.8 },
+				size = { { 0, 12 }, { 0.2, 19.5 }, { 1, 19.5 } },
+				transparency = { { 0, 0.2 }, { 0.6, 0.2 }, { 1, 1 } },
+				flipbook = FOUR,
+				-- (drawn on black: added)
+				lightEmission = 1,
+				zOffset = 10,
+			},
+			-- shafts of gold light shooting up out of the ground all over the field as the wave sweeps out
+			rise("shafts", "needle_soft", { { 255, 205, 70 }, { 240, 160, 35 } }, 16, 10, 85, {
+				offset = { 0, 6, 0 },
+				shapeStyle = "Volume",
+				height = 1.5,
+				delay = 0.15,
+				speed = { 0.5, 1.5 },
+				life = { 0.6, 0.9 },
+				size = { { 0, 3, 1 }, { 0.2, 10, 2 }, { 1, 7, 1.5 } },
+				lightEmission = 0.3,
+			}),
+			pop("flash", "nova_flare", { 255, 200, 70 }, 14, {
+				at = "body",
+				life = { 0.4, 0.4 },
+				lightEmission = 0.6,
+				zOffset = 10,
+			}),
+			fling("sparks", "star_glint_small", GOLD, 30, { 6, 14 }, {
+				at = "ground",
+				offset = { 0, 1, 0 },
+				shape = "Disc",
+				shapeStyle = "Volume",
+				radius = 80,
+				height = 1.5,
+				spread = { 25, 25 },
+				delay = 0.15,
+				accel = { 0, -14, 0 },
+				drag = 0.8,
+				life = { 0.6, 1 },
+				size = { { 0, 1.6, 0.3 }, { 1, 0.4 } },
+				lightEmission = 0.6,
+			}),
+			glitter("motes", "glow_dot_small", GOLD, 14, 3, 70, {
+				shape = "Disc",
+				height = 1.5,
+				speed = { 0.5, 1.5 },
+				spread = { 30, 30 },
+				direction = "Top",
+				accel = { 0, 2, 0 },
+				life = { 0.6, 1 },
+				size = { { 0, 0 }, { 0.3, 1.2 }, { 1, 0 } },
+				lightEmission = 0.5,
+				stream = { from = 0.2, to = 0.9, rate = { 26, 14 } },
+			}),
+		},
+		beams = {
+			-- (the discs only a faint light under the rings: at the lying() default the whole field turned one flat gold
+			-- sheet, the arena's floor gone under it, Studio 2026-11-27; the racing rings carry the wave)
+			lying("near", "glow_disc_b", { 245, 175, 45 }, 45, {
+				life = 0.8,
+				glow = 0.05,
+				zOffset = 0.45,
+				transparency = { { 0, 1 }, { 0.12, 0.55 }, { 0.6, 0.7 }, { 1, 1 } },
+			}),
+			lying("ring", "ring_soft", { 240, 170, 35 }, 48, {
+				delay = 0.06,
+				life = 0.45,
+				transparency = { { 0, 1 }, { 0.2, 0.15 }, { 1, 1 } },
+				glow = 0.1,
+			}),
+			lying("light", "glow_disc_b", { 240, 170, 40 }, 100, {
+				delay = 0.15,
+				life = 1,
+				glow = 0.05,
+				transparency = { { 0, 1 }, { 0.12, 0.75 }, { 0.6, 0.82 }, { 1, 1 } },
+			}),
+			lying("edge", "ring_soft", { 240, 170, 35 }, 98, {
+				delay = 0.3,
+				life = 0.6,
+				transparency = { { 0, 1 }, { 0.2, 0.15 }, { 1, 1 } },
+				glow = 0.1,
+			}),
+		},
+	}),
+	-- crown_barrage (King Goo's spots, one after another): a crystal shard of the crown landing: it stands stuck in the
+	-- ground with crystals breaking up round it, a burst of blue shards, crystal pieces flung up, gold glints hanging over
+	-- it, a soft dark dent and a soft gold ring of spikes on the ground
+	-- (on the ground where it lands, not in the box's middle: a spot's box is as tall as King Goo)
+	-- (scale 1, real studs below, a spot 10 across)
+	--   dent    a soft dark dent 4 -> 17 square, its disc about 9 across   ring  a soft ring of gold spikes 10
+	--   shard   the crown's shard stuck standing 4.6 tall                  crystals  crystals breaking up round it, 3
+	--   burst   a burst of blue shards 5     pieces  crystal bits 0.5 to 1.6 flung 2 to 5 up     glints  gold glints 1.6
+	crown_barrage = real(BARRAGE, {
+		pieces = {
+			wave("dent", "glow_disc_b", { 40, 75, 210 }, 17, {
+				life = { 1, 1 },
+				size = { { 0, 4 }, { 0.15, 15 }, { 1, 17 } },
+				transparency = { { 0, 0.25 }, { 0.5, 0.35 }, { 1, 1 } },
+				zOffset = 0.4,
+			}),
+			wave("ring", "ring_spiky_soft", { 240, 175, 40 }, 10, { life = { 0.5, 0.5 }, lightEmission = 0.2 }),
+			-- the crown's shard stuck in the ground, standing, and crystals breaking up round it
+			{
+				name = "shard",
+				texture = "shard_crystal",
+				color = { { 70, 115, 245 }, { 50, 85, 220 } },
+				at = "ground",
+				offset = { 0, 2.2, 0 },
+				orientation = "FacingCameraWorldUp",
+				count = 1,
+				life = { 0.9, 0.9 },
+				size = { { 0, 1.8 }, { 0.08, 4.6 }, { 0.8, 4.3 }, { 1, 3.2 } },
+				transparency = { { 0, 0 }, { 0.7, 0.1 }, { 1, 1 } },
+				lightEmission = 0.1,
+				zOffset = 1.5,
+			},
+			rise("crystals", "shard_crystal", ROYAL_SHARDS, 5, 3, 1.6, {
+				delay = 0.04,
+				life = { 0.5, 0.7 },
+				size = { { 0, 0.6 }, { 0.25, 2.6, 0.4 }, { 0.8, 2.6, 0.4 }, { 1, 2 } },
+				rotation = { -25, 25 },
 				lightEmission = 0.1,
 			}),
-			wave("crack", "crack_ground", { 235, 170, 40 }, 4.5, { life = { 1.1, 1.1 } }),
+			pop("burst", "impact_shards_b", { 70, 115, 245 }, 5, {
+				at = "ground",
+				offset = { 0, 1.6, 0 },
+				life = { 0.3, 0.3 },
+				lightEmission = 0.15,
+			}),
+			fling("pieces", "shard_crystal", ROYAL_SHARDS, 10, { 9, 14 }, {
+				at = "ground",
+				offset = { 0, 1, 0 },
+				accel = { 0, -30, 0 },
+				size = { { 0, 1.3, 0.3 }, { 1, 0.5 } },
+				lightEmission = 0.1,
+			}),
+			glitter(
+				"glints",
+				"star_glint_sharp",
+				{ 255, 205, 70 },
+				5,
+				3,
+				2,
+				{ size = { { 0, 0 }, { 0.3, 1.6 }, { 1, 0 } } }
+			),
 		},
-	},
+	}),
 	-- prismatic_ward (King Goo's shell, about 6 s, played on him following it): crystal facets standing all over a ball
-	-- round him, a royal blue glaze with a prism sheen over them, a burst as it closes, prism glints flickering all along
-	prismatic_ward = {
+	-- round him, a royal blue glaze with a prism sheen over them, a burst as it closes, prism glints flickering all along,
+	-- motes of every colour rising off it, a soft blue light on the ground under it
+	-- (scale WARD, real studs below, round his 24-stud body from the floor under him: its ball is 24 across, 0 to 24 up.
+	-- Written for 2.7 studs round a 5-stud box it lay inside his body. The flat glow under it went: at this scale a
+	-- picture lying on the floor is at most 20 across, all of it under his 18-wide body; a ring of crystals standing round
+	-- his foot, outside his skin, is the ground layer)
+	--   facets    crystal facets 0.8 -> 3.6 standing all over the ball      glaze  a royal blue glaze 19.5 in front of him
+	--   sheen     a prism sheen 18.5 over it                                 burst  a gold burst 18 as it closes
+	--   palisade  crystals 4 to 4.8 tall standing in a ring 22 across round his foot
+	--   glints    prism glints 1.4 flickering on the ball                    motes  prism motes 0.8 rising off it
+	prismatic_ward = real(WARD, {
 		follow = true,
 		duration = 6.3,
 		pieces = {
@@ -1888,14 +2334,15 @@ local variants = {
 				name = "facets",
 				texture = "shard_crystal",
 				color = ROYAL_SHARDS,
-				at = "body",
+				at = "ground",
+				offset = { 0, KING_MIDDLE, 0 },
 				shape = "Sphere",
 				shapeStyle = "Surface",
-				radius = 2.7,
-				count = 14,
+				radius = 12,
+				count = 20,
 				speed = { 0, 0 },
 				life = { 5.8, 6 },
-				size = { { 0, 0.3 }, { 0.06, 1.5 }, { 0.9, 1.5 }, { 1, 0.6 } },
+				size = { { 0, 0.8 }, { 0.06, 3, 0.6 }, { 0.9, 3, 0.6 }, { 1, 1.2 } },
 				transparency = { { 0, 0.5 }, { 0.06, 0.1 }, { 0.85, 0.25 }, { 1, 1 } },
 				rotation = { 0, 359 },
 				lightEmission = 0.15,
@@ -1905,147 +2352,273 @@ local variants = {
 				name = "glaze",
 				texture = "bubble_gloss",
 				color = { 70, 105, 235 },
-				at = "body",
+				at = "ground",
+				offset = { 0, KING_MIDDLE, 0 },
 				count = 1,
 				life = { 6, 6 },
-				size = { { 0, 2 }, { 0.06, 5.8 }, { 0.9, 5.8 }, { 1, 6.2 } },
+				size = { { 0, 6 }, { 0.06, 19.5 }, { 0.9, 19.5 }, { 1, 19.5 } },
 				transparency = { { 0, 1 }, { 0.06, 0.55 }, { 0.85, 0.65 }, { 1, 1 } },
 				lightEmission = 0.1,
-				zOffset = 1.5,
+				zOffset = 10,
 			},
 			{
 				name = "sheen",
 				texture = "rainbow_flare",
 				role = "keep",
-				at = "body",
+				at = "ground",
+				offset = { 0, KING_MIDDLE, 0 },
 				count = 1,
 				life = { 6, 6 },
-				size = { { 0, 2 }, { 0.06, 5.6 }, { 0.9, 5.6 }, { 1, 6 } },
+				size = { { 0, 6 }, { 0.06, 18.5 }, { 0.9, 18.5 }, { 1, 19 } },
 				transparency = { { 0, 1 }, { 0.06, 0.75 }, { 0.85, 0.8 }, { 1, 1 } },
 				rotSpeed = { 15, 15 },
 				-- (drawn on black: added, as the Prism Ray's)
 				lightEmission = 1,
-				zOffset = 2,
+				zOffset = 10.5,
 			},
-			pop(
-				"burst",
-				"burst_star",
-				{ 255, 200, 70 },
-				6.5,
-				{ at = "body", life = { 0.45, 0.45 }, lightEmission = 0.5 }
-			),
+			pop("burst", "burst_star", { 255, 200, 70 }, 16, {
+				at = "ground",
+				offset = { 0, KING_MIDDLE, 0 },
+				life = { 0.45, 0.45 },
+				lightEmission = 0.5,
+				zOffset = 11,
+			}),
+			rise("palisade", "shard_crystal", ROYAL_SHARDS, 12, 4, 11, {
+				speed = { 0, 0 },
+				life = { 5.8, 6 },
+				size = { { 0, 0.5 }, { 0.06, 4, 0.8 }, { 0.9, 4, 0.8 }, { 1, 1.5 } },
+				transparency = { { 0, 0.6 }, { 0.06, 0.05 }, { 0.85, 0.2 }, { 1, 1 } },
+				rotation = { -20, 20 },
+				lightEmission = 0.1,
+			}),
 			{
 				name = "glints",
 				texture = "star_glint_small",
 				color = PRISM,
-				at = "body",
+				at = "ground",
+				offset = { 0, KING_MIDDLE, 0 },
 				shape = "Sphere",
 				shapeStyle = "Surface",
-				radius = 2.8,
+				radius = 12.5,
 				speed = { 0, 0 },
 				life = { 0.2, 0.3 },
-				size = { { 0, 0 }, { 0.4, 0.9 }, { 1, 0 } },
+				size = { { 0, 0 }, { 0.4, 1.4 }, { 1, 0 } },
 				rotation = { 0, 359 },
 				lightEmission = 0.8,
 				zOffset = 2,
 				stream = { from = 0.3, to = 5.6, rate = { 3, 3 } },
 			},
-		},
-	},
-	-- crystal_lance (the Royal Lancer's line, at up to four spots): crystal spikes thrusting up out of the lane, a glint
-	-- at their points, chips flung out
-	crystal_lance = {
-		pieces = {
-			rise("spikes", "spikes_up", ROYAL_SHARDS, 3, 3.4, 1.2, {
-				life = { 0.5, 0.7 },
-				lightEmission = 0.15,
-			}),
-			pop(
-				"glint",
-				"star_glint_sharp",
-				{ 255, 205, 70 },
-				3.5,
-				{ delay = 0.1, life = { 0.3, 0.3 }, lightEmission = 0.8 }
-			),
-			fling("chips", "shard_crystal", ROYAL_SHARDS, 4, { 6, 10 }, {
-				accel = { 0, -20, 0 },
-				size = { { 0, 0.9 }, { 1, 0.3 } },
-				lightEmission = 0.1,
-			}),
-		},
-	},
-	-- facet_quake (the Gemstone Golem's circle round itself): a ring wave of violet, faceted gem shards bursting out of the
-	-- ground all round, grey-blue dust blown out, the ground cracked
-	facet_quake = {
-		pieces = {
-			wave("wave", "ring_fringed", { 120, 70, 215 }, 8, { life = { 0.7, 0.7 } }),
-			fling("gems", "shard_crystal", { { 150, 85, 255 }, { 50, 190, 230 }, { 255, 200, 60 } }, 12, { 8, 12 }, {
+			-- motes of every colour rising off the shell
+			{
+				name = "motes",
+				texture = "glow_dot_small",
+				color = PRISM,
 				at = "ground",
-				offset = { 0, 0.8, 0 },
+				offset = { 0, KING_MIDDLE, 0 },
 				shape = "Sphere",
 				shapeStyle = "Surface",
-				radius = 1.5,
-				height = 0.2,
+				radius = 12,
+				speed = { 0.2, 0.5 },
+				accel = { 0, 2.5, 0 },
+				life = { 0.8, 1.2 },
+				size = { { 0, 0 }, { 0.3, 0.8 }, { 1, 0 } },
+				transparency = { { 0, 0.2 }, { 0.7, 0.2 }, { 1, 1 } },
+				lightEmission = 0.6,
+				zOffset = 2,
+				stream = { from = 0.3, to = 5.6, rate = { 3, 3 } },
+			},
+		},
+	}),
+	-- crystal_lance (the Royal Lancer's line, at up to four spots): crystal spikes and shards thrusting up out of a soft
+	-- blue glow on the lane, a glint at their points, chips flung up
+	-- (scale 0.5, real studs below: each spot is the lane's 5-stud width, the spots 7.5 apart)
+	--   glow    a soft blue glow 2.5 -> 9 square, its disc about 5 across   spikes  crystal spikes 3.6 to 5.4 tall
+	--   shards  crystal shards 2.8 to 4.2 tall thrusting up round them     glint  a gold glint 3 at their points
+	--   chips   crystal chips 0.4 to 1.35 flung up                          sparks  gold sparks 0.3 to 1.3
+	crystal_lance = real(LANCE, {
+		pieces = {
+			wave("glow", "glow_disc_b", { 50, 90, 225 }, 9, {
+				life = { 0.8, 0.8 },
+				size = { { 0, 2.5 }, { 0.3, 7.5 }, { 1, 9 } },
+				transparency = { { 0, 0.25 }, { 0.5, 0.35 }, { 1, 1 } },
+			}),
+			rise("spikes", "spikes_up", ROYAL_SHARDS, 3, 4.5, 1.2, {
+				life = { 0.5, 0.7 },
+				size = { { 0, 0.9, 0.2 }, { 0.25, 4.5, 0.9 }, { 0.8, 4.5, 0.9 }, { 1, 3.6, 0.7 } },
+				lightEmission = 0.15,
+			}),
+			rise("shards", "shard_crystal", { { 70, 115, 245 }, { 245, 185, 50 } }, 4, 3.5, 1.6, {
+				delay = 0.05,
+				life = { 0.45, 0.6 },
+				size = { { 0, 0.7, 0.2 }, { 0.25, 3.5, 0.7 }, { 0.8, 3.5, 0.7 }, { 1, 2.8, 0.5 } },
+				rotation = { -25, 25 },
+				lightEmission = 0.1,
+			}),
+			pop("glint", "star_glint_sharp", { 255, 205, 70 }, 2.6, {
+				at = "ground",
+				offset = { 0, 4.5, 0 },
+				delay = 0.1,
+				life = { 0.3, 0.3 },
+				lightEmission = 0.8,
+			}),
+			fling("chips", "shard_crystal", ROYAL_SHARDS, 7, { 8, 12 }, {
+				at = "ground",
+				offset = { 0, 1.2, 0 },
+				accel = { 0, -30, 0 },
+				size = { { 0, 1.1, 0.25 }, { 1, 0.4 } },
+				lightEmission = 0.1,
+			}),
+			fling("sparks", "star_glint_small", { 255, 205, 70 }, 5, { 5, 9 }, {
+				at = "ground",
+				offset = { 0, 2, 0 },
+				accel = { 0, -12, 0 },
+				size = { { 0, 1.1, 0.2 }, { 1, 0.3 } },
+				lightEmission = 0.7,
+			}),
+		},
+	}),
+	-- facet_quake (the Gemstone Golem's circle round itself): a soft ring wave of violet, faceted gem shards bursting up
+	-- out of the ground all round and standing a moment, gems flung out, grey-blue dust blown out, the ground left dark
+	-- (scale 2, real studs below, a circle 20 across round the Golem)
+	--   wave    a soft violet ring 4 -> 19.5 racing out (a particle), a soft ring beam 20 across at its edge
+	--   scar    the ground left dark: a soft violet disc 20 across (a beam)
+	--   crystals  gem shards 3.6 to 5.4 tall bursting up 7 out       spikes  thin gem spikes 2.4 to 3.6 tall nearer in
+	--   gems    gems 0.6 to 1.9 flung out                             dust   grey-blue dust puffs 2.5 -> 7 blown out
+	facet_quake = real(QUAKE, {
+		pieces = {
+			wave("wave", "ring_soft", { 120, 70, 215 }, 19.5, {
+				life = { 0.6, 0.6 },
+				size = { { 0, 4 }, { 0.4, 15 }, { 1, 19.5 } },
+			}),
+			-- gem shards bursting up out of the ground all round, standing a moment
+			rise("crystals", "shard_crystal", { { 150, 85, 255 }, { 50, 190, 230 } }, 10, 4.5, 7, {
+				delay = 0.08,
+				life = { 0.55, 0.75 },
+				size = { { 0, 0.9, 0.2 }, { 0.25, 4.5, 0.9 }, { 0.8, 4.5, 0.9 }, { 1, 3.6, 0.7 } },
+				rotation = { -25, 25 },
+				lightEmission = 0.15,
+			}),
+			rise("spikes", "shard_thin", { { 120, 70, 215 }, { 255, 200, 60 } }, 6, 3, 4, {
+				delay = 0.03,
+				life = { 0.45, 0.6 },
+				size = { { 0, 0.6, 0.1 }, { 0.25, 3, 0.6 }, { 0.8, 3, 0.6 }, { 1, 2.4, 0.4 } },
+				rotation = { -20, 20 },
+				lightEmission = 0.15,
+			}),
+			fling("gems", "shard_crystal", { { 150, 85, 255 }, { 50, 190, 230 }, { 255, 200, 60 } }, 14, { 12, 18 }, {
+				at = "ground",
+				offset = { 0, 1.6, 0 },
+				shape = "Sphere",
+				shapeStyle = "Surface",
+				radius = 3,
+				height = 0.4,
 				spread = { 0, 0 },
-				accel = { 0, -8, 0 },
+				accel = { 0, -20, 0 },
 				drag = 1.5,
 				life = { 0.6, 0.8 },
-				size = { { 0, 1.4 }, { 1, 0.5 } },
+				size = { { 0, 1.6, 0.3 }, { 1, 0.6 } },
 				orientation = "VelocityParallel",
 				rotation = false,
 				rotSpeed = false,
 				lightEmission = 0.2,
 			}),
-			fling("dust", "smoke_puff_solid_flip", { 120, 125, 165 }, 5, { 5, 8 }, {
+			fling("dust", "smoke_puff_solid_flip", { 120, 125, 165 }, 6, { 8, 12 }, {
 				at = "ground",
-				offset = { 0, 0.6, 0 },
+				offset = { 0, 1.2, 0 },
 				shape = "Sphere",
 				shapeStyle = "Surface",
-				radius = 1.5,
-				height = 0.2,
+				radius = 3,
+				height = 0.4,
 				spread = { 0, 0 },
 				accel = { 0, 0, 0 },
 				drag = 2.5,
 				life = { 0.8, 1 },
-				size = { { 0, 1.2 }, { 1, 3 } },
+				size = { { 0, 2.5, 0.5 }, { 1, 6, 1 } },
 				transparency = { { 0, 0.4 }, { 0.3, 0.35 }, { 1, 1 } },
 				flipbook = FOUR,
 				rotSpeed = { -30, 30 },
 			}),
-			wave("crack", "crack_ground", { 110, 60, 205 }, 5, { life = { 1.2, 1.2 } }),
 		},
-	},
-	-- shard_halo (the Ring Keeper's spots, three): a ring of gold shards snapping shut on the spot, blue shards thrown up
-	-- as it shuts, a glint flash
-	shard_halo = {
+		beams = {
+			lying("scar", "glow_disc_b", { 110, 60, 205 }, 10, {
+				life = 1.2,
+				transparency = { { 0, 1 }, { 0.1, 0.35 }, { 0.5, 0.45 }, { 1, 1 } },
+			}),
+			lying("edge", "ring_soft", { 120, 70, 215 }, 10, {
+				delay = 0.25,
+				life = 0.4,
+				transparency = { { 0, 1 }, { 0.25, 0.3 }, { 1, 1 } },
+			}),
+		},
+	}),
+	-- shard_halo (the Ring Keeper's spots, three): a ring of gold and blue shards standing up and snapping shut on the
+	-- spot over a soft gold ring closing, a soft blue glow as it shuts, shards thrown up, a glint flash
+	-- (in 3D, 2026-11-27: the shards stand up in their ring and close in on the spot, not a flat ring shattering)
+	-- (scale 0.7, real studs below, a spot 7 across)
+	--   ring    a soft gold ring 9 -> 2 closing on the spot          glow  a soft blue glow 12 square, its disc about 6.6
+	--   shards  gold and blue shards 1.8 -> 2.8 standing in a ring 9 across, snapping shut on the spot
+	--   flecks  crystal flecks 0.4 to 1.3 thrown up as it shuts     sparks  gold sparks 0.3 to 1.1   glint  a gold glint 3.5
+	shard_halo = real(HALO, {
 		pieces = {
-			wave("ring", "ring_crisp", { 240, 175, 40 }, 7, {
-				size = { { 0, 8 }, { 0.5, 2.2 }, { 1, 1.4 } },
+			wave("ring", "ring_soft", { 240, 175, 40 }, 9, {
+				size = { { 0, 9 }, { 0.5, 3 }, { 1, 2 } },
 				life = { 0.45, 0.45 },
 				transparency = { { 0, 0.2 }, { 0.6, 0 }, { 1, 1 } },
-				lightEmission = 0.3,
+				lightEmission = 0.25,
 			}),
-			wave("shards", "ring_shatter_flip", { 70, 115, 245 }, 6, {
+			wave("glow", "glow_disc_b", { 50, 90, 225 }, 12, {
 				delay = 0.2,
-				life = { 0.4, 0.4 },
-				flipbook = FOUR,
+				life = { 0.6, 0.6 },
+				size = { { 0, 3 }, { 0.3, 10 }, { 1, 12 } },
+				transparency = { { 0, 0.2 }, { 0.5, 0.35 }, { 1, 1 } },
+			}),
+			{
+				name = "shards",
+				texture = "shard_crystal",
+				color = { { 245, 185, 50 }, { 70, 115, 245 } },
+				at = "ground",
+				offset = { 0, 1.6, 0 },
+				shape = "Sphere",
+				shapeStyle = "Surface",
+				shapeInOut = "Inward",
+				radius = 4.5,
+				height = 0.4,
+				orientation = "FacingCameraWorldUp",
+				count = 9,
+				speed = { 13, 15 },
+				life = { 0.3, 0.3 },
+				size = { { 0, 1.8 }, { 0.3, 2.8 }, { 0.85, 2.5 }, { 1, 1 } },
+				transparency = { { 0, 0.3 }, { 0.2, 0 }, { 0.85, 0.1 }, { 1, 1 } },
+				rotation = { -15, 15 },
+				lightEmission = 0.15,
+				zOffset = 1.5,
+			},
+			fling("flecks", "shard_crystal", ROYAL_SHARDS, 7, { 9, 14 }, {
+				at = "ground",
+				offset = { 0, 1, 0 },
+				delay = 0.28,
+				accel = { 0, -30, 0 },
+				size = { { 0, 1.1, 0.2 }, { 1, 0.4 } },
 				lightEmission = 0.1,
 			}),
-			fling("flecks", "shard_crystal", ROYAL_SHARDS, 5, { 6, 10 }, {
-				delay = 0.2,
-				accel = { 0, -20, 0 },
-				size = { { 0, 0.9 }, { 1, 0.3 } },
-				lightEmission = 0.1,
+			fling("sparks", "glow_dot_small", { 255, 205, 70 }, 6, { 5, 9 }, {
+				at = "ground",
+				offset = { 0, 1.4, 0 },
+				delay = 0.28,
+				accel = { 0, -10, 0 },
+				size = { { 0, 0.9, 0.2 }, { 1, 0.3 } },
+				rotSpeed = false,
+				lightEmission = 0.6,
 			}),
-			pop(
-				"glint",
-				"star_glint_small",
-				{ 255, 205, 70 },
-				3,
-				{ delay = 0.2, life = { 0.3, 0.3 }, lightEmission = 0.8 }
-			),
+			pop("glint", "star_glint_small", { 255, 205, 70 }, 3, {
+				at = "ground",
+				offset = { 0, 2, 0 },
+				delay = 0.28,
+				life = { 0.3, 0.3 },
+				lightEmission = 0.8,
+			}),
 		},
-	},
+	}),
 
 	-- REGULARS (meadow)
 	-- bloom_mend: Sapcaller's dandelion seeds puffing up, a soft gold-green ring, pollen

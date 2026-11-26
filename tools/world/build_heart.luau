@@ -313,16 +313,22 @@ do
 	ring("Rim", ARENA - 3, ARENA, 36, GOLD, 0.06)
 	-- The middle is one picture (a paved disc with the crowned slime's crest), on a plain stone disc that shows until
 	-- the picture has loaded. Its crown points north, at the shrine.
-	local disc = block(parent, "Middle", Vector3.new(0.3, PICTURE * 2, PICTURE * 2), CFrame.new(cx, top - 0.2, cz) * CFrame.Angles(0, 0, math.pi / 2), STONE)
+	-- (the picture is a decal on the disc's own top end, an opaque part. On a see-through sheet over it, as first built, the
+	-- decal was drawn with the see-through things, sorted by distance: seen from the fight's camera it covered every
+	-- effect on the floor nearer its middle, King Goo's warnings vanished, Studio 2026-11-27. The disc's +X is up; the
+	-- quarter turn more than MEDALLION_TURN points the crown north on that end, seen in Studio)
+	local disc = block(
+		parent,
+		"Middle",
+		Vector3.new(0.3, PICTURE * 2, PICTURE * 2),
+		CFrame.new(cx, top - 0.2, cz) * CFrame.Angles(0, MEDALLION_TURN + math.pi / 2, 0) * CFrame.Angles(0, 0, math.pi / 2),
+		STONE
+	)
 	disc.Shape = Enum.PartType.Cylinder
-	local face = block(parent, "Medallion", Vector3.new(PICTURE * 2, 0.1, PICTURE * 2), CFrame.new(cx, top - 0.05, cz) * CFrame.Angles(0, MEDALLION_TURN, 0), STONE)
-	face.Transparency = 1
-	face.CanCollide = false
-	face.CanQuery = false
 	local decal = Instance.new("Decal")
-	decal.Face = Enum.NormalId.Top
+	decal.Face = Enum.NormalId.Right
 	decal.Texture = MEDALLION
-	decal.Parent = face
+	decal.Parent = disc
 
 	-- Rune stones: three between each pair of ways, the outer two a little off the way itself. The north belongs to the
 	-- Crown, so the two stones that would flank it are left out.

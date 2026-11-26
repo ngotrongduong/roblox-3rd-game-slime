@@ -12,7 +12,8 @@ local variants = {
 	shard_halo = {
 		projectile = {
 			name = "ring",
-			texture = "ring_crisp",
+			-- (soft-edged, the owner 2026-11-27: ring_crisp's hard line went)
+			texture = "ring_bright",
 			color = { 240, 175, 40 },
 			size = { { 0, 1.8 }, { 1, 2 } },
 			transparency = { { 0, 0 }, { 0.9, 0 }, { 1, 1 } },

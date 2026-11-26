@@ -1252,7 +1252,15 @@ local variants = {
 	-- THE HEART'S KING GOO AND HIS COURT (2026-11-27), each special its own design. Deep royal blue, warm gold and
 	-- saturated prism colours (the Ice map's floor is pale: nothing near-white, little light on the big pieces)
 	-- royal_slam (1.5 s, King Goo): the crown shining: a gold light swelling over his head, gold glints sparkling round it,
-	-- beads of royal blue goo rising up his body, a gold ring closing on the ground
+	-- beads of royal blue goo rising up his body, gold motes drawn in to the crown from all round, a soft gold ring closing
+	-- on the ground
+	-- (REAL SIZE, 2026-11-27: King Goo's wind-ups play on his model at his fxScale, 1 today (MonsterLook's StandIn.Sizes
+	-- has no "worldboss"), so the numbers here are the studs seen. His body is 24 studs tall and 9 from his middle to his
+	-- skin: written for a 5-stud host, pieces 1.5 to 7 round his middle were inside him and his rings on the ground lay
+	-- under him. Nothing flat on the ground can be drawn past 20 studs at this scale (the budget's cap, a beam's width), so
+	-- what closes on him is a ring of things standing on the ground, drawn in from where the special will reach.)
+	-- royal_slam: crown light 4.5 -> 5, gold glints 1.2 round it, goo beads 0.5 to 0.9 rising up his skin (10 round),
+	-- gold motes 0.8 drawn in to the crown from 8 round, gold sparks 1.2 closing in on his skin from 18 round
 	royal_slam = {
 		markers = { full = 1.5, peak = 1.3 },
 		pieces = {
@@ -1260,7 +1268,7 @@ local variants = {
 			rising("glints", "star_glint_small", { 255, 205, 70 }, {
 				at = "crown",
 				shape = "Sphere",
-				radius = 1.5,
+				radius = 3,
 				speed = { 0.2, 0.6 },
 				life = { 0.2, 0.35 },
 				size = { { 0, 0 }, { 0.4, 1.2 }, { 1, 0 } },
@@ -1270,18 +1278,37 @@ local variants = {
 				stream = { from = 0.05, to = 1.45, rate = { 6, 22 }, ease = "in" },
 			}),
 			rising("beads", "droplet_gloss", ROYAL, {
-				at = "waist",
-				shape = "Sphere",
-				radius = 1.5,
-				direction = "Top",
-				speed = { 3, 5 },
+				offset = { 0, 1, 0 },
+				radius = 10,
+				height = 0.4,
+				speed = { 5, 8 },
 				life = { 0.5, 0.7 },
 				size = { { 0, 0.5 }, { 0.4, 0.9 }, { 1, 0.3 } },
 				transparency = { { 0, 0.2 }, { 0.8, 0 }, { 1, 1 } },
 				orientation = "FacingCameraWorldUp",
 				stream = { from = 0.1, to = 1.45, rate = { 8, 24 }, ease = "in" },
 			}),
-			closing("ring", "ring_crisp", { 240, 175, 40 }, 14, { lightEmission = 0.2 }),
+			-- gold motes drawn in to the crown from all round him (2026-11-27: the wind-up read in 3D, not only its ring)
+			pulled("gather", "glow_dot_small", { { 255, 215, 90 }, { 240, 165, 40 } }, {
+				at = "crown",
+				radius = 8,
+				speed = { 13, 15 },
+				size = { { 0, 0.8 }, { 1, 0.15 } },
+				lightEmission = 0.6,
+				stream = { from = 0.15, to = 1.45, rate = { 6, 20 }, ease = "in" },
+			}),
+			-- (a flat ring sphere, 0.4 high, its pictures sent in: a ring of gold sparks closing on him)
+			pulled("ring", "star_glint_small", { { 255, 205, 70 }, { 240, 165, 40 } }, {
+				at = "ground",
+				offset = { 0, 0.8, 0 },
+				radius = 18,
+				height = 0.4,
+				speed = { 14, 16 },
+				life = { 0.5, 0.55 },
+				size = { { 0, 0.6 }, { 0.3, 1.2 }, { 1, 0.6 } },
+				lightEmission = 0.5,
+				stream = { from = 0.1, to = 1.45, rate = { 8, 22 }, ease = "in" },
+			}),
 		},
 	},
 	-- prism_ray (1.5 s, King Goo): motes of every colour streaming in to one bright crystal point in front of him
@@ -1307,25 +1334,38 @@ local variants = {
 	},
 	-- goo_tide (1.5 s, King Goo): he breathes in: droplets of royal goo and wind streaks pulled in to his body, a wave
 	-- ring closing on the ground
+	-- goo_tide (real studs, his fxScale 1): goo drops 0.2 to 1 and wind streaks 0.6 to 1.6 pulled in to his skin from 16
+	-- and 17 round his middle, and goo drawn in off the ground from the tide's own edge, 25 round: drops 0.4 to 1.1
 	goo_tide = {
 		markers = { full = 1.5, peak = 1.3 },
 		pieces = {
 			pulled("drops", "droplet_gloss", ROYAL, {
-				radius = 6,
-				speed = { 8, 10 },
+				radius = 16,
+				speed = { 13, 15 },
 				size = { { 0, 1 }, { 1, 0.2 } },
 				orientation = "FacingCameraWorldUp",
 				stream = { from = 0.1, to = 1.45, rate = { 8, 24 }, ease = "in" },
 			}),
 			pulled("wind", "streak_needle", { { 90, 135, 245 }, { 50, 90, 220 } }, {
-				radius = 7,
+				radius = 17,
 				orientation = "VelocityParallel",
-				speed = { 10, 12 },
+				speed = { 15, 17 },
 				size = { { 0, 1.6 }, { 1, 0.6 } },
 				lightEmission = 0.1,
 				stream = { from = 0.2, to = 1.45, rate = { 6, 18 }, ease = "in" },
 			}),
-			closing("ring", "ring_wave", { 40, 80, 215 }, 20, { lightEmission = 0.05 }),
+			-- (a flat ring sphere on the ground, its drops sent in toward him)
+			pulled("edge", "droplet_gloss", { { 50, 90, 225 }, { 35, 65, 200 } }, {
+				at = "ground",
+				offset = { 0, 0.8, 0 },
+				radius = 25,
+				height = 0.4,
+				speed = { 22, 26 },
+				life = { 0.6, 0.7 },
+				size = { { 0, 0.5 }, { 0.3, 1.1 }, { 1, 0.4 } },
+				orientation = "FacingCameraWorldUp",
+				stream = { from = 0.1, to = 1.45, rate = { 10, 26 }, ease = "in" },
+			}),
 		},
 	},
 	-- crown_nova (2 s, King Goo): the crown rising over his head: gold halos climbing off it, gold rays, sparks gathering
@@ -1362,29 +1402,31 @@ local variants = {
 				zOffset = 2,
 				stream = { from = 0.1, to = 1.95, rate = { 4, 14 }, ease = "in" },
 			}),
+			-- (real studs, his fxScale 1: sparks 0.1 to 0.9 drawn in from 9 round the crown over his 18-wide head)
 			pulled("sparks", "star_glint_small", { { 255, 215, 90 }, { 240, 160, 35 } }, {
 				at = "crown",
-				radius = 5,
-				speed = { 8, 10 },
+				radius = 9,
+				speed = { 15, 17 },
 				size = { { 0, 0.9 }, { 1, 0.1 } },
 				lightEmission = 0.8,
 				stream = { from = 0.2, to = 1.95, rate = { 8, 26 }, ease = "in" },
 			}),
-			swell("sun", { 255, 190, 55 }, 5.5, { at = "crown", life = { 2.1, 2.1 }, lightEmission = 0.6 }),
+			swell("sun", { 255, 190, 55 }, 8, { at = "crown", life = { 2.1, 2.1 }, lightEmission = 0.6 }),
 		},
 	},
 	-- crown_barrage (1.2 s, King Goo): crystal shards of the crown circling it faster and faster, gold glints on them
+	-- (real studs, his fxScale 1: shards 0.8 to 1.6 in a ring 10 across over his head, a crown light 6)
 	crown_barrage = {
 		pieces = {
 			rising("shards", "shard_crystal", { { 60, 105, 240 }, { 35, 70, 205 } }, {
 				at = "crown",
 				shape = "Sphere",
 				shapeStyle = "Surface",
-				radius = 2.4,
-				height = 0.2,
+				radius = 5,
+				height = 0.4,
 				speed = { 0, 0 },
 				life = { 0.5, 0.6 },
-				size = { { 0, 0.5 }, { 0.3, 1.1 }, { 1, 0.7 } },
+				size = { { 0, 0.8 }, { 0.3, 1.6 }, { 1, 1 } },
 				transparency = { { 0, 0.3 }, { 0.2, 0 }, { 0.8, 0.1 }, { 1, 1 } },
 				rotation = { 0, 359 },
 				lightEmission = 0.15,
@@ -1393,40 +1435,44 @@ local variants = {
 			rising("glints", "star_glint_small", { 255, 205, 70 }, {
 				at = "crown",
 				shape = "Sphere",
-				radius = 2.4,
+				radius = 5,
 				speed = { 0.2, 0.5 },
 				life = { 0.15, 0.25 },
-				size = { { 0, 0 }, { 0.4, 1 }, { 1, 0 } },
+				size = { { 0, 0 }, { 0.4, 1.2 }, { 1, 0 } },
 				lightEmission = 0.9,
 				zOffset = 2,
 				stream = { from = 0.1, to = 1.15, rate = { 6, 18 }, ease = "in" },
 			}),
-			swell("crown", { 255, 195, 60 }, 3.6, { at = "crown", life = { 1.3, 1.3 }, lightEmission = 0.5 }),
+			swell("crown", { 255, 195, 60 }, 6, { at = "crown", life = { 1.3, 1.3 }, lightEmission = 0.5 }),
 		},
 	},
 	-- prismatic_ward (1 s, King Goo): crystal facets of every colour gathering at his chest, prism glints flickering
+	-- (real studs, his fxScale 1: facets 0.25 to 1.6 drawn in to his skin from 14 round his chest; the glints 1.2 and the
+	-- light 5 on his front, where they show, not in his middle, 9 inside his skin)
 	prismatic_ward = {
 		markers = { full = 1, peak = 0.85 },
 		pieces = {
 			pulled("facets", "shard_crystal", { { 60, 105, 240 }, { 150, 85, 255 }, { 50, 190, 230 } }, {
 				at = "chest",
-				radius = 4.2,
-				size = { { 0, 1 }, { 1, 0.25 } },
+				radius = 14,
+				speed = { 11, 13 },
+				size = { { 0, 1.6 }, { 1, 0.25 } },
 				rotation = { 0, 359 },
 				lightEmission = 0.15,
 				stream = { from = 0.05, to = 0.95, rate = { 10, 26 }, ease = "in" },
 			}),
 			rising("glints", "star_glint_small", PRISM, {
-				at = "chest",
+				at = "front",
 				shape = "Sphere",
-				radius = 1.4,
+				radius = 3,
 				speed = { 0.2, 0.5 },
 				life = { 0.15, 0.25 },
-				size = { { 0, 0 }, { 0.4, 1 }, { 1, 0 } },
+				size = { { 0, 0 }, { 0.4, 1.2 }, { 1, 0 } },
 				lightEmission = 0.8,
+				zOffset = 2,
 				stream = { from = 0.1, to = 0.95, rate = { 6, 18 }, ease = "in" },
 			}),
-			swell("core", { 120, 100, 245 }, 3, { at = "chest", life = { 1.1, 1.1 }, lightEmission = 0.5 }),
+			swell("core", { 120, 100, 245 }, 5, { at = "front", life = { 1.1, 1.1 }, lightEmission = 0.5 }),
 		},
 	},
 	-- crystal_lance (1.2 s, Royal Lancer): its lance tip glinting, crystal sparks lining up along the lance in front of it
@@ -1464,7 +1510,7 @@ local variants = {
 		},
 	},
 	-- facet_quake (1.2 s, Gemstone Golem): its gems glowing, pebbles and gem chips lifting off the ground round it, a
-	-- cracked ring closing
+	-- soft ring of spikes closing
 	facet_quake = {
 		pieces = {
 			swell("gems", { 190, 120, 255 }, 3.4, { lightEmission = 0.5 }),
@@ -1488,7 +1534,7 @@ local variants = {
 				flipbook = STONE,
 				stream = { from = 0.1, to = 1.15, rate = { 4, 12 }, ease = "in" },
 			}),
-			closing("ring", "ring_cracked", { 130, 70, 225 }, 14, { lightEmission = 0.1 }),
+			closing("ring", "ring_spiky_soft", { 130, 70, 225 }, 14, { lightEmission = 0.1 }),
 		},
 	},
 	-- shard_halo (1.2 s, Ring Keeper): two rings of shards (blue at its chest, gold at its waist) forming round it faster and faster, a gold light in its middle
