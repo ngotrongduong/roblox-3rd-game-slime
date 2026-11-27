@@ -1,5 +1,20 @@
 # Status
 
+## 2026-11-27 — every weapon its own skills (the owner: "mỗi một item sẽ có một bộ skill riêng, item có rarity cao hơn thì có nhiều skills hơn"; "chúng có thể chung basic skills nhưng những cấp sau thì sẽ có những skill hoành tráng và đẹp hơn")
+
+- Done: slot 1 is the family's shared basic skill, slots 2+ the weapon's own; 1/2/3/4/4 skills for
+  Common/Uncommon/Epic/Mythic/Legendary, plus the trait on Legendary (`docs/WEAPONS.md` §3.8, commit `20f970e`). Each of
+  the 54 own skills wears a VFX library look and its own sound (commit `6fdbbb1`). The Bag shows a material's name and
+  where it drops only (commit `4b7d675`). The King Goo and monster effects are merged into the VFX library (library
+  commit `b39991f`), so an import no longer wipes them.
+- **Parked by the owner (2026-11-27: "thôi chưa cần dựng skills làm gì, cứ lưu lại rồi tôi sẽ làm sau này"):** 25 own
+  skills still borrow a near library look and need art of their own (ChatGPT): rune_cleave, rune_sever, daylight_arc,
+  iron_bash, sticky_slam, goo_wall, goo_fortress, crown_bash, bastion_of_kings, whirling_volley, starfall, lunar_volley,
+  moon_snare, moonfall, astral_frost, astral_meteor, moonlit_ring, enchanted_ward, petal_ward, lifebloom_sanctuary,
+  bark_ward, everbloom_grove, hex_flask/grand_hex, gilded_curse, grand_tonic, grand_catalyst. Do not start it until
+  the owner asks.
+- Not seen yet: the Skills card on screen, and the new skill effects inside real fights.
+
 ## 2026-11-27 — King Goo wears the VFX library's skills (the owner: "tôi đã xem và thấy không hài lòng. bạn thử tìm trong thư viện VFX có bộ skills nào đẹp và phù hợp không thì lấy ra dùng đi, hoặc có thể ghép nhiều hiệu ứng có sẵn trong đó thành một skill hoàn chỉnh với hiệu ứng đẹp mắt")
 
 - Each special is now made of finished library skills (`ConfigDungeon` `Fx.Monsters.king_goo.skills`, played by the new
