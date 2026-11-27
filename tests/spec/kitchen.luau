@@ -141,7 +141,7 @@ return function(T: any)
 		slime.buff = { stat = "speed", percent = 25, untilTime = NOW + 600, dish = "starfruitTart" }
 		T.eq(Zombies.fighter(slime, NOW, 1).speed, 5)
 		T.eq(Zombies.fighter(slime, NOW + 601, 1).speed, 4)
-		farm.storehouse = { salmon = 8, fish = 1, carrot = 3 }
+		farm.storehouse = { salmon = 8, fish = 1, carrot = 20 }
 		slime.ghostUntil = NOW + Config.Village.GhostSeconds
 		T.ok(Zombies.revive(farm, slime.id, NOW))
 		T.eq(farm.storehouse.salmon, 8)

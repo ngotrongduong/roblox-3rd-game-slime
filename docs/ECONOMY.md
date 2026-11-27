@@ -155,7 +155,8 @@ Squads in play will not be this even, and hungry or buffed slimes change it: a p
 ## Death is for good (the owner, 2026-11-02)
 
 - A slime killed in a fight pays its coins and lies dead for **15 minutes**. In that time the player may spend food to
-  revive it (`ceil(1 + level / 5)` raw items from the storehouse, the original's cost). Otherwise it is **lost for good**.
+  revive it (`ceil(1 + level / 2)` raw items from the storehouse: 3 at level 4, 11 at 20, 31 at 60; the owner,
+  2026-11-27, raised it from the original's `level / 5` so a higher level costs clearly more). Otherwise it is **lost for good**.
 
 Decided while working it out:
 - **The 15 minutes run only while the player is online**: a crash or a night away never costs a slime.

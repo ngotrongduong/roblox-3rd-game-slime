@@ -257,8 +257,10 @@ return function(T: any)
 		farm.storehouse = {}
 		T.eq(select(2, Zombies.revive(farm, "s1", NOW + 60)), "NO_FOOD")
 		T.eq(farm.slimes[1].ghostUntil, NOW + Config.Village.GhostSeconds, "a refusal changes nothing")
-		farm.storehouse = { fish = 1, carrot = 2 }
-		T.eq(Zombies.reviveCost(4), 2)
+		farm.storehouse = { fish = 1, carrot = 3 }
+		T.eq(Zombies.reviveCost(4), 3)
+		T.eq(Zombies.reviveCost(20), 11, "a higher level costs more food")
+		T.eq(Zombies.reviveCost(60), 31)
 		T.ok(Zombies.revive(farm, "s1", NOW + 60))
 		T.eq(farm.slimes[1].ghostUntil, nil)
 		T.same(farm.storehouse, { carrot = 1 }, "paid from the biggest stock each time")

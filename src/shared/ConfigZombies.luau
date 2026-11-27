@@ -11,8 +11,9 @@ return {
 	TeamSize = 4,
 	-- A village never dies out: its last slimes come back by themselves when their time runs out.
 	MinSlimes = 2,
-	-- Food to revive: ceil(1 + level / this) items (the original's 20 food x ceil(1 + level / 5); an item is about 20).
-	ReviveLevelsPerFood = 5,
+	-- Food to revive: ceil(1 + level / this) items. The original's level / 5 barely rose (13 items at level 60); the owner
+	-- (2026-11-27): a higher-level slime costs clearly more food to bring back. 3 at level 4, 11 at 20, 31 at 60.
+	ReviveLevelsPerFood = 2,
 	-- A beaten pack comes back RespawnSeconds later as a new roll of monsters at the same level.
 	RespawnSeconds = 30,
 	-- The packs of the whole server (src/server/ZombieFights.luau) look at their respawns this often, and each player's
