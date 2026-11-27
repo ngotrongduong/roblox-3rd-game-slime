@@ -54,13 +54,15 @@ local function liftOf(head: BasePart): number
 	return math.max(T.Lift, top - head.Position.Y + T.HatClearance)
 end
 
--- Where the crown stands on the billboard: its middle, or left of the Arena title's text when the player wears one.
+-- Where the crown stands on the billboard: its middle, or left of the Arena title's text when the player wears one. Measured
+-- from the middle as a scale: the UIScale stretches pixel offsets away from the billboard's left edge, so a crown placed
+-- in pixels from the left drifted right of the head on a big screen.
 local function place(entry: Entry)
 	local crown = entry.crown
 	if not crown then
 		return
 	end
-	local x = WIDTH / 2
+	local x = 0
 	local rank = rankOf(entry.player)
 	if rank > 0 then
 		local style = if rank <= 3 then rank else 4
@@ -71,9 +73,9 @@ local function place(entry: Entry)
 			(Enum.Font :: any)[Config.Ui.Font],
 			Vector2.new(T.Width * 2, T.Height)
 		)
-		x = WIDTH / 2 - size.X / 2 - B.Gap - B.Size / 2
+		x = -size.X / 2 - B.Gap - B.Size / 2
 	end
-	crown.Position = UDim2.fromOffset(x, T.Height / 2)
+	crown.Position = UDim2.new(0.5, x, 0.5, 0)
 end
 
 local function clearVisuals(entry: Entry)
