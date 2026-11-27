@@ -1875,7 +1875,7 @@ Config.Robux = {
 	-- A save keeps the last this many receipt ids (Roblox repeats a receipt only until it is granted, so old ones go).
 	ReceiptsKept = 200,
 	-- Game passes are asked of Roblox at joining: PassTries times, PassRetrySeconds apart (UserOwnsGamePassAsync can fail); a
-	-- bought pass is confirmed the same way before it is granted.
+	-- pass bought in the game is granted from the server's purchase event (clients cannot fire it).
 	PassTries = 3,
 	PassRetrySeconds = 4,
 	-- What the server publishes on each player (attributes) is looked at this often.

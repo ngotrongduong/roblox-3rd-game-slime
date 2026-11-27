@@ -48,6 +48,8 @@ local Purchases = {}
 -- os.clock of each player's last prompt request; whether PolicyService restricts paid random items (nil: not known yet).
 local lastPrompt: { [Player]: number } = {}
 local restricted: { [Player]: boolean } = {}
+-- Passes bought in this session: the join check never takes one of them away (its answer may predate the purchase).
+local boughtHere: { [Player]: { [string]: boolean } } = {}
 -- Receipt ids of the test grants of this server.
 local testCount = 0
 
@@ -222,6 +224,10 @@ local function syncPasses(player: Player)
 	for _, product in R.Products do
 		if product.kind == "pass" and product.id ~= 0 and player.Parent == Players then
 			local owns = ownsPass(player, product.id)
+			local bought = boughtHere[player]
+			if owns == false and bought and bought[product.key] then
+				owns = true
+			end
 			if owns ~= nil and player.Parent == Players then
 				applyPass(player, product.key, owns)
 			elseif owns == nil then
@@ -255,6 +261,9 @@ local function passPromptFinished(player: Player, passId: number, wasPurchased: 
 	if not wasPurchased or not product or player.Parent ~= Players then
 		return
 	end
+	local bought = boughtHere[player] or {}
+	boughtHere[player] = bought
+	bought[product.key] = true
 	applyPass(player, product.key, true)
 end
 
@@ -342,6 +351,7 @@ function Purchases.start()
 	Players.PlayerRemoving:Connect(function(player: Player)
 		lastPrompt[player] = nil
 		restricted[player] = nil
+		boughtHere[player] = nil
 	end)
 	task.spawn(function()
 		while true do

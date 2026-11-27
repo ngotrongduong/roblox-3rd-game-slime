@@ -35,7 +35,17 @@
     Team Plus, Bigger Ranch Plus.
   - All 25 Creator Hub pictures at 512 px in `art/store/<icon>.png`. The 16 old ones are redrawn from themselves,
     same design. Every picture fits inside a circle, because the store crops game passes round.
-  - CHECK OK (933 passed). Not seen: the new icons on the shop cards in Studio.
+  - CHECK OK (933 passed).
+  - Seen in a MapWork play test at the VIP counter: the pass, gold and boost tabs show the new icons, the Big Vault
+    line ("Vault x2 16h away") and Boost Trio's "Save 23%". The spins were hidden: Studio gave no region answer.
+- `reviewer` read the whole receipt path. It found no blocker.
+  - Fixed: a pass bought while the join check is still asking Roblox is never taken back by that check's older
+    "no" (`Purchases.boughtHere`).
+  - Fixed: a wrong comment in `Config.Robux`.
+  - Left as is:
+    - A Plus pass bought on the game's web page skips its "requires": the buyer still gets what it gives.
+    - A Big Vault bought while offline counts from the next join.
+    - Grants swap the farm's tables, the way `VillageSim` already does every tick.
 - Next:
   - The owner decides on building the cosmetics.
   - The 25 goods are made on the Creator Hub (his signed-in Chrome; he presses every Buy and accepts every term
