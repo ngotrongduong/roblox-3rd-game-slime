@@ -211,3 +211,10 @@ The owner decides whether it comes before launch or after.
 
 Private servers (50 Robux a month, §2), Premium Payouts, the group id for the group gift (`Config.Social.GroupId` is
 0), and at publish: shut down all servers (the save shape changed since the last publish).
+
+### 7.6 Created on Roblox, 2026-11-27
+
+All 25 goods are on the experience "Slime" (universe 10775623623), the one the owner chose to become the game ("Use
+Slime"). They were made by Open Cloud from the Slime Studio's MCP, with the approved prices, Managed pricing and
+trials off, and the `art/store` pictures. Their ids are in `Config.Robux.Products`. Game passes and developer products
+cannot be deleted. A change later is a PATCH on the same id: price, name, picture or "for sale".

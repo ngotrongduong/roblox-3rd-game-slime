@@ -44,16 +44,20 @@ return function(T)
 	-- ===== the catalog =====
 
 	T.test(
-		"the catalog holds every pass and product of the plan, each with a name without digits and no Roblox id yet",
+		"the catalog holds every pass and product of the plan, each with a name without digits and its own Roblox id",
 		function()
 			local passes, goods = 0, 0
 			local seen: { [string]: boolean } = {}
+			local ids: { [string]: boolean } = {}
 			for _, p in R.Products do
 				T.ok(not seen[p.key], "key twice: " .. p.key)
 				seen[p.key] = true
 				T.ok(p.name ~= "" and not string.find(p.name, "%d"), "name of " .. p.key)
 				T.ok(p.icon ~= "" and p.price > 0, "icon and price of " .. p.key)
-				T.eq(p.id, 0, "no Creator Hub id for " .. p.key)
+				-- (created on the Creator Hub of the experience "Slime", universe 10775623623, 2026-11-27)
+				T.ok(p.id > 0 and not ids[p.kind .. p.id], "own Roblox id for " .. p.key)
+				ids[p.kind .. p.id] = true
+				T.eq(if p.kind == "pass" then Products.byPassId(p.id) else Products.byProductId(p.id), p, "found by id")
 				T.ok(p.kind == "pass" or p.kind == "product", "kind of " .. p.key)
 				if p.kind == "pass" then
 					passes += 1

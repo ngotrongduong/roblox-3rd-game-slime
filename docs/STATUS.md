@@ -46,10 +46,19 @@
     - A Plus pass bought on the game's web page skips its "requires": the buyer still gets what it gives.
     - A Big Vault bought while offline counts from the next join.
     - Grants swap the farm's tables, the way `VillageSim` already does every tick.
+- The 25 goods exist on Roblox ("Use Slime": the game's experience is "Slime", universe 10775623623, place
+  118370379105805; the real game is published over it and renamed later).
+  - Created with Open Cloud through the Slime Studio's MCP (`open_cloud_invoke`): 9 game passes, 16 developer
+    products. Each has its approved price, its `art/store` picture and a short English description. All are for sale,
+    with Managed pricing and trials off.
+  - Read back from the lists: every price matches.
+  - The ids are in `Config.Robux.Products`, and the `purchases` test now asks for one own id each. CHECK OK.
+  - Not tried: a real purchase. They work only inside that universe, so first the game is published to "Slime".
 - Next:
+  - Publish the game to "Slime" (skill `publish`; the owner clicks Studio's Publish dialog). Rename the experience to
+    "Goo Lineage V2" (his setting).
+  - Then the owner makes the test purchases: one cheap product (Quest Reroll, 9) and one pass (Lucky Clover, 19).
   - The owner decides on building the cosmetics.
-  - The 25 goods are made on the Creator Hub (his signed-in Chrome; he presses every Buy and accepts every term
-    himself).
 - Follow-up: the `monster_lane` annotation also belongs in `C:\roblox-vfx-library` (a session started there).
 
 ## 2026-11-27 — the Index's cards hold gifts (the owner: "thêm phần thưởng khi unlock các màu trong index")
