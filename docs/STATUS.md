@@ -11,9 +11,17 @@
   - Files in `store/art/`.
 - Fixed: the server size was 50 while the village has 8 home plots (`Config.Map.PlotCount`); player 9 would have been
   kicked ("no free plot"). It is now 8.
+- Then, with the owner's yes ("Yes, fill them in"):
+  - Genre is Simulation, subgenre Idle. It is locked for 3 months.
+  - The content questionnaire is sent:
+    - Violence only against fantasy creatures; fantastical, childlike, unrealistic, no blood.
+    - No fear, sexual content, gambling, language, substances or crude humour.
+    - Digital purchases with paid random items; no trading.
+    - Roblox's own chat and safety tools, answered as Roblox's guidance says.
+    - All seven Roblox questions answered No.
+  - Result: Roblox maturity **Mild** ("Paid Random Items (Policy API Followed), Violence (Repeated/Mild)"), no regional
+    limits. The IARC ratings are pending (ESRB preview Everyone 10+; Brazil shows 18 with random items, 14 without).
 - Left for the owner:
-  - The Genre (proposed: Simulation; it can only be changed every 3 months).
-  - The Content rating questionnaire (the game sells paid random items: the spins).
   - Making the game public.
   - Voice chat is on: his choice.
 - Not seen: the public game page itself (the game is private); the breeding thumbnail on the detail page was still
