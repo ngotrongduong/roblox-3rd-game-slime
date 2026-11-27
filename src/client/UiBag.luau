@@ -290,7 +290,7 @@ local function autoLabel(parent: Instance, text: string, size: number, colour: s
 	})
 end
 
--- The strip: a material's name and the pieces that need it; a piece's name, rarity, points and how many are worn.
+-- The strip: a material's name and where it drops; a piece's name, rarity, points and how many are worn.
 local function drawDetail(body: Frame, view: View, id: string)
 	UiKit.clear(body)
 	local pictureSize = B.DetailHeight - 2 * (U.Kit.square.Inset + 2)
@@ -311,50 +311,12 @@ local function drawDetail(body: Frame, view: View, id: string)
 			pictureSize,
 			{ AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.fromScale(0, 0.5) }
 		)
-		-- (the name, then where it drops)
+		-- (the name, then one short line on where it drops; the pieces it makes are not listed)
 		local source = UiSmithy.sourceText(id)
 		local name: string = if entry then entry.name else id
 		autoLabel(top, name, U.TextNormal, "Brown", 1)
 		if #source > #name + 2 then
-			autoLabel(top, string.sub(source, #name + 3), U.TextTiny, "BrownSoft", 2)
-		end
-		local used = 0
-		for _, gearId in S.GearOrder do
-			local need = (S.Recipes :: any)[gearId].materials[id]
-			if need then
-				used += 1
-				local cell = UiKit.make("Frame", {
-					Name = gearId,
-					BackgroundTransparency = 1,
-					Size = UDim2.fromOffset(0, B.NeedTile),
-					AutomaticSize = Enum.AutomaticSize.X,
-					LayoutOrder = used,
-				}, second)
-				UiKit.make("UIListLayout", {
-					FillDirection = Enum.FillDirection.Horizontal,
-					VerticalAlignment = Enum.VerticalAlignment.Center,
-					Padding = UDim.new(0, 2),
-					SortOrder = Enum.SortOrder.LayoutOrder,
-				}, cell)
-				UiSmithy.pieceTile(cell, gearId, B.NeedTile, { LayoutOrder = 1 })
-				autoLabel(cell, "x" .. tostring(need), U.TextTiny, "BrownSoft", 2)
-			end
-		end
-		if used == 0 then
-			local tempers = false
-			for _, rule in S.Temper :: { [string]: any } do
-				tempers = tempers or rule.extra[id] ~= nil
-			end
-			for _, map in D.Maps :: { [string]: any } do
-				tempers = tempers or map.trophy == id
-			end
-			autoLabel(
-				second,
-				if tempers then "Used to temper gear." else "Not used by any gear yet.",
-				U.TextSmall,
-				"BrownSoft",
-				1
-			)
+			autoLabel(second, "From " .. string.sub(source, #name + 3) .. ".", U.TextSmall, "BrownSoft", 1)
 		end
 		return
 	end
