@@ -29,9 +29,15 @@
   - CHECK OK (933 passed, 3 new tests in `purchases`). TYPES OK.
   - Not seen: the new cards on screen (no Studio test).
   - The `reviewer` agent still has to read the receipt path before any publish.
+- Icons ("Làm icon ngay"), all by ChatGPT, keyed and cut with `tools/chatgpt/cut_icon_grid.py`:
+  - Nine new in-game icons (`art/icons/`, uploaded, ids in `Config.Ui.Icons`). The goods that shared a picture now
+    have their own: Luck x2 clover, x4 horseshoe, x8 star, Big Vault, Boost Trio, Spin Bundle, Spin Crate, Extra
+    Team Plus, Bigger Ranch Plus.
+  - All 25 Creator Hub pictures at 512 px in `art/store/<icon>.png`. The 16 old ones are redrawn from themselves,
+    same design. Every picture fits inside a circle, because the store crops game passes round.
+  - CHECK OK (933 passed). Not seen: the new icons on the shop cards in Studio.
 - Next:
   - The owner decides on building the cosmetics.
-  - Icons: the 16 at 512 px, three Luck pass icons, own icons for Big Vault and Boost Trio.
   - The 25 goods are made on the Creator Hub (his signed-in Chrome; he presses every Buy and accepts every term
     himself).
 - Follow-up: the `monster_lane` annotation also belongs in `C:\roblox-vfx-library` (a session started there).

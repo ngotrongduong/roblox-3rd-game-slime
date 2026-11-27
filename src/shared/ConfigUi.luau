@@ -71,6 +71,16 @@ return {
 		quest_reroll = 133105941736416,
 		streak_saver = 123803458623825,
 		starter_pack = 135427122864978,
+		-- The goods that shared a picture until 2026-11-27 (ChatGPT, art/icons/; their 512 store pictures are art/store/)
+		luck_clover = 114947324148791,
+		luck_horseshoe = 77078585968593,
+		luck_star = 101598017055519,
+		big_vault = 79629492555340,
+		boost_trio = 127459367343100,
+		spin_bundle = 92871202345380,
+		spin_crate = 98964923201229,
+		team_slot_plus = 112838738401223,
+		ranch_slot_plus = 139467999907680,
 		-- The Robux symbol on every price of the VIP Shop: NOT DRAWN YET (ChatGPT), a short stand-in shows until it is.
 		robux = 0,
 		wheel_face = 103726425683178,
