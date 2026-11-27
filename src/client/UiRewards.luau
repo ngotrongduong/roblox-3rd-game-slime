@@ -377,7 +377,7 @@ local function showPrize(reward: Reward, big: boolean)
 	end)
 end
 
-local function claim(data: { [string]: any }, reward: Reward)
+local function claim(data: { [string]: any }, reward: Reward, onDone: (() -> ())?)
 	local context = ctx
 	if not context then
 		return
@@ -385,8 +385,17 @@ local function claim(data: { [string]: any }, reward: Reward)
 	context.request(data, function()
 		SoundKit.play("chest")
 		showPrize(reward, false)
+		if onDone then
+			onDone()
+		end
 	end)
 end
+
+-- For the Index's cards (client/UiIndex): a reward as the server's object sends it, its pictures, and a claim with the prize
+-- card, drawn exactly as on this sheet.
+UiRewards.fromObject = fromObject
+UiRewards.pictures = pictures
+UiRewards.claim = claim
 
 -- ===== tiles, rows and lists =====
 

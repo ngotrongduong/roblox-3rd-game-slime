@@ -10,11 +10,15 @@
 -- village's cheapest next upgrade.
 local ArenaSeason = if script then require(script.Parent.ArenaSeason) else require("./ArenaSeason")
 local Boosts = if script then require(script.Parent.Boosts) else require("./Boosts")
+local Colours = if script then require(script.Parent.Colours) else require("./Colours")
 local Config = if script then require(script.Parent.Config) else require("./Config")
+local DualDesigns = if script then require(script.Parent.DualDesigns) else require("./DualDesigns")
 local FarmState = if script then require(script.Parent.FarmState) else require("./FarmState")
 local Food = if script then require(script.Parent.Food) else require("./Food")
 local Gear = if script then require(script.Parent.Gear) else require("./Gear")
 local Hatching = if script then require(script.Parent.Hatching) else require("./Hatching")
+local Materials = if script then require(script.Parent.Materials) else require("./Materials")
+local SecretRecipes = if script then require(script.Parent.SecretRecipes) else require("./SecretRecipes")
 local VillageRules = if script then require(script.Parent.Village) else require("./Village")
 
 type Farm = typeof(FarmState.newFarm(0))
@@ -688,6 +692,72 @@ function Rewards.claimGoal(farm: Farm, id: string, now: number): (boolean, strin
 	return true, nil, coins
 end
 
+-- ===== the Index's gifts =====
+
+-- The Index's tabs, as farm.discoveries names them, and the kind of gift each pays (Config.Index.Gifts).
+local INDEX_GIFT: { [string]: string } = { base = "plain", dual = "dual", secret = "secret", material = "material" }
+
+-- The kinds the Index shows, per tab (as client/UiIndex lists them): a design switched off since it was found holds no gift.
+local indexKinds: { [string]: { [string]: boolean } } = { base = {}, dual = {}, secret = {}, material = {} }
+for _, colour in Colours.List do
+	indexKinds.base[colour.id] = true
+end
+for _, design in DualDesigns.List do
+	if design.enabled then
+		indexKinds.dual[design.id] = true
+	end
+end
+for _, recipe in SecretRecipes.List do
+	if recipe.enabled then
+		indexKinds.secret[recipe.id] = true
+	end
+end
+for _, item in Materials.List do
+	indexKinds.material[item.id] = true
+end
+
+-- The gift of a kind of the Index ("base", "dual", "secret" or "material"), or nil for an unknown tab.
+function Rewards.indexGift(bucket: string): any
+	local kind = INDEX_GIFT[bucket]
+	return if kind then (Config.Index.Gifts :: any)[kind] else nil
+end
+
+-- 0: not found yet (or no such tab); 1: found, its gift waits; 2: taken.
+function Rewards.indexState(farm: Farm, bucket: string, id: string): number
+	if not (INDEX_GIFT[bucket] and indexKinds[bucket][id]) then
+		return 0
+	elseif farm.rewards.index[bucket .. "/" .. id] then
+		return 2
+	end
+	local found = (farm.discoveries :: any)[bucket]
+	return if found and found[id] ~= nil then 1 else 0
+end
+
+function Rewards.claimIndex(farm: Farm, bucket: string, id: string, now: number): (boolean, string?, number?)
+	local state = Rewards.indexState(farm, bucket, id)
+	if state == 2 then
+		return false, "TAKEN"
+	elseif state == 0 then
+		return false, "NOT_FOUND"
+	end
+	local _, coins = Rewards.pay(farm, Rewards.grant(Rewards.indexGift(bucket), farm), now)
+	farm.rewards.index[bucket .. "/" .. id] = true
+	return true, nil, coins
+end
+
+-- How many Index gifts wait (the badge on the slime book's button).
+function Rewards.indexReady(farm: Farm): number
+	local count = 0
+	for bucket in INDEX_GIFT do
+		for id in (farm.discoveries :: any)[bucket] do
+			if Rewards.indexState(farm, bucket, id) == 1 then
+				count += 1
+			end
+		end
+	end
+	return count
+end
+
 -- ===== what waits =====
 
 -- How many rewards can be claimed now (the badge on the Rewards button). `unsaved`: seconds played that the server has not
@@ -790,6 +860,7 @@ end
 --   online              { minutes, coins, luck, taken, spins, items }
 --   weekly              { quests = rows as quests, chest = as bonus, reset = server time of Monday 00:00 }
 --   goals               { { id, kind, text, progress, need, state (0, 1, 2), coins, luck, spins, items } } (named)
+--   index               { gifts = { [bucket] = { coins, luck, spins, items } }, taken = { "<bucket>/<id>", ... } } (named)
 --   reset               the server time of the next midnight (new quests, a new check-in, the gifts again)
 function Rewards.view(farm: Farm, now: number): { [string]: any }
 	local day, taken = Rewards.dailyDay(farm, now)
@@ -852,6 +923,16 @@ function Rewards.view(farm: Farm, now: number): { [string]: any }
 		})
 	end
 	local bonus = Rewards.shown(R.QuestBonus, farm, now)
+	local indexGifts = {}
+	for bucket in INDEX_GIFT do
+		local grant = Rewards.shown(Rewards.indexGift(bucket), farm, now)
+		indexGifts[bucket] = { coins = grant.coins, luck = grant.luck, spins = grant.spins, items = grant.items }
+	end
+	local indexTaken = {}
+	for key in farm.rewards.index do
+		table.insert(indexTaken, key)
+	end
+	table.sort(indexTaken)
 	return {
 		day = day,
 		taken = taken,
@@ -870,6 +951,7 @@ function Rewards.view(farm: Farm, now: number): { [string]: any }
 			reset = ArenaSeason.weekEnd(ArenaSeason.weekOf(now)),
 		},
 		goals = goals,
+		index = { gifts = indexGifts, taken = indexTaken },
 		reset = (Rewards.dayOf(now) + 1) * DAY,
 	}
 end

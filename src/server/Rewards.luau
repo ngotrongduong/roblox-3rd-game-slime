@@ -3,8 +3,8 @@
 -- writes the minutes played into the save every Config.Rewards.OnlineFlushSeconds (and when the player leaves), and
 -- publishes on the player's village folder what the client draws: Rewards (JSON of Rewards.view), RewardsReady (how many
 -- wait), RewardsOpen (after the tutorial), OnlineSince (the server time today's clock would have started), LuckUntil (the
--- luck potion's end, 0 for none), Found (JSON of the kinds of slime found, for the Index) and IndexGift (the coins the Index
--- just paid for a new find, for a toast). The Lucky Wheel (shared/Wheel) is published as Wheel (JSON of Wheel.view: the free
+-- luck potion's end, 0 for none), Found (JSON of the kinds of slime found, for the Index), IndexGift (the coins the Index
+-- just paid for a new find, for a toast) and IndexReady (how many Index cards hold a gift not taken yet, the book's badge). The Lucky Wheel (shared/Wheel) is published as Wheel (JSON of Wheel.view: the free
 -- spins, the bank, the slices with their odds) and WheelSpins (free + bank, for a badge). Claims, quest redraws and wheel
 -- spins come through the Village remote (shared/VillageRequests). Also makes the week's quests when a new UTC week starts.
 local HttpService = game:GetService("HttpService")
@@ -133,6 +133,7 @@ function Rewards.refresh(player: Player)
 	-- (the tutorial's last step points at the trophy: the community rewards are on its sheet)
 	set(root, "RewardsOpen", farm.tutorialDone ~= false or farm.guide.step == "social")
 	set(root, "IndexSeen", farm.rewards.indexSeen)
+	set(root, "IndexReady", RewardRules.indexReady(farm))
 	set(root, "OnlineSince", now - played)
 	set(root, "LuckUntil", if farm.luckPotionUntil and farm.luckPotionUntil > now then farm.luckPotionUntil else 0)
 	local count = RewardRules.found(farm)

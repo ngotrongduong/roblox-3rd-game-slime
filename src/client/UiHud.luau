@@ -25,6 +25,8 @@ local rewardsButton: ImageButton? = nil
 local bagButton: ImageButton? = nil
 local arenaButton: ImageButton? = nil
 local badge: TextLabel? = nil
+-- The slime book's red count: the Index gifts waiting (the village folder's IndexReady).
+local bookBadge: TextLabel? = nil
 -- The small VIP crown after the slime count, shown while the player owns the VIP pass (the Player attribute Vip).
 local vipCrown: GuiObject? = nil
 -- Whether the coins were at the cap at the last look; nil until the vault's cap is known.
@@ -199,25 +201,30 @@ function UiHud.start(
 	-- The trophy: the daily check-in, quests and online gifts (UiRewards), with a red count while something waits. Shown once
 	-- the tutorial is over.
 	local trophy = UiKit.roundButton(group, "rewards", U.BookButton, onRewards, { LayoutOrder = 3, Visible = false })
-	local dot = UiKit.make("Frame", {
-		Name = "Badge",
-		AnchorPoint = Vector2.new(1, 0),
-		Position = UDim2.fromScale(1, 0),
-		Size = UDim2.fromOffset(Config.Rewards.BadgeSize, Config.Rewards.BadgeSize),
-		BackgroundColor3 = UiKit.colour("Red"),
-		BorderSizePixel = 0,
-		Visible = false,
-		ZIndex = 5,
-	}, trophy)
-	UiKit.make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, dot)
-	UiKit.make("UIStroke", { Color = UiKit.colour("Cream"), Thickness = 2 }, dot)
-	badge = UiKit.label(dot, "", U.TextTiny, "Cream", {
-		Size = UDim2.fromScale(1, 1),
-		TextXAlignment = Enum.TextXAlignment.Center,
-		ZIndex = 6,
-	})
+	-- A red count in a button's corner, hidden until something waits.
+	local function redCount(button: GuiObject): TextLabel
+		local dot = UiKit.make("Frame", {
+			Name = "Badge",
+			AnchorPoint = Vector2.new(1, 0),
+			Position = UDim2.fromScale(1, 0),
+			Size = UDim2.fromOffset(Config.Rewards.BadgeSize, Config.Rewards.BadgeSize),
+			BackgroundColor3 = UiKit.colour("Red"),
+			BorderSizePixel = 0,
+			Visible = false,
+			ZIndex = 5,
+		}, button)
+		UiKit.make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, dot)
+		UiKit.make("UIStroke", { Color = UiKit.colour("Cream"), Thickness = 2 }, dot)
+		return UiKit.label(dot, "", U.TextTiny, "Cream", {
+			Size = UDim2.fromScale(1, 1),
+			TextXAlignment = Enum.TextXAlignment.Center,
+			ZIndex = 6,
+		})
+	end
+	badge = redCount(trophy)
 	rewardsButton = trophy
 	local book = UiKit.roundButton(group, "slimes", U.BookButton, onBook, { LayoutOrder = 4 })
+	bookBadge = redCount(book)
 	-- The bag (UiBag) sits in the book's row, just left of it (a child of the book button, so the column stays as tall as it
 	-- was and the tutorial's pointer still finds the book). Shown with the trophy, once the tutorial is over.
 	bagButton = UiKit.roundButton(book, "bag", U.Bag.Button, onBag, {
@@ -292,6 +299,14 @@ function UiHud.rewards(own: Folder?)
 	local dot = label.Parent :: GuiObject
 	dot.Visible = count > 0
 	label.Text = if count > 9 then "9+" else tostring(count)
+	if bookBadge then
+		local gifts = own:GetAttribute("IndexReady")
+		local waiting = if type(gifts) == "number" then gifts else 0
+		-- (after the tutorial, as the trophy: the Index has its own intro step)
+		local bookDot = bookBadge.Parent :: GuiObject
+		bookDot.Visible = waiting > 0 and button.Visible
+		bookBadge.Text = if waiting > 9 then "9+" else tostring(waiting)
+	end
 	local luck = chips.luck
 	local untilTime = own:GetAttribute("LuckUntil")
 	local left = if type(untilTime) == "number" then untilTime - workspace:GetServerTimeNow() else 0

@@ -3202,6 +3202,8 @@ Config.Rewards = {
 	TabDot = 14,
 	IndexCell = 96,
 	IndexCellHeight = 118,
+	-- The pictures of a gift waiting on an Index card (client/UiIndex).
+	IndexGiftIcon = 20,
 	-- An Index card whose slime is not found yet shows the slime's own picture, darkened: the only light on it is this
 	-- ambient colour (its textures still read, so the player sees what to look for). A found Secret has no art yet and
 	-- stays a golden shadow (Ui.Colours.Gold).
@@ -3322,8 +3324,17 @@ Config.Wheel = {
 -- a Material, a Secret. A camp-1 fight pays about 800 and a plain slime sells for 100 (Economy.SellBase), so a plain find is
 -- a small thank-you and a Secret is a prize. Paid straight into the purse like a sale: the vault's ceiling does not hold it.
 -- Kinds found before this paid nothing (they were never asked to).
+-- Each kind found also holds a gift on its own card in the Index (the owner, 2026-11-27: "thêm phần thưởng khi unlock các
+-- màu trong index"), claimed by tapping the card (shared/Rewards.claimIndex), once per kind: a Config.Rewards reward, by how
+-- hard the kind is to find (11 colours, 55 Duals, 18 Materials, 66 Secrets). The starter colour's gift is there from the start.
 Config.Index = {
 	DiscoverCoins = { plain = 100, dual = 400, material = 800, secret = 2000 },
+	Gifts = {
+		plain = { spins = 1 },
+		dual = { luck = 10, items = { material("rare_part", 1) } },
+		material = { spins = 1, items = { material("ore", 5) } },
+		secret = { spins = 1, items = { material("monster_core", 1) } },
+	} :: { [string]: Reward },
 }
 
 -- ===== The screen kit (src/client/Ui*.luau): the owner's art, palette, fonts and sizes =====

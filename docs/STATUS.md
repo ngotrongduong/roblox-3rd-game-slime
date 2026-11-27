@@ -1,5 +1,19 @@
 # Status
 
+## 2026-11-27 — the Index's cards hold gifts (the owner: "thêm phần thưởng khi unlock các màu trong index")
+
+- Each kind found holds a gift on its own Index card, claimed once by tapping the card (gold card, the gift's pictures
+  over its foot; plain card once taken): a colour 1 spin; a Dual 10 min luck + 1 Core Fragment; a Material 1 spin + 5
+  Iron Ore; a Secret 1 spin + 1 Monster Core (`Config.Index.Gifts`). The coins paid at the find stay as they were. The
+  slime book's button carries a red count of the gifts waiting (after the tutorial). Save: `rewards.index`
+  ("<bucket>/<id>" keys), repaired, no schema step. Rules `Rewards.claimIndex` / `indexState` / `indexReady`, request
+  `ClaimIndex`.
+- Checks: CHECK OK (930 passed, 3 new in `index_reward`). MapWork play test with the "late" preset: 11 colour cards gold
+  with "spin x1", the book badge 9+, Red claimed (prize card "spin x1", the card turned plain, log `ClaimIndex red`), no
+  new error. `types.ps1`: 9 findings, all in files not touched here (`DockStages`, `monster_lane`).
+- Not seen: the Duals, Secrets and Materials tabs' gifts on screen (the test farm had none found); a phone frame.
+
+
 ## 2026-11-27 — every weapon its own skills (the owner: "mỗi một item sẽ có một bộ skill riêng, item có rarity cao hơn thì có nhiều skills hơn"; "chúng có thể chung basic skills nhưng những cấp sau thì sẽ có những skill hoành tráng và đẹp hơn")
 
 - Done: slot 1 is the family's shared basic skill, slots 2+ the weapon's own; 1/2/3/4/4 skills for

@@ -211,6 +211,8 @@ function VillageRequests.valid(data: any, hasPlot: boolean): boolean
 		return integer(data.index) and data.index >= 1 and data.index <= #Config.Rewards.CheckinMilestones
 	elseif action == "ClaimGoal" then
 		return shortText(data.id)
+	elseif action == "ClaimIndex" then
+		return type(data.bucket) == "string" and Rewards.indexGift(data.bucket) ~= nil and shortText(data.id)
 	elseif action == "UseBanked" then
 		return shortText(data.key)
 	elseif action == "ClaimOnline" then
@@ -439,6 +441,8 @@ function VillageRequests.run(farm: any, data: any, now: number, env: Env): (bool
 		return Rewards.claimMilestone(farm, data.index, now)
 	elseif action == "ClaimGoal" then
 		return Rewards.claimGoal(farm, data.id, now)
+	elseif action == "ClaimIndex" then
+		return Rewards.claimIndex(farm, data.bucket, data.id, now)
 	elseif action == "UseBanked" then
 		-- (an Energy Drink or Hatch All Now that did nothing when it was paid: Products.useBanked)
 		return Products.useBanked(farm, data.key, now)

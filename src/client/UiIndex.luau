@@ -4,7 +4,9 @@
 -- light on it is Config.Rewards.LockedAmbient), so the player sees what to look for. A Secret is drawn with its own body and
 -- worn pieces (Config.Wear); one with no art of its own yet stays, found, a golden shadow with its name, so the Index never
 -- shows art that does not exist. Drawn inside the slime
--- book (UiBook); what was found comes from the village folder's Found attribute (server/Rewards).
+-- book (UiBook); what was found comes from the village folder's Found attribute (server/Rewards). A found kind whose gift was
+-- not taken yet (Config.Index.Gifts, the Rewards attribute's `index`) is a gold card with the gift's pictures over its foot:
+-- the whole card is the button that claims it.
 --
 -- Opening is cheap on purpose: the cards are made a few a frame, and a card's picture (a ViewportFrame with a clone of the
 -- slime body) only when it is in view, a couple a frame. Pictures are built once per kind and parked when the book closes or
@@ -19,6 +21,7 @@ local DualDesigns = require(ReplicatedStorage.Shared.DualDesigns)
 local Materials = require(ReplicatedStorage.Shared.Materials)
 local SecretRecipes = require(ReplicatedStorage.Shared.SecretRecipes)
 local UiKit = require(script.Parent.UiKit)
+local UiRewards = require(script.Parent.UiRewards)
 local UiSlimes = require(script.Parent.UiSlimes)
 
 local U = Config.Ui
@@ -102,6 +105,27 @@ function UiIndex.found(own: Folder?): { [string]: { [string]: boolean } }
 	return out
 end
 
+-- The Index part of the Rewards attribute: each tab's gift (a reward object) and the "<bucket>/<id>" gifts already taken.
+local function gifts(own: Folder?): ({ [string]: any }, { [string]: boolean })
+	local raw = if own then own:GetAttribute("Rewards") else nil
+	local ok, decoded = pcall(function()
+		return HttpService:JSONDecode(raw)
+	end)
+	local index = if ok and type(decoded) == "table" and type(decoded.index) == "table" then decoded.index else {}
+	local taken: { [string]: boolean } = {}
+	if type(index.taken) == "table" then
+		for _, key in index.taken do
+			if type(key) == "string" then
+				taken[key] = true
+			end
+		end
+	end
+	return if type(index.gifts) == "table" then index.gifts else {}, taken
+end
+
+-- Gifts claimed on this screen whose new Rewards attribute has not arrived yet (so the card does not light up again).
+local claimedHere: { [string]: boolean } = {}
+
 -- Found and all kinds, every tab together (the book's header).
 function UiIndex.totals(own: Folder?): (number, number)
 	local found = UiIndex.found(own)
@@ -180,6 +204,14 @@ end
 function UiIndex.draw(host: Frame, own: Folder?)
 	UiIndex.release()
 	local found = UiIndex.found(own)
+	local gift, taken = gifts(own)
+	for key in claimedHere do
+		if taken[key] then
+			claimedHere[key] = nil
+		else
+			taken[key] = true
+		end
+	end
 	local list = kinds(tab)
 	local have = 0
 	for _, kind in list do
@@ -279,11 +311,54 @@ function UiIndex.draw(host: Frame, own: Folder?)
 			-- not found is its picture, darkened
 			local bare = tab == "secret" and Config.Wear.Secrets[kind.id] == nil and Config.Wear.Bodies[kind.id] == nil
 			local mode: Mode = if not isFound then "dark" elseif bare then "gold" else "lit"
-			local box, body = UiKit.skin(area, "Wood", if isFound then "Card" else "CardDeep", {
-				Name = kind.id,
-				LayoutOrder = order,
-			})
+			local bucket = tab
+			local key = bucket .. "/" .. kind.id
+			local reward = if isFound
+					and not taken[key]
+					and type(gift[tab]) == "table"
+				then UiRewards.fromObject(gift[tab])
+				else nil
+			local box, body =
+				UiKit.skin(area, "Wood", if reward then "GoldLight" elseif isFound then "Card" else "CardDeep", {
+					Name = kind.id,
+					LayoutOrder = order,
+				})
 			box:SetAttribute("Found", isFound)
+			box:SetAttribute("Gift", reward ~= nil)
+			if reward then
+				-- the gift over the card's foot, above the name; the whole card claims it
+				local strip = UiRewards.pictures(body, reward, R.IndexGiftIcon, {
+					Name = "Gift",
+					AnchorPoint = Vector2.new(0, 1),
+					Position = UDim2.new(0, 0, 1, -(U.TextTiny + 6)),
+					ZIndex = 3,
+				})
+				local press = UiKit.make("TextButton", {
+					Name = "Claim",
+					Text = "",
+					BackgroundTransparency = 1,
+					Size = UDim2.fromScale(1, 1),
+					ZIndex = 10,
+				}, box)
+				UiKit.feel(press, box)
+				local busy = false
+				press.Activated:Connect(function()
+					if busy then
+						return
+					end
+					busy = true
+					UiRewards.claim({ action = "ClaimIndex", bucket = bucket, id = kind.id }, reward, function()
+						claimedHere[key] = true
+						strip:Destroy()
+						press:Destroy()
+						UiKit.setFill(box, "Card")
+						box:SetAttribute("Gift", false)
+					end)
+					task.delay(2, function()
+						busy = false
+					end)
+				end)
+			end
 			local holder = UiKit.make("Frame", {
 				Name = "Picture",
 				BackgroundTransparency = 1,

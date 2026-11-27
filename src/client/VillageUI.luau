@@ -1077,7 +1077,7 @@ local function bind(root: Folder?)
 			end)
 		)
 	end
-	for _, attribute in { "Rewards", "RewardsReady", "LuckUntil", "RewardsOpen", "Wheel", "WheelSpins" } do
+	for _, attribute in { "Rewards", "RewardsReady", "LuckUntil", "RewardsOpen", "Wheel", "WheelSpins", "IndexReady" } do
 		table.insert(
 			rootConnections,
 			root:GetAttributeChangedSignal(attribute):Connect(function()
