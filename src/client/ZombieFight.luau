@@ -987,6 +987,60 @@ local function markZone(event: { [string]: any }, s: any, special: any, windup: 
 	end
 end
 
+-- An area special drawn by the library's own skills (Config.Dungeon.Fx `plays`; King Goo's since 2026-11-27, the owner:
+-- "tìm trong thư viện VFX có bộ skills nào đẹp ... ghép nhiều hiệu ứng có sẵn trong đó thành một skill hoàn chỉnh").
+-- Started with the wind-up: each play is timed so its own blow (`lead` seconds into it) lands with its part's hit, at
+-- the part's ground (a box `5 * scale` studs wide), round it (`ring` copies `out` of its radius away, each thrown from
+-- `start` of the radius out) or at a lane's end (`along` of its length), thrown from the caster.
+local function playArt(event: { [string]: any }, s: any, special: any, windup: number)
+	local caster, from = find(event.from)
+	local _, to = find(event.to)
+	if not special.plays or not caster or not from or type(event.zone) ~= "table" then
+		return
+	end
+	local tall = caster.body.Size.Y
+	local mouth = from + Vector3.new(0, tall * 0.6, 0)
+	local lane = s.shape == "line" or s.shape == "cone"
+	for index, part in event.zone.parts or {} do
+		local floor = partFloor(part, if lane or s.at == "self" then from else to)
+		if not floor then
+			continue
+		end
+		local landing = windup + (s.travel or 0) + (index - 1) * (s.stagger or 0)
+		for _, art in special.plays do
+			local spots = {}
+			if art.ring then
+				for k = 1, art.ring do
+					local turn = (k - 1) / art.ring * math.pi * 2
+					local way = Vector3.new(math.cos(turn), 0, math.sin(turn))
+					table.insert(spots, {
+						floor + way * s.radius * art.out,
+						floor + way * s.radius * (art.start or 0) + Vector3.new(0, tall * 0.6, 0),
+					})
+				end
+			elseif lane then
+				local way = partWay(part, from, to, caster)
+				table.insert(spots, { floor + way * s.length * (art.along or 1), mouth })
+			else
+				table.insert(spots, { floor, mouth })
+			end
+			local wide = 5 * art.scale
+			task.delay(math.max(0, landing - (art.lead or 0)), function()
+				safe("art", function()
+					for _, spot in spots do
+						vfx(art.id, spot[1] + Vector3.new(0, wide * 0.5, 0), {
+							from = spot[2],
+							scale = art.scale,
+							variant = art.variant,
+							size = Vector3.new(wide, wide, wide),
+						})
+					end
+				end)
+			end)
+		end
+	end
+end
+
 -- ===== The move library over the bodies (Config.Moves) =====
 
 local Moves = Config.Moves
@@ -1587,16 +1641,17 @@ local function onAim(event: { [string]: any })
 	if s and special then
 		-- (an effect without that variant plays as it is: one variant name serves the wind-up and the release; the
 		-- wind-up is drawn as big as the release, or a big monster's body hides it)
-		charges[event.from] = vfx(
-			special.windup,
-			attacker.model,
-			{ follow = true, variant = special.variant, scale = fxScale(event.from) }
-		)
+		charges[event.from] = vfx(special.windup, attacker.model, {
+			follow = true,
+			variant = special.windupVariant or special.variant,
+			scale = special.windupScale or fxScale(event.from),
+		})
 	end
 	local area = areaOf(event)
 	if area and special then
 		-- an area special: every part of the ground it fixed now is marked till it lets go (DFx.Area)
 		markZone(event, area, special, windup)
+		playArt(event, area, special, windup)
 	elseif burst and special then
 		-- a boss's burst: the ground marked where it comes down (as wide as its release there)
 		-- (a new regular's special names its `reach` in studs and its own mark: drawn that wide, in its own colours)
@@ -1957,8 +2012,8 @@ local function release(event: { [string]: any }, centre: Vector3?): boolean
 	if not caster or not from then
 		return true
 	end
-	local scale = if skill.reach then skill.reach / 5 else fxScale(event.from)
-	local opts: { [string]: any } = { scale = scale, variant = skill.variant }
+	local scale = skill.scale or (if skill.reach then skill.reach / 5 else fxScale(event.from))
+	local opts: { [string]: any } = { scale = scale, variant = skill.releaseVariant or skill.variant }
 	-- (a boss's burst flares and marks the ground under its release: skill.monster_impact, DFx.Burst)
 	local burst = if skill.reach then nil else burstOf(event)
 	-- (its box is the body it lands on, standing on the floor: its `ground` pieces lie on the floor and its `body` ones

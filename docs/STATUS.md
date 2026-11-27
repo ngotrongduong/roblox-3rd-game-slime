@@ -1,5 +1,28 @@
 # Status
 
+## 2026-11-27 — King Goo wears the VFX library's skills (the owner: "tôi đã xem và thấy không hài lòng. bạn thử tìm trong thư viện VFX có bộ skills nào đẹp và phù hợp không thì lấy ra dùng đi, hoặc có thể ghép nhiều hiệu ứng có sẵn trong đó thành một skill hoàn chỉnh với hiệu ứng đẹp mắt")
+
+- Each special is now made of finished library skills (`ConfigDungeon` `Fx.Monsters.king_goo.skills`, played by the new
+  `ZombieFight.playArt`, each timed so its own blow lands with the hit):
+  - royal_slam: the Gilded Compression charge (`guardian_bash_charge` lv3), then `mega_impact` halfway down the cone.
+  - prism_ray: `holy_charge`, then `holy_sword_barrage` (gold seal, sword volley, beam) down the lane.
+  - goo_tide: `tidal_charge`, then four `tidal_surge` waves rising round him.
+  - crown_nova: the Sovereign Bastion charge (`guardian_bulwark_charge` lv3), then three `holy_sword_rain` lv3.
+  - crown_barrage: `holy_charge`, his crown's shards lobbed, `cghow_ice_spikes` where each lands.
+  - prismatic_ward: the Crown of Dawn (`healer_sanctuary_charge` lv3), then the pearl-glass ward (`healer_ward_charge` lv3).
+- The ground warnings stay the soft royal marks. His court is unchanged.
+- 7 library effects were copied into `src/shared/VfxLib/Effects/skill/` and `IMPORTED.json` by hand. `import.ps1`
+  would drop the game-only `monster_*` effects that are not in the library yet.
+- Checks:
+  - CHECK OK (921 passed).
+  - In MapWork Edit, single plays at the game camera: the tides, sword rains and barrage were seen.
+  - A real fight was played in MapWork (the Heart unlocked in the place only, then put back and checked): the sword
+    lines, magic circles, the ward bubble and ice crystals were seen on King Goo. No fight-effect warnings in the log.
+- Not verified:
+  - Each skill was not singled out in the fight.
+  - Phone frame rate not measured.
+- Still to do: the `monster_*` effects must go back into `C:\roblox-vfx-library` (a session started there).
+
 ## 2026-11-27 — King Goo's effects soft, round and deep (the owner: "một số hiệu ứng có góc cạnh rất rõ ràng ... hãy làm mờ dần ở phần rìa mép và chuyển phần hình ảnh sang dạng hình tròn đều ... nhiều skills không có chiều sâu")
 
 - Ground warnings drawn only in soft round pictures that fade at their rims:

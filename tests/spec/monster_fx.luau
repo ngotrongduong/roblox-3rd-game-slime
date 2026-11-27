@@ -184,8 +184,9 @@ return function(T)
 					local effect = require(`../../src/shared/VfxLib/Effects/{kind}/{name}`)
 					if effect.variants then
 						T.ok(
-							effect.variants[art.variant] ~= nil,
-							`{id}.skills.{key}.{field} has the variant {art.variant}`
+							-- (a library skill worn instead names its own level: `windupVariant`, `releaseVariant`)
+							effect.variants[art[field .. "Variant"] or art.variant] ~= nil,
+							`{id}.skills.{key}.{field} has the variant {art[field .. "Variant"] or art.variant}`
 						)
 					end
 				end

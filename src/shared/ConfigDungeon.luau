@@ -3505,36 +3505,69 @@ return {
 				shot = true,
 				fall = "hit.king_goo",
 				element = "royal",
+				-- (2026-11-27, the owner did not like his own drawn specials: "tìm trong thư viện VFX có bộ skills nào đẹp và
+				-- phù hợp không thì lấy ra dùng đi, hoặc có thể ghép nhiều hiệu ứng có sẵn". So each is the library's
+				-- finished skills, `plays` (ZombieFight.playArt), each timed so its blow lands with the hit: `lead` is
+				-- the second of its own blow; `scale` its size, 1 = a player; `windupScale` his wind-up's. Their ground
+				-- marks stay the soft royal ones (`variant`).)
 				skills = {
+					-- a gilded charge, then a cyan shockwave crown and rings where his slam lands (half way down the cone)
 					royal_slam = {
-						windup = "skill.monster_windup",
-						release = "skill.monster_special",
+						windup = "skill.guardian_bash_charge",
+						windupVariant = "lv3",
+						windupScale = 3,
 						variant = "royal_slam",
+						plays = { { id = "skill.mega_impact", scale = 1.8, along = 0.5, lead = 0.1 } },
 					},
+					-- a holy charge, then a gold seal opening behind him and a volley of swords and their beam down the line
 					prism_ray = {
-						windup = "skill.monster_windup",
-						release = "skill.monster_special",
+						windup = "skill.holy_charge",
+						windupScale = 3,
 						variant = "prism_ray",
+						plays = { { id = "skill.holy_sword_barrage", scale = 2, along = 0.6, lead = 2.15 } },
 					},
+					-- a tidal charge, then four walls of sea rising at his skin and rolling out on every side
 					goo_tide = {
-						windup = "skill.monster_windup",
-						release = "skill.monster_special",
+						windup = "skill.tidal_charge",
+						windupScale = 3,
 						variant = "goo_tide",
+						plays = {
+							{ id = "skill.tidal_surge", scale = 2, ring = 4, start = 0.35, out = 0.85, lead = 1.05 },
+						},
 					},
+					-- a sovereign seal and pillar of gold on him, then a rain of holy swords on three sides of the field
 					crown_nova = {
-						windup = "skill.monster_windup",
-						release = "skill.monster_special",
+						windup = "skill.guardian_bulwark_charge",
+						windupVariant = "lv3",
+						windupScale = 3,
 						variant = "crown_nova",
+						plays = {
+							{
+								id = "skill.holy_sword_rain",
+								variant = "lv3",
+								scale = 2,
+								ring = 3,
+								out = 0.36,
+								lead = 2.4,
+							},
+						},
 					},
+					-- a holy charge, his crown's shards lobbed, a crown of ice crystals bursting up where each lands
 					crown_barrage = {
-						windup = "skill.monster_windup",
-						release = "skill.monster_special",
+						windup = "skill.holy_charge",
+						windupScale = 3,
 						fly = "skill.monster_lob",
 						variant = "crown_barrage",
+						plays = { { id = "skill.cghow_ice_spikes", scale = 1.3, lead = 0.25 } },
 					},
+					-- the Crown of Dawn opening on him, then a ward of pearl glass round him
 					prismatic_ward = {
-						windup = "skill.monster_windup",
-						release = "skill.monster_special",
+						windup = "skill.healer_sanctuary_charge",
+						windupVariant = "lv3",
+						windupScale = 3,
+						release = "skill.healer_ward_charge",
+						releaseVariant = "lv3",
+						scale = 4,
 						at = "caster",
 						variant = "prismatic_ward",
 					},
