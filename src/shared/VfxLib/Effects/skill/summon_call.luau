@@ -1,0 +1,133 @@
+-- Summoning Call: the wind-up of the summoning skills (2026-11-09, the owner's "skill dạng summoning, triệu tập quái
+-- vật các loại để hỗ trợ tấn công hoặc bảo vệ"). The caster calls on the other side: a circle of runes opens on the
+-- ground round the feet, its outer ring of glyphs turning one way and its star the other, growing brighter; single
+-- glyphs lift off the ring and rise round the body; motes of violet light are drawn in from the air; at the end the
+-- circle flares and a pulse of light runs out of it: the moment the beast answers. It follows its host and holds
+-- about 1.2 s: a game plays it on the cast and cancels it softly (VfxLib.cancel) when the summon is played.
+local VIOLET = { { 0, { 235, 215, 255 } }, { 1, { 160, 110, 255 } } }
+local DEEP = { { 0, { 190, 150, 255 } }, { 1, { 110, 70, 230 } } }
+
+return {
+	id = "skill.summon_call",
+	name = "Summoning Call",
+	kind = "skill",
+	tier = "mid",
+	host = "character",
+	refHeight = 5,
+	tags = { "summon", "summoning", "charge", "runes", "circle", "arcane", "violet", "character" },
+	blend = "additive",
+	tintable = false,
+	follow = true,
+	markers = { full = 1.2, peak = 1.0 },
+	pieces = {
+		{
+			-- the circle's outer ring of glyphs, opening on the ground and turning
+			name = "ring",
+			texture = "rune_ring_outer",
+			color = VIOLET,
+			at = "ground",
+			offset = { 0, 0.1, 0 },
+			flat = true,
+			count = 1,
+			life = { 1.35, 1.35 },
+			size = { { 0, 2 }, { 0.2, 8 }, { 1, 8.4 } },
+			transparency = { { 0, 1 }, { 0.2, 0.35 }, { 0.85, 0.05 }, { 1, 1 } },
+			rotation = { 0, 0 },
+			rotSpeed = { 50, 50 },
+			lightEmission = 1,
+			brightness = 1.6,
+		},
+		{
+			-- ... its star, turning the other way
+			name = "star",
+			texture = "rune_ring_inner",
+			color = DEEP,
+			at = "ground",
+			offset = { 0, 0.12, 0 },
+			flat = true,
+			count = 1,
+			life = { 1.35, 1.35 },
+			size = { { 0, 1 }, { 0.25, 5.2 }, { 1, 5.6 } },
+			transparency = { { 0, 1 }, { 0.25, 0.4 }, { 0.85, 0.1 }, { 1, 1 } },
+			rotation = { 0, 0 },
+			rotSpeed = { -80, -80 },
+			lightEmission = 1,
+			brightness = 1.8,
+		},
+		{
+			-- single glyphs lifting off the ring and rising round the body
+			name = "glyphs",
+			texture = "rune_flakes",
+			color = VIOLET,
+			at = "feet",
+			shape = "Cylinder",
+			shapeStyle = "Surface",
+			radius = 3.2,
+			life = { 0.7, 1 },
+			size = { { 0, 0 }, { 0.2, 0.7 }, { 1, 0.4 } },
+			transparency = { { 0, 1 }, { 0.2, 0.1 }, { 1, 1 } },
+			speed = { 2.5, 4 },
+			spread = { 5, 5 },
+			direction = "Top",
+			drag = 1,
+			flipbook = { layout = "Grid2x2", mode = "Random" },
+			lightEmission = 1,
+			brightness = 2,
+			stream = { from = 0.2, to = 1.1, rate = { 6, 16 }, ease = "in" },
+		},
+		{
+			-- motes of violet light drawn in from the air
+			name = "motes",
+			texture = "spark_dot",
+			color = VIOLET,
+			at = "chest",
+			shape = "Sphere",
+			shapeInOut = "Inward",
+			radius = 4,
+			life = { 0.4, 0.5 },
+			size = { { 0, 0.15 }, { 0.5, 0.35 }, { 1, 0.1 } },
+			transparency = { { 0, 1 }, { 0.3, 0 }, { 1, 0.4 } },
+			speed = { 7, 9 },
+			lightEmission = 1,
+			brightness = 3,
+			stream = { from = 0.05, to = 1.1, rate = { 15, 45 }, ease = "in" },
+		},
+		{
+			-- a soft glow welling up out of the circle
+			name = "well",
+			texture = "glow_soft",
+			color = DEEP,
+			at = "waist",
+			count = 1,
+			life = { 1.3, 1.3 },
+			size = { { 0, 2 }, { 0.8, 7 }, { 1, 8 } },
+			transparency = { { 0, 1 }, { 0.8, 0.6 }, { 1, 1 } },
+			lightEmission = 1,
+			brightness = 1,
+			zOffset = -1,
+		},
+		{
+			-- the flare: a pulse of light running out over the ground as the beast answers
+			name = "pulse",
+			texture = "ring_rays_thin",
+			color = VIOLET,
+			at = "ground",
+			offset = { 0, 0.15, 0 },
+			flat = true,
+			count = 1,
+			delay = 1.0,
+			life = { 0.35, 0.35 },
+			size = { { 0, 4 }, { 1, 13 } },
+			transparency = { { 0, 0 }, { 1, 1 } },
+			lightEmission = 1,
+			brightness = 2,
+		},
+	},
+	light = { color = { 190, 150, 255 }, range = 10, keys = { { 0, 0 }, { 0.9, 1.2 }, { 1.0, 2.5 }, { 1.35, 0 } } },
+	source = {
+		from = "the library (summoning skills, 2026-11-09)",
+		art = "ChatGPT pictures drawn for the library (rune_ring_outer, rune_ring_inner, rune_flakes); free Creator Store pack textures (no scripts: spark_dot, glow_soft, ring_rays_thin)",
+		licence = "ChatGPT output owned by the owner; Creator Store free assets (no scripts kept)",
+	},
+	notes = "The wind-up of the summoning skills (Spirit Wolf, Stone Golem, Spirit Guardian, Abyss Tentacles, Bat Swarm): play it on the caster, cancel it when the summon is played or on an interruption.",
+}

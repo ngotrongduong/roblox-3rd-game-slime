@@ -60,7 +60,10 @@ return function(T)
 			if look.cast and imported(look.vfx) then
 				local kind, file = string.match(look.vfx, "^(%w+)%.([%w_]+)$")
 				local effect = require(`../../src/shared/VfxLib/Effects/{kind}/{file}`)
-				T.ok(effect.markers[look.impact] ~= nil, `Skill.Looks.{name}: {look.vfx} has the marker {look.impact}`)
+				T.ok(
+					(effect.markers or {})[look.impact] ~= nil,
+					`Skill.Looks.{name}: {look.vfx} has the marker {look.impact}`
+				)
 			end
 		end
 		-- (the server sends a "cast" for every class skill above the Common one: without a look of that kind nothing shows)

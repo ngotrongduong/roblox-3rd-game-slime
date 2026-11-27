@@ -1,0 +1,142 @@
+-- CGHOW Ground Slash: CGHOW's "How to Create Melee Sword Slash VFX in Unreal Engine" (nwndo13A8sc) rebuilt
+-- (2026-11-14, docs/vfx/references/cghow/02-melee-slash.md). His slash is one crescent mesh with two materials: a
+-- white-hot pink and orange one that flashes and burns away, and a dark smoky one that erodes from its tail a moment
+-- later; at its foot sparks spray out low along the ground and a puff of dust rises; the screen flashes once. Here the
+-- two materials are two ChatGPT clips (the bright one, the dark one under it, their erosion drawn frame by frame), the
+-- crescent standing up beside the attacker as his did, its foot on the floor ahead.
+local SLASH = { 0.6, 2.2, -3.4 }
+local FOOT = { -0.6, 0.2, -3.6 }
+local SPARK = { { 0, { 255, 240, 200 } }, { 0.4, { 255, 170, 70 } }, { 1, { 255, 90, 40 } } }
+local DUST = { { 0, { 120, 100, 95 } }, { 1, { 80, 70, 70 } } }
+
+return {
+	id = "skill.cghow_ground_slash",
+	name = "Ground Slash",
+	kind = "skill",
+	tier = "mid",
+	host = "character",
+	refHeight = 5,
+	tags = { "cghow", "tutorial", "slash", "sword", "melee", "fire", "pink", "embers", "erosion", "dust" },
+	blend = "additive",
+	palette = {},
+	tintable = false,
+	markers = { impact = 0.05, peak = 0.22 },
+	pieces = {
+		{
+			-- the flash: one bright pink-orange bloom behind the crescent as it appears (his full-screen flash, small)
+			name = "flash",
+			texture = "flare_burst",
+			color = { { 0, { 255, 200, 230 } }, { 1, { 255, 140, 60 } } },
+			offset = SLASH,
+			count = 1,
+			life = { 0.18, 0.18 },
+			size = { { 0, 6 }, { 1, 9 } },
+			transparency = { { 0, 0.2 }, { 1, 1 } },
+			speed = { 0.01, 0.01 },
+			lightEmission = 1,
+			brightness = 3,
+			zOffset = -1,
+		},
+		{
+			-- the bright material: the crescent flashes white-hot and burns away into embers
+			name = "bright",
+			texture = "cg_slash_bright_flip",
+			role = "keep",
+			offset = SLASH,
+			count = 1,
+			life = { 0.55, 0.55 },
+			size = { { 0, 5.6 }, { 1, 6.2 } },
+			transparency = { { 0, 0 }, { 0.7, 0 }, { 1, 1 } },
+			speed = { 0.01, 0.01 },
+			rotation = { -20, -20 },
+			flipbook = { layout = "Grid4x4", mode = "OneShot" },
+			lightEmission = 0.7,
+			brightness = 2.2,
+			zOffset = 1,
+		},
+		{
+			-- the dark material: the same crescent in black smoke, eroding from its tail a moment later
+			name = "dark",
+			texture = "cg_slash_dark_flip",
+			role = "keep",
+			offset = SLASH,
+			count = 1,
+			delay = 0.06,
+			life = { 0.85, 0.85 },
+			size = { { 0, 5.8 }, { 1, 6.6 } },
+			transparency = { { 0, 0.1 }, { 0.75, 0.1 }, { 1, 1 } },
+			speed = { 0.01, 0.01 },
+			rotation = { -20, -20 },
+			flipbook = { layout = "Grid4x4", mode = "OneShot" },
+			lightEmission = 0,
+			lightInfluence = 0,
+		},
+		{
+			-- sparks sprayed out low along the ground from the crescent's foot
+			name = "sparks",
+			texture = "ember_streak",
+			color = SPARK,
+			offset = FOOT,
+			count = 30,
+			life = { 0.35, 0.8 },
+			size = { { 0, 0.5 }, { 1, 0.15 } },
+			transparency = { { 0, 0 }, { 0.7, 0.2 }, { 1, 1 } },
+			speed = { 10, 22 },
+			spread = { 70, 70 },
+			direction = "Top",
+			orientation = "VelocityParallel",
+			accel = { 0, -30, 0 },
+			drag = 1.2,
+			lightEmission = 1,
+			brightness = 3,
+		},
+		{
+			-- embers drifting up off the crescent as it burns
+			name = "embers",
+			texture = "glow_dot",
+			color = SPARK,
+			offset = SLASH,
+			box = { 1, 1, 0.2 },
+			count = 22,
+			delay = 0.08,
+			life = { 0.6, 1.2 },
+			size = { { 0, 0.22 }, { 1, 0 } },
+			transparency = { { 0, 0 }, { 1, 0.3 } },
+			speed = { 1, 4 },
+			spread = { 180, 180 },
+			direction = "Top",
+			accel = { 0, 2, 0 },
+			drag = 1,
+			lightEmission = 1,
+			brightness = 3,
+			secondary = true,
+		},
+		{
+			-- a puff of dust rising from where the slash hit the ground
+			name = "dust",
+			texture = "dust_kick_flip",
+			color = DUST,
+			offset = FOOT,
+			count = 3,
+			delay = 0.04,
+			life = { 0.7, 1 },
+			size = { { 0, 1.5 }, { 1, 3.6 } },
+			transparency = { { 0, 0.35 }, { 1, 1 } },
+			speed = { 1, 2.5 },
+			spread = { 50, 50 },
+			direction = "Top",
+			drag = 2,
+			rotation = { -30, 30 },
+			flipbook = { layout = "Grid4x4", mode = "OneShot" },
+			lightEmission = 0,
+			lightInfluence = 0,
+		},
+	},
+	light = { color = { 255, 150, 120 }, range = 12, keys = { { 0, 0 }, { 0.04, 5 }, { 0.3, 1.5 }, { 0.8, 0 } } },
+	source = {
+		from = "CGHOW, How to Create Melee Sword Slash VFX in Unreal Engine (youtube.com/watch?v=nwndo13A8sc), rebuilt 2026-11-14",
+		art = "ChatGPT clips drawn for the library (cg_slash_bright_flip, cg_slash_dark_flip); free Creator Store pack textures (flare_burst, ember_streak, glow_dot, dust_kick_flip)",
+		licence = "ChatGPT output owned by the owner; Creator Store free assets (no scripts kept)",
+	},
+	notes = "Play at the attacker's root CFrame on the swing's contact (markers.impact). The bright and dark clips are the tutorial's two erosion materials, the dark one a beat behind.",
+}

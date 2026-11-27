@@ -85,6 +85,36 @@ return function(T: any)
 		end
 	end)
 
+	T.test("every own skill (slots 2+) has its own look: a main effect no other skill or behaviour plays", function()
+		local looks: any = Config.Zombies.View.Skill.Looks
+		local own: { [string]: boolean } = {}
+		for _, list in Weapons do
+			for index, key in list do
+				if index > 1 then
+					own[key] = true
+				end
+			end
+		end
+		local seen: { [string]: string } = {}
+		for key, look in looks do
+			if not own[key] and look.vfx then
+				seen[look.vfx] = key
+			end
+		end
+		local count = 0
+		for key in own do
+			count += 1
+			local look = looks[key]
+			local does = Config.Classes.Skills[key].does
+			T.ok(look ~= nil and look ~= looks[does], key .. " has a look of its own, not its behaviour's")
+			T.ok(look.vfx ~= nil, key .. " names its effect")
+			T.eq(seen[look.vfx], nil, key .. ": " .. tostring(look.vfx) .. " is also " .. tostring(seen[look.vfx]))
+			seen[look.vfx] = key
+			T.ok(Config.Sound.Elements[key] ~= nil, key .. " has a sound")
+		end
+		T.eq(count, 54, "54 own skills")
+	end)
+
 	T.test("a Runeblade fires its own Rune Cleave and its slow lands", function()
 		local function fighter(id: string, extra: { [string]: any }): any
 			local out: any = { id = id, attack = 10, defence = 0, speed = 0, hp = 1e6, kind = "melee" }

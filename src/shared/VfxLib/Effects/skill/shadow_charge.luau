@@ -1,0 +1,161 @@
+-- Shadow Charge: the wind-up of skill.shadow_flurry (skills wave 3, the owner's "Ảnh Sát Liên Hoàn"). Shadow pools
+-- at the caster's feet over a crimson glow, dark smoke and black flames rise off it round them, dark wisps flicker round
+-- the body like afterimages, crimson specks drift up, and twice their eyes glint red. Drawn NORMAL (dark smoke darkens
+-- the ground), the red parts added. It follows its host and holds about 1.1 s: a game plays it on the cast and cancels
+-- it softly (VfxLib.cancel) as the caster vanishes.
+local SHADOW = { { 0, { 30, 12, 20 } }, { 1, { 12, 6, 10 } } }
+local CRIMSON = { { 0, { 255, 120, 120 } }, { 1, { 200, 20, 40 } } }
+local EYE = { { 0, { 255, 230, 230 } }, { 1, { 255, 40, 50 } } }
+
+local function eye(name, x)
+	return {
+		name = name,
+		texture = "star_glint_sharp",
+		color = EYE,
+		at = "head",
+		offset = { x, -0.55, -0.5 },
+		locked = true,
+		life = { 0.3, 0.3 },
+		size = { { 0, 0 }, { 0.3, 1.1 }, { 1, 0 } },
+		transparency = { { 0, 0 }, { 1, 0.2 } },
+		rotation = { 0, 0 },
+		lightEmission = 1,
+		brightness = 3,
+		zOffset = 2,
+		bursts = { { 0.35, 1 }, { 0.85, 1 } },
+	}
+end
+
+return {
+	id = "skill.shadow_charge",
+	name = "Shadow Charge",
+	kind = "skill",
+	tier = "mid",
+	host = "character",
+	refHeight = 5,
+	tags = { "shadow", "dark", "assassin", "charge", "power_up", "black", "crimson", "character" },
+	blend = "normal",
+	tintable = false,
+	follow = true,
+	markers = { full = 1.1, peak = 1 },
+	pieces = {
+		{
+			-- a faint crimson glow under the pool
+			name = "underglow",
+			texture = "glow_soft",
+			color = CRIMSON,
+			at = "ground",
+			flat = true,
+			locked = true,
+			count = 1,
+			life = { 1.3, 1.3 },
+			size = { { 0, 1 }, { 0.6, 8 }, { 1, 8.5 } },
+			transparency = { { 0, 1 }, { 0.5, 0.3 }, { 1, 0.25 } },
+			lightEmission = 1,
+			brightness = 2.2,
+			zOffset = 0.2,
+		},
+		{
+			-- the shadow pooling at the feet, turning slowly
+			name = "pool",
+			texture = "smoke_dark",
+			color = SHADOW,
+			at = "ground",
+			flat = true,
+			life = { 0.8, 1.1 },
+			size = { { 0, 2 }, { 0.4, 6 }, { 1, 7 } },
+			transparency = { { 0, 1 }, { 0.3, 0.1 }, { 1, 1 } },
+			rotation = { -180, 180 },
+			rotSpeed = { -30, 30 },
+			lightEmission = 0,
+			lightInfluence = 0,
+			-- (above the underglow's 0.2: the glow stays under the pool, lesson 372)
+			zOffset = 0.3,
+			stream = { from = 0, to = 1.1, rate = { 4, 9 } },
+		},
+		{
+			-- dark smoke rising off it round the legs
+			name = "rising",
+			texture = "smoke_dark_small_flip",
+			color = SHADOW,
+			at = "feet",
+			box = { 1.2, 0.1, 1.2 },
+			direction = "Top",
+			life = { 0.5, 0.8 },
+			size = { { 0, 1 }, { 0.5, 1.8 }, { 1, 0.6 } },
+			transparency = { { 0, 0.6 }, { 0.3, 0.15 }, { 1, 1 } },
+			speed = { 1.5, 3 },
+			spread = { 15, 15 },
+			rotation = { -180, 180 },
+			flipbook = { layout = "Grid8x8", mode = "OneShot" },
+			lightEmission = 0,
+			lightInfluence = 0,
+			stream = { from = 0, to = 1.1, rate = { 8, 22 } },
+		},
+		{
+			-- black flames with crimson edges licking up round the body
+			name = "flames",
+			texture = "fire_black_flip",
+			color = { { 0, { 255, 60, 70 } }, { 1, { 120, 10, 30 } } },
+			at = "feet",
+			box = { 1, 0.1, 1 },
+			orientation = "FacingCameraWorldUp",
+			direction = "Top",
+			life = { 0.5, 0.7 },
+			size = { { 0, 1.2 }, { 0.4, 2.4 }, { 1, 1.4 } },
+			transparency = { { 0, 0.4 }, { 0.3, 0 }, { 1, 1 } },
+			speed = { 3, 5 },
+			spread = { 10, 10 },
+			rotation = { -10, 10 },
+			flipbook = { layout = "Grid4x4", mode = "OneShot" },
+			lightEmission = 0,
+			lightInfluence = 0,
+			stream = { from = 0.1, to = 1.1, rate = { 6, 18 } },
+		},
+		{
+			-- dark wisps flickering round the body: afterimages
+			name = "afterimages",
+			texture = "wisp_dark_flip",
+			color = SHADOW,
+			at = "body",
+			box = { 1, 0.9, 1 },
+			shape = "Box",
+			life = { 0.25, 0.4 },
+			size = { { 0, 2 }, { 1, 2.6 } },
+			transparency = { { 0, 1 }, { 0.2, 0.2 }, { 1, 1 } },
+			speed = { 0.05, 0.05 },
+			rotation = { -180, 180 },
+			flipbook = { layout = "Grid4x4", mode = "OneShot" },
+			lightEmission = 0,
+			lightInfluence = 0,
+			stream = { from = 0.15, to = 1.1, rate = { 5, 14 } },
+		},
+		{
+			-- crimson specks drifting up
+			name = "specks",
+			texture = "glow_dot",
+			color = CRIMSON,
+			at = "feet",
+			box = { 1.4, 0.2, 1.4 },
+			direction = "Top",
+			life = { 0.6, 1 },
+			size = { { 0, 0.25 }, { 1, 0 } },
+			transparency = { { 0, 0.1 }, { 1, 0.4 } },
+			speed = { 2, 4 },
+			spread = { 20, 20 },
+			lightEmission = 1,
+			brightness = 3,
+			secondary = true,
+			stream = { from = 0, to = 1.1, rate = { 6, 18 } },
+		},
+		eye("eye_left", -0.22),
+		eye("eye_right", 0.22),
+	},
+	light = { color = { 255, 50, 70 }, range = 9, keys = { { 0, 0 }, { 1, 1.4 }, { 1.4, 0 } } },
+	source = {
+		from = "the library (skills wave 3, 2026-11-08)",
+		art = "free Creator Store pack textures (no scripts: glow_soft, smoke_dark, smoke_dark_small_flip, fire_black_flip, wisp_dark_flip, glow_dot, star_glint_sharp)",
+		licence = "Creator Store free assets (no scripts kept)",
+	},
+	notes = "The caster's wind-up for skill.shadow_flurry: play it on the cast, cancel it as the caster vanishes or on an interruption.",
+}

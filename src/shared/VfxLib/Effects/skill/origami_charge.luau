@@ -1,0 +1,138 @@
+-- Origami Charge: a small parchment seal folds into a swallow ABOVE and AHEAD of the caster.
+-- Keep the face open from the gameplay camera; the ready bird hands off to origami_tempest.
+local WHITE = { { 255, 255, 255 } }
+local GOLD = { { 0, { 255, 246, 207 } }, { 1, { 255, 185, 83 } } }
+-- These are local to the caster's root, not world positions. -Z is forward.
+local SEAL = { 1.25, 6.1, -3.5 }
+local HAND = { 1.25, 2.5, -1.0 }
+
+local function glints(name, delay, count, brightness)
+	return {
+		name = name,
+		texture = "star4_drift",
+		color = GOLD,
+		at = "body",
+		offset = SEAL,
+		count = count,
+		delay = delay,
+		life = { 0.23, 0.34 },
+		size = { { 0, 0.08 }, { 0.3, 0.35 }, { 1, 0.02 } },
+		transparency = { { 0, 1 }, { 0.25, 0.1 }, { 1, 1 } },
+		speed = { 0.1, 1.0 },
+		spread = { 85, 85 },
+		rotation = { -180, 180 },
+		lightEmission = 1,
+		brightness = brightness,
+		locked = true,
+		secondary = true,
+	}
+end
+
+return {
+	id = "skill.origami_charge",
+	name = "Origami Charge",
+	kind = "skill",
+	tier = "mid",
+	host = "character",
+	refHeight = 5,
+	tags = { "origami", "parchment", "vermilion", "folding", "charge", "ranged", "character" },
+	blend = "normal",
+	tintable = false,
+	follow = true,
+	duration = 1.45,
+	markers = { full = 1.08, peak = 1.06 },
+	defaultVariant = "lv3",
+	pieces = {
+		{
+			name = "seal",
+			texture = "origami_seal",
+			color = WHITE,
+			at = "body",
+			offset = SEAL,
+			upright = true,
+			locked = true,
+			count = 1,
+			life = { 0.48, 0.48 },
+			size = { { 0, 1.3 }, { 0.58, 2.15 }, { 1, 2.15 } },
+			transparency = { { 0, 1 }, { 0.22, 0.06 }, { 0.64, 0.09 }, { 1, 1 } },
+			lightEmission = 0,
+			lightInfluence = 0,
+			brightness = 1,
+		},
+		{
+			-- Four cells: flat, half folded, almost bird, finished bird.
+			name = "fold",
+			texture = "origami_fold_flip",
+			color = WHITE,
+			at = "body",
+			offset = SEAL,
+			upright = true,
+			locked = true,
+			count = 1,
+			delay = 0.25,
+			life = { 0.68, 0.68 },
+			size = { { 0, 2.2 }, { 0.68, 2.92 }, { 1, 2.92 } },
+			transparency = { { 0, 1 }, { 0.13, 0.08 }, { 0.86, 0.06 }, { 1, 1 } },
+			flipbook = { layout = "Grid2x2", mode = "OneShot", fps = { 6, 6 } },
+			lightEmission = 0,
+			lightInfluence = 0,
+			brightness = 1,
+		},
+		{
+			name = "ready",
+			texture = "origami_dart",
+			color = WHITE,
+			at = "body",
+			offset = SEAL,
+			upright = true,
+			locked = true,
+			count = 1,
+			delay = 0.85,
+			life = { 0.57, 0.57 },
+			size = { { 0, 2.45 }, { 0.3, 2.9 }, { 1, 3.0 } },
+			transparency = { { 0, 1 }, { 0.22, 0.13 }, { 0.72, 0.08 }, { 1, 1 } },
+			lightEmission = 0,
+			lightInfluence = 0,
+			brightness = 1,
+		},
+		{
+			name = "hand_glow",
+			texture = "glow_soft",
+			color = GOLD,
+			at = "body",
+			offset = HAND,
+			locked = true,
+			count = 1,
+			life = { 1.39, 1.39 },
+			size = { { 0, 0.35 }, { 0.72, 1.55 }, { 1, 1.8 } },
+			transparency = { { 0, 1 }, { 0.3, 0.72 }, { 0.82, 0.47 }, { 1, 1 } },
+			lightEmission = 1,
+			brightness = 0.65,
+		},
+		glints("crease_glints", 0.48, 6, 1.3),
+	},
+	light = {
+		color = { 255, 206, 117 },
+		range = 10,
+		keys = { { 0, 0 }, { 0.38, 0.45 }, { 0.95, 1.45 }, { 1.3, 0 } },
+	},
+	variants = {
+		lv1 = { drop = { "hand_glow", "crease_glints" }, tier = "mid" },
+		lv2 = { drop = { "crease_glints" }, tier = "mid" },
+		lv3 = { tier = "mid" },
+		lv4 = { tier = "mid", extra = { glints("crease_pulse", 0.92, 3, 1.55) } },
+		lv5 = {
+			tier = "mid",
+			extra = {
+				glints("crease_pulse", 0.88, 3, 1.75),
+				glints("ready_pulse", 1.06, 4, 1.55),
+			},
+		},
+	},
+	source = {
+		from = "VfxLib, fight skills wave 5 set A (2026-11-23)",
+		art = "ChatGPT: origami_seal, origami_fold_flip, origami_dart; existing library: glow_soft, star4_drift",
+		licence = "Owner-directed original ChatGPT art; existing licensed library textures reused",
+	},
+	notes = "Review 2: moved seal above and forward (root offset 1.25,6.1,-3.5) and shrank paper by roughly 25-35%. Mid, follow, soft cancel at 1.2s; no opaque layer over the caster's face.",
+}

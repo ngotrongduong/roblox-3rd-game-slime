@@ -1,0 +1,316 @@
+-- CGHOW Energy Burst: CGHOW's "Energy Burst" (F4p7Tf8Jv_0) rebuilt (2026-11-16,
+-- docs/vfx/references/cghow/60-energy-burst.md). A golden sphere of light with rays flares low over the floor; round it
+-- a cage of thin dark rings turns, each ring at its own tilt; in a blink the cage swells to five times its size, its
+-- rim racing faster: a starburst flash, fire bursting inside, dark rocks flung out and falling, a ring of dark smoke
+-- swirling out round the rim, white dust streaking over the floor; a scorch with glowing cracks is left and dissolves,
+-- embers rise. Gone in about 2.5 s.
+-- His rings are ten torus meshes with a noise pushed along their normals; here they are ONE Blender mesh of five rough
+-- rings at their own tilts (Models.ring_cage, tools/blender/ring_cage.py), painted charred rock with glowing cracks, worn
+-- twice as a still body that turns (`spin`) and swells (`grow`): the second smaller, turned about up and turning the
+-- other way, so the rings read as many. His jump of the scale is squeezed into 0.3-0.42 of the cage's life ("now it's
+-- impactful"). His heat distortion is skipped: Roblox has no refraction.
+-- The layers: the cage (2 bodies); the core (a soft golden glow, a turning starburst over it); at the swell the flash
+-- (a four-point flare) and a ring of rays racing over the floor; fire rising inside; rocks thrown; the smoke ring (dark
+-- puffs on a level ring whose part turns, the puffs locked to it); dust streaks; the scorch and its glowing cracks;
+-- embers.
+local GOLD = { { 0, { 255, 250, 220 } }, { 0.4, { 255, 210, 110 } }, { 1, { 255, 150, 50 } } }
+local FLARE = { { 0, { 255, 252, 230 } }, { 1, { 255, 195, 95 } } }
+local EMBER = { { 0, { 255, 235, 170 } }, { 0.4, { 255, 150, 50 } }, { 1, { 220, 60, 20 } } }
+local CRACK = { { 0, { 255, 225, 170 } }, { 0.35, { 255, 120, 40 } }, { 1, { 190, 40, 15 } } }
+local SMOKE = { { 0, { 46, 36, 32 } }, { 1, { 20, 16, 15 } } }
+local DUST = { { 0, { 240, 232, 220 } }, { 1, { 175, 165, 155 } } }
+-- (the core's height from the root: 1.3 studs over the floor, a little under the waist, lesson 333)
+local CORE = -1.2
+-- (the cage's life, and the swell inside it: grow keys 0.3 -> 0.42, 0.72 s -> 1 s)
+local CAGE = 2.4
+local BOOM = 0.74
+
+return {
+	id = "skill.cghow_energy_burst",
+	name = "Energy Burst",
+	kind = "skill",
+	tier = "heavy",
+	host = "character",
+	refHeight = 5,
+	tags = {
+		"cghow",
+		"tutorial",
+		"energy",
+		"burst",
+		"explosion",
+		"nova",
+		"rings",
+		"fire",
+		"rocks",
+		"gold",
+		"orange",
+		"aoe",
+	},
+	blend = "normal+bloom",
+	palette = {},
+	tintable = false,
+	markers = { impact = BOOM, peak = 0.95 },
+	bodies = {
+		{
+			-- the cage of rough dark rings round the core, turning, swelling five times over in a blink
+			-- (its feet half its height, 2.041 x 1.2 / 2, under the core: its middle on the core)
+			model = "ring_cage",
+			at = { 0, CORE - 1.22, 0 },
+			size = 1.2,
+			delay = 0,
+			life = CAGE,
+			spin = 0.6,
+			grow = { { 0, 1 }, { 0.3, 1.1 }, { 0.42, 4.5 }, { 1, 5 } },
+			transparency = { { 0, 1 }, { 0.05, 0 }, { 0.6, 0 }, { 1, 1 } },
+		},
+		{
+			-- ... a second, smaller cage turned about up and turning the other way: the rings read as many
+			model = "ring_cage",
+			at = { 0, CORE - 1.02, 0 },
+			turn = 37,
+			size = 1,
+			delay = 0,
+			life = CAGE - 0.1,
+			spin = -0.9,
+			grow = { { 0, 1 }, { 0.3, 1.1 }, { 0.43, 3.8 }, { 1, 4.4 } },
+			transparency = { { 0, 1 }, { 0.05, 0 }, { 0.55, 0 }, { 1, 1 } },
+		},
+	},
+	pieces = {
+		{
+			-- the core: a soft golden glow, swelling with the cage and fading (drawn behind the host, lesson 361)
+			name = "glow",
+			texture = "glow_soft",
+			color = GOLD,
+			at = "body",
+			offset = { 0, CORE, 0 },
+			count = 1,
+			life = { 1.1, 1.1 },
+			size = { { 0, 1.5 }, { 0.1, 3.2 }, { 0.64, 3.8 }, { 0.9, 6 }, { 1, 6.4 } },
+			transparency = { { 0, 0.3 }, { 0.64, 0.3 }, { 0.9, 0.7 }, { 1, 1 } },
+			speed = { 0.01, 0.01 },
+			rotation = { -180, 180 },
+			lightEmission = 1,
+			brightness = 1.3,
+			zOffset = -1,
+		},
+		{
+			-- ... its rays: a golden starburst over the glow, turning until the swell
+			name = "core",
+			texture = "burst_star_c",
+			color = GOLD,
+			at = "body",
+			offset = { 0, CORE, 0 },
+			count = 1,
+			life = { BOOM + 0.1, BOOM + 0.1 },
+			size = { { 0, 0.5 }, { 0.15, 3 }, { 0.85, 3.4 }, { 1, 4.6 } },
+			transparency = { { 0, 0.1 }, { 0.85, 0.15 }, { 1, 1 } },
+			speed = { 0.01, 0.01 },
+			rotation = { -180, 180 },
+			rotSpeed = { 60, 60 },
+			lightEmission = 1,
+			brightness = 1.6,
+			zOffset = 0.3,
+		},
+		{
+			-- the swell: a four-point flare, short (a deliberate impact flash, never a white blob that stays)
+			name = "flash",
+			texture = "star_flare_big",
+			color = FLARE,
+			at = "body",
+			offset = { 0, CORE, 0 },
+			count = 1,
+			delay = BOOM,
+			life = { 0.25, 0.25 },
+			size = { { 0, 4 }, { 0.3, 9 }, { 1, 10 } },
+			transparency = { { 0, 0 }, { 0.4, 0.2 }, { 1, 1 } },
+			speed = { 0.01, 0.01 },
+			rotation = { -20, 20 },
+			rotSpeed = { 40, 40 },
+			lightEmission = 1,
+			brightness = 1.6,
+			zOffset = 1.5,
+		},
+		{
+			-- ... and a ring of golden rays racing out over the floor with the cage
+			name = "wave",
+			texture = "ring_rays",
+			color = GOLD,
+			at = "ground",
+			flat = true,
+			count = 1,
+			delay = BOOM,
+			life = { 0.45, 0.45 },
+			size = { { 0, 3 }, { 1, 13 } },
+			transparency = { { 0, 0.05 }, { 0.6, 0.45 }, { 1, 1 } },
+			speed = { 0.01, 0.01 },
+			lightEmission = 1,
+			brightness = 2,
+			secondary = true,
+		},
+		{
+			-- fire bursting inside the cage, rising (flame_body's verified way, aura.calderos_mane)
+			name = "fire",
+			texture = "fire_beautiful_flip",
+			role = "keep",
+			at = "body",
+			offset = { 0, CORE, 0 },
+			radius = 1.5,
+			shape = "Sphere",
+			speed = { 1.5, 3.5 },
+			accel = { 0, 5, 0 },
+			drag = 1,
+			life = { 0.5, 0.75 },
+			size = { { 0, 1.8 }, { 0.35, 3.2 }, { 1, 2.2 } },
+			transparency = { { 0, 1 }, { 0.1, 0.1 }, { 0.7, 0.3 }, { 1, 1 } },
+			rotation = { -20, 20 },
+			rotSpeed = { -30, 30 },
+			flipbook = { layout = "Grid8x8", mode = "OneShot" },
+			lightEmission = 1,
+			brightness = 1.6,
+			stream = { from = BOOM - 0.04, to = BOOM + 0.5, rate = { 60, 12 } },
+		},
+		{
+			-- dark rocks flung out and a little up, tumbling and falling, shrinking at the end (drawn art, lesson 277:
+			-- a random still rock of the 2 x 2 each)
+			name = "rocks",
+			texture = "cg_ember_rocks",
+			role = "keep",
+			at = "body",
+			offset = { 0, CORE, 0 },
+			count = 14,
+			delay = BOOM + 0.02,
+			life = { 0.6, 0.9 },
+			size = { { 0, 0.75 }, { 0.7, 0.65 }, { 1, 0.25 } },
+			transparency = { { 0, 0 }, { 0.85, 0 }, { 1, 1 } },
+			speed = { 12, 20 },
+			spread = { 65, 65 },
+			direction = "Top",
+			accel = { 0, -40, 0 },
+			drag = 0.4,
+			rotation = { -180, 180 },
+			rotSpeed = { -300, 300 },
+			flipbook = { layout = "Grid2x2", mode = "Loop", fps = { 0, 0 }, random = true },
+			lightEmission = 0,
+			lightInfluence = 0.25,
+			brightness = 1.2,
+		},
+		{
+			-- the ring of dark smoke swirling round the rim: puffs born on a level ring (a Sphere 0.4 high) whose part
+			-- turns, the puffs locked to it, drifting out as they turn (drawn normal, dark: lesson 318)
+			name = "smoke_ring",
+			texture = "smoke_blobs_flip",
+			color = SMOKE,
+			at = "feet",
+			offset = { 0, 0.7, 0 },
+			radius = 3.6,
+			height = 0.4,
+			shape = "Sphere",
+			shapeStyle = "Surface",
+			spin = 1.2,
+			locked = true,
+			speed = { 2, 4 },
+			drag = 2.5,
+			life = { 0.8, 1.2 },
+			size = { { 0, 1.4 }, { 0.3, 2.6 }, { 1, 3.2 } },
+			transparency = { { 0, 1 }, { 0.15, 0.25 }, { 0.7, 0.45 }, { 1, 1 } },
+			rotation = { -180, 180 },
+			rotSpeed = { -60, 60 },
+			flipbook = { layout = "Grid4x4", mode = "OneShot" },
+			lightEmission = 0,
+			lightInfluence = 0.3,
+			stream = { from = BOOM, to = BOOM + 0.55, rate = { 60, 20 } },
+		},
+		{
+			-- white dust streaking out over the floor all round (smoke_mist's thrown way, burst.stylized_blast#3)
+			name = "dust",
+			texture = "dust_kick_flip",
+			color = DUST,
+			at = "feet",
+			offset = { 0, 0.3, 0 },
+			count = 12,
+			delay = BOOM,
+			life = { 0.5, 0.8 },
+			size = { { 0, 0.8 }, { 0.3, 2.2 }, { 1, 3 } },
+			transparency = { { 0, 0.15 }, { 0.6, 0.4 }, { 1, 1 } },
+			speed = { 18, 30 },
+			spread = { 0, 180 },
+			direction = "Front",
+			drag = 5,
+			rotation = { -180, 180 },
+			rotSpeed = { -40, 40 },
+			flipbook = { layout = "Grid4x4", mode = "OneShot" },
+			lightEmission = 0,
+			lightInfluence = 0.4,
+		},
+		{
+			-- the scorch left on the floor, its glowing edge eating in to the middle, fading over its last 40 %
+			name = "scorch",
+			texture = "cg_toon_scorch_flip",
+			role = "keep",
+			at = "ground",
+			flat = true,
+			count = 1,
+			delay = BOOM,
+			life = { 1.7, 1.7 },
+			size = { { 0, 5 }, { 0.06, 8 }, { 1, 8.5 } },
+			transparency = { { 0, 0 }, { 0.6, 0 }, { 1, 1 } },
+			speed = { 0.01, 0.01 },
+			rotation = { -180, 180 },
+			flipbook = { layout = "Grid4x4", mode = "OneShot" },
+			lightEmission = 0,
+			lightInfluence = 0,
+		},
+		{
+			-- ... and its glowing cracks, orange, cooling away over it (drawn a hair toward the camera, over the scorch)
+			name = "cracks",
+			texture = "cg_ground_crack",
+			color = CRACK,
+			at = "ground",
+			flat = true,
+			count = 1,
+			delay = BOOM + 0.02,
+			life = { 1.5, 1.5 },
+			size = { { 0, 3 }, { 0.06, 7 }, { 1, 7.4 } },
+			transparency = { { 0, 0 }, { 0.4, 0.15 }, { 1, 1 } },
+			speed = { 0.01, 0.01 },
+			rotation = { -180, 180 },
+			lightEmission = 1,
+			brightness = 2,
+			zOffset = 0.15,
+		},
+		{
+			-- embers thrown out of the burst, slowing and rising
+			name = "embers",
+			texture = "ember_streak",
+			color = EMBER,
+			at = "body",
+			offset = { 0, CORE, 0 },
+			orientation = "VelocityParallel",
+			life = { 0.6, 1.1 },
+			size = { { 0, 0.5 }, { 1, 0.1 } },
+			transparency = { { 0, 0 }, { 0.8, 0.2 }, { 1, 1 } },
+			speed = { 6, 14 },
+			spread = { 80, 80 },
+			direction = "Top",
+			drag = 2,
+			accel = { 0, 3, 0 },
+			lightEmission = 1,
+			brightness = 3,
+			secondary = true,
+			stream = { from = BOOM, to = BOOM + 0.7, rate = { 70, 10 } },
+		},
+	},
+	-- (growing with the swell, its peak 2.5: a stronger key washes the host white, lesson 175)
+	light = {
+		color = { 255, 175, 80 },
+		range = 20,
+		keys = { { 0, 0.6 }, { 0.1, 1.2 }, { BOOM, 1.3 }, { 1, 2.5 }, { 1.6, 1 }, { CAGE, 0 } },
+	},
+	source = {
+		from = "CGHOW, Energy Burst (youtube.com/watch?v=F4p7Tf8Jv_0), rebuilt 2026-11-16",
+		art = "the library's Blender ring cage (tools/blender/ring_cage.py) in a ChatGPT picture (cg_char_ring); ChatGPT pictures drawn for the library (cg_ember_rocks, cg_toon_scorch_flip, cg_ground_crack); free Creator Store pack textures (glow_soft, burst_star_c, star_flare_big, ring_rays, fire_beautiful_flip, smoke_blobs_flip, dust_kick_flip, ember_streak)",
+		licence = "ChatGPT output owned by the owner; Creator Store free assets (no scripts kept)",
+	},
+	notes = "Play where the burst goes off: at the caster for a nova round them, or at a target. The cage turns from the start and swells at markers.impact, when the blast lands. Low quality drops the ring of rays and the embers.",
+}

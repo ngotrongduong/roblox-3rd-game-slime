@@ -482,6 +482,397 @@ return {
 					wide = 1.5,
 					charge = "skill.alchemist_catalyst_charge",
 				},
+				-- A weapon's own skills (Config.Classes.Weapons, slot 2 on; docs/WEAPONS.md §3.8), each its own library
+				-- effect in its weapon's theme, cast the way its behaviour (`does`) is: the rarer the weapon, the grander.
+				-- (The charge stays its behaviour's where the library has no wind-up of the theme.)
+				-- Iron Sword: steel.
+				iron_breaker = {
+					vfx = "skill.blade_dance",
+					cast = "caster",
+					impact = "impact",
+					ownHit = true,
+					charge = "skill.warrior_breaker_charge",
+					hitVfx = "hit.shield_shatter",
+				},
+				-- Runeblade: runes, the slow.
+				rune_cleave = {
+					vfx = "skill.cghow_ground_slash",
+					cast = "caster",
+					impact = "impact",
+					charge = "skill.warrior_cleave_charge",
+				},
+				rune_sever = {
+					vfx = "skill.spear_flurry",
+					cast = "caster",
+					impact = "impact",
+					ownHit = true,
+					charge = "skill.warrior_breaker_charge",
+					hitVfx = "hit.shield_shatter",
+				},
+				-- Dawnbreaker: dawn light, the stun (Daybreak's golden chains bind the foe it cuts).
+				daylight_arc = {
+					vfx = "skill.wind_blade",
+					cast = "caster",
+					impact = "impact",
+					ownHit = true,
+					charge = "skill.warrior_cleave_charge",
+				},
+				daybreak = {
+					vfx = "skill.chains_judgement",
+					cast = "target",
+					impact = "impact",
+					charge = "skill.warrior_breaker_charge",
+					hitVfx = "hit.shield_shatter",
+				},
+				dawn_tempest = {
+					vfx = "skill.cghow_energy_burst",
+					cast = "caster",
+					impact = "impact",
+					still = true,
+					wide = 1.2,
+					charge = "skill.warrior_whirlwind_charge",
+				},
+				-- Sunfire Blade: fire, the armour melt.
+				flare_sweep = {
+					vfx = "skill.cghow_lava_rocks",
+					cast = "caster",
+					impact = "impact",
+					charge = "skill.warrior_cleave_charge",
+				},
+				sunsplitter = {
+					vfx = "skill.phoenix_strike",
+					cast = "caster",
+					impact = "peak",
+					charge = "skill.warrior_breaker_charge",
+					hitVfx = "hit.shield_shatter",
+				},
+				solar_storm = {
+					vfx = "burst.cghow_explosion",
+					cast = "caster",
+					impact = "peak",
+					still = true,
+					charge = "skill.warrior_whirlwind_charge",
+				},
+				-- Iron Shield: an iron clang that stuns.
+				iron_bash = {
+					vfx = "skill.polar_lockstep_charge",
+					cast = "caster",
+					impact = "peak",
+					charge = "skill.guardian_bash_charge",
+				},
+				-- Warden Shield: frost.
+				frost_bash = {
+					vfx = "skill.cghow_icicle_slash",
+					cast = "caster",
+					impact = "impact",
+					charge = "skill.guardian_bash_charge",
+				},
+				warden_wall = {
+					vfx = "skill.cghow_spell_orb",
+					cast = "caster",
+					impact = "burst",
+					charge = "skill.guardian_wall_charge",
+				},
+				-- Aegis of Goo: sticky goo.
+				sticky_slam = {
+					vfx = "burst.cghow_ground_break",
+					cast = "caster",
+					impact = "impact",
+					charge = "skill.guardian_bash_charge",
+				},
+				goo_wall = {
+					vfx = "burst.cghow_spawn_fx",
+					cast = "caster",
+					impact = "flash",
+					charge = "skill.guardian_wall_charge",
+				},
+				goo_fortress = {
+					vfx = "skill.stone_golem",
+					cast = "caster",
+					impact = "guard",
+					charge = "skill.guardian_bulwark_charge",
+				},
+				-- Royal Bastion: royal gold.
+				crown_bash = {
+					vfx = "burst.cghow_crack_rays",
+					cast = "caster",
+					impact = "peak",
+					charge = "skill.guardian_bash_charge",
+				},
+				royal_guard = {
+					vfx = "burst.cghow_energy_shield",
+					cast = "caster",
+					impact = "rise",
+					charge = "skill.guardian_wall_charge",
+				},
+				bastion_of_kings = {
+					vfx = "skill.cghow_power_attack",
+					cast = "caster",
+					impact = "impact",
+					still = true,
+					charge = "skill.guardian_bulwark_charge",
+				},
+				-- Iron Bow: iron bolts.
+				iron_volley = {
+					vfx = "skill.repeater_bolts",
+					cast = "caster",
+					impact = "impact",
+					range = 16,
+					eachHit = "hit.arrow",
+					charge = "skill.ranger_volley_charge",
+				},
+				-- Windwhisper Bow: wind.
+				whirling_volley = {
+					vfx = "skill.heavy_bolt",
+					cast = "caster",
+					impact = "impact",
+					range = 16,
+					eachHit = "hit.arrow",
+					charge = "skill.ranger_volley_charge",
+				},
+				whisper_snare = {
+					vfx = "skill.cghow_spiral_lance",
+					cast = "target",
+					impact = "strike",
+					ownHit = true,
+					charge = "skill.ranger_snare_charge",
+				},
+				-- Starfall Bow: stars.
+				shooting_stars = {
+					vfx = "skill.cghow_rainbow_tails",
+					cast = "target",
+					impact = "peak",
+					eachHit = "hit.arrow",
+					charge = "skill.ranger_volley_charge",
+				},
+				star_pin = {
+					vfx = "skill.cghow_magic_arrow",
+					cast = "target",
+					impact = "impact",
+					ownHit = true,
+					charge = "skill.ranger_snare_charge",
+				},
+				starfall = {
+					vfx = "skill.cghow_lightning_strikes",
+					cast = "target",
+					impact = "impact",
+					wide = 1.5,
+					eachHit = "hit.arrow",
+					charge = "skill.ranger_rain_charge",
+				},
+				-- Moonsong Bow: the moon.
+				lunar_volley = {
+					vfx = "skill.cghow_arcane_projectile",
+					cast = "target",
+					impact = "impact",
+					eachHit = "hit.arrow",
+					charge = "skill.ranger_volley_charge",
+				},
+				moon_snare = {
+					vfx = "skill.abyss_tentacles",
+					cast = "target",
+					impact = "grab",
+					ownHit = true,
+					charge = "skill.ranger_snare_charge",
+				},
+				moonfall = {
+					vfx = "skill.tempest_ultimate",
+					cast = "target",
+					impact = "strike",
+					wide = 1.5,
+					eachHit = "hit.arrow",
+					charge = "skill.ranger_rain_charge",
+				},
+				-- Iron-bound Focus: a plain chill.
+				chill_burst = {
+					vfx = "skill.cghow_ice_energy",
+					cast = "middle",
+					impact = "impact",
+					charge = "skill.frost_charge",
+				},
+				-- Prism Focus: prism light.
+				prism_frost = {
+					vfx = "skill.cghow_cube_dissolve",
+					cast = "middle",
+					impact = "peak",
+					wide = 1.5,
+					charge = "skill.frost_charge",
+				},
+				prism_lance = {
+					vfx = "skill.cghow_laser",
+					cast = "target",
+					impact = "fire",
+					ownHit = true,
+					charge = "skill.mage_lance_charge",
+				},
+				-- Mythic Focus: the void.
+				void_frost = {
+					vfx = "skill.void_singularity",
+					cast = "middle",
+					impact = "strike",
+					charge = "skill.frost_charge",
+				},
+				void_lance = {
+					vfx = "skill.cghow_hand_beam",
+					cast = "target",
+					impact = "fire",
+					ownHit = true,
+					charge = "skill.mage_lance_charge",
+				},
+				comet = {
+					vfx = "skill.cghow_meteor",
+					cast = "target",
+					impact = "impact",
+					wide = 1.5,
+					ownHit = true,
+					charge = "skill.mage_meteor_windup",
+				},
+				-- Astral Scepter: stars and the astral.
+				astral_frost = {
+					vfx = "skill.cghow_energy_tendrils",
+					cast = "middle",
+					impact = "peak",
+					wide = 1.5,
+					charge = "skill.frost_charge",
+				},
+				astral_lance = {
+					vfx = "skill.cghow_twisted_ribbon",
+					cast = "target",
+					impact = "impact",
+					ownHit = true,
+					charge = "skill.mage_lance_charge",
+				},
+				astral_meteor = {
+					vfx = "skill.cghow_energy_ball",
+					cast = "target",
+					impact = "impact",
+					wide = 1.6,
+					ownHit = true,
+					charge = "skill.mage_meteor_windup",
+				},
+				-- Iron-shod Staff: a ring of leaves.
+				healing_circle = {
+					vfx = "skill.healer_ring_windup",
+					cast = "middle",
+					impact = "bloom",
+					charge = "skill.renewal_charge",
+				},
+				-- Enchanted Staff: the moon.
+				moonlit_ring = {
+					vfx = "skill.summon_call",
+					cast = "middle",
+					impact = "peak",
+					charge = "skill.renewal_charge",
+				},
+				enchanted_ward = {
+					vfx = "burst.ether_burst",
+					cast = "each",
+					impact = "peak",
+					charge = "skill.healer_ward_charge",
+				},
+				-- Lifebloom Staff: flowers.
+				petal_ring = {
+					vfx = "burst.cghow_lotus_bloom",
+					cast = "middle",
+					impact = "peak",
+					charge = "skill.renewal_charge",
+				},
+				petal_ward = {
+					vfx = "skill.origami_charge",
+					cast = "each",
+					impact = "peak",
+					charge = "skill.healer_ward_charge",
+				},
+				lifebloom_sanctuary = {
+					vfx = "skill.sanctuary_charge",
+					cast = "middle",
+					impact = "peak",
+					wide = 1.6,
+					charge = "skill.healer_sanctuary_charge",
+				},
+				-- Everbloom Staff: the tree and the spring.
+				spring_ring = {
+					vfx = "burst.cghow_butterfly_burst",
+					cast = "middle",
+					impact = "peak",
+					charge = "skill.renewal_charge",
+				},
+				bark_ward = {
+					vfx = "skill.earth_charge",
+					cast = "each",
+					impact = "peak",
+					charge = "skill.healer_ward_charge",
+				},
+				everbloom_grove = {
+					vfx = "skill.earth_rupture",
+					cast = "middle",
+					impact = "impact",
+					wide = 1.6,
+					charge = "skill.healer_sanctuary_charge",
+				},
+				-- Iron Kit: steel.
+				iron_tonic = {
+					vfx = "skill.battle_focus",
+					cast = "each",
+					impact = "peak",
+					charge = "skill.alchemist_tonic_charge",
+				},
+				-- Alchemist's Satchel: fizz and the hex.
+				fizz_tonic = {
+					vfx = "burst.cghow_bubbles",
+					cast = "each",
+					impact = "peak",
+					charge = "skill.alchemist_tonic_charge",
+				},
+				hex_flask = {
+					vfx = "skill.bat_swarm",
+					cast = "target",
+					impact = "impact",
+					hitVfx = "hit.curse",
+					charge = "skill.alchemist_curse_charge",
+				},
+				-- Philosopher's Kit: gold, transmutation.
+				philosophers_draught = {
+					vfx = "skill.chains_charge",
+					cast = "each",
+					impact = "peak",
+					charge = "skill.alchemist_tonic_charge",
+				},
+				gilded_curse = {
+					vfx = "skill.polar_lockstep",
+					cast = "target",
+					impact = "lock",
+					hitVfx = "hit.curse",
+					charge = "skill.alchemist_curse_charge",
+				},
+				transmutation = {
+					vfx = "burst.cghow_disintegrate",
+					cast = "middle",
+					impact = "peak",
+					wide = 1.5,
+					charge = "skill.alchemist_catalyst_charge",
+				},
+				-- Grand Elixir Pack: the grandest brews.
+				grand_tonic = {
+					vfx = "skill.cghow_attack_charge",
+					cast = "each",
+					impact = "peak",
+					charge = "skill.alchemist_tonic_charge",
+				},
+				grand_hex = {
+					vfx = "skill.shadow_charge",
+					cast = "target",
+					impact = "peak",
+					hitVfx = "hit.curse",
+					charge = "skill.alchemist_curse_charge",
+				},
+				grand_catalyst = {
+					vfx = "burst.cghow_anime_explosion",
+					cast = "middle",
+					impact = "peak",
+					wide = 1.5,
+					charge = "skill.alchemist_catalyst_charge",
+				},
 			},
 			-- A Legendary weapon's trait going off (a "trait" event of Combat): its flourish on the slime, and its name.
 			Traits = {
@@ -543,6 +934,17 @@ return {
 						royal_slam = "goo",
 						goo_tide = "goo",
 						facet_quake = "goo",
+						-- the weapons' own slowing skills (Classes.Weapons)
+						rune_cleave = "roots",
+						frost_bash = "frost",
+						sticky_slam = "goo",
+						whisper_snare = "sting",
+						star_pin = "sting",
+						moon_snare = "roots",
+						chill_burst = "frost",
+						prism_frost = "frost",
+						void_frost = "goo",
+						astral_frost = "frost",
 					},
 				},
 				-- Squad Tonic: the swords of the attack buff rise from everyone it makes stronger

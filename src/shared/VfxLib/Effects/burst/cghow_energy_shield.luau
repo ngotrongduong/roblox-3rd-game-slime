@@ -1,0 +1,185 @@
+-- CGHOW Energy Shield: CGHOW's "Ultimate Energy Burst AOE VFX Breakdown" (UE4 Cascade, p_energy_shield, 9gLWxlKCdIs)
+-- rebuilt (2026-11-23, docs/vfx/references/cghow/70-energy-shield.md). A dome of golden fire bursts up out of the floor
+-- with a flash, a bright ring racing out round its foot, sparks and rocks flying; then a pillar of fire stands up out
+-- of it, red-orange strands spiralling up round it as it turns, a shaft of light at its heart, smoke turning at its foot.
+-- His dome and cylinders are meshes with a fire material; here the aura dome's half sphere wearing the fire tornado's
+-- streaks (`fire_dome`) and the tornado's funnel drawn up tall wearing the flame wisps' strands (`fire_spiral`: his two
+-- cylinders and two spirals in one shell, its strands winding up it as it spins). A burst holds 6 emitters: his
+-- distortion, second smoke and second ring are left out.
+local FIRE = { { 0, { 255, 240, 190 } }, { 0.4, { 255, 160, 50 } }, { 1, { 220, 60, 20 } } }
+local GROUND = -2.5
+local RISE = 0.25 -- (the pillar stands up out of the dome)
+
+return {
+	id = "burst.cghow_energy_shield",
+	name = "Energy Shield",
+	kind = "burst",
+	tier = "heavy",
+	host = "any",
+	refHeight = 5,
+	tags = { "cghow", "tutorial", "fire", "dome", "pillar", "spiral", "aoe", "nova", "orange", "gold" },
+	blend = "additive",
+	palette = {},
+	tintable = false,
+	markers = { impact = 0, rise = RISE, peak = RISE + 0.35 },
+	bodies = {
+		{
+			-- the dome of fire bursting up out of the floor, turning
+			model = "fire_dome",
+			at = { 0, GROUND, 0 },
+			size = 2,
+			life = 1.3,
+			spin = 0.4,
+			grow = { { 0, 0.3 }, { 0.12, 1.3 }, { 1, 1.45 } },
+			transparency = { { 0, 0.05 }, { 0.5, 0.2 }, { 1, 1 } },
+		},
+		{
+			-- the pillar of fire standing up out of it, its strands spiralling up as it turns
+			model = "fire_spiral",
+			at = { 0, GROUND, 0 },
+			size = 1,
+			delay = RISE,
+			life = 1.5,
+			emerge = 0.25,
+			spin = 1.4,
+			transparency = { { 0, 0 }, { 0.6, 0.1 }, { 1, 1 } },
+		},
+	},
+	beams = {
+		{
+			-- a shaft of light at the pillar's heart
+			name = "heart",
+			texture = "beam_light_shafts",
+			colors = { { 255, 225, 150 }, { 255, 120, 40 } },
+			from = { 0, GROUND, 0 },
+			to = { 0, GROUND + 8, 0 },
+			width = { 2.4, 1.6 },
+			delay = RISE,
+			life = 1.4,
+			emerge = 0.25,
+			speed = 1.5,
+			transparency = { { 0, 0.2 }, { 0.7, 0.35 }, { 1, 1 } },
+			face = true,
+			glow = 1.4,
+		},
+	},
+	pieces = {
+		{
+			-- the flash as the dome bursts
+			name = "flash",
+			texture = "impact_star",
+			color = FIRE,
+			at = "feet",
+			offset = { 0, 1, 0 },
+			count = 1,
+			life = { 0.25, 0.25 },
+			size = { { 0, 4 }, { 1, 9 } },
+			transparency = { { 0, 0.1 }, { 1, 1 } },
+			rotation = { -180, 180 },
+			lightEmission = 1,
+			brightness = 3,
+			zOffset = 2,
+		},
+		{
+			-- a bright ring racing out flat round the dome's foot, turning
+			name = "ring",
+			texture = "ring_rays",
+			color = FIRE,
+			at = "ground",
+			flat = true,
+			count = 1,
+			life = { 0.7, 0.7 },
+			size = { { 0, 3 }, { 0.3, 9 }, { 1, 11 } },
+			transparency = { { 0, 0 }, { 0.5, 0.3 }, { 1, 1 } },
+			speed = { 0.01, 0.01 },
+			rotation = { -180, 180 },
+			rotSpeed = { 90, 90 },
+			lightEmission = 1,
+			brightness = 2.5,
+		},
+		{
+			-- a glow pooled on the floor under the pillar
+			name = "pool",
+			texture = "glow_soft",
+			color = FIRE,
+			at = "ground",
+			flat = true,
+			count = 1,
+			life = { 1.6, 1.6 },
+			size = { { 0, 3 }, { 0.15, 8 }, { 1, 7 } },
+			transparency = { { 0, 0.4 }, { 0.6, 0.5 }, { 1, 1 } },
+			speed = { 0.01, 0.01 },
+			lightEmission = 1,
+			brightness = 1.2,
+		},
+		{
+			-- sparks streaking out and up round it
+			name = "sparks",
+			texture = "ember_streak",
+			color = FIRE,
+			at = "feet",
+			orientation = "VelocityParallel",
+			count = 28,
+			life = { 0.4, 0.8 },
+			size = { { 0, 0.5 }, { 1, 0.1 } },
+			transparency = { { 0, 0 }, { 1, 1 } },
+			speed = { 12, 22 },
+			spread = { 70, 70 },
+			direction = "Top",
+			drag = 1.5,
+			accel = { 0, -20, 0 },
+			lightEmission = 1,
+			brightness = 3,
+		},
+		{
+			-- rocks thrown out of the floor (drawn lava rocks, a random one each)
+			name = "debris",
+			texture = "cg_ember_rocks",
+			role = "keep",
+			at = "feet",
+			count = 8,
+			life = { 0.6, 0.9 },
+			size = { { 0, 0.6 }, { 0.7, 0.5 }, { 1, 0.2 } },
+			transparency = { { 0, 0 }, { 0.85, 0 }, { 1, 1 } },
+			speed = { 10, 16 },
+			spread = { 60, 60 },
+			direction = "Top",
+			accel = { 0, -40, 0 },
+			rotation = { -180, 180 },
+			rotSpeed = { -300, 300 },
+			flipbook = { layout = "Grid2x2", mode = "Loop", fps = { 0, 0 }, random = true },
+			lightEmission = 0,
+			lightInfluence = 0.25,
+			brightness = 1.2,
+		},
+		{
+			-- smoke turning at its foot
+			name = "smoke",
+			texture = "smoke_cloud_soft",
+			color = { { 0, { 120, 85, 65 } }, { 1, { 55, 45, 45 } } },
+			at = "feet",
+			count = 6,
+			delay = 0.05,
+			life = { 1, 1.4 },
+			size = { { 0, 2 }, { 1, 4.5 } },
+			transparency = { { 0, 0.5 }, { 1, 1 } },
+			speed = { 5, 8 },
+			spread = { 85, 10 },
+			direction = "Top",
+			drag = 3,
+			rotation = { -180, 180 },
+			rotSpeed = { 40, 80 },
+			lightEmission = 0,
+			lightInfluence = 0.6,
+			zOffset = -1,
+			secondary = true,
+		},
+	},
+	light = { color = { 255, 150, 60 }, range = 18, keys = { { 0, 4 }, { 0.3, 2 }, { 1.6, 0 } } },
+	source = {
+		from = "CGHOW, Ultimate Energy Burst AOE VFX Breakdown, UE4 Cascade (youtube.com/watch?v=9gLWxlKCdIs), rebuilt 2026-11-23",
+		art = "the library's Blender dome and tornado funnel (tools/blender/dome.py, tornado.py) in ChatGPT pictures drawn for the library (cg_fire_funnel_paint_clear, cg_flame_wisp_strip_clear, cg_ember_rocks); free Creator Store pack textures (impact_star, ring_rays, glow_soft, ember_streak, smoke_cloud_soft, beam_light_shafts)",
+		licence = "ChatGPT output owned by the owner; Creator Store free assets (no scripts kept)",
+	},
+	notes = "An area blast at a spot (a hero's ultimate round them, a boss's nova): the dome bursts at once (markers.impact 0) and the pillar stands up at markers.rise (0.25 s). Its shells are 3D: they read from every side and from above.",
+}
