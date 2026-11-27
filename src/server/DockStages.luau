@@ -42,7 +42,7 @@ local BEDS = { "PropPlanterWood", "PropPlanterRiveted", "PropPlanterStone", "Pro
 local ROOM = 6 -- studs round a near-bank piece kept clear of the map's trees and bushes
 -- The Dock's own colours where the shared pieces' paint is the Breeding House's (the owner, 2026-11-24: "tại sao màu
 -- nó lại là màu hồng và trắng?"): the painted era is the boathouse's cream plaster, royal-blue trim and plain timber.
-local OWN = {
+local OWN: { [string]: { [number]: { any } } } = {
 	Paint = { [2] = { Color3.fromRGB(248, 226, 208), Enum.Material.Plaster } },
 	Trim = { [2] = { Color3.fromRGB(66, 88, 206), Enum.Material.Wood } },
 	Wood = { [2] = { Color3.fromRGB(150, 104, 62), Enum.Material.Wood } },
@@ -67,7 +67,7 @@ function DockStages.build(area: Instance, frame: CFrame, level: number): Model
 	from(6, { BOAT_AT })
 	from(7, { REST_AT })
 	from(8, { BOLLARDS[2] })
-	local beds = if era == 5 then BEDS_X5 else BEDS_X
+	local beds: { number } = if era == 5 then BEDS_X5 else BEDS_X
 	from(9, { { beds[1], BEDS_Z }, { beds[2], BEDS_Z } })
 	-- where the landmark or a piece stands, any tree or bush goes
 	local x0, x1, z0, z1 = Boathouse.footprint(level)

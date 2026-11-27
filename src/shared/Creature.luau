@@ -1,13 +1,12 @@
 -- Carried over from Egg Heist (C:\roblox 2nd game, the owner's earlier game; its docs/MOTION.md, Part 2, says how a
--- module is written): the dungeon's monsters are his Egg Heist creatures, moved by their own motion (client
--- CreatureRig plays them).
--- One module an animal: `Shared.Creatures.<name>` holds the joint map of ONE model and its own motion,
--- built from Shared.MotionKit. This is the little there is between such a module and whoever plays it.
+-- module is written). One module an animal: `Shared.Creatures.<name>` holds the joint map of ONE model and its own
+-- motion, built from Shared.MotionKit; client CreatureRig plays it. This is the little there is between such a module
+-- and whoever plays it.
 --
--- The name of a module is the name of its model: `pet_<SpeciesId>` or `boss_<zoneId>`. Nobody lists them:
--- on Roblox a module is found in the folder by its name, in Lune the tests and the tools read the folder and
--- hand each over (`register`). A creature that has no module moves by the generic reader (Shared.RigMotion),
--- as before.
+-- No module is in the game now: the monsters are uploaded meshes moved by their clips (Shared.MonsterClips,
+-- client/ClipRig), and the Egg Heist pets' and bosses' modules went in the clean-up of 2026-11-27 (git history has
+-- them). A look that names a `motion` again needs its module back in src/shared/Creatures. On Roblox a module is
+-- found in that folder by its name; in Lune the tests hand each over (`register`).
 --
 -- What a module is:
 --   map       the joint map of its skinned model (MotionKit: `rig`), or

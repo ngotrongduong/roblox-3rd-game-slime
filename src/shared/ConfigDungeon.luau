@@ -2492,9 +2492,9 @@ return {
 	-- hover is in its moves), `shadow` for the mini-bosses and bosses, `turn` the degrees it is turned about its height so
 	-- its face looks where it goes (a few models came turned, as the concept pictures were three-quarter views; + brings a
 	-- face that looks to its left to the front), `material` the real surface under its picture when Fabric
-	-- (Config.Weapons.Real.Monster) does not fit it (moss, bark; never plastic, the owner 2026-11-26). A look may instead name an Egg Heist creature
-	-- (`model` in ReplicatedStorage.MonsterKit moved by its `motion` module, shared/Creatures and client/CreatureRig, with
-	-- `hover`, `bob` and `bobHz` for a flyer) or `pieces` (rigid pieces turned about their joints, shared/MonsterMotion).
+	-- (Config.Weapons.Real.Monster) does not fit it (moss, bark; never plastic, the owner 2026-11-26). A look may instead name `pieces`
+	-- (rigid pieces turned about their joints, shared/MonsterMotion). (An Egg Heist creature, `model` + `motion`, is no
+	-- longer possible: its modules and ReplicatedStorage.MonsterKit left the game in the clean-up of 2026-11-27.)
 	-- Every look's `height` (and its hover) is drawn this many times bigger: the monsters read small beside the 3-stud
 	-- slimes in a fight at the player's camera (2026-11-09). `Big` is for the looks with `shadow` (minibosses and
 	-- bosses), which are already tall.

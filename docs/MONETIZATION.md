@@ -148,3 +148,61 @@ an emitter budget, off under a low effects setting.
 
 The wheel gains a "Style Box" slice (2%, taken from the small coins slice) that gives one Epic item of the box's
 list, shown with its odds. Robux items are developer products (one more copy each buy).
+
+## 7. Pre-launch review, 2026-11-27 (PROPOSED, AWAITING THE OWNER'S APPROVAL)
+
+Nothing in this section is created on Roblox or written into `Config.Robux` until the owner says yes (skill
+`robux-products`).
+
+### 7.1 The 22 approved goods against today's game
+
+All 22 of §2 still work with the game as it is now: `tools\check.ps1` passes (930 tests, `purchases`, `luck`, `wheel`
+among them). Checked by reading the code:
+
+- VIP's coins x1.5 reaches every coin source added since 2026-11-06: Dungeon and World Boss pay through
+  `Zombies.payReward`, sales through `Shop`, rewards through `Rewards`, all via `Boosts.earn`. Robux gold never does.
+- Extra Team / Extra Team Plus: `Config.Zombies.Teams` is still 6, the village still opens 4 (`TeamOpensAt`).
+- Bigger Ranch: `FarmState` adds `Boosts.extraSlots` to the population limit.
+- Starter Pack's 5 Iron Ore: `ore` is still a material (`Config.Dungeon` items).
+- Spins are paid random items: hidden where `PolicyService` restricts them (`Products.paidRandom`).
+- All 22 still have `id = 0` (shown as SOON). The release build refuses any test switch that is on.
+
+Pictures: every good has its in-game icon (`art/icons/*.png`, ids in `ConfigUi`), but they are **256 x 256**. The
+Creator Hub wants **512 x 512**. Before creating: the 16 icons again at 512 (ChatGPT, skill `chatgpt-art`, the same
+pictures larger). Also three icons of their own for Luck x2 / x4 / x8 (a clover, a horseshoe, a star; today all three
+wear the luck potion).
+
+### 7.2 New goods proposed
+
+Each one only saves time or adds room. None sells power against the grind the owner wants (rare drops, dungeon
+difficulty, weapons).
+
+| Name | Kind | Robux | Gives | Why |
+|---|---|---|---|---|
+| Big Vault | pass | 99 | the village holds 2 x the coins (`CoinCap`) and keeps earning offline 16 h instead of 8 h (`OfflineCapSeconds`) | the classic idle-farm pass: for players who come back once a day |
+| Bigger Ranch Plus | pass | 129 | +50 more slime slots (needs Bigger Ranch; +100 in all) | the same ladder as the two team passes |
+| Boost Trio | product | 59 | Luck, Gold and Hatch Potion, 30 min each, at once | the three potions bought apart cost 77: the card shows "Save 23%", computed from those prices |
+
+Code needed after a yes (small): two pass fields read by `Boosts` (`vault`, a second `slots` pass with `requires`), a
+`bundle` list in a product read by `Products.grant`, icons for the three.
+
+### 7.3 Cosmetics, already approved (§6), not built
+
+The six Legendary items of §6 (Phoenix Wings 199, Crystal Wings 199, Galaxy Aura 149, Rainbow Aura 149, Rainbow Trail
+99, Comet Trail 99) are the best Robux that sell no power at all, but nothing of §6 exists in the code yet (no
+wardrobe, no slots, no effects). It is a big build of its own (effects from the VFX library, skill `roblox-vfx-craft`).
+The owner decides whether it comes before launch or after.
+
+### 7.4 Left out on purpose
+
+- Weapons, gear and their materials (beyond the Starter Pack's 5 Iron Ore): weapons are never Robux
+  (`docs/WEAPONS.md`).
+- Arena tickets (10 a day): more attacks for Robux would buy rank on a shared ladder.
+- Reviving a dead slime: food already does it within 15 minutes, and a pay-or-lose-it offer feels unkind.
+- New loot boxes: the wheel's spins are the only paid random item.
+- Skipping dungeon levels or the World Boss.
+
+### 7.5 The owner's own settings (Creator Hub, never Claude)
+
+Private servers (50 Robux a month, §2), Premium Payouts, the group id for the group gift (`Config.Social.GroupId` is
+0), and at publish: shut down all servers (the save shape changed since the last publish).

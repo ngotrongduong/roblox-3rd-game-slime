@@ -54,7 +54,8 @@ end
 -- One map's lane. `look` = { colors, see, glow, ring = { texture, colors, glow }, light = colors }.
 local function lane(look, wide, line)
 	local beams = {}
-	for index, span in if line then SPANS else CONE_SPANS do
+	local spans: { { number } } = if line then SPANS else CONE_SPANS
+	for index, span in spans do
 		table.insert(beams, {
 			name = "oval" .. index,
 			texture = "glow_disc_b",

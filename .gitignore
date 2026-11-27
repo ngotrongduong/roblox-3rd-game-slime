@@ -35,3 +35,5 @@ art/models/GooLineage_Free_Asset_Library_Curated/
 # Whole free packs kept for later (Kenney, Quaternius; CC0): too big for the repo, taken into the game piece by piece.
 art/library/
 *.zip
+# Work files set aside by a clean-up (old place backups, check renders): kept on disk, never in the repo.
+_archive/

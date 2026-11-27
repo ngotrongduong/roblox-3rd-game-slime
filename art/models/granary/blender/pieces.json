@@ -13187,79 +13187,79 @@
   "objects": {
    "FruitTree1_Bark": {
     "size_studs_xyz": [
-     4.486,
-     9.769,
-     4.495
+     4.873,
+     8.321,
+     4.878
     ],
     "centre_studs_xyz": [
      0.141,
-     4.885,
-     0.002
+     4.161,
+     0.001
     ],
-    "triangles": 236,
+    "triangles": 324,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 6.292
+    "signed_volume": 9.955
    },
    "FruitTree1_Leaf": {
     "size_studs_xyz": [
-     9.479,
-     6.75,
-     9.753
+     9.432,
+     5.932,
+     9.231
     ],
     "centre_studs_xyz": [
-     0.142,
-     9.447,
-     0.072
+     0.156,
+     9.682,
+     0.193
     ],
-    "triangles": 648,
+    "triangles": 608,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 14.314
+    "signed_volume": 223.424
    },
    "FruitTree1_Leaf2": {
     "size_studs_xyz": [
-     7.434,
-     5.811,
-     7.101
+     9.131,
+     3.235,
+     8.372
     ],
     "centre_studs_xyz": [
-     0.173,
-     9.301,
-     0.13
+     0.026,
+     8.567,
+     -0.006
     ],
-    "triangles": 264,
+    "triangles": 420,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 80.374
+    "signed_volume": 55.451
    },
    "FruitTree1_Fruit": {
     "size_studs_xyz": [
-     9.136,
-     10.529,
-     9.179
+     8.55,
+     11.506,
+     8.675
     ],
     "centre_studs_xyz": [
-     0.087,
-     5.581,
-     -0.042
+     0.448,
+     6.069,
+     0.264
     ],
-    "triangles": 308,
+    "triangles": 660,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 0.636
+    "signed_volume": 0.925
    },
    "FruitTree1_Wood": {
     "size_studs_xyz": [
@@ -13300,107 +13300,107 @@
     "signed_volume": 0.342
    }
   },
-  "triangles": 1716
+  "triangles": 2272
  },
  "FruitTree2": {
   "objects": {
-   "FruitTree2_Bark": {
-    "size_studs_xyz": [
-     6.208,
-     10.042,
-     4.044
-    ],
-    "centre_studs_xyz": [
-     1.084,
-     5.021,
-     0.0
-    ],
-    "triangles": 252,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 4.238
-   },
    "FruitTree2_Trim": {
     "size_studs_xyz": [
-     5.393,
-     6.985,
-     1.91
+     2.358,
+     2.86,
+     2.479
     ],
     "centre_studs_xyz": [
-     2.044,
-     3.471,
-     -0.303
+     0.044,
+     1.43,
+     0.044
     ],
-    "triangles": 136,
+    "triangles": 116,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 2.252
+    "signed_volume": 5.048
+   },
+   "FruitTree2_Bark": {
+    "size_studs_xyz": [
+     4.384,
+     8.597,
+     4.388
+    ],
+    "centre_studs_xyz": [
+     -0.001,
+     4.298,
+     0.001
+    ],
+    "triangles": 324,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 7.213
    },
    "FruitTree2_Leaf": {
     "size_studs_xyz": [
-     8.585,
-     6.649,
-     9.069
+     8.44,
+     5.227,
+     8.349
     ],
     "centre_studs_xyz": [
-     -0.034,
-     9.563,
-     -0.049
+     0.007,
+     10.016,
+     0.1
     ],
-    "triangles": 648,
+    "triangles": 608,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 10.724
+    "signed_volume": 143.411
    },
    "FruitTree2_Leaf2": {
     "size_studs_xyz": [
-     6.866,
-     5.051,
-     7.295
+     7.8,
+     3.022,
+     8.2
     ],
     "centre_studs_xyz": [
-     0.022,
-     9.412,
-     0.319
+     -0.014,
+     8.857,
+     0.138
     ],
-    "triangles": 264,
+    "triangles": 420,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 54.557
+    "signed_volume": 44.494
    },
    "FruitTree2_Fruit": {
     "size_studs_xyz": [
-     8.19,
-     3.382,
-     8.033
+     8.144,
+     4.784,
+     8.077
     ],
     "centre_studs_xyz": [
-     0.018,
-     8.814,
-     -0.115
+     0.011,
+     9.611,
+     0.116
     ],
-    "triangles": 336,
+    "triangles": 576,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 0.238
+    "signed_volume": 0.802
    }
   },
-  "triangles": 1636
+  "triangles": 2044
  },
  "FruitTree3": {
   "objects": {
@@ -13444,22 +13444,22 @@
    },
    "FruitTree3_Bark": {
     "size_studs_xyz": [
-     4.563,
-     10.069,
-     4.48
+     4.818,
+     8.498,
+     4.828
     ],
     "centre_studs_xyz": [
-     -0.062,
-     5.664,
-     -0.163
+     -0.001,
+     4.878,
+     0.002
     ],
-    "triangles": 268,
+    "triangles": 324,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 4.22
+    "signed_volume": 5.89
    },
    "FruitTree3_Iron": {
     "size_studs_xyz": [
@@ -13482,63 +13482,63 @@
    },
    "FruitTree3_Leaf": {
     "size_studs_xyz": [
-     10.017,
-     6.462,
-     10.274
+     9.698,
+     5.951,
+     9.856
     ],
     "centre_studs_xyz": [
-     0.015,
-     10.313,
-     -0.107
+     0.012,
+     10.873,
+     0.147
     ],
-    "triangles": 600,
+    "triangles": 608,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 12.368
+    "signed_volume": 242.699
    },
    "FruitTree3_Leaf2": {
     "size_studs_xyz": [
-     8.038,
-     5.629,
-     7.3
+     8.82,
+     3.705,
+     9.404
     ],
     "centre_studs_xyz": [
-     -0.026,
-     10.067,
-     0.007
+     -0.117,
+     9.54,
+     0.109
     ],
-    "triangles": 248,
+    "triangles": 420,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 90.228
+    "signed_volume": 84.253
    },
    "FruitTree3_Fruit": {
     "size_studs_xyz": [
-     9.108,
-     3.953,
-     9.071
+     8.63,
+     5.149,
+     9.61
     ],
     "centre_studs_xyz": [
-     -0.02,
-     9.505,
-     -0.075
+     0.131,
+     10.332,
+     0.127
     ],
-    "triangles": 252,
+    "triangles": 576,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 0.174
+    "signed_volume": 0.853
    }
   },
-  "triangles": 1764
+  "triangles": 2324
  },
  "FruitTree4": {
   "objects": {
@@ -13639,82 +13639,82 @@
    },
    "FruitTree4_Bark": {
     "size_studs_xyz": [
-     3.807,
-     6.106,
-     3.825
+     4.168,
+     4.914,
+     4.184
     ],
     "centre_studs_xyz": [
-     0.002,
-     5.856,
-     0.001
+     0.005,
+     5.26,
+     0.004
     ],
-    "triangles": 222,
+    "triangles": 324,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 1.169
+    "signed_volume": 5.089
    },
    "FruitTree4_Leaf": {
     "size_studs_xyz": [
-     8.347,
-     5.719,
-     8.802
+     8.407,
+     5.335,
+     8.205
     ],
     "centre_studs_xyz": [
-     0.111,
-     8.64,
-     0.026
+     0.302,
+     8.878,
+     -0.017
     ],
-    "triangles": 560,
+    "triangles": 608,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 11.037
+    "signed_volume": 146.481
    },
    "FruitTree4_Leaf2": {
     "size_studs_xyz": [
-     6.387,
-     4.772,
-     6.167
+     7.655,
+     2.858,
+     7.287
     ],
     "centre_studs_xyz": [
-     -0.085,
-     8.478,
-     0.008
+     -0.287,
+     7.945,
+     -0.039
     ],
-    "triangles": 240,
+    "triangles": 420,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 51.004
+    "signed_volume": 37.416
    },
    "FruitTree4_Fruit": {
     "size_studs_xyz": [
-     7.923,
-     3.506,
-     7.901
+     8.155,
+     4.826,
+     8.036
     ],
     "centre_studs_xyz": [
-     -0.033,
-     8.027,
-     0.08
+     0.324,
+     8.572,
+     -0.018
     ],
-    "triangles": 196,
+    "triangles": 576,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 0.493
+    "signed_volume": 0.853
    }
   },
-  "triangles": 1772
+  "triangles": 2482
  },
  "FruitTree5": {
   "objects": {
@@ -13777,82 +13777,82 @@
    },
    "FruitTree5_Bark": {
     "size_studs_xyz": [
-     0.297,
-     3.432,
-     0.343
+     3.818,
+     4.523,
+     3.828
     ],
     "centre_studs_xyz": [
-     0.0,
-     4.004,
-     0.0
+     -0.001,
+     4.492,
+     0.002
     ],
-    "triangles": 20,
+    "triangles": 324,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 0.221
+    "signed_volume": 3.233
    },
    "FruitTree5_Leaf": {
     "size_studs_xyz": [
-     7.487,
-     7.036,
-     7.472
+     7.095,
+     5.154,
+     6.976
     ],
     "centre_studs_xyz": [
-     -0.061,
-     7.573,
-     -0.007
+     -0.039,
+     8.075,
+     -0.032
     ],
-    "triangles": 720,
+    "triangles": 608,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 11.803
+    "signed_volume": 96.819
    },
    "FruitTree5_Leaf2": {
     "size_studs_xyz": [
-     6.277,
-     6.277,
-     6.277
+     6.911,
+     2.859,
+     6.34
     ],
     "centre_studs_xyz": [
-     0.0,
-     7.293,
-     0.0
+     -0.021,
+     7.005,
+     -0.059
     ],
-    "triangles": 48,
+    "triangles": 420,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 99.519
+    "signed_volume": 29.358
    },
    "FruitTree5_Fruit": {
     "size_studs_xyz": [
-     6.453,
-     3.729,
-     6.305
+     6.743,
+     4.615,
+     6.471
     ],
     "centre_studs_xyz": [
-     0.009,
-     7.293,
-     0.109
+     -0.007,
+     7.588,
+     -0.178
     ],
-    "triangles": 156,
+    "triangles": 576,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 0.174
+    "signed_volume": 0.955
    }
   },
-  "triangles": 1628
+  "triangles": 2612
  },
  "PotGroup1": {
   "objects": {
@@ -30248,5 +30248,7394 @@
    }
   },
   "triangles": 648
+ },
+ "Cottage1": {
+  "objects": {
+   "Cottage1_Bark": {
+    "size_studs_xyz": [
+     16.7,
+     6.9,
+     1.02
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.95,
+     -0.49
+    ],
+    "triangles": 172,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 9.814
+   },
+   "Cottage1_Bloom": {
+    "size_studs_xyz": [
+     15.193,
+     0.6,
+     0.571
+    ],
+    "centre_studs_xyz": [
+     0.029,
+     2.75,
+     -0.55
+    ],
+    "triangles": 40,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.171
+   },
+   "Cottage1_Glow": {
+    "size_studs_xyz": [
+     16.1,
+     14.725,
+     3.255
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.088,
+     -1.628
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.143
+   },
+   "Cottage1_Iron": {
+    "size_studs_xyz": [
+     5.907,
+     11.186,
+     2.91
+    ],
+    "centre_studs_xyz": [
+     -0.027,
+     12.993,
+     -1.845
+    ],
+    "triangles": 184,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.251
+   },
+   "Cottage1_Leaf": {
+    "size_studs_xyz": [
+     16.5,
+     0.3,
+     0.8
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.45,
+     -0.5
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.584
+   },
+   "Cottage1_Paint": {
+    "size_studs_xyz": [
+     22.88,
+     23.065,
+     33.6
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     11.533,
+     11.8
+    ],
+    "triangles": 88,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 847.657
+   },
+   "Cottage1_Stone": {
+    "size_studs_xyz": [
+     26.58,
+     30.02,
+     34.5
+    ],
+    "centre_studs_xyz": [
+     1.55,
+     15.01,
+     11.65
+    ],
+    "triangles": 764,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 484.082
+   },
+   "Cottage1_Straw": {
+    "size_studs_xyz": [
+     28.18,
+     20.227,
+     37.766
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     15.587,
+     13.083
+    ],
+    "triangles": 1004,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3762.83
+   },
+   "Cottage1_Wood": {
+    "size_studs_xyz": [
+     23.88,
+     22.982,
+     35.95
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     11.491,
+     12.775
+    ],
+    "triangles": 1369,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 256.477
+   }
+  },
+  "triangles": 3789
+ },
+ "Cottage2": {
+  "objects": {
+   "Cottage2_Bark": {
+    "size_studs_xyz": [
+     16.7,
+     6.9,
+     1.02
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.95,
+     -0.49
+    ],
+    "triangles": 172,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 9.814
+   },
+   "Cottage2_Bloom": {
+    "size_studs_xyz": [
+     15.193,
+     0.6,
+     0.571
+    ],
+    "centre_studs_xyz": [
+     0.029,
+     2.75,
+     -0.55
+    ],
+    "triangles": 40,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.171
+   },
+   "Cottage2_Clay": {
+    "size_studs_xyz": [
+     3.4,
+     29.4,
+     3.5
+    ],
+    "centre_studs_xyz": [
+     12.99,
+     14.7,
+     8.6
+    ],
+    "triangles": 612,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 329.979
+   },
+   "Cottage2_Egg2": {
+    "size_studs_xyz": [
+     27.156,
+     25.763,
+     36.429
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     12.882,
+     12.615
+    ],
+    "triangles": 3131,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 8235.848
+   },
+   "Cottage2_Glow": {
+    "size_studs_xyz": [
+     16.1,
+     14.725,
+     3.255
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.088,
+     -1.628
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.143
+   },
+   "Cottage2_Iron": {
+    "size_studs_xyz": [
+     0.6,
+     2.5,
+     0.6
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.65,
+     -3.0
+    ],
+    "triangles": 84,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.128
+   },
+   "Cottage2_Leaf": {
+    "size_studs_xyz": [
+     16.5,
+     0.3,
+     0.8
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.45,
+     -0.5
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.584
+   },
+   "Cottage2_Paint": {
+    "size_studs_xyz": [
+     22.96,
+     23.933,
+     33.6
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     11.966,
+     11.8
+    ],
+    "triangles": 628,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 941.187
+   },
+   "Cottage2_Stone": {
+    "size_studs_xyz": [
+     26.58,
+     30.02,
+     34.5
+    ],
+    "centre_studs_xyz": [
+     1.55,
+     15.01,
+     11.65
+    ],
+    "triangles": 152,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 154.103
+   }
+  },
+  "triangles": 4987
+ },
+ "Cottage3": {
+  "objects": {
+   "Cottage3_Bark": {
+    "size_studs_xyz": [
+     16.7,
+     6.9,
+     1.02
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.95,
+     -0.49
+    ],
+    "triangles": 172,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 9.814
+   },
+   "Cottage3_Bloom": {
+    "size_studs_xyz": [
+     15.193,
+     0.6,
+     0.571
+    ],
+    "centre_studs_xyz": [
+     0.029,
+     2.75,
+     -0.55
+    ],
+    "triangles": 40,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.171
+   },
+   "Cottage3_Glow": {
+    "size_studs_xyz": [
+     19.8,
+     14.725,
+     8.955
+    ],
+    "centre_studs_xyz": [
+     -1.85,
+     10.088,
+     1.222
+    ],
+    "triangles": 184,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.49
+   },
+   "Cottage3_Iron": {
+    "size_studs_xyz": [
+     5.907,
+     11.186,
+     2.91
+    ],
+    "centre_studs_xyz": [
+     -0.027,
+     12.993,
+     -1.845
+    ],
+    "triangles": 184,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.251
+   },
+   "Cottage3_Leaf": {
+    "size_studs_xyz": [
+     16.5,
+     0.3,
+     0.8
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.45,
+     -0.5
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.584
+   },
+   "Cottage3_Paint": {
+    "size_studs_xyz": [
+     23.59,
+     16.433,
+     33.6
+    ],
+    "centre_studs_xyz": [
+     -0.355,
+     15.716,
+     11.8
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 350.826
+   },
+   "Cottage3_Stone": {
+    "size_studs_xyz": [
+     26.58,
+     30.02,
+     34.5
+    ],
+    "centre_studs_xyz": [
+     1.55,
+     15.01,
+     11.65
+    ],
+    "triangles": 1780,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1170.588
+   },
+   "Cottage3_Tiles": {
+    "size_studs_xyz": [
+     27.274,
+     18.946,
+     36.593
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     16.341,
+     12.696
+    ],
+    "triangles": 2284,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 8386.198
+   },
+   "Cottage3_Wood": {
+    "size_studs_xyz": [
+     24.11,
+     23.286,
+     34.3
+    ],
+    "centre_studs_xyz": [
+     -0.115,
+     12.093,
+     11.95
+    ],
+    "triangles": 1240,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 107.6
+   }
+  },
+  "triangles": 5968
+ },
+ "Cottage4": {
+  "objects": {
+   "Cottage4_Bark": {
+    "size_studs_xyz": [
+     10.15,
+     6.9,
+     1.02
+    ],
+    "centre_studs_xyz": [
+     3.275,
+     3.95,
+     -0.49
+    ],
+    "triangles": 160,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 7.014
+   },
+   "Cottage4_Bloom": {
+    "size_studs_xyz": [
+     1.993,
+     0.6,
+     0.571
+    ],
+    "centre_studs_xyz": [
+     6.629,
+     2.75,
+     -0.55
+    ],
+    "triangles": 20,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.086
+   },
+   "Cottage4_Brass": {
+    "size_studs_xyz": [
+     17.82,
+     18.566,
+     11.214
+    ],
+    "centre_studs_xyz": [
+     5.93,
+     20.737,
+     4.893
+    ],
+    "triangles": 196,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 7.722
+   },
+   "Cottage4_Clay": {
+    "size_studs_xyz": [
+     26.17,
+     29.4,
+     33.6
+    ],
+    "centre_studs_xyz": [
+     1.605,
+     14.7,
+     11.8
+    ],
+    "triangles": 1520,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1271.209
+   },
+   "Cottage4_Copper": {
+    "size_studs_xyz": [
+     2.78,
+     10.158,
+     7.101
+    ],
+    "centre_studs_xyz": [
+     12.035,
+     13.779,
+     5.29
+    ],
+    "triangles": 236,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.79
+   },
+   "Cottage4_Glass": {
+    "size_studs_xyz": [
+     26.125,
+     7.0,
+     4.694
+    ],
+    "centre_studs_xyz": [
+     1.788,
+     4.9,
+     -1.222
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 156.745
+   },
+   "Cottage4_Glow": {
+    "size_studs_xyz": [
+     9.65,
+     14.725,
+     3.255
+    ],
+    "centre_studs_xyz": [
+     3.225,
+     10.088,
+     -1.628
+    ],
+    "triangles": 104,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.48
+   },
+   "Cottage4_Goo": {
+    "size_studs_xyz": [
+     25.505,
+     4.8,
+     4.087
+    ],
+    "centre_studs_xyz": [
+     1.847,
+     4.1,
+     -1.288
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 70.403
+   },
+   "Cottage4_Iron": {
+    "size_studs_xyz": [
+     26.89,
+     23.736,
+     34.3
+    ],
+    "centre_studs_xyz": [
+     1.505,
+     11.868,
+     11.95
+    ],
+    "triangles": 1468,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 236.704
+   },
+   "Cottage4_Leaf": {
+    "size_studs_xyz": [
+     3.3,
+     0.3,
+     0.8
+    ],
+    "centre_studs_xyz": [
+     6.6,
+     2.45,
+     -0.5
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.792
+   },
+   "Cottage4_Steel": {
+    "size_studs_xyz": [
+     26.356,
+     18.895,
+     36.029
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     16.315,
+     12.415
+    ],
+    "triangles": 1978,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 7641.927
+   },
+   "Cottage4_Stone": {
+    "size_studs_xyz": [
+     23.48,
+     1.4,
+     34.5
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.7,
+     11.65
+    ],
+    "triangles": 128,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 172.099
+   }
+  },
+  "triangles": 5966
+ },
+ "Cottage5": {
+  "objects": {
+   "Cottage5_Bark": {
+    "size_studs_xyz": [
+     16.7,
+     6.9,
+     1.02
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.95,
+     -0.49
+    ],
+    "triangles": 172,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 9.814
+   },
+   "Cottage5_Bloom": {
+    "size_studs_xyz": [
+     15.193,
+     0.6,
+     0.571
+    ],
+    "centre_studs_xyz": [
+     0.029,
+     2.75,
+     -0.55
+    ],
+    "triangles": 40,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.171
+   },
+   "Cottage5_Egg2": {
+    "size_studs_xyz": [
+     25.956,
+     23.832,
+     35.829
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     18.784,
+     12.315
+    ],
+    "triangles": 1974,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 7580.705
+   },
+   "Cottage5_Glow": {
+    "size_studs_xyz": [
+     19.053,
+     16.425,
+     10.916
+    ],
+    "centre_studs_xyz": [
+     -1.477,
+     10.937,
+     2.203
+    ],
+    "triangles": 384,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.145
+   },
+   "Cottage5_Gold": {
+    "size_studs_xyz": [
+     26.83,
+     29.435,
+     32.6
+    ],
+    "centre_studs_xyz": [
+     1.425,
+     17.182,
+     13.0
+    ],
+    "triangles": 1937,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": -207.504
+   },
+   "Cottage5_Leaf": {
+    "size_studs_xyz": [
+     16.5,
+     0.3,
+     0.8
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.45,
+     -0.5
+    ],
+    "triangles": 24,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.584
+   },
+   "Cottage5_Marble": {
+    "size_studs_xyz": [
+     26.78,
+     29.4,
+     34.85
+    ],
+    "centre_studs_xyz": [
+     1.3,
+     14.7,
+     11.825
+    ],
+    "triangles": 4268,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2013.064
+   }
+  },
+  "triangles": 8799
+ },
+ "WaterTower1": {
+  "objects": {
+   "WaterTower1_Bark": {
+    "size_studs_xyz": [
+     1.6,
+     25.3,
+     0.4
+    ],
+    "centre_studs_xyz": [
+     5.4,
+     13.15,
+     -0.95
+    ],
+    "triangles": 360,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 10.527
+   },
+   "WaterTower1_Copper": {
+    "size_studs_xyz": [
+     0.6,
+     21.8,
+     7.913
+    ],
+    "centre_studs_xyz": [
+     -5.2,
+     14.4,
+     0.606
+    ],
+    "triangles": 316,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 7.17
+   },
+   "WaterTower1_Gold": {
+    "size_studs_xyz": [
+     1.3,
+     22.13,
+     7.688
+    ],
+    "centre_studs_xyz": [
+     -5.2,
+     14.515,
+     0.344
+    ],
+    "triangles": 192,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.348
+   },
+   "WaterTower1_Iron": {
+    "size_studs_xyz": [
+     13.386,
+     29.17,
+     14.893
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     18.415,
+     6.396
+    ],
+    "triangles": 756,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 49.301
+   },
+   "WaterTower1_Stone": {
+    "size_studs_xyz": [
+     14.3,
+     2.0,
+     19.1
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.0,
+     4.75
+    ],
+    "triangles": 552,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 51.475
+   },
+   "WaterTower1_Straw": {
+    "size_studs_xyz": [
+     15.36,
+     4.2,
+     15.36
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     35.1,
+     7.15
+    ],
+    "triangles": 1664,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 95.145
+   },
+   "WaterTower1_Wood": {
+    "size_studs_xyz": [
+     15.8,
+     33.471,
+     15.8
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     17.564,
+     7.15
+    ],
+    "triangles": 1268,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1914.101
+   }
+  },
+  "triangles": 5108
+ },
+ "WaterTower2": {
+  "objects": {
+   "WaterTower2_Bark": {
+    "size_studs_xyz": [
+     1.6,
+     25.3,
+     0.4
+    ],
+    "centre_studs_xyz": [
+     5.4,
+     13.15,
+     -0.95
+    ],
+    "triangles": 360,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 10.527
+   },
+   "WaterTower2_Copper": {
+    "size_studs_xyz": [
+     0.6,
+     21.8,
+     7.913
+    ],
+    "centre_studs_xyz": [
+     -5.2,
+     14.4,
+     0.606
+    ],
+    "triangles": 316,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 7.17
+   },
+   "WaterTower2_Egg2": {
+    "size_studs_xyz": [
+     15.8,
+     36.391,
+     15.8
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     19.025,
+     7.15
+    ],
+    "triangles": 1420,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1026.888
+   },
+   "WaterTower2_Gold": {
+    "size_studs_xyz": [
+     13.386,
+     29.11,
+     17.343
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     18.005,
+     5.171
+    ],
+    "triangles": 480,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.599
+   },
+   "WaterTower2_Iron": {
+    "size_studs_xyz": [
+     11.3,
+     15.4,
+     2.379
+    ],
+    "centre_studs_xyz": [
+     0.25,
+     12.5,
+     0.139
+    ],
+    "triangles": 84,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.939
+   },
+   "WaterTower2_Paint": {
+    "size_studs_xyz": [
+     15.44,
+     11.4,
+     15.44
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     28.6,
+     7.15
+    ],
+    "triangles": 696,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1226.203
+   },
+   "WaterTower2_Stone": {
+    "size_studs_xyz": [
+     14.3,
+     2.0,
+     19.1
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.0,
+     4.75
+    ],
+    "triangles": 552,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 51.475
+   }
+  },
+  "triangles": 3908
+ },
+ "WaterTower3": {
+  "objects": {
+   "WaterTower3_Bark": {
+    "size_studs_xyz": [
+     7.898,
+     25.8,
+     1.542
+    ],
+    "centre_studs_xyz": [
+     1.999,
+     12.9,
+     0.841
+    ],
+    "triangles": 456,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 12.945
+   },
+   "WaterTower3_Copper": {
+    "size_studs_xyz": [
+     0.6,
+     21.8,
+     5.166
+    ],
+    "centre_studs_xyz": [
+     -5.2,
+     14.4,
+     1.98
+    ],
+    "triangles": 412,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.672
+   },
+   "WaterTower3_Gold": {
+    "size_studs_xyz": [
+     1.3,
+     22.13,
+     4.941
+    ],
+    "centre_studs_xyz": [
+     -5.2,
+     14.515,
+     1.717
+    ],
+    "triangles": 192,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.348
+   },
+   "WaterTower3_Iron": {
+    "size_studs_xyz": [
+     12.751,
+     32.1,
+     13.603
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     16.95,
+     6.724
+    ],
+    "triangles": 868,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 49.039
+   },
+   "WaterTower3_Stone": {
+    "size_studs_xyz": [
+     15.1,
+     22.2,
+     16.753
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     11.1,
+     6.323
+    ],
+    "triangles": 3044,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3229.091
+   },
+   "WaterTower3_Tiles": {
+    "size_studs_xyz": [
+     15.2,
+     3.97,
+     15.2
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     35.235,
+     7.15
+    ],
+    "triangles": 464,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 293.88
+   },
+   "WaterTower3_Wood": {
+    "size_studs_xyz": [
+     15.8,
+     15.849,
+     15.8
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     26.376,
+     7.15
+    ],
+    "triangles": 1416,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1394.071
+   }
+  },
+  "triangles": 6852
+ },
+ "WaterTower4": {
+  "objects": {
+   "WaterTower4_Bark": {
+    "size_studs_xyz": [
+     1.6,
+     25.3,
+     0.4
+    ],
+    "centre_studs_xyz": [
+     5.4,
+     13.15,
+     -0.95
+    ],
+    "triangles": 360,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 10.527
+   },
+   "WaterTower4_Brass": {
+    "size_studs_xyz": [
+     13.867,
+     33.065,
+     17.584
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     19.142,
+     5.292
+    ],
+    "triangles": 1716,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 25.349
+   },
+   "WaterTower4_Copper": {
+    "size_studs_xyz": [
+     10.783,
+     33.7,
+     13.238
+    ],
+    "centre_studs_xyz": [
+     -0.097,
+     20.35,
+     3.281
+    ],
+    "triangles": 800,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 315.959
+   },
+   "WaterTower4_Glass": {
+    "size_studs_xyz": [
+     2.433,
+     6.8,
+     1.069
+    ],
+    "centre_studs_xyz": [
+     -2.49,
+     28.4,
+     1.138
+    ],
+    "triangles": 68,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.288
+   },
+   "WaterTower4_Goo": {
+    "size_studs_xyz": [
+     2.505,
+     6.8,
+     1.244
+    ],
+    "centre_studs_xyz": [
+     -2.423,
+     28.4,
+     1.299
+    ],
+    "triangles": 68,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.345
+   },
+   "WaterTower4_Iron": {
+    "size_studs_xyz": [
+     15.8,
+     32.391,
+     16.1
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     17.025,
+     7.0
+    ],
+    "triangles": 2264,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 708.864
+   },
+   "WaterTower4_Marble": {
+    "size_studs_xyz": [
+     2.297,
+     6.1,
+     1.296
+    ],
+    "centre_studs_xyz": [
+     2.324,
+     28.3,
+     1.539
+    ],
+    "triangles": 96,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.571
+   },
+   "WaterTower4_Steel": {
+    "size_studs_xyz": [
+     12.3,
+     2.9,
+     12.3
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     34.55,
+     7.15
+    ],
+    "triangles": 120,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1496.166
+   },
+   "WaterTower4_Stone": {
+    "size_studs_xyz": [
+     14.3,
+     2.0,
+     19.1
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.0,
+     4.75
+    ],
+    "triangles": 552,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 51.475
+   }
+  },
+  "triangles": 6044
+ },
+ "WaterTower5": {
+  "objects": {
+   "WaterTower5_Bark": {
+    "size_studs_xyz": [
+     1.6,
+     25.3,
+     0.4
+    ],
+    "centre_studs_xyz": [
+     5.4,
+     13.15,
+     -0.95
+    ],
+    "triangles": 360,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 10.527
+   },
+   "WaterTower5_Egg2": {
+    "size_studs_xyz": [
+     13.0,
+     10.1,
+     13.09
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     31.75,
+     7.105
+    ],
+    "triangles": 304,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 229.654
+   },
+   "WaterTower5_Gold": {
+    "size_studs_xyz": [
+     15.84,
+     36.88,
+     18.57
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     18.76,
+     5.785
+    ],
+    "triangles": 3188,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 195.982
+   },
+   "WaterTower5_Iron": {
+    "size_studs_xyz": [
+     11.3,
+     15.4,
+     1.85
+    ],
+    "centre_studs_xyz": [
+     0.25,
+     12.5,
+     -0.125
+    ],
+    "triangles": 84,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.908
+   },
+   "WaterTower5_Marble": {
+    "size_studs_xyz": [
+     15.8,
+     34.3,
+     19.85
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     17.15,
+     5.125
+    ],
+    "triangles": 3128,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 739.252
+   }
+  },
+  "triangles": 7064
+ },
+ "TownHall1": {
+  "objects": {
+   "TownHall1_Bloom": {
+    "size_studs_xyz": [
+     42.334,
+     12.006,
+     21.894
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.212,
+     4.98
+    ],
+    "triangles": 420,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 18.706
+   },
+   "TownHall1_Bloom2": {
+    "size_studs_xyz": [
+     42.054,
+     12.027,
+     21.846
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.345,
+     5.096
+    ],
+    "triangles": 420,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 18.712
+   },
+   "TownHall1_Egg2": {
+    "size_studs_xyz": [
+     2.5,
+     4.2,
+     0.15
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     12.4,
+     -6.725
+    ],
+    "triangles": 16,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.406
+   },
+   "TownHall1_Glow": {
+    "size_studs_xyz": [
+     40.16,
+     16.59,
+     20.79
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     12.325,
+     5.48
+    ],
+    "triangles": 568,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 12.554
+   },
+   "TownHall1_Gold": {
+    "size_studs_xyz": [
+     10.0,
+     34.1,
+     13.5
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     31.55,
+     0.1
+    ],
+    "triangles": 348,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.008
+   },
+   "TownHall1_Iron": {
+    "size_studs_xyz": [
+     41.34,
+     35.28,
+     34.65
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     19.15,
+     11.925
+    ],
+    "triangles": 2124,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.796
+   },
+   "TownHall1_Leaf": {
+    "size_studs_xyz": [
+     42.026,
+     12.55,
+     21.884
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.685,
+     5.129
+    ],
+    "triangles": 672,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 13.303
+   },
+   "TownHall1_Leaf2": {
+    "size_studs_xyz": [
+     41.8,
+     12.6,
+     21.149
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.05,
+     4.874
+    ],
+    "triangles": 56,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 18.454
+   },
+   "TownHall1_Marble": {
+    "size_studs_xyz": [
+     9.96,
+     22.07,
+     6.33
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     24.135,
+     -3.065
+    ],
+    "triangles": 940,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 12.383
+   },
+   "TownHall1_Paint": {
+    "size_studs_xyz": [
+     40.04,
+     37.0,
+     32.0
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     18.5,
+     12.6
+    ],
+    "triangles": 156,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2734.733
+   },
+   "TownHall1_Soil": {
+    "size_studs_xyz": [
+     41.4,
+     11.55,
+     21.425
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.465,
+     5.213
+    ],
+    "triangles": 28,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 84.712
+   },
+   "TownHall1_Stone": {
+    "size_studs_xyz": [
+     40.64,
+     15.55,
+     35.3
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     7.775,
+     11.25
+    ],
+    "triangles": 396,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 279.755
+   },
+   "TownHall1_Straw": {
+    "size_studs_xyz": [
+     44.94,
+     23.348,
+     37.063
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     31.726,
+     13.282
+    ],
+    "triangles": 1024,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3240.011
+   },
+   "TownHall1_Trim": {
+    "size_studs_xyz": [
+     7.44,
+     8.58,
+     0.18
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.75,
+     -3.47
+    ],
+    "triangles": 188,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 9.319
+   },
+   "TownHall1_Wood": {
+    "size_studs_xyz": [
+     41.64,
+     37.0,
+     34.72
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     18.5,
+     11.74
+    ],
+    "triangles": 4027,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 640.13
+   }
+  },
+  "triangles": 11383
+ },
+ "TownHall2": {
+  "objects": {
+   "TownHall2_Bloom": {
+    "size_studs_xyz": [
+     42.334,
+     12.006,
+     21.894
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.212,
+     4.98
+    ],
+    "triangles": 420,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 18.706
+   },
+   "TownHall2_Bloom2": {
+    "size_studs_xyz": [
+     42.054,
+     12.027,
+     21.846
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.345,
+     5.096
+    ],
+    "triangles": 420,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 18.712
+   },
+   "TownHall2_Egg2": {
+    "size_studs_xyz": [
+     2.5,
+     4.2,
+     0.15
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     12.4,
+     -6.725
+    ],
+    "triangles": 16,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.406
+   },
+   "TownHall2_Glow": {
+    "size_studs_xyz": [
+     40.16,
+     16.59,
+     20.79
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     12.325,
+     5.48
+    ],
+    "triangles": 568,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 12.554
+   },
+   "TownHall2_Gold": {
+    "size_studs_xyz": [
+     10.0,
+     34.1,
+     13.5
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     31.55,
+     0.1
+    ],
+    "triangles": 348,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.024
+   },
+   "TownHall2_Iron": {
+    "size_studs_xyz": [
+     41.32,
+     33.402,
+     20.995
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     18.211,
+     5.098
+    ],
+    "triangles": 944,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.265
+   },
+   "TownHall2_Leaf": {
+    "size_studs_xyz": [
+     42.026,
+     12.55,
+     21.884
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.685,
+     5.129
+    ],
+    "triangles": 672,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 13.303
+   },
+   "TownHall2_Leaf2": {
+    "size_studs_xyz": [
+     41.8,
+     12.6,
+     21.149
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.05,
+     4.874
+    ],
+    "triangles": 56,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 18.454
+   },
+   "TownHall2_Marble": {
+    "size_studs_xyz": [
+     9.96,
+     22.07,
+     6.33
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     24.135,
+     -3.065
+    ],
+    "triangles": 940,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 12.383
+   },
+   "TownHall2_Paint": {
+    "size_studs_xyz": [
+     40.04,
+     37.0,
+     32.04
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     18.5,
+     12.58
+    ],
+    "triangles": 1600,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2754.114
+   },
+   "TownHall2_Soil": {
+    "size_studs_xyz": [
+     41.4,
+     11.55,
+     21.425
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.465,
+     5.213
+    ],
+    "triangles": 28,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 84.712
+   },
+   "TownHall2_Stone": {
+    "size_studs_xyz": [
+     40.64,
+     15.55,
+     35.3
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     7.775,
+     11.25
+    ],
+    "triangles": 396,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 279.755
+   },
+   "TownHall2_Tiles": {
+    "size_studs_xyz": [
+     44.268,
+     22.922,
+     35.299
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     32.351,
+     13.065
+    ],
+    "triangles": 2520,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 19039.09
+   },
+   "TownHall2_Trim": {
+    "size_studs_xyz": [
+     7.44,
+     8.58,
+     0.18
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.75,
+     -3.47
+    ],
+    "triangles": 188,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 9.319
+   },
+   "TownHall2_Wood": {
+    "size_studs_xyz": [
+     41.64,
+     35.64,
+     34.53
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     19.18,
+     11.645
+    ],
+    "triangles": 3803,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 566.403
+   }
+  },
+  "triangles": 12919
+ },
+ "TownHall3": {
+  "objects": {
+   "TownHall3_Bloom": {
+    "size_studs_xyz": [
+     42.334,
+     12.006,
+     21.894
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.212,
+     4.98
+    ],
+    "triangles": 420,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 18.706
+   },
+   "TownHall3_Bloom2": {
+    "size_studs_xyz": [
+     42.054,
+     12.027,
+     21.846
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.345,
+     5.096
+    ],
+    "triangles": 420,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 18.712
+   },
+   "TownHall3_Egg2": {
+    "size_studs_xyz": [
+     2.5,
+     4.2,
+     0.15
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     12.4,
+     -6.725
+    ],
+    "triangles": 16,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.406
+   },
+   "TownHall3_Glow": {
+    "size_studs_xyz": [
+     40.16,
+     16.59,
+     20.79
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     12.325,
+     5.48
+    ],
+    "triangles": 568,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 12.554
+   },
+   "TownHall3_Gold": {
+    "size_studs_xyz": [
+     10.0,
+     34.1,
+     13.5
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     31.55,
+     0.1
+    ],
+    "triangles": 348,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.024
+   },
+   "TownHall3_Iron": {
+    "size_studs_xyz": [
+     41.32,
+     33.402,
+     20.995
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     18.211,
+     5.098
+    ],
+    "triangles": 944,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.265
+   },
+   "TownHall3_Leaf": {
+    "size_studs_xyz": [
+     42.026,
+     12.55,
+     21.884
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.685,
+     5.129
+    ],
+    "triangles": 672,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 13.303
+   },
+   "TownHall3_Leaf2": {
+    "size_studs_xyz": [
+     41.8,
+     12.6,
+     21.149
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.05,
+     4.874
+    ],
+    "triangles": 56,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 18.454
+   },
+   "TownHall3_Marble": {
+    "size_studs_xyz": [
+     9.96,
+     22.07,
+     6.33
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     24.135,
+     -3.065
+    ],
+    "triangles": 940,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 12.383
+   },
+   "TownHall3_Soil": {
+    "size_studs_xyz": [
+     41.4,
+     11.55,
+     21.425
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.465,
+     5.213
+    ],
+    "triangles": 28,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 84.712
+   },
+   "TownHall3_Stone": {
+    "size_studs_xyz": [
+     40.64,
+     37.0,
+     35.3
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     18.5,
+     11.25
+    ],
+    "triangles": 4144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3354.028
+   },
+   "TownHall3_Tiles": {
+    "size_studs_xyz": [
+     44.329,
+     22.964,
+     35.341
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     32.372,
+     13.074
+    ],
+    "triangles": 2328,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 19473.346
+   },
+   "TownHall3_Trim": {
+    "size_studs_xyz": [
+     7.44,
+     8.58,
+     0.18
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.75,
+     -3.47
+    ],
+    "triangles": 188,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 9.319
+   },
+   "TownHall3_Wood": {
+    "size_studs_xyz": [
+     41.64,
+     35.54,
+     34.62
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     19.23,
+     11.69
+    ],
+    "triangles": 3239,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 224.561
+   }
+  },
+  "triangles": 14311
+ },
+ "TownHall4": {
+  "objects": {
+   "TownHall4_Bloom": {
+    "size_studs_xyz": [
+     42.334,
+     12.006,
+     21.894
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.212,
+     4.98
+    ],
+    "triangles": 420,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 18.706
+   },
+   "TownHall4_Bloom2": {
+    "size_studs_xyz": [
+     42.054,
+     12.027,
+     21.846
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.345,
+     5.096
+    ],
+    "triangles": 420,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 18.712
+   },
+   "TownHall4_Brass": {
+    "size_studs_xyz": [
+     41.64,
+     47.08,
+     35.9
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     25.06,
+     11.3
+    ],
+    "triangles": 2036,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 22.537
+   },
+   "TownHall4_Clay": {
+    "size_studs_xyz": [
+     40.04,
+     37.0,
+     32.04
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     18.5,
+     12.58
+    ],
+    "triangles": 2120,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2754.182
+   },
+   "TownHall4_Copper": {
+    "size_studs_xyz": [
+     24.0,
+     2.599,
+     0.84
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     35.1,
+     7.0
+    ],
+    "triangles": 552,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 7.834
+   },
+   "TownHall4_Egg2": {
+    "size_studs_xyz": [
+     2.5,
+     4.2,
+     0.15
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     12.4,
+     -6.725
+    ],
+    "triangles": 16,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.406
+   },
+   "TownHall4_Glass": {
+    "size_studs_xyz": [
+     31.0,
+     5.4,
+     3.614
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     30.9,
+     7.0
+    ],
+    "triangles": 80,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 114.583
+   },
+   "TownHall4_Glow": {
+    "size_studs_xyz": [
+     40.16,
+     16.59,
+     20.79
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     12.325,
+     5.48
+    ],
+    "triangles": 568,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 12.554
+   },
+   "TownHall4_Goo": {
+    "size_studs_xyz": [
+     30.5,
+     4.2,
+     3.138
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     30.5,
+     7.0
+    ],
+    "triangles": 80,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 67.21
+   },
+   "TownHall4_Iron": {
+    "size_studs_xyz": [
+     41.56,
+     34.09,
+     21.605
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     18.555,
+     5.222
+    ],
+    "triangles": 1680,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 618.376
+   },
+   "TownHall4_Leaf": {
+    "size_studs_xyz": [
+     42.026,
+     12.55,
+     21.884
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.685,
+     5.129
+    ],
+    "triangles": 672,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 13.303
+   },
+   "TownHall4_Leaf2": {
+    "size_studs_xyz": [
+     41.8,
+     12.6,
+     21.149
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.05,
+     4.874
+    ],
+    "triangles": 56,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 18.454
+   },
+   "TownHall4_Marble": {
+    "size_studs_xyz": [
+     5.14,
+     5.14,
+     0.52
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     32.6,
+     -0.16
+    ],
+    "triangles": 76,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 10.613
+   },
+   "TownHall4_Soil": {
+    "size_studs_xyz": [
+     41.4,
+     11.55,
+     21.425
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.465,
+     5.213
+    ],
+    "triangles": 28,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 84.712
+   },
+   "TownHall4_Stone": {
+    "size_studs_xyz": [
+     40.64,
+     15.55,
+     35.3
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     7.775,
+     11.25
+    ],
+    "triangles": 1260,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 281.525
+   },
+   "TownHall4_Tiles": {
+    "size_studs_xyz": [
+     43.671,
+     22.922,
+     35.0
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     32.351,
+     12.915
+    ],
+    "triangles": 2520,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 18559.259
+   },
+   "TownHall4_Trim": {
+    "size_studs_xyz": [
+     7.44,
+     8.58,
+     0.18
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.75,
+     -3.47
+    ],
+    "triangles": 188,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 9.319
+   },
+   "TownHall4_Wood": {
+    "size_studs_xyz": [
+     41.04,
+     37.0,
+     33.0
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     18.5,
+     12.6
+    ],
+    "triangles": 3315,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 722.233
+   }
+  },
+  "triangles": 16087
+ },
+ "TownHall5": {
+  "objects": {
+   "TownHall5_Bloom": {
+    "size_studs_xyz": [
+     42.334,
+     12.006,
+     21.894
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.212,
+     4.98
+    ],
+    "triangles": 420,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 18.706
+   },
+   "TownHall5_Bloom2": {
+    "size_studs_xyz": [
+     42.054,
+     12.027,
+     21.846
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.345,
+     5.096
+    ],
+    "triangles": 420,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 18.712
+   },
+   "TownHall5_Egg2": {
+    "size_studs_xyz": [
+     2.5,
+     4.2,
+     0.15
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     12.4,
+     -6.725
+    ],
+    "triangles": 16,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.406
+   },
+   "TownHall5_Glow": {
+    "size_studs_xyz": [
+     40.16,
+     16.59,
+     20.79
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     12.325,
+     5.48
+    ],
+    "triangles": 568,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 12.554
+   },
+   "TownHall5_Gold": {
+    "size_studs_xyz": [
+     41.64,
+     46.3,
+     36.05
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     25.45,
+     11.125
+    ],
+    "triangles": 3400,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1175.66
+   },
+   "TownHall5_Iron": {
+    "size_studs_xyz": [
+     4.608,
+     33.402,
+     3.12
+    ],
+    "centre_studs_xyz": [
+     -0.016,
+     18.211,
+     -1.97
+    ],
+    "triangles": 296,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.258
+   },
+   "TownHall5_Leaf": {
+    "size_studs_xyz": [
+     42.026,
+     12.55,
+     21.884
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.685,
+     5.129
+    ],
+    "triangles": 672,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 13.303
+   },
+   "TownHall5_Leaf2": {
+    "size_studs_xyz": [
+     41.8,
+     12.6,
+     21.149
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.05,
+     4.874
+    ],
+    "triangles": 56,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 18.454
+   },
+   "TownHall5_Marble": {
+    "size_studs_xyz": [
+     41.56,
+     32.17,
+     21.605
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     19.085,
+     5.222
+    ],
+    "triangles": 300,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 9.307
+   },
+   "TownHall5_Paint": {
+    "size_studs_xyz": [
+     40.04,
+     37.0,
+     32.22
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     18.5,
+     12.49
+    ],
+    "triangles": 1320,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2767.979
+   },
+   "TownHall5_Soil": {
+    "size_studs_xyz": [
+     41.4,
+     11.55,
+     21.425
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.465,
+     5.213
+    ],
+    "triangles": 28,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 84.712
+   },
+   "TownHall5_Stone": {
+    "size_studs_xyz": [
+     40.64,
+     15.25,
+     35.3
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     7.625,
+     11.25
+    ],
+    "triangles": 1092,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 272.23
+   },
+   "TownHall5_Tiles": {
+    "size_studs_xyz": [
+     43.671,
+     22.965,
+     35.0
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     32.372,
+     12.915
+    ],
+    "triangles": 2204,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 16011.089
+   },
+   "TownHall5_Trim": {
+    "size_studs_xyz": [
+     7.44,
+     8.58,
+     0.18
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.75,
+     -3.47
+    ],
+    "triangles": 188,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 9.319
+   },
+   "TownHall5_Wood": {
+    "size_studs_xyz": [
+     40.88,
+     37.54,
+     35.4
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     20.23,
+     11.3
+    ],
+    "triangles": 5911,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 438.857
+   }
+  },
+  "triangles": 16891
+ },
+ "Inn1": {
+  "objects": {
+   "Inn1_Bark": {
+    "size_studs_xyz": [
+     2.57,
+     2.57,
+     0.26
+    ],
+    "centre_studs_xyz": [
+     -12.985,
+     8.145,
+     -1.05
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.717
+   },
+   "Inn1_Bloom": {
+    "size_studs_xyz": [
+     22.577,
+     0.456,
+     0.374
+    ],
+    "centre_studs_xyz": [
+     0.223,
+     13.277,
+     -2.39
+    ],
+    "triangles": 90,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.276
+   },
+   "Inn1_Bloom2": {
+    "size_studs_xyz": [
+     22.634,
+     0.477,
+     0.394
+    ],
+    "centre_studs_xyz": [
+     -0.283,
+     13.41,
+     -2.24
+    ],
+    "triangles": 90,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.278
+   },
+   "Inn1_Chimney": {
+    "size_studs_xyz": [
+     3.75,
+     17.3,
+     3.75
+    ],
+    "centre_studs_xyz": [
+     12.025,
+     25.67,
+     6.575
+    ],
+    "triangles": 684,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 227.745
+   },
+   "Inn1_Glow": {
+    "size_studs_xyz": [
+     24.455,
+     14.87,
+     2.679
+    ],
+    "centre_studs_xyz": [
+     0.797,
+     9.155,
+     -0.915
+    ],
+    "triangles": 180,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 33.099
+   },
+   "Inn1_Gold": {
+    "size_studs_xyz": [
+     1.6,
+     2.0,
+     0.18
+    ],
+    "centre_studs_xyz": [
+     -12.985,
+     8.16,
+     -1.27
+    ],
+    "triangles": 120,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.259
+   },
+   "Inn1_Iron": {
+    "size_studs_xyz": [
+     32.76,
+     23.62,
+     29.974
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     13.25,
+     11.403
+    ],
+    "triangles": 1392,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 9.36
+   },
+   "Inn1_Leaf": {
+    "size_studs_xyz": [
+     23.262,
+     1.0,
+     0.85
+    ],
+    "centre_studs_xyz": [
+     -0.044,
+     12.75,
+     -1.998
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.851
+   },
+   "Inn1_Leaf2": {
+    "size_studs_xyz": [
+     21.94,
+     1.05,
+     0.07
+    ],
+    "centre_studs_xyz": [
+     -0.099,
+     12.115,
+     -2.275
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.528
+   },
+   "Inn1_Paint": {
+    "size_studs_xyz": [
+     31.46,
+     26.092,
+     29.17
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     13.046,
+     11.155
+    ],
+    "triangles": 116,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1479.873
+   },
+   "Inn1_Soil": {
+    "size_studs_xyz": [
+     22.96,
+     0.0,
+     0.54
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     12.53,
+     -1.84
+    ],
+    "triangles": 6,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 20.028
+   },
+   "Inn1_Stone": {
+    "size_studs_xyz": [
+     32.06,
+     1.72,
+     30.73
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.86,
+     10.675
+    ],
+    "triangles": 344,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 185.35
+   },
+   "Inn1_Straw": {
+    "size_studs_xyz": [
+     35.5,
+     22.952,
+     33.124
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     17.134,
+     11.909
+    ],
+    "triangles": 1528,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3150.689
+   },
+   "Inn1_Trim": {
+    "size_studs_xyz": [
+     25.56,
+     15.73,
+     1.65
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.725,
+     -0.805
+    ],
+    "triangles": 260,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 8.399
+   },
+   "Inn1_Wood": {
+    "size_studs_xyz": [
+     32.46,
+     25.967,
+     29.98
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     12.984,
+     11.25
+    ],
+    "triangles": 2513,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 435.351
+   }
+  },
+  "triangles": 7491
+ },
+ "Inn2": {
+  "objects": {
+   "Inn2_Bark": {
+    "size_studs_xyz": [
+     2.57,
+     2.57,
+     0.26
+    ],
+    "centre_studs_xyz": [
+     -12.985,
+     8.145,
+     -1.05
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.717
+   },
+   "Inn2_Bloom": {
+    "size_studs_xyz": [
+     22.577,
+     0.456,
+     0.374
+    ],
+    "centre_studs_xyz": [
+     0.223,
+     13.277,
+     -2.39
+    ],
+    "triangles": 90,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.276
+   },
+   "Inn2_Bloom2": {
+    "size_studs_xyz": [
+     22.634,
+     0.477,
+     0.394
+    ],
+    "centre_studs_xyz": [
+     -0.283,
+     13.41,
+     -2.24
+    ],
+    "triangles": 90,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.278
+   },
+   "Inn2_Chimney": {
+    "size_studs_xyz": [
+     3.75,
+     17.3,
+     3.75
+    ],
+    "centre_studs_xyz": [
+     12.025,
+     25.67,
+     6.575
+    ],
+    "triangles": 884,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 196.381
+   },
+   "Inn2_Glow": {
+    "size_studs_xyz": [
+     24.455,
+     14.87,
+     2.679
+    ],
+    "centre_studs_xyz": [
+     0.797,
+     9.155,
+     -0.915
+    ],
+    "triangles": 180,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 33.099
+   },
+   "Inn2_Gold": {
+    "size_studs_xyz": [
+     1.6,
+     2.0,
+     0.18
+    ],
+    "centre_studs_xyz": [
+     -12.985,
+     8.16,
+     -1.27
+    ],
+    "triangles": 120,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.259
+   },
+   "Inn2_Iron": {
+    "size_studs_xyz": [
+     28.861,
+     19.796,
+     10.55
+    ],
+    "centre_studs_xyz": [
+     -0.51,
+     13.658,
+     3.195
+    ],
+    "triangles": 548,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 8.95
+   },
+   "Inn2_Leaf": {
+    "size_studs_xyz": [
+     23.262,
+     1.0,
+     0.85
+    ],
+    "centre_studs_xyz": [
+     -0.044,
+     12.75,
+     -1.998
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.851
+   },
+   "Inn2_Leaf2": {
+    "size_studs_xyz": [
+     21.94,
+     1.05,
+     0.07
+    ],
+    "centre_studs_xyz": [
+     -0.099,
+     12.115,
+     -2.275
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.528
+   },
+   "Inn2_Paint": {
+    "size_studs_xyz": [
+     31.54,
+     26.711,
+     29.17
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     13.356,
+     11.155
+    ],
+    "triangles": 940,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1536.549
+   },
+   "Inn2_Soil": {
+    "size_studs_xyz": [
+     22.96,
+     0.0,
+     0.54
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     12.53,
+     -1.84
+    ],
+    "triangles": 6,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 20.028
+   },
+   "Inn2_Stone": {
+    "size_studs_xyz": [
+     32.06,
+     1.72,
+     30.73
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.86,
+     10.675
+    ],
+    "triangles": 344,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 185.35
+   },
+   "Inn2_Tiles": {
+    "size_studs_xyz": [
+     35.933,
+     22.099,
+     32.177
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     17.424,
+     11.888
+    ],
+    "triangles": 2242,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 14204.99
+   },
+   "Inn2_Trim": {
+    "size_studs_xyz": [
+     3.72,
+     6.86,
+     0.18
+    ],
+    "centre_studs_xyz": [
+     -6.6,
+     4.29,
+     -0.07
+    ],
+    "triangles": 188,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.935
+   },
+   "Inn2_Wood": {
+    "size_studs_xyz": [
+     32.46,
+     25.726,
+     29.48
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     13.723,
+     11.31
+    ],
+    "triangles": 2361,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 352.788
+   }
+  },
+  "triangles": 8161
+ },
+ "Inn3": {
+  "objects": {
+   "Inn3_Bark": {
+    "size_studs_xyz": [
+     2.57,
+     2.57,
+     0.26
+    ],
+    "centre_studs_xyz": [
+     -12.985,
+     8.145,
+     -1.05
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.717
+   },
+   "Inn3_Bloom": {
+    "size_studs_xyz": [
+     22.577,
+     0.456,
+     0.374
+    ],
+    "centre_studs_xyz": [
+     0.223,
+     13.277,
+     -2.39
+    ],
+    "triangles": 90,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.276
+   },
+   "Inn3_Bloom2": {
+    "size_studs_xyz": [
+     22.634,
+     0.477,
+     0.394
+    ],
+    "centre_studs_xyz": [
+     -0.283,
+     13.41,
+     -2.24
+    ],
+    "triangles": 90,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.278
+   },
+   "Inn3_Chimney": {
+    "size_studs_xyz": [
+     3.75,
+     17.3,
+     3.75
+    ],
+    "centre_studs_xyz": [
+     12.025,
+     25.67,
+     6.575
+    ],
+    "triangles": 884,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 196.381
+   },
+   "Inn3_Glow": {
+    "size_studs_xyz": [
+     24.455,
+     14.87,
+     2.679
+    ],
+    "centre_studs_xyz": [
+     0.797,
+     9.155,
+     -0.915
+    ],
+    "triangles": 180,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 33.099
+   },
+   "Inn3_Gold": {
+    "size_studs_xyz": [
+     1.6,
+     2.0,
+     0.18
+    ],
+    "centre_studs_xyz": [
+     -12.985,
+     8.16,
+     -1.27
+    ],
+    "triangles": 120,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.259
+   },
+   "Inn3_Iron": {
+    "size_studs_xyz": [
+     28.861,
+     19.796,
+     10.55
+    ],
+    "centre_studs_xyz": [
+     -0.51,
+     13.658,
+     3.195
+    ],
+    "triangles": 692,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 9.047
+   },
+   "Inn3_Leaf": {
+    "size_studs_xyz": [
+     23.262,
+     1.0,
+     0.85
+    ],
+    "centre_studs_xyz": [
+     -0.044,
+     12.75,
+     -1.998
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.851
+   },
+   "Inn3_Leaf2": {
+    "size_studs_xyz": [
+     21.94,
+     1.05,
+     0.07
+    ],
+    "centre_studs_xyz": [
+     -0.099,
+     12.115,
+     -2.275
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.528
+   },
+   "Inn3_Soil": {
+    "size_studs_xyz": [
+     22.96,
+     0.0,
+     0.54
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     12.53,
+     -1.84
+    ],
+    "triangles": 6,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 20.028
+   },
+   "Inn3_Stone": {
+    "size_studs_xyz": [
+     32.06,
+     26.711,
+     30.73
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     13.356,
+     10.675
+    ],
+    "triangles": 4200,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1896.34
+   },
+   "Inn3_Tiles": {
+    "size_studs_xyz": [
+     35.995,
+     22.15,
+     32.234
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     17.449,
+     11.89
+    ],
+    "triangles": 2196,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 14637.591
+   },
+   "Inn3_Trim": {
+    "size_studs_xyz": [
+     25.56,
+     15.73,
+     1.65
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     8.725,
+     -0.805
+    ],
+    "triangles": 260,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 8.399
+   },
+   "Inn3_Wood": {
+    "size_studs_xyz": [
+     32.46,
+     25.726,
+     29.57
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     13.723,
+     11.355
+    ],
+    "triangles": 2181,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 258.03
+   }
+  },
+  "triangles": 11067
+ },
+ "Inn4": {
+  "objects": {
+   "Inn4_Bark": {
+    "size_studs_xyz": [
+     2.57,
+     2.57,
+     0.26
+    ],
+    "centre_studs_xyz": [
+     -12.985,
+     8.145,
+     -1.05
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.717
+   },
+   "Inn4_Bloom": {
+    "size_studs_xyz": [
+     22.577,
+     0.456,
+     0.374
+    ],
+    "centre_studs_xyz": [
+     0.223,
+     13.277,
+     -2.39
+    ],
+    "triangles": 90,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.276
+   },
+   "Inn4_Bloom2": {
+    "size_studs_xyz": [
+     22.634,
+     0.477,
+     0.394
+    ],
+    "centre_studs_xyz": [
+     -0.283,
+     13.41,
+     -2.24
+    ],
+    "triangles": 90,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.278
+   },
+   "Inn4_Brass": {
+    "size_studs_xyz": [
+     36.614,
+     25.999,
+     29.974
+    ],
+    "centre_studs_xyz": [
+     1.927,
+     17.524,
+     11.403
+    ],
+    "triangles": 2392,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.451
+   },
+   "Inn4_Chimney": {
+    "size_studs_xyz": [
+     3.75,
+     17.3,
+     3.75
+    ],
+    "centre_studs_xyz": [
+     12.025,
+     25.67,
+     6.575
+    ],
+    "triangles": 884,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 196.381
+   },
+   "Inn4_Clay": {
+    "size_studs_xyz": [
+     31.54,
+     26.711,
+     29.17
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     13.356,
+     11.155
+    ],
+    "triangles": 2420,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1536.543
+   },
+   "Inn4_Copper": {
+    "size_studs_xyz": [
+     32.215,
+     25.664,
+     5.735
+    ],
+    "centre_studs_xyz": [
+     3.727,
+     17.528,
+     4.107
+    ],
+    "triangles": 588,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 22.704
+   },
+   "Inn4_Glow": {
+    "size_studs_xyz": [
+     24.455,
+     14.87,
+     2.679
+    ],
+    "centre_studs_xyz": [
+     0.797,
+     9.155,
+     -0.915
+    ],
+    "triangles": 180,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 33.099
+   },
+   "Inn4_Goo": {
+    "size_studs_xyz": [
+     17.733,
+     11.226,
+     6.965
+    ],
+    "centre_studs_xyz": [
+     11.014,
+     11.987,
+     0.0
+    ],
+    "triangles": 258,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 291.886
+   },
+   "Inn4_Iron": {
+    "size_studs_xyz": [
+     35.86,
+     24.442,
+     11.573
+    ],
+    "centre_studs_xyz": [
+     2.2,
+     15.981,
+     2.683
+    ],
+    "triangles": 1368,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 43.64
+   },
+   "Inn4_Leaf": {
+    "size_studs_xyz": [
+     23.262,
+     1.0,
+     0.85
+    ],
+    "centre_studs_xyz": [
+     -0.044,
+     12.75,
+     -1.998
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.851
+   },
+   "Inn4_Leaf2": {
+    "size_studs_xyz": [
+     21.94,
+     1.05,
+     0.07
+    ],
+    "centre_studs_xyz": [
+     -0.099,
+     12.115,
+     -2.275
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.528
+   },
+   "Inn4_Soil": {
+    "size_studs_xyz": [
+     22.96,
+     0.0,
+     0.54
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     12.53,
+     -1.84
+    ],
+    "triangles": 6,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 20.028
+   },
+   "Inn4_Stone": {
+    "size_studs_xyz": [
+     32.06,
+     1.72,
+     30.73
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.86,
+     10.675
+    ],
+    "triangles": 344,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 185.35
+   },
+   "Inn4_Tiles": {
+    "size_studs_xyz": [
+     35.933,
+     21.543,
+     32.177
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     17.702,
+     11.888
+    ],
+    "triangles": 2024,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 13940.656
+   },
+   "Inn4_Trim": {
+    "size_studs_xyz": [
+     3.72,
+     6.86,
+     0.18
+    ],
+    "centre_studs_xyz": [
+     -6.6,
+     4.29,
+     -0.07
+    ],
+    "triangles": 188,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.935
+   },
+   "Inn4_Wood": {
+    "size_studs_xyz": [
+     32.46,
+     26.586,
+     29.98
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     13.293,
+     11.25
+    ],
+    "triangles": 1673,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 404.979
+   }
+  },
+  "triangles": 12673
+ },
+ "Inn5": {
+  "objects": {
+   "Inn5_Bark": {
+    "size_studs_xyz": [
+     2.57,
+     2.57,
+     0.26
+    ],
+    "centre_studs_xyz": [
+     -12.985,
+     8.145,
+     -1.05
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.717
+   },
+   "Inn5_Bloom": {
+    "size_studs_xyz": [
+     22.577,
+     0.456,
+     0.374
+    ],
+    "centre_studs_xyz": [
+     0.223,
+     13.277,
+     -2.39
+    ],
+    "triangles": 90,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.276
+   },
+   "Inn5_Bloom2": {
+    "size_studs_xyz": [
+     22.634,
+     0.477,
+     0.394
+    ],
+    "centre_studs_xyz": [
+     -0.283,
+     13.41,
+     -2.24
+    ],
+    "triangles": 90,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.278
+   },
+   "Inn5_Chimney": {
+    "size_studs_xyz": [
+     3.51,
+     17.3,
+     3.51
+    ],
+    "centre_studs_xyz": [
+     12.025,
+     25.67,
+     6.575
+    ],
+    "triangles": 840,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 189.407
+   },
+   "Inn5_Glow": {
+    "size_studs_xyz": [
+     24.455,
+     14.87,
+     2.679
+    ],
+    "centre_studs_xyz": [
+     0.797,
+     9.155,
+     -0.915
+    ],
+    "triangles": 180,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 33.099
+   },
+   "Inn5_Gold": {
+    "size_studs_xyz": [
+     32.86,
+     31.94,
+     30.92
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     17.25,
+     10.98
+    ],
+    "triangles": 1740,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 236.17
+   },
+   "Inn5_Iron": {
+    "size_studs_xyz": [
+     3.79,
+     0.45,
+     3.79
+    ],
+    "centre_studs_xyz": [
+     12.025,
+     21.625,
+     6.575
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.464
+   },
+   "Inn5_Leaf": {
+    "size_studs_xyz": [
+     23.262,
+     1.0,
+     0.85
+    ],
+    "centre_studs_xyz": [
+     -0.044,
+     12.75,
+     -1.998
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.851
+   },
+   "Inn5_Leaf2": {
+    "size_studs_xyz": [
+     21.94,
+     1.05,
+     0.07
+    ],
+    "centre_studs_xyz": [
+     -0.099,
+     12.115,
+     -2.275
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.528
+   },
+   "Inn5_Marble": {
+    "size_studs_xyz": [
+     23.16,
+     0.65,
+     0.68
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     12.165,
+     -1.85
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 4.562
+   },
+   "Inn5_Paint": {
+    "size_studs_xyz": [
+     31.54,
+     26.711,
+     29.17
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     13.356,
+     11.155
+    ],
+    "triangles": 1420,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1536.742
+   },
+   "Inn5_Soil": {
+    "size_studs_xyz": [
+     22.96,
+     0.0,
+     0.54
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     12.53,
+     -1.84
+    ],
+    "triangles": 6,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 20.028
+   },
+   "Inn5_Stone": {
+    "size_studs_xyz": [
+     32.46,
+     10.58,
+     30.73
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.29,
+     10.675
+    ],
+    "triangles": 388,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 233.572
+   },
+   "Inn5_Tiles": {
+    "size_studs_xyz": [
+     35.933,
+     22.099,
+     32.177
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     17.424,
+     11.888
+    ],
+    "triangles": 2242,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 14204.99
+   },
+   "Inn5_Trim": {
+    "size_studs_xyz": [
+     3.72,
+     6.86,
+     0.18
+    ],
+    "centre_studs_xyz": [
+     -6.6,
+     4.29,
+     -0.07
+    ],
+    "triangles": 188,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.935
+   },
+   "Inn5_Wood": {
+    "size_studs_xyz": [
+     32.26,
+     25.726,
+     29.67
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     13.723,
+     11.305
+    ],
+    "triangles": 2689,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 319.81
+   }
+  },
+  "triangles": 10101
+ },
+ "Bandstand1": {
+  "objects": {
+   "Bandstand1_Bark": {
+    "size_studs_xyz": [
+     6.0,
+     3.497,
+     1.756
+    ],
+    "centre_studs_xyz": [
+     -0.105,
+     4.001,
+     14.372
+    ],
+    "triangles": 264,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.506
+   },
+   "Bandstand1_Canvas": {
+    "size_studs_xyz": [
+     5.83,
+     3.032,
+     1.62
+    ],
+    "centre_studs_xyz": [
+     -0.195,
+     4.014,
+     14.299
+    ],
+    "triangles": 280,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.293
+   },
+   "Bandstand1_Glow": {
+    "size_studs_xyz": [
+     13.617,
+     0.9,
+     3.867
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.282,
+     5.877
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.033
+   },
+   "Bandstand1_Gold": {
+    "size_studs_xyz": [
+     1.5,
+     2.08,
+     1.5
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     20.41,
+     13.299
+    ],
+    "triangles": 168,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.92
+   },
+   "Bandstand1_Iron": {
+    "size_studs_xyz": [
+     18.498,
+     7.598,
+     18.566
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     7.383,
+     13.265
+    ],
+    "triangles": 1540,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.13
+   },
+   "Bandstand1_Leather": {
+    "size_studs_xyz": [
+     1.56,
+     0.896,
+     0.552
+    ],
+    "centre_studs_xyz": [
+     2.0,
+     5.155,
+     14.721
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.094
+   },
+   "Bandstand1_Red": {
+    "size_studs_xyz": [
+     1.473,
+     1.29,
+     1.473
+    ],
+    "centre_studs_xyz": [
+     -2.3,
+     2.933,
+     14.299
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.038
+   },
+   "Bandstand1_Straw": {
+    "size_studs_xyz": [
+     22.29,
+     8.753,
+     22.29
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     15.293,
+     13.299
+    ],
+    "triangles": 2288,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 362.356
+   },
+   "Bandstand1_Trim": {
+    "size_studs_xyz": [
+     17.83,
+     2.32,
+     17.492
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.698,
+     13.468
+    ],
+    "triangles": 1260,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 14.136
+   },
+   "Bandstand1_Wood": {
+    "size_studs_xyz": [
+     18.99,
+     18.347,
+     22.944
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.173,
+     11.322
+    ],
+    "triangles": 3464,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 921.076
+   }
+  },
+  "triangles": 9492
+ },
+ "Bandstand2": {
+  "objects": {
+   "Bandstand2_Bark": {
+    "size_studs_xyz": [
+     18.83,
+     3.762,
+     18.83
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.869,
+     13.299
+    ],
+    "triangles": 548,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 84.743
+   },
+   "Bandstand2_Canvas": {
+    "size_studs_xyz": [
+     5.83,
+     3.032,
+     1.62
+    ],
+    "centre_studs_xyz": [
+     -0.195,
+     4.014,
+     14.299
+    ],
+    "triangles": 280,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.293
+   },
+   "Bandstand2_Glow": {
+    "size_studs_xyz": [
+     13.617,
+     0.9,
+     3.867
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.282,
+     5.877
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.033
+   },
+   "Bandstand2_Gold": {
+    "size_studs_xyz": [
+     1.5,
+     2.08,
+     1.5
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     20.41,
+     13.299
+    ],
+    "triangles": 168,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.92
+   },
+   "Bandstand2_Iron": {
+    "size_studs_xyz": [
+     13.541,
+     2.0,
+     3.791
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.632,
+     5.877
+    ],
+    "triangles": 300,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.865
+   },
+   "Bandstand2_Leather": {
+    "size_studs_xyz": [
+     1.56,
+     0.896,
+     0.552
+    ],
+    "centre_studs_xyz": [
+     2.0,
+     5.155,
+     14.721
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.094
+   },
+   "Bandstand2_Red": {
+    "size_studs_xyz": [
+     1.473,
+     1.29,
+     1.473
+    ],
+    "centre_studs_xyz": [
+     -2.3,
+     2.933,
+     14.299
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.038
+   },
+   "Bandstand2_Stone": {
+    "size_studs_xyz": [
+     18.69,
+     2.638,
+     22.794
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.319,
+     11.247
+    ],
+    "triangles": 748,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 675.105
+   },
+   "Bandstand2_Tiles": {
+    "size_studs_xyz": [
+     21.474,
+     7.798,
+     21.474
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     15.671,
+     13.299
+    ],
+    "triangles": 768,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2544.906
+   },
+   "Bandstand2_Trim": {
+    "size_studs_xyz": [
+     21.801,
+     20.309,
+     24.199
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.155,
+     12.1
+    ],
+    "triangles": 2744,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 213.145
+   },
+   "Bandstand2_Wood": {
+    "size_studs_xyz": [
+     18.286,
+     16.732,
+     18.286
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.654,
+     13.299
+    ],
+    "triangles": 1764,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 118.859
+   }
+  },
+  "triangles": 7548
+ },
+ "Bandstand3": {
+  "objects": {
+   "Bandstand3_Bark": {
+    "size_studs_xyz": [
+     18.83,
+     3.762,
+     18.83
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.869,
+     13.299
+    ],
+    "triangles": 548,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 84.743
+   },
+   "Bandstand3_Canvas": {
+    "size_studs_xyz": [
+     5.83,
+     3.032,
+     1.62
+    ],
+    "centre_studs_xyz": [
+     -0.195,
+     4.014,
+     14.299
+    ],
+    "triangles": 280,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.293
+   },
+   "Bandstand3_Glow": {
+    "size_studs_xyz": [
+     13.617,
+     0.9,
+     3.867
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.282,
+     5.877
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.033
+   },
+   "Bandstand3_Gold": {
+    "size_studs_xyz": [
+     1.5,
+     2.08,
+     1.5
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     20.41,
+     13.299
+    ],
+    "triangles": 168,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.92
+   },
+   "Bandstand3_Iron": {
+    "size_studs_xyz": [
+     18.498,
+     7.598,
+     18.566
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     7.383,
+     13.265
+    ],
+    "triangles": 1540,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.13
+   },
+   "Bandstand3_Leather": {
+    "size_studs_xyz": [
+     1.56,
+     0.896,
+     0.552
+    ],
+    "centre_studs_xyz": [
+     2.0,
+     5.155,
+     14.721
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.094
+   },
+   "Bandstand3_Red": {
+    "size_studs_xyz": [
+     1.473,
+     1.29,
+     1.473
+    ],
+    "centre_studs_xyz": [
+     -2.3,
+     2.933,
+     14.299
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.038
+   },
+   "Bandstand3_Stone": {
+    "size_studs_xyz": [
+     19.304,
+     5.338,
+     23.101
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.669,
+     11.4
+    ],
+    "triangles": 2284,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 769.208
+   },
+   "Bandstand3_Tiles": {
+    "size_studs_xyz": [
+     21.602,
+     7.802,
+     21.602
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     15.673,
+     13.299
+    ],
+    "triangles": 1048,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2661.997
+   },
+   "Bandstand3_Trim": {
+    "size_studs_xyz": [
+     21.682,
+     17.698,
+     21.682
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     11.387,
+     13.299
+    ],
+    "triangles": 2220,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 94.937
+   },
+   "Bandstand3_Wood": {
+    "size_studs_xyz": [
+     21.29,
+     13.682,
+     21.29
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     12.179,
+     13.299
+    ],
+    "triangles": 1312,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 159.838
+   }
+  },
+  "triangles": 9628
+ },
+ "Bandstand4": {
+  "objects": {
+   "Bandstand4_Bark": {
+    "size_studs_xyz": [
+     18.83,
+     0.3,
+     18.83
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.138,
+     13.299
+    ],
+    "triangles": 284,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 84.237
+   },
+   "Bandstand4_Brass": {
+    "size_studs_xyz": [
+     18.498,
+     10.462,
+     21.314
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     5.951,
+     11.891
+    ],
+    "triangles": 1576,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.882
+   },
+   "Bandstand4_Canvas": {
+    "size_studs_xyz": [
+     5.83,
+     3.032,
+     1.62
+    ],
+    "centre_studs_xyz": [
+     -0.195,
+     4.014,
+     14.299
+    ],
+    "triangles": 280,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.293
+   },
+   "Bandstand4_Clay": {
+    "size_studs_xyz": [
+     18.69,
+     1.988,
+     18.69
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.994,
+     13.299
+    ],
+    "triangles": 1628,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 579.012
+   },
+   "Bandstand4_Copper": {
+    "size_studs_xyz": [
+     8.478,
+     20.58,
+     10.645
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     11.16,
+     8.727
+    ],
+    "triangles": 636,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.87
+   },
+   "Bandstand4_Glow": {
+    "size_studs_xyz": [
+     13.617,
+     0.9,
+     3.867
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.282,
+     5.877
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.033
+   },
+   "Bandstand4_Goo": {
+    "size_studs_xyz": [
+     9.238,
+     3.0,
+     1.179
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     7.588,
+     3.644
+    ],
+    "triangles": 80,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.778
+   },
+   "Bandstand4_Iron": {
+    "size_studs_xyz": [
+     13.541,
+     8.379,
+     12.367
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     6.442,
+     9.067
+    ],
+    "triangles": 876,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 7.545
+   },
+   "Bandstand4_Leather": {
+    "size_studs_xyz": [
+     1.56,
+     0.896,
+     0.552
+    ],
+    "centre_studs_xyz": [
+     2.0,
+     5.155,
+     14.721
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.094
+   },
+   "Bandstand4_Red": {
+    "size_studs_xyz": [
+     1.473,
+     1.29,
+     1.473
+    ],
+    "centre_studs_xyz": [
+     -2.3,
+     2.933,
+     14.299
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.038
+   },
+   "Bandstand4_Stone": {
+    "size_studs_xyz": [
+     19.03,
+     2.888,
+     22.814
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.444,
+     11.407
+    ],
+    "triangles": 1072,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 110.456
+   },
+   "Bandstand4_Tiles": {
+    "size_studs_xyz": [
+     21.474,
+     7.798,
+     21.474
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     15.671,
+     13.299
+    ],
+    "triangles": 768,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2544.906
+   },
+   "Bandstand4_Trim": {
+    "size_studs_xyz": [
+     21.493,
+     17.564,
+     21.493
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     11.32,
+     13.299
+    ],
+    "triangles": 1420,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 43.18
+   },
+   "Bandstand4_Wood": {
+    "size_studs_xyz": [
+     21.29,
+     19.02,
+     24.094
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.51,
+     11.897
+    ],
+    "triangles": 1344,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 182.958
+   }
+  },
+  "triangles": 10192
+ },
+ "Bandstand5": {
+  "objects": {
+   "Bandstand5_Bark": {
+    "size_studs_xyz": [
+     18.83,
+     0.3,
+     18.83
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.138,
+     13.299
+    ],
+    "triangles": 284,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 84.237
+   },
+   "Bandstand5_Canvas": {
+    "size_studs_xyz": [
+     5.83,
+     3.032,
+     1.62
+    ],
+    "centre_studs_xyz": [
+     -0.195,
+     4.014,
+     14.299
+    ],
+    "triangles": 280,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.293
+   },
+   "Bandstand5_Egg2": {
+    "size_studs_xyz": [
+     1.9,
+     2.589,
+     0.15
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.646,
+     3.229
+    ],
+    "triangles": 16,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.638
+   },
+   "Bandstand5_Glow": {
+    "size_studs_xyz": [
+     13.617,
+     0.9,
+     16.163
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.282,
+     14.572
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.033
+   },
+   "Bandstand5_Gold": {
+    "size_studs_xyz": [
+     21.544,
+     20.958,
+     24.101
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.971,
+     12.02
+    ],
+    "triangles": 5464,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 124.797
+   },
+   "Bandstand5_Leather": {
+    "size_studs_xyz": [
+     1.56,
+     0.896,
+     0.552
+    ],
+    "centre_studs_xyz": [
+     2.0,
+     5.155,
+     14.721
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.094
+   },
+   "Bandstand5_Red": {
+    "size_studs_xyz": [
+     1.473,
+     1.29,
+     1.473
+    ],
+    "centre_studs_xyz": [
+     -2.3,
+     2.933,
+     14.299
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.038
+   },
+   "Bandstand5_Stone": {
+    "size_studs_xyz": [
+     18.71,
+     2.638,
+     22.804
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.319,
+     11.252
+    ],
+    "triangles": 956,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 682.728
+   },
+   "Bandstand5_Tiles": {
+    "size_studs_xyz": [
+     21.602,
+     7.802,
+     21.602
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     15.673,
+     13.299
+    ],
+    "triangles": 1048,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2661.997
+   },
+   "Bandstand5_Wood": {
+    "size_studs_xyz": [
+     18.89,
+     16.732,
+     18.89
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.654,
+     13.299
+    ],
+    "triangles": 1152,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 154.231
+   }
+  },
+  "triangles": 9428
+ },
+ "Forge1": {
+  "objects": {
+   "Forge1_Bark": {
+    "size_studs_xyz": [
+     19.45,
+     7.2,
+     11.13
+    ],
+    "centre_studs_xyz": [
+     3.125,
+     3.6,
+     3.015
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 10.355
+   },
+   "Forge1_Bloom": {
+    "size_studs_xyz": [
+     16.513,
+     8.756,
+     11.494
+    ],
+    "centre_studs_xyz": [
+     -7.19,
+     8.957,
+     4.6
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.517
+   },
+   "Forge1_Bloom2": {
+    "size_studs_xyz": [
+     16.907,
+     8.777,
+     10.919
+    ],
+    "centre_studs_xyz": [
+     -6.853,
+     9.09,
+     4.453
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.518
+   },
+   "Forge1_Chimney": {
+    "size_studs_xyz": [
+     5.58,
+     24.31,
+     5.58
+    ],
+    "centre_studs_xyz": [
+     16.59,
+     12.155,
+     2.59
+    ],
+    "triangles": 1684,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 698.218
+   },
+   "Forge1_Glow": {
+    "size_studs_xyz": [
+     20.73,
+     14.8,
+     11.455
+    ],
+    "centre_studs_xyz": [
+     -3.995,
+     8.3,
+     4.512
+    ],
+    "triangles": 173,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.474
+   },
+   "Forge1_Gold": {
+    "size_studs_xyz": [
+     14.98,
+     3.12,
+     7.255
+    ],
+    "centre_studs_xyz": [
+     -10.73,
+     7.56,
+     4.827
+    ],
+    "triangles": 36,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.068
+   },
+   "Forge1_Iron": {
+    "size_studs_xyz": [
+     36.518,
+     23.98,
+     20.73
+    ],
+    "centre_studs_xyz": [
+     -0.819,
+     12.34,
+     5.721
+    ],
+    "triangles": 1312,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 11.64
+   },
+   "Forge1_Leaf": {
+    "size_studs_xyz": [
+     16.968,
+     9.3,
+     11.435
+    ],
+    "centre_studs_xyz": [
+     -6.809,
+     8.43,
+     4.724
+    ],
+    "triangles": 96,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.9
+   },
+   "Forge1_Leaf2": {
+    "size_studs_xyz": [
+     16.249,
+     9.35,
+     10.632
+    ],
+    "centre_studs_xyz": [
+     -7.056,
+     7.795,
+     4.436
+    ],
+    "triangles": 8,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.92
+   },
+   "Forge1_Paint": {
+    "size_studs_xyz": [
+     28.6,
+     18.97,
+     22.88
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.485,
+     11.44
+    ],
+    "triangles": 88,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 728.154
+   },
+   "Forge1_Soil": {
+    "size_studs_xyz": [
+     16.46,
+     8.3,
+     10.97
+    ],
+    "centre_studs_xyz": [
+     -6.75,
+     8.21,
+     4.805
+    ],
+    "triangles": 4,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 8.559
+   },
+   "Forge1_Steel": {
+    "size_studs_xyz": [
+     6.55,
+     3.92,
+     0.3
+    ],
+    "centre_studs_xyz": [
+     -1.025,
+     5.06,
+     8.18
+    ],
+    "triangles": 64,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.711
+   },
+   "Forge1_Stone": {
+    "size_studs_xyz": [
+     29.2,
+     9.6,
+     27.8
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     4.8,
+     9.28
+    ],
+    "triangles": 928,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 171.912
+   },
+   "Forge1_Straw": {
+    "size_studs_xyz": [
+     33.142,
+     12.672,
+     29.284
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     14.584,
+     9.388
+    ],
+    "triangles": 712,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1380.902
+   },
+   "Forge1_Trim": {
+    "size_studs_xyz": [
+     17.655,
+     9.6,
+     8.74
+    ],
+    "centre_studs_xyz": [
+     -3.348,
+     4.8,
+     4.21
+    ],
+    "triangles": 224,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 13.009
+   },
+   "Forge1_Water": {
+    "size_studs_xyz": [
+     1.56,
+     0.05,
+     1.484
+    ],
+    "centre_studs_xyz": [
+     -2.2,
+     2.125,
+     2.4
+    ],
+    "triangles": 10,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.281
+   },
+   "Forge1_Wood": {
+    "size_studs_xyz": [
+     29.9,
+     19.086,
+     28.13
+    ],
+    "centre_studs_xyz": [
+     -0.15,
+     9.47,
+     9.565
+    ],
+    "triangles": 1802,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 631.032
+   }
+  },
+  "triangles": 7437
+ },
+ "Forge2": {
+  "objects": {
+   "Forge2_Bark": {
+    "size_studs_xyz": [
+     19.45,
+     7.2,
+     11.13
+    ],
+    "centre_studs_xyz": [
+     3.125,
+     3.6,
+     3.015
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 10.355
+   },
+   "Forge2_Bloom": {
+    "size_studs_xyz": [
+     16.513,
+     8.756,
+     11.494
+    ],
+    "centre_studs_xyz": [
+     -7.19,
+     8.957,
+     4.6
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.517
+   },
+   "Forge2_Bloom2": {
+    "size_studs_xyz": [
+     16.907,
+     8.777,
+     10.919
+    ],
+    "centre_studs_xyz": [
+     -6.853,
+     9.09,
+     4.453
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.518
+   },
+   "Forge2_Chimney": {
+    "size_studs_xyz": [
+     16.18,
+     24.31,
+     8.78
+    ],
+    "centre_studs_xyz": [
+     11.29,
+     12.155,
+     4.19
+    ],
+    "triangles": 1696,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 747.877
+   },
+   "Forge2_Glow": {
+    "size_studs_xyz": [
+     20.73,
+     14.8,
+     11.455
+    ],
+    "centre_studs_xyz": [
+     -3.995,
+     8.3,
+     4.512
+    ],
+    "triangles": 173,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.474
+   },
+   "Forge2_Gold": {
+    "size_studs_xyz": [
+     14.98,
+     3.12,
+     7.255
+    ],
+    "centre_studs_xyz": [
+     -10.73,
+     7.56,
+     4.827
+    ],
+    "triangles": 36,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.068
+   },
+   "Forge2_Iron": {
+    "size_studs_xyz": [
+     36.518,
+     23.98,
+     12.357
+    ],
+    "centre_studs_xyz": [
+     -0.819,
+     12.34,
+     3.782
+    ],
+    "triangles": 1084,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 17.753
+   },
+   "Forge2_Leaf": {
+    "size_studs_xyz": [
+     16.968,
+     9.3,
+     11.435
+    ],
+    "centre_studs_xyz": [
+     -6.809,
+     8.43,
+     4.724
+    ],
+    "triangles": 96,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.9
+   },
+   "Forge2_Leaf2": {
+    "size_studs_xyz": [
+     16.249,
+     9.35,
+     10.632
+    ],
+    "centre_studs_xyz": [
+     -7.056,
+     7.795,
+     4.436
+    ],
+    "triangles": 8,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.92
+   },
+   "Forge2_Paint": {
+    "size_studs_xyz": [
+     28.68,
+     19.495,
+     22.96
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.748,
+     11.44
+    ],
+    "triangles": 1348,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 829.141
+   },
+   "Forge2_Soil": {
+    "size_studs_xyz": [
+     16.46,
+     8.3,
+     10.97
+    ],
+    "centre_studs_xyz": [
+     -6.75,
+     8.21,
+     4.805
+    ],
+    "triangles": 4,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 8.559
+   },
+   "Forge2_Steel": {
+    "size_studs_xyz": [
+     6.55,
+     3.92,
+     0.3
+    ],
+    "centre_studs_xyz": [
+     -1.025,
+     5.06,
+     8.18
+    ],
+    "triangles": 64,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.711
+   },
+   "Forge2_Stone": {
+    "size_studs_xyz": [
+     29.2,
+     3.43,
+     27.8
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.715,
+     9.28
+    ],
+    "triangles": 916,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 122.254
+   },
+   "Forge2_Tiles": {
+    "size_studs_xyz": [
+     32.158,
+     12.438,
+     28.418
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     14.764,
+     9.763
+    ],
+    "triangles": 969,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6172.134
+   },
+   "Forge2_Trim": {
+    "size_studs_xyz": [
+     17.655,
+     9.6,
+     8.74
+    ],
+    "centre_studs_xyz": [
+     -3.348,
+     4.8,
+     4.21
+    ],
+    "triangles": 224,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 13.009
+   },
+   "Forge2_Water": {
+    "size_studs_xyz": [
+     1.56,
+     0.05,
+     1.484
+    ],
+    "centre_studs_xyz": [
+     -2.2,
+     2.125,
+     2.4
+    ],
+    "triangles": 10,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.281
+   },
+   "Forge2_Wood": {
+    "size_studs_xyz": [
+     31.478,
+     21.193,
+     27.69
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     10.524,
+     9.345
+    ],
+    "triangles": 1690,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 583.05
+   }
+  },
+  "triangles": 8614
+ },
+ "Forge3": {
+  "objects": {
+   "Forge3_Bark": {
+    "size_studs_xyz": [
+     19.45,
+     7.2,
+     11.13
+    ],
+    "centre_studs_xyz": [
+     3.125,
+     3.6,
+     3.015
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 10.355
+   },
+   "Forge3_Bloom": {
+    "size_studs_xyz": [
+     16.513,
+     8.756,
+     11.494
+    ],
+    "centre_studs_xyz": [
+     -7.19,
+     8.957,
+     4.6
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.517
+   },
+   "Forge3_Bloom2": {
+    "size_studs_xyz": [
+     16.907,
+     8.777,
+     10.919
+    ],
+    "centre_studs_xyz": [
+     -6.853,
+     9.09,
+     4.453
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.518
+   },
+   "Forge3_Chimney": {
+    "size_studs_xyz": [
+     5.58,
+     24.31,
+     5.58
+    ],
+    "centre_studs_xyz": [
+     16.59,
+     12.155,
+     2.59
+    ],
+    "triangles": 1684,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 698.218
+   },
+   "Forge3_Glow": {
+    "size_studs_xyz": [
+     20.73,
+     14.8,
+     11.455
+    ],
+    "centre_studs_xyz": [
+     -3.995,
+     8.3,
+     4.512
+    ],
+    "triangles": 173,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.474
+   },
+   "Forge3_Gold": {
+    "size_studs_xyz": [
+     14.98,
+     3.12,
+     7.255
+    ],
+    "centre_studs_xyz": [
+     -10.73,
+     7.56,
+     4.827
+    ],
+    "triangles": 36,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.068
+   },
+   "Forge3_Iron": {
+    "size_studs_xyz": [
+     36.518,
+     23.98,
+     12.357
+    ],
+    "centre_studs_xyz": [
+     -0.819,
+     12.34,
+     3.782
+    ],
+    "triangles": 1072,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 11.552
+   },
+   "Forge3_Leaf": {
+    "size_studs_xyz": [
+     16.968,
+     9.3,
+     11.435
+    ],
+    "centre_studs_xyz": [
+     -6.809,
+     8.43,
+     4.724
+    ],
+    "triangles": 96,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.9
+   },
+   "Forge3_Leaf2": {
+    "size_studs_xyz": [
+     16.249,
+     9.35,
+     10.632
+    ],
+    "centre_studs_xyz": [
+     -7.056,
+     7.795,
+     4.436
+    ],
+    "triangles": 8,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.92
+   },
+   "Forge3_Soil": {
+    "size_studs_xyz": [
+     16.46,
+     8.3,
+     10.97
+    ],
+    "centre_studs_xyz": [
+     -6.75,
+     8.21,
+     4.805
+    ],
+    "triangles": 4,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 8.559
+   },
+   "Forge3_Steel": {
+    "size_studs_xyz": [
+     6.55,
+     3.92,
+     0.3
+    ],
+    "centre_studs_xyz": [
+     -1.025,
+     5.06,
+     8.18
+    ],
+    "triangles": 64,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.711
+   },
+   "Forge3_Stone": {
+    "size_studs_xyz": [
+     29.2,
+     19.495,
+     27.8
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.748,
+     9.28
+    ],
+    "triangles": 4396,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1128.583
+   },
+   "Forge3_Tiles": {
+    "size_studs_xyz": [
+     32.398,
+     12.489,
+     28.528
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     14.79,
+     9.713
+    ],
+    "triangles": 969,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6311.2
+   },
+   "Forge3_Trim": {
+    "size_studs_xyz": [
+     17.655,
+     9.6,
+     8.74
+    ],
+    "centre_studs_xyz": [
+     -3.348,
+     4.8,
+     4.21
+    ],
+    "triangles": 224,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 13.009
+   },
+   "Forge3_Water": {
+    "size_studs_xyz": [
+     1.56,
+     0.05,
+     1.484
+    ],
+    "centre_studs_xyz": [
+     -2.2,
+     2.125,
+     2.4
+    ],
+    "triangles": 10,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.281
+   },
+   "Forge3_Wood": {
+    "size_studs_xyz": [
+     31.478,
+     19.976,
+     27.78
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.915,
+     9.39
+    ],
+    "triangles": 1478,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 519.908
+   }
+  },
+  "triangles": 10510
+ },
+ "Forge4": {
+  "objects": {
+   "Forge4_Bark": {
+    "size_studs_xyz": [
+     19.45,
+     7.2,
+     11.13
+    ],
+    "centre_studs_xyz": [
+     3.125,
+     3.6,
+     3.015
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 10.355
+   },
+   "Forge4_Bloom": {
+    "size_studs_xyz": [
+     16.513,
+     8.756,
+     11.494
+    ],
+    "centre_studs_xyz": [
+     -7.19,
+     8.957,
+     4.6
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.517
+   },
+   "Forge4_Bloom2": {
+    "size_studs_xyz": [
+     16.907,
+     8.777,
+     10.919
+    ],
+    "centre_studs_xyz": [
+     -6.853,
+     9.09,
+     4.453
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.518
+   },
+   "Forge4_Brass": {
+    "size_studs_xyz": [
+     32.29,
+     21.742,
+     20.73
+    ],
+    "centre_studs_xyz": [
+     1.045,
+     11.009,
+     5.721
+    ],
+    "triangles": 900,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.212
+   },
+   "Forge4_Chimney": {
+    "size_studs_xyz": [
+     5.58,
+     24.31,
+     5.58
+    ],
+    "centre_studs_xyz": [
+     16.59,
+     12.155,
+     2.59
+    ],
+    "triangles": 1684,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 698.218
+   },
+   "Forge4_Clay": {
+    "size_studs_xyz": [
+     28.68,
+     19.495,
+     22.92
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.748,
+     11.42
+    ],
+    "triangles": 2328,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 802.19
+   },
+   "Forge4_Copper": {
+    "size_studs_xyz": [
+     11.998,
+     15.114,
+     8.33
+    ],
+    "centre_studs_xyz": [
+     10.971,
+     14.153,
+     2.965
+    ],
+    "triangles": 708,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 10.455
+   },
+   "Forge4_Glass": {
+    "size_studs_xyz": [
+     3.4,
+     3.1,
+     3.4
+    ],
+    "centre_studs_xyz": [
+     5.4,
+     4.75,
+     6.68
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 26.877
+   },
+   "Forge4_Glow": {
+    "size_studs_xyz": [
+     20.91,
+     15.1,
+     11.455
+    ],
+    "centre_studs_xyz": [
+     -3.905,
+     8.15,
+     4.512
+    ],
+    "triangles": 140,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.106
+   },
+   "Forge4_Gold": {
+    "size_studs_xyz": [
+     2.24,
+     2.23,
+     0.4
+    ],
+    "centre_studs_xyz": [
+     -17.1,
+     8.005,
+     1.4
+    ],
+    "triangles": 12,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.998
+   },
+   "Forge4_Goo": {
+    "size_studs_xyz": [
+     3.0,
+     2.6,
+     3.0
+    ],
+    "centre_studs_xyz": [
+     5.4,
+     4.6,
+     6.68
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 17.55
+   },
+   "Forge4_Iron": {
+    "size_studs_xyz": [
+     38.108,
+     24.33,
+     12.787
+    ],
+    "centre_studs_xyz": [
+     -0.024,
+     12.165,
+     3.997
+    ],
+    "triangles": 1440,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 104.849
+   },
+   "Forge4_Leaf": {
+    "size_studs_xyz": [
+     16.968,
+     9.3,
+     11.435
+    ],
+    "centre_studs_xyz": [
+     -6.809,
+     8.43,
+     4.724
+    ],
+    "triangles": 96,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.9
+   },
+   "Forge4_Leaf2": {
+    "size_studs_xyz": [
+     16.249,
+     9.35,
+     10.632
+    ],
+    "centre_studs_xyz": [
+     -7.056,
+     7.795,
+     4.436
+    ],
+    "triangles": 8,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.92
+   },
+   "Forge4_Soil": {
+    "size_studs_xyz": [
+     16.46,
+     8.3,
+     10.97
+    ],
+    "centre_studs_xyz": [
+     -6.75,
+     8.21,
+     4.805
+    ],
+    "triangles": 4,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 8.559
+   },
+   "Forge4_Steel": {
+    "size_studs_xyz": [
+     8.54,
+     6.178,
+     6.01
+    ],
+    "centre_studs_xyz": [
+     -2.02,
+     3.931,
+     5.325
+    ],
+    "triangles": 116,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.541
+   },
+   "Forge4_Stone": {
+    "size_studs_xyz": [
+     29.2,
+     0.9,
+     27.8
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.45,
+     9.28
+    ],
+    "triangles": 688,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 87.055
+   },
+   "Forge4_Tiles": {
+    "size_studs_xyz": [
+     32.158,
+     12.438,
+     28.418
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     14.764,
+     9.763
+    ],
+    "triangles": 969,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6172.134
+   },
+   "Forge4_Trim": {
+    "size_studs_xyz": [
+     17.655,
+     9.6,
+     8.74
+    ],
+    "centre_studs_xyz": [
+     -3.348,
+     4.8,
+     4.21
+    ],
+    "triangles": 224,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 13.009
+   },
+   "Forge4_Water": {
+    "size_studs_xyz": [
+     1.56,
+     0.05,
+     1.484
+    ],
+    "centre_studs_xyz": [
+     -2.2,
+     2.125,
+     2.4
+    ],
+    "triangles": 10,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.281
+   },
+   "Forge4_Wood": {
+    "size_studs_xyz": [
+     31.478,
+     19.976,
+     27.88
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.915,
+     9.44
+    ],
+    "triangles": 1710,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 631.186
+   }
+  },
+  "triangles": 11429
+ },
+ "Forge5": {
+  "objects": {
+   "Forge5_Bark": {
+    "size_studs_xyz": [
+     19.45,
+     7.2,
+     11.13
+    ],
+    "centre_studs_xyz": [
+     3.125,
+     3.6,
+     3.015
+    ],
+    "triangles": 176,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 10.355
+   },
+   "Forge5_Bloom": {
+    "size_studs_xyz": [
+     16.513,
+     8.756,
+     11.494
+    ],
+    "centre_studs_xyz": [
+     -7.19,
+     8.957,
+     4.6
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.517
+   },
+   "Forge5_Bloom2": {
+    "size_studs_xyz": [
+     16.907,
+     8.777,
+     10.919
+    ],
+    "centre_studs_xyz": [
+     -6.853,
+     9.09,
+     4.453
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.518
+   },
+   "Forge5_Chimney": {
+    "size_studs_xyz": [
+     5.28,
+     24.31,
+     5.28
+    ],
+    "centre_studs_xyz": [
+     16.59,
+     12.155,
+     2.59
+    ],
+    "triangles": 1640,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 688.914
+   },
+   "Forge5_Egg2": {
+    "size_studs_xyz": [
+     2.7,
+     4.0,
+     0.15
+    ],
+    "centre_studs_xyz": [
+     -10.6,
+     10.535,
+     -0.325
+    ],
+    "triangles": 16,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.458
+   },
+   "Forge5_Glow": {
+    "size_studs_xyz": [
+     20.73,
+     14.8,
+     11.455
+    ],
+    "centre_studs_xyz": [
+     -3.995,
+     8.3,
+     4.512
+    ],
+    "triangles": 173,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.474
+   },
+   "Forge5_Gold": {
+    "size_studs_xyz": [
+     37.6,
+     23.79,
+     28.329
+    ],
+    "centre_studs_xyz": [
+     0.58,
+     12.215,
+     9.266
+    ],
+    "triangles": 1478,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 85.001
+   },
+   "Forge5_Iron": {
+    "size_studs_xyz": [
+     36.518,
+     23.98,
+     10.977
+    ],
+    "centre_studs_xyz": [
+     -0.819,
+     12.34,
+     3.092
+    ],
+    "triangles": 654,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 8.081
+   },
+   "Forge5_Leaf": {
+    "size_studs_xyz": [
+     16.968,
+     9.3,
+     11.435
+    ],
+    "centre_studs_xyz": [
+     -6.809,
+     8.43,
+     4.724
+    ],
+    "triangles": 96,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.9
+   },
+   "Forge5_Leaf2": {
+    "size_studs_xyz": [
+     16.249,
+     9.35,
+     10.632
+    ],
+    "centre_studs_xyz": [
+     -7.056,
+     7.795,
+     4.436
+    ],
+    "triangles": 8,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 2.92
+   },
+   "Forge5_Marble": {
+    "size_studs_xyz": [
+     16.64,
+     8.95,
+     11.15
+    ],
+    "centre_studs_xyz": [
+     -6.74,
+     7.845,
+     4.815
+    ],
+    "triangles": 32,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": -0.676
+   },
+   "Forge5_Paint": {
+    "size_studs_xyz": [
+     29.04,
+     19.495,
+     23.32
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     9.748,
+     11.44
+    ],
+    "triangles": 1596,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 840.221
+   },
+   "Forge5_Soil": {
+    "size_studs_xyz": [
+     16.46,
+     8.3,
+     10.97
+    ],
+    "centre_studs_xyz": [
+     -6.75,
+     8.21,
+     4.805
+    ],
+    "triangles": 4,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 8.559
+   },
+   "Forge5_Steel": {
+    "size_studs_xyz": [
+     6.55,
+     3.92,
+     0.3
+    ],
+    "centre_studs_xyz": [
+     -1.025,
+     5.06,
+     8.18
+    ],
+    "triangles": 64,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.711
+   },
+   "Forge5_Stone": {
+    "size_studs_xyz": [
+     29.2,
+     7.014,
+     23.5
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.507,
+     11.43
+    ],
+    "triangles": 924,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 123.797
+   },
+   "Forge5_Tiles": {
+    "size_studs_xyz": [
+     32.158,
+     12.438,
+     28.418
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     14.764,
+     9.763
+    ],
+    "triangles": 969,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6172.134
+   },
+   "Forge5_Trim": {
+    "size_studs_xyz": [
+     17.655,
+     9.6,
+     8.74
+    ],
+    "centre_studs_xyz": [
+     -3.348,
+     4.8,
+     4.21
+    ],
+    "triangles": 224,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 13.009
+   },
+   "Forge5_Water": {
+    "size_studs_xyz": [
+     1.56,
+     0.05,
+     1.484
+    ],
+    "centre_studs_xyz": [
+     -2.2,
+     2.125,
+     2.4
+    ],
+    "triangles": 10,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 1.281
+   },
+   "Forge5_Wood": {
+    "size_studs_xyz": [
+     29.9,
+     16.033,
+     28.4
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     7.944,
+     9.33
+    ],
+    "triangles": 3790,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 607.685
+   }
+  },
+  "triangles": 11974
  }
 }

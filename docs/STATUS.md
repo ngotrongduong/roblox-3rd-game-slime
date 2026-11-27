@@ -1,5 +1,31 @@
 # Status
 
+## 2026-11-27 — clean-up before publishing, Robux reviewed (the owner: "dọn dẹp các file game, xóa bỏ các phần thừa hoặc file tạm ... chuẩn bị cho việc publish game lên roblox. review lại toàn bộ những món có thể bán bằng robux, chuẩn bị các gói để bán bằng robux trong vip shop")
+
+- Cleaned:
+  - The three worktrees of 2026-11-22 (`fx-v2`, `monsters-m1`, `ui-tiers`, about 5.9 GB) removed. Their branches are
+    merged into main and stay; nothing was uncommitted in them.
+  - Out of the game: the 25 Egg Heist pet and 3 boss motion modules (`src/shared/Creatures`) and `BossKit`. No dungeon
+    look names a `motion` any more, and the release build already dropped the MonsterKit they moved. Git history has
+    them.
+  - Set aside in `_archive/2026-11-27/` (ignored, still on disk): the work place's backup of 2026-10-30 (62 MB), 17
+    particle check renders from `art/vfx`, and a second copy of the Kenney mini-dungeon zip from the repo root.
+  - 46 Granary Blender exports that a later run had rewritten at the same size went back to the committed copies.
+    `pieces.json` is kept and committed: it holds the measurements of the six civic pieces (cottages, water tower,
+    town hall, inn, bandstand, forge).
+  - Type fixes in `DockStages` and `monster_lane` (annotations only).
+- Robux: `docs/MONETIZATION.md` §7. All 22 approved goods still fit the game (all still id 0). Three new goods are
+  PROPOSED, awaiting the owner: Big Vault (pass, 99), Bigger Ranch Plus (pass, 129), Boost Trio (product, 59). The
+  approved cosmetics (§6) are not built. The 16 shop icons are 256 px; the Creator Hub needs 512.
+- Checks:
+  - CHECK OK (930 passed).
+  - TYPES OK.
+  - `lune run tools/build_publish.luau`: PUBLISH PLACE OK. The debug menu and 12 work stages were left out.
+- Not verified: no Studio play test after the clean-up (only the modules no look uses were removed).
+- Next, the owner's call: yes or no on §7.2 and on building the cosmetics. Then the 512 icons. Then the goods are made on
+  the Creator Hub (his signed-in Chrome; he presses every Buy and accepts every term himself).
+- Follow-up: the `monster_lane` annotation also belongs in `C:\roblox-vfx-library` (a session started there).
+
 ## 2026-11-27 — the Index's cards hold gifts (the owner: "thêm phần thưởng khi unlock các màu trong index")
 
 - Each kind found holds a gift on its own Index card, claimed once by tapping the card (gold card, the gift's pictures
