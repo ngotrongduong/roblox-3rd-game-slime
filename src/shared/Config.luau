@@ -67,11 +67,12 @@ Config.Breeding = {
 	CourtshipMinSeconds = 15,
 	-- A courtship takes this much longer for each level of the stronger parent above LevelBase: a little, while an
 	-- incubation grows by IncubationPerBabyLevel a level (the owner, 2026-11-04: the higher the slime, the longer the
-	-- hatch; courting is not slowed much).
+	-- hatch; courting is not slowed much). (2 -> 6 s a level, the owner 2026-11-27: the higher the egg, the longer it
+	-- hatches, and it should be felt: a level-40 egg 4 min 36 s instead of 2 min 12 s at area level 1)
 	CourtshipPerLevelSeconds = 0.5,
 	CourtshipLevelBase = 4,
 	LayEnergy = 30,
-	IncubationPerBabyLevel = 2,
+	IncubationPerBabyLevel = 6,
 	IncubationLevelBase = 4,
 	IncubationAreaFactor = 0.96,
 	IncubationFloorSeconds = 10,
