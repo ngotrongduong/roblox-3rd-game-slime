@@ -13,9 +13,20 @@ return function(T)
 		T.eq(farm.work.training.slots[1].stat, "defence")
 		-- an old save with a trainee and no stat gets one on the next step
 		farm.work.training.slots[1].stat = nil
-		farm = VillageSim.step(farm, now + 60, 60, Rng.new(1), { errands = true })
+		local online = { workReady = { ["slime-1"] = "work:training:1" } }
+		farm = VillageSim.step(farm, now + 60, 60, Rng.new(1), online)
 		T.eq(farm.work.training.slots[1].stat, "defence")
 		T.ok(farm.work.training.slots[1].progress > 0, "it trains")
+	end)
+	T.test("training runs only while its owner is online", function()
+		local now = 1000000
+		local farm = FarmKit.farm(now)
+		T.ok(Stations.assign(farm, "slime-1", "training", 1, false, now))
+		local before = farm.slimes[1].stats
+		local away = VillageSim.catchUp(farm, now, now + 6 * 3600, Rng.new(3))
+		T.eq(away.work.training.slots[1].progress, 0)
+		T.eq(away.slimes[1].stats.attack, before.attack)
+		T.eq(away.slimes[1].stats.hp, before.hp)
 	end)
 	T.test("work slots grow only at the three milestones", function()
 		for _, row in { { 1, 1 }, { 10, 1 }, { 11, 2 }, { 21, 3 }, { 31, 4 }, { 50, 4 } } do

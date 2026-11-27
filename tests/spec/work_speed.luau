@@ -50,8 +50,9 @@ return function(T: any)
 		T.ok(Stations.setTrainingStat(slowTraining, 1, "hp"))
 		T.ok(Stations.setTrainingStat(fastTraining, 1, "hp"))
 		fastTraining.slimes[1].stats.speed = 10
-		local t1 = VillageSim.step(slowTraining, now + 40, 40, Rng.new(2), { errands = false })
-		local t2 = VillageSim.step(fastTraining, now + 40, 40, Rng.new(2), { errands = false })
+		local online = { errands = false, workReady = { ["slime-1"] = "work:training:1" } }
+		local t1 = VillageSim.step(slowTraining, now + 40, 40, Rng.new(2), online)
+		local t2 = VillageSim.step(fastTraining, now + 40, 40, Rng.new(2), online)
 		T.ok(t2.work.training.slots[1].progress > t1.work.training.slots[1].progress)
 	end)
 end

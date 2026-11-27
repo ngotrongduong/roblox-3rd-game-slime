@@ -1538,8 +1538,9 @@ Config.Work = {
 	SlotLevels = { 11, 21, 31 },
 	BaseSlots = 1,
 	BoxCapacity = 10,
-	-- (training 90 -> 180, the owner 2026-11-16: stats rose too fast; half the speed)
-	CycleSeconds = { fishing = 60, garden = 240, kitchen = 120, training = 180 },
+	-- (training 90 -> 180, the owner 2026-11-16: stats rose too fast; half the speed; 180 -> 540, the owner
+	-- 2026-11-27: still too fast, three times the time, and it trains only while its owner plays: VillageSim)
+	CycleSeconds = { fishing = 60, garden = 240, kitchen = 120, training = 540 },
 	CycleLevelFactor = 0.99,
 	FishingYield = 1,
 	SpeedBonusPerSpd = 0.05,

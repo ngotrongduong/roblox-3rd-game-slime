@@ -134,6 +134,8 @@ local function doWork(
 				not worker
 				or (workReady and workReady[worker.id] ~= "work:" .. areaId .. ":" .. slotIndex)
 				or (areaId == "training" and not slot.stat)
+				-- training runs only while its owner is online (the owner, 2026-11-27): the catch-up has no workReady
+				or (areaId == "training" and not workReady)
 			then
 				continue
 			end
