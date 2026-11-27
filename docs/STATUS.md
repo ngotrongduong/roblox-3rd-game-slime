@@ -39,7 +39,6 @@
   new error. `types.ps1`: 9 findings, all in files not touched here (`DockStages`, `monster_lane`).
 - Not seen: the Duals, Secrets and Materials tabs' gifts on screen (the test farm had none found); a phone frame.
 
-
 ## 2026-11-27 — every weapon its own skills (the owner: "mỗi một item sẽ có một bộ skill riêng, item có rarity cao hơn thì có nhiều skills hơn"; "chúng có thể chung basic skills nhưng những cấp sau thì sẽ có những skill hoành tráng và đẹp hơn")
 
 - Done: slot 1 is the family's shared basic skill, slots 2+ the weapon's own; 1/2/3/4/4 skills for
