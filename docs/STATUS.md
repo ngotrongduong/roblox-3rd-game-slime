@@ -1,5 +1,24 @@
 # Status
 
+## 2026-11-27 — the game's page on Roblox (the owner: "chúng ta vẫn chưa thiết kế front page và các mục khác cho game trên roblox")
+
+- Live on the Creator Hub (universe 10775623623, place 118370379105805):
+  - Name "Goo Lineage V2" and the English description from `store/description.txt` (Open Cloud place PATCH).
+  - The icon, approved by Roblox ("Completed").
+  - Three thumbnails, each with the title logo: breeding and hatching, the cozy village, the Dungeon fight. All three
+    are on the Experience Detail Page; the breeding one is the active Home Page thumbnail.
+  - Art: ChatGPT drew it from real game shots plus the owner's slime art. Cut by a scratch script.
+  - Files in `store/art/`.
+- Fixed: the server size was 50 while the village has 8 home plots (`Config.Map.PlotCount`); player 9 would have been
+  kicked ("no free plot"). It is now 8.
+- Left for the owner:
+  - The Genre (proposed: Simulation; it can only be changed every 3 months).
+  - The Content rating questionnaire (the game sells paid random items: the spins).
+  - Making the game public.
+  - Voice chat is on: his choice.
+- Not seen: the public game page itself (the game is private); the breeding thumbnail on the detail page was still
+  in moderation.
+
 ## 2026-11-27 — analytics and the feedback card (the owner, after publishing to Slime: "Tôi muốn thu thập thêm thông tin người chơi và feedback để có thể điều chỉnh game cho phù hợp với người chơi hơn")
 
 Done (docs/ANALYTICS.md is the full map):
