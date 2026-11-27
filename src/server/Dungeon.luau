@@ -72,6 +72,7 @@ local Layout = require(ReplicatedStorage.Shared.Layout)
 local Rng = require(ReplicatedStorage.Shared.Rng)
 local Zombies = require(ReplicatedStorage.Shared.Zombies)
 local ZoneFights = require(ReplicatedStorage.Shared.ZoneFights)
+local Analytics = require(script.Parent.Analytics)
 local PlayerData = require(script.Parent.PlayerData)
 local DungeonArena = require(script.Parent.DungeonArena)
 local Plots = require(script.Parent.Plots)
@@ -809,6 +810,11 @@ local function endRun(run: Run, phase: string, winner: string)
 	})
 	publish(run)
 	PlayerData.markKeyMoment(run.player, "dungeon run end")
+	Analytics.event(run.player, "DungeonRun", run.wave, {
+		"Result - " .. phase,
+		"Level - " .. tostring(shownLevel(run)),
+		if run.zone then "Zone - " .. tostring(run.zone) else "Map - " .. tostring(run.mapId),
+	})
 	print(
 		Config.LogPrefix,
 		"dungeon:",

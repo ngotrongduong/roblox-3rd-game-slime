@@ -48,6 +48,7 @@ local Rng = require(ReplicatedStorage.Shared.Rng)
 local WorldPacks = require(ReplicatedStorage.Shared.WorldPacks)
 local WorldPlan = require(ReplicatedStorage.Shared.WorldPlan)
 local Zombies = require(ReplicatedStorage.Shared.Zombies)
+local Analytics = require(script.Parent.Analytics)
 local PlayerData = require(script.Parent.PlayerData)
 local Plots = require(script.Parent.Plots)
 local Village = require(script.Parent.Village)
@@ -526,6 +527,10 @@ local function endFight(session: Session, team: March, winner: string, now: numb
 	team.fight = nil
 	team.group = nil
 	fire(session, team.index, { { kind = "end", winner = winner, coins = team.coins } })
+	Analytics.count(player, "PackFight", {
+		"Result - " .. (if winner == "squad" then "won" else "lost"),
+		"Band - " .. tostring(group.band),
+	})
 	print(
 		Config.LogPrefix,
 		"zombies: team",

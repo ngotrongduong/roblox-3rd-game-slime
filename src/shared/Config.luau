@@ -3309,6 +3309,32 @@ Config.Social = {
 	PromptWaitSeconds = 60,
 }
 
+-- ===== What players do, for the owner's Creator Hub dashboards (server/Analytics, docs/ANALYTICS.md) =====
+Config.Analytics = {
+	-- The one currency the Economy page shows.
+	Currency = "Coins",
+	-- Coin flows are summed per player and reason and sent this often (and when the player leaves): Roblox takes at most
+	-- 120 + 20 x players events a minute, and a fight or a sale burst one by one would pass it.
+	FlushSeconds = 60,
+}
+
+-- ===== The players' own words: stars, a topic and a short line (server/Feedback, client/UiFeedback) =====
+Config.Feedback = {
+	-- The topics a player can pick, in order.
+	Topics = { "Fun", "Too hard", "Too slow", "Bug", "Idea" },
+	-- The longest line a player can write.
+	MaxChars = 300,
+	-- One message a player this often.
+	CooldownSeconds = 600,
+	-- The card opens by itself once, after this much play with the tutorial done.
+	AskAfterSeconds = 1800,
+	-- How often the server looks whether a player is due to be asked.
+	CheckSeconds = 30,
+	-- The DataStore the messages are kept in: one key a day (UTC, "2026-11-27"), at most DayCap messages a day.
+	StoreName = "Feedback1",
+	DayCap = 2000,
+}
+
 -- ===== Goals: permanent milestones, each paid once (shared/Rewards, the Goals tab of the Rewards sheet) =====
 -- A goal is claimed by hand once its count (shared/Rewards.goalCount) reaches `need`; the reward is Config.Rewards' kind of
 -- reward. kind: hatch (eggs hatched), find (kinds of slime found), village (the village level), sell (slimes sold), dungeon

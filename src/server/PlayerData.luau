@@ -12,6 +12,7 @@ local RunService = game:GetService("RunService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local ProfileLogic = require(ReplicatedStorage.Shared.ProfileLogic)
+local Analytics = require(script.Parent.Analytics)
 local ProfileStore = require(script.Parent.ProfileStore)
 
 local Save = Config.Save
@@ -132,6 +133,7 @@ local function onPlayerRemoving(player: Player)
 	end
 	-- Systems write their last state (through update) before the final write.
 	runLeaving(player, profile)
+	pcall(Analytics.leave, player, profile.data)
 	profiles[player] = nil
 	-- A failed release stays in the store and is retried by its step (and by BindToClose).
 	s.release(profile)
@@ -161,16 +163,30 @@ function PlayerData.isReady(player: Player): boolean
 end
 
 -- The only way to change a player's data. fn changes the table it is given in place. Returns false
--- (and does nothing) while the data is not loaded, so nothing is granted before load.
-function PlayerData.update(player: Player, fn: (data: any) -> ()): boolean
+-- (and does nothing) while the data is not loaded, so nothing is granted before load. Coins the change moved go to the
+-- analytics under `why`, or the name of the module that asked.
+function PlayerData.update(player: Player, fn: (data: any) -> (), why: string?): boolean
 	local s = store
 	local profile = profiles[player]
 	if s == nil or profile == nil or profile.lost then
 		return false
 	end
+	local before = profile.data.coins
 	local ok, err = pcall(fn :: (any) -> ...any, profile.data)
 	-- Even a failed change may have touched the data: it is saved like any other change.
 	s.markDirty(profile)
+	local after = profile.data.coins
+	if type(before) == "number" and type(after) == "number" and after ~= before then
+		-- (never in the way of the change itself: a failure here is only a lost analytics line)
+		local source = debug.info(2, "s")
+		pcall(
+			Analytics.coins,
+			player,
+			after - before,
+			after,
+			why or (if source then string.match(source, "([%w_]+)$") else nil) or "Other"
+		)
+	end
 	if not ok then
 		error(err, 2)
 	end
@@ -250,6 +266,7 @@ function PlayerData.start(hooks: ProfileLogic.Hooks)
 		-- Players still here get their leaving callbacks first, so their last state is in the write.
 		for player, profile in profiles do
 			runLeaving(player, profile)
+			pcall(Analytics.leave, player, profile.data)
 			profiles[player] = nil
 		end
 		if not s.closeAll(Save.ShutdownSeconds) then

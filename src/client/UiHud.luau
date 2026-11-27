@@ -24,6 +24,7 @@ local lastOwn: Folder? = nil
 local rewardsButton: ImageButton? = nil
 local bagButton: ImageButton? = nil
 local arenaButton: ImageButton? = nil
+local feedbackButton: ImageButton? = nil
 local badge: TextLabel? = nil
 -- The slime book's red count: the Index gifts waiting (the village folder's IndexReady).
 local bookBadge: TextLabel? = nil
@@ -107,7 +108,8 @@ function UiHud.start(
 	onTravel: (place: string) -> (),
 	onRewards: () -> (),
 	onBag: () -> (),
-	onArena: () -> ()
+	onArena: () -> (),
+	onFeedback: () -> ()
 )
 	-- The strip shares the line of Roblox's own buttons: its own ScreenGui in the free space the engine leaves in the topbar.
 	local host = root:FindFirstAncestorOfClass("ScreenGui") :: ScreenGui
@@ -223,6 +225,11 @@ function UiHud.start(
 	end
 	badge = redCount(trophy)
 	rewardsButton = trophy
+	-- The feedback card (UiFeedback) sits in the trophy's row, just left of it; shown with the trophy.
+	feedbackButton = UiKit.roundButton(trophy, "feedback", U.Bag.Button, onFeedback, {
+		AnchorPoint = Vector2.new(1, 0.5),
+		Position = UDim2.new(0, -U.Gap, 0.5, 0),
+	})
 	local book = UiKit.roundButton(group, "slimes", U.BookButton, onBook, { LayoutOrder = 4 })
 	bookBadge = redCount(book)
 	-- The bag (UiBag) sits in the book's row, just left of it (a child of the book button, so the column stays as tall as it
@@ -288,6 +295,9 @@ function UiHud.rewards(own: Folder?)
 	end
 	if arenaButton then
 		arenaButton.Visible = button.Visible
+	end
+	if feedbackButton then
+		feedbackButton.Visible = button.Visible
 	end
 	local ready = own:GetAttribute("RewardsReady")
 	local count = if type(ready) == "number" then ready else 0

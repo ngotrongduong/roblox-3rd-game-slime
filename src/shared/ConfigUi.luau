@@ -81,6 +81,10 @@ return {
 		spin_crate = 98964923201229,
 		team_slot_plus = 112838738401223,
 		ranch_slot_plus = 139467999907680,
+		-- The feedback card (client/UiFeedback; ChatGPT 2026-11-27): its edge button and the rating stars
+		feedback = 108130972849278,
+		star = 110930782584171,
+		star_empty = 76353908275652,
 		-- The Robux symbol on every price of the VIP Shop: NOT DRAWN YET (ChatGPT), a short stand-in shows until it is.
 		robux = 0,
 		wheel_face = 103726425683178,

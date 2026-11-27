@@ -10,6 +10,7 @@ local ServerStorage = game:GetService("ServerStorage")
 local Config = require(ReplicatedStorage.Shared.Config)
 local Layout = require(ReplicatedStorage.Shared.Layout)
 local VillageRequests = require(ReplicatedStorage.Shared.VillageRequests)
+local Analytics = require(script.Parent.Analytics)
 local Dungeon = require(script.Parent.Dungeon)
 local Guide = require(script.Parent.Guide)
 local PlayerData = require(script.Parent.PlayerData)
@@ -170,13 +171,15 @@ local function request(player: Player, data: any): { ok: boolean, reason: string
 	local value: number? = nil
 	local upgradedLevel: number? = nil
 
+	local before = PlayerData.get(player)
+	local stepBefore = if before then tostring(before.guide.step) else "?"
 	local success, err = pcall(function()
 		PlayerData.update(player, function(farm: any)
 			ok, why, value = VillageRequests.run(farm, data, now, envOf(player, social))
 			if ok and action == "UpgradeArea" then
 				upgradedLevel = (farm.areas :: any)[data.areaId].level
 			end
-		end)
+		end, action)
 	end)
 	if not success then
 		warn(Config.LogPrefix, "village request failed:", err)
@@ -222,6 +225,9 @@ local function request(player: Player, data: any): { ok: boolean, reason: string
 	elseif action == "GuideSkip" or action == "GuideSeen" or action == "GuideNext" then
 		print(Config.LogPrefix, "guide:", player.Name, action, data.step or "")
 		PlayerData.markKeyMoment(player, "guide")
+		if action == "GuideSkip" then
+			Analytics.skipped(player, stepBefore)
+		end
 	elseif action == "WheelSpin" then
 		local slice = Config.Wheel.Slices[value or 0]
 		print(Config.LogPrefix, "wheel:", player.Name, "spun, slice", value or 0, slice and slice.id or "?")

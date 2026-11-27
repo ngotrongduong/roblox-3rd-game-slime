@@ -6,10 +6,12 @@ local StarterPlayer = game:GetService("StarterPlayer")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local FarmSave = require(ReplicatedStorage.Shared.FarmSave)
+local Analytics = require(script.Parent.Analytics)
 local Arena = require(script.Parent.Arena)
 local AreaUpgrade = require(script.Parent.AreaUpgrade)
 local Dungeon = require(script.Parent.Dungeon)
 local DungeonPortal = require(script.Parent.DungeonPortal)
+local Feedback = require(script.Parent.Feedback)
 local Guide = require(script.Parent.Guide)
 local Leaderboard = require(script.Parent.Leaderboard)
 local LibraryKit = require(script.Parent.LibraryKit)
@@ -57,6 +59,10 @@ end))
 
 -- Robux: receipts, game passes and the shop's prompts (after the profiles it grants into; its onReady joins the loaded ones).
 Purchases.start()
+
+-- What players do, for the owner's dashboards, and the feedback card's messages.
+Analytics.start()
+Feedback.start()
 
 -- The Market's leaderboard reads the loaded farms and sends the best slime of each player to its stores.
 Leaderboard.start()

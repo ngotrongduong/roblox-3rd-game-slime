@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Config = require(ReplicatedStorage.Shared.Config)
 local GuideRules = require(ReplicatedStorage.Shared.Guide)
 local Layout = require(ReplicatedStorage.Shared.Layout)
+local Analytics = require(script.Parent.Analytics)
 local PlayerData = require(script.Parent.PlayerData)
 local Plots = require(script.Parent.Plots)
 local Village = require(script.Parent.Village)
@@ -57,6 +58,7 @@ function Guide.refresh(player: Player)
 			end
 		end
 	end
+	Analytics.tutorial(player, farm.guide.step)
 	local view = GuideRules.view(farm, now)
 	set(root, "GuideId", if view then view.id else "")
 	set(root, "GuideKind", if view then view.kind else "")

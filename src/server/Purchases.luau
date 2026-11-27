@@ -134,7 +134,7 @@ function Purchases.deliver(player: Player, key: string, receiptId: string): (boo
 			local ok, result, info = Products.redeem(farm, key, receiptId, now)
 			status = if ok then result else "UNKNOWN"
 			detail = info
-		end)
+		end, "Robux:" .. key)
 	end)
 	if not called then
 		warn(PREFIX, "purchases: granting", key, "to", player.Name, "failed:", loaded)

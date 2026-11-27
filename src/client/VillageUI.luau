@@ -11,6 +11,7 @@ local FarmState = require(ReplicatedStorage.Shared.FarmState)
 local UiArena = require(script.Parent.UiArena)
 local UiBag = require(script.Parent.UiBag)
 local UiBook = require(script.Parent.UiBook)
+local UiFeedback = require(script.Parent.UiFeedback)
 local UiFood = require(script.Parent.UiFood)
 local UiGuide = require(script.Parent.UiGuide)
 local UiHud = require(script.Parent.UiHud)
@@ -1184,7 +1185,10 @@ function VillageUI.start()
 		})
 	end, function()
 		UiArena.open()
+	end, function()
+		UiFeedback.open()
 	end)
+	UiFeedback.start()
 
 	-- the daily check-in, quests and online gifts: the trophy's badge, the luck chip and the open sheet's clocks
 	UiRewards.start({

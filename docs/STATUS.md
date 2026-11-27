@@ -1,5 +1,24 @@
 # Status
 
+## 2026-11-27 — analytics and the feedback card (the owner, after publishing to Slime: "Tôi muốn thu thập thêm thông tin người chơi và feedback để có thể điều chỉnh game cho phù hợp với người chơi hơn")
+
+Done (docs/ANALYTICS.md is the full map):
+- server/Analytics sends Roblox analytics from the live server: Economy (`Coins` in and out by kind and reason, caught
+  in `PlayerData.update` by comparing coins before and after; summed and sent every 60 s and on leaving), the onboarding
+  funnel (the 16 tutorial steps, then `done`; a skip is its own `TutorialSkipped` event), and custom events
+  `SlimeHatched`, `PackFight`, `DungeonRun`, `Feedback`, `LeftGame`.
+- The feedback card: a speech-bubble button left of the trophy (after the tutorial), stars + topic + a 300-character
+  line; opens by itself once after 30 min of play; one message every 10 min; filtered by Roblox; kept without name or
+  user id in DataStore `Feedback1`, a key a day. Read with `tools/read_feedback.luau`. Icons by ChatGPT (feedback, star,
+  star_empty). Save fields `feedbackAt`, `feedbackAsked` (optional, no schema bump).
+- Checked: CHECK OK (940 tests, `tests/spec/analytics.luau` new), TYPES OK; a StudioTest play test showed the funnel
+  (`01 book` -> `17 done`), the coin flush, a message kept and the cooldown, and the card drawn and answering taps (PC
+  view; the phone view was not seen). The reviewer found no blocker; its fixes went in: the analytics can never break a
+  save change or a leave (pcall), hatches and pack fights are counted a minute instead of one event each, the card's
+  "asked" mark writes the save once.
+- Not live yet: it reaches players with the next publish (`lune run tools/build_publish.luau`, the owner publishes).
+  Charts fill about a day after the first events.
+
 ## 2026-11-27 — clean-up before publishing, Robux reviewed (the owner: "dọn dẹp các file game, xóa bỏ các phần thừa hoặc file tạm ... chuẩn bị cho việc publish game lên roblox. review lại toàn bộ những món có thể bán bằng robux, chuẩn bị các gói để bán bằng robux trong vip shop")
 
 - Cleaned:

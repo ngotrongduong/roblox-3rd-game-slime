@@ -23,6 +23,7 @@ local Stats = require(ReplicatedStorage.Shared.Stats)
 local Stations = require(ReplicatedStorage.Shared.Stations)
 local VillageRules = require(ReplicatedStorage.Shared.Village)
 local VillageSim = require(ReplicatedStorage.Shared.VillageSim)
+local Analytics = require(script.Parent.Analytics)
 local PlayerData = require(script.Parent.PlayerData)
 local Plots = require(script.Parent.Plots)
 local Spots = require(script.Parent.Spots)
@@ -1588,6 +1589,9 @@ local function tick(player: Player, session: Session)
 		if event.kind == "laid" or event.kind == "hatched" then
 			PlayerData.markKeyMoment(player, event.kind)
 		end
+		if event.kind == "hatched" then
+			Analytics.hatched(player, PlayerData.get(player), event.slimeId, false)
+		end
 		-- A dead slime nobody revived in time is gone from the farm: its actor, seat and model go with it.
 		if (event.kind == "lost" or event.kind == "revived") and event.slimeId then
 			if event.kind == "lost" then
@@ -2175,6 +2179,9 @@ function Village.start()
 		for _, event in joinEvents do
 			if event.kind == "laid" or event.kind == "hatched" then
 				PlayerData.markKeyMoment(player, event.kind)
+			end
+			if event.kind == "hatched" then
+				Analytics.hatched(player, PlayerData.get(player), event.slimeId, true)
 			end
 			if event.kind == "lost" or event.kind == "revived" then
 				print(Config.LogPrefix, "village: slime", event.slimeId, event.kind, "while away")

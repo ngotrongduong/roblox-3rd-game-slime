@@ -300,6 +300,9 @@ export type Farm = {
 	-- nil on legacy saves means the tour is done.
 	tutorialDone: boolean?,
 	tutorialDoneAt: number?,
+	-- The feedback card (shared/Feedback): when this player last sent a message, and whether the card already opened by itself.
+	feedbackAt: number?,
+	feedbackAsked: boolean?,
 	guide: Guide,
 	rewards: Rewards,
 	dungeon: Dungeon,
@@ -748,6 +751,8 @@ function FarmState.newFarm(now: number): Farm
 		avatar = FarmState.newAvatar(now),
 		tutorialDone = false,
 		tutorialDoneAt = nil,
+		feedbackAt = nil,
+		feedbackAsked = nil,
 		guide = FarmState.newGuide(false),
 		rewards = FarmState.newRewards(),
 		dungeon = FarmState.newDungeon(),
@@ -2092,6 +2097,8 @@ function FarmState.repair(data: any, now: number): (Farm, { string }, boolean)
 		avatar = validateAvatar(data.avatar, now, warnings),
 		tutorialDone = tutorialDone,
 		tutorialDoneAt = if isNum(data.tutorialDoneAt) then data.tutorialDoneAt else nil,
+		feedbackAt = if isNum(data.feedbackAt) then data.feedbackAt else nil,
+		feedbackAsked = if data.feedbackAsked == true then true else nil,
 		guide = guide,
 		rewards = validateRewards(data.rewards, warnings),
 		dungeon = validateDungeon(data.dungeon, warnings),
