@@ -1,7 +1,6 @@
 --!strict
 -- What a gear piece tells the player about its fight skills (shared/SkillInfo): every piece has its lines, every
--- number filled in, a weapon lists its class's four skills and trait unlocked by its tier, a Head and a Charm their
--- passive.
+-- number filled in, a weapon lists its own skills (and a Legendary its trait), a Head and a Charm their passive.
 local Config = require("../../src/shared/Config")
 local SkillInfo = require("../../src/shared/SkillInfo")
 
@@ -23,21 +22,18 @@ return function(T: any)
 		end
 	end)
 
-	T.test("a weapon shows its four skills and trait, unlocked by its tier", function()
+	T.test("a weapon shows its own skills, and a Legendary also its trait", function()
 		local iron = SkillInfo.of("sword-iron") :: SkillInfo.Info
-		T.eq(#iron.entries, 5)
+		T.eq(#iron.entries, 2)
 		T.eq(iron.entries[1].name, "Dash Strike")
-		T.ok(iron.entries[1].owned and iron.entries[2].owned)
-		T.ok(not iron.entries[3].owned and not iron.entries[4].owned and not iron.entries[5].owned)
+		T.eq(iron.entries[2].name, "Iron Breaker")
 		T.eq(iron.entries[2].rarity, "Uncommon")
-		T.eq(iron.entries[5].tag, "Passive")
-		-- Area Slash at Uncommon: SkillPower 1.2 x power 0.85
-		T.eq(iron.entries[2].power, "Power 102%")
-		T.eq(iron.entries[4].timing, "Ultimate: every 24s")
+		-- Iron Breaker at Uncommon: SkillPower 1.2 x power 1.1
+		T.eq(iron.entries[2].power, "Power 132%")
 		local legend = SkillInfo.of("sword-legend") :: SkillInfo.Info
-		for _, entry in legend.entries do
-			T.ok(entry.owned, entry.name)
-		end
+		T.eq(#legend.entries, 5)
+		T.eq(legend.entries[4].timing, "Ultimate: every 24s")
+		T.eq(legend.entries[5].tag, "Passive")
 	end)
 
 	T.test("a number below one reads as a percent", function()

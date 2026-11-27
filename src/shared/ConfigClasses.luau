@@ -1,6 +1,7 @@
 --!strict
--- Each class learns Common, Uncommon, Epic and Mythic skills as its weapon tier rises.
-return {
+-- Each class's weapons carry their own skills (`Weapons` at the end, docs/WEAPONS.md §3.8): slot 1 is the family's shared
+-- Common skill, the rest are the weapon's own, a copy of a behaviour's row with a twist.
+local Classes = {
 	Families = {
 		sword = "warrior",
 		shield = "guardian",
@@ -34,7 +35,6 @@ return {
 			magic = false,
 			reach = 6,
 			pull = 3,
-			skills = { "taunt", "shield_bash", "shield_wall", "bulwark" },
 			taken = 0.2,
 		},
 		warrior = {
@@ -43,7 +43,6 @@ return {
 			magic = false,
 			reach = 6,
 			pull = 1,
-			skills = { "dash_strike", "area_slash", "breaker_strike", "whirlwind" },
 		},
 		ranger = {
 			beat = 1,
@@ -51,7 +50,6 @@ return {
 			magic = false,
 			reach = 24,
 			pull = 1,
-			skills = { "piercing_shot", "arrow_volley", "snare_arrow", "arrow_rain" },
 		},
 		mage = {
 			beat = 1,
@@ -59,7 +57,6 @@ return {
 			magic = true,
 			reach = 24,
 			pull = 1,
-			skills = { "arcane_barrage", "frost_burst", "arcane_lance", "meteor" },
 		},
 		healer = {
 			beat = 1.15,
@@ -67,7 +64,6 @@ return {
 			magic = true,
 			reach = 22.5,
 			pull = 1,
-			skills = { "mend", "healing_ring", "ward", "sanctuary" },
 		},
 		alchemist = {
 			beat = 1,
@@ -75,7 +71,6 @@ return {
 			magic = true,
 			reach = 21,
 			pull = 1,
-			skills = { "acid_rain", "squad_tonic", "cursed_flask", "catalyst_cloud" },
 		},
 	},
 	-- An attack skill weighs this many of its class's plain blows, by the weapon's tier (the owner, 2026-11-13: Common
@@ -494,3 +489,302 @@ return {
 		},
 	},
 }
+
+-- A weapon's own skill (docs/WEAPONS.md §3.8): a copy of the row of the behaviour it `does` (how a fight uses it), with
+-- its name, its text (`line`, `{field}` filled from the row by shared/SkillInfo) and its twist laid on top.
+local Skills: { [string]: any } = Classes.Skills
+local function own(key: string, does: string, twist: { [string]: any })
+	local row = table.clone(Skills[does])
+	row.does = does
+	for field, value in twist do
+		row[field] = value
+	end
+	Skills[key] = row
+end
+
+own("iron_breaker", "breaker_strike", {
+	name = "Iron Breaker",
+	line = "An iron-hard cross cut that ignores {ignore}% of armour.",
+})
+own("rune_cleave", "area_slash", {
+	name = "Rune Cleave",
+	slow = 0.2,
+	seconds = 2,
+	line = "A rune-lit cleave through up to {cap} foes, slowing each {slow}% for {seconds}s.",
+})
+own("rune_sever", "breaker_strike", {
+	name = "Rune Sever",
+	ignore = 0.25,
+	line = "A rune cut that ignores {ignore}% of armour.",
+})
+own("daylight_arc", "area_slash", {
+	name = "Daylight Arc",
+	cap = 4,
+	line = "A sweeping arc of dawn light through up to {cap} foes.",
+})
+own("daybreak", "breaker_strike", {
+	name = "Daybreak",
+	stun = 0.5,
+	line = "A blinding cut that ignores {ignore}% of armour and stuns for {stun}s.",
+})
+own("dawn_tempest", "whirlwind", {
+	name = "Dawn Tempest",
+	line = "A tempest of light spins around it, cutting up to {cap} foes.",
+})
+own("flare_sweep", "area_slash", {
+	name = "Flare Sweep",
+	melt = 0.2,
+	seconds = 4,
+	line = "A fiery sweep over up to {cap} foes, melting {melt}% of their armour for {seconds}s.",
+})
+own("sunsplitter", "breaker_strike", {
+	name = "Sunsplitter",
+	ignore = 0.3,
+	line = "A blazing cut that ignores {ignore}% of armour.",
+})
+own("solar_storm", "whirlwind", {
+	name = "Solar Storm",
+	melt = 0.25,
+	seconds = 4,
+	line = "A storm of flame around it: up to {cap} foes, {melt}% of their armour melted for {seconds}s.",
+})
+own("iron_bash", "shield_bash", {
+	name = "Iron Bash",
+	line = "A heavy iron bash that stuns its foe for {stun}s.",
+})
+own("warden_wall", "shield_wall", {
+	name = "Warden Wall",
+	line = "Shields {count} allies: {taken}% less damage for {seconds}s.",
+})
+own("frost_bash", "shield_bash", {
+	name = "Frost Bash",
+	slow = 0.2,
+	seconds = 2,
+	line = "A frosted bash: stuns for {stun}s and slows its foe {slow}% for {seconds}s.",
+})
+own("goo_wall", "shield_wall", {
+	name = "Goo Wall",
+	count = 3,
+	line = "A wall of goo shields {count} allies: {taken}% less damage for {seconds}s.",
+})
+own("sticky_slam", "shield_bash", {
+	name = "Sticky Slam",
+	slow = 0.25,
+	seconds = 2,
+	line = "A sticky slam: stuns for {stun}s and slows its foe {slow}% for {seconds}s.",
+})
+own("goo_fortress", "bulwark", {
+	name = "Goo Fortress",
+	line = "A fortress of goo guards the whole team: {taken}% less damage and steady footing for {seconds}s.",
+})
+own("crown_bash", "shield_bash", {
+	name = "Crown Bash",
+	stun = 0.6,
+	line = "A crowning bash that stuns its foe for {stun}s.",
+})
+own("royal_guard", "shield_wall", {
+	name = "Royal Guard",
+	taken = 0.18,
+	line = "The royal guard shields {count} allies: {taken}% less damage for {seconds}s.",
+})
+own("bastion_of_kings", "bulwark", {
+	name = "Bastion of Kings",
+	taken = 0.2,
+	line = "A bastion of kings guards the whole team: {taken}% less damage and steady footing for {seconds}s.",
+})
+own("iron_volley", "arrow_volley", {
+	name = "Iron Volley",
+	line = "A fan of iron-tipped arrows at up to {cap} foes.",
+})
+own("whirling_volley", "arrow_volley", {
+	name = "Whirling Volley",
+	radius = 10,
+	line = "A whirl of arrows over a wide ground, up to {cap} foes.",
+})
+own("whisper_snare", "snare_arrow", {
+	name = "Whisper Snare",
+	line = "A whispering arrow that pins a foe, slowing it {slow}% for {seconds}s.",
+})
+own("shooting_stars", "arrow_volley", {
+	name = "Shooting Stars",
+	line = "Shooting stars streak down on up to {cap} foes.",
+})
+own("star_pin", "snare_arrow", {
+	name = "Star Pin",
+	stun = 0.3,
+	line = "A star-bright arrow that stuns for {stun}s and slows its foe {slow}% for {seconds}s.",
+})
+own("starfall", "arrow_rain", {
+	name = "Starfall",
+	line = "Stars fall from the sky on up to {cap} foes.",
+})
+own("lunar_volley", "arrow_volley", {
+	name = "Lunar Volley",
+	line = "A fan of moonlit arrows at up to {cap} foes.",
+})
+own("moon_snare", "snare_arrow", {
+	name = "Moon Snare",
+	slow = 0.3,
+	line = "A moonlit arrow that pins a foe, slowing it {slow}% for {seconds}s.",
+})
+own("moonfall", "arrow_rain", {
+	name = "Moonfall",
+	radius = 10,
+	line = "Moonlight rains over a wide ground, on up to {cap} foes.",
+})
+own("chill_burst", "frost_burst", {
+	name = "Chill Burst",
+	line = "A chill bursts on up to {cap} foes, slowing them {slow}% for {seconds}s.",
+})
+own("prism_frost", "frost_burst", {
+	name = "Prism Frost",
+	line = "Prismatic frost bursts on up to {cap} foes, slowing them {slow}% for {seconds}s.",
+})
+own("prism_lance", "arcane_lance", {
+	name = "Prism Lance",
+	line = "A beam of split light that breaks shields {barrier}x harder.",
+})
+own("void_frost", "frost_burst", {
+	name = "Void Frost",
+	slow = 0.3,
+	line = "Void frost bursts on up to {cap} foes, slowing them {slow}% for {seconds}s.",
+})
+own("void_lance", "arcane_lance", {
+	name = "Void Lance",
+	ignore = 0.2,
+	line = "A void lance that ignores {ignore}% of armour and breaks shields {barrier}x harder.",
+})
+own("comet", "meteor", {
+	name = "Comet",
+	line = "Calls a comet down on up to {cap} foes.",
+})
+own("astral_frost", "frost_burst", {
+	name = "Astral Frost",
+	line = "Starry frost bursts on up to {cap} foes, slowing them {slow}% for {seconds}s.",
+})
+own("astral_lance", "arcane_lance", {
+	name = "Astral Lance",
+	stun = 0.3,
+	line = "A starlit lance that stuns for {stun}s and breaks shields {barrier}x harder.",
+})
+own("astral_meteor", "meteor", {
+	name = "Astral Meteor",
+	radius = 10,
+	line = "A wide meteor falls on up to {cap} foes.",
+})
+own("healing_circle", "healing_ring", {
+	name = "Healing Circle",
+	line = "A circle of light heals up to {count} allies.",
+})
+own("moonlit_ring", "healing_ring", {
+	name = "Moonlit Ring",
+	count = 5,
+	line = "A moonlit ring heals up to {count} allies.",
+})
+own("enchanted_ward", "ward", {
+	name = "Enchanted Ward",
+	line = "Shields a hurt ally with an enchanted barrier of up to {share}% of its health for {seconds}s.",
+})
+own("petal_ring", "healing_ring", {
+	name = "Petal Ring",
+	line = "A ring of petals heals up to {count} allies.",
+})
+own("petal_ward", "ward", {
+	name = "Petal Ward",
+	line = "Petals shield a hurt ally with a barrier of up to {share}% of its health for {seconds}s.",
+})
+own("lifebloom_sanctuary", "sanctuary", {
+	name = "Lifebloom Sanctuary",
+	line = "Blooming ground heals up to {count} allies and steadies them for {seconds}s.",
+})
+own("spring_ring", "healing_ring", {
+	name = "Spring Ring",
+	line = "A ring of spring growth heals up to {count} allies.",
+})
+own("bark_ward", "ward", {
+	name = "Bark Ward",
+	share = 0.25,
+	line = "A bark shield on a hurt ally: a barrier of up to {share}% of its health for {seconds}s.",
+})
+own("everbloom_grove", "sanctuary", {
+	name = "Everbloom Grove",
+	count = 5,
+	line = "A living grove heals up to {count} allies and steadies them for {seconds}s.",
+})
+own("iron_tonic", "squad_tonic", {
+	name = "Iron Tonic",
+	line = "The team deals {dealt}% more damage for {seconds}s.",
+})
+own("fizz_tonic", "squad_tonic", {
+	name = "Fizz Tonic",
+	line = "A fizzing tonic: the team deals {dealt}% more damage for {seconds}s.",
+})
+own("hex_flask", "cursed_flask", {
+	name = "Hex Flask",
+	line = "Hexes a foe: its healing drops {curse}% for {seconds}s.",
+})
+own("philosophers_draught", "squad_tonic", {
+	name = "Philosopher's Draught",
+	line = "A golden draught: the team deals {dealt}% more damage for {seconds}s.",
+})
+own("gilded_curse", "cursed_flask", {
+	name = "Gilded Curse",
+	curse = 0.4,
+	line = "A gilded curse: its foe's healing drops {curse}% for {seconds}s.",
+})
+own("transmutation", "catalyst_cloud", {
+	name = "Transmutation",
+	line = "A golden cloud strikes up to {cap} foes and melts {melt}% of their armour for {seconds}s.",
+})
+own("grand_tonic", "squad_tonic", {
+	name = "Grand Tonic",
+	dealt = 0.22,
+	line = "A grand tonic: the team deals {dealt}% more damage for {seconds}s.",
+})
+own("grand_hex", "cursed_flask", {
+	name = "Grand Hex",
+	line = "A grand hex: its foe's healing drops {curse}% for {seconds}s.",
+})
+own("grand_catalyst", "catalyst_cloud", {
+	name = "Grand Catalyst",
+	radius = 11,
+	line = "A vast cloud strikes up to {cap} foes and melts {melt}% of their armour for {seconds}s.",
+})
+
+-- Each hand piece's skills in slot order (Config.Smithy.Gear[id].skills, a tempered "+" twin reads its plain piece's):
+-- Common 1, Uncommon 2, Epic 3, Mythic 4 (the last its ultimate), Legendary 4 and its trait. Slot 1 is the family's shared
+-- Common skill, so the Traits that name it hold for every weapon.
+Classes.Weapons = {
+	["sword-wood"] = { "dash_strike" },
+	["sword-iron"] = { "dash_strike", "iron_breaker" },
+	["sword-core"] = { "dash_strike", "rune_cleave", "rune_sever" },
+	["sword-bramble"] = { "dash_strike", "daylight_arc", "daybreak", "dawn_tempest" },
+	["sword-legend"] = { "dash_strike", "flare_sweep", "sunsplitter", "solar_storm" },
+	["shield-wood"] = { "taunt" },
+	["shield-iron"] = { "taunt", "iron_bash" },
+	["shield-core"] = { "taunt", "frost_bash", "warden_wall" },
+	["shield-bramble"] = { "taunt", "sticky_slam", "goo_wall", "goo_fortress" },
+	["shield-legend"] = { "taunt", "crown_bash", "royal_guard", "bastion_of_kings" },
+	["bow-wood"] = { "piercing_shot" },
+	["bow-iron"] = { "piercing_shot", "iron_volley" },
+	["bow-core"] = { "piercing_shot", "whirling_volley", "whisper_snare" },
+	["bow-bramble"] = { "piercing_shot", "shooting_stars", "star_pin", "starfall" },
+	["bow-legend"] = { "piercing_shot", "lunar_volley", "moon_snare", "moonfall" },
+	["focus-wood"] = { "arcane_barrage" },
+	["focus-iron"] = { "arcane_barrage", "chill_burst" },
+	["focus-core"] = { "arcane_barrage", "prism_frost", "prism_lance" },
+	["focus-bramble"] = { "arcane_barrage", "void_frost", "void_lance", "comet" },
+	["focus-legend"] = { "arcane_barrage", "astral_frost", "astral_lance", "astral_meteor" },
+	["staff-wood"] = { "mend" },
+	["staff-iron"] = { "mend", "healing_circle" },
+	["staff-core"] = { "mend", "moonlit_ring", "enchanted_ward" },
+	["staff-bramble"] = { "mend", "petal_ring", "petal_ward", "lifebloom_sanctuary" },
+	["staff-legend"] = { "mend", "spring_ring", "bark_ward", "everbloom_grove" },
+	["kit-wood"] = { "acid_rain" },
+	["kit-iron"] = { "acid_rain", "iron_tonic" },
+	["kit-core"] = { "acid_rain", "fizz_tonic", "hex_flask" },
+	["kit-bramble"] = { "acid_rain", "philosophers_draught", "gilded_curse", "transmutation" },
+	["kit-legend"] = { "acid_rain", "grand_tonic", "grand_hex", "grand_catalyst" },
+}
+
+return Classes

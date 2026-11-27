@@ -1,9 +1,9 @@
 --!strict
 -- What a piece of gear does in a fight, as the player reads it (client/UiSkillInfo; the owner, 2026-11-25: the skills
--- of each piece were nowhere to be seen). A weapon lists its class's four skills and its Legendary trait, each marked
--- with the rarity that unlocks it and whether this piece has it; a Head or a Charm its passive. Every number is read
--- from Config (Config.Classes.Skills, Traits, Passives), so the text never drifts from the rules. Short lines: what it
--- does, never how a number is worked out.
+-- of each piece were nowhere to be seen). A weapon lists its own skills (Config.Smithy.Gear[id].skills, docs/WEAPONS.md
+-- §3.8) and, if Legendary, its trait; a Head or a Charm its passive. Every number is read from Config
+-- (Config.Classes.Skills, Traits, Passives), so the text never drifts from the rules. Short lines: what it does, never
+-- how a number is worked out.
 local Config = if script then require(script.Parent.Config) else require("./Config")
 
 local SkillInfo = {}
@@ -25,7 +25,8 @@ export type Entry = {
 
 export type Info = { name: string, rarity: string, colour: string, class: string?, entries: { Entry } }
 
--- What each skill and trait does: `{key}` is that number of its Config row (a share shows as a percent).
+-- What each shared skill and trait does (a weapon's own skill has its `line` in its Config row): `{key}` is that number of
+-- its Config row (a share shows as a percent, a stun in seconds).
 local LINES: { [string]: string } = {
 	-- Guardian (shield)
 	taunt = "Draws up to {count} foes onto itself for {seconds}s and takes {taken}% less damage.",
@@ -81,8 +82,8 @@ local TEAM: { [string]: boolean } =
 local HEAL: { [string]: boolean } = { mend = true, healing_ring = true, sanctuary = true }
 local TIER_ORDER = { "wood", "iron", "core", "bramble", "legend" }
 
-local function number(v: number): string
-	if v > 0 and v < 1 then
+local function number(v: number, seconds: boolean?): string
+	if v > 0 and v < 1 and not seconds then
 		return tostring(math.floor(v * 100 + 0.5))
 	end
 	local rounded = math.floor(v * 100 + 0.5) / 100
@@ -94,7 +95,7 @@ function SkillInfo.fill(text: string, row: { [string]: any }): string
 	return (
 		string.gsub(text, "{(%w+)}", function(key: string): string
 			local v = row[key]
-			return if type(v) == "number" then number(v) else "{" .. key .. "}"
+			return if type(v) == "number" then number(v, key == "stun") else "{" .. key .. "}"
 		end)
 	)
 end
@@ -104,17 +105,21 @@ local function rarityOf(tier: string): (string, string)
 	return if t then t.rarity else tier, if t then t.colour else "#8f97a0"
 end
 
--- (`tier`: the piece's tier number; a skill it has strikes at that tier's SkillPower, one it lacks is shown at the
--- tier that unlocks it. Power is against the slime's own plain blow, as Combat's skillWeight.)
+-- (`tier`: the piece's tier number; a skill strikes at that tier's SkillPower. Power is against the slime's own plain
+-- blow, as Combat's skillWeight. A weapon's own skill is read as the behaviour it `does`.)
 local function skillEntry(key: string, index: number, tier: number): Entry
 	local s: any = (Config.Classes.Skills :: any)[key]
-	local owned = index <= tier
+	local does: string = s.does or key
 	local rarity, colour = rarityOf(TIER_ORDER[index])
-	local tag = if HEAL[key] then "Heal" elseif TEAM[key] then "Team" elseif s.kind == "splash" then "Area" else "Single"
+	local tag = if HEAL[does]
+		then "Heal"
+		elseif TEAM[does] then "Team"
+		elseif s.kind == "splash" then "Area"
+		else "Single"
 	local power = ""
-	if not NO_BLOW[key] and not HEAL[key] and not TEAM[key] then
+	if not NO_BLOW[does] and not HEAL[does] and not TEAM[does] then
 		local powers: { number } = Config.Classes.SkillPower :: any
-		local weight = powers[math.clamp(if owned then tier else index, 1, #powers)] * (s.power or 1)
+		local weight = powers[math.clamp(tier, 1, #powers)] * (s.power or 1)
 		power = "Power " .. tostring(math.floor(weight * 100 + 0.5)) .. "%"
 	end
 	return {
@@ -126,8 +131,8 @@ local function skillEntry(key: string, index: number, tier: number): Entry
 			then "Ultimate: every " .. number(s.cooldown) .. "s"
 			else "Every " .. number(s.cooldown) .. "s",
 		power = power,
-		line = SkillInfo.fill(LINES[key] or "", s),
-		owned = owned,
+		line = SkillInfo.fill(s.line or LINES[key] or "", s),
+		owned = true,
 	}
 end
 
@@ -141,14 +146,13 @@ function SkillInfo.of(gearId: string): Info?
 	local info: Info = { name = piece.name, rarity = rarity, colour = colour, class = nil, entries = {} }
 	if piece.slot == "hand" and piece.family then
 		local class: string = (Config.Classes.Families :: any)[piece.family]
-		local kind: any = (Config.Classes.Kinds :: any)[class]
 		local tier: number = (Config.Classes.Tiers :: any)[piece.tier] or 1
 		info.class = class
-		for index, key in kind.skills do
+		for index, key in piece.skills do
 			table.insert(info.entries, skillEntry(key, index, tier))
 		end
 		local trait: any = (Config.Classes.Traits :: any)[class]
-		if trait then
+		if trait and tier >= 5 then
 			local r, c = rarityOf("legend")
 			table.insert(info.entries, {
 				name = TRAIT_NAMES[trait.key] or trait.key,
@@ -158,7 +162,7 @@ function SkillInfo.of(gearId: string): Info?
 				timing = "Always on",
 				power = "",
 				line = SkillInfo.fill(LINES[trait.key] or "", trait),
-				owned = tier >= 5,
+				owned = true,
 			})
 		end
 	elseif piece.passive then

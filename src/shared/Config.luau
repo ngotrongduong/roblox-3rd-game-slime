@@ -796,6 +796,11 @@ for family, pair in Config.Smithy.Pairs :: { [string]: any } do
 	end
 end
 
+-- Each weapon's own skills (Config.Classes.Weapons, docs/WEAPONS.md §3.8); the tempered twins below clone them.
+for id, list in Config.Classes.Weapons do
+	(Config.Smithy.Gear :: any)[id].skills = list
+end
+
 do
 	local keys = { "attack", "defence", "speed", "hp" }
 	for _, id in Config.Smithy.GearOrder do
@@ -3326,6 +3331,23 @@ Config.Index = {
 -- (art-pipeline). An id of 0 is a picture that does not exist yet: the client logs it once and shows a stand-in.
 Config.Ui = if script then require(script.Parent.ConfigUi) else require("./ConfigUi")
 Config.Sound = if script then require(script.Parent.ConfigSound) else require("./ConfigSound")
+
+-- A weapon's own skill (Config.Classes.Skills `does`) draws and sounds like its behaviour until it gets an art of its own
+-- (docs/WEAPONS.md §3.8): the behaviour's entry is borrowed where the skill's key has none.
+do
+	local looks: any = Config.Zombies.View.Skill.Looks
+	local slowed: any = Config.Zombies.View.Status.Looks.slowed.variants
+	local sound: any = Config.Sound
+	for key, skill: any in Config.Classes.Skills :: any do
+		local does = skill.does
+		if does then
+			looks[key] = looks[key] or looks[does]
+			slowed[key] = slowed[key] or slowed[does]
+			sound.Elements[key] = sound.Elements[key] or sound.Elements[does]
+			sound.Impacts[key] = sound.Impacts[key] or sound.Impacts[does]
+		end
+	end
+end
 
 -- Asynchronous Arena: a broad beginner ladder, with a small summit for established teams.
 Config.Arena = if script then require(script.Parent.ConfigArena) else require("./ConfigArena")

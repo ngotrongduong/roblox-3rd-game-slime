@@ -7,6 +7,7 @@
 -- skills on independent cooldowns in seconds; a slime without one is a Brawler and fights by its role, as before.
 local Config = if script then require(script.Parent.Config) else require("./Config")
 local Rng = if script then require(script.Parent.Rng) else require("./Rng")
+local Classes = if script then require(script.Parent.Classes) else require("./Classes")
 
 type Rng = typeof(Rng.new(0))
 -- A boss's area special (kind "area", docs/WEAPONS.md §5e) is fixed on the ground as its charge begins: one part (a spot
@@ -39,6 +40,9 @@ export type Unit = {
 	-- its specials (keys of Config.Combat.Skills) taken in turn, how many have been struck, the key of the coming one,
 	-- and how many times a healer has mended (a mend special comes on its heal turns, not its blows)
 	skills: { string },
+	-- a classed unit's weapon skills in slot order (Config.Smithy.Gear[id].skills): slot 1 the shared Common skill, the
+	-- last of a 4-long list its ultimate; empty for a Brawler or a monster
+	kit: { string },
 	specials: number,
 	skillKey: string,
 	mends: number,
@@ -347,9 +351,12 @@ local function unit(fighter: Fighter, side: string, rng: Rng, joinedAt: number?)
 			end
 		end
 	end
+	-- (its weapon's skills: one gear a class and tier, so the pair names them; a tempered twin wears its plain piece's)
+	local weapon = if kind then Classes.handOf(fighter.class, fighter.tier or 1) else nil
+	-- (a `kit` on the fighter replaces the list, read loosely like `defRole`: the rules tests' own kits)
+	local kit: { string } = (fighter :: any).kit or (if weapon then (Config.Smithy.Gear :: any)[weapon].skills else {})
 	if kind then
-		for index = 1, math.min(fighter.tier or 1, #kind.skills) do
-			local key = kind.skills[index]
+		for _, key in kit do
 			local skill = (c.Skills :: any)[key]
 			ready[key] = if skill.ultimate
 				then (joinedAt or 0) + skill.first
@@ -378,6 +385,7 @@ local function unit(fighter: Fighter, side: string, rng: Rng, joinedAt: number?)
 		blows = if isMend then 0 else start,
 		skillNext = false,
 		skills = list,
+		kit = kit,
 		specials = 0,
 		skillKey = "",
 		mends = if isMend then start else 0,
@@ -2009,11 +2017,12 @@ local function noReachNeeded(key: string): boolean
 	if s and s.ultimate and (s.kind == "team" or s.kind == "heal") then
 		return true
 	end
-	return key == "healing_ring"
-		or key == "squad_tonic"
-		or key == "shield_wall"
-		or key == "ward"
-		or key == "cursed_flask"
+	local does = s.does or key
+	return does == "healing_ring"
+		or does == "squad_tonic"
+		or does == "shield_wall"
+		or does == "ward"
+		or does == "cursed_flask"
 end
 
 -- Count the foes an area would touch. In the tools' non-positional quick fights, only its cap are struck.
@@ -2197,6 +2206,8 @@ end
 -- impact so a group that scattered or a team already healed does not waste the cooldown.
 local function classWorth(fight: Fight, u: Unit, target: Unit, key: string, canHit: (Unit) -> boolean): (boolean, Unit?)
 	local s = (Config.Combat.Skills :: any)[key]
+	-- (a weapon's own skill is used as the behaviour it `does`)
+	local does = s.does or key
 	if s.ultimate then
 		if s.kind == "team" and s.taken and s.steady then
 			local threatened = 0
@@ -2228,50 +2239,57 @@ local function classWorth(fight: Fight, u: Unit, target: Unit, key: string, canH
 			return enough or chosen.rank == "boss" or chosen.rank == "miniboss", chosen
 		end
 	end
-	if key == "taunt" then
+	if does == "taunt" then
 		local _, worth = tauntable(fight, u)
 		return worth, nil
-	elseif key == "mend" then
+	elseif does == "mend" then
 		return lowestMate(fight, u, s.range, s.threshold) ~= nil, nil
-	elseif key == "dash_strike" then
+	elseif does == "dash_strike" then
 		return not fight.moves and canHit(target), nil
-	elseif key == "healing_ring" then
+	elseif does == "healing_ring" then
 		return #ringMates(fight, u, s) > 0, nil
-	elseif key == "squad_tonic" then
+	elseif does == "squad_tonic" then
 		return attackersReady(fight, u) >= s.minimum, nil
-	elseif key == "shield_wall" then
+	elseif does == "shield_wall" then
 		local mates, living = threatenedMates(fight, u, s.range, 1)
 		return #mates >= (if living == 1 then s.soloMinimum else s.minimum), nil
-	elseif key == "ward" then
+	elseif does == "ward" then
 		local mates = threatenedMates(fight, u, s.range, s.below)
 		return mates[1] ~= nil, nil
-	elseif key == "cursed_flask" then
+	elseif does == "cursed_flask" then
 		local chosen = curseTarget(fight, u)
 		return chosen ~= nil, chosen
-	elseif key == "snare_arrow" then
+	elseif does == "snare_arrow" then
 		local chosen = snareTarget(fight, u, target, canHit)
 		return chosen ~= nil, chosen
-	elseif key == "acid_rain" then
+	elseif does == "acid_rain" then
 		return canHit(target), densest(fight, u, s.radius, canHit) or target
-	elseif key == "arrow_volley" or key == "frost_burst" then
+	elseif does == "arrow_volley" or does == "frost_burst" then
 		local chosen = densest(fight, u, s.radius, canHit)
 		return chosen ~= nil and areaCount(fight, u, chosen :: Unit, s) >= s.minimum, chosen
-	elseif key == "area_slash" then
+	elseif does == "area_slash" then
 		return canHit(target) and areaCount(fight, u, target, s) >= s.minimum, nil
 	end
 	return canHit(target), nil
+end
+
+-- A classed unit's ultimate: the last skill of its weapon's kit when that is one (a Mythic or Legendary weapon's).
+local function ultimateOf(u: Unit): string?
+	local key = u.kit[#u.kit]
+	local s = if key then (Config.Combat.Skills :: any)[key] else nil
+	return if s and s.ultimate then key else nil
 end
 
 -- A class wind-up is only considered when the ultimate can actually be announced now. Its normal beat can be
 -- shorter than its wind-up; the aim resets the pending blow to the whole wind-up duration.
 local function ultimateLead(fight: Fight, u: Unit): number
 	local kind = kindOf(u)
-	if not kind or (u.tier or 1) < #kind.skills then
+	local key = ultimateOf(u)
+	if not kind or not key then
 		return 0
 	end
-	local key = kind.skills[#kind.skills]
 	local s = (Config.Combat.Skills :: any)[key]
-	if not s or not s.windup or (u.skillReady[key] or math.huge) > fight.seconds then
+	if not s.windup or (u.skillReady[key] or math.huge) > fight.seconds then
 		return 0
 	end
 	if not ultimateAllowed(fight, u, s) then
@@ -2290,9 +2308,8 @@ end
 -- A ready support skill can replace an attack even when its foe is too far away for the plain blow. Common skills
 -- retain their old reach and aim timing, preserving tier-one fights.
 local function supportReady(fight: Fight, u: Unit, target: Unit): boolean
-	local kind = kindOf(u)
-	for index = math.min(u.tier or 1, #kind.skills), 2, -1 do
-		local key = kind.skills[index]
+	for index = #u.kit, 2, -1 do
+		local key = u.kit[index]
 		if
 			noReachNeeded(key)
 			and (u.skillReady[key] or math.huge) <= fight.seconds
@@ -2311,9 +2328,8 @@ end
 
 -- A class attempts its highest unlocked, ready and worthwhile skill first; each one has its own clock.
 local function classAim(fight: Fight, u: Unit, target: Unit, canHit: (Unit) -> boolean): string?
-	local kind = kindOf(u)
-	for index = math.min(u.tier or 1, #kind.skills), 1, -1 do
-		local key = kind.skills[index]
+	for index = #u.kit, 1, -1 do
+		local key = u.kit[index]
 		local s = (Config.Combat.Skills :: any)[key]
 		if (u.skillReady[key] or math.huge) <= fight.seconds and ultimateAllowed(fight, u, s) then
 			local worth, chosen = classWorth(fight, u, target, key, canHit)
@@ -2339,9 +2355,10 @@ local function classAct(fight: Fight, u: Unit, target: Unit, events: { Event })
 	if u.skillNext then
 		local key = u.skillKey
 		local s = (Config.Combat.Skills :: any)[key]
+		local does = s.does or key
 		-- Do not retarget or re-evaluate Common skills on impact: their previous event stream must stay identical.
 		local worth, chosen = true, nil :: Unit?
-		if key ~= kind.skills[1] then
+		if key ~= u.kit[1] then
 			worth, chosen = classWorth(fight, u, target, key, function(foe: Unit): boolean
 				return not fight.moves or distance(u, foe) <= kind.reach + Config.Dungeon.Move.BlowSlack
 			end)
@@ -2363,18 +2380,18 @@ local function classAct(fight: Fight, u: Unit, target: Unit, events: { Event })
 			-- (Swift Hands: every skill, ultimates too, comes back sooner)
 			local swift = if u.passives.swift_hands then 1 - Config.Classes.Passives.swift_hands.cooldown else 1
 			u.skillReady[key] = fight.seconds + s.cooldown * swift
-			if key ~= kind.skills[1] then
+			if key ~= u.kit[1] then
 				table.insert(events, {
 					kind = "cast",
 					from = u.id,
-					to = if noReachNeeded(key) and key ~= "cursed_flask" then u.id else target.id,
+					to = if noReachNeeded(key) and does ~= "cursed_flask" then u.id else target.id,
 					skill = key,
 				})
 			end
-			if key == "taunt" then
+			if does == "taunt" then
 				applyTaunt(fight, u, events, key)
 				return
-			elseif key == "mend" then
+			elseif does == "mend" then
 				local mate = lowestMate(fight, u, s.range, 1)
 				if mate then
 					classHeal(fight, u, mate, s.factor, events, key)
@@ -2399,20 +2416,20 @@ local function classAct(fight: Fight, u: Unit, target: Unit, events: { Event })
 					end
 				end
 				return
-			elseif key == "healing_ring" then
+			elseif does == "healing_ring" then
 				local mates = ringMates(fight, u, s)
 				for index = 1, math.min(s.count, #mates) do
 					classHeal(fight, u, mates[index], s.factor, events, key)
 				end
 				return
-			elseif key == "squad_tonic" then
+			elseif does == "squad_tonic" then
 				for _, mate in fight.units do
 					if mate.side == u.side and mate.hp > 0 and addEffect(fight, mate, "dealt", s.dealt, s.seconds) then
 						status(events, u, mate, "empowered", s.seconds, key)
 					end
 				end
 				return
-			elseif key == "shield_wall" then
+			elseif does == "shield_wall" then
 				local mates = threatenedMates(fight, u, s.range, 1)
 				for index = 1, math.min(s.count, #mates) do
 					local mate = mates[index]
@@ -2421,7 +2438,7 @@ local function classAct(fight: Fight, u: Unit, target: Unit, events: { Event })
 					end
 				end
 				return
-			elseif key == "ward" then
+			elseif does == "ward" then
 				local mates = threatenedMates(fight, u, s.range, s.below)
 				local mate = mates[1]
 				if mate then
@@ -2430,15 +2447,15 @@ local function classAct(fight: Fight, u: Unit, target: Unit, events: { Event })
 					giveBarrier(fight, u, mate, amount, s.seconds, events, key)
 				end
 				return
-			elseif key == "cursed_flask" then
+			elseif does == "cursed_flask" then
 				if addEffect(fight, target, "curse", s.curse, s.seconds) then
 					status(events, u, target, "cursed", s.seconds, key)
 				end
 				return
-			elseif key == "dash_strike" then
+			elseif does == "dash_strike" then
 				blow(fight, u, target, skillWeight(u, s), events, { skill = key }, s)
 				return
-			elseif key == "piercing_shot" then
+			elseif does == "piercing_shot" then
 				pierce(fight, u, target, key, skillWeight(u, s), events)
 				return
 			elseif s.kind == "single" then
@@ -2604,8 +2621,8 @@ local function dash(fight: Fight, u: Unit, target: Unit, events: { Event }): boo
 	end
 	-- A ready Mythic Whirlwind takes precedence at the edge of melee range. Lower tiers keep their old dash.
 	local kind = kindOf(u)
-	if kind and (u.tier or 1) >= #kind.skills then
-		local key = kind.skills[#kind.skills]
+	local key = ultimateOf(u)
+	if kind and key then
 		local ultimate = (Config.Combat.Skills :: any)[key]
 		if (u.skillReady[key] or math.huge) <= fight.seconds and ultimateAllowed(fight, u, ultimate) then
 			local worth = classWorth(fight, u, target, key, function(foe: Unit): boolean

@@ -171,7 +171,7 @@ return function(T: any)
 	end)
 
 	T.test("swift_hands shortens a class skill's cooldown", function()
-		local skill = Config.Classes.Kinds.warrior.skills[1]
+		local skill = Config.Classes.Weapons["sword-wood"][1]
 		local cooldown = (Config.Combat.Skills :: any)[skill].cooldown
 		local function rearm(passive: string?): number
 			local fighter = slime("w", passive, { class = "warrior", role = "warrior", tier = 1, skills = {} })

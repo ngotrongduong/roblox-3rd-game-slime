@@ -225,6 +225,16 @@ return function(T: any)
 	local DT = Config.Zombies.FightStepSeconds
 	local Skills: any = Config.Combat.Skills
 
+	-- The old shared class kits, one skill a tier: the rules tests below pick a skill by the tier that used to unlock it,
+	-- so their slimes carry this kit instead of a weapon's own (`kit`, which replaces the weapon's list).
+	local SHARED_KIT: { [string]: { string } } = {
+		guardian = { "taunt", "shield_bash", "shield_wall", "bulwark" },
+		warrior = { "dash_strike", "area_slash", "breaker_strike", "whirlwind" },
+		ranger = { "piercing_shot", "arrow_volley", "snare_arrow", "arrow_rain" },
+		mage = { "arcane_barrage", "frost_burst", "arcane_lance", "meteor" },
+		healer = { "mend", "healing_ring", "ward", "sanctuary" },
+		alchemist = { "acid_rain", "squad_tonic", "cursed_flask", "catalyst_cloud" },
+	}
 	local function slime(id: string, class: string?, extra: { [string]: any }?): any
 		local out: any = { id = id, attack = 10, defence = 0, speed = 0, hp = 1e6, class = class, role = class }
 		if class then
@@ -232,6 +242,9 @@ return function(T: any)
 		end
 		for key, value in extra or {} do
 			out[key] = value
+		end
+		if class and not out.kit then
+			out.kit = table.move(SHARED_KIT[class], 1, math.min(out.tier or 1, 4), 1, {})
 		end
 		return out
 	end

@@ -1,7 +1,7 @@
 --!strict
 -- A piece's fight card (the owner, 2026-11-25: the skills of each piece were nowhere to be seen): the piece's picture,
 -- name and rarity, then a row a skill (shared/SkillInfo) - its rarity, name, kind, how often and how hard, and one short
--- line of what it does. A skill this piece does not have yet is drawn faint with the rarity that unlocks it. It lies
+-- line of what it does; a weapon shows only its own skills (and a Legendary its trait). It lies
 -- over everything (the slime page and the bag are modals, and only one modal opens at a time); a tap anywhere closes it.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 

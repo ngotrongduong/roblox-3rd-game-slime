@@ -204,6 +204,63 @@ Common skill and its stats.
 | Healer | **Overflow** | What a plain heal would waste becomes a barrier on the same slime, up to 10% of its max HP, for 4 s. |
 | Alchemist | **Lingering Brew** | Its armour melts last 2 s longer. |
 
+### 3.8 Every weapon its own skills (the owner, 2026-11-27)
+
+The owner: "mỗi một item sẽ có một bộ skill riêng, item có rarity cao hơn thì có nhiều skills hơn". Until now every weapon
+of a family showed the same four class skills, unlocked by rarity. Then (same day): "skills cũng không cần phải hoàn toàn
+khác nhau, chúng có thể chung basic skills nhưng những cấp sau thì sẽ có những skill hoành tráng và đẹp hơn". So every
+weapon of a family shares its basic skill (slot 1: Dash Strike, Taunt, Piercing Shot, Arcane Barrage, Mend, Acid Rain,
+drawn grander as the tier rises), and every skill above it is the weapon's OWN, shared with no other weapon, grander and
+finer the rarer it is: Common 1, Uncommon 2, Epic 3, Mythic 4 (the 4th its ultimate), Legendary 4 and its trait (§3.7).
+A tempered "+" twin has its plain weapon's skills.
+
+How: each skill is a row of `Config.Classes.Skills` with its own key, name, numbers, text (`line`) and look, and a
+`does` naming one of the 24 behaviours of §3.1-3.6 (how the fight uses it: when it is worth it, whom it strikes); a row
+with no `does` is its own behaviour (the six Common skills keep their keys, so tier-one fights do not change). Each
+weapon lists its skills in `Config.Smithy.Gear[id].skills`. The slots keep their roles (slot 1 is the class's job, the
+last of a Mythic or Legendary its ultimate), so the class brains and the measured balance hold; what makes a skill its
+weapon's own is its name, its look and its twist, a weapon's theme carried by every skill it has: an added stun, slow
+or armour melt, a wider area, more targets, a stronger effect. Numbers start from the behaviour's row with the twist on
+top; the owner tunes by playing.
+
+| Weapon | Shared basic, then its own skills (behaviour: twist) |
+|---|---|
+| Wooden Sword | Dash Strike |
+| Iron Sword (steel) | Dash Strike; Iron Breaker (breaker) |
+| Runeblade (runes slow) | Dash Strike; Rune Cleave (area slash: slows 20% 2 s); Rune Sever (breaker: ignores 25%) |
+| Dawnbreaker (light stuns) | Dash Strike; Daylight Arc (area slash: up to 4); Daybreak (breaker: stuns 0.5 s); Dawn Tempest (whirlwind) |
+| Sunfire Blade (fire melts) | Dash Strike; Flare Sweep (area slash: melts 20% 4 s); Sunsplitter (breaker: ignores 30%); Solar Storm (whirlwind: melts 25% 4 s) |
+| Wooden Shield | Taunt |
+| Iron Shield | Taunt; Iron Bash (bash) |
+| Warden Shield (frost) | Taunt; Frost Bash (bash: slows 20% 2 s); Warden Wall (wall) |
+| Aegis of Goo (sticky) | Taunt; Sticky Slam (bash: slows 25% 2 s); Goo Wall (wall: 3 allies); Goo Fortress (bulwark) |
+| Royal Bastion (royal) | Taunt; Crown Bash (bash: stuns 0.6 s); Royal Guard (wall: 18% less); Bastion of Kings (bulwark: 20% less) |
+| Wooden Bow | Piercing Shot |
+| Iron Bow | Piercing Shot; Iron Volley (volley) |
+| Windwhisper Bow (wind) | Piercing Shot; Whirling Volley (volley: radius 10); Whisper Snare (snare) |
+| Starfall Bow (stars stun) | Piercing Shot; Shooting Stars (volley); Star Pin (snare: stuns 0.3 s); Starfall (arrow rain) |
+| Moonsong Bow (moon) | Piercing Shot; Lunar Volley (volley); Moon Snare (snare: slows 30%); Moonfall (arrow rain: radius 10) |
+| Arcane Focus | Arcane Barrage |
+| Iron-bound Focus | Arcane Barrage; Chill Burst (frost burst) |
+| Prism Focus (light) | Arcane Barrage; Prism Frost (frost burst); Prism Lance (lance) |
+| Mythic Focus (void) | Arcane Barrage; Void Frost (frost burst: slows 30%); Void Lance (lance: ignores 20%); Comet (meteor) |
+| Astral Scepter (stars) | Arcane Barrage; Astral Frost (frost burst); Astral Lance (lance: stuns 0.3 s); Astral Meteor (meteor: radius 10) |
+| Healing Staff | Mend |
+| Iron-shod Staff | Mend; Healing Circle (ring) |
+| Enchanted Staff (moon) | Mend; Moonlit Ring (ring: 5 allies); Enchanted Ward (ward) |
+| Lifebloom Staff (flowers) | Mend; Petal Ring (ring); Petal Ward (ward); Lifebloom Sanctuary (sanctuary) |
+| Everbloom Staff (tree) | Mend; Spring Ring (ring); Bark Ward (ward: up to 25%); Everbloom Grove (sanctuary: 5 allies) |
+| Alchemy Kit | Acid Rain |
+| Iron Kit | Acid Rain; Iron Tonic (tonic) |
+| Alchemist's Satchel | Acid Rain; Fizz Tonic (tonic); Hex Flask (curse) |
+| Philosopher's Kit (gold) | Acid Rain; Philosopher's Draught (tonic); Gilded Curse (curse: 40%); Transmutation (catalyst cloud) |
+| Grand Elixir Pack | Acid Rain; Grand Tonic (tonic: 22%); Grand Hex (curse); Grand Catalyst (catalyst cloud: radius 11) |
+
+The traits keep naming the shared basic skills (Momentum's Dash Strike, Echo's Arcane Barrage, ...).
+
+Looks: step 1 draws a new skill with its behaviour's look; step 2 gives each its own from the VFX library (its theme:
+runes, light, fire, frost, goo, gold, wind, stars, moon, void, flowers), higher rarity the grander.
+
 ## 4. Weapons
 
 Six families x five tiers = 30 weapons in the Weapon slot (saved as `hand`, as today). The class is the family of the

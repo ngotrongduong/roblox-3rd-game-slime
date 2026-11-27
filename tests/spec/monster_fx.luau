@@ -64,12 +64,12 @@ return function(T)
 			end
 		end
 		-- (the server sends a "cast" for every class skill above the Common one: without a look of that kind nothing shows)
-		for class, kind in Config.Classes.Kinds :: any do
-			for index, key in kind.skills do
+		for id, list in Config.Classes.Weapons :: any do
+			for index, key in list do
 				local look = (V.Skill.Looks :: any)[key]
-				T.ok(look ~= nil, `{class}'s {key} has a look`)
+				T.ok(look ~= nil, `{id}'s {key} has a look`)
 				if index > 1 then
-					T.ok(look and look.cast ~= nil, `{class}'s {key} is drawn from its cast`)
+					T.ok(look and look.cast ~= nil, `{id}'s {key} is drawn from its cast`)
 				end
 			end
 		end
