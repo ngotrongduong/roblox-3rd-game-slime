@@ -223,6 +223,17 @@ function Products.grant(farm: Farm, key: string, now: number): (boolean, string)
 		end
 		farm.robux.savers += 1
 		return true, "streak saver banked " .. farm.robux.savers
+	elseif product.bundle then
+		-- (each good granted as if bought apart, on the same farm)
+		local given: { string } = {}
+		for _, part in product.bundle do
+			local ok, detail = Products.grant(farm, part, now)
+			if not ok then
+				return false, "UNKNOWN"
+			end
+			table.insert(given, detail)
+		end
+		return true, table.concat(given, ", ")
 	elseif product.starter then
 		-- (once an account; a second one that got paid anyway, two servers racing, is still given: it was bought)
 		local starter = product.starter

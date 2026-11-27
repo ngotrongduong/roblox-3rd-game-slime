@@ -67,7 +67,7 @@ end
 -- Coins won in a fight, up to what the vault holds. `now` (server seconds) lets VIP and a Gold Potion multiply the win before
 -- the vault is looked at; left out (tools without a clock), the win is paid unboosted.
 function Zombies.pay(farm: Farm, amount: number, now: number?): number
-	local room = math.max(0, VillageRules.coinCap(farm.areas.pantry.level) - farm.coins)
+	local room = math.max(0, VillageRules.farmCoinCap(farm) - farm.coins)
 	local won = math.max(0, amount)
 	if now then
 		won = Boosts.earn(farm, won, now)

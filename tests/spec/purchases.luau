@@ -61,8 +61,8 @@ return function(T)
 					goods += 1
 				end
 			end
-			T.eq(passes, 7)
-			T.eq(goods, 15)
+			T.eq(passes, 9)
+			T.eq(goods, 16)
 			T.eq(R.TestGrant, false, "the test switch is off in anything committed")
 			T.eq(Products.byProductId(0), nil, "id 0 is a good that is not on Roblox yet")
 			T.eq(Products.byPassId(0), nil)
@@ -274,6 +274,38 @@ return function(T)
 		T.eq(#repaired.teams, 6)
 	end)
 
+	T.test("Bigger Ranch Plus needs Bigger Ranch and adds 50 more slots: 100 with both", function()
+		local farm = farmWith()
+		local limit = FarmState.populationLimit(farm.areas)
+		T.same({ Products.canBuy(farm, "ranch2", NOW) }, { false, "NEEDS_PASS" })
+		farm.robux.passes.ranch = true
+		T.eq(Products.canBuy(farm, "ranch2", NOW), true)
+		farm.robux.passes.ranch2 = true
+		T.eq(Boosts.extraSlots(farm), 100)
+		T.eq(FarmState.capacity(farm), limit + 100)
+	end)
+
+	T.test(
+		"Big Vault doubles what a fight may fill the vault to, and the village works 16 h away instead of 8",
+		function()
+			local farm = farmWith()
+			local cap = VillageRules.coinCap(farm.areas.pantry.level)
+			T.eq(VillageRules.farmCoinCap(farm), cap)
+			T.eq(Boosts.offlineSeconds(farm), Config.Village.OfflineCapSeconds)
+			T.eq(Zombies.pay(farm, cap * 10), cap, "a big win stops at the pantry's ceiling")
+			farm.robux.passes.vault = true
+			T.eq(VillageRules.farmCoinCap(farm), cap * R.VaultCapFactor)
+			T.eq(
+				Zombies.pay(farm, cap * 10),
+				cap * (R.VaultCapFactor - 1),
+				"with the pass it fills on to the doubled vault"
+			)
+			T.eq(farm.coins, cap * R.VaultCapFactor)
+			T.eq(Boosts.offlineSeconds(farm), 16 * 3600)
+			T.same({ Products.canBuy(farm, "vault", NOW) }, { false, "OWNED" })
+		end
+	)
+
 	-- ===== what is bought =====
 
 	T.test("potion time adds up: a second potion starts when the first ends", function()
@@ -293,6 +325,20 @@ return function(T)
 		T.eq(farm.luckPotionUntil, NOW + 1800 + 900 + 1800, "bought time is never cut by a reward's cap")
 		Rewards.pay(farm, { coins = 0, luck = 15 }, NOW)
 		T.ok(farm.luckPotionUntil >= NOW + 1800 + 900 + 1800, "a reward never shortens a bought potion")
+	end)
+
+	T.test("Boost Trio gives the three potions at once, each 30 minutes, granted once a receipt", function()
+		local farm = farmWith()
+		local ok, result = Products.redeem(farm, "boostTrio", "trio1", NOW)
+		T.eq(ok, true)
+		T.eq(result, "GRANTED")
+		T.eq(farm.luckPotionUntil, NOW + 1800)
+		T.eq(farm.boosts.gold, NOW + 1800)
+		T.eq(farm.boosts.hatch, NOW + 1800)
+		T.same({ Products.redeem(farm, "boostTrio", "trio1", NOW) }, { true, "DUPLICATE" })
+		T.eq(farm.boosts.gold, NOW + 1800, "a repeated receipt adds nothing")
+		local apart = product("luckPotion").price + product("goldPotion").price + product("hatchPotion").price
+		T.ok(product("boostTrio").price < apart, "cheaper than the three bought apart")
 	end)
 
 	T.test("gold packs pay coin bases; spins go into the bank", function()

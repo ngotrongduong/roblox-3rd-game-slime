@@ -117,7 +117,27 @@ function Boosts.extraTeams(farm: any): number
 	return count
 end
 
--- Slime slots the passes add (Bigger Ranch).
+-- Whether the Big Vault pass is owned.
+local function hasVault(farm: any): boolean
+	for _, product in Config.Robux.Products do
+		if product.vault and Boosts.owns(farm, product.key) then
+			return true
+		end
+	end
+	return false
+end
+
+-- How many times the pantry's ceiling the vault holds (Village.farmCoinCap).
+function Boosts.vaultFactor(farm: any): number
+	return if hasVault(farm) then Config.Robux.VaultCapFactor else 1
+end
+
+-- How long the village keeps working while its owner is away (VillageSim.catchUp).
+function Boosts.offlineSeconds(farm: any): number
+	return if hasVault(farm) then Config.Robux.VaultOfflineSeconds else Config.Village.OfflineCapSeconds
+end
+
+-- Slime slots the passes add (Bigger Ranch, Bigger Ranch Plus).
 function Boosts.extraSlots(farm: any): number
 	local count = 0
 	for _, product in Config.Robux.Products do

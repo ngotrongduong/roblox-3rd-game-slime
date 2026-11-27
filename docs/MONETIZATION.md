@@ -36,6 +36,8 @@ Game passes
 | Extra Team | 99 | +1 team (the 5th) |
 | Extra Team II | 149 | +1 more team (the 6th) |
 | Bigger Ranch | 79 | +50 slime slots |
+| Bigger Ranch Plus | 129 | +50 more slime slots, needs Bigger Ranch (approved 2026-11-27, §7) |
+| Big Vault | 99 | a fight fills the vault to 2 x the pantry's ceiling; the village works 16 h while away instead of 8 (approved 2026-11-27, §7) |
 
 Teams: the village still opens teams 1-4 at levels 1/10/20/30; each team pass adds one on top of what the village has
 opened, up to 6 (`Config.Zombies.Teams` = 6). The shop shows only the next team pass.
@@ -54,6 +56,7 @@ Developer products
 | Luck Potion | 29 | luck label x2 for 30 min, added to the time left |
 | Gold Potion | 29 | coins earned x2 for 30 min |
 | Hatch Potion | 19 | hatching x2 faster for 30 min |
+| Boost Trio | 59 | Luck, Gold and Hatch Potion at once, 30 min each; "Save 23%" against the three (approved 2026-11-27, §7) |
 | Energy Drink | 19 | every slime's energy full |
 | Hatch All Now | 19 | every egg in an incubator or nest hatches now |
 | Quest Reroll | 9 | redraw one daily quest (one free redraw a day) |
@@ -149,10 +152,10 @@ an emitter budget, off under a low effects setting.
 The wheel gains a "Style Box" slice (2%, taken from the small coins slice) that gives one Epic item of the box's
 list, shown with its odds. Robux items are developer products (one more copy each buy).
 
-## 7. Pre-launch review, 2026-11-27 (PROPOSED, AWAITING THE OWNER'S APPROVAL)
+## 7. Pre-launch review, 2026-11-27 (the three new goods APPROVED by the owner the same day: "Duyệt cả 3")
 
-Nothing in this section is created on Roblox or written into `Config.Robux` until the owner says yes (skill
-`robux-products`).
+The three goods of 7.2 are in `Config.Robux.Products` (keys `ranch2`, `vault`, `boostTrio`, id 0 until they exist on
+the Creator Hub) and in §2's tables. Nothing is created on Roblox yet.
 
 ### 7.1 The 22 approved goods against today's game
 
@@ -183,8 +186,10 @@ difficulty, weapons).
 | Bigger Ranch Plus | pass | 129 | +50 more slime slots (needs Bigger Ranch; +100 in all) | the same ladder as the two team passes |
 | Boost Trio | product | 59 | Luck, Gold and Hatch Potion, 30 min each, at once | the three potions bought apart cost 77: the card shows "Save 23%", computed from those prices |
 
-Code needed after a yes (small): two pass fields read by `Boosts` (`vault`, a second `slots` pass with `requires`), a
-`bundle` list in a product read by `Products.grant`, icons for the three.
+Built: `vault` read by `Boosts.vaultFactor` / `Boosts.offlineSeconds` (through `Village.farmCoinCap` and
+`VillageSim.catchUp`), a second `slots` pass with `requires`, a `bundle` list granted by `Products.grant`; the shop
+shows one Bigger Ranch at a time as it does the teams. Still to do: icons of their own (today Big Vault wears the Vault
+of Gold's and Boost Trio the luck potion's).
 
 ### 7.3 Cosmetics, already approved (§6), not built
 

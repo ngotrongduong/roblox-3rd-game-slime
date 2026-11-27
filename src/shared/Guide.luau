@@ -301,7 +301,7 @@ local intros: { [string]: Intro } = {
 		line = "The vault is full! Upgrade the pantry to hold more coins.",
 		target = "pad:pantry",
 		when = function(farm)
-			return farm.coins >= VillageRules.coinCap(farm.areas.pantry.level)
+			return farm.coins >= VillageRules.farmCoinCap(farm)
 		end,
 		mark = function(farm)
 			return farm.areas.pantry.level

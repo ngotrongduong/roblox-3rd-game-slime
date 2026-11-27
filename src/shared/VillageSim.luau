@@ -406,7 +406,7 @@ function VillageSim.step(input: Farm, now: number, seconds: number, rng: Rng, op
 end
 
 function VillageSim.catchUp(input: Farm, lastSimulatedAt: number, now: number, rng: Rng): (Farm, { Event })
-	local elapsed = math.clamp(now - lastSimulatedAt, 0, Config.Village.OfflineCapSeconds)
+	local elapsed = math.clamp(now - lastSimulatedAt, 0, Boosts.offlineSeconds(input))
 	local interval = Config.Village.StepSeconds
 	local start = now - elapsed
 	local farm: Farm = (ProfileLogic.deepCopy(input) :: any) :: Farm

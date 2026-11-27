@@ -55,7 +55,7 @@ local TABS: { Tab } = {
 
 -- Why a good cannot be bought now (the server's reasons), as the short line on its card and in a toast.
 local WHY: { [string]: string } = {
-	NEEDS_PASS = "Get the first team first",
+	NEEDS_PASS = "Get the one before first",
 	BETTER_OWNED = "You have a better one",
 	NO_EGGS = "No eggs waiting",
 	NOT_TIRED = "Everyone is rested",
@@ -189,14 +189,15 @@ local function inTab(product: Product, id: string): boolean
 	elseif id == "spins" then
 		return product.spins ~= nil
 	end
-	return product.potion ~= nil or product.effect ~= nil
+	return product.potion ~= nil or product.effect ~= nil or product.bundle ~= nil
 end
 
--- The Extra Team pass to offer: the first one not owned yet (the last one once they all are).
-local function shownTeam(passes: { [string]: boolean }): string?
+-- The pass of a ladder to offer (`field` "teams": the Extra Teams, "slots": the Bigger Ranches): the first one not owned yet
+-- (the last one once they all are).
+local function shownStep(passes: { [string]: boolean }, field: string): string?
 	local first: string?, last: string? = nil, nil
 	for _, product in R.Products do
-		if product.kind == "pass" and product.teams ~= nil then
+		if product.kind == "pass" and (product :: any)[field] ~= nil then
 			last = product.key
 			if first == nil and not passes[product.key] then
 				first = product.key
@@ -233,6 +234,18 @@ end
 -- A pack's bonus in whole percent against the smallest pack, from the real prices: Gold packs give that much more coins for
 -- the Robux, Spin bundles cost that much less a spin. 0 for the smallest pack and for goods that are not packs.
 local function bonusOf(product: Product): number
+	if product.bundle then
+		-- (a bundle: what it saves against its goods bought apart)
+		local apart = 0
+		for _, key in product.bundle do
+			for _, other in R.Products do
+				if other.key == key then
+					apart += other.price
+				end
+			end
+		end
+		return if apart > product.price then math.floor((1 - product.price / apart) * 100 + 0.5) else 0
+	end
 	local isGold = product.gold ~= nil
 	local function unitsOf(good: Product): number?
 		return if isGold then good.gold else good.spins
@@ -283,6 +296,23 @@ local function effectOf(product: Product): { Part }
 		return { iconPart("team_slot", "+" .. product.teams .. (if product.teams == 1 then " team" else " teams")) }
 	elseif product.slots then
 		return { iconPart("slimes", "+" .. product.slots .. " slots") }
+	elseif product.vault then
+		local hours = math.floor(R.VaultOfflineSeconds / 3600 + 0.5)
+		return { iconPart("coins", "Vault x" .. tostring(R.VaultCapFactor)), { text = hours .. "h away" } }
+	elseif product.bundle then
+		local parts: { Part } = {}
+		for _, key in product.bundle do
+			for _, other in R.Products do
+				if other.key == key and other.potion then
+					local icon = if other.potion == "luck"
+						then "luck"
+						elseif other.potion == "gold" then "coins"
+						else "potion_hatch"
+					table.insert(parts, iconPart(icon, num(other.minutes) .. "m"))
+				end
+			end
+		end
+		return parts
 	elseif product.gold then
 		return { iconPart("coins", coinsFor(product.gold)) }
 	elseif product.spins then
@@ -505,7 +535,7 @@ local function card(list: Instance, order: number, product: Product, state: stri
 	})
 	local bonus = bonusOf(product)
 	if bonus > 0 and state ~= "owned" then
-		pill(line, (if product.spins then "Save " else "+") .. bonus .. "%", 2)
+		pill(line, (if product.spins or product.bundle then "Save " else "+") .. bonus .. "%", 2)
 	end
 	local kind = product.potion
 	if why then
@@ -652,13 +682,18 @@ local function render()
 		oddsStrip(list, 0)
 	end
 	local passes, refused, noRandom = ownedPasses(), refusedGoods(), restricted()
-	local team = shownTeam(passes)
+	local team, ranch = shownStep(passes, "teams"), shownStep(passes, "slots")
 	local order = 0
 	-- (the Starter Pack first on the Gold tab: it is the best offer, and the catalog lists it last)
 	for round = 1, 2 do
 		for _, product in R.Products do
 			local starter = product.starter ~= nil
-			if inTab(product, tab) and starter == (round == 1) and (product.teams == nil or product.key == team) then
+			if
+				inTab(product, tab)
+				and starter == (round == 1)
+				and (product.teams == nil or product.key == team)
+				and (product.slots == nil or product.key == ranch)
+			then
 				local state, why = stateOf(product, passes, refused, noRandom)
 				if state ~= "hidden" then
 					order += 1

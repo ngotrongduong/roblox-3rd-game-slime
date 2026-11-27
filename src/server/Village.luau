@@ -401,7 +401,7 @@ local function show(session: Session, farm: Farm, epoch: number)
 	-- The Smithy's sheet: the dungeon materials held and the gear bag, JSON { [id] = count } (docs/SMITHY.md).
 	set(root, "Materials", HttpService:JSONEncode(farm.materials))
 	set(root, "GearBag", HttpService:JSONEncode(farm.gear))
-	set(root, "CoinCap", VillageRules.coinCap(farm.areas.pantry.level))
+	set(root, "CoinCap", VillageRules.farmCoinCap(farm))
 	-- how much raw food the storehouse holds at most (the HUD shows the food held over it)
 	set(root, "StorehouseCap", Food.storehouseCapacity(farm.areas.pantry.level))
 	set(root, "Population", #farm.slimes + #farm.eggs)

@@ -22,8 +22,18 @@
   - TYPES OK.
   - `lune run tools/build_publish.luau`: PUBLISH PLACE OK. The debug menu and 12 work stages were left out.
 - Not verified: no Studio play test after the clean-up (only the modules no look uses were removed).
-- Next, the owner's call: yes or no on §7.2 and on building the cosmetics. Then the 512 icons. Then the goods are made on
-  the Creator Hub (his signed-in Chrome; he presses every Buy and accepts every term himself).
+- The owner approved all three ("Duyệt cả 3"). They are built:
+  - In `Config.Robux.Products`: `ranch2`, `vault` and `boostTrio`, id 0 (SOON).
+  - In the logic: `Boosts.vaultFactor` / `offlineSeconds`, `Village.farmCoinCap`, a bundle branch in `Products.grant`.
+  - In the shop: one Bigger Ranch at a time, the Big Vault's and the trio's effect lines, "Save 23%" from real prices.
+  - CHECK OK (933 passed, 3 new tests in `purchases`). TYPES OK.
+  - Not seen: the new cards on screen (no Studio test).
+  - The `reviewer` agent still has to read the receipt path before any publish.
+- Next:
+  - The owner decides on building the cosmetics.
+  - Icons: the 16 at 512 px, three Luck pass icons, own icons for Big Vault and Boost Trio.
+  - The 25 goods are made on the Creator Hub (his signed-in Chrome; he presses every Buy and accepts every term
+    himself).
 - Follow-up: the `monster_lane` annotation also belongs in `C:\roblox-vfx-library` (a session started there).
 
 ## 2026-11-27 — the Index's cards hold gifts (the owner: "thêm phần thưởng khi unlock các màu trong index")

@@ -1,5 +1,6 @@
 --!strict
 -- Village upgrade costs and derived population capacity, with no currency changes on failure.
+local Boosts = if script then require(script.Parent.Boosts) else require("./Boosts")
 local Config = if script then require(script.Parent.Config) else require("./Config")
 local FarmState = if script then require(script.Parent.FarmState) else require("./FarmState")
 
@@ -42,6 +43,11 @@ end
 -- Battle income fills the vault only to its ceiling; selling may go over it.
 function Village.coinCap(pantryLevel: number): number
 	return math.max(Config.Village.CoinCapMin, Config.Village.CoinCapPriceFactor * Village.upgradeCost(pantryLevel))
+end
+
+-- This farm's vault: the pantry's ceiling, times the Big Vault pass's factor.
+function Village.farmCoinCap(farm: Farm): number
+	return Village.coinCap(farm.areas.pantry.level) * Boosts.vaultFactor(farm)
 end
 
 function Village.upgrade(farm: Farm, areaId: string, free: boolean?): (boolean, string?)

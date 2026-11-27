@@ -1839,6 +1839,8 @@ Config.Travel = {
 --   potion = kind, minutes   "luck" | "gold" | "hatch" potion for that long, added to the time left
 --   effect = "energy" | "hatchAll" | "reroll" | "saver"   an act on the farm
 --   starter = { gold, spins, luckMinutes, items }        the Starter Pack, once an account
+--   vault = true    the Big Vault pass: the vault x VaultCapFactor, offline time VaultOfflineSeconds
+--   bundle = { key, ... }   every good named, granted at once (Boost Trio); its "Save n%" is from their prices
 export type Product = {
 	key: string,
 	name: string,
@@ -1858,6 +1860,8 @@ export type Product = {
 	minutes: number?,
 	effect: string?,
 	starter: { gold: number, spins: number, luckMinutes: number, items: { { kind: string, id: string, count: number } } }?,
+	vault: boolean?,
+	bundle: { string }?,
 }
 
 Config.Robux = {
@@ -1883,6 +1887,11 @@ Config.Robux = {
 	CoinFactorPotion = 2,
 	HatchFactorVip = 1.5,
 	HatchFactorPotion = 2,
+	-- The Big Vault pass (approved 2026-11-27): the vault holds this many times what the pantry's level gives
+	-- (Village.farmCoinCap), and the village keeps working this long while its owner is away (Config.Village.OfflineCapSeconds
+	-- without it).
+	VaultCapFactor = 2,
+	VaultOfflineSeconds = 16 * 60 * 60,
 	-- The gold [VIP] chat tag and the small VIP badge (the Player attribute Vip, client/VipTag).
 	VipTag = { Text = "[VIP]", Colour = "FFC83D" },
 	Products = {
@@ -1930,6 +1939,18 @@ Config.Robux = {
 			requires = "team5",
 		},
 		{ key = "ranch", name = "Bigger Ranch", icon = "ranch_slot", price = 79, kind = "pass", id = 0, slots = 50 },
+		-- (the three below approved by the owner on 2026-11-27, docs/MONETIZATION.md §7)
+		{
+			key = "ranch2",
+			name = "Bigger Ranch Plus",
+			icon = "ranch_slot",
+			price = 129,
+			kind = "pass",
+			id = 0,
+			slots = 50,
+			requires = "ranch",
+		},
+		{ key = "vault", name = "Big Vault", icon = "gold_vault", price = 99, kind = "pass", id = 0, vault = true },
 		-- ===== developer products =====
 		{
 			key = "goldPouch",
@@ -1991,6 +2012,15 @@ Config.Robux = {
 			id = 0,
 			potion = "hatch",
 			minutes = 30,
+		},
+		{
+			key = "boostTrio",
+			name = "Boost Trio",
+			icon = "potion_luck",
+			price = 59,
+			kind = "product",
+			id = 0,
+			bundle = { "luckPotion", "goldPotion", "hatchPotion" },
 		},
 		{
 			key = "energyDrink",
