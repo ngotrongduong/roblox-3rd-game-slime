@@ -188,10 +188,11 @@ local function setBar(share: number)
 	TweenService:Create(fill, TweenInfo.new(L.BarEase), { Size = UDim2.fromScale(math.clamp(share, 0, 1), 1) }):Play()
 end
 
--- Waits until `done` says yes, the time is up or the player pressed Play.
-local function waitFor(seconds: number, done: () -> boolean)
+-- Waits until `done` says yes, the time is up or the player pressed Play (unless `always`: Play never skips the farm,
+-- or the player stood on the map's first-day plot until their own areas were built, the owner 2026-11-28).
+local function waitFor(seconds: number, done: () -> boolean, always: boolean?)
 	local until_ = os.clock() + seconds
-	while not skipped and os.clock() < until_ and not done() do
+	while (always or not skipped) and os.clock() < until_ and not done() do
 		task.wait(0.1)
 	end
 end
@@ -213,13 +214,14 @@ waitFor(math.huge, function()
 end)
 setBar(L.Steps[1].bar)
 
--- 2. the player's farm: the server makes workspace.Villages.<UserId> once the save has loaded
+-- 2. the player's farm: the server makes workspace.Villages.<UserId> once the save has loaded and the plot's areas
+-- stand at its saved levels (Village waits for Plots.waitReady)
 step(2)
 local id = tostring(player.UserId)
 waitFor(L.FarmSeconds, function()
 	local villages = workspace:FindFirstChild("Villages")
 	return villages ~= nil and villages:FindFirstChild(id) ~= nil
-end)
+end, true)
 setBar(L.Steps[2].bar)
 
 -- 3. the character, and the world streamed in around it

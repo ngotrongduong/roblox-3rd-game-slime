@@ -1,5 +1,19 @@
 # Status
 
+## 2026-11-28 — a lighter published place, and Play no longer opens on the old map (the owner: "kiểm tra tổng thể lại toàn bộ và xóa bớt đi những file hoặc asset mà ta không còn cần nữa")
+
+- **Play during loading** used to skip the farm step, so the player stood on the template map until their own village
+  was built. `src/first/Loader.client.luau` now always waits for `workspace.Villages.<UserId>` (at most
+  `FarmSeconds`), Play or not. Play test: "loaded in 10.7 s (steps 1.5 8.1 ...)".
+- **Publish place 22 MB → 13.3 MB**: the work place carried 51 stale `ServerStorage.LibraryKit` copies (~177k
+  instances, ~96% of the place) that play tests had saved; the game builds its own at start (`server/LibraryKit.luau`).
+  `tools/build_publish.luau` now drops every copy of each listed name, plus the kits only tools read (KitCache,
+  FishKit, FoodKit, WorldKit, StudTexture1x1). StudioTest play: one LibraryKit of 2515 models, no errors.
+- `src/shared/BossBodies.luau` (122 KB, required by nothing) removed.
+- Left for a check before removing: 36 MonsterClips modules no look names (may be future monsters), kit children the
+  code never names directly (names may be built), ~400 greybox pieces the stages delete. The repo's art, docs and
+  MapWork never ship to players.
+
 ## 2026-11-28 — a 30 s trailer for the game's page (the owner: "dựng cho tôi một short video để tôi up lên roblox")
 
 - `store/video/GooLineageV2_trailer.mp4` (clean: footage, music, the title logo at the end) and

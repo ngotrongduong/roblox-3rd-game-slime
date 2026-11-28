@@ -20,8 +20,11 @@ local OUT = if STUDIO_TEST then "assets/raw/StudioTest.rbxl" else "assets/raw/Pu
 -- All that stays of the work place's Workspace. (Map holds the village template Plots.start needs and the Market, World
 -- the big world's scenery and places, docs/WORLD.md; the rest are stages.)
 local KEEP_IN_WORKSPACE = { Camera = true, Terrain = true, Map = true, World = true }
--- (OldValley: the first valley's scenery, parked by tools/world/switch_over.luau)
-local DROP_FROM_SERVER_STORAGE = { "AssetTest", "OldValley" }
+-- (OldValley: the first valley's scenery, parked by tools/world/switch_over.luau. LibraryKit: the game builds it itself
+-- at start (server/LibraryKit.luau), so the copies Studio play tests left in the work place were ~96% of the place and
+-- never read. The other kits are read only by tools, never by the game.)
+local DROP_FROM_SERVER_STORAGE =
+	{ "AssetTest", "OldValley", "LibraryKit", "KitCache", "FishKit", "FoodKit", "WorldKit", "StudTexture1x1" }
 
 local problems: { string } = {}
 local function problem(text: string)
@@ -95,9 +98,16 @@ for _, child in workspace:GetChildren() do
 	end
 end
 for _, name in DROP_FROM_SERVER_STORAGE do
+	-- (every copy: play tests left dozens of the same name)
+	local count = 0
 	local child = place:GetService("ServerStorage"):FindFirstChild(name)
-	if child then
+	while child do
 		child:Destroy()
+		count += 1
+		child = place:GetService("ServerStorage"):FindFirstChild(name)
+	end
+	if count > 0 then
+		print("left out of ServerStorage:", name, count)
 	end
 end
 
