@@ -28,6 +28,12 @@ accounts. Studio's publish dialogs are invisible to computer use, so the owner u
    the world saved in `assets/raw/MapWork.rbxlx` (so the owner's Ctrl+S comes first if the world changed) with the repo's
    code, leaves out the work place's labs and test stages, and sets streaming. Open `assets/raw/Publish.rbxl`. **Never
    publish `GooLineage.rbxlx` (it has no village) or `MapWork.rbxlx` (it has labs players would see).**
+   - The build reads the WORKING TREE: when `git status` shows other sessions' uncommitted work, build from a clean copy
+     (2026-11-28): `git worktree add --detach C:\tmp\goo-publish-<commit> <commit>`, copy `assets\raw\MapWork.rbxlx` into it
+     (gitignored), run that copy's `tools\check.ps1` and `build_publish.luau` with it as the current folder. Afterwards
+     `git worktree remove --force` it from the main folder (a shell still standing in it cannot delete it).
+   - `.rbxl` has no file association here: open it with the running Studio's own exe
+     (`(Get-Process RobloxStudioBeta).Path` plus the file, from a script), never `open_application`.
 2. File > Publish to Roblox As… > pick the experience by its name. **If the list does not show the game, this Studio is
    on another account: cancel and tell the owner.** Never click any other experience in that list.
 3. Pick the existing place > Overwrite. A request to grant asset permissions is expected for assets of the owner's

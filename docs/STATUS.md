@@ -1,5 +1,7 @@
 # Status
 
+## 2026-11-28 — PUBLISHED: commit aa7dcad is live (the owner overwrote "Goo Lineage V2", place 118370379105805; games API `updated` 2026-11-28T11:19:51Z). Built from a clean worktree of aa7dcad, so the 16 uncommitted files in the main folder (dungeon, arena replay, VfxLib hits, Layout, TierPlate, WorldPacks, ZoneFights and their tests) are NOT live. Save shape unchanged, no server shutdown. Not seen yet: a live server's log.
+
 ## 2026-11-28 — gear from the team sheet, HP shown in full (the owner: "trong team view, khi tôi bấm vào từng con slime thì nó sẽ hiện lên bảng thông tin của con slime đó và cho phép tôi thay đổi equipment của con đó trực tiếp ... thông tin HP của slime không được hiển thị đầy đủ")
 
 - A tap anywhere on a member's card in a team's sheet (or its sword) opens that slime's page with its gear slots; the
@@ -10,7 +12,7 @@
   its page, HP "20,000 +11,000" seen in a shot, Wooden Sword equipped from it (server log "gear: ... put sword-wood"),
   Back came back to "Team 1 Home" with the new sword in the row. No errors. Not seen: a phone-sized screen.
 
-## 2026-11-28 — PUBLISHED: commit 02dbff2 is live (the owner overwrote "Goo Lineage V2", place 118370379105805; games API `updated` 2026-11-28T05:00:27Z). Save shape unchanged, no server shutdown. Not seen yet: a live server's log and a live save round trip.
+## 2026-11-28 — PUBLISHED: commit 02dbff2 went live (the owner overwrote "Goo Lineage V2", place 118370379105805; games API `updated` 2026-11-28T05:00:27Z). Save shape unchanged, no server shutdown. Not seen yet: a live server's log and a live save round trip.
 
 ## 2026-11-28 — a lighter published place, and Play no longer opens on the old map (the owner: "kiểm tra tổng thể lại toàn bộ và xóa bớt đi những file hoặc asset mà ta không còn cần nữa")
 
