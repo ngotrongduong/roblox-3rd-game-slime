@@ -1,5 +1,18 @@
 # Status
 
+## 2026-11-28 — a 30 s trailer for the game's page (the owner: "dựng cho tôi một short video để tôi up lên roblox")
+
+- `store/video/GooLineageV2_trailer.mp4` (clean: footage, music, the title logo at the end) and
+  `GooLineageV2_trailer_words.mp4` (plus RAISE / HATCH / BATTLE). 1920x1080, 30 fps, 30.4 s, -13 LUFS. Gitignored:
+  the music is Roblox catalog audio and the repo is public.
+- Every shot is real play footage recorded in StudioTest with `video_capture` (HUD hidden, a scripted camera):
+  the village from above, gardener, pier, training, the bunny secret, a Dual and a Secret hatch, Dungeon fights,
+  the Veilgullet boss. Cut on the beat of "Epic Battle Momentum" (93280557270748, 130.8 bpm): the Secret egg bursts
+  on the drop; ends on Victory Fanfare (1836473422), both played in Studio and recorded there.
+- Roblox's rules for experience videos: 3 uploads a month (rejected ones count), reviewed, real current footage,
+  no voice or sung music, no ad claims. The clean cut is the safer one to send.
+- Not done: uploading (the owner's click, Creator Hub > the experience > Thumbnails). Not listened to by ear.
+
 ## 2026-11-28 — one slime a garden bed (the owner: "trong khu làm vườn có 4 garden bed, mỗi slime sẽ làm việc trên 1 garden bed riêng")
 
 - Gardener N tends only bed N (`GardenPlots.choose` with the slot, `GardenPlots.bed`, `Config.Work.GardenPlotsPerBed`
