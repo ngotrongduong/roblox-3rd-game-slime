@@ -346,7 +346,8 @@ return {
 		StopWidth = 100,
 		ButtonIcon = 30,
 		-- the stats panel (the kit's panel, its gold diamond on top): top, height, the first row inside it, a row and the gap
-		-- between rows, the stat's picture, the name's and value's widths, the green bonus pill
+		-- between rows, the stat's picture, the name's width (the value takes the rest up to the pill), the green bonus pill
+		-- (wide enough for a gear HP bonus such as "+15,000")
 		PanelTop = 12,
 		PanelHeight = 236,
 		RowsTop = 12,
@@ -354,8 +355,7 @@ return {
 		StatGap = 5,
 		StatIcon = 28,
 		StatNameWidth = 90,
-		StatValueWidth = 40,
-		BonusWidth = 48,
+		BonusWidth = 60,
 		BonusHeight = 26,
 		DiamondSize = 24,
 		-- the trait scroll inside the panel's bottom, its leaves standing out past the panel's sides

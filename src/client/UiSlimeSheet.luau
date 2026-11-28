@@ -201,7 +201,10 @@ local function drawStats(stage: Frame, slime: Configuration, left: number, width
 	local values: { TextLabel } = {}
 	local pills: { ImageLabel } = {}
 	local bonusLabels: { TextLabel } = {}
-	local valueLeft = rowWidth - 8 - K.BonusWidth - 6 - K.StatValueWidth
+	-- a value is right-aligned against its bonus pill and may use the room the name leaves (an HP of "20,000" is wide; the
+	-- name beside it, "HP", short)
+	local nameLeft = 6 + K.StatIcon + 8
+	local valueRight = rowWidth - 8 - K.BonusWidth - 6
 	for index, row in statRows do
 		local line = UiKit.kit(panel, "row", {
 			Name = row.name,
@@ -215,16 +218,17 @@ local function drawStats(stage: Frame, slime: Configuration, left: number, width
 			ZIndex = 3,
 		})
 		UiKit.label(line, row.name, U.TextNormal + 2, "Brown", {
-			Position = UDim2.fromOffset(6 + K.StatIcon + 8, 0),
+			Position = UDim2.fromOffset(nameLeft, 0),
 			Size = UDim2.fromOffset(K.StatNameWidth, K.StatRow),
 			TextYAlignment = Enum.TextYAlignment.Center,
 			ZIndex = 3,
 		})
 		values[index] = UiKit.label(line, "0", U.TextHeader + 2, "Brown", {
-			Position = UDim2.fromOffset(valueLeft, 0),
-			Size = UDim2.fromOffset(K.StatValueWidth, K.StatRow),
+			Position = UDim2.fromOffset(nameLeft, 0),
+			Size = UDim2.fromOffset(valueRight - nameLeft, K.StatRow),
 			TextXAlignment = Enum.TextXAlignment.Right,
 			TextYAlignment = Enum.TextYAlignment.Center,
+			TextTruncate = Enum.TextTruncate.None,
 			ZIndex = 3,
 		})
 		local pill = UiKit.kit(line, "bonus", {

@@ -29,6 +29,8 @@ local detailSheet: UiSlimeSheet.Sheet? = nil
 local countLabel: TextLabel? = nil
 local content: Frame? = nil
 local header: Frame? = nil
+-- where the slime page's Back leads when another screen opened it (UiBook.openSlime), instead of the book's list
+local backTo: (() -> ())? = nil
 
 local filterLabels: { [string]: string } = { all = "All", free = "Free", working = "Work", babies = "Baby" }
 
@@ -77,6 +79,11 @@ local function drawDetail(id: string)
 	view = nil
 	-- the RPG character sheet: header, slime on its pedestal, gear slots, needs, stats, trait, Stop work
 	detailSheet = UiSlimeSheet.new(host, bar, slime, context.request, function()
+		local back = backTo
+		if back then
+			back()
+			return
+		end
 		clearDetail()
 		render()
 	end)
@@ -211,7 +218,7 @@ function UiBook.open(context: Context, slimeId: string?)
 			UiSlimes.releaseAll()
 			UiIndex.release()
 			view, detailSheet, countLabel, content, header = nil, nil, nil, nil, nil
-			detail = nil
+			detail, backTo = nil, nil
 		end,
 	})
 	content, header = modal.content, modal.header
@@ -227,9 +234,13 @@ function UiBook.start(context: Context)
 	ctx = context
 end
 
-function UiBook.openSlime(slimeId: string)
+-- With `onBack`, the page's Back runs it (a team's members sheet opens again, the owner 2026-11-28) instead of showing the
+-- book's list.
+function UiBook.openSlime(slimeId: string, onBack: (() -> ())?)
 	if ctx then
 		UiBook.open(ctx, slimeId)
+		-- (after the modal: closing a book open on the way clears it)
+		backTo = onBack
 	end
 end
 

@@ -1,5 +1,15 @@
 # Status
 
+## 2026-11-28 — gear from the team sheet, HP shown in full (the owner: "trong team view, khi tôi bấm vào từng con slime thì nó sẽ hiện lên bảng thông tin của con slime đó và cho phép tôi thay đổi equipment của con đó trực tiếp ... thông tin HP của slime không được hiển thị đầy đủ")
+
+- A tap anywhere on a member's card in a team's sheet (or its sword) opens that slime's page with its gear slots; the
+  page's Back now returns to the same team sheet (`UiBook.openSlime(id, onBack)`), not the book's list.
+- The slime page's stat values use the room the name leaves, so HP reads "20,000" instead of "2..."; the bonus pill is
+  60 wide (`Config.Ui.SlimeSheet.BonusWidth`) for "+11,000" and up.
+- Checked: CHECK OK (942 tests), TYPES OK; StudioTest play (debug "late"): Team 1 sheet, tap on Slime 2's card opened
+  its page, HP "20,000 +11,000" seen in a shot, Wooden Sword equipped from it (server log "gear: ... put sword-wood"),
+  Back came back to "Team 1 Home" with the new sword in the row. No errors. Not seen: a phone-sized screen.
+
 ## 2026-11-28 — PUBLISHED: commit 02dbff2 is live (the owner overwrote "Goo Lineage V2", place 118370379105805; games API `updated` 2026-11-28T05:00:27Z). Save shape unchanged, no server shutdown. Not seen yet: a live server's log and a live save round trip.
 
 ## 2026-11-28 — a lighter published place, and Play no longer opens on the old map (the owner: "kiểm tra tổng thể lại toàn bộ và xóa bớt đi những file hoặc asset mà ta không còn cần nữa")

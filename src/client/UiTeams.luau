@@ -31,8 +31,9 @@ export type Context = {
 	reason: (reason: any) -> string,
 	-- opens the one sheet; `tick` runs about twice a second while it is open and closes it when the player walks off
 	open: (id: string, height: number, tick: () -> (), point: Vector3?, range: number) -> UiKit.Modal,
-	-- opens a slime's own page in the book (UiBook.openSlime; given in, as UiBook's screens lead back here)
-	slimePage: (slimeId: string) -> (),
+	-- opens a slime's own page in the book (UiBook.openSlime; given in, as UiBook's screens lead back here); its Back runs
+	-- `onBack` when given
+	slimePage: (slimeId: string, onBack: (() -> ())?) -> (),
 }
 type Notice = { team: number, dead: number, coins: number }
 type TeamChip = { root: GuiObject, icon: ImageLabel, track: Frame, fill: Frame, key: string }
@@ -880,7 +881,8 @@ type Member = {
 
 -- Only this team's own members, with no list of other slimes and no way to change the line-up (the owner, 2026-11-14):
 -- each with its portrait, name, level, fight stats, gear, health and state, and a dish button that opens the food sheet with
--- that slime chosen (UiFood). Over them the team's job and, while it explores, Call back. It stays open wherever the player is.
+-- that slime chosen (UiFood); a tap on the member (or its sword) opens its own page to change its gear, whose Back comes
+-- back here. Over them the team's job and, while it explores, Call back. It stays open wherever the player is.
 local function openMembers(index: number)
 	local c = context()
 	local tick: () -> () = function() end
@@ -956,11 +958,28 @@ local function openMembers(index: number)
 		local left = W.MemberPortrait + U.Gap
 		for order, slime in slimes do
 			local _, body = UiKit.card(scroller, { Size = UDim2.new(1, 0, 0, W.MemberHeight), LayoutOrder = order })
-			local _, show = UiSlimes.portrait(body, slime, W.MemberPortrait, {
+			-- the slime's own page, its gear slots there; its Back leads back to this sheet (the owner, 2026-11-16, 2026-11-28)
+			local function openPage()
+				c.slimePage(slime.Name, function()
+					openMembers(index)
+				end)
+			end
+			-- a tap anywhere on the card opens it (under the card's buttons, which keep their own taps)
+			local tap = UiKit.make("TextButton", {
+				Name = "Open",
+				Text = "",
+				AutoButtonColor = false,
+				BackgroundTransparency = 1,
+				Size = UDim2.fromScale(1, 1),
+				ZIndex = 0,
+			}, body)
+			tap.Activated:Connect(openPage)
+			local portrait, show = UiSlimes.portrait(body, slime, W.MemberPortrait, {
 				AnchorPoint = Vector2.new(0, 0.5),
 				Position = UDim2.fromScale(0, 0.5),
 			}, "member", true)
 			show()
+			UiKit.feel(tap, portrait)
 			UiKit.button(body, {
 				Name = "Dish",
 				Icon = "food",
@@ -972,7 +991,6 @@ local function openMembers(index: number)
 					UiFood.open(c.own(), slime.Name)
 				end,
 			})
-			-- (the slime's own page, its gear slots there: the owner, 2026-11-16)
 			UiKit.button(body, {
 				Name = "Equip",
 				Icon = "sword",
@@ -980,9 +998,7 @@ local function openMembers(index: number)
 				Size = UDim2.fromOffset(U.Touch, U.Touch),
 				AnchorPoint = Vector2.new(1, 0.5),
 				Position = UDim2.new(1, -U.Touch - U.Gap, 0.5, 0),
-				OnClick = function()
-					c.slimePage(slime.Name)
-				end,
+				OnClick = openPage,
 			})
 			local info = UiKit.make("Frame", {
 				Name = "Info",
