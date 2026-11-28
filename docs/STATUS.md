@@ -1,5 +1,7 @@
 # Status
 
+## 2026-11-28 — PUBLISHED: commit 02dbff2 is live (the owner overwrote "Goo Lineage V2", place 118370379105805; games API `updated` 2026-11-28T05:00:27Z). Save shape unchanged, no server shutdown. Not seen yet: a live server's log and a live save round trip.
+
 ## 2026-11-28 — a lighter published place, and Play no longer opens on the old map (the owner: "kiểm tra tổng thể lại toàn bộ và xóa bớt đi những file hoặc asset mà ta không còn cần nữa")
 
 - **Play during loading** used to skip the farm step, so the player stood on the template map until their own village
