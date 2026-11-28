@@ -70,13 +70,26 @@ function GardenPlots.grow(plots: { Plot }, seconds: number)
 	end
 end
 
-function GardenPlots.choose(plots: { Plot }, reserved: { [number]: boolean }?): (number?, string?)
+-- The bed a plot lies in: the stage numbers the plots a bed at a time (GardenStages), GardenPlotsPerBed each.
+function GardenPlots.bed(index: number): number
+	return math.ceil(index / Config.Work.GardenPlotsPerBed)
+end
+
+-- `slot` of `slots` gardeners: each tends only its own beds (the owner, 2026-11-28: one slime a bed), bed b being
+-- slot ((b - 1) % slots) + 1, so a lone gardener still has every bed and none is shared.
+function GardenPlots.choose(
+	plots: { Plot },
+	reserved: { [number]: boolean }?,
+	slot: number?,
+	slots: number?
+): (number?, string?)
 	-- Harvest ripe vegetables first, then finish each new bed (hoe, plant, water).
 	-- A single gardener must seed the available beds before spending its whole shift
 	-- repeatedly watering the oldest crops through stages 2 and 3.
 	for _, stage in { 4, -1, 1, 0, 2, 3 } do
 		for index, plot in plots do
-			if plot.stage == stage and (not reserved or not reserved[index]) then
+			local mine = not slot or not slots or (GardenPlots.bed(index) - 1) % slots + 1 == slot
+			if mine and plot.stage == stage and (not reserved or not reserved[index]) then
 				if stage == 4 then
 					return index, "harvest"
 				elseif stage == -1 then

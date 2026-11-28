@@ -168,7 +168,7 @@ local function doWork(
 				local iterations = 0
 				while progress >= actionSeconds and iterations < Config.Work.GardenPlotCount do
 					iterations += 1
-					local index, action = GardenPlots.choose(plots, reservedPlots)
+					local index, action = GardenPlots.choose(plots, reservedPlots, slotIndex, #workArea.slots)
 					if not index or not action then
 						progress = 0
 						break

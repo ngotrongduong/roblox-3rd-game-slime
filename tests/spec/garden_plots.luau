@@ -80,6 +80,36 @@ return function(T: any)
 		end
 	end)
 
+	T.test("each gardener tends only its own bed (one slime a bed)", function()
+		local per = Config.Work.GardenPlotsPerBed
+		local plots = GardenPlots.new(per * 4)
+		T.eq(GardenPlots.bed(1), 1)
+		T.eq(GardenPlots.bed(per), 1)
+		T.eq(GardenPlots.bed(per + 1), 2)
+		T.eq(GardenPlots.bed(per * 4), 4)
+		for slot = 1, 4 do
+			local index = GardenPlots.choose(plots, nil, slot, 4)
+			T.eq(GardenPlots.bed(index :: number), slot, "slot " .. slot .. " works its own bed")
+		end
+		-- two gardeners share the four beds out, two each, never the same one
+		T.eq(GardenPlots.bed(GardenPlots.choose(plots, nil, 1, 2) :: number), 1)
+		T.eq(GardenPlots.bed(GardenPlots.choose(plots, nil, 2, 2) :: number), 2)
+		for index = 1, per * 2 do
+			plots[index] = { crop = "carrot", stage = 2, progress = 0, watered = true }
+		end
+		T.eq(
+			GardenPlots.bed(GardenPlots.choose(plots, nil, 1, 2) :: number),
+			3,
+			"its first bed done, it goes to its next"
+		)
+		T.eq(GardenPlots.bed(GardenPlots.choose(plots, nil, 2, 2) :: number), 4)
+		-- a gardener whose beds need nothing waits; it never steps into another's bed
+		for index = per * 2 + 1, per * 3 do
+			plots[index] = { crop = "carrot", stage = 2, progress = 0, watered = true }
+		end
+		T.eq(GardenPlots.choose(plots, nil, 1, 2), nil)
+	end)
+
 	T.test("one offline gardener plants multiple real plots", function()
 		local now = 1000000
 		local farm = FarmKit.farm(now)

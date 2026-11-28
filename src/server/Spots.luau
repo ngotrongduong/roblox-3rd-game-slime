@@ -5,6 +5,7 @@ local PathfindingService = game:GetService("PathfindingService")
 local Config = require(ReplicatedStorage.Shared.Config)
 local Layout = require(ReplicatedStorage.Shared.Layout)
 local SeatShape = require(ReplicatedStorage.Shared.SeatShape)
+local GardenPlots = require(ReplicatedStorage.Shared.GardenPlots)
 
 -- fx/fy/fz: what a slime standing here faces (the well, the bin, the fire) when the spot was moved out of it.
 export type Spot = {
@@ -363,8 +364,12 @@ function Spots.build(plotNumber: number, plot: Instance?): { [string]: Spot }
 		end
 		add("entrance:" .. area, area, model, { "UpgradePoint", "Entrance", "Gate" }, front(model))
 		if area == "fishing" or area == "garden" or area == "kitchen" or area == "training" then
+			-- (the garden's stage puts each gardener in front of its own bed: its markers win over the map's old
+			-- GardenSpot1.WorkSpot1 in the middle of the beds)
+			local stage = if area == "garden" and model then model:FindFirstChild("AreaStage") else nil
 			for slot, spotName in Config.Village.SpotNames.Work do
-				add("work:" .. area .. ":" .. slot, area, model, { spotName }, nil)
+				local own = if stage and stage:FindFirstChild(spotName) then stage else model
+				add("work:" .. area .. ":" .. slot, area, own, { spotName }, nil)
 			end
 		end
 	end
@@ -472,10 +477,10 @@ function Spots.build(plotNumber: number, plot: Instance?): { [string]: Spot }
 			spot.fx, spot.fy, spot.fz = p.X, p.Y, p.Z
 		end
 	end
-	-- A gardener stands beside the plant, on the side of its own work place, never on the crop.
-	local gardenHome = result["work:garden:1"]
+	-- A gardener stands beside the plant, on the side of its bed's work place (in front of that bed), never on the crop.
 	for index = 1, cropCount do
 		local spot = result["crop:" .. index]
+		local gardenHome = result["work:garden:" .. GardenPlots.bed(index)] or result["work:garden:1"]
 		local plant = Vector3.new(spot.x, spot.y, spot.z)
 		local home = Vector3.new(gardenHome.x, plant.Y, gardenHome.z)
 		local away = if (home - plant).Magnitude > V.PathPointEpsilon then (home - plant).Unit else Vector3.new(1, 0, 0)

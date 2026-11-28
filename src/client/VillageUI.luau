@@ -931,7 +931,10 @@ end
 -- The marker of one work position (WorkSpot<slot>) inside the area's model.
 function findSpot(area: string, slot: number): Instance?
 	local model = areaModel(area)
-	local found = if model then model:FindFirstChild("WorkSpot" .. tostring(slot), true) else nil
+	-- (the stage's marker first: the garden's map keeps an old WorkSpot1 in the middle of its beds)
+	local stage = if model and area == "garden" then model:FindFirstChild("AreaStage") else nil
+	local found = if stage then stage:FindFirstChild("WorkSpot" .. tostring(slot), true) else nil
+	found = found or (if model then model:FindFirstChild("WorkSpot" .. tostring(slot), true) else nil)
 	return if found and (found:IsA("BasePart") or found:IsA("Attachment")) then found else nil
 end
 

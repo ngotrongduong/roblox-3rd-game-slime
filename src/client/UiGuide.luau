@@ -129,7 +129,12 @@ local function spotPosition(area: string): Vector3?
 	end
 	local first: Vector3? = nil
 	for index = 1, #Config.Village.SpotNames.Work do
-		local at = positionOf(model:FindFirstChild("WorkSpot" .. index, true))
+		-- (the stage's marker first: the garden's map keeps an old WorkSpot1 in the middle of its beds)
+		local stage = if area == "garden" then model:FindFirstChild("AreaStage") else nil
+		local at = positionOf(
+			(if stage then stage:FindFirstChild("WorkSpot" .. index, true) else nil)
+				or model:FindFirstChild("WorkSpot" .. index, true)
+		)
 		if at then
 			first = first or at
 			local slot = slots[index]

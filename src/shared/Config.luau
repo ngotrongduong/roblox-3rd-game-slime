@@ -1548,6 +1548,8 @@ Config.Work = {
 	SpeedBonusMax = 3,
 	GardenPlotCount = 20,
 	GardenMaxPlotCount = 60,
+	-- Crop plots in one bed; each gardener tends its own beds (GardenPlots.choose).
+	GardenPlotsPerBed = 10,
 	GardenStageSeconds = 75,
 	GardenDryGrowthFactor = 0.15,
 	GardenWaterBoostSeconds = 12,

@@ -1,5 +1,15 @@
 # Status
 
+## 2026-11-28 — one slime a garden bed (the owner: "trong khu làm vườn có 4 garden bed, mỗi slime sẽ làm việc trên 1 garden bed riêng")
+
+- Gardener N tends only bed N (`GardenPlots.choose` with the slot, `GardenPlots.bed`, `Config.Work.GardenPlotsPerBed`
+  10); with fewer gardeners than beds the beds are shared out (slot k: beds k, k+slots, ...), never one bed by two.
+- Each gardener waits in front of its own bed: the garden stage puts `WorkSpotN` there; the server and the slot card
+  read the stage's marker before the map's old `GardenSpot1.WorkSpot1` in the middle of the beds.
+- Also: a revive costs `ceil(1 + level / 2)` food (was / 5): 3 at level 4, 11 at 20, 31 at 60.
+- Checked: CHECK OK (942 tests), TYPES OK; StudioTest play at garden level 40 with 4 gardeners: every chore on its own
+  bed, all four waiting 0.0 studs from their own bed's spot, seen in a shot.
+
 ## 2026-11-27 — the game's page on Roblox (the owner: "chúng ta vẫn chưa thiết kế front page và các mục khác cho game trên roblox")
 
 - Live on the Creator Hub (universe 10775623623, place 118370379105805):

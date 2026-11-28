@@ -647,7 +647,7 @@ function GardenStages.build(area: Instance, frame: CFrame, level: number): Model
 		end
 	end
 	-- The work places (the owner, 2026-10-29): four, one on each side of the two beds, as invisible markers
-	-- WorkSpot1..4 (front, right, back, left), found from where the beds really are; the vegetable bin
+	-- WorkSpot1..4 (each in front of its own bed, else front, right, back, left of the beds); the vegetable bin
 	-- outside the gate beside the path; and a marker CropPlot1..n at every planting spot of the beds, for
 	-- the crop cycle (numbered along x, then z; the attribute Bed is 1 for the left bed, 2 for the right).
 	local W = Config.WorkPlaces
@@ -660,20 +660,20 @@ function GardenStages.build(area: Instance, frame: CFrame, level: number): Model
 		mk.CastShadow = false
 		return mk
 	end
+	local places: { Vector3 } = {}
+	local front = 0
 	if beds and beds:IsA("Model") then
 		local box, size = beds:GetBoundingBox()
 		local c = frame:PointToObjectSpace(box.Position)
 		local hx, hz = size.X / 2, size.Z / 2
 		local gap, shift = W.GardenGap, W.GardenSideShift
-		local places = {
-			Vector3.new(c.X, 0, c.Z - hz - gap), -- front, on the path from the gate
+		front = c.Z - hz - gap
+		places = {
+			Vector3.new(c.X, 0, front), -- front, on the path from the gate
 			Vector3.new(math.min(c.X + hx + gap, WX - 1.5), 0, c.Z + shift),
 			Vector3.new(c.X, 0, c.Z + hz + gap), -- back
 			Vector3.new(math.max(c.X - hx - gap, -WXL + 1.5), 0, c.Z + shift),
 		}
-		for k, p in places do
-			marker("WorkSpot" .. k, frame * CFrame.new(p.X, 0.35, p.Z), Vector3.new(1.6, 0.2, 1.6))
-		end
 	end
 	local plots: { { x: number, z: number, y: number } } = {}
 	for _, d in area:GetChildren() do
@@ -689,11 +689,16 @@ function GardenStages.build(area: Instance, frame: CFrame, level: number): Model
 		return a.z < b.z
 	end)
 	local count = 0
+	local bedX: { [number]: { sum: number, n: number } } = {}
 	local function plot(x: number, y: number, z: number, bed: number)
 		if count < Config.Work.GardenMaxPlotCount then
 			count += 1
 			local mk = marker("CropPlot" .. count, frame * CFrame.new(x, y, z), Vector3.new(1.2, 0.2, 1.2))
 			mk:SetAttribute("Bed", bed)
+			local at = bedX[bed] or { sum = 0, n = 0 }
+			at.sum += x
+			at.n += 1
+			bedX[bed] = at
 		end
 	end
 	for _, p in plots do
@@ -710,6 +715,13 @@ function GardenStages.build(area: Instance, frame: CFrame, level: number): Model
 		end
 	end
 	m:SetAttribute("CropPlots", count)
+	-- gardener N waits in front of bed N, the first of its own beds (GardenPlots.choose; the owner, 2026-11-28: one
+	-- slime a bed), so it never idles among the others; a place without a bed of its own keeps the spot round the beds
+	for k, p in places do
+		local own = bedX[k]
+		local at = if own then Vector3.new(own.sum / own.n, 0, front) else p
+		marker("WorkSpot" .. k, frame * CFrame.new(at.X, 0.35, at.Z), Vector3.new(1.6, 0.2, 1.6))
+	end
 
 	local V = W.VegBin
 	WorkProps.bin(
