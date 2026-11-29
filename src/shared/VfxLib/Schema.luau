@@ -42,8 +42,8 @@
 --   spirals   (an aura, up to Budget's `spirals` beams in all: a held weapon's) ribbons wound round the host's long axis
 --             (its y), each a SPIRAL: { name, texture (a picture drawn along its length that repeats, the beam family:
 --             `repeats` (1 to 12) times a turn, 4), colors | color | role (from the low end to the high end), low,
---             high (studs up the host from its middle, at refHeight), radius { low, high } (studs from the axis, up to 6:
---             a flat ring round a body, low and high a hair apart), width { low, high } (studs, up to 3), turns (round the host from low to high; - the other way), phase? (0..1 of a turn:
+--             high (studs up the host from its middle, -6 to 14, at refHeight), radius { low, high } (studs from the
+--             axis, up to 10: a flat ring round a body, low and high a hair apart), width { low, high } (studs, up to 3), turns (round the host from low to high; - the other way), phase? (0..1 of a turn:
 --             where it starts), flow? (pictures a second running up it, - down; 1), glow? (Brightness, 1), alpha?
 --             (0..1), fade? (0..0.5: the share of its length at each end that fades in and out, 0.15), additive?
 --             (LightEmission 1, true; false: drawn normal, its colour kept on a bright sky), zOffset?, secondary? }: one
@@ -62,13 +62,20 @@
 --             see-through, its light gone by two thirds of an open shell's height so its top edge never lights (the
 --             owner, 2026-11-15, lesson 338); hidden when Lod turns the aura to a ribbon or off.
 --             model? = "Tornado": a twisted funnel (Models.Tornado, Blender) in its place, its foot at the feet, 2 x
---             radius high; model? = "Tube": an open cylinder (Models.Tube, the spawn tube) about 1.3 x radius
---             round and 2.6 x radius high; spin? (turns a second about the host's up axis, - the other way): the shell spins
+--             radius high; model? = "Tube": an open cylinder (Models.Tube, the spawn tube) 2.12 x radius
+--             across and 2 x radius high (measured in Studio); spin? (turns a second about the host's up axis, - the other way): the shell spins
 --             over? = { paint (a clear key), transparency? (0), scale? (1.03: 1 to 1.3), spin (turns a second, not
 --             0) }: a second clear shell just outside the first,
 --             turning on its own way, so the light moves and crosses over the dome (a dome standing still reads as a
 --             still picture: the owner, 2026-11-15, lesson 347); breathe? (1 to 20 seconds): each layer's light swells
 --             and fades over that time, the over layer swelling as the first fades, so the light flows between them
+--   torus     (a mid or heavy aura) a ring of light with a body, so it keeps its width seen level (a flat picture thins
+--             to a line: the owner, 2026-11-29): { radius (studs at refHeight from the axis to the tube's middle, 1 to
+--             12; the tube is 0.085 x radius thick each way: Models.Torus), height (studs over the feet, -2 to 24),
+--             color, paint (a clear key, the picture once round the ring and once round the tube: tools/torus_paint.py),
+--             transparency?, spin?, over?, breathe? (all as a dome's), flicker? = { paints (2 to 8 clear keys), fps
+--             (1 to 30), transparency?, scale? (1 to 1.3), spin? }: one more shell showing those pictures one after
+--             another (Roblox plays no GIF on a mesh) }
 --   echo      (a mid or heavy character's trail) { every (seconds), life (seconds), max (ghosts at once), color = { r, g, b },
 --             transparency? (0..0.9, 0.2: a new ghost's) }: while the runner runs, every `every` seconds a frozen ghost of
 --             it in its pose of the moment is left where it was (a copy of each of its seen parts, anchored, ForceField in
@@ -79,7 +86,10 @@
 --   projectile (one-shot) a PIECE that flies from `opts.from` to the spot first: { texture, size, seconds, arc, ... };
 --             riders = { PIECE, ... }: born on the flying projectile (a `stream` sheds flames and sparks behind it, a
 --             `count` at its `delay` bursts there: a launch flash); trail = { texture, colors | role, width, life, glow,
---             alpha, taper }: a ribbon behind it; wait = seconds before it leaves (the impact is then wait + seconds);
+--             alpha, taper, length? }: a ribbon behind it (`length`, 1 to 40 studs: one picture that long held
+--             from the head back, moving with it, never stretched as the ribbon grows; none: one picture stretched over it); wait = seconds before it leaves (the impact is then wait + seconds);
+--             orientation = "FacingCamera": the particle faces the camera (a round ball, round from behind too, where
+--             along its flight it is a flat sliver); "VelocityParallel" or none: lying along its flight (a bolt);
 --             ease = "in": slow, then fast (a fall); head = { texture, length, width, colors | color | role, glow,
 --             zOffset }: the picture on a Beam lying along the flight (its top row behind, its bottom at the front: a
 --             dragon's head, a meteor), in place of the particle; model = { model = statue key, size, color,
@@ -222,7 +232,10 @@
 --   hologram's scan line; 2 more Budget parts); a span piece with `blades = true` is born on a random blade, not the
 --   wing
 -- A BAND (one Trail): texture, colors | role, width, life, glow, alpha, taper, y (its middle over the feet), length
---   (studs between two repeats of the picture; none: stretched), shift (seconds round its colour loop), phase, span,
+--   (studs between two repeats of the picture; none: stretched), static (true, with a length: the picture stays in the
+--   world where it was drawn, TextureMode Static, a window the runner leaves behind; else it moves with the runner),
+--   grow { { t, v } } (its width over a segment's life, 0 to 2, in place of taper: a rift spreading and closing),
+--   transparency { { t, v } } (over a segment's life, in place of alpha's fade), shift (seconds round its colour loop), phase, span,
 --   blade { base, tip } (a weapon's trail: shares of the host's longest side, from its negative end, -1 to 1.5: a
 --   smear flung past the weapon's end, as a swung bag's potion: a bag swung by its top hides the arc it sweeps, its
 --   smear must lie clear of it; width unused),
@@ -243,9 +256,10 @@
 --   in place of its count), caster (true: from, to, slide and a strike's bend are studs in the CASTER's frame, at
 --   `opts.from` facing the spot: -z toward it; a sword standing out of a portal behind the caster's back), emerge
 --   (seconds: it comes out along its own line, point first, only what is out shown, the hilt last: out of a portal),
---   strike { at, seconds, bend?, aim?, wander?, trail? } (`at` seconds after its delay it leaves its place and darts,
---   point first, turned along its path, into the spot (`aim` studs off it, play frame) over `seconds`, faster and
---   faster, on a path bent `bend` studs (plus a random `wander`); `trail` = { texture, colors | role, width, life, glow,
+--   strike { at, seconds, bend?, aim?, wander?, ease?, trail? } (`at` seconds after its delay it leaves its place and
+--   darts, point first, turned along its path, into the spot (`aim` studs off it, play frame) over `seconds`, faster
+--   and faster (ease = "out": thrown, fast at first and slowing, a spark flung out of a burst), on a path bent `bend`
+--   studs (plus a random `wander`); `trail` = { texture, colors | role, width, life, glow,
 --   alpha, taper }: a ribbon behind its hilt as it flies; it is gone as it strikes, its `land` piece born there).
 -- A PIECE's `caster` { x, y, z } (one-shot, no box): born at that spot of the caster's frame (the portal behind them);
 -- with `upright = true` the picture stands still in that frame, facing the spot, whatever the camera (a portal's face).
@@ -386,8 +400,9 @@ function Schema.spiralProblem(fields, spiral, what)
 	if problem then
 		return problem
 	end
-	-- (a ring round a body reaches 6: CGHOW's music ring lies 3.5 out from a 5 stud body, 2026-11-15)
-	for key, most in { radius = 6, width = 3 } do
+	-- (a ring round a body reaches 10: CGHOW's music ring lies 3.5 out from a 5 stud body, 2026-11-15; the Celestial
+	-- Beam's ring 7.6 out and 11.8 over its middle, 2026-11-29)
+	for key, most in { radius = 10, width = 3 } do
 		local pair = spiral[key]
 		if
 			type(pair) ~= "table"
@@ -402,8 +417,8 @@ function Schema.spiralProblem(fields, spiral, what)
 		end
 	end
 	local numbers = {
-		{ "low", -6, 6, true },
-		{ "high", -6, 6, true },
+		{ "low", -6, 14, true },
+		{ "high", -6, 14, true },
 		{ "turns", -6, 6, true },
 		{ "phase", 0, 1 },
 		{ "flow", -5, 5 },
@@ -555,6 +570,53 @@ local function tintProblem(piece, what)
 		if piece.color ~= nil or (piece.role ~= nil and piece.role ~= "keep") then
 			return `{what}: {piece.texture} is the owner's art, never recoloured (role "keep", no color)`
 		end
+	end
+	return nil
+end
+
+-- The first thing wrong with a TORUS (an aura's ring of light with a body), or nil.
+function Schema.torusProblem(fields, torus, what)
+	if fields.kind ~= "aura" or (fields.tier ~= "mid" and fields.tier ~= "heavy") then
+		return `{what}: only a mid or heavy aura has a torus`
+	end
+	local function within(value, low, high)
+		return type(value) == "number" and value >= low and value <= high
+	end
+	if not within(torus.radius, 1, 12) or not within(torus.height, -2, 24) then
+		return `{what}: radius is 1 to 12 studs, height -2 to 24 studs over the feet`
+	end
+	if not isTriple(torus.color) then
+		return `{what}: color is \{ r, g, b \}`
+	end
+	local over, flicker = torus.over, torus.flicker
+	local layers = { torus }
+	if over then
+		table.insert(layers, over)
+	end
+	if flicker then
+		table.insert(layers, flicker)
+		if type(flicker.paints) ~= "table" or not within(#flicker.paints, 2, 8) or not within(flicker.fps, 1, 30) then
+			return `{what}: a flicker is 2 to 8 paints and fps of 1 to 30`
+		end
+	end
+	for index, layer in layers do
+		for _, paint in layer == flicker and flicker.paints or { layer.paint } do
+			if type(paint) ~= "string" or not Textures.isClear(paint) then
+				return `{what}: layer {index} wears clear pictures of Textures (tools/torus_paint.py)`
+			end
+		end
+		if layer.transparency ~= nil and not within(layer.transparency, 0, 1) then
+			return `{what}: transparency is 0 to 1`
+		end
+		if layer.scale ~= nil and not within(layer.scale, 1, 1.3) then
+			return `{what}: scale is 1 to 1.3`
+		end
+		if layer.spin ~= nil and not within(layer.spin, -3, 3) then
+			return `{what}: spin is -3 to 3 turns a second`
+		end
+	end
+	if torus.breathe ~= nil and not within(torus.breathe, 1, 20) then
+		return `{what}: breathe is 1 to 20 seconds`
 	end
 	return nil
 end
@@ -1113,6 +1175,9 @@ function Schema.beamProblem(_effect, beam, what)
 		if strike.wander ~= nil and (type(strike.wander) ~= "number" or strike.wander < 0 or strike.wander > 10) then
 			return `{what}: strike.wander is 0 to 10 studs`
 		end
+		if strike.ease ~= nil and strike.ease ~= "out" then
+			return `{what}: strike.ease is "out" (thrown, slowing) or none (darting, faster and faster)`
+		end
 		if moving then
 			return `{what}: a striking beam is straight before it leaves (no slide, jitter, start or bulge)`
 		end
@@ -1448,6 +1513,12 @@ function Schema.problem(effect, variantOf)
 				return `{label}: dome breathe is 1 to 20 seconds`
 			end
 		end
+		if fields.torus ~= nil then
+			local problem = Schema.torusProblem(fields, fields.torus, `{label} torus`)
+			if problem then
+				return problem
+			end
+		end
 		for index, serpent in fields.serpents or {} do
 			local problem = Schema.serpentProblem(fields, serpent, `{label} serpent {index}`)
 			if problem then
@@ -1539,6 +1610,27 @@ function Schema.problem(effect, variantOf)
 			if band.colors == nil and band.role == nil then
 				return `{label} band {index}: colors or a role`
 			end
+			if band.grow ~= nil then
+				if band.taper ~= nil then
+					return `{label} band {index}: grow or taper (its width over its life), not both`
+				end
+				problem = keysProblem(band.grow, `{label} band {index}: grow`, 0, 2)
+				if problem then
+					return problem
+				end
+			end
+			if band.transparency ~= nil then
+				if band.alpha ~= nil then
+					return `{label} band {index}: transparency or alpha, not both`
+				end
+				problem = keysProblem(band.transparency, `{label} band {index}: transparency`, 0, 1)
+				if problem then
+					return problem
+				end
+			end
+			if band.static ~= nil and (band.static ~= true or band.length == nil or band.blade ~= nil) then
+				return `{label} band {index}: static is true, with a length (studs a picture), on a runner's band`
+			end
 		end
 		if fields.projectile then
 			local projectile = fields.projectile
@@ -1602,6 +1694,13 @@ function Schema.problem(effect, variantOf)
 			end
 			if projectile.ease ~= nil and projectile.ease ~= "in" then
 				return `{label} projectile: ease is "in" (slow, then fast: a fall) or none`
+			end
+			if
+				projectile.orientation ~= nil
+				and projectile.orientation ~= "FacingCamera"
+				and projectile.orientation ~= "VelocityParallel"
+			then
+				return `{label} projectile: orientation is "FacingCamera" (a round ball) or "VelocityParallel" (along its flight, the default)`
 			end
 			local path = projectile.path
 			if path ~= nil then
@@ -1713,6 +1812,9 @@ function Schema.problem(effect, variantOf)
 				end
 				if band.colors == nil and band.role == nil then
 					return `{label} projectile trail: colors or a role`
+				end
+				if band.length ~= nil and (type(band.length) ~= "number" or band.length < 1 or band.length > 40) then
+					return `{label} projectile trail: length is 1 to 40 studs (one picture's length)`
 				end
 			end
 		end

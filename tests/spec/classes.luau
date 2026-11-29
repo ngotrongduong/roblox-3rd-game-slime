@@ -148,6 +148,12 @@ return function(T: any)
 				table.insert(order, family .. "-" .. tier)
 			end
 		end
+		-- (the extra sets, Common to Epic: docs/WEAPONS.md §4b)
+		for _, line in { "axe", "ember", "crystal" } do
+			for _, tier in { "wood", "iron", "core" } do
+				table.insert(order, line .. "-" .. tier)
+			end
+		end
 		T.same(Config.Smithy.GearOrder, order)
 		T.same(Config.Classes.Families, {
 			sword = "warrior",
@@ -161,7 +167,7 @@ return function(T: any)
 		T.same(Config.Smithy.TierOrder, { "wood", "iron", "core", "bramble", "legend" })
 		T.eq(Config.Smithy.Tiers.legend.rarity, "Legendary")
 	end)
-	T.test("all 30 weapons grant their family class and tier with matching recipes", function()
+	T.test("all 39 weapons grant their family class and tier with matching recipes", function()
 		local count = 0
 		local seen = {}
 		for _, id in Config.Smithy.GearOrder do
@@ -180,7 +186,7 @@ return function(T: any)
 				T.eq(recipe.coins, sword.coins)
 			end
 		end
-		T.eq(count, 30)
+		T.eq(count, 39)
 		for family, class in Config.Classes.Families do
 			for tier, index in Config.Classes.Tiers do
 				local got, rank = Classes.ofSlime({ gear = { hand = family .. "-" .. tier } })

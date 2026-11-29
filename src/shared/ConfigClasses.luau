@@ -751,6 +751,54 @@ own("grand_catalyst", "catalyst_cloud", {
 	line = "A vast cloud strikes up to {cap} foes and melts {melt}% of their armour for {seconds}s.",
 })
 
+-- The extra sets (docs/WEAPONS.md §4b). Stone, iron and frost axe.
+own("splitting_chop", "breaker_strike", {
+	name = "Splitting Chop",
+	ignore = 0.25,
+	line = "A leaping chop that splits {ignore}% of armour.",
+})
+own("frost_cleave", "area_slash", {
+	name = "Frost Cleave",
+	slow = 0.25,
+	seconds = 2,
+	line = "A frozen cleave through up to {cap} foes, slowing each {slow}% for {seconds}s.",
+})
+own("glacier_split", "breaker_strike", {
+	name = "Glacier Split",
+	stun = 0.4,
+	line = "An icy blow that ignores {ignore}% of armour and freezes its foe for {stun}s.",
+})
+-- Antler and Ember bows: fire.
+own("hunters_volley", "arrow_volley", {
+	name = "Hunter's Volley",
+	line = "A burst of blasting bolts at up to {cap} foes.",
+})
+own("blaze_volley", "arrow_volley", {
+	name = "Blaze Volley",
+	radius = 10,
+	line = "A rain of fireballs over a wide ground, up to {cap} foes.",
+})
+own("cinder_pin", "snare_arrow", {
+	name = "Cinder Pin",
+	stun = 0.3,
+	line = "A firebird arrow that stuns for {stun}s and slows its foe {slow}% for {seconds}s.",
+})
+-- Sapphire and Rose Crystal staves: crystal light.
+own("quartz_ward", "ward", {
+	name = "Quartz Ward",
+	line = "Shields a hurt ally with a crackling barrier of up to {share}% of its health for {seconds}s.",
+})
+own("rose_ring", "healing_ring", {
+	name = "Rose Ring",
+	count = 5,
+	line = "Rosy hearts heal up to {count} allies.",
+})
+own("crystal_stasis", "ward", {
+	name = "Crystal Stasis",
+	share = 0.25,
+	line = "Holds a hurt ally in crystal: a barrier of up to {share}% of its health for {seconds}s.",
+})
+
 -- Each hand piece's skills in slot order (Config.Smithy.Gear[id].skills, a tempered "+" twin reads its plain piece's):
 -- Common 1, Uncommon 2, Epic 3, Mythic 4 (the last its ultimate), Legendary 4 and its trait. Slot 1 is the family's shared
 -- Common skill, so the Traits that name it hold for every weapon.
@@ -785,6 +833,15 @@ Classes.Weapons = {
 	["kit-core"] = { "acid_rain", "fizz_tonic", "hex_flask" },
 	["kit-bramble"] = { "acid_rain", "philosophers_draught", "gilded_curse", "transmutation" },
 	["kit-legend"] = { "acid_rain", "grand_tonic", "grand_hex", "grand_catalyst" },
+	["axe-wood"] = { "dash_strike" },
+	["axe-iron"] = { "dash_strike", "splitting_chop" },
+	["axe-core"] = { "dash_strike", "frost_cleave", "glacier_split" },
+	["ember-wood"] = { "piercing_shot" },
+	["ember-iron"] = { "piercing_shot", "hunters_volley" },
+	["ember-core"] = { "piercing_shot", "blaze_volley", "cinder_pin" },
+	["crystal-wood"] = { "mend" },
+	["crystal-iron"] = { "mend", "quartz_ward" },
+	["crystal-core"] = { "mend", "rose_ring", "crystal_stasis" },
 }
 
 return Classes

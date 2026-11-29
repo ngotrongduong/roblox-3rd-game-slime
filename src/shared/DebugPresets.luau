@@ -322,9 +322,16 @@ local function wearTier(farm: Farm, tier: string)
 		for _, slimeId in team.members do
 			member += 1
 			local family = families[(member - 1) % math.max(1, #families) + 1]
+			-- (one weapon a member: the family's first line, not an extra set's piece too)
+			local armed = false
 			for _, gearId in Config.Smithy.GearOrder do
 				local def: any = Gear.get(gearId)
-				if def and def.tier == tier and (def.slot ~= "hand" or family == nil or def.family == family) then
+				local fits = def and def.tier == tier
+				if fits and def.slot == "hand" then
+					fits = not armed and (family == nil or def.family == family)
+					armed = armed or fits
+				end
+				if fits then
 					farm.gear[gearId] = (farm.gear[gearId] or 0) + 1
 					Gear.equip(farm, slimeId, gearId)
 				end

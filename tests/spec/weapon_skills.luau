@@ -29,7 +29,7 @@ return function(T: any)
 				T.eq(piece.skills, Weapons[piece.base or id], id .. " is its plain piece's list")
 			end
 		end
-		T.eq(count, 54, "30 weapons and the 24 tempered twins of the non-wood ones")
+		T.eq(count, 69, "39 weapons and the 30 tempered twins of the non-wood ones")
 	end)
 
 	T.test("no skill of slots 2+ is on two weapons, and every key is a real row of a real behaviour", function()
@@ -112,7 +112,7 @@ return function(T: any)
 			seen[look.vfx] = key
 			T.ok(Config.Sound.Elements[key] ~= nil, key .. " has a sound")
 		end
-		T.eq(count, 54, "54 own skills")
+		T.eq(count, 63, "63 own skills")
 	end)
 
 	T.test("a Runeblade fires its own Rune Cleave and its slow lands", function()

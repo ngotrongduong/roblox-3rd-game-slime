@@ -554,6 +554,72 @@ return {
 					still = true,
 					charge = "skill.warrior_whirlwind_charge",
 				},
+				-- The extra sets (docs/WEAPONS.md §4b). Iron Battle Axe: a leaping chop.
+				splitting_chop = {
+					vfx = "skill.leap_slam",
+					cast = "target",
+					impact = "impact",
+					ownHit = true,
+					charge = "skill.warrior_breaker_charge",
+					hitVfx = "hit.shield_shatter",
+				},
+				-- Frostbite Axe: frost, the slow and the freeze.
+				frost_cleave = {
+					vfx = "skill.cghow_ice_spikes",
+					cast = "target",
+					impact = "impact",
+					charge = "skill.frost_charge",
+				},
+				glacier_split = {
+					vfx = "skill.ice_spear",
+					cast = "target",
+					impact = "impact",
+					ownHit = true,
+					charge = "skill.frost_charge",
+				},
+				-- Antler Bow: blasting bolts.
+				hunters_volley = {
+					vfx = "skill.explosive_bolt",
+					cast = "target",
+					impact = "impact",
+					eachHit = "hit.arrow",
+					charge = "skill.ranger_volley_charge",
+				},
+				-- Ember Bow: fire.
+				blaze_volley = {
+					vfx = "skill.cghow_fireball_ribbons",
+					cast = "target",
+					impact = "impact",
+					eachHit = "hit.arrow",
+					charge = "skill.ranger_volley_charge",
+				},
+				cinder_pin = {
+					vfx = "skill.phoenix_flare",
+					cast = "target",
+					impact = "peak",
+					ownHit = true,
+					charge = "skill.ranger_snare_charge",
+				},
+				-- Sapphire Staff: crackling blue light.
+				quartz_ward = {
+					vfx = "skill.storm_ascend",
+					cast = "each",
+					impact = "peak",
+					charge = "skill.healer_ward_charge",
+				},
+				-- Rose Crystal Staff: rosy hearts and crystal stillness.
+				rose_ring = {
+					vfx = "skill.cghow_heart_attack",
+					cast = "middle",
+					impact = "impact",
+					charge = "skill.renewal_charge",
+				},
+				crystal_stasis = {
+					vfx = "skill.time_stop",
+					cast = "each",
+					impact = "impact",
+					charge = "skill.healer_ward_charge",
+				},
 				-- Iron Shield: an iron clang that stuns.
 				iron_bash = {
 					vfx = "skill.polar_lockstep_charge",
@@ -946,6 +1012,8 @@ return {
 						prism_frost = "frost",
 						void_frost = "goo",
 						astral_frost = "frost",
+						frost_cleave = "frost",
+						cinder_pin = "ember",
 					},
 				},
 				-- Squad Tonic: the swords of the attack buff rise from everyone it makes stronger

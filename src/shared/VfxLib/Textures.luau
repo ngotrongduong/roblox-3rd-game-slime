@@ -458,6 +458,9 @@ Textures.Images = {
 	cg_heart_tube_paint_clear = { id = 97722997748963, clear = true, from = SKILL_ART }, -- the glossy pink, clear above
 	cg_rays_pink_paint_clear = { id = 138999903628350, clear = true, from = SKILL_ART }, -- the pink rays, clear above
 	cg_rays_mint_paint_clear = { id = 133530729700962, clear = true, from = SKILL_ART }, -- the mint rays, clear above
+	-- (2026-11-28) wave_wall turned on its side (its foam crest on top, the spray over it cropped) and made clear: the
+	-- paint of the water crown (Models.list.water_crown, burst.water_crown)
+	water_crown_wall_clear = { id = 132333331515590, clear = true, from = SKILL_ART }, -- turquoise water, white foam crest on top
 	-- (a funnel's: its wide top is the tornado, so the light dies out just under the rim: --cut 0.92 --fade 0.45)
 	cg_tornado_paint_clear = { id = 111567320503405, clear = true, from = SKILL_ART }, -- the crimson wind streaks, clear at the rim
 	cg_fire_funnel_paint_clear = { id = 131933160893454, clear = true, from = SKILL_ART }, -- the fire streaks, clear at the rim
@@ -569,6 +572,120 @@ Textures.Images = {
 	-- width as the flame orb's does (clear_paint --cut 0.95 --fade 0.55 --tint 175 95 255); the swirl_a/b paints are a
 	-- thin curl in an empty square and read as lines on the strip
 	goo_arcane_wisp_strip_clear = { id = 138198340527712, clear = true, from = SKILL_ART }, -- violet curling energy strands up the whole strip, clear between, dying out over the upper half
+	-- CGHOW wave 10 (2026-11-28, docs/vfx/plans/2026-11-28-cghow-wave10.md), drawn by ChatGPT through tools/gpt.
+	-- Keyed off magenta (unmixed), drawn normal, untinted:
+	cg_logo_emblem = { id = 82045185991421, from = SKILL_ART }, -- a white emblem disc, a dark charcoal comet crest (a round head, three sweeping tails), a dark rim
+	-- (4 x 4, --pink --trim 2, a random still piece each: the projected trail's splats)
+	cg_projected_scene = { id = 85434241682520, from = SKILL_ART }, -- sixteen ragged sponge-edged splats, each a window onto one painted fantasy scene (blossom, sky, temple, portal, grass)
+	-- (the splats' own edges, white on black, added: rim_from_alpha.py)
+	cg_projected_rim = { id = 114416758623668, black = true, from = SKILL_ART }, -- 4 x 4: the ragged outline of each projected splat
+	-- (the projected trail redone as a tear onto another world, 2026-11-29, docs/vfx/plans/2026-11-29-projected-trail-rift.md:
+	-- one band drawn on green, unmixed, feathered, tiled and stored turned by band_cut.py: its rows along the trail, the
+	-- band's top edge the right column)
+	cg_rift_world = { id = 119974185602667, from = SKILL_ART }, -- another world seen through a torn band: a violet nebula, a big moon, pink and gold clouds, floating islands, a white temple with a waterfall; ragged soft borders
+	-- (MOVING: the same world with its borders billowing and curling, warped into a 32-frame loop by band_flow.py, the
+	-- borders rolling like liquid and the curls winding while the world in the middle stands still; 256 x 768, turned)
+	cg_rift_live = {
+		id = 119718123038699,
+		from = SKILL_ART,
+		fps = 20,
+		frames = {
+			119718123038699,
+			111736731332011,
+			94444495694448,
+			115717774436016,
+			105715572792988,
+			76268403773235,
+			98189882229800,
+			70409258202478,
+			125460186765043,
+			136369500484421,
+			88470403437817,
+			70805915351279,
+			110222055964983,
+			90564094858876,
+			97838797906800,
+			125580571837603,
+			78155521324663,
+			131205390740942,
+			129181005497173,
+			128817420073320,
+			79877779689849,
+			111873157747900,
+			111588783689580,
+			120177834636185,
+			110414244491313,
+			85727822861219,
+			123203373887584,
+			125389245421002,
+			75563513980692,
+			82706294480504,
+			98316095050917,
+			131948923426846,
+		},
+	},
+	-- (its outline in step with it, white on black, added; half the size, it is a soft line)
+	cg_rift_live_edge = {
+		id = 79267364068313,
+		black = true,
+		from = SKILL_ART,
+		fps = 20,
+		frames = {
+			79267364068313,
+			123996508788458,
+			89176405559826,
+			126090368978987,
+			137780140165972,
+			137405751220943,
+			112646511718069,
+			110624438024245,
+			90843412722849,
+			105654040486011,
+			92204204873767,
+			106642998799437,
+			139843005328907,
+			123028950289689,
+			119673185739545,
+			112923110230160,
+			133924770629648,
+			114287815434719,
+			137513004191164,
+			102042721985686,
+			101746664558807,
+			76191369963538,
+			92185665583470,
+			92192372631987,
+			94858962611287,
+			96642120234465,
+			102743109081868,
+			88882022601087,
+			87346179451091,
+			82186016204032,
+			76710482372072,
+			122271038824773,
+		},
+	},
+	-- (a Trail's strips, rows along the length, the head at the top: prepare_beam.py --turn; on black, added, tinted)
+	cg_logo_flame_strip = { id = 70916158464386, black = true, from = SKILL_ART }, -- a thick band of white fire, solid at the top, breaking into ragged wispy tongues toward the bottom
+	cg_rocket_trail_strip = { id = 102204379702055, black = true, from = SKILL_ART }, -- a thin white-hot core line in fine streaks and a soft glow, the same all along (seamless)
+	cg_fireball_streak = { id = 128823059642471, black = true, from = SKILL_ART }, -- a soft round blob of light at the top, smudged flame streaks pulled down from it, fading
+	-- (a 4 x 4 loop, light on black turned to alpha: clip_frames.py --black; untinted)
+	cg_fireball_flip = { id = 121627417075146, from = SKILL_ART }, -- a fireball's core: a white-yellow centre in an orange-red swirl licking outward, turning
+	-- Celestial Beam (2026-11-29), ChatGPT art for CGHOW's celestial beam: the aperture and its dissolving echoes on
+	-- black (worn untinted); two ray curtains for the Tube, bright at the ring, fading downward (clear_paint.py --cut 1)
+	cg_celestial_ring = { id = 115385431807173, black = true, from = SKILL_ART }, -- a thin irregular white-cyan ring of light from above, an empty middle (1024)
+	cg_celestial_ring_dissolve = { id = 89817877189704, black = true, from = SKILL_ART }, -- 4 x 4: that ring breaking into fading arcs
+	cg_celestial_outer_paint_clear = { id = 136152609982810, clear = true, from = SKILL_ART }, -- uneven pale white-blue light shafts from the top edge, black gaps, clear below (--tint 230 247 255 --gain 1.1 --cut 1 --fade 0.015)
+	cg_celestial_inner_paint_clear = { id = 79026322756438, clear = true, from = SKILL_ART }, -- softer broad pale shafts, fading in under the top, clear below (--tint 215 238 255 --gain 0.65 --cut 0.98 --fade 0.08)
+	-- (the ring's donut, Models.Torus: the ring's own art and the electric ring's unrolled, tools/torus_paint.py)
+	cg_celestial_torus_clear = { id = 91678672699923, clear = true, from = SKILL_ART }, -- strands of cg_celestial_ring four times round a donut, clear between (--floor 0.45 --gain 1.4 --rows 110 --tint 200 240 255)
+	cg_celestial_ring_strip = { id = 123902633947211, black = true, from = SKILL_ART }, -- cg_celestial_ring unrolled, standing on end (a spiral's Beam: the ring's glowing core)
+	cg_celestial_arcs_f1_clear = { id = 111973493061808, clear = true, from = SKILL_ART }, -- frames 1 to 6 of a flicker: cg_electric_ring unrolled (--frames 6 --band 90 --rows 120 --tint 205 238 255 --gain 1.3)
+	cg_celestial_arcs_f2_clear = { id = 70685861619093, clear = true, from = SKILL_ART },
+	cg_celestial_arcs_f3_clear = { id = 135936714805665, clear = true, from = SKILL_ART },
+	cg_celestial_arcs_f4_clear = { id = 101073803886487, clear = true, from = SKILL_ART },
+	cg_celestial_arcs_f5_clear = { id = 70506735866489, clear = true, from = SKILL_ART },
+	cg_celestial_arcs_f6_clear = { id = 70664253004548, clear = true, from = SKILL_ART },
 }
 
 -- The pictures of the packs that the baker met (tools/bake.luau writes them here: `lune run tools/bake.luau`). Each is
@@ -653,6 +770,21 @@ function Textures.url(key)
 		return "rbxassetid://" .. tostring(id)
 	end
 	return id or ""
+end
+
+-- The urls of a MOVING picture (`frames`: ids in order, the first one `id`; `fps` a second) and its fps, nil for a
+-- still one. A trail band wears them one after another (Roblox cannot scroll or flip a Trail's picture); anything else
+-- shows the first. A game's own upload in the key's place is a still picture.
+function Textures.frames(key)
+	local entry = Textures.Images[key]
+	if not entry or not entry.frames or overrides[key] ~= nil then
+		return nil
+	end
+	local urls = {}
+	for index, id in entry.frames do
+		urls[index] = "rbxassetid://" .. tostring(id)
+	end
+	return urls, entry.fps or 10
 end
 
 -- Whether a key's picture is drawn on black (see `black` above).

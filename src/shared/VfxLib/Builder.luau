@@ -63,6 +63,10 @@ Builder.engine = {
 	meshPart = function(id)
 		return game:GetService("AssetService"):CreateMeshPartAsync(Content.fromUri(`rbxassetid://{id}`))
 	end,
+	-- pictures fetched before they are first shown (it yields): a flicker's frames, else a mesh flashes bare
+	preload = function(urls)
+		game:GetService("ContentProvider"):PreloadAsync(urls)
+	end,
 	-- the height of the floor straight under a spot (nil: none within `depth` studs): the first anchored, collidable
 	-- surface that is not part of a character (a model with a Humanoid: the slime holding the weapon, its squad) nor
 	-- one of `ignore` (an effect's own parts are never queried)
@@ -510,6 +514,25 @@ local function colorOf(effect, spec, given)
 	return Palette.first(resolved or { 255, 255, 255 })
 end
 
+-- (pictures not loaded yet draw nothing, or a mesh grey: the first flame orb after its upload flew grey wisps,
+-- 2026-11-16; loaded through Decals as VfxLib.preload does, lesson 359; it yields)
+local function preloadPictures(urls)
+	if typeof(game) == "Instance" then
+		pcall(function()
+			local decals = {}
+			for _, url in urls do
+				local decal = Instance.new("Decal")
+				decal.Texture = url
+				table.insert(decals, decal)
+			end
+			(game :: any):GetService("ContentProvider"):PreloadAsync(decals)
+			for _, decal in decals do
+				decal:Destroy()
+			end
+		end)
+	end
+end
+
 -- A band of a trail: a `Trail` between two attachments behind the runner (TrailBuilder.bandTrail), or, with `blade`,
 -- along a weapon from its base to its tip: a swing leaves the ribbon, a blade held still leaves none.
 local function makeBand(handle, band, index)
@@ -553,7 +576,8 @@ local function makeBand(handle, band, index)
 	trail.Color = Palette.sequence(colors) or ColorSequence.new(Color3.new(1, 1, 1))
 	trail.Texture = Textures.url(band.texture)
 	if band.length then
-		trail.TextureMode = Enum.TextureMode.Wrap
+		-- (static: the picture stays where it was drawn, a window left behind; Wrap moves it with the runner)
+		trail.TextureMode = if band.static then Enum.TextureMode.Static else Enum.TextureMode.Wrap
 		trail.TextureLength = band.length
 	else
 		trail.TextureMode = Enum.TextureMode.Stretch
@@ -566,15 +590,29 @@ local function makeBand(handle, band, index)
 	else
 		trail.LightEmission = glow
 	end
-	local alpha = band.alpha or 0.1
-	trail.Transparency = NumberSequence.new({
-		NumberSequenceKeypoint.new(0, alpha),
-		NumberSequenceKeypoint.new(0.5, alpha + (1 - alpha) * 0.35),
-		NumberSequenceKeypoint.new(1, 1),
-	})
-	trail.WidthScale = NumberSequence.new(1, band.taper or 0.3)
+	if band.transparency then
+		trail.Transparency = numbers(band.transparency)
+	else
+		local alpha = band.alpha or 0.1
+		trail.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, alpha),
+			NumberSequenceKeypoint.new(0.5, alpha + (1 - alpha) * 0.35),
+			NumberSequenceKeypoint.new(1, 1),
+		})
+	end
+	trail.WidthScale = if band.grow then numbers(band.grow) else NumberSequence.new(1, band.taper or 0.3)
 	trail.Parent = handle.folder
-	return { trail = trail, band = band, colors = colors }
+	local entry = { trail = trail, band = band, colors = colors }
+	local frames, fps = Textures.frames(band.texture)
+	if frames then
+		-- (a moving picture: update steps through it once every frame is in, or one not loaded yet would blink blank)
+		entry.fps = fps
+		task.spawn(function()
+			preloadPictures(frames)
+			entry.frames = frames
+		end)
+	end
+	return entry
 end
 
 -- THE WINGS. A wing is a picture drawn as ONE right wing seen from behind (its root at the middle of its left edge; the
@@ -2087,12 +2125,13 @@ Builder.ShellClear = 0.02
 -- (a breathing dome's layer fades this share of the way to clear at the low of its breath)
 Builder.DomeBreath = 0.6
 
-local function wearDome(handle, dome)
-	local key = dome.model or "Dome"
+-- The shells of one of the library's meshes worn round a host: each layer { transparency, paint, scale, spin, share of
+-- the breath, flicker? }, at `offsetOf(part)` from the host's middle.
+local function wearShells(handle, key, layers, radius, offsetOf, breathe)
 	if not domeTemplates[key] then
 		local ok, part = pcall(Builder.engine.meshPart, Models[key])
 		if not ok then
-			warn(`VfxLib: {handle.id} could not load its dome ({part})`)
+			warn(`VfxLib: {handle.id} could not load its {key} ({part})`)
 			return
 		end
 		part.Name = key
@@ -2109,20 +2148,9 @@ local function wearDome(handle, dome)
 		return
 	end
 	local template = domeTemplates[key]
-	-- (the meshes are made radius 1: the dome 2 x 1 x 2, the tornado 2 x 2 x 2)
-	local radius = dome.radius * handle.scale
-	-- (each layer: its transparency, its picture (its colours its own: a MeshPart's Color does not tint its picture,
-	-- lesson 348), its size, its turns a second and its share of the breath; `over` a second shell just outside the
-	-- first, turning its own way, so the light moves over the dome, lesson 347)
-	local layers = { { dome.transparency or 0, dome.paint, 1, dome.spin, 0 } }
-	local over = dome.over
-	if over then
-		table.insert(layers, { over.transparency or 0, over.paint, over.scale or 1.03, over.spin, 0.5 })
-	end
-	handle.domeParts = {}
 	-- (a glazed host's Highlight draws every part inside the host: a shell there showed as a tinted wall with a rim,
 	-- its clear picture ignored; its shells stand outside it, lesson 388)
-	if handle.glaze then
+	if handle.glaze and not handle.shells then
 		handle.shells = Instance.new("Folder")
 		handle.shells.Name = `VfxShells_{handle.id}`
 		handle.shells.Parent = worldHolder()
@@ -2134,7 +2162,7 @@ local function wearDome(handle, dome)
 		part.TextureID = Textures.url(layer[2])
 		local alpha = math.max(Builder.ShellClear, layer[1])
 		part.Transparency = if handle.domeHidden then 1 else alpha
-		local offset = CFrame.new(0, (part.Size.Y - handle.size.Y) / 2, 0)
+		local offset = CFrame.new(0, offsetOf(part), 0)
 		part.CFrame = handle.carrier.CFrame * offset
 		local spun = nil
 		if handle.carrier.Anchored then
@@ -2150,8 +2178,47 @@ local function wearDome(handle, dome)
 			weld(handle.carrier, part)
 		end
 		part.Parent = handle.shells or handle.folder
-		table.insert(handle.domeParts, { part, alpha, offset, spun, layer[4], layer[5] })
+		table.insert(handle.domeParts, { part, alpha, offset, spun, layer[4], layer[5], breathe, layer[6] })
 	end
+end
+
+local function wearDome(handle, dome)
+	-- (the meshes are made radius 1: the dome 2 x 1 x 2, the tornado 2 x 2 x 2)
+	-- (each layer's picture has its colours: a MeshPart's Color does not tint it, lesson 348; `over` a second shell just
+	-- outside the first, turning its own way, so the light moves over the dome, lesson 347)
+	local layers = { { dome.transparency or 0, dome.paint, 1, dome.spin, 0 } }
+	local over = dome.over
+	if over then
+		table.insert(layers, { over.transparency or 0, over.paint, over.scale or 1.03, over.spin, 0.5 })
+	end
+	wearShells(handle, dome.model or "Dome", layers, dome.radius * handle.scale, function(part)
+		return (part.Size.Y - handle.size.Y) / 2
+	end, dome.breathe)
+end
+
+-- An aura's TORUS: the donut a ring of light is drawn on (Models.Torus), its tube's middle `radius` from the host's
+-- axis, `height` over its feet; `flicker` one more shell showing its pictures one after another.
+local function wearTorus(handle, torus)
+	local layers = { { torus.transparency or 0, torus.paint, 1, torus.spin, 0 } }
+	local over, flicker = torus.over, torus.flicker
+	if over then
+		table.insert(layers, { over.transparency or 0, over.paint, over.scale or 1.03, over.spin, 0.5 })
+	end
+	if flicker then
+		local frames = { fps = flicker.fps }
+		for index, paint in flicker.paints do
+			frames[index] = Textures.url(paint)
+		end
+		task.spawn(pcall, Builder.engine.preload, table.move(frames, 1, #frames, 1, {}))
+		-- (no share of the breath: lightning does not swell)
+		table.insert(
+			layers,
+			{ flicker.transparency or 0, flicker.paints[1], flicker.scale or 1.05, flicker.spin, false, frames }
+		)
+	end
+	wearShells(handle, "Torus", layers, torus.radius * handle.scale, function()
+		return torus.height * handle.scale - handle.size.Y / 2
+	end, torus.breathe)
 end
 
 -- A SWIMMER of an aura: one of the library's fish (Models.fish) going round the host on its orbit, head first.
@@ -2577,8 +2644,14 @@ function Builder.attach(effect, host, opts)
 		handle.glaze = highlight
 	end
 
+	if fields.dome or fields.torus then
+		handle.domeParts = {}
+	end
 	if fields.dome then
 		task.spawn(wearDome, handle, fields.dome)
+	end
+	if fields.torus then
+		task.spawn(wearTorus, handle, fields.torus)
 	end
 
 	local beamsLeft = kindBudget.spirals or 0
@@ -2806,6 +2879,14 @@ function Builder.update(handle, info)
 		if entry.trail.Enabled ~= on then
 			entry.trail.Enabled = on
 		end
+		-- (a moving picture: the whole ribbon wears the clock's frame, so two bands of one length stay in step)
+		if on and entry.frames and info.clock then
+			local index = math.floor(info.clock * entry.fps) % #entry.frames + 1
+			if index ~= entry.shown then
+				entry.shown = index
+				entry.trail.Texture = entry.frames[index]
+			end
+		end
 	end
 	for _, entry in handle.wings do
 		local on = mode ~= "off" and mode ~= "ribbon"
@@ -2842,18 +2923,24 @@ function Builder.update(handle, info)
 		local on = (mode == "full" or mode == "half") and not handle.fading and (keep or Quality.secondary())
 		stepEchoes(handle, echo, info.clock, moving, on)
 	end
-	if handle.effect.dome then
+	if handle.domeParts then
 		local hidden = not (mode == "full" or mode == "half")
 		if handle.domeHidden ~= hidden then
 			handle.domeHidden = hidden
-			for _, entry in handle.domeParts or {} do
+			for _, entry in handle.domeParts do
 				entry[1].Transparency = if hidden then 1 else entry[2]
 			end
 		end
-		local breathe = handle.effect.dome.breathe
 		if info.clock and not hidden then
-			for _, entry in handle.domeParts or {} do
-				local spin = entry[5]
+			for _, entry in handle.domeParts do
+				local frames = entry[8]
+				if frames then
+					local frame = frames[math.floor(info.clock * frames.fps) % #frames + 1]
+					if entry[1].TextureID ~= frame then
+						entry[1].TextureID = frame
+					end
+				end
+				local spin, breathe = entry[5], entry[7]
 				if spin then
 					-- (a spinning shell, a tornado, turns about the host's up axis on every frame; each layer its own way)
 					local turn = CFrame.Angles(0, -info.clock * spin * 2 * math.pi, 0)
@@ -2863,7 +2950,7 @@ function Builder.update(handle, info)
 						entry[1].CFrame = handle.carrier.CFrame * entry[3] * turn
 					end
 				end
-				if breathe then
+				if breathe and entry[6] then
 					-- (the light swells and fades, the over layer when the first one fades: it flows between them)
 					local swell = (1 - math.cos(2 * math.pi * (info.clock / breathe + entry[6]))) / 2
 					entry[1].Transparency = entry[2] + (1 - entry[2]) * Builder.DomeBreath * swell
@@ -3081,19 +3168,6 @@ end
 -- one-shot's own time); each play clones it.
 local statueTemplates = {}
 
--- (a picture not loaded yet shows a mesh grey: the first flame orb after its upload flew grey wisps, 2026-11-16;
--- loaded through a Decal as VfxLib.preload does, lesson 359; it yields)
-local function preloadPicture(url)
-	if typeof(game) == "Instance" then
-		pcall(function()
-			local decal = Instance.new("Decal")
-			decal.Texture = url;
-			(game :: any):GetService("ContentProvider"):PreloadAsync({ decal })
-			decal:Destroy()
-		end)
-	end
-end
-
 local function statueTemplate(live, key)
 	local statue = Models.list[key]
 	local template = statueTemplates[key]
@@ -3123,7 +3197,7 @@ local function statueTemplate(live, key)
 		end
 		part.Transparency = 1
 		if not statue.look then
-			preloadPicture(if statue.clear then Textures.url(statue.clear) else `rbxassetid://{statue.texture}`)
+			preloadPictures({ if statue.clear then Textures.url(statue.clear) else `rbxassetid://{statue.texture}` })
 		end
 		statueTemplates[key] = part
 		template = part
@@ -3326,7 +3400,7 @@ local function wearFlightModel(live, spec, ctx)
 	local statue = Models.list[spec.model]
 	local template = statueTemplate(live, spec.model)
 	if spec.paint then
-		preloadPicture(Textures.url(spec.paint))
+		preloadPictures({ Textures.url(spec.paint) })
 	end
 	if not template or live.dead or live.flight == nil then
 		return
@@ -3357,7 +3431,10 @@ local function wearFlightModel(live, spec, ctx)
 		spec = spec,
 		alpha = 1,
 		turn = math.rad(spec.turn or 0),
-		back = CFrame.Angles(0, math.rad(statue.facing or 0), 0) * CFrame.new(-hinge * factor),
+		-- (`pitch`: a model made standing up, its nose up its Y, laid along the flight: a rocket)
+		back = CFrame.Angles(0, math.rad(statue.facing or 0), 0)
+			* CFrame.Angles(math.rad(statue.pitch or 0), 0, 0)
+			* CFrame.new(-hinge * factor),
 		-- (a shell stays a hair see-through, or its clear parts show solid: Builder.ShellClear)
 		least = if statue.clear then Builder.ShellClear else 0,
 	})
@@ -3484,6 +3561,7 @@ local function makeBeam(live, beam, index, ctx)
 			bend = frame.Rotation * vector(data.bend or { 0, 0, 0 }, ctx.scale) + random * ctx.scale,
 			target = vector(data.aim or { 0, 0, 0 }, ctx.scale),
 			length = (to - from).Magnitude,
+			ease = data.ease,
 		}
 		local band = data.trail
 		if band then
@@ -3680,7 +3758,8 @@ local function stepBeam(live, entry, t)
 			end
 		end
 		local s = math.clamp((t - strike.at) / strike.seconds, 0, 1)
-		local u = s * s -- (faster and faster: it darts)
+		-- (faster and faster: it darts; ease "out": thrown, fast at first and slowing, a spark flung from a burst)
+		local u = if strike.ease == "out" then 1 - (1 - s) * (1 - s) else s * s
 		local a, c, b = strike.start, strike.control, strike.target
 		local point = a * ((1 - u) * (1 - u)) + c * (2 * (1 - u) * u) + b * (u * u)
 		local tangent = (c - a) * (2 * (1 - u)) + (b - c) * (2 * u)
@@ -3924,7 +4003,10 @@ function Builder.play(effect, at, opts)
 			emitter.EmissionDirection = Enum.NormalId.Front
 			emitter.SpreadAngle = Vector2.new(0, 0)
 			emitter.Acceleration = Vector3.new(0, -gravity, 0)
-			emitter.Orientation = Enum.ParticleOrientation.VelocityParallel
+			-- (along its flight; a ball faces the camera, or from behind it is a flat sliver)
+			emitter.Orientation = if piece.orientation == "FacingCamera"
+				then Enum.ParticleOrientation.FacingCamera
+				else Enum.ParticleOrientation.VelocityParallel
 			emitter.Parent = start
 			table.insert(live.events, {
 				at = wait,
@@ -4085,7 +4167,15 @@ function Builder.play(effect, at, opts)
 				trail.Attachment0 = top
 				trail.Attachment1 = bottom
 				trail.Texture = Textures.url(band.texture)
-				trail.TextureMode = Enum.TextureMode.Stretch
+				if band.length then
+					-- (one picture `length` studs long held from the head back, moving with it: it never stretches
+					-- as the ribbon grows at the throw, CGHOW's fireball trail with its leading edge locked; Static
+					-- would leave each picture behind in the air)
+					trail.TextureMode = Enum.TextureMode.Wrap
+					trail.TextureLength = band.length * scale
+				else
+					trail.TextureMode = Enum.TextureMode.Stretch
+				end
 				trail.FaceCamera = true
 				trail.Lifetime = band.life or 0.3
 				trail.LightInfluence = 0

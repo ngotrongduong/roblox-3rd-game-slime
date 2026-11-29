@@ -52,8 +52,9 @@ for i, colors in RAINBOW do
 		grow = { { 0, 0.3 }, { 0.1, 1 }, { 0.85, 1 }, { 1, 0 } },
 		transparency = { { 0, 0 }, { 0.85, 0 }, { 1, 1 } },
 		length = 6,
-		-- (a positive TextureSpeed slides the picture toward `from`, lesson 294: the stars fly to the target)
-		speed = -(2.6 + (i % 4) * 0.4),
+		-- (a positive TextureSpeed slides the picture toward `to`, lesson 427: the stars fly to the target; the
+		-- negative speed of lesson 294 flew them back into the hand, the owner saw it 2026-11-29)
+		speed = 2.6 + (i % 4) * 0.4,
 		face = true,
 		glow = 2.2,
 		zOffset = 1,

@@ -578,6 +578,18 @@ function Budget.measure(effect, variantOf)
 				else math.pi
 			total.area += layers * shape * fields.dome.radius ^ 2
 		end
+		if fields.torus then
+			-- (a donut: its ring's length by its tube's thickness, 2 pi r x 0.17 r, each shell its own scale)
+			local torus, layers, shells = fields.torus, 1, 1
+			for _, layer in { torus.over or false, torus.flicker or false } do
+				if layer then
+					layers += (layer.scale or 1.05) ^ 2
+					shells += 1
+				end
+			end
+			total.parts += shells
+			total.area += layers * 2 * math.pi * 0.17 * torus.radius ^ 2
+		end
 		if fields.echo then
 			-- (a ghost of the runner: a copy of each of its parts, about a body's front: its height by 0.4 of it)
 			local height = fields.refHeight or 5

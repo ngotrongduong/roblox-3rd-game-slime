@@ -74,6 +74,54 @@ return {
 		["kit-core"] = { mesh = 124242419318685, size = { 0.2188, 0.1777, 0.166 } },
 		["kit-bramble"] = { mesh = 112658582626398, size = { 0.2285, 0.1792, 0.1494 } },
 		["kit-legend"] = { mesh = 117838353973715, size = { 0.2925, 0.2798, 0.2358 } },
+		-- The extra sets (docs/WEAPONS.md §4b; tools/blender/weapon_sets.ps1; Models axe 91658457826115, ember
+		-- 116898292308017, crystal 87813917106920): each piece wears its own picture (`texture`), sized against its set's
+		-- Common piece.
+		["axe-wood"] = {
+			mesh = 82094551334869,
+			size = { 0.1964, 0.3203, 0.0782 },
+			texture = "rbxassetid://99476749570444",
+		},
+		["axe-iron"] = {
+			mesh = 113458459863060,
+			size = { 0.2342, 0.3299, 0.0614 },
+			texture = "rbxassetid://88510195223697",
+		},
+		["axe-core"] = {
+			mesh = 121586018606866,
+			size = { 0.1858, 0.345, 0.0413 },
+			texture = "rbxassetid://123035126574856",
+		},
+		["ember-wood"] = {
+			mesh = 105577960791517,
+			size = { 0.0746, 0.32, 0.0259 },
+			texture = "rbxassetid://83137504127431",
+		},
+		["ember-iron"] = {
+			mesh = 70599287612624,
+			size = { 0.0783, 0.3199, 0.0253 },
+			texture = "rbxassetid://119597697090433",
+		},
+		["ember-core"] = {
+			mesh = 74658655816767,
+			size = { 0.0844, 0.3145, 0.0159 },
+			texture = "rbxassetid://85352958051669",
+		},
+		["crystal-wood"] = {
+			mesh = 111372194079423,
+			size = { 0.0539, 0.5104, 0.0544 },
+			texture = "rbxassetid://115292336985807",
+		},
+		["crystal-iron"] = {
+			mesh = 126937903435168,
+			size = { 0.0925, 0.5254, 0.056 },
+			texture = "rbxassetid://118644747979141",
+		},
+		["crystal-core"] = {
+			mesh = 86647032836205,
+			size = { 0.1584, 0.5401, 0.1575 },
+			texture = "rbxassetid://96626586746114",
+		},
 	},
 	-- The family's Common piece is `length` body heights tall; its other tiers keep their size against it (the owner's
 	-- higher tiers are bigger), and a Legendary one (another file, another scale) is LegendLength times the Common's.

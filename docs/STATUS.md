@@ -1,5 +1,17 @@
 # Status
 
+## 2026-11-30 — Three extra weapon sets, Common to Epic (the owner: "phát triển thêm vài bộ vũ khí từ common - epic với recipe khác nhau để người chơi có nhiều lựa chọn hơn")
+
+- Axe (Sword class, HP-leaning), Ember (Bow class, all-in ATK), Crystal (Staff class, DEF over heal): 9 pieces, each with
+  its own recipe pair, stats, 2-3 own skills with their own effects and sounds, a model from the owner's low-poly
+  library with its own picture, and a render icon (`docs/WEAPONS.md` §4b). The owner approved the model previews.
+- VfxLib: 6 effects imported from the library, runtime brought up to library main.
+- Checked: CHECK OK (948 tests, new `weapon_sets` spec), TYPES OK; StudioTest play (debug "mid"): at the Smithy crafted
+  axe-iron, ember-core, crystal-core and axe-core (server log "smithy: ... crafted"), put them on three team slimes
+  ("gear: ... put"); each drawn with its own mesh and picture, the Rose Crystal Staff seen in a shot at camera distance.
+  No errors (first load of the new pictures logs "being generated", which passes). Not seen: the new skills in a fight,
+  a phone-sized screen. Not published.
+
 ## 2026-11-30 — Dungeon: go home while the squad fights; trainees stay and show their stat; breeding Best = highest free level (the owner: "người chơi có thể lựa chọn đứng xem hoặc thoát ra về nhà mà không ảnh hưởng gì tới quá trình slime chiến đấu ... trong khu vực training, slime không được rời vị trí training và phải thể hiện nó đang train về stat nào ... khi lựa chọn best slime sẽ mặc định chọn con slime có level cao nhất mà đang không làm việc hay ở trong nhóm nào")
 
 - **Home in a Dungeon run**: a Home button above Leave (`DungeonHome`). The player goes to their village with the

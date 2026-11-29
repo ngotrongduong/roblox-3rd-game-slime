@@ -60,13 +60,13 @@ end
 
 return function(T: any)
 	T.test("every piece has a slot, a tier and stats; every recipe makes a piece that exists", function()
-		-- (24 weapons, 4 helms, 4 charms, 6 Legendary weapons)
-		T.eq(#S.GearOrder, 38)
+		-- (24 weapons, 4 helms, 4 charms, 6 Legendary weapons, 9 of the extra sets)
+		T.eq(#S.GearOrder, 47)
 		local recipes = 0
 		for _ in S.Recipes do
 			recipes += 1
 		end
-		T.eq(recipes, 38)
+		T.eq(recipes, 47)
 		for _, id in S.GearOrder do
 			local piece = S.Gear[id]
 			T.ok(piece ~= nil, id .. " is defined")

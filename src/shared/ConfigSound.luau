@@ -179,6 +179,15 @@ return {
 		grand_tonic = "arcane",
 		grand_hex = "dark",
 		grand_catalyst = "acid",
+		splitting_chop = "war",
+		frost_cleave = "ice",
+		glacier_split = "ice",
+		hunters_volley = "volley",
+		blaze_volley = "fire",
+		cinder_pin = "fire",
+		quartz_ward = "arcane",
+		rose_ring = "heal",
+		crystal_stasis = "arcane",
 	},
 	-- A skill whose landing is its own sound.
 	Impacts = {

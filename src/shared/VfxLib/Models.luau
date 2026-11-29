@@ -102,6 +102,9 @@ Models.list = {
 --             x and depth come in negated, lesson 358); a bloom turns each petal by `facing` about this foot, so the
 --             petal's inside faces the flower's middle. A projectile's `model` is held by it on the flying point (the
 --             orb a swirl strip winds back from, tools/blender/swirl_strip.py)
+--   pitch     (optional, a projectile's `model`) degrees about its X that lay it along the flight after `facing`: a model
+--             made standing up, its nose up its Y, flies nose first with -90 (its front is -z; 90 flew it tail first,
+--             the 2026-11-28 shots with its trail showing)
 --   statue   true: no bones, no `area` (Schema's serpents refuse it)
 Models.list.guardian_knight = {
 	mesh = 85240162598491,
@@ -207,6 +210,16 @@ Models.list.crack_rays_mint = {
 	facing = 0,
 	statue = true,
 }
+-- The clip workflow's first new part (2026-11-28): a ring wall of water whose rim breaks into ten points, a droplet
+-- over each (tools/blender/water_crown.py, models/water_crown.glb, Studio Import 3D), wearing wave_wall on its side
+-- (burst.water_crown)
+Models.list.water_crown = {
+	mesh = 77463023941806,
+	clear = "water_crown_wall_clear",
+	size = { 6.736, 3.085, 6.616 },
+	facing = 0,
+	statue = true,
+}
 -- CGHOW wave 8 (2026-11-16). His Energy Burst's cage (F4p7Tf8Jv_0): five rough rings at their own tilts round one
 -- middle, the tube thicker and thinner round each ring (tools/blender/ring_cage.py, models/ring_cage.glb, Studio Import
 -- 3D), in a ChatGPT picture of charred rock with a few glowing cracks (textures/fx/cg_char_ring.png); a body that
@@ -261,6 +274,19 @@ Models.list.goo_flask_glass = {
 	look = "ForceField",
 	size = { 0.893, 1.2, 0.893 },
 	facing = 0,
+	statue = true,
+}
+-- CGHOW's rocket trail (I8hHeM6qn0Y, 2026-11-28): a plain rocket with four fins and a pointed nose (a free Creator Store
+-- mesh, "Rocket Missile" 1837432213 by ShahDarius, no scripts, no picture), made standing up and laid along the flight
+-- by its pitch; drawn white, his rocket's emissive white body (skill.cghow_rocket_trail)
+Models.list.rocket_missile = {
+	mesh = 1837432186,
+	look = "SmoothPlastic",
+	size = { 1.07, 3, 1.07 },
+	-- (held at its nozzle: the rocket flies ahead of the flying point, its trail leaving from its tail)
+	hinge = { 0, -1.45, 0 },
+	facing = 0,
+	pitch = -90,
 	statue = true,
 }
 Models.list.goo_flask_potion = {
@@ -376,8 +402,14 @@ Models.Tornado = 75965121013498
 
 -- An aura's `dome` with model "Tube": the spawn tube's open cylinder, foot at the bottom, its walls both ways (a
 -- 2.756 x 2.6 x 2.756 MeshPart as Import 3D sized it), UVs wrapping three times round, from the foot to the top
--- (tools/blender/tube.py); CGHOW's panned cylinders of a lasting aura (his death energy, 2026-11-15)
+-- (tools/blender/tube.py); CGHOW's panned cylinders of a lasting aura (his death energy, 2026-11-15). AS A DOME the
+-- engine creates it at 2.12 x 2 x 2.12: `radius` R stands 2 R high and 2.12 R across (measured 2026-11-29)
 Models.Tube = 90373498490636
+
+-- An aura's `torus`: a donut lying flat, its tube's middle 1 from the axis and the tube 0.085 thick (a 2.17 x 0.166 x
+-- 2.17 MeshPart as the engine makes it, measured), UVs once round the ring and once round the tube
+-- (tools/blender/torus.py, models/torus.glb, Studio Import 3D 2026-11-29)
+Models.Torus = 130261778202076
 
 -- A model an effect brings with it (a packaged effect: `assets.models`): kept only when the key is new.
 function Models.add(key, entry)

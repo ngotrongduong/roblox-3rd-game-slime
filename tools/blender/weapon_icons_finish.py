@@ -1,11 +1,12 @@
 # Turns the Legendary weapon renders (art/models/weapons/review/icon_<id>.png, tools/blender/weapon_icons.py) into Smithy
 # pictures like the other weapons': trimmed, a dark outline round the shape, centred on a 256 px transparent square.
-import os
+import os, sys
 from PIL import Image, ImageFilter
 
 REVIEW = "C:/Roblox 3rd game/art/models/weapons/review"
 OUT = "C:/Roblox 3rd game/art/icons/weapons"
-IDS = ["sword-legend", "shield-legend", "bow-legend", "focus-legend", "staff-legend", "kit-legend"]
+# (gear ids on the command line: tools/blender/weapon_sets.ps1)
+IDS = sys.argv[1:] or ["sword-legend", "shield-legend", "bow-legend", "focus-legend", "staff-legend", "kit-legend"]
 OUTLINE = 9  # px at 512, about the width of the painted pictures' line
 INK = (45, 28, 22, 255)
 SIZE = 256

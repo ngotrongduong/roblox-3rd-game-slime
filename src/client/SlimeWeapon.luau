@@ -30,7 +30,7 @@ type Family = {
 	rest: Place,
 	fight: Place,
 }
-type Model3 = { mesh: number, size: { number } }
+type Model3 = { mesh: number, size: { number }, texture: string? }
 -- `fight`: in hand (true) or on the back; `blend` from 0 (back) to 1 (hand) started at `blendAt` from `blendFrom`.
 type Held = {
 	gear: string,
@@ -95,7 +95,8 @@ end
 -- their size against it, a Legendary piece is LegendLength times the Common's.
 local function sizeOf(gear: string, family: string, tier: string, s: number): Vector3
 	local own = MODELS[gear].size
-	local base = MODELS[family .. "-wood"].size
+	-- (an extra set keeps its size against its own Common piece: "axe-iron" against "axe-wood")
+	local base = (MODELS[(string.match(gear, "^[^-]+") or family) .. "-wood"] or MODELS[family .. "-wood"]).size
 	local tall = FAMILIES[family].length * s
 	local factor = if tier == "legend" then tall * W.LegendLength / own[2] else tall / base[2]
 	return Vector3.new(own[1], own[2], own[3]) * factor
@@ -151,7 +152,8 @@ local function load(gear: string, family: string, tier: string)
 			warnOnce(gear, "mesh did not load:", part)
 			return
 		end
-		part.TextureID = TEXTURES[if tier == "legend" then "legend" else family]
+		-- (an extra set's piece wears its own picture: Models[gear].texture)
+		part.TextureID = MODELS[gear].texture or TEXTURES[if tier == "legend" then "legend" else family]
 		part.Color = Color3.new(1, 1, 1)
 		part.Material = RealMaterial.weapon(family, tier)
 		part.Anchored = true

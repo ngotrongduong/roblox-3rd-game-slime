@@ -137,13 +137,20 @@ end
 function VfxLib.preload(ids)
 	ensure()
 	local urls, seen = {}, {}
+	local function add(url)
+		if url ~= "" and not seen[url] then
+			seen[url] = true
+			table.insert(urls, url)
+		end
+	end
 	local function walk(value)
 		if type(value) == "string" then
-			local url = not seen[value] and Textures.url(value) or ""
-			seen[value] = true
-			if url ~= "" and not seen[url] then
-				seen[url] = true
-				table.insert(urls, url)
+			if not seen[value] then
+				seen[value] = true
+				add(Textures.url(value))
+				for _, url in Textures.frames(value) or {} do
+					add(url)
+				end
 			end
 		elseif type(value) == "table" then
 			for _, inner in value do

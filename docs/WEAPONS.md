@@ -294,6 +294,27 @@ Watch: flat points weigh far more at low levels (a Dawnbreaker's +5 ATK on a sli
 Mythic against Common at levels 4, 10, 20 and late; if the gap is far past 65% at low levels, the stat points shrink, the
 skill ladder stays.
 
+## 4b. Extra sets, Common to Epic (the owner, 2026-11-30)
+
+"phát triển thêm vài bộ vũ khí từ common - epic với recipe khác nhau để người chơi có nhiều lựa chọn hơn". Three more
+lines, each a family's other choice: same class and basic skill as its family, its own recipe, its own stat leaning and
+its own skills (§3.8). They stop at Epic. The models are from the owner's low-poly library, cut by
+`tools/blender/weapon_sets.ps1` (orient, weld, decimate to 1600 tris, 2800 for the two detailed ones), and each wears
+its own picture (`Config.Weapons.Models[id].texture`). The icons are renders of the models, made the same way.
+
+| Line (family) | Recipe pair | Common (wood) | Uncommon (iron) | Epic (core) |
+|---|---|---|---|---|
+| Axe (Sword: tanky fighter) | Hardwood + Iron Ore | Stone Axe `axe-wood` HP 10 | Iron Battle Axe `axe-iron` ATK 1 HP 10 | Frostbite Axe `axe-core` ATK 3 HP 20 |
+| Ember (Bow: all-in damage) | Mushroom Silk + Hardwood | Recurve Bow `ember-wood` SPD 1 | Antler Bow `ember-iron` ATK 3 | Ember Bow `ember-core` ATK 5 |
+| Crystal (Staff: guard over heal) | Frost Crystal + Iron Ore | Quartz Staff `crystal-wood` DEF 1 | Sapphire Staff `crystal-iron` DEF 2 HP 10 | Rose Crystal Staff `crystal-core` DEF 3 SPD 1 HP 20 |
+
+Each piece is worth the same level points as its family's piece of that tier. The recipes swap the shares of the
+family's pair (axe, ember) or use another pair (crystal), so a player short of one basic still has a weapon to make.
+Coins and the extra materials per tier are the same as §4. Their own skills (`Config.Classes`, looks in
+`Config.Zombies.View.Skill.Looks`): splitting_chop, frost_cleave, glacier_split; hunters_volley, blaze_volley, cinder_pin;
+quartz_ward, rose_ring, crystal_stasis. The 6 new effects came from the VFX library (explosive_bolt,
+cghow_fireball_ribbons, phoenix_flare, storm_ascend, cghow_heart_attack, time_stop). Check: `tests/spec/weapon_sets.luau`.
+
 ## 5. How the classes meet the monsters
 
 | Class | Swarmer | Raider | Spitter | Shaman | Armoured | Mini-boss | Boss |

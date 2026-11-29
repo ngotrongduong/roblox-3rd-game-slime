@@ -424,6 +424,15 @@ Config.Smithy = {
 		"kit-core",
 		"kit-bramble",
 		"kit-legend",
+		"axe-wood",
+		"axe-iron",
+		"axe-core",
+		"ember-wood",
+		"ember-iron",
+		"ember-core",
+		"crystal-wood",
+		"crystal-iron",
+		"crystal-core",
 	},
 	Gear = {
 		-- Weapons use the owner's original art; each family grants its class at every tier.
@@ -734,6 +743,85 @@ Config.Smithy = {
 			stats = { defence = 2, speed = 3, hp = 30 },
 			icon = "rbxassetid://131165304696818",
 		},
+		-- Extra weapon sets, Common to Epic (the owner, 2026-11-30: more choice, each with its own recipe; docs/WEAPONS.md
+		-- §4b): a set is a second line of its family (the same class and moves) with the family's points per tier spent
+		-- another way, its own pair of basics (Pairs, by the id's first word) and its own skills. Models from the owner's
+		-- low-poly library (tools/blender/weapon_sets.ps1); the pictures are renders of them.
+		-- Axe (Warrior): a bruiser, health where the sword has speed.
+		["axe-wood"] = {
+			name = "Stone Axe",
+			slot = "hand",
+			family = "sword",
+			tier = "wood",
+			stats = { hp = 10 },
+			icon = "rbxassetid://138039352194876",
+		},
+		["axe-iron"] = {
+			name = "Iron Battle Axe",
+			slot = "hand",
+			family = "sword",
+			tier = "iron",
+			stats = { attack = 1, hp = 10 },
+			icon = "rbxassetid://86647329545858",
+		},
+		["axe-core"] = {
+			name = "Frostbite Axe",
+			slot = "hand",
+			family = "sword",
+			tier = "core",
+			stats = { attack = 3, hp = 20 },
+			icon = "rbxassetid://123235082624139",
+		},
+		-- Ember bow (Ranger): raw attack where the bow is balanced.
+		["ember-wood"] = {
+			name = "Recurve Bow",
+			slot = "hand",
+			family = "bow",
+			tier = "wood",
+			stats = { speed = 1 },
+			icon = "rbxassetid://104330921167394",
+		},
+		["ember-iron"] = {
+			name = "Antler Bow",
+			slot = "hand",
+			family = "bow",
+			tier = "iron",
+			stats = { attack = 3 },
+			icon = "rbxassetid://116914633422385",
+		},
+		["ember-core"] = {
+			name = "Ember Bow",
+			slot = "hand",
+			family = "bow",
+			tier = "core",
+			stats = { attack = 5 },
+			icon = "rbxassetid://95292438769397",
+		},
+		-- Crystal staff (Healer): defence where the staff has health.
+		["crystal-wood"] = {
+			name = "Quartz Staff",
+			slot = "hand",
+			family = "staff",
+			tier = "wood",
+			stats = { defence = 1 },
+			icon = "rbxassetid://133076925863219",
+		},
+		["crystal-iron"] = {
+			name = "Sapphire Staff",
+			slot = "hand",
+			family = "staff",
+			tier = "iron",
+			stats = { defence = 2, hp = 10 },
+			icon = "rbxassetid://73173953277699",
+		},
+		["crystal-core"] = {
+			name = "Rose Crystal Staff",
+			slot = "hand",
+			family = "staff",
+			tier = "core",
+			stats = { defence = 3, speed = 1, hp = 20 },
+			icon = "rbxassetid://127530096555471",
+		},
 	},
 	-- One recipe a piece (the recipe's id is the piece's id), built below from Pairs and Cost: `materials` are keys of
 	-- Config.Dungeon.Materials with how many, `coins` the price. A craft takes them once and adds one piece to the bag (an
@@ -751,6 +839,11 @@ Config.Smithy = {
 		kit = { "silk", "ore" },
 		helm = { "ore", "silk" },
 		charm = { "crystal", "wood" },
+		-- the extra sets lean on another Dungeon map than their family's line: the axe on Hardwood (the sword on Iron Ore),
+		-- the Ember bow on Mushroom Silk (the bow on Hardwood), the Crystal staff on Frost Crystal and Iron Ore
+		axe = { "wood", "ore" },
+		ember = { "silk", "wood" },
+		crystal = { "crystal", "ore" },
 	},
 	Half = { helm = true, charm = true },
 	-- What a piece of each tier costs: `a` of the pair's first basic, `b` of its second, the `catalysts` (keys of
