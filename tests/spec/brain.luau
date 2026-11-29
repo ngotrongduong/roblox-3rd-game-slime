@@ -31,6 +31,15 @@ return function(T)
 		T.ok(ok)
 		T.eq(farm.slimes[1].sleeping, true)
 	end)
+	T.test("a trainee stays at its place, tired and hungry", function()
+		local farm = FarmKit.farm(NOW)
+		farm.work.training.slots[1].worker = "slime-1"
+		farm.slimes[1].needs.energy = Config.Needs.Tired
+		farm.slimes[1].needs.fullness = Config.Needs.WantsFood
+		local action = Brain.choose(farm, "slime-1", CTX, NOW, Rng.new(1))
+		T.eq(action.kind, "work")
+		T.eq(action.spot, "work:training:1")
+	end)
 	T.test("idle hardworking slime carries from a box", function()
 		local farm = FarmKit.farm(NOW)
 		farm.slimes[1].trait = "hardworking"

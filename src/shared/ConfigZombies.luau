@@ -1213,7 +1213,13 @@ return {
 		ChipLift = 34,
 		ChipBarHeight = 4,
 		-- A team's state as one of the owner's pictures, and why a repeating team waits (picture and a short word).
-		StateIcons = { home = "slimes", going = "speed", fighting = "attack_order", returning = "back" },
+		StateIcons = {
+			home = "slimes",
+			going = "speed",
+			fighting = "attack_order",
+			returning = "back",
+			dungeon = "dungeon",
+		},
 		WaitingIcons = { health = "hp", hungry = "food", tired = "energy", group = "skull" },
 		WaitingText = { health = "Healing", hungry = "Hungry", tired = "Tired", group = "Group busy" },
 		-- The fight plan under the slots (docs/WEAPONS.md 6): a pill under each member with its row (a tap moves it to the

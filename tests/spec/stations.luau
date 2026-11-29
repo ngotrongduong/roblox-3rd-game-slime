@@ -18,6 +18,27 @@ return function(T)
 		T.eq(farm.work.training.slots[1].stat, "defence")
 		T.ok(farm.work.training.slots[1].progress > 0, "it trains")
 	end)
+	T.test("a trainee's needs hold while it trains, and it eats at its place", function()
+		local now = 1000000
+		local farm = FarmKit.farm(now)
+		T.ok(Stations.assign(farm, "slime-1", "training", 1, false, now))
+		farm.slimes[1].needs = { fullness = 80, energy = 70, fun = 60 }
+		farm.slimes[1].sleeping = true
+		local online = { errands = false, workReady = { ["slime-1"] = "work:training:1" } }
+		farm = VillageSim.step(farm, now + 600, 600, Rng.new(1), online)
+		T.eq(farm.slimes[1].needs.energy, 70)
+		T.eq(farm.slimes[1].needs.fullness, 80)
+		T.eq(farm.slimes[1].sleeping, nil)
+		farm.slimes[1].needs.fullness = 10
+		local before = Food.total(farm.storehouse) + Food.total(farm.fridge)
+		farm = VillageSim.step(farm, now + 660, 60, Rng.new(1), online)
+		T.ok(farm.slimes[1].needs.fullness > 10, "it ate")
+		T.eq(Food.total(farm.storehouse) + Food.total(farm.fridge), before - 1)
+		-- a slime that does not train still tires
+		farm.slimes[2].needs.energy = 70
+		farm = VillageSim.step(farm, now + 1260, 600, Rng.new(1), online)
+		T.ok(farm.slimes[2].needs.energy < 70, "the others tire")
+	end)
 	T.test("training runs only while its owner is online", function()
 		local now = 1000000
 		local farm = FarmKit.farm(now)

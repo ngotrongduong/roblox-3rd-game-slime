@@ -2,7 +2,7 @@
 -- The Slime Dungeon's screens (the owner, 2026-11-04). The world is the menu: the portal beside the player's own gate takes
 -- the prompt (the other players' portals are switched off for this client) and opens a bottom sheet to choose the teams and
 -- the level; inside the arena the screen keeps a small plate at the top (wave, level, monsters left), the run's drops under
--- it, a Leave button at the right edge and a short banner at each wave; when the run ends a card at the top says Victory or
+-- it, Home and Leave buttons at the right edge and a short banner at each wave; when the run ends a card at the top says Victory or
 -- Defeated with the drops and the buttons for the next try. The middle of the screen stays empty. Everything is read from
 -- what the server publishes (the player's Dungeon* attributes, the village folder) and asked through Remotes.Village; the
 -- server decides, so a button it would refuse is greyed or answered with a short line.
@@ -996,6 +996,20 @@ local function buildHud()
 		end,
 	})
 	leaveButton = leave
+	-- Home over it (the owner, 2026-11-30): the player goes back to the village and the squad fights on without them
+	-- (the team shows In Dungeon until the run ends; nothing is lost, so no second press)
+	UiKit.button(host, {
+		Name = "Home",
+		Text = "Home",
+		Icon = "home",
+		Style = "secondary",
+		Size = UDim2.fromOffset(P.LeaveWidth, U.Touch),
+		AnchorPoint = Vector2.new(1, 0.5),
+		Position = UDim2.new(1, -U.Edge, 0.5, -U.Touch - U.Gap),
+		OnClick = function()
+			request("DungeonHome")
+		end,
+	})
 
 	-- the end card, at the top so the squad and the arena stay in view
 	local card, body = UiKit.card(root, {

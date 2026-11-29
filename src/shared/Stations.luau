@@ -41,6 +41,16 @@ function Stations.isBusy(farm: Farm, slimeId: string): boolean
 	return false
 end
 
+-- The training place a slime holds as its trainee, or nil.
+function Stations.trainee(farm: Farm, slimeId: string): number?
+	for index, slot in (farm.work.training :: any).slots do
+		if slot.worker == slimeId then
+			return index
+		end
+	end
+	return nil
+end
+
 function Stations.canAssign(
 	farm: Farm,
 	slimeId: string,

@@ -6,7 +6,10 @@
 -- Remotes.Fight event, and draw.
 --
 -- A run goes COUNTDOWN -> WAVE_ACTIVE -> WAVE_CLEARED (Config.Dungeon.PauseSeconds) -> COUNTDOWN ... and ends in VICTORY
--- (wave 10 cleared) or DEFEAT (the squad is down); Leave ends it from any phase. A wave's drops wait in a ledger and reach
+-- (wave 10 cleared) or DEFEAT (the squad is down); Leave ends it from any phase. Home (the owner, 2026-11-30) puts the
+-- player back at their village while the squad fights on, unwatched: no events go to them and their Dungeon* attributes
+-- read as outside a run; the run ends by itself at its VICTORY or DEFEAT (the squad comes home), or by a Leave from the
+-- team's sheet. While a run holds a team, the team is busy (ZombieFights.setDungeon). A wave's drops wait in a ledger and reach
 -- the farm when the wave is cleared (once); a defeat or a leave gives the wave in play up, never the earlier ones. A fallen
 -- slime becomes a ghost by the village's one rule (Zombies.ghost, paying nothing); health carries from wave to wave and,
 -- as wounds, from run to run.
@@ -70,6 +73,7 @@ local DungeonRules = require(ReplicatedStorage.Shared.Dungeon)
 local FarmState = require(ReplicatedStorage.Shared.FarmState)
 local Layout = require(ReplicatedStorage.Shared.Layout)
 local Rng = require(ReplicatedStorage.Shared.Rng)
+local Travel = require(ReplicatedStorage.Shared.Travel)
 local Zombies = require(ReplicatedStorage.Shared.Zombies)
 local ZoneFights = require(ReplicatedStorage.Shared.ZoneFights)
 local Analytics = require(script.Parent.Analytics)
@@ -116,6 +120,8 @@ type Run = {
 	frame: CFrame,
 	-- false until the player is in the arena (the clock does not run before)
 	ready: boolean,
+	-- the player went home: the run goes on unwatched
+	away: boolean,
 	phase: string,
 	-- server seconds of the run (steps of the fight), and when the timed phase ends on that clock
 	clock: number,
@@ -160,7 +166,7 @@ end
 
 local function fire(run: Run, events: { any })
 	local remote = fightRemote
-	if remote and #events > 0 and run.player.Parent == Players then
+	if remote and #events > 0 and run.player.Parent == Players and not run.away then
 		remote:FireClient(run.player, { team = 0, dungeon = true, teams = run.teams, events = events })
 	end
 end
@@ -361,15 +367,18 @@ local function publish(run: Run)
 	set(arena, "Radius", run.radius)
 	set(arena, "PlayerSpot", run.spot)
 	local player = run.player
-	set(player, "DungeonPhase", run.phase)
-	set(player, "DungeonWave", run.wave)
-	set(player, "DungeonWaves", run.waves)
-	set(player, "DungeonLevel", level)
-	-- (the map of this run: client/DungeonLight eases the lighting to it; a zone keeps the world's own light)
-	set(player, "DungeonMap", if run.zone then "" else run.mapId)
-	set(player, "DungeonZone", run.zone or "")
-	set(player, "DungeonLeft", left)
-	set(player, "DungeonLedger", ledger)
+	-- (a player who went home reads as outside a run: their screens, light and music are the village's)
+	if not run.away then
+		set(player, "DungeonPhase", run.phase)
+		set(player, "DungeonWave", run.wave)
+		set(player, "DungeonWaves", run.waves)
+		set(player, "DungeonLevel", level)
+		-- (the map of this run: client/DungeonLight eases the lighting to it; a zone keeps the world's own light)
+		set(player, "DungeonMap", if run.zone then "" else run.mapId)
+		set(player, "DungeonZone", run.zone or "")
+		set(player, "DungeonLeft", left)
+		set(player, "DungeonLedger", ledger)
+	end
 	publishBest(player, farm)
 	local fight = run.fight
 	if fight then
@@ -456,7 +465,7 @@ local function squadFor(
 			return nil, "BAD_TEAM"
 		elseif not Zombies.teamOpen(farm, index) then
 			return nil, "LOCKED"
-		elseif ZombieFights.teamOut(player, index) or line.explore then
+		elseif ZombieFights.marching(player, index) or line.explore then
 			-- (a team set to explore does that and nothing else: the owner, 2026-11-14)
 			return nil, "TEAM_OUT"
 		elseif #line.members == 0 then
@@ -481,8 +490,12 @@ local function squadFor(
 	return ids, nil
 end
 
--- Sets who is in the squad: the village hides the ones that go out and shows the ones that come home at its gate.
+-- Sets who is in the squad: the village hides the ones that go out and shows the ones that come home at its gate. The
+-- run's teams are busy while it holds them.
 local function setSquad(run: Run, ids: { string })
+	for _, index in run.teams do
+		ZombieFights.setDungeon(run.player, index, true)
+	end
 	local want: { [string]: boolean } = {}
 	for _, id in ids do
 		want[id] = true
@@ -515,6 +528,9 @@ local function sendHome(run: Run)
 		Village.setOut(run.player, id, false, true)
 	end
 	run.out = {}
+	for _, index in run.teams do
+		ZombieFights.setDungeon(run.player, index, false)
+	end
 end
 
 -- The run is over for the squad: survivors keep their wounds, and every slime that fought pays the run's energy and
@@ -1157,14 +1173,32 @@ local function leave(run: Run, why: string, quiet: boolean)
 	sendHome(run)
 	if not quiet then
 		fire(run, { { kind = "end", winner = "left", level = shownLevel(run), wave = run.wave }, { kind = "leave" } })
-		-- (a zone's fight was in the open: the player stays where they stand)
-		if not run.zone then
+		-- (a zone's fight was in the open: the player stays where they stand; one who went home is there already)
+		if not run.zone and not run.away then
 			moveCharacter(run.player, Layout.portalLanding())
 		end
 		clearPlayerAttributes(run.player)
 	end
 	run.arena:Destroy()
 	print(Config.LogPrefix, "dungeon:", run.player.Name, "left the dungeon (" .. why .. ") at wave", run.wave)
+end
+
+-- The player goes home and the squad fights on: their drawing of the fight is cleared, their screens read as outside a
+-- run, and they stand at their village (a zone's fighter too). A run already over just ends.
+local function goHome(run: Run)
+	if run.phase == VICTORY or run.phase == DEFEAT then
+		run.away = true
+		leave(run, "went home", false)
+	else
+		fire(run, { { kind = "leave" } })
+		run.away = true
+		clearPlayerAttributes(run.player)
+		print(Config.LogPrefix, "dungeon:", run.player.Name, "went home at wave", run.wave, "; the squad fights on")
+	end
+	local home = Travel.destination("Home", run.plot)
+	if home then
+		moveCharacter(run.player, home)
+	end
 end
 
 -- ===== Requests =====
@@ -1221,6 +1255,7 @@ local function enter(player: Player, data: any, farm: any): { ok: boolean, reaso
 		nodes = {},
 		frame = if zone then ZoneGuards.frame(zone) else Layout.arenaFrame(plot),
 		ready = false,
+		away = false,
 		phase = COUNTDOWN,
 		clock = 0,
 		phaseEnd = 0,
@@ -1333,7 +1368,16 @@ function Dungeon.request(player: Player, data: any): { ok: boolean, reason: stri
 	if not run or not run.ready then
 		return fail("NO_RUN")
 	end
-	if action == "DungeonNext" then
+	if action == "DungeonHome" then
+		if run.away then
+			return fail("NO_RUN")
+		end
+		goHome(run)
+		return { ok = true, reason = nil }
+	elseif run.away then
+		-- (Next, Checkpoint and Replay are the arena's end card's: a run fought from home has none)
+		return fail("NO_RUN")
+	elseif action == "DungeonNext" then
 		-- (a zone has no next level)
 		if run.phase ~= VICTORY or run.zone then
 			return fail("BAD_PHASE")
@@ -1357,9 +1401,11 @@ function Dungeon.request(player: Player, data: any): { ok: boolean, reason: stri
 	return fail("BAD_REQUEST")
 end
 
--- Whether the player is in a run (the village's other systems keep their hands off).
+-- Whether the player is in a run's arena (the village's other systems keep their hands off); one who went home while
+-- their squad fights on is not.
 function Dungeon.inRun(player: Player): boolean
-	return runs[player] ~= nil
+	local run = runs[player]
+	return run ~= nil and not run.away
 end
 
 function Dungeon.start()
@@ -1397,10 +1443,13 @@ function Dungeon.start()
 			local run: any = each
 			local ok, err = pcall(function()
 				step(run, dt)
-				if clock - run.publishAt >= D.PublishSeconds then
+				if run.away and (run.phase == VICTORY or run.phase == DEFEAT) then
+					-- (fought from home: the run is over, the squad comes home)
+					leave(run, "ended while away", false)
+				elseif clock - run.publishAt >= D.PublishSeconds then
 					run.publishAt = clock
 					publish(run)
-					if run.ready then
+					if run.ready and not run.away then
 						keepIn(run)
 					end
 				end

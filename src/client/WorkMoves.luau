@@ -6,7 +6,8 @@
 --            ingredients flies up, turns over and lands back in it
 --   trainee  every Train.BeatSeconds a windup, a lunge to the skin of the nearest dummy or punching bag and back, a
 --            mark in the style of the stat it trains (FightFx, the owner's battle art); the target rocks from its
---            foot. A target out of reach (the archery target) is spat at with goo instead.
+--            foot. A target out of reach (the archery target) is spat at with goo instead. The stat's icon floats over
+--            it the whole time (the owner, 2026-11-30: show what it trains).
 -- The pan is built from parts like the rod and the hoe (src/server/WorkProps.luau); the steam is Roblox's own smoke
 -- picture. Each slime's beat is offset by its name so a row of workers does not move in step.
 local HttpService = game:GetService("HttpService")
@@ -17,6 +18,7 @@ local Config = require(ReplicatedStorage.Shared.Config)
 local FightFx = require(script.Parent.FightFx)
 local SlimeActor = require(script.Parent.SlimeActor)
 local SoundKit = require(script.Parent.SoundKit)
+local UiKit = require(script.Parent.UiKit)
 
 local VC = Config.VillageClient
 local K = VC.Cook
@@ -47,6 +49,8 @@ export type State = {
 	hitBeat: number,
 	target: Target?,
 	targetKey: string,
+	badge: BillboardGui?, -- the trained stat's icon over a trainee
+	badgeKey: string,
 }
 
 local rocking: { Target } = {}
@@ -76,6 +80,8 @@ function WorkMoves.new(name: string): State
 		hitBeat = -1,
 		target = nil,
 		targetKey = "",
+		badge = nil,
+		badgeKey = "",
 	}
 end
 
@@ -383,8 +389,60 @@ local function findTarget(state: State, area: Instance, home: Vector3): Target?
 	return target
 end
 
+local function dropBadge(state: State)
+	if state.badge then
+		state.badge:Destroy()
+		state.badge = nil
+	end
+	state.badgeKey = ""
+end
+
+-- The trained stat's icon in a cream disc over the trainee, on the other side of the head from a dish buff's badge
+-- (SlimeBuffs): sized in pixels, scaled with the screen once when made.
+local function showBadge(state: State, body: BasePart, stat: string)
+	local key = stat .. "|" .. body:GetFullName()
+	if state.badgeKey == key and state.badge and state.badge.Parent then
+		return
+	end
+	dropBadge(state)
+	if stat == "" then
+		return
+	end
+	local B = T.Badge
+	local camera = workspace.CurrentCamera
+	local screen = if camera then math.clamp(camera.ViewportSize.Y / B.ScaleReference, B.ScaleMin, B.ScaleMax) else 1
+	local size = math.floor(B.Pixels * screen)
+	local s = body.Size.Y / Config.Slime.MeshHeight
+	local gui = UiKit.make("BillboardGui", {
+		Name = "TrainBadge",
+		Adornee = body,
+		Size = UDim2.fromOffset(size, size),
+		StudsOffset = Vector3.new(B.SideBody * s, B.LiftBody * s, 0),
+		LightInfluence = 0,
+		MaxDistance = B.MaxStuds,
+		Active = false,
+	}, body)
+	local disc = UiKit.make("Frame", {
+		Name = "Disc",
+		Size = UDim2.fromScale(1, 1),
+		BackgroundColor3 = UiKit.colour("Cream"),
+		BorderSizePixel = 0,
+	}, gui)
+	UiKit.make("UICorner", { CornerRadius = UDim.new(0.5, 0) }, disc)
+	UiKit.make("UIStroke", {
+		Color = UiKit.colour("Brown"),
+		Thickness = B.StrokePixels,
+		ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
+	}, disc)
+	UiKit.statIcon(disc, stat, math.floor(size * B.IconShare), {
+		AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5),
+	})
+	state.badge, state.badgeKey = gui, key
+end
+
 -- One frame of the trainee standing at `home`: returns how far to draw it from there (the lunge) and the point it
--- faces. `stat` is the stat its place trains (its style of blow).
+-- faces. `stat` is the stat its place trains (its style of blow, and the icon over it).
 function WorkMoves.train(
 	state: State,
 	actor: SlimeActor.Slime,
@@ -393,6 +451,7 @@ function WorkMoves.train(
 	stat: string,
 	now: number
 ): (Vector3, Vector3?)
+	showBadge(state, actor.body, stat)
 	local target = if area then findTarget(state, area, home) else nil
 	if not target then
 		return Vector3.zero, nil
@@ -457,8 +516,14 @@ function WorkMoves.train(
 	return dir * out, target.centre
 end
 
+-- (also wanted while only the badge stands: a trainee with no target in reach never starts a beat)
+function WorkMoves.training(state: State): boolean
+	return state.beat >= 0 or state.badge ~= nil
+end
+
 function WorkMoves.stopTrain(state: State)
 	state.beat, state.hopBeat, state.hitBeat = -1, -1, -1
+	dropBadge(state)
 end
 
 function WorkMoves.drop(state: State)

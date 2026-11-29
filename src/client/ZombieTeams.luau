@@ -94,7 +94,11 @@ function ZombieTeams.get(index: number, village: Folder?): Team?
 	return {
 		index = index,
 		node = node,
-		state = if text(node, "State") ~= "" then text(node, "State") else "home",
+		-- ("dungeon": the team's squad fights a Slime Dungeon run, its Dungeon attribute; it is home for the march)
+		state = if node:GetAttribute("Dungeon") == true
+			then "dungeon"
+			elseif text(node, "State") ~= "" then text(node, "State")
+			else "home",
 		target = text(node, "Target"),
 		repeatOn = node:GetAttribute("Repeat") == true,
 		waiting = text(node, "Waiting"),
@@ -139,9 +143,9 @@ function ZombieTeams.progress(team: Team, now: number): number
 	return (VillagePath.progress(team.legStart, team.legEnd, now, Config.Zombies.MarchGait))
 end
 
--- Where a marching team is now (flat, y 0), nil at home.
+-- Where a marching team is now (flat, y 0), nil at home or in the Dungeon.
 function ZombieTeams.position(team: Team, now: number): Vector3?
-	if team.state == "home" then
+	if team.state == "home" or team.state == "dungeon" then
 		return nil
 	elseif team.state == "fighting" then
 		return team.to

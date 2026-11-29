@@ -112,7 +112,7 @@ local function reason(why: any): string
 	return (W.Reasons :: any)[why] or context().reason(why)
 end
 
--- A team's job in words: Home, Marching, Fighting, Exploring Lv 1-20, Coming home.
+-- A team's job in words: Home, Marching, Fighting, Exploring Lv 1-20, Coming home, In Dungeon.
 local function jobText(team: ZombieTeams.Team): string
 	if team.explore > 0 then
 		return W.Exploring .. " " .. WorldPacks.bandName(team.explore)
@@ -138,6 +138,25 @@ local function stateIcon(team: ZombieTeams.Team): string
 		return (V.WaitingIcons :: any)[team.waiting] or V.StateIcons.home
 	end
 	return (V.StateIcons :: any)[team.state] or V.StateIcons.home
+end
+
+-- A team away on a job of its own (exploring, or a Dungeon run): its sheets say the job in words and offer Call back.
+local function onJob(team: ZombieTeams.Team): boolean
+	return team.explore > 0 or team.state == "dungeon"
+end
+
+-- Calls a team back from its job: an explorer comes home, a Dungeon run ends (its squad comes home with what it won).
+local function recall(team: ZombieTeams.Team)
+	if team.state ~= "dungeon" then
+		setExplore(team.index, 0)
+		return
+	end
+	task.spawn(function()
+		local ok, why = context().ask({ action = "DungeonLeave" })
+		if not ok then
+			UiKit.toast(reason(why))
+		end
+	end)
 end
 
 local function setImage(icon: ImageLabel, name: string)
@@ -637,7 +656,7 @@ local function openTeams(point: Vector3)
 		info.Visible = out or waiting
 		if out then
 			setImage(infoIcon, stateIcon(mine))
-			infoText.Text = if exploring then jobText(mine) else W.OutLine
+			infoText.Text = if onJob(mine) then jobText(mine) else W.OutLine
 		elseif waiting then
 			setImage(infoIcon, stateIcon(mine))
 			infoText.Text = (V.WaitingText :: any)[mine.waiting] or ""
@@ -845,8 +864,9 @@ local function openAttack(groupId: string)
 				end
 				local out = team.state ~= "home"
 				local empty = #members == 0
-				-- an exploring team reads "Exploring Lv 1-20" where the power goes, and cannot be sent
-				local exploring = team.explore > 0
+				-- an exploring team reads "Exploring Lv 1-20" where the power goes (a Dungeon one "In Dungeon"), and cannot
+				-- be sent
+				local exploring = onJob(team)
 				card.stateIcon.Visible = out and not exploring
 				if out and not exploring then
 					setImage(card.stateIcon, stateIcon(team))
@@ -912,7 +932,10 @@ local function openMembers(index: number)
 		AnchorPoint = Vector2.new(1, 0.5),
 		Position = UDim2.fromScale(1, 0.5),
 		OnClick = function()
-			setExplore(index, 0)
+			local team = ZombieTeams.get(index)
+			if team then
+				recall(team)
+			end
 		end,
 	})
 
@@ -1085,7 +1108,7 @@ local function openMembers(index: number)
 		end
 		setImage(jobIcon, stateIcon(team))
 		jobLabel.Text = "Team " .. tostring(index) .. "  " .. jobText(team)
-		callBack.Visible = team.explore > 0
+		callBack.Visible = onJob(team)
 		local slimes = membersOf(team)
 		local ids: { string } = {}
 		for _, slime in slimes do
@@ -1222,7 +1245,8 @@ function UiTeams.refresh()
 					item.key = icon
 					setImage(item.icon, icon)
 				end
-				local marching = team.state ~= "home"
+				-- (a Dungeon run has no march: its chip shows the Dungeon picture only)
+				local marching = team.state ~= "home" and team.state ~= "dungeon"
 				item.track.Visible = marching
 				if marching then
 					UiKit.tween(

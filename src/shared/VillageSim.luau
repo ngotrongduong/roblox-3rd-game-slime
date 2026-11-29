@@ -316,7 +316,11 @@ function VillageSim.step(input: Farm, now: number, seconds: number, rng: Rng, op
 	for _, slime in farm.slimes do
 		local wasGhost = slime.ghostUntil ~= nil and slime.ghostUntil <= now
 		if slime.ghostUntil == nil then
-			if opts.errands and Needs.isTired(slime.needs) then
+			-- a trainee stays at its place (Brain.choose): its needs hold, and it eats there when it came in hungry
+			local trainee = Stations.trainee(farm, slime.id) ~= nil
+			if trainee then
+				slime.sleeping = nil
+			elseif opts.errands and Needs.isTired(slime.needs) then
 				slime.sleeping = true
 			end
 			local baby = Growth.isBaby(
@@ -326,11 +330,13 @@ function VillageSim.step(input: Farm, now: number, seconds: number, rng: Rng, op
 				farm.areas.breeding.level - Config.Village.StartLevel
 			)
 			local activity = if slime.sleeping then "sleep" elseif active[slime.id] then "work" else "idle"
-			slime.needs = Needs.tick(slime.needs, activity, duration, baby)
+			if not trainee then
+				slime.needs = Needs.tick(slime.needs, activity, duration, baby)
+			end
 			if slime.sleeping and Needs.rested(slime.needs) then
 				slime.sleeping = nil
 			end
-			if opts.errands and Needs.wantsFood(slime.needs) then
+			if (opts.errands or trainee) and Needs.wantsFood(slime.needs) then
 				local item = Food.eat(farm, slime.id, now)
 				if item then
 					table.insert(events, { kind = "ate", item = item, slimeId = slime.id })

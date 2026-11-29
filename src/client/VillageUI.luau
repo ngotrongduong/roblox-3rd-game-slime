@@ -230,7 +230,8 @@ local function busyWhy(slime: Configuration, teams: { ZombieTeams.Team }): strin
 	return nil
 end
 
--- Higher is better. Work: the fastest. Training: the weakest in the chosen stat. Pairing: the highest level, fed and rested.
+-- Higher is better. Work: the fastest. Training: the weakest in the chosen stat. Pairing: the highest level of the free
+-- ones (the owner, 2026-11-30); a seated pair waits until both are fed and rested before it courts.
 local function score(slime: Configuration, spec: Pick): number?
 	if spec.kind == "work" then
 		return UiSlimes.number(slime, "Speed")
@@ -238,9 +239,7 @@ local function score(slime: Configuration, spec: Pick): number?
 		local attribute = if spec.stat then statAttributes[spec.stat] else nil
 		return if attribute then -UiSlimes.number(slime, attribute) else nil
 	end
-	local fed = UiSlimes.number(slime, "Fullness") >= Config.Needs.PairFullness
-	local rested = UiSlimes.number(slime, "Energy") > Config.Needs.Tired and slime:GetAttribute("Sleeping") ~= true
-	return if fed and rested then UiSlimes.number(slime, "Level") else nil
+	return UiSlimes.number(slime, "Level")
 end
 
 -- The slimes for the open seat: the usable ones, the best for the job marked (the list sorts them as the player chose), then

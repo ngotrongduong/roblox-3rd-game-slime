@@ -1,5 +1,22 @@
 # Status
 
+## 2026-11-30 — Dungeon: go home while the squad fights; trainees stay and show their stat; breeding Best = highest free level (the owner: "người chơi có thể lựa chọn đứng xem hoặc thoát ra về nhà mà không ảnh hưởng gì tới quá trình slime chiến đấu ... trong khu vực training, slime không được rời vị trí training và phải thể hiện nó đang train về stat nào ... khi lựa chọn best slime sẽ mặc định chọn con slime có level cao nhất mà đang không làm việc hay ở trong nhóm nào")
+
+- **Home in a Dungeon run**: a Home button above Leave (`DungeonHome`). The player goes to their village with the
+  normal HUD; the run keeps fighting on the server (`run.away`: no client events, no player Dungeon* attributes, no
+  pull-back) and ends by itself at Victory or Defeat. The squad's team carries `Dungeon=true` (`ZombieFights.setDungeon`):
+  it cannot attack, explore or repeat, its chip shows the dungeon icon and its sheet says "In Dungeon" with Call back
+  (which ends the run, `DungeonLeave`).
+- **Training**: a slime seated as a trainee stays on its spot (`Stations.trainee`, `Brain.choose`): it does not tire,
+  sleep or wander, and eats there when hungry (`VillageSim.step`). A cream badge with its stat icon floats beside it
+  (`WorkMoves`, `Config.VillageClient.Train.Badge`).
+- **Breeding picker**: Best is the highest Level among free slimes (not working, not in a team).
+- Checked: CHECK OK, TYPES OK; StudioTest play (debug "late"): Home mid-run, the run went on from wave 3 to 10 and
+  Victory, the Dungeon flag cleared; while away SetTeamExplore team 1 = TEAM_OUT, a second DungeonEnter = IN_RUN; the
+  trainee held `work training` for 60 s with energy and fullness unchanged; the Speed badge seen beside it in a shot.
+  Not seen: Call back pressed from home, a hungry trainee eating in place (unit test only), the breeding picker's Best
+  mark on screen, a phone-sized screen. Not published.
+
 ## 2026-11-28 — PUBLISHED: commit aa7dcad is live (the owner overwrote "Goo Lineage V2", place 118370379105805; games API `updated` 2026-11-28T11:19:51Z). Built from a clean worktree of aa7dcad, so the 16 uncommitted files in the main folder (dungeon, arena replay, VfxLib hits, Layout, TierPlate, WorldPacks, ZoneFights and their tests) are NOT live. Save shape unchanged, no server shutdown. Not seen yet: a live server's log.
 
 ## 2026-11-28 — gear from the team sheet, HP shown in full (the owner: "trong team view, khi tôi bấm vào từng con slime thì nó sẽ hiện lên bảng thông tin của con slime đó và cho phép tôi thay đổi equipment của con đó trực tiếp ... thông tin HP của slime không được hiển thị đầy đủ")

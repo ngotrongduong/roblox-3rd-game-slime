@@ -127,6 +127,12 @@ function Brain.choose(farm: Farm, slimeId: string, ctx: Context, now: number, rn
 	if not adult(farm, slime, now) then
 		return make("nursery", "nursery", "curious")
 	end
+	-- A trainee never leaves its place while it trains (the owner, 2026-11-30): no meal, nap, walk or egg run; its needs
+	-- hold meanwhile and its meal is brought to it (VillageSim.step).
+	local trainee = Stations.trainee(farm, slimeId)
+	if trainee then
+		return make("work", "work:training:" .. trainee, "proud")
+	end
 	-- A parent takes its pair's new egg to a free incubator at once, before resting (the owner, 2026-10-29).
 	-- The reservation on the egg sends only one of the two.
 	if not slime.sleeping then

@@ -130,6 +130,7 @@ function VillageRequests.valid(data: any, hasPlot: boolean): boolean
 		or action == "DungeonJump"
 		or action == "DungeonReplay"
 		or action == "DungeonLeave"
+		or action == "DungeonHome"
 	then
 		return hasPlot
 	elseif action == "SetPair" then

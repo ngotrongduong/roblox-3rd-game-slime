@@ -628,7 +628,13 @@ return {
 	-- The team sheets (UiTeams): a team's job in words, the Explore picture, the short words, the small members sheet of a
 	-- team's chip (its height, one member's row) and the reasons the team sheets word themselves.
 	Team = {
-		Jobs = { home = "Home", going = "Marching", fighting = "Fighting", returning = "Coming home" },
+		Jobs = {
+			home = "Home",
+			going = "Marching",
+			fighting = "Fighting",
+			returning = "Coming home",
+			dungeon = "In Dungeon",
+		},
 		ExploreIcon = "map",
 		Explore = "Explore",
 		Exploring = "Exploring",

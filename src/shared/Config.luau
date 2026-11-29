@@ -2597,6 +2597,20 @@ Config.VillageClient = {
 		Shot = "gooBlob",
 		BoardLift = 0.12,
 		BoardDepth = 0.3,
+		-- The trained stat's icon over a trainee: a disc of Pixels at a ScaleReference px high screen (scaled between the
+		-- limits), the icon IconShare of it; LiftBody / SideBody body heights up and toward the viewer's right (a dish
+		-- buff's badge takes the left); seen up to MaxStuds.
+		Badge = {
+			Pixels = 34,
+			IconShare = 0.74,
+			StrokePixels = 2,
+			ScaleReference = 900,
+			ScaleMin = 0.8,
+			ScaleMax = 1.3,
+			LiftBody = 0.75,
+			SideBody = 0.5,
+			MaxStuds = 65,
+		},
 	},
 	GhostFloat = 0.35,
 	GhostFloatHz = 0.35,

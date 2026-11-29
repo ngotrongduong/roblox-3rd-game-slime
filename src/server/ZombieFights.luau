@@ -25,7 +25,8 @@
 --                     exploring team goes from pack to pack of that band, "going" then "fighting", and never "home" until it
 --                     is called back or all of it has fallen; State not "home" with Explore 0 is a team on its way back),
 --                     Waiting (why a repeating or exploring team at home has not set out: "health" | "hungry" | "tired" |
---                     "group" | ""),
+--                     "group" | ""), Dungeon (boolean: its squad fights a Slime Dungeon run, server/Dungeon; State stays
+--                     "home" and the team takes no other order meanwhile),
 --                     Members (the saved line-up, slime ids comma separated), Marching (who went on this trip, comma
 --                     separated, "" at home), and while State is not "home" the leg: FromX, FromZ, ToX, ToZ (flat studs),
 --                     LegStart, LegEnd (workspace:GetServerTimeNow(); "going" walks muster spot to fight spot,
@@ -102,6 +103,8 @@ type March = {
 	-- what the fights before this one earned and cost on the same trip (an exploring team fights many)
 	bankCoins: number,
 	bankDead: number,
+	-- the team fights a Slime Dungeon run (server/Dungeon): busy for every other order until the run lets it go
+	dungeon: boolean?,
 }
 type Session = {
 	player: Player,
@@ -817,8 +820,8 @@ end
 local function repeatTeam(session: Session, team: March, farm: any, now: number)
 	local line = farm.teams[team.index]
 	team.waiting = ""
-	-- (a team of an old save the village has not opened yet stays home)
-	if not Zombies.teamOpen(farm, team.index) then
+	-- (a team of an old save the village has not opened yet stays home; one in a Dungeon run is busy there)
+	if not Zombies.teamOpen(farm, team.index) or team.dungeon then
 		return
 	end
 	if line.explore then
@@ -1020,7 +1023,7 @@ function ZombieFights.attack(
 	local group = groups[groupId]
 	if not group then
 		return false, "NO_GROUP"
-	elseif team.state ~= "home" then
+	elseif team.state ~= "home" or team.dungeon then
 		return false, "TEAM_OUT"
 	elseif group.state ~= "waiting" then
 		return false, "NOT_WAITING"
@@ -1058,11 +1061,28 @@ function ZombieFights.recall(player: Player, teamIndex: number)
 	print(Config.LogPrefix, "zombies: team", teamIndex, "is called back")
 end
 
--- Whether the team is away from home (on a march or fighting). A team that does not exist counts as away.
-function ZombieFights.teamOut(player: Player, teamIndex: number): boolean
+-- Whether the team is on a march or in a fight of the world. A team that does not exist counts as away.
+function ZombieFights.marching(player: Player, teamIndex: number): boolean
 	local session = sessions[player]
 	local team = if session then session.teams[teamIndex] else nil
 	return team == nil or team.state ~= "home"
+end
+
+-- Whether the team is busy: marching, fighting, or in a Slime Dungeon run.
+function ZombieFights.teamOut(player: Player, teamIndex: number): boolean
+	local session = sessions[player]
+	local team = if session then session.teams[teamIndex] else nil
+	return team == nil or team.state ~= "home" or team.dungeon == true
+end
+
+-- A Slime Dungeon run takes the team (on) or lets it go (off); published as the team's Dungeon.
+function ZombieFights.setDungeon(player: Player, teamIndex: number, on: boolean)
+	local session = sessions[player]
+	local team = if session then session.teams[teamIndex] else nil
+	if team then
+		team.dungeon = if on then true else nil
+		set(team.folder, "Dungeon", on)
+	end
 end
 
 -- Heals a slime at once (a revive clears its wounds).

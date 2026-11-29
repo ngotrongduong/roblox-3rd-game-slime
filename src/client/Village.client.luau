@@ -611,7 +611,7 @@ local function animate(village: Village, entry: Entry, now: number)
 		drawTo += shift
 		pos += shift
 		trainFace = point
-	elseif entry.moves.beat >= 0 then
+	elseif WorkMoves.training(entry.moves) then
 		WorkMoves.stopTrain(entry.moves)
 	end
 	if actor then
