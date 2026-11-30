@@ -198,6 +198,16 @@ function Breeding.inheritStats(a: SlimeStats, b: SlimeStats, rng: Rng, luck: num
 	return Stats.clampAll((out :: any) :: SlimeStats)
 end
 
+-- The parents' highest and lowest value of each stat.
+function Breeding.parentRange(a: SlimeStats, b: SlimeStats): (SlimeStats, SlimeStats)
+	local best, low = {}, {}
+	for _, key in Stats.Keys do
+		local x, y = Stats.get(a, key), Stats.get(b, key)
+		best[key], low[key] = math.max(x, y), math.min(x, y)
+	end
+	return (best :: any) :: SlimeStats, (low :: any) :: SlimeStats
+end
+
 -- Stats where the baby beats BOTH parents (the reveal's orbit icons).
 function Breeding.improvedStats(baby: SlimeStats, a: SlimeStats, b: SlimeStats): { string }
 	local out = {}
@@ -265,7 +275,9 @@ function Breeding.createEgg(farm: Farm, idA: string, idB: string, now: number, r
 	local b = FarmState.findSlime(farm, idB) :: Slime
 
 	local luck = Luck.multiplier(farm, now)
-	local outcome = Mutations.resolveOffspring(a, b, rng, luck * Breeding.rareFactor(farm.areas.breeding.level))
+	local rare = luck * Breeding.rareFactor(farm.areas.breeding.level)
+	local chances = Mutations.chances(a, b, rare)
+	local outcome = Mutations.resolveOffspring(a, b, rng, rare)
 	if outcome.appearance.type == "none" and farm.breedsSinceMutation + 1 >= Config.Mutation.PityThreshold then
 		outcome = Mutations.applyPity(outcome, a, b, rng)
 	end
@@ -325,6 +337,14 @@ function Breeding.createEgg(farm: Farm, idA: string, idB: string, now: number, r
 	if boosted then
 		boostFirstEgg(egg, a, b, rng)
 	end
+	-- What the egg potions need later (the parents may be gone by then). The tutorial egg has no Secret to raise.
+	egg.secretChance = if boosted then 0 else chances.secret
+	local secretIds = {}
+	for _, recipe in chances.secrets do
+		table.insert(secretIds, recipe.id)
+	end
+	egg.secretIds = secretIds
+	egg.parentBest, egg.parentLow = Breeding.parentRange(a.stats, b.stats)
 	egg.status = FarmState.eggStatus(egg, now)
 
 	local bestLevel = math.max(Stats.level(a.stats), Stats.level(b.stats))

@@ -90,6 +90,18 @@ Config.Mutation = {
 	PitySecretShare = 0.10,
 }
 
+-- The two egg potions (the owner, 2026-12-01), used only on an egg in an incubator, once each per egg (shared/Potions).
+-- Mutation: the egg's chance of a Secret becomes MutationFactor times what it was (up to Mutation.ChanceCap).
+-- Stat: each stat's chance of the parents' best becomes StatFactor times, and the improvement roll's chance too.
+Config.Potions = {
+	Order = { "mutation", "stat" },
+	MutationFactor = 5,
+	StatFactor = 5,
+	Names = { mutation = "Mutation Potion", stat = "Stat Potion" },
+	-- A farm holds at most this many of each (a reward past it is lost).
+	HoldCap = 99,
+}
+
 -- Categorical inheritance (docs/GAMEPLAY.md §1.2); Plain is the remaining share.
 Config.Inheritance = {
 	plainSame = { secret = 0.01, dual = 0, random = 0.10 },
@@ -2660,7 +2672,9 @@ Config.Save = {
 	-- 15: the zones of the big world won (`world.beaten`: zone id -> the time of the last win).
 	-- 16: four dungeons and their shared depth (`dungeon.maps`: each dungeon's highest level cleared; `dungeon.best` moved to
 	--     the new ladder).
-	SchemaVersion = 17,
+	-- 17: the cooking spices (`spices`).
+	-- 18: the egg potions held (`potions`: mutation, stat).
+	SchemaVersion = 18,
 	-- A stored envelope without a version is this one.
 	FirstSchemaVersion = 1,
 
@@ -3491,6 +3505,9 @@ end
 local function material(id: string, count: number): RewardItem
 	return { kind = "material", id = id, count = count }
 end
+local function potion(id: string, count: number): RewardItem
+	return { kind = "potion", id = id, count = count }
+end
 -- The food basket: a few of the farm's ordinary foods.
 local FoodBasket = { food("fish", 3), food("carrot", 3), food("cabbage", 3) }
 
@@ -3746,7 +3763,7 @@ Config.Wheel = {
 	VipFreePerDay = 1,
 	BankCap = 9999,
 	Slices = {
-		{ id = "coinsSmall", name = "Coins", weight = 26, reward = { coins = 0.5 } },
+		{ id = "coinsSmall", name = "Coins", weight = 24, reward = { coins = 0.5 } },
 		{ id = "coinsBig", name = "Big Coins", weight = 14, reward = { coins = 1.5 } },
 		{ id = "food", name = "Food Basket", weight = 14, reward = { items = FoodBasket } },
 		{ id = "luck", name = "Luck Potion", weight = 12, reward = { luck = 20 } },
@@ -3760,6 +3777,10 @@ Config.Wheel = {
 			weight = 3,
 			reward = { coins = 5, luck = 60, items = { material("boss_essence", 1) } },
 		},
+		-- The two egg potions, 1 % each (taken from the small coins' 26; the weights still sum to 100). Appended: the wheel's
+		-- art reads the slices in this order.
+		{ id = "potionMutation", name = "Mutation Potion", weight = 1, reward = { items = { potion("mutation", 1) } } },
+		{ id = "potionStat", name = "Stat Potion", weight = 1, reward = { items = { potion("stat", 1) } } },
 	} :: { WheelSlice },
 }
 

@@ -324,6 +324,7 @@ return function(T: any)
 			for _, item in spec.items or {} do
 				local table_ = if item.kind == "material"
 					then Config.Dungeon.Materials
+					elseif item.kind == "potion" then Config.Potions.Names
 					elseif item.kind == "gear" then Config.Smithy.Gear
 					elseif item.kind == "food" then Config.Food.Raw
 					else Config.Food.Dishes
@@ -722,7 +723,7 @@ return function(T: any)
 	end)
 
 	T.test("a schema 11 save migrates (through every later step) and keeps what it took", function()
-		T.eq(Config.Save.SchemaVersion, 17)
+		T.eq(Config.Save.SchemaVersion, 18)
 		local old: any = played(FarmState.newFarm(NOW))
 		Rewards.ensureQuests(old, 8, NOW)
 		Rewards.claimDaily(old, NOW)

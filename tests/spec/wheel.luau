@@ -30,11 +30,13 @@ local function sliceIndex(id: string): number
 end
 
 return function(T: any)
-	T.test("the nine slices and their weights are the approved ones", function()
-		T.eq(#W.Slices, 9)
+	T.test("the eleven slices and their weights are the approved ones", function()
+		T.eq(#W.Slices, 11)
 		T.eq(Wheel.totalWeight(), 100)
 		local expected = {
-			coinsSmall = 26,
+			potionMutation = 1,
+			potionStat = 1,
+			coinsSmall = 24,
 			coinsBig = 14,
 			food = 14,
 			luck = 12,
@@ -50,8 +52,8 @@ return function(T: any)
 		local farm: any = FarmState.newFarm(NOW)
 		local base = Rewards.coinBase(farm)
 		local view = Wheel.view(farm, NOW)
-		T.eq(#view.slices, 9)
-		T.near(view.slices[1].chance, 26, 1e-9)
+		T.eq(#view.slices, 11)
+		T.near(view.slices[1].chance, 24, 1e-9)
 		T.ok(view.slices[1].coins >= Config.Rewards.CoinFloor, "small coins never fall under the floor")
 		T.near(view.slices[2].coins, 1.5 * base, 1.5 * base * 0.05, "big coins are one and a half")
 		T.eq(view.slices[9].luck, 60)
@@ -141,6 +143,7 @@ return function(T: any)
 			for _, item in slice.reward.items or {} do
 				local held = if item.kind == "material"
 					then farm.materials[item.id]
+					elseif item.kind == "potion" then farm.potions[item.id]
 					elseif item.kind == "food" then farm.storehouse[item.id]
 					else farm.gear[item.id]
 				T.ok((held or 0) >= item.count, slice.id .. " " .. item.id)

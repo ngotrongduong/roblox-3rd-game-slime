@@ -71,8 +71,16 @@ export type Egg = {
 	offspringId: string,
 	embryo: Embryo,
 	status: string,
+	-- A Mutation Potion / Stat Potion was used on this egg (shared/Potions).
 	injected: boolean?,
 	statBoosted: boolean?,
+	-- What the potions need, recorded when the egg is laid (the parents may be sold before it hatches): the Secret chance this
+	-- egg was rolled at (0 = none possible), the Secret recipe ids its parents could make, and the parents' best and lowest
+	-- stat. Absent on an egg laid before the potions: Potions then reads the parents if they are still there.
+	secretChance: number?,
+	secretIds: { string }?,
+	parentBest: Stats?,
+	parentLow: Stats?,
 }
 
 export type DiscoveryRecord = { firstDiscoveredAt: number, hatchCount: number }
@@ -292,6 +300,8 @@ export type Farm = {
 	materials: { [string]: number },
 	-- Cooking spices bought at the Market, a whole number of each (schema 17; Config.Food.Spices, capped at SpiceCap).
 	spices: { [string]: number },
+	-- The egg potions held, a whole number of each (schema 18; Config.Potions, capped at HoldCap).
+	potions: { mutation: number, stat: number },
 	-- The gear bag: crafted pieces nobody wears, by gear id (schema 10; shared/Gear).
 	gear: { [string]: number },
 
@@ -726,6 +736,7 @@ function FarmState.newFarm(now: number): Farm
 		items = items,
 		materials = {},
 		spices = FarmState.newSpices(),
+		potions = { mutation = 0, stat = 0 },
 		gear = {},
 		lifetime = {
 			coinsEarned = 0,
@@ -1003,6 +1014,20 @@ local function validateSlime(
 	}
 end
 
+-- A list of text ids (the strings of it kept in order), or nil.
+local function validateIdList(raw: any): { string }?
+	if type(raw) ~= "table" then
+		return nil
+	end
+	local out = {}
+	for _, id in raw do
+		if type(id) == "string" then
+			table.insert(out, id)
+		end
+	end
+	return out
+end
+
 local function validateEgg(raw: any, now: number, warnings: { string }): Egg?
 	if type(raw) ~= "table" then
 		table.insert(warnings, "egg: not a table, dropped")
@@ -1069,6 +1094,14 @@ local function validateEgg(raw: any, now: number, warnings: { string }): Egg?
 		status = "incubating",
 		injected = if raw.injected == true then true else nil,
 		statBoosted = if raw.statBoosted == true then true else nil,
+		secretChance = if isNum(raw.secretChance) then math.clamp(raw.secretChance, 0, 1) else nil,
+		secretIds = validateIdList(raw.secretIds),
+		parentBest = if type(raw.parentBest) == "table"
+			then StatsModule.validate(raw.parentBest, warnings, "egg " .. id .. ".parentBest")
+			else nil,
+		parentLow = if type(raw.parentLow) == "table"
+			then StatsModule.validate(raw.parentLow, warnings, "egg " .. id .. ".parentLow")
+			else nil,
 	}
 	egg.status = FarmState.eggStatus(egg, now)
 	return egg
@@ -1973,6 +2006,16 @@ function FarmState.repair(data: any, now: number): (Farm, { string }, boolean)
 		end
 	end
 
+	local potions = { mutation = 0, stat = 0 }
+	if type(data.potions) == "table" then
+		for _, id in Config.Potions.Order do
+			local held = data.potions[id]
+			if isNum(held) then
+				(potions :: any)[id] = math.clamp(math.floor(held), 0, Config.Potions.HoldCap)
+			end
+		end
+	end
+
 	local items = validateItems(data.items, warnings)
 
 	local gearBag = validateBag(data.gear, warnings)
@@ -2092,6 +2135,7 @@ function FarmState.repair(data: any, now: number): (Farm, { string }, boolean)
 		items = items,
 		materials = materials,
 		spices = spices,
+		potions = potions,
 		gear = gearBag,
 		lifetime = lifetime,
 		avatar = validateAvatar(data.avatar, now, warnings),

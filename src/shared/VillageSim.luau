@@ -385,7 +385,9 @@ function VillageSim.step(input: Farm, now: number, seconds: number, rng: Rng, op
 				end
 			elseif
 				not pair.courtingUntil
-				and (opts.errands or (opts.courtReady ~= nil and opts.courtReady[index]))
+				-- (only a pair seen courting in the breeding yard: never in the catch-up, which has no courtReady)
+				and opts.courtReady ~= nil
+				and opts.courtReady[index]
 				and Breeding.pairReady(farm, index, now).ok
 			then
 				Breeding.startCourtship(farm, index, now)
@@ -427,6 +429,13 @@ function VillageSim.catchUp(input: Farm, lastSimulatedAt: number, now: number, r
 	for _, slime in farm.slimes do
 		if slime.ghostUntil then
 			slime.ghostUntil += away
+		end
+	end
+	-- So does a courtship: pairs court and lay only while their owner plays (the owner, 2026-12-01); one under way
+	-- carries on from where it stopped.
+	for _, pair in farm.breeding.pairs do
+		if pair.courtingUntil then
+			pair.courtingUntil += away
 		end
 	end
 	local events: { Event } = {}

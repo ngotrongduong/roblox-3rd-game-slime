@@ -399,6 +399,8 @@ local function show(session: Session, farm: Farm, epoch: number)
 	set(root, "Counter", HttpService:JSONEncode(farm.counter))
 	-- The cooking spices held, JSON { [id] = count } (Config.Food.Spices).
 	set(root, "Spices", HttpService:JSONEncode(farm.spices))
+	-- The egg potions held, JSON { mutation = n, stat = n } (Config.Potions).
+	set(root, "Potions", HttpService:JSONEncode(farm.potions))
 	-- The Smithy's sheet: the dungeon materials held and the gear bag, JSON { [id] = count } (docs/SMITHY.md).
 	set(root, "Materials", HttpService:JSONEncode(farm.materials))
 	set(root, "GearBag", HttpService:JSONEncode(farm.gear))
@@ -657,6 +659,9 @@ local function show(session: Session, farm: Farm, epoch: number)
 		set(model, "HatchAt", egg.hatchAt or 0)
 		-- the baby this egg becomes (its id only: what it is stays secret until it hatches); the clients' hatch reveal looks it up
 		set(model, "Offspring", egg.offspringId)
+		-- Which potions this egg has had (the flags only; what they did stays secret).
+		set(model, "Injected", egg.injected == true)
+		set(model, "StatBoosted", egg.statBoosted == true)
 		-- The hatch clock: it runs from the egg's stored start (hatchStart, kept by retimeEgg when a potion or a move changes
 		-- the time, so the bar never jumps) to hatchAt. (hatchAt is unix seconds; the server clock the clients read is unix
 		-- time too.) The simulation stores the start of an egg that has none, at its next step.

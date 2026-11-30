@@ -233,6 +233,9 @@ local function request(player: Player, data: any): { ok: boolean, reason: string
 		print(Config.LogPrefix, "wheel:", player.Name, "spun, slice", value or 0, slice and slice.id or "?")
 		PlayerData.markKeyMoment(player, "wheel spin")
 		task.spawn(Rewards.refresh, player)
+	elseif action == "UsePotion" then
+		print(Config.LogPrefix, "potions:", player.Name, "used a", data.potion, "potion on egg", data.eggId)
+		PlayerData.markKeyMoment(player, "egg potion")
 	elseif action == "UseBanked" then
 		print(Config.LogPrefix, "purchases:", player.Name, "used a banked", data.key)
 		PlayerData.markKeyMoment(player, "robux banked use")

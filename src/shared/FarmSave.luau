@@ -53,6 +53,7 @@ function FarmSave.hooks(log: ((string) -> ())?)
 			{ from = 14, to = 15, migrate = ProfileLogic.migrateWorld },
 			{ from = 15, to = 16, migrate = ProfileLogic.migrateDepth },
 			{ from = 16, to = 17, migrate = ProfileLogic.migrateSpices },
+			{ from = 17, to = 18, migrate = ProfileLogic.migratePotions },
 		},
 		newData = function(now: number): any
 			return FarmState.newFarm(now)

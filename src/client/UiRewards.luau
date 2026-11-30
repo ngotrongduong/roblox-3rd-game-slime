@@ -244,6 +244,8 @@ local function itemPicture(parent: Instance, item: Item, size: number, props: Ui
 		return UiSmithy.pieceTile(parent, item.id, size, props)
 	elseif item.kind == "food" or item.kind == "dish" then
 		return UiFood.icon(parent, item.id, size, props)
+	elseif item.kind == "potion" then
+		return UiKit.icon(parent, "potion_" .. item.id, size, props)
 	end
 	return UiDungeon.dropIcon(parent, item.id, size, props)
 end

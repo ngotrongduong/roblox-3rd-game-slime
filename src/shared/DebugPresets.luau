@@ -405,6 +405,13 @@ function DebugPresets.addMaterials(farm: Farm, amount: number): (boolean, string
 	return true, "+" .. each .. " of every material"
 end
 
+function DebugPresets.addPotions(farm: Farm): (boolean, string)
+	for _, id in Config.Potions.Order do
+		(farm.potions :: any)[id] = math.min(Config.Potions.HoldCap, (farm.potions :: any)[id] + 5)
+	end
+	return true, "+5 Mutation, +5 Stat potions"
+end
+
 function DebugPresets.addGear(farm: Farm): (boolean, string)
 	giveGearSet(farm)
 	return true, "One of every gear piece"
@@ -582,6 +589,7 @@ DebugPresets.Menu = {
 			{ id = "coins_big", text = "+1M coins", kind = "farm" },
 			{ id = "materials", text = "Materials +50", kind = "farm" },
 			{ id = "gear", text = "Gear set", kind = "farm" },
+			{ id = "potions", text = "Egg potions +5", kind = "farm" },
 			{ id = "food", text = "Fill food", kind = "farm" },
 		},
 	},
@@ -665,6 +673,8 @@ function DebugPresets.run(farm: Farm, id: any, now: number, args: any): (boolean
 		return DebugPresets.addCoins(farm, N.CoinsBig)
 	elseif id == "materials" then
 		return DebugPresets.addMaterials(farm, N.MaterialsEach)
+	elseif id == "potions" then
+		return DebugPresets.addPotions(farm)
 	elseif id == "gear" then
 		return DebugPresets.addGear(farm)
 	elseif id == "food" then

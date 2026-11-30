@@ -10,6 +10,7 @@ local HatchReveal = require(script.Parent.HatchReveal)
 local ProgressClock = require(script.Parent.ProgressClock)
 local SecretFx = require(ReplicatedStorage.Shared.SecretFx)
 local SlimeActor = require(script.Parent.SlimeActor)
+local UiPotions = require(script.Parent.UiPotions)
 local SlimeLook = require(script.Parent.SlimeLook)
 local SlimeHelm = require(script.Parent.SlimeHelm)
 local SlimeWeapon = require(script.Parent.SlimeWeapon)
@@ -1053,6 +1054,9 @@ local function addEgg(village: Village, child: Instance)
 		model.Name = child.Name
 		model.Parent = renderFolder
 		village.eggs[child] = model
+		if village.root.Name == tostring(Players.LocalPlayer.UserId) then
+			UiPotions.attach(model, child)
+		end
 	end
 end
 

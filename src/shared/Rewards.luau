@@ -24,7 +24,7 @@ local VillageRules = if script then require(script.Parent.Village) else require(
 type Farm = typeof(FarmState.newFarm(0))
 type Quest = typeof(FarmState.newRewards().quests.list[1])
 
--- One thing a reward pays besides coins: kind "food" | "dish" | "material" | "gear", the id in its Config table, how many.
+-- One thing a reward pays besides coins: kind "food" | "dish" | "material" | "gear" | "potion", the id in its Config table, how many.
 export type Item = { kind: string, id: string, count: number }
 -- What a reward pays, as the client shows it: coins, minutes of the luck potion, wheel spins and items.
 export type Grant = { coins: number, luck: number, spins: number?, items: { Item }? }
@@ -97,6 +97,11 @@ local function payItem(farm: Farm, item: Item): number
 		if Gear.give(farm, item.id, count) then
 			return 0
 		end
+	elseif item.kind == "potion" and (Config.Potions.Names :: any)[item.id] ~= nil then
+		local held: any = farm.potions
+		local moved = math.min(count, Config.Potions.HoldCap - held[item.id])
+		held[item.id] += math.max(0, moved)
+		return count - math.max(0, moved)
 	elseif item.kind == "food" and (Config.Food.Raw :: any)[item.id] ~= nil then
 		local moved = Food.add(farm.storehouse, item.id, count, Food.storehouseCapacity(farm.areas.pantry.level))
 		return count - moved

@@ -64,6 +64,10 @@ return {
 		potion_luck = 125363840422006,
 		potion_gold = 88033178692091,
 		potion_hatch = 72802531338833,
+		-- The two egg potions (the owner's own art, 2026-12-01): a crowned rainbow flask, a red flask with a muscle badge
+		-- (its badge's arm redrawn by ChatGPT at the owner's word, 2026-12-01: art/icons/potion_stat_v2.png)
+		potion_mutation = 92024720342360,
+		potion_stat = 104493465485131,
 		energy_drink = 136065314924947,
 		team_slot = 97132569434412,
 		ranch_slot = 129313087934866,
@@ -372,6 +376,18 @@ return {
 		PopoverWidth = 216,
 		PopoverMaxHeight = 300,
 	},
+	-- The egg potions sheet (UiPotions): a bottom sheet from an incubator egg's prompt. Its height, a potion's row, its
+	-- picture, the Use button, the egg attribute that says a potion was used, and the little badge over the egg (pixels at
+	-- the 720 high base, the badge's lift and sideways step in studs from the egg's middle, one picture's size).
+	Potions = {
+		Height = 230,
+		Row = 60,
+		Icon = 48,
+		UseWidth = 96,
+		Used = { mutation = "Injected", stat = "StatBoosted" },
+		Badge = { Size = 26, Lift = 3.6, Side = 1.9, Distance = 60 },
+		PromptDistance = 10,
+	},
 	-- The Bag (UiBag): a modal with a Materials tab and a Gear tab, read-only. Its size, a tile and the gap between tiles, a
 	-- material's picture, a group header, the small worn badge, a "used in" piece's picture and the details strip's height.
 	Bag = {
@@ -421,6 +437,8 @@ return {
 			luck = "potion_luck",
 			spin = "spin",
 			jackpot = "jackpot",
+			potionMutation = "potion_mutation",
+			potionStat = "potion_stat",
 		},
 		JackpotId = "jackpot",
 		Jackpot = { Stars = 12, Seconds = 1.5, SunSize = 2, SunTurn = 80, StarSize = 28, StarReach = 1.3 },

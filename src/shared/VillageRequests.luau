@@ -8,7 +8,9 @@ local FarmState = if script then require(script.Parent.FarmState) else require("
 local Food = if script then require(script.Parent.Food) else require("./Food")
 local Gear = if script then require(script.Parent.Gear) else require("./Gear")
 local Guide = if script then require(script.Parent.Guide) else require("./Guide")
+local Potions = if script then require(script.Parent.Potions) else require("./Potions")
 local Products = if script then require(script.Parent.Products) else require("./Products")
+local RngModule = if script then require(script.Parent.Rng) else require("./Rng")
 local Rewards = if script then require(script.Parent.Rewards) else require("./Rewards")
 local Shop = if script then require(script.Parent.Shop) else require("./Shop")
 local Social = if script then require(script.Parent.Social) else require("./Social")
@@ -216,6 +218,8 @@ function VillageRequests.valid(data: any, hasPlot: boolean): boolean
 		return type(data.bucket) == "string" and Rewards.indexGift(data.bucket) ~= nil and shortText(data.id)
 	elseif action == "UseBanked" then
 		return shortText(data.key)
+	elseif action == "UsePotion" then
+		return shortText(data.eggId) and (data.potion == "mutation" or data.potion == "stat")
 	elseif action == "ClaimOnline" then
 		return integer(data.step) and data.step >= 1 and data.step <= #Config.Rewards.Online
 	elseif action == "ClaimSocial" then
@@ -447,6 +451,9 @@ function VillageRequests.run(farm: any, data: any, now: number, env: Env): (bool
 	elseif action == "UseBanked" then
 		-- (an Energy Drink or Hatch All Now that did nothing when it was paid: Products.useBanked)
 		return Products.useBanked(farm, data.key, now)
+	elseif action == "UsePotion" then
+		-- (the result stays inside the egg: the answer is only ok or why; the seed is the server's)
+		return Potions.use(farm, data.eggId, data.potion, now, RngModule.new(env.seed()))
 	elseif action == "WheelSpin" then
 		-- (the value answered is the slice's index on the wheel; the prize is already paid)
 		local ok, why, slice = Wheel.spin(farm, env.seed(), now, env.isVip())

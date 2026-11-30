@@ -565,6 +565,18 @@ function ProfileLogic.migrateSpices(data: any, _now: number): any
 	return out
 end
 
+-- A farm saved before the egg potions (schema 18): none held.
+function ProfileLogic.migratePotions(data: any, _now: number): any
+	if type(data) ~= "table" then
+		return data
+	end
+	local out = ProfileLogic.deepCopy(data)
+	if type(out.potions) ~= "table" then
+		out.potions = { mutation = 0, stat = 0 }
+	end
+	return out
+end
+
 -- Runs the steps from `fromVersion` to `toVersion`, each found by its `from`, so the list may be in
 -- any order. Refuses data from a newer version instead of guessing at it.
 function ProfileLogic.migrate(
