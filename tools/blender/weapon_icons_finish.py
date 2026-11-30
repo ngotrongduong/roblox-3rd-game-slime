@@ -5,8 +5,14 @@ from PIL import Image, ImageFilter
 
 REVIEW = "C:/Roblox 3rd game/art/models/weapons/review"
 OUT = "C:/Roblox 3rd game/art/icons/weapons"
-# (gear ids on the command line: tools/blender/weapon_sets.ps1)
+# (gear ids on the command line: tools/blender/weapon_sets.ps1; a first word "helms" for the helms' renders,
+# tools/blender/helm_export.ps1)
 IDS = sys.argv[1:] or ["sword-legend", "shield-legend", "bow-legend", "focus-legend", "staff-legend", "kit-legend"]
+if IDS[0] == "helms":
+	IDS = IDS[1:]
+	REVIEW = "C:/Roblox 3rd game/art/models/helms/review"
+	OUT = "C:/Roblox 3rd game/art/icons/helms"
+	os.makedirs(OUT, exist_ok=True)
 OUTLINE = 9  # px at 512, about the width of the painted pictures' line
 INK = (45, 28, 22, 255)
 SIZE = 256

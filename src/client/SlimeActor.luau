@@ -29,6 +29,7 @@ local CreatureRig = require(script.Parent.CreatureRig)
 local ClipRig = require(script.Parent.ClipRig)
 local SlimeFace = require(script.Parent.SlimeFace)
 local SlimeWear = require(script.Parent.SlimeWear)
+local SlimeHelm = require(script.Parent.SlimeHelm)
 local SlimeWeapon = require(script.Parent.SlimeWeapon)
 
 local C = Config.Slime
@@ -447,6 +448,8 @@ local function tick(a: Slime, dt: number, write: boolean)
 	n = SlimeWear.pose(a.model, feet, bones, s, os.clock(), parts, cfs, n)
 	-- and its weapon, on its back or in hand (SlimeWeapon)
 	n = SlimeWeapon.pose(a.model, feet, bones, s, os.clock(), parts, cfs, n)
+	-- and its helm (SlimeHelm)
+	n = SlimeHelm.pose(a.model, feet, bones, s, parts, cfs, n)
 	local blinked = SlimeFace.update(a.face, dt, bones, feet, parts, cfs)
 	if blinked then
 		SlimeMotion.kick(a.motion, "squash", C.BlinkBodyKick)
@@ -770,6 +773,7 @@ function Actor.destroy(self: Slime)
 	Actor.detach(self)
 	Actor.unhold(self)
 	SlimeWeapon.remove(self.model)
+	SlimeHelm.remove(self.model)
 	self.destroyed = true
 	SlimeFace.destroy(self.face)
 end

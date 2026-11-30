@@ -123,6 +123,119 @@ return {
 			texture = "rbxassetid://96626586746114",
 		},
 	},
+	-- The helms worn on the head (client/SlimeHelm; tools/blender/helm_export.ps1, Model 72957570794583): each mesh fitted
+	-- on the slime body as the owner approved it, `size` and `at` (its middle) in body heights in the body's mesh space
+	-- (feet at 0, front -Z); `texture` its own picture.
+	Helms = {
+		["helm-wood"] = {
+			mesh = 85166921146151,
+			size = { 1.28, 1.24, 1.435 },
+			at = { 0, 0.6, 0 },
+			texture = "rbxassetid://103106568960196",
+		},
+		["helm-iron"] = {
+			mesh = 90303994553171,
+			size = { 1.35, 1.1957, 1.9047 },
+			at = { 0, 0.5779, 0 },
+			texture = "rbxassetid://79727740144918",
+		},
+		["helm-core"] = {
+			mesh = 80150596769261,
+			size = { 1.57, 1.3906, 1.8669 },
+			at = { 0, 0.6753, 0 },
+			texture = "rbxassetid://94818679245710",
+		},
+		["helm-bramble"] = {
+			mesh = 81793264384179,
+			size = { 0.78, 0.4905, 0.7821 },
+			at = { 0, 0.9703, 0 },
+			texture = "rbxassetid://132113367191040",
+		},
+		["helm-mooncap"] = {
+			mesh = 95108089737340,
+			size = { 0.95, 1.0983, 0.9457 },
+			at = { 0, 0.595, 0 },
+			texture = "rbxassetid://87763489955772",
+		},
+		["helm-toadstool"] = {
+			mesh = 137270647266268,
+			size = { 0.95, 0.9548, 0.9511 },
+			at = { 0, 0.5553, 0 },
+			texture = "rbxassetid://95894362925392",
+		},
+		["helm-paper"] = {
+			mesh = 135936446201546,
+			size = { 0.85, 0.6022, 0.6944 },
+			at = { 0, 1.041, 0 },
+			texture = "rbxassetid://87571847049471",
+		},
+		["helm-leaf"] = {
+			mesh = 100234160363302,
+			size = { 1.15, 0.7282, 0.8888 },
+			at = { 0, 0.9841, 0 },
+			texture = "rbxassetid://72559990280202",
+		},
+		["helm-straw"] = {
+			mesh = 106616983530182,
+			size = { 1.15, 0.6467, 0.8763 },
+			at = { 0, 0.9651, 0 },
+			texture = "rbxassetid://127849124016893",
+		},
+		["helm-circlet"] = {
+			mesh = 133995818916619,
+			size = { 0.9684, 0.6417, 1.0041 },
+			at = { 0, 0.9209, 0 },
+			texture = "rbxassetid://73273874534073",
+		},
+		["helm-horned"] = {
+			mesh = 137488046359117,
+			size = { 1.33, 1.178, 1.6221 },
+			at = { 0, 0.569, 0 },
+			texture = "rbxassetid://87372239911594",
+		},
+		["helm-feather"] = {
+			mesh = 136792273665119,
+			size = { 0.62, 0.8055, 1.1886 },
+			at = { 0, 0.9778, 0 },
+			texture = "rbxassetid://75791280611490",
+		},
+		["helm-tiara"] = {
+			mesh = 115283726487974,
+			size = { 0.78, 0.3595, 0.6936 },
+			at = { 0, 0.9048, 0 },
+			texture = "rbxassetid://136759764107042",
+		},
+		["helm-sun-tiara"] = {
+			mesh = 132831526038109,
+			size = { 0.9, 0.5891, 0.952 },
+			at = { 0, 0.9095, 0 },
+			texture = "rbxassetid://111877484749062",
+		},
+		["helm-wizard"] = {
+			mesh = 109426291881007,
+			size = { 1.05, 0.8435, 0.8906 },
+			at = { 0, 1.0724, 0 },
+			texture = "rbxassetid://71405290781250",
+		},
+		["helm-seraph"] = {
+			mesh = 116703127261884,
+			size = { 1.4, 0.7303, 0.9296 },
+			at = { 0, 0.6738, 0.2352 },
+			texture = "rbxassetid://137776208214529",
+		},
+		["helm-antler"] = {
+			mesh = 140044390862606,
+			size = { 1, 0.9326, 0.7281 },
+			at = { 0, 1.0213, 0 },
+			texture = "rbxassetid://136512548544619",
+		},
+		["helm-crown"] = {
+			mesh = 109975383694616,
+			size = { 0.94, 0.9487, 0.9481 },
+			at = { 0, 1.1144, 0 },
+			texture = "rbxassetid://98030828743665",
+		},
+	},
 	-- The family's Common piece is `length` body heights tall; its other tiers keep their size against it (the owner's
 	-- higher tiers are bigger), and a Legendary one (another file, another scale) is LegendLength times the Common's.
 	LegendLength = 1.12,

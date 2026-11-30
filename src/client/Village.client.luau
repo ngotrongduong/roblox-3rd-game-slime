@@ -11,6 +11,7 @@ local ProgressClock = require(script.Parent.ProgressClock)
 local SecretFx = require(ReplicatedStorage.Shared.SecretFx)
 local SlimeActor = require(script.Parent.SlimeActor)
 local SlimeLook = require(script.Parent.SlimeLook)
+local SlimeHelm = require(script.Parent.SlimeHelm)
 local SlimeWeapon = require(script.Parent.SlimeWeapon)
 local SoundKit = require(script.Parent.SoundKit)
 local VfxLib = require(ReplicatedStorage.Shared.VfxLib)
@@ -183,14 +184,17 @@ local function wearWeapon(entry: Entry)
 	if not model then
 		return
 	end
-	local hand: string? = nil
+	local hand: string?, head: string? = nil, nil
 	if entry.config:GetAttribute("Ghost") ~= true then
 		local ok, worn = pcall(function(): any
 			return HttpService:JSONDecode(stringAttr(entry.config, "Gear", ""))
 		end)
 		hand = if ok and type(worn) == "table" and type(worn.hand) == "string" then worn.hand else nil
+		head = if ok and type(worn) == "table" and type(worn.head) == "string" then worn.head else nil
 	end
 	SlimeWeapon.wear(model, hand)
+	-- and its helm on its head (SlimeHelm)
+	SlimeHelm.wear(model, head)
 end
 
 local function refreshLook(entry: Entry)

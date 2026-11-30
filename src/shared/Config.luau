@@ -388,15 +388,30 @@ Config.Smithy = {
 	GearOrder = {
 		"sword-wood",
 		"helm-wood",
+		-- (each tier's extra helms right after its helm, so the Head list runs by rarity)
+		"helm-mooncap",
+		"helm-toadstool",
+		"helm-paper",
+		"helm-leaf",
+		"helm-straw",
 		"charm-wood",
 		"sword-iron",
 		"helm-iron",
+		"helm-circlet",
+		"helm-horned",
+		"helm-feather",
 		"charm-iron",
 		"sword-core",
 		"helm-core",
+		"helm-tiara",
+		"helm-sun-tiara",
+		"helm-wizard",
 		"charm-core",
 		"sword-bramble",
 		"helm-bramble",
+		"helm-seraph",
+		"helm-antler",
+		"helm-crown",
 		"charm-bramble",
 		"sword-legend",
 		"shield-wood",
@@ -656,12 +671,12 @@ Config.Smithy = {
 			icon = "rbxassetid://97081179497878",
 		},
 		["helm-wood"] = {
-			name = "Wooden Helm",
+			name = "Melon Helm",
 			slot = "head",
 			tier = "wood",
 			passive = "hard_hat",
 			stats = { defence = 1 },
-			icon = "rbxassetid://109171481258060",
+			icon = "rbxassetid://131909078009466",
 		},
 		["charm-wood"] = {
 			name = "Twig Charm",
@@ -685,7 +700,7 @@ Config.Smithy = {
 			tier = "iron",
 			passive = "second_wind",
 			stats = { defence = 2, hp = 10 },
-			icon = "rbxassetid://115651104665931",
+			icon = "rbxassetid://138308832995627",
 		},
 		["charm-iron"] = {
 			name = "Iron Charm",
@@ -704,12 +719,12 @@ Config.Smithy = {
 			icon = "rbxassetid://118787761776736",
 		},
 		["helm-core"] = {
-			name = "Core Helm",
+			name = "Wolf Helm",
 			slot = "head",
 			tier = "core",
 			passive = "spiked_guard",
 			stats = { defence = 3, hp = 30 },
-			icon = "rbxassetid://76647945648082",
+			icon = "rbxassetid://109538174424438",
 		},
 		["charm-core"] = {
 			name = "Core Charm",
@@ -727,13 +742,14 @@ Config.Smithy = {
 			stats = { attack = 5, speed = 1, hp = 20 },
 			icon = "rbxassetid://121762848225486",
 		},
+		-- (Epic since the owner moved it, 2026-11-30: an Epic's points, its own passive kept)
 		["helm-bramble"] = {
 			name = "Bramble Crown",
 			slot = "head",
-			tier = "bramble",
+			tier = "core",
 			passive = "bramble_ward",
-			stats = { attack = 2, defence = 4, hp = 40 },
-			icon = "rbxassetid://93917438503786",
+			stats = { attack = 1, defence = 3, hp = 20 },
+			icon = "rbxassetid://95915590928899",
 		},
 		["charm-bramble"] = {
 			name = "Bramble Charm",
@@ -742,6 +758,122 @@ Config.Smithy = {
 			passive = "executioner",
 			stats = { defence = 2, speed = 3, hp = 30 },
 			icon = "rbxassetid://131165304696818",
+		},
+		-- More helms (the owner, 2026-11-30: "tìm thêm chừng 5-10 mẫu ... để tăng số lượng equip"), from his low-poly
+		-- library and his Tripo hats (tools/blender/helm_kit.py, the numbers he approved): each tier's points spent its own
+		-- way, the passive of its tier's helm (bramble_ward from Mythic up); the pictures are renders of the models.
+		["helm-mooncap"] = {
+			name = "Moon Cap",
+			slot = "head",
+			tier = "wood",
+			passive = "hard_hat",
+			stats = { hp = 10 },
+			icon = "rbxassetid://104285669805033",
+		},
+		["helm-toadstool"] = {
+			name = "Toadstool Cap",
+			slot = "head",
+			tier = "wood",
+			passive = "hard_hat",
+			stats = { speed = 1 },
+			icon = "rbxassetid://107833234045422",
+		},
+		["helm-paper"] = {
+			name = "Paper Hat",
+			slot = "head",
+			tier = "wood",
+			passive = "hard_hat",
+			stats = { attack = 1 },
+			icon = "rbxassetid://77310292957883",
+		},
+		["helm-leaf"] = {
+			name = "Leaf Hat",
+			slot = "head",
+			tier = "wood",
+			passive = "hard_hat",
+			stats = { speed = 1 },
+			icon = "rbxassetid://123402303744635",
+		},
+		["helm-straw"] = {
+			name = "Straw Hat",
+			slot = "head",
+			tier = "wood",
+			passive = "hard_hat",
+			stats = { hp = 10 },
+			icon = "rbxassetid://99618948930738",
+		},
+		["helm-circlet"] = {
+			name = "Silver Circlet",
+			slot = "head",
+			tier = "iron",
+			passive = "second_wind",
+			stats = { defence = 1, speed = 1, hp = 10 },
+			icon = "rbxassetid://73538985969579",
+		},
+		["helm-horned"] = {
+			name = "Horned Helm",
+			slot = "head",
+			tier = "iron",
+			passive = "second_wind",
+			stats = { attack = 1, defence = 2 },
+			icon = "rbxassetid://90876033790432",
+		},
+		["helm-feather"] = {
+			name = "Feather Cap",
+			slot = "head",
+			tier = "iron",
+			passive = "second_wind",
+			stats = { attack = 1, speed = 2 },
+			icon = "rbxassetid://95905962135092",
+		},
+		["helm-tiara"] = {
+			name = "Crystal Tiara",
+			slot = "head",
+			tier = "core",
+			passive = "spiked_guard",
+			stats = { speed = 2, hp = 40 },
+			icon = "rbxassetid://123252701714690",
+		},
+		["helm-sun-tiara"] = {
+			name = "Sun Tiara",
+			slot = "head",
+			tier = "core",
+			passive = "spiked_guard",
+			stats = { attack = 2, defence = 2, hp = 20 },
+			icon = "rbxassetid://84619250926386",
+		},
+		["helm-wizard"] = {
+			name = "Wizard Hat",
+			slot = "head",
+			tier = "core",
+			passive = "spiked_guard",
+			stats = { attack = 3, speed = 2, hp = 10 },
+			icon = "rbxassetid://101927615825042",
+		},
+		["helm-seraph"] = {
+			name = "Seraph Wings",
+			slot = "head",
+			tier = "bramble",
+			passive = "bramble_ward",
+			stats = { defence = 3, speed = 3, hp = 40 },
+			icon = "rbxassetid://107257785315632",
+		},
+		["helm-antler"] = {
+			name = "Antler Crown",
+			slot = "head",
+			tier = "bramble",
+			passive = "bramble_ward",
+			stats = { attack = 2, defence = 4, hp = 40 },
+			icon = "rbxassetid://135224423549388",
+		},
+		-- (the one Legendary helm)
+		["helm-crown"] = {
+			name = "Royal Crown",
+			slot = "head",
+			tier = "legend",
+			passive = "bramble_ward",
+			stats = { attack = 3, defence = 6, hp = 50 },
+			icon = "rbxassetid://72682962008981",
 		},
 		-- Extra weapon sets, Common to Epic (the owner, 2026-11-30: more choice, each with its own recipe; docs/WEAPONS.md
 		-- §4b): a set is a second line of its family (the same class and moves) with the family's points per tier spent
@@ -869,25 +1001,22 @@ Config.Smithy = {
 	},
 }
 
-for family, pair in Config.Smithy.Pairs :: { [string]: any } do
-	for _, tier in Config.Smithy.TierOrder do
-		local id = family .. "-" .. tier
-		-- (helm and charm stop at Mythic: they have no Legendary piece)
-		if (Config.Smithy.Gear :: any)[id] then
-			local cost = (Config.Smithy.Cost :: any)[tier]
-			local function share(amount: number): number
-				return if (Config.Smithy.Half :: any)[family] then math.ceil(amount / 2) else amount
-			end
-			local materials: { [string]: number } = {}
-			materials[pair[1]] = share(cost.a)
-			materials[pair[2]] = share(cost.b)
-			for item, amount in cost.catalysts do
-				materials[item] = share(amount)
-			end
-			local recipes: any = Config.Smithy.Recipes
-			recipes[id] = { gear = id, materials = materials, coins = share(cost.coins) }
-		end
+-- (by the piece's own tier, its pair by its id's first word: "helm-mooncap" costs as a helm of its tier)
+for id, piece in Config.Smithy.Gear :: { [string]: any } do
+	local family = string.match(id, "^[^-]+") :: string
+	local pair = (Config.Smithy.Pairs :: any)[family]
+	local cost = (Config.Smithy.Cost :: any)[piece.tier]
+	local function share(amount: number): number
+		return if (Config.Smithy.Half :: any)[family] then math.ceil(amount / 2) else amount
 	end
+	local materials: { [string]: number } = {}
+	materials[pair[1]] = share(cost.a)
+	materials[pair[2]] = share(cost.b)
+	for item, amount in cost.catalysts do
+		materials[item] = share(amount)
+	end
+	local recipes: any = Config.Smithy.Recipes
+	recipes[id] = { gear = id, materials = materials, coins = share(cost.coins) }
 end
 
 -- Each weapon's own skills (Config.Classes.Weapons, docs/WEAPONS.md §3.8); the tempered twins below clone them.

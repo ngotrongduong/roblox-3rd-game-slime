@@ -377,7 +377,9 @@ return function(T: any)
 					local nextPlain = family .. "-" .. (S.TierOrder[index + 1] or "none")
 					if (S.Gear :: any)[plain .. "-t"] then
 						T.ok(power(plain .. "-t") > power(plain))
-						if (S.Gear :: any)[nextPlain] then
+						-- (the Bramble Crown keeps its id but is Epic: only a next piece of the next tier counts)
+						local after = (S.Gear :: any)[nextPlain]
+						if after and after.tier == S.TierOrder[index + 1] then
 							-- (never above; the Alchemy Kit's iron twin only reaches its core piece's level, 4 = 4: +1 on a gap of 1)
 							T.ok(power(plain .. "-t") <= power(nextPlain), plain .. "-t is below " .. nextPlain)
 						end

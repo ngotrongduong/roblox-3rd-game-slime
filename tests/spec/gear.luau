@@ -60,13 +60,13 @@ end
 
 return function(T: any)
 	T.test("every piece has a slot, a tier and stats; every recipe makes a piece that exists", function()
-		-- (24 weapons, 4 helms, 4 charms, 6 Legendary weapons, 9 of the extra sets)
-		T.eq(#S.GearOrder, 47)
+		-- (24 weapons, 18 helms, 4 charms, 6 Legendary weapons, 9 of the extra sets)
+		T.eq(#S.GearOrder, 61)
 		local recipes = 0
 		for _ in S.Recipes do
 			recipes += 1
 		end
-		T.eq(recipes, 47)
+		T.eq(recipes, 61)
 		for _, id in S.GearOrder do
 			local piece = S.Gear[id]
 			T.ok(piece ~= nil, id .. " is defined")
@@ -98,7 +98,11 @@ return function(T: any)
 		T.same(S.Recipes["staff-legend"].materials, { wood = 30, crystal = 20, monster_core = 5, boss_essence = 2 })
 		T.eq(S.Recipes["staff-legend"].coins, 30000)
 		-- the helm and the charm cost half of everything, rounded up
-		T.same(S.Recipes["helm-bramble"].materials, { ore = 10, silk = 6, monster_core = 2 })
+		T.same(S.Recipes["helm-antler"].materials, { ore = 10, silk = 6, monster_core = 2 })
+		-- a helm costs by its own tier: the Bramble Crown is Epic, the Royal Crown Legendary
+		T.same(S.Recipes["helm-bramble"].materials, S.Recipes["helm-core"].materials)
+		T.same(S.Recipes["helm-crown"].materials, { ore = 15, silk = 10, monster_core = 3, boss_essence = 1 })
+		T.eq(S.Recipes["helm-crown"].coins, 15000)
 		T.same(S.Recipes["charm-iron"].materials, { crystal = 3, wood = 2 })
 		T.eq(S.Recipes["charm-bramble"].coins, 6000)
 		-- every recipe needs two different basics, and none asks for a trophy
@@ -117,6 +121,30 @@ return function(T: any)
 		T.same(S.Gear["sword-core"].stats, { attack = 4, speed = 1 })
 		T.eq(S.Tiers.core.rarity, "Epic")
 		T.eq(S.Tiers.bramble.colour, "#f08a24")
+	end)
+
+	T.test("every helm is worn: its model, its picture, a helm passive; one Legendary", function()
+		local helms, legend = 0, 0
+		for _, id in S.GearOrder do
+			local piece = S.Gear[id]
+			if piece.slot == "head" then
+				helms += 1
+				local model = Config.Weapons.Helms[id]
+				T.ok(model ~= nil, id .. " has a model")
+				T.ok(model.mesh > 0 and #model.size == 3 and #model.at == 3)
+				T.ok(string.match(model.texture, "^rbxassetid://%d+$") ~= nil, id .. " has its texture")
+				T.ok(string.match(piece.icon, "^rbxassetid://%d+$") ~= nil, id .. " has its picture")
+				T.eq(Config.Classes.Passives[piece.passive].slot, "head", id .. " has a helm passive")
+				legend += if piece.tier == "legend" then 1 else 0
+			end
+		end
+		T.eq(helms, 18)
+		T.eq(legend, 1)
+		for id in Config.Weapons.Helms do
+			T.eq(S.Gear[id].slot, "head", id .. " is a helm piece")
+		end
+		-- the owner moved the Bramble Crown to Epic
+		T.eq(S.Tiers[S.Gear["helm-bramble"].tier].rarity, "Epic")
 	end)
 
 	T.test("a craft that fails takes nothing", function()
@@ -216,7 +244,7 @@ return function(T: any)
 		slime.gear = nil
 		T.same(Gear.bonus(slime), { attack = 0, defence = 0, speed = 0, hp = 0 }, "an old slime with no gear field")
 		slime.gear = {}
-		for _, id in { "sword-bramble", "helm-bramble", "charm-bramble" } do
+		for _, id in { "sword-bramble", "helm-antler", "charm-bramble" } do
 			T.ok(Gear.craft(farm, id))
 			T.ok(Gear.equip(farm, slime.id, id))
 		end

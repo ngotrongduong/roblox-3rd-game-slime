@@ -136,12 +136,24 @@ return function(T: any)
 			T.eq(got.icon, want.icon)
 		end
 		local order = {}
+		-- (each tier's extra helms right after its helm)
+		local helms = {
+			wood = { "mooncap", "toadstool", "paper", "leaf", "straw" },
+			iron = { "circlet", "horned", "feather" },
+			core = { "tiara", "sun-tiara", "wizard" },
+			bramble = { "seraph", "antler", "crown" },
+		}
 		for _, tier in { "wood", "iron", "core", "bramble" } do
 			for _, family in { "sword", "helm", "charm" } do
 				table.insert(order, family .. "-" .. tier)
+				if family == "helm" then
+					for _, name in helms[tier] do
+						table.insert(order, "helm-" .. name)
+					end
+				end
 			end
 		end
-		-- (Legendary is weapons only: no helm or charm)
+		-- (no Legendary charm; the one Legendary helm, the Royal Crown, sits with the Mythic helms)
 		table.insert(order, "sword-legend")
 		for _, family in { "shield", "bow", "focus", "staff", "kit" } do
 			for _, tier in { "wood", "iron", "core", "bramble", "legend" } do

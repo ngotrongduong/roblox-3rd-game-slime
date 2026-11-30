@@ -20,6 +20,7 @@ local VillagePath = require(ReplicatedStorage.Shared.VillagePath)
 local Zombies = require(ReplicatedStorage.Shared.Zombies)
 local SlimeActor = require(script.Parent.SlimeActor)
 local SlimeLook = require(script.Parent.SlimeLook)
+local SlimeHelm = require(script.Parent.SlimeHelm)
 local SlimeWeapon = require(script.Parent.SlimeWeapon)
 local ZombieTeams = require(script.Parent.ZombieTeams)
 local ZombieWorld = require(script.Parent.ZombieWorld)
@@ -244,6 +245,7 @@ local function build(
 		return HttpService:JSONDecode(tostring(node:GetAttribute("Gear") or ""))
 	end)
 	SlimeWeapon.wear(model, if ok and type(worn) == "table" and type(worn.hand) == "string" then worn.hand else nil)
+	SlimeHelm.wear(model, if ok and type(worn) == "table" and type(worn.head) == "string" then worn.head else nil)
 	local body: Body = {
 		id = keyOf(village, id),
 		village = village,

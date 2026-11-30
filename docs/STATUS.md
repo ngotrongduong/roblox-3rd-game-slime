@@ -1,5 +1,23 @@
 # Status
 
+## 2026-11-30 — Helms the slimes wear, 18 of them (the owner: "tôi muốn helmet có thể đeo được cho slime ... tìm thêm chừng 5-10 mẫu nếu có thể để tăng số lượng equip"; approved: "Duyệt, làm tiếp")
+
+- 18 helms, each the owner picked and tuned on the slime in Blender (`tools/blender/helm_kit.py`; three of his bare
+  Tripo crowns coloured by `helm_paint.py`): Common 6 (Melon Helm, Moon Cap, Toadstool Cap, Paper Hat, Leaf Hat, Straw
+  Hat), Uncommon 4 (Iron Helm, Silver Circlet, Horned Helm, Feather Cap), Epic 5 (Wolf Helm, Bramble Crown, Crystal
+  Tiara, Sun Tiara, Wizard Hat), Mythic 2 (Seraph Wings, Antler Crown), Legendary 1 (Royal Crown, the first Legendary
+  helm). The four old helm ids keep their saves; the Bramble Crown moved to Epic (Epic points, ATK 1 DEF 3 HP 20, its
+  thorn passive kept; the Antler Crown takes its old Mythic numbers). New helms take their tier's passive.
+- Exported as fitted (`tools/blender/helm_export.ps1`, one FBX, Model 72957570794583, a texture each, render icons in
+  `art/icons/helms/`); `Config.Weapons.Helms` holds mesh, size and middle in body heights; `client/SlimeHelm` puts the
+  helm on the head in the village, the Dungeon and the zombie march, riding the jelly's hop and lean. Recipes are now
+  built from every piece's own tier (a helm costs half, as before).
+- Checked: CHECK OK (949 tests; gear spec: every helm has its model, texture, picture and a helm passive), TYPES OK;
+  StudioTest play (debug "late", then all 18 put on slimes through the Village remote): every helm drawn on its slime,
+  middles where the fit puts them, shots at camera distance of the Wolf Helm, the Melon Helm and the Seraph Wings. Not
+  seen: each of the 18 up close in game, a helm on a Secret slime with its own horns or ears (they may cross), a phone
+  screen. Not published.
+
 ## 2026-11-30 — Three extra weapon sets, Common to Epic (the owner: "phát triển thêm vài bộ vũ khí từ common - epic với recipe khác nhau để người chơi có nhiều lựa chọn hơn")
 
 - Axe (Sword class, HP-leaning), Ember (Bow class, all-in ATK), Crystal (Staff class, DEF over heal): 9 pieces, each with
