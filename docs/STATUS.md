@@ -1,5 +1,7 @@
 # Status
 
+## 2026-11-30 — PUBLISHED: commit 6b927f0 is live (the helms; the owner overwrote "Goo Lineage V2", place 118370379105805; games API `updated` 2026-11-30T04:45:57Z). Built from a clean worktree of 6b927f0, so the other sessions' uncommitted files in the main folder are NOT live. Reviewer: no blockers. Save shape unchanged, no server shutdown. Play of the published place: no script errors. Not seen yet: a live server's log, a helm crafted and worn on the live game.
+
 ## 2026-11-30 — Helms the slimes wear, 18 of them (the owner: "tôi muốn helmet có thể đeo được cho slime ... tìm thêm chừng 5-10 mẫu nếu có thể để tăng số lượng equip"; approved: "Duyệt, làm tiếp")
 
 - 18 helms, each the owner picked and tuned on the slime in Blender (`tools/blender/helm_kit.py`; three of his bare
