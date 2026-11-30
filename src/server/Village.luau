@@ -1591,6 +1591,11 @@ local function tick(player: Player, session: Session)
 		end
 		if event.kind == "hatched" then
 			Analytics.hatched(player, PlayerData.get(player), event.slimeId, false)
+			-- a kind never hatched here before: the clients play its debut on the whole screen (HatchReveal); `show`
+			-- below fills the rest of this Configuration in the same tick
+			if event.first and event.slimeId then
+				set(child(session.slimes, event.slimeId, "Configuration"), "FirstFind", true)
+			end
 		end
 		-- A dead slime nobody revived in time is gone from the farm: its actor, seat and model go with it.
 		if (event.kind == "lost" or event.kind == "revived") and event.slimeId then

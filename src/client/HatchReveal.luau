@@ -12,6 +12,8 @@
 -- Every kind runs: anticipation (the egg's ghost shakes harder, a light builds) -> flash -> main picture -> secondary
 -- glitter -> decay. The baby's body stays off (holds) until the flash. All pictures are the owner's battle art or Roblox's
 -- own sparkles (Config.HatchFx.Textures); no camera effect, no white flash; the numbers are Config.HatchFx.
+-- A kind the farm never hatched before (the server's FirstFind on the baby) also opens its debut on the whole screen at
+-- the flash (SlimeDebut), which then has the words and the music.
 --
 -- One Heartbeat loop steps every live reveal and disconnects when none is left; every reveal is one Part that holds its
 -- emitters, light and title, plus the egg's ghost, and `destroy` removes all of it on every way out (end, leaving the
@@ -24,6 +26,7 @@ local Config = require(ReplicatedStorage.Shared.Config)
 local DualDesigns = require(ReplicatedStorage.Shared.DualDesigns)
 local Materials = require(ReplicatedStorage.Shared.Materials)
 local SecretRecipes = require(ReplicatedStorage.Shared.SecretRecipes)
+local SlimeDebut = require(script.Parent.SlimeDebut)
 local SoundKit = require(script.Parent.SoundKit)
 
 local H = Config.HatchFx
@@ -50,6 +53,9 @@ export type Spec = {
 	slimeId: string?,
 	-- the player's own village: the title shows and every particle is drawn
 	own: boolean,
+	-- a kind this farm never hatched before: the flash opens its debut on the whole screen (instead of the title and the
+	-- stinger here)
+	debut: SlimeDebut.Spec?,
 }
 
 type Motion = {
@@ -622,7 +628,7 @@ local BURSTS: { [string]: (Live) -> () } = {
 local function titleFor(live: Live)
 	local K = H.Title
 	local spec = live.spec
-	if not spec.own then
+	if not spec.own or spec.debut then
 		return
 	end
 	if spec.kind == "dual" then
@@ -779,7 +785,10 @@ local function flash(live: Live, age: number)
 	SoundKit.play("hatch.sparkle", live.anchor)
 	-- (an own dual, secret or material hatch gets its music; a plain one only the shell)
 	local stinger = (Config.Sound.Mix.HatchStingers :: any)[live.spec.kind]
-	if live.spec.own and stinger then
+	local debut = live.spec.debut
+	if debut then
+		SlimeDebut.play(debut)
+	elseif live.spec.own and stinger then
 		SoundKit.stinger(stinger)
 	end
 	titleFor(live)
@@ -1153,8 +1162,9 @@ function HatchReveal.fromEgg(root: Instance, egg: Instance, model: Model?, posit
 	if not id then
 		return
 	end
+	-- (an own egg far away is still looked at: its baby may be a first find, whose debut shows wherever the player is)
 	local camera = workspace.CurrentCamera
-	if camera and (camera.CFrame.Position - position).Magnitude > H.ViewStuds then
+	if not own and camera and (camera.CFrame.Position - position).Magnitude > H.ViewStuds then
 		return
 	end
 	holds[id] = os.clock() + H.WaitSlimeSeconds + 0.2
@@ -1177,7 +1187,26 @@ function HatchReveal.fromEgg(root: Instance, egg: Instance, model: Model?, posit
 			return
 		end
 		local kind, name, colour, colour2, tint, richness = describe(config)
-		HatchReveal.play({
+		local debut: SlimeDebut.Spec? = nil
+		if own and config and config:GetAttribute("FirstFind") == true then
+			local colourId = attrString(config, "Colour")
+			local found = if colourId then Colours.get(colourId) else nil
+			debut = {
+				kind = kind,
+				name = if name ~= "" then name elseif found then found.name .. " Slime" else "Slime",
+				look = {
+					Colour = config:GetAttribute("Colour"),
+					DualId = config:GetAttribute("DualId"),
+					Material = config:GetAttribute("Material"),
+					SecretId = config:GetAttribute("SecretId"),
+					Scale = 1,
+				},
+				colour = colour,
+				colour2 = colour2,
+				tint = tint,
+			}
+		end
+		local played = HatchReveal.play({
 			kind = kind,
 			position = position,
 			name = name,
@@ -1189,7 +1218,12 @@ function HatchReveal.fromEgg(root: Instance, egg: Instance, model: Model?, posit
 			ghost = ghost,
 			slimeId = id,
 			own = own,
+			debut = debut,
 		})
+		-- (no reveal over the egg - too far, or effects off: the debut opens at once)
+		if debut and not played then
+			SlimeDebut.play(debut)
+		end
 	end)
 end
 

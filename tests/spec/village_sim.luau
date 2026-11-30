@@ -122,6 +122,15 @@ return function(T)
 			local hatched = false
 			for _, e in events do
 				hatched = hatched or e.kind == "hatched"
+				if e.kind == "hatched" then
+					-- `first` (the screen debut) says whether the farm had never hatched this kind before
+					local baby = after.slimes[#after.slimes]
+					local m = baby.appearanceMutation
+					local known = if m.type == "none"
+						then started.discoveries.base[baby.visibleColour]
+						else (started.discoveries :: any)[m.type][m.definitionId]
+					T.eq(e.first, known == nil, "first matches the Index")
+				end
 			end
 			T.ok(hatched)
 		end

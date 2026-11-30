@@ -26,6 +26,8 @@ export type Event = {
 	area: string?,
 	plot: number?,
 	phase: string?,
+	-- (hatched) the baby is a kind this farm had never hatched before
+	first: boolean?,
 }
 export type Options = { errands: boolean, workReady: { [string]: string }?, courtReady: { [number]: boolean }? }
 local VillageSim = {}
@@ -404,10 +406,12 @@ function VillageSim.step(input: Farm, now: number, seconds: number, rng: Rng, op
 			break
 		end
 		farm = result.farm
-		table.insert(
-			events,
-			{ kind = "hatched", eggId = egg.id, slimeId = if result.slime then result.slime.id else nil }
-		)
+		table.insert(events, {
+			kind = "hatched",
+			eggId = egg.id,
+			slimeId = if result.slime then result.slime.id else nil,
+			first = result.firstDiscovery ~= nil or result.newColour == true,
+		})
 	end
 	farm.lastSimulatedAt = now
 	return farm, events

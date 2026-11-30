@@ -3282,6 +3282,106 @@ Config.HatchFx = {
 	},
 }
 
+-- ===== A new kind's debut (src/client/SlimeDebut.luau; the owner, 2026-12-01) =====
+-- The first time a farm hatches a kind of slime (a colour, a Dual, a Material, a Secret) it is shown on the whole screen at
+-- the egg's flash (the original's overlay, docs/reference/04-vfx-animation.md §7, made bigger); later ones only get the
+-- reveal over the egg (Config.HatchFx). The screen dims, a wheel of rays turns, the slime pops in as a shadow and its colour
+-- comes back with a shower of stars, the words pop. A tap closes it after MinSeconds; it closes by itself at Hold. Sizes are
+-- shares of the screen's short side; times are seconds from the flash. Each kind has its OWN pictures (Config.HatchFx.Textures).
+Config.HatchDebut = {
+	DisplayOrder = 60,
+	Dim = "#0a100a",
+	DimTransparency = 0.18,
+	FadeIn = 0.3,
+	FadeOut = 0.35,
+	MinSeconds = 1.2,
+	-- the shadow pops in (0.3 -> 1.15 -> 1) over Pop, holds black until ColourAt, its colour returns over ColourSeconds
+	Portrait = 0.46,
+	PortraitY = 0.37,
+	Pop = 0.4,
+	ColourAt = 0.55,
+	ColourSeconds = 0.35,
+	-- after the colour: a slow zoom by this much over the hold, and a soft bob (share of the short side, seconds a bob)
+	Zoom = 0.1,
+	Bob = 0.012,
+	BobSeconds = 1.6,
+	-- the burst at the flash: two pictures that swell (Burst times the short side) and fade
+	Burst = 1.1,
+	BurstSeconds = 0.6,
+	BurstBackDelay = 0.12,
+	-- the wheel of rays behind the slime: grows with one turn over WheelGrow, then a turn every WheelSpin seconds
+	Wheel = 1.15,
+	WheelGrow = 1,
+	WheelSpin = 6,
+	WheelTransparency = 0.35,
+	-- stars going round the slime (radius, seconds a turn, picture size)
+	OrbitRadius = 0.3,
+	OrbitSeconds = 3.4,
+	OrbitSize = 0.045,
+	-- the shower at ColourAt: pieces thrown out (Fly) then falling (Fall), spinning, over Life
+	FlyMin = 0.22,
+	FlyMax = 0.5,
+	Fall = 0.35,
+	LifeMin = 1.4,
+	LifeMax = 2.2,
+	PieceMin = 0.022,
+	PieceMax = 0.05,
+	-- the words: they pop at WordsAt (0.3 -> 1.18 -> 1 over WordsPop); the hint shows at HintAt
+	WordsAt = 0.85,
+	WordsPop = 0.5,
+	WordsY = 0.64,
+	HintAt = 2,
+	Title = "NEW SLIME DISCOVERED!",
+	Hint = "Tap to continue",
+	Stroke = "#2a1a4a",
+	Cream = "#fffdf4",
+	-- the pictures, the shower and the music of each kind (Wheel2: a second wheel turning the other way)
+	Kinds = {
+		plain = {
+			Tag = "New Colour",
+			Burst = "star",
+			Wheel = "star",
+			Pieces = 28,
+			Orbit = 6,
+			Hold = 5,
+			Stinger = "new_slime",
+		},
+		dual = {
+			Tag = "Dual",
+			Burst = "sunburst",
+			Wheel = "sunburst",
+			Gold = "#ffd75e",
+			Pieces = 40,
+			Orbit = 8,
+			Hold = 6,
+			Stinger = "dual",
+		},
+		material = {
+			Tag = "Material",
+			Burst = "prism",
+			Wheel = "prism",
+			Pieces = 40,
+			Orbit = 8,
+			-- the Material's glitter falls from above the whole screen instead of being thrown out
+			Rain = true,
+			Hold = 6,
+			Stinger = "new_slime",
+		},
+		secret = {
+			Tag = "Secret",
+			Burst = "arcane",
+			Wheel = "sunburst",
+			Wheel2 = "arcane",
+			Wheel2Spin = 9,
+			Violet = "#b478ff",
+			Pieces = 64,
+			Orbit = 12,
+			Hold = 8,
+			Stinger = "secret",
+		},
+	},
+}
+
 -- ===== The tutorial and the intros (docs/GAMEPLAY.md §12; rules in shared/Guide, server/Guide, client/UiGuide) =====
 Config.Guide = {
 	-- The first-time tutorial, in order; after the last step it is "done". Each step's line, target and check: shared/Guide.
