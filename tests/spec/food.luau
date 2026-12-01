@@ -44,14 +44,20 @@ return function(T)
 		local sums = { fish = 0, veg = 0 }
 		for id, kind in Config.Food.Kinds do
 			T.ok(Config.Food.Rarities[kind.rarity] ~= nil, id .. " has a known rarity")
-			T.ok(kind.fullness > 0 and kind.weight > 0 and kind.name ~= "", id .. " has fullness, weight and name")
+			T.ok(kind.fullness > 0 and kind.name ~= "", id .. " has fullness and name")
 			T.eq(Config.Food.Raw[id], kind.fullness, id .. " raw fullness is the kind's")
 			T.ok(table.find(Config.Food.RawOrder, id) ~= nil, id .. " is in RawOrder")
-			sums[kind.group] += kind.weight
+			-- meat is not rolled (a paddock gives one on its own clock), so it carries no weight
+			if sums[kind.group] then
+				T.ok(kind.weight > 0, id .. " has a roll weight")
+				sums[kind.group] += kind.weight
+			else
+				T.eq(kind.weight, nil, id .. " is not rolled, so it has no weight")
+			end
 		end
 		T.eq(sums.fish, 100)
 		T.eq(sums.veg, 100)
-		T.eq(#Config.Food.RawOrder, #Config.Food.FishOrder + #Config.Food.VegOrder)
+		T.eq(#Config.Food.RawOrder, #Config.Food.FishOrder + #Config.Food.VegOrder + #Config.Food.MeatOrder)
 	end)
 	T.test("kind rolls follow the weights (100k seeded rolls within half a percentage point)", function()
 		for group, order in { fish = Config.Food.FishOrder, veg = Config.Food.VegOrder } do

@@ -885,266 +885,342 @@
   },
   "triangles": 619
  },
- "PfMaple": {
+ "PfHen": {
   "objects": {
-   "PfMaple_Wood": {
+   "PfHen_Paint": {
     "size_studs_xyz": [
-     8.198,
-     17.171,
-     2.156
+     1.033,
+     1.483,
+     1.479
     ],
     "centre_studs_xyz": [
-     0.59,
-     8.585,
-     -0.596
+     0.0,
+     0.981,
+     0.01
     ],
-    "triangles": 150,
+    "triangles": 1740,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 11.032
+    "signed_volume": 0.856
    },
-   "PfMaple_Paint": {
+   "PfHen_Paint2": {
     "size_studs_xyz": [
-     8.189,
-     6.09,
-     8.219
+     0.637,
+     0.24,
+     0.283
     ],
     "centre_studs_xyz": [
-     -0.158,
-     19.001,
-     -1.397
+     0.0,
+     0.12,
+     -0.142
     ],
-    "triangles": 67,
+    "triangles": 656,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 219.517
+    "signed_volume": 0.003
    },
-   "PfMaple_Paint2": {
+   "PfHen_Paint3": {
     "size_studs_xyz": [
-     10.907,
-     6.255,
-     8.134
+     0.137,
+     0.106,
+     0.166
     ],
     "centre_studs_xyz": [
-     0.042,
-     15.645,
-     -0.477
+     0.0,
+     1.584,
+     -0.667
     ],
-    "triangles": 90,
+    "triangles": 96,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 160.419
+    "signed_volume": 0.003
    },
-   "PfMaple_Leaf": {
+   "PfHen_Paint4": {
     "size_studs_xyz": [
-     11.294,
-     5.958,
-     10.303
+     0.323,
+     0.435,
+     0.366
     ],
     "centre_studs_xyz": [
      0.0,
-     12.168,
-     0.355
+     1.639,
+     -0.498
     ],
-    "triangles": 115,
+    "triangles": 324,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 176.031
+    "signed_volume": 0.013
+   },
+   "PfHen_Wood": {
+    "size_studs_xyz": [
+     0.26,
+     0.037,
+     0.03
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.617,
+     -0.561
+    ],
+    "triangles": 20,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.001
    }
   },
-  "triangles": 422
+  "triangles": 2836
  },
- "PfApple": {
+ "PfPig": {
   "objects": {
-   "PfApple_Wood": {
+   "PfPig_Wood": {
     "size_studs_xyz": [
-     3.092,
-     7.28,
-     2.483
+     1.188,
+     0.155,
+     0.113
     ],
     "centre_studs_xyz": [
-     -0.213,
-     3.64,
-     0.813
+     0.0,
+     2.021,
+     -1.523
     ],
-    "triangles": 170,
+    "triangles": 48,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 4.305
+    "signed_volume": 0.024
    },
-   "PfApple_Leaf": {
+   "PfPig_Paint": {
     "size_studs_xyz": [
-     7.488,
-     5.56,
-     7.182
+     0.617,
+     0.414,
+     0.045
     ],
     "centre_studs_xyz": [
-     -0.051,
-     6.913,
-     0.163
+     0.0,
+     1.577,
+     -1.995
     ],
-    "triangles": 174,
+    "triangles": 76,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 54.442
+    "signed_volume": 0.143
    },
-   "PfApple_Leaf2": {
+   "PfPig_Paint2": {
     "size_studs_xyz": [
-     7.488,
-     4.581,
-     7.221
+     1.834,
+     0.377,
+     0.345
     ],
     "centre_studs_xyz": [
-     -0.051,
-     7.403,
-     0.183
+     0.0,
+     2.411,
+     -1.444
     ],
-    "triangles": 46,
+    "triangles": 14,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 42.532
+    "signed_volume": 0.36
    },
-   "PfApple_Leaf3": {
+   "PfPig_Wood2": {
     "size_studs_xyz": [
-     6.23,
-     5.366,
-     5.344
+     1.663,
+     1.664,
+     3.279
     ],
     "centre_studs_xyz": [
-     -0.68,
-     6.928,
-     1.122
+     0.0,
+     0.832,
+     -0.378
     ],
-    "triangles": 49,
+    "triangles": 274,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 39.944
+    "signed_volume": 0.051
    },
-   "PfApple_Paint": {
+   "PfPig_Wood3": {
     "size_studs_xyz": [
-     7.812,
-     4.279,
-     7.628
+     2.158,
+     2.276,
+     3.355
     ],
     "centre_studs_xyz": [
      0.0,
-     6.847,
-     0.0
+     1.998,
+     0.097
     ],
-    "triangles": 240,
+    "triangles": 550,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 1.919
+    "signed_volume": 1.923
+   },
+   "PfPig_Paint3": {
+    "size_studs_xyz": [
+     2.184,
+     2.98,
+     3.99
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     1.647,
+     0.022
+    ],
+    "triangles": 1928,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 9.174
    }
   },
-  "triangles": 679
+  "triangles": 2890
  },
- "PfPlum": {
+ "PfCow": {
   "objects": {
-   "PfPlum_Wood": {
+   "PfCow_Wood": {
     "size_studs_xyz": [
-     2.002,
-     6.37,
-     0.964
+     1.954,
+     0.23,
+     0.263
     ],
     "centre_studs_xyz": [
-     -0.175,
-     3.185,
-     0.24
+     0.0,
+     3.629,
+     -1.864
     ],
-    "triangles": 156,
+    "triangles": 16,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 1.385
+    "signed_volume": 0.188
    },
-   "PfPlum_Leaf": {
+   "PfCow_Paint": {
     "size_studs_xyz": [
-     4.038,
-     5.048,
-     3.242
+     1.775,
+     0.544,
+     0.223
     ],
     "centre_studs_xyz": [
-     -0.057,
-     6.062,
-     0.173
+     0.0,
+     3.907,
+     -1.978
     ],
-    "triangles": 192,
+    "triangles": 104,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 9.13
+    "signed_volume": 0.087
    },
-   "PfPlum_Leaf2": {
+   "PfCow_Wood2": {
     "size_studs_xyz": [
-     4.038,
-     4.855,
-     3.242
+     2.006,
+     3.502,
+     4.719
     ],
     "centre_studs_xyz": [
-     -0.057,
-     6.156,
-     0.173
+     0.0,
+     1.751,
+     -0.08
     ],
-    "triangles": 60,
+    "triangles": 358,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 14.997
+    "signed_volume": 0.167
    },
-   "PfPlum_Paint": {
+   "PfCow_Paint2": {
     "size_studs_xyz": [
-     3.756,
-     2.858,
-     3.415
+     0.994,
+     2.435,
+     5.324
     ],
     "centre_studs_xyz": [
-     0.199,
-     5.333,
-     -0.087
+     0.0,
+     1.766,
+     -0.68
     ],
-    "triangles": 200,
+    "triangles": 214,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 0.555
+    "signed_volume": 0.453
+   },
+   "PfCow_Wood3": {
+    "size_studs_xyz": [
+     2.406,
+     3.13,
+     6.675
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.379,
+     0.004
+    ],
+    "triangles": 668,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 10.011
+   },
+   "PfCow_White": {
+    "size_studs_xyz": [
+     2.367,
+     3.708,
+     6.423
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.106,
+     0.059
+    ],
+    "triangles": 1178,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 12.376
    }
   },
-  "triangles": 608
+  "triangles": 2538
  }
 }

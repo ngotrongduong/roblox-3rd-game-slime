@@ -1473,6 +1473,62 @@ Config.Harvest = {
 	},
 }
 
+-- The pasture's three paddocks, left to right (ConfigVillagePlan.Pasture and Paddocks). The owner, 2026-12-01: "trong
+-- làng còn có 3 khu farm plot có thể dùng để chăn nuôi gia súc, sẽ có sản phẩm là thịt có thể dùng để nấu ăn". A
+-- paddock is bought once with coins and then gives its meat on its own clock for good: the player walks out to its gate
+-- and takes what is waiting, which is the interaction. `villageLevel` is where the paddock opens; it is never below the
+-- kitchen level of the dish its meat cooks into (Config.Food.DishRarities), so a meat is never held before it can be
+-- cooked.
+--   kit            the Polyfork model of the animal (tools/blender/polyfork_kit.py, Config.PolyforkKit)
+--   height         the real animal's height in metres, what the model is placed at (server/Pens)
+--   animals        how many of them stand in the paddock
+--   cycleSeconds   how long one meat takes
+--   stackMax       how many wait at the gate before the clock stops, about two hours' worth: an idle player loses
+--                  nothing over a session, but the pasture still has to be visited
+Config.Pens = {
+	PromptRangeStuds = 12,
+	-- how often a gate's sign is rewritten (the meat waiting there counts up while the player stands at it)
+	RefreshSeconds = 2,
+	Pens = {
+		{
+			animal = "Hen",
+			kit = "PfHen",
+			height = 0.65,
+			meat = "poultry",
+			dish = "henSkewer",
+			villageLevel = 6,
+			price = 800,
+			animals = 4,
+			cycleSeconds = 300,
+			stackMax = 24,
+		},
+		{
+			animal = "Pig",
+			kit = "PfPig",
+			height = 1.1,
+			meat = "pork",
+			dish = "porkBun",
+			villageLevel = 20,
+			price = 15000,
+			animals = 3,
+			cycleSeconds = 600,
+			stackMax = 12,
+		},
+		{
+			animal = "Cow",
+			kit = "PfCow",
+			height = 1.46,
+			meat = "beef",
+			dish = "beefStew",
+			villageLevel = 35,
+			price = 600000,
+			animals = 2,
+			cycleSeconds = 1200,
+			stackMax = 8,
+		},
+	},
+}
+
 -- Slimes choose a destination rather than receiving instantaneous food/energy effects.
 Config.Brain = {
 	CarryAmount = 3,
@@ -1625,12 +1681,19 @@ local FoodKinds = {
 		topWeight = 5,
 		crop = "Starfruit",
 	},
+	-- The meat of the pasture's three paddocks (the owner, 2026-12-01: "3 khu farm plot có thể dùng để chăn nuôi gia
+	-- súc, sẽ có sản phẩm là thịt có thể dùng để nấu ăn"). It is never rolled, so it carries no weight: one paddock
+	-- gives one meat on its own clock (Config.Pens), and the kitchen's carriers fetch it like any other raw.
+	poultry = { name = "Poultry", group = "meat", rarity = "uncommon", fullness = 30 },
+	pork = { name = "Pork", group = "meat", rarity = "rare", fullness = 45 },
+	beef = { name = "Beef", group = "meat", rarity = "epic", fullness = 65 },
 }
 local FishOrder = { "fish", "blueFish", "trout", "salmon", "pufferfish", "goldenCarp" }
 local VegOrder = { "carrot", "cabbage", "tomato", "corn", "pumpkin", "starfruit" }
+local MeatOrder = { "poultry", "pork", "beef" }
 local FoodRaw: { [string]: number } = {}
 local FoodRawOrder: { string } = {}
-for _, list in { FishOrder, VegOrder } do
+for _, list in { FishOrder, VegOrder, MeatOrder } do
 	for _, id in list do
 		FoodRaw[id] = (FoodKinds :: any)[id].fullness
 		table.insert(FoodRawOrder, id)
@@ -1641,6 +1704,7 @@ Config.Food = {
 	Kinds = FoodKinds,
 	FishOrder = FishOrder,
 	VegOrder = VegOrder,
+	MeatOrder = MeatOrder,
 	Rarities = {
 		common = { name = "Common", colour = "#7d6a55", order = 1 },
 		uncommon = { name = "Uncommon", colour = "#3f9a38", order = 2 },
@@ -1842,11 +1906,35 @@ Config.Food = {
 			fullness = 100,
 			rarity = "legendary",
 		},
+		-- The pasture's meat dishes (the owner, 2026-12-01). Each is of the rarity whose kitchen level matches the
+		-- paddock that feeds it (Config.Pens), so a player never holds a meat he cannot cook yet.
+		henSkewer = {
+			name = "Hen Skewer",
+			ingredients = { poultry = 2, carrot = 1 },
+			stat = "speed",
+			fullness = 70,
+			rarity = "common",
+		},
+		porkBun = {
+			name = "Pork Bun",
+			ingredients = { pork = 1, cabbage = 1 },
+			stat = "defence",
+			fullness = 85,
+			rarity = "rare",
+		},
+		beefStew = {
+			name = "Beef Stew",
+			ingredients = { beef = 1, pumpkin = 1, carrot = 1 },
+			stat = "attack",
+			fullness = 95,
+			rarity = "epic",
+		},
 	},
 	DishOrder = {
 		"grilledFish",
 		"veggieStew",
 		"blueFishSkewer",
+		"henSkewer",
 		"fishVegSoup",
 		"bakedTrout",
 		"cornChowder",
@@ -1857,8 +1945,10 @@ Config.Food = {
 		"salmonSteak",
 		"pumpkinStew",
 		"pufferfishRolls",
+		"porkBun",
 		"salmonPumpkinBisque",
 		"goldenCarpFeast",
+		"beefStew",
 		"starfruitGlazedPuffer",
 		"starfruitTart",
 		"goldenBanquet",
@@ -2933,7 +3023,8 @@ Config.Save = {
 	--     the new ladder).
 	-- 17: the cooking spices (`spices`).
 	-- 18: the egg potions held (`potions`: mutation, stat).
-	SchemaVersion = 18,
+	-- 19: the pasture's paddocks (`pens`: one clock a paddock, 0 while it stands empty).
+	SchemaVersion = 19,
 	-- A stored envelope without a version is this one.
 	FirstSchemaVersion = 1,
 

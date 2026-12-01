@@ -577,6 +577,21 @@ function ProfileLogic.migratePotions(data: any, _now: number): any
 	return out
 end
 
+-- A farm saved before the pasture's paddocks (schema 19): every paddock empty.
+function ProfileLogic.migratePens(data: any, _now: number): any
+	if type(data) ~= "table" then
+		return data
+	end
+	local out = ProfileLogic.deepCopy(data)
+	if type(out.pens) ~= "table" then
+		out.pens = {}
+		for _ in Config.Pens.Pens do
+			table.insert(out.pens, 0)
+		end
+	end
+	return out
+end
+
 -- Runs the steps from `fromVersion` to `toVersion`, each found by its `from`, so the list may be in
 -- any order. Refuses data from a newer version instead of guessing at it.
 function ProfileLogic.migrate(

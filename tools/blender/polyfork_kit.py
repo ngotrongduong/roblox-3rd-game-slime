@@ -24,6 +24,7 @@ FARM = LIB + "kit-cozy-farm-cc979f/"
 NAT = LIB + "kit-nature-forest-kit-f29d6a/"
 G.OUT = "C:/Roblox 3rd game/art/models/polyfork/blender/"
 CONFIG = "C:/Roblox 3rd game/src/shared/ConfigPolyforkKit.luau"
+IDS = "C:/Roblox 3rd game/art/models/village_ids.json"  # (tools/kit/upload_village_pieces.js writes it)
 MAXCOL = 6
 # key, file, scale, painted (its green parts are painted timber, not leaves), copies (a clump of several: x, y metres,
 # turn degrees, scale)
@@ -40,6 +41,12 @@ PIECES = [
 	("PfBoulder", NAT + "boulder-large.glb", 1, False, None),
 	("PfBirch", NAT + "birch-tree.glb", 1.2, False, None),
 	# (the maple, apple and plum went, 2026-11-25: the owner kept our own trees, tinted, and the era fruit trees)
+	# The pasture's livestock (the owner, 2026-12-01: "3 khu farm plot có thể dùng để chăn nuôi gia súc, sẽ có sản phẩm
+	# là thịt có thể dùng để nấu ăn"). Config.Pens stands these in the paddocks; the printed metres must read as a real
+	# hen (0.4 m), pig (1.5 x 0.9 m) and cow (2.4 x 1.4 m) against a player of 1.75 m.
+	("PfHen", FARM + "chicken.glb", 1, False, None),
+	("PfPig", FARM + "farm-pig.glb", 1, False, None),
+	("PfCow", FARM + "cow.glb", 1, False, None),
 ]
 COLOURS = {}  # key -> {slot: (r, g, b) 0-255}
 
@@ -51,7 +58,8 @@ def faces_of(path, scale, copies):
 	bpy.ops.import_scene.gltf(filepath=path)
 	turn = Matrix.Rotation(math.pi, 4, "Z")  # (glTF's front comes in at -Y)
 	out = []
-	for ob in [o for o in bpy.context.scene.objects if o.type == "MESH"]:
+	# (the kit's animal files ship a grey backdrop dome around the model; it is not part of the piece)
+	for ob in [o for o in bpy.context.scene.objects if o.type == "MESH" and not o.name.startswith("Icosphere")]:
 		me = ob.data
 		attr = me.color_attributes[0] if me.color_attributes else None
 		for p in me.polygons:
@@ -133,9 +141,22 @@ def piece(key, path, scale, painted, copies):
 	return fn
 
 
+def uploaded():
+	# The mesh id already uploaded for each piece name, from the uploader's own record, so a re-run that adds a piece
+	# does not wipe the ids of the pieces that are already in the game.
+	out = {}
+	if not os.path.exists(IDS):
+		return out
+	with open(IDS) as fh:
+		for entry in json.load(fh).values():
+			out.update(entry.get("pieces") or {})
+	return out
+
+
 def rows():
 	with open(G.OUT + "pieces.json") as fh:
 		rep = json.load(fh)
+	kept = uploaded()
 	lines = [
 		"--!strict",
 		"-- The Polyfork models the owner approved for the village (2026-11-25; polyfork.dev, free for commercial use, meshes",
@@ -148,8 +169,8 @@ def rows():
 		for name, o in sorted(rep[key]["objects"].items()):
 			c = COLOURS[key][name.split("_", 1)[1]]
 			lines.append("\t%s = {" % name)
-			lines.append("\t\t{ mesh = 0, tex = \"\", size = { %g, %g, %g }, at = { %g, %g, %g }, colour = { %d, %d, %d } }," % (
-				*o["size_studs_xyz"], *o["centre_studs_xyz"], *c))
+			lines.append("\t\t{ mesh = %d, tex = \"\", size = { %g, %g, %g }, at = { %g, %g, %g }, colour = { %d, %d, %d } }," % (
+				kept.get(name, 0), *o["size_studs_xyz"], *o["centre_studs_xyz"], *c))
 			lines.append("\t},")
 	lines.append("}")
 	with open(CONFIG, "w", newline="\n") as fh:

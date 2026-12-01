@@ -307,6 +307,9 @@ export type Farm = {
 	spices: { [string]: number },
 	-- The egg potions held, a whole number of each (schema 18; Config.Potions, capped at HoldCap).
 	potions: { mutation: number, stat: number },
+	-- The pasture's paddocks, one number each (schema 19; Config.Pens, shared/Pens): 0 while a paddock stands empty,
+	-- otherwise the server time its meat started counting.
+	pens: { number },
 	-- The gear bag: crafted pieces nobody wears, by gear id (schema 10; shared/Gear).
 	gear: { [string]: number },
 
@@ -478,6 +481,15 @@ function FarmState.newSpices(): { [string]: number }
 		spices[id] = 0
 	end
 	return spices
+end
+
+-- One number a paddock of the pasture, every paddock empty (Config.Pens, shared/Pens).
+function FarmState.newPens(): { number }
+	local pens: { number } = {}
+	for _ in Config.Pens.Pens do
+		table.insert(pens, 0)
+	end
+	return pens
 end
 
 function FarmState.newTeams(): { Team }
@@ -755,6 +767,7 @@ function FarmState.newFarm(now: number): Farm
 		materials = {},
 		spices = FarmState.newSpices(),
 		potions = { mutation = 0, stat = 0 },
+		pens = FarmState.newPens(),
 		gear = {},
 		lifetime = {
 			coinsEarned = 0,
@@ -2046,6 +2059,17 @@ function FarmState.repair(data: any, now: number): (Farm, { string }, boolean)
 		end
 	end
 
+	-- A paddock's clock may not sit in the future, and anything that is not a number is an empty paddock.
+	local pens = FarmState.newPens()
+	if type(data.pens) == "table" then
+		for index in pens do
+			local at = data.pens[index]
+			if isNum(at) and at > 0 then
+				pens[index] = math.min(math.floor(at), now)
+			end
+		end
+	end
+
 	local items = validateItems(data.items, warnings)
 
 	local gearBag = validateBag(data.gear, warnings)
@@ -2166,6 +2190,7 @@ function FarmState.repair(data: any, now: number): (Farm, { string }, boolean)
 		materials = materials,
 		spices = spices,
 		potions = potions,
+		pens = pens,
 		gear = gearBag,
 		lifetime = lifetime,
 		avatar = validateAvatar(data.avatar, now, warnings),

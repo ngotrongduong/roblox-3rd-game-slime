@@ -14,6 +14,7 @@ local ServerStorage = game:GetService("ServerStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Layout = require(ReplicatedStorage.Shared.Layout)
+local PensServer = require(script.Parent.Pens)
 local PlayerData = require(script.Parent.PlayerData)
 local Plots = require(script.Parent.Plots)
 local VillageRemotes = require(script.Parent.VillageRemotes)
@@ -93,6 +94,8 @@ local function attach(plotNumber: number, plot: Model, levels: { [string]: numbe
 	local villageFrame = Layout.plotFrame(plotNumber) * CFrame.new(0, GROUND, 0)
 	local villageLayer: Model? = nil
 	local villageLevel = 0
+	-- set below, once the plot's paddocks stand (they follow the village's level too)
+	local setPens: ((number) -> ())? = nil
 	local function refreshVillage(effects: boolean?)
 		if not village then
 			return
@@ -106,6 +109,9 @@ local function attach(plotNumber: number, plot: Model, levels: { [string]: numbe
 			return
 		end
 		villageLevel = v
+		if setPens then
+			setPens(v)
+		end
 		local stage = VillageStages.build(village, villageFrame, v)
 		if effects and villageLayer then
 			UpgradeReveal.prepare(villageLayer, stage, "village", v)
@@ -122,6 +128,13 @@ local function attach(plotNumber: number, plot: Model, levels: { [string]: numbe
 	local padsFolder: Instance = plot:FindFirstChild("UpgradePads") or Instance.new("Folder")
 	padsFolder.Name = "UpgradePads"
 	padsFolder.Parent = plot
+
+	-- the pasture's paddocks: their gates and animals stand beside the village layer, which is thrown away whenever the
+	-- village's level moves on
+	local pensFolder = Instance.new("Folder")
+	pensFolder.Name = "Pens"
+	pensFolder.Parent = plot
+	setPens = PensServer.attach(pensFolder, plotNumber, villageFrame)
 
 	local function setUp(name: string, col: number, row: number, areaId: string, startLevel: number)
 		local area = plot:FindFirstChild(name)

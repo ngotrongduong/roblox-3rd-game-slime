@@ -1,5 +1,23 @@
 # Status
 
+## 2026-12-01 — Livestock in the pasture's three paddocks (the owner: "trong làng còn có 3 khu farm plot có thể dùng để chăn nuôi gia súc, sẽ có sản phẩm là thịt có thể dùng để nấu ăn"; "Làm ngay")
+
+- Three paddocks, each bought once with coins at its own village level and then giving meat on its own clock for
+  good: Hen (level 6, 800 coins, one Poultry every 5 min, 24 waiting at most), Pig (20, 15,000, 10 min, 12), Cow
+  (35, 600,000, 20 min, 8). Each price is about 5.5 upgrades of its level. The meat goes straight into the
+  storehouse, so the kitchen's carriers fetch it like any other raw food.
+- Three meats (Poultry, Pork, Beef) and three dishes (Hen Skewer speed, Pork Bun defence, Beef Stew attack) —
+  25 recipes now. A paddock never opens before the dish its meat cooks into (`tests/spec/pens.luau` holds that, the
+  price band and the clock).
+- `Config.Pens`, `src/shared/Pens.luau` (buy / ready / collect), `farm.pens` as **schema 19** with
+  `ProfileLogic.migratePens`, `src/server/Pens.luau` (a ProximityPrompt at each gate, server-side distance re-check,
+  the animals placed at their real height), hooked from `AreaUpgrade.attach` / `refreshVillage`.
+- The animals are the Polyfork CC0 hen, pig and cow (`tools/blender/polyfork_kit.py`, real sizes 0.65 / 1.10 /
+  1.46 m high). `polyfork_kit.py` now drops the backdrop dome those files ship and keeps the uploaded mesh ids from
+  `art/models/village_ids.json`, so a re-run no longer wipes the village's props.
+- Checked: CHECK OK (984 tests), TYPES OK. **Not verified:** no Studio play test, no `SCALE OK` — the animals' 17
+  mesh rows are still `mesh = 0`, waiting for the owner's yes on the previews before the upload. Not published.
+
 ## 2026-12-01: PUBLISHED, commit 2ee5ce4 is live
 
 The owner overwrote "Goo Lineage V2" (place 118370379105805). The games API shows `updated` 2026-12-01T05:10:45Z.
