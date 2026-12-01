@@ -2,7 +2,8 @@
 -- The Market's boards, drawn on a SurfaceGui on the part named Config.Market.ScreenName. Three boards share this code:
 -- Top Slimes on workspace.Map.Market.<Config.Market.BoardModel> (the scene artist's model; rows from
 -- ReplicatedStorage.<Config.Leaderboard.Folder>, "player<TAB>slime<TAB>level") and the two highscore boards
--- (Config.Highscores.Boards; rows "player<TAB>score"), drawn side by side on the back of that model. Nothing here blocks: a model may not exist yet or may stream in later, so a slow loop looks for
+-- (Config.Highscores.Boards; rows "player<TAB>score"), each on its own honour monument. Nothing here blocks: a model may
+-- not exist yet or may stream in later, so a slow loop looks for
 -- each screen, and the rows are only redrawn when the server changed them. Big letters, high contrast: read from across the square.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -245,12 +246,9 @@ run({
 	end,
 })
 
--- The highscore boards are drawn on the back of the Top Slimes board, each on half of its plain Backing (a copy of the
--- whole model beside it was cut short by streaming and stood on the stalls, 2026-12-01): a thin screen part made here,
--- Across studs along the Backing's width, its Front facing out of the Backing's back face.
-local H = Config.Highscores
-local screens: { [string]: BasePart } = {}
-for _, entry in H.Boards do
+-- The highscore boards: each its own honour monument in the Market (server/HonorBoards), drawn on its part named
+-- M.ScreenName.
+for _, entry in Config.Highscores.Boards do
 	run({
 		gui = "HighscoreGui",
 		folder = entry.Folder,
@@ -268,30 +266,9 @@ for _, entry in H.Boards do
 			return nil
 		end,
 		screen = function()
-			local current = screens[entry.Folder]
-			if current and current:IsDescendantOf(workspace) then
-				return current
-			end
-			local board = findBoard()
-			local backing = if board then board:FindFirstChild(H.Backing) else nil
-			if not (board and backing and backing:IsA("BasePart")) then
-				return nil
-			end
-			local part = Instance.new("Part")
-			part.Name = entry.Folder
-			part.Anchored = true
-			part.CanCollide = false
-			part.CanQuery = false
-			part.CanTouch = false
-			part.CastShadow = false
-			part.Transparency = 1
-			part.Size = Vector3.new(H.ScreenWidth, H.ScreenHeight, H.ScreenDepth)
-			part.CFrame = backing.CFrame
-				* CFrame.new(entry.Across, 0, (backing.Size.Z + H.ScreenDepth) / 2 + H.ScreenGap)
-				* CFrame.Angles(0, math.pi, 0)
-			part.Parent = board
-			screens[entry.Folder] = part
-			return part
+			local map = workspace:FindFirstChild("Map")
+			local market = if map then map:FindFirstChild(M.Model) else nil
+			return findScreenIn(if market then market:FindFirstChild(entry.Model) else nil)
 		end,
 	})
 end

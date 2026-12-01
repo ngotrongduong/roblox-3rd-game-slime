@@ -1005,15 +1005,14 @@ for _, s in { -1, 1 } do
 	outdoor(WildKit, "QtRock_Medium_2", x, z, 10, true, nil, true, s * 1.4)
 	x, z = polar(s * math.rad(150), 92)
 	outdoor(WildKit, "QtRock_Medium_3", x, z, 8, true, nil, true, s * 2.2)
-	-- the side gap between the front place and the back one: a round flower bed in a ring of stones, a bush behind it
+	-- the side gap between the front place and the back one: a round flower bed in a ring of stones; behind it stands an
+	-- honour board (server/HonorBoards, Config.Highscores; it took the bush's place, 2026-12-01)
 	local gx, gz = polar(s * math.rad(90), 50.5)
 	for k = 0, 9 do
 		local a = k * math.pi * 2 / 10
 		kerbStone(at(gx + math.cos(a) * 4.4, 0.05, gz + math.sin(a) * 4.4, -a), Vector3.new(1.3, 0.9, 2.6))
 	end
 	clump(gx, gz, 1.2)
-	x, z = polar(s * math.rad(90), 64)
-	outdoor(WildKit, "QtBush_Common_Flowers", x, z, 8, true, nil, false, s)
 end
 
 -- lamps at the path mouths, each on the side of its path away from the way in (toward the board for the back ones)

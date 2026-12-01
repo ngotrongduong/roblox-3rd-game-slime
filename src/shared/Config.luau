@@ -2483,21 +2483,31 @@ Config.Highscores = {
 	LiveSeconds = 5,
 	ShutdownSeconds = 15,
 	Empty = "No scores yet",
-	-- The boards are drawn on the back of the Top Slimes board (client/LeaderboardScreen): its Backing part (32 x 22
-	-- studs) holds two screens side by side, each this size, this far out of the Backing's back face.
-	Backing = "Backing",
-	ScreenWidth = 15.2,
-	ScreenHeight = 21,
+	-- Each board is its own honour monument (the owner's Tripo models from art/concepts/honor_boards, cleaned in
+	-- tools/blender/honor_boards.py; the owner, 2026-12-01), loaded by server/HonorBoards into workspace.Map.Market as
+	-- <Model>, its foot at Spot (local to the Market's frame, as Config.Market's places) and its front turned to the fountain.
+	-- Screen: the flat part the scores are drawn on, laid on the model's dark panel; its centre in studs from the model's foot
+	-- (x across, y up, z out of the front, the front looking along -Z) and its size.
 	ScreenDepth = 0.1,
-	ScreenGap = 0.02,
+	-- Each model is two meshes on one texture: <Model>Gold wears GoldMaterial (its shine comes from the game's light), the
+	-- rest BodyMaterial (a real material, never plastic).
+	GoldMaterial = "Metal",
+	BodyMaterial = "Fabric",
+	-- The bush the saved Market still has where a board stands (server/HonorBoards takes it out): its name and how near.
+	ReplacesDecor = "QtBush_Common_Flowers",
+	ReplacesWithin = 6,
 	Boards = {
 		-- the eggs a player hatched (the starter slimes are not counted: nobody hatched them)
 		{
 			id = "hatched",
 			Folder = "HighscoreHatched",
 			Title = "Most Slimes Hatched",
-			-- its screen's centre, studs along the Backing's width (-8: the left half seen from behind the board)
-			Across = -8,
+			Model = "HonorHatched",
+			Asset = 103604524979878,
+			-- the two boards face each other across the fountain, between the way in from the bridge and the Blacksmith
+			-- (+x) and before the Dungeon portal (-x); behind the Top Slimes board the Blacksmith hid their faces
+			Spot = { x = 66, z = 0 },
+			Screen = { x = 0, y = 7.34, z = -0.54, width = 5.67, height = 6.64 },
 			ScoreStore = "GooLineage_ScoreHatched_v1",
 			NameStore = "GooLineage_ScoreHatchedNames_v1",
 		},
@@ -2506,7 +2516,10 @@ Config.Highscores = {
 			id = "mutations",
 			Folder = "HighscoreMutations",
 			Title = "Most Mutations Found",
-			Across = 8,
+			Model = "HonorMutations",
+			Asset = 134771533050707,
+			Spot = { x = -66, z = 0 },
+			Screen = { x = 0, y = 7.16, z = -0.22, width = 7.02, height = 7.82 },
 			ScoreStore = "GooLineage_ScoreMutations_v1",
 			NameStore = "GooLineage_ScoreMutationsNames_v1",
 		},
