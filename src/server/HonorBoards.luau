@@ -32,9 +32,15 @@ local function place(entry: any, market: Instance)
 		if part:IsA("BasePart") then
 			part.Anchored = true
 			part.CanTouch = false
-			part.Material = (Enum.Material :: any)[if string.sub(part.Name, -4) == "Gold"
+			local key = string.sub(part.Name, #entry.Model + 1)
+			local body = if string.sub(part.Name, -4) == "Gold"
 				then H.GoldMaterial
-				else H.BodyMaterial]
+				else entry.BodyMaterial or H.BodyMaterial
+			part.Material = (Enum.Material :: any)[entry.Materials and entry.Materials[key] or body]
+			local hex = entry.Colours and entry.Colours[key]
+			if hex then
+				part.Color = Color3.fromHex(hex)
+			end
 			pcall(function()
 				(part :: any).CollisionFidelity = Enum.CollisionFidelity.Box
 			end)

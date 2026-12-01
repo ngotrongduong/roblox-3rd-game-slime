@@ -2503,11 +2503,30 @@ Config.Highscores = {
 			Folder = "HighscoreHatched",
 			Title = "Most Slimes Hatched",
 			Model = "HonorHatched",
-			Asset = 103604524979878,
+			-- built in Blender (tools/blender/honor_hatched_build.py), one mesh a colour: the upload keeps no colours, so
+			-- each part <Model><name> is painted from Colours
+			Asset = 99810404649356,
+			Colours = {
+				Gold = "#F6B31F",
+				Cream = "#FBE9C3",
+				Stone = "#DFC49B",
+				EggSpot = "#F27E98",
+				RoofTile = "#2A45B8",
+				Banner = "#E2405C",
+				Slime = "#EE4C84",
+				Wood = "#B0622A",
+				Ink = "#4A1A2C",
+				Glint = "#FFFFFF",
+				Panel = "#2B2125",
+			},
+			-- flat colours, not a texture: Fabric's weave greyed and darkened them in Studio, so the body is smooth and
+			-- only the stone and the wood wear their own material
+			BodyMaterial = "SmoothPlastic",
+			Materials = { Stone = "Limestone", Wood = "Wood" },
 			-- the two boards face each other across the fountain, between the way in from the bridge and the Blacksmith
 			-- (+x) and before the Dungeon portal (-x); behind the Top Slimes board the Blacksmith hid their faces
 			Spot = { x = 66, z = 0 },
-			Screen = { x = 0, y = 7.34, z = -0.54, width = 5.67, height = 6.64 },
+			Screen = { x = 0, y = 7.97, z = -0.71, width = 6.17, height = 7.04 },
 			ScoreStore = "GooLineage_ScoreHatched_v1",
 			NameStore = "GooLineage_ScoreHatchedNames_v1",
 		},
@@ -2523,7 +2542,8 @@ Config.Highscores = {
 			ScoreStore = "GooLineage_ScoreMutations_v1",
 			NameStore = "GooLineage_ScoreMutationsNames_v1",
 		},
-	},
+		-- (any: a board's Colours, BodyMaterial and Materials are its own, so the two rows differ in shape)
+	} :: { any },
 }
 
 -- ===== The plots of a server (src/server/Plots.luau; the owner, 2026-11-02: up to 8 players, a plot each) =====
