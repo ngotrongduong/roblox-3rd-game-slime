@@ -566,7 +566,9 @@ local function place(
 	sideways: boolean? -- in a narrow slot: its longer side runs front to back, `foot` caps the other
 ): Model?
 	local src: Instance? = nil
-	for _, name in { "PropKit", "OwnerKit" } do
+	-- (WildKit and NatureKit are the world's own scenery models, so a prop that wants the tree the valley already grows
+	-- asks for it by the scatter's own name; no name of theirs is also a library name)
+	for _, name in { "PropKit", "OwnerKit", "WildKit", "NatureKit" } do
 		local k = kit(name)
 		if not src and k then
 			src = k:FindFirstChild(key)

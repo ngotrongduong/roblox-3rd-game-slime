@@ -1,5 +1,35 @@
 # Status
 
+## 2026-12-01 — The player chops trees for the Timber the village is built of (the owner: "người chơi thu thập nguyên liệu bằng cách nào"; "Làm luôn"; "họ cầm 1 cây rìu và có action vung rìu chém cây thật khớp cùng với mỗi nhịp")
+
+Step 3 of the build-material plan — the first shippable slice. Steps 1-2 (the five materials, the upgrade gate, the
+balance sim) are commit 7597523.
+
+- **Tier 1, Timber.** 8 tree nodes stand in the Home Vale (`Config.Harvest.Tiers[1]`), each a `Chop` prompt held for
+  4 swings × 0.8 s = 3.2 s, paying 2 Timber and growing back after 90 s. `src/shared/Harvest.luau` holds the rules
+  (`openLevel`, `holdSeconds`, `apartStuds`, `spot`, `chop`) with 7 tests in `tests/spec/harvest.luau`;
+  `src/server/Harvest.luau` stands the nodes, re-checks the distance and pays inside `PlayerData.update`.
+- **The axe, swung on the beat.** The server welds the Stone Axe mesh (`Config.Weapons.Models["axe-wood"]`, 0.9 m) into
+  the right hand and plays Roblox's R15 tool swing (522635514) on the character's own Animator, stretched to 62 % of
+  the beat so the blade lands where the chop sound is. It goes through the Animator because an avatar's joints may be
+  `AnimationConstraint`s, which no script may turn. The player is turned to face the node as the first swing begins.
+  `ProximityPromptService.PromptButtonHoldBegan` never fires on the server, so the client sends `Harvest:FireServer(true
+  / false)` and the server validates it against a standing node within range.
+- **The models.** The nodes wear the valley's own scatter trees (`WildKit.QtCommonTree_1/_3/_5`) at its own 34 studs —
+  the library's `CommonTree` renders its trunk black — and leave `NatureKit.Stump`, 0.84 m high and as wide as the
+  trunk. `PantryStages.place` now looks in `WildKit` and `NatureKit` too (no name clashes; checked in engine). Nodes
+  never stand on Water or Sand, so no tree grows on the beach.
+- **Proved in a MapWork play test (2026-12-01).** A real key-hold on the prompt felled the tree, left the stump, burst
+  the dust and toasted `+2 Timber`; the node grew back and was chopped again. The axe is welded (1.594 × 2.600 × 0.635
+  studs) and the swing cycles once a beat (client `TimePosition` 0.39 0.50 0.50 0.50 0.08 0.22 0.35 0.49). The
+  `scale-checker` agent answered `SCALE OK` for the tree (6.8× the player) and the stump. `tools/check.ps1` → `CHECK OK`
+  (991 tests), `tools/types.ps1` → `TYPES OK`.
+- **Art still missing:** a pickaxe model (none in the weapon set, so tiers 2-5 would swing empty-handed — they stand no
+  nodes yet), a wood-chip burst texture (the dust stands in), and the five build-material icons
+  (`ConfigDungeon.luau:1539-1543`, `icon = ""`).
+- **Not done here:** plan steps 4-6 — tiers 2-5 and the Forge's pickaxe ladder, the squads' region drops in
+  `WorldPacks.loot` / `Config.World.Reward`, the gate notice board. **Not verified:** not published; phones.
+
 ## 2026-12-01 — Livestock in the pasture's three paddocks (the owner: "trong làng còn có 3 khu farm plot có thể dùng để chăn nuôi gia súc, sẽ có sản phẩm là thịt có thể dùng để nấu ăn"; "Làm ngay")
 
 - Three paddocks, each bought once with coins at its own village level and then giving meat on its own clock for

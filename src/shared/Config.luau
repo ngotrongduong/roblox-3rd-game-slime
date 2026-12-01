@@ -1419,6 +1419,30 @@ Config.Village = {
 Config.Harvest = {
 	SwingSeconds = 0.8,
 	TierLevels = 10,
+	-- the folder the nodes stand in, and the event that tells one player what they just took
+	Folder = "HarvestNodes",
+	Remote = "Harvest",
+	PromptRangeStuds = 14,
+	-- tries at one node's spot before it is left out of the world. A try picks a cell anywhere on the plan and throws it
+	-- away unless it falls in the tier's own region, so most of them are spent before one counts.
+	Tries = 6000,
+	-- the burst where a node falls. A wood-chip texture of its own is still missing, so the dust stands in, wearing the
+	-- node's own colour.
+	Burst = "burst.cghow_dust_shockwave",
+	-- The tool in the player's hand and one swing of it (the owner, 2026-12-01: "người chơi khi thực hiện việc chặt cây
+	-- thì họ cầm 1 cây rìu và có action vung rìu chém cây thật khớp cùng với mỗi nhịp"). server/Harvest puts the tool in
+	-- the right hand and plays the swing on the character's own Animator, so every player in the world sees it and it
+	-- works on any rig (an avatar's joints may be AnimationConstraints, which no script may turn by hand).
+	Swing = {
+		-- Roblox's own R15 tool swing: the arm goes over the shoulder and comes down, which is the chop. It is stretched
+		-- to SwingShare of a beat, so one swing a beat and the blade lands at the end of it - where the chop sound is.
+		Animation = 522635514,
+		SwingShare = 0.62,
+		-- the tool in the fist: where its middle sits from the right hand's own middle (studs, the hand's frame) and how
+		-- it is turned there, so the handle runs through the fist and the head stands clear
+		GripOffset = { 0, -0.9, -0.2 },
+		GripTurn = { -100, 0, 0 },
+	},
 	Tiers = {
 		{
 			item = "timber",
@@ -1426,9 +1450,27 @@ Config.Harvest = {
 			walkSeconds = 12,
 			hits = 4,
 			yield = 2,
-			nodes = 14,
+			-- what the Home Vale really fits at this spacing, counted in a play test 2026-12-01 (the first pass asked
+			-- for 14; the region is not that big). 7 or 8 of them find a spot, by where the spots fall; even at 7 the
+			-- patch grows back faster than a player can swing (560/h against 474/h), so the hours material_road
+			-- settled do not move.
+			nodes = 8,
 			respawnSeconds = 90,
 			dropPerFight = 1,
+			-- the models one node wears (kit keys, one picked a node) and what is left standing while it grows back.
+			-- They are the valley's own scatter trees (tools/world/build_scatter.luau), at the 34 studs it gives them,
+			-- so a tree a player may chop is the tree beside it; the library's own CommonTree renders its trunk black.
+			-- The stump is knee high (0.84 m) and as wide as the trunk it is cut from.
+			kit = { "QtCommonTree_1", "QtCommonTree_3", "QtCommonTree_5" },
+			height = 34,
+			stump = "Stump",
+			stumpHeight = 2.4,
+			burstColour = { 122, 86, 54 },
+			action = "Chop",
+			object = "Timber Tree",
+			-- the Stone Axe of the owner's own weapon set (Config.Weapons.Models["axe-wood"]), at the length of a real
+			-- felling axe (0.9 m) rather than the slime's
+			tool = { mesh = 82094551334869, texture = "rbxassetid://99476749570444", lengthStuds = 2.6 },
 		},
 		{
 			item = "clay",
@@ -1439,6 +1481,18 @@ Config.Harvest = {
 			nodes = 10,
 			respawnSeconds = 300,
 			dropPerFight = 4,
+			-- (no model chosen yet, so no bank stands in the world: a tier with an empty kit is left out)
+			kit = {},
+			height = 0,
+			stump = "",
+			stumpHeight = 0,
+			burstColour = { 176, 108, 74 },
+			action = "Dig",
+			object = "Clay Bank",
+			-- (the pickaxe the owner asked for, 2026-12-01: "khi nào khai thác quặng bằng cuốc cũng như vậy". No model of
+			-- one exists yet - the weapon set has no pickaxe - so these four swing empty-handed until it does; a tool
+			-- with no mesh is simply not held.)
+			tool = { mesh = 0, texture = "", lengthStuds = 2.4 },
 		},
 		{
 			item = "stone",
@@ -1449,6 +1503,14 @@ Config.Harvest = {
 			nodes = 8,
 			respawnSeconds = 600,
 			dropPerFight = 1.5,
+			kit = {},
+			height = 0,
+			stump = "",
+			stumpHeight = 0,
+			burstColour = { 150, 150, 152 },
+			action = "Mine",
+			object = "Boulder",
+			tool = { mesh = 0, texture = "", lengthStuds = 2.4 },
 		},
 		{
 			item = "copper",
@@ -1459,6 +1521,14 @@ Config.Harvest = {
 			nodes = 6,
 			respawnSeconds = 1200,
 			dropPerFight = 0.6,
+			kit = {},
+			height = 0,
+			stump = "",
+			stumpHeight = 0,
+			burstColour = { 196, 120, 62 },
+			action = "Mine",
+			object = "Copper Vein",
+			tool = { mesh = 0, texture = "", lengthStuds = 2.4 },
 		},
 		{
 			item = "marble",
@@ -1469,6 +1539,14 @@ Config.Harvest = {
 			nodes = 5,
 			respawnSeconds = 2700,
 			dropPerFight = 0.3,
+			kit = {},
+			height = 0,
+			stump = "",
+			stumpHeight = 0,
+			burstColour = { 226, 224, 218 },
+			action = "Mine",
+			object = "Marble Block",
+			tool = { mesh = 0, texture = "", lengthStuds = 2.4 },
 		},
 	},
 }
