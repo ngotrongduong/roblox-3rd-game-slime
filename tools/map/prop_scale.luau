@@ -137,6 +137,10 @@ local SIZES: { { any } } = {
 	{ "Plant", 0.2, 1.5 },
 	{ "Bucket", 0.25, 0.5 },
 	{ "Sign", 1, 3 },
+	-- (the pasture's livestock, 2026-12-01: a real hen, pig and cow at the withers; Config.Pens.height places them)
+	{ "PfHen", 0.4, 0.8 },
+	{ "PfPig", 0.7, 1.0 },
+	{ "PfCow", 1.3, 1.7 },
 }
 -- names that stand for a whole small building: under a quarter of the house they read as toys
 local BUILDING = { "Shelter", "Shed", "Hut", "Canopy", "Gazebo", "Silo" }
@@ -151,9 +155,14 @@ local changed = ServerStorage.VillageEvents.AreaLevelChanged
 local function frameOf(): CFrame
 	local floor = area:FindFirstChild("Floor") or area:FindFirstChild("PenFloor")
 	if not floor then
+		local shared = game:GetService("ReplicatedStorage").Shared
+		local groundY = require(shared.Config).Map.GroundY or 2
+		if not area:IsA("PVInstance") then
+			-- (a holder with no part of its own, like the pasture's Pens folder: the plot's own frame is the yardstick)
+			return require(shared.Layout).plotFrame(plotN) * CFrame.new(0, groundY, 0)
+		end
 		-- (the pond has no floor part: its lawn is the village's ground)
 		local pivot = area:GetPivot()
-		local groundY = require(game:GetService("ReplicatedStorage").Shared.Config).Map.GroundY or 2
 		return CFrame.new(pivot.X, groundY, pivot.Z) * pivot.Rotation
 	end
 	return CFrame.new(floor.Position.X, floor.Position.Y + floor.Size.Y / 2, floor.Position.Z) * floor.CFrame.Rotation
@@ -206,10 +215,17 @@ local function measure(level: number): { string }
 	table.insert(out, string.format("L%d house %.1f studs = %.1f m", level, house, house / METRE))
 	local props: { [string]: { BasePart } } = {}
 	local n = 0
-	for _, holder in { area, stage } do
+	-- the pasture's paddocks keep their animals one level deeper (Pens/Pen_Hen/PfHen), so each one is a holder too
+	local holders: { Instance? } = { area, stage }
+	for _, d in area:GetChildren() do
+		if d:IsA("Model") and d.Name:find("^Pen_") then
+			table.insert(holders, d)
+		end
+	end
+	for _, holder in holders do
 		if holder then
 			for _, d in holder:GetChildren() do
-				if d:IsA("Model") and d ~= stage then
+				if d:IsA("Model") and d ~= stage and not d.Name:find("^Pen_") then
 					local parts = {}
 					for _, p in d:GetDescendants() do
 						if visible(p) then

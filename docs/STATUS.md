@@ -20,9 +20,17 @@
   below the pasture's step; buying the Hen paddock printed `pens: Mue_you bought the Hen paddock for 800`; the gate
   turned to `Collect 1 Poultry` 300 s later, and collecting took the storehouse's poultry from 58 to 59 and the sign
   back to `Growing`. The recipe (debug presets, pressing a world prompt) is now step 5-6 of skill `village-playtest`.
-- **Not verified:** no `SCALE OK`, and no animal is visible in game — the 17 mesh rows are still `mesh = 0`. The
-  upload needs a Studio whose place is saved to Roblox (`persistedToCloud`); both open places are local files, so
-  `tools/kit/upload_village_pieces.js` answers "Scope 'asset:read' has not been granted". Not published.
+- The three models are uploaded (the owner opened the cloud place for it: `upload_village_pieces.js` needs a Studio
+  whose place is saved to Roblox). `art/models/village_ids.json` and `ConfigPolyforkKit` carry the real mesh ids —
+  cow 92723544943779, hen 104964467306507, pig 83588924191131 — so the animals now stand in the paddocks.
+- Seen in Play and measured: the ring was pulled in to 5-8 studs and the animals moved to the near strip (the first
+  try put a pig in the brook); worst fence clearance 0.93 m, nearest brook 6.32 m. `tools/map/prop_scale.luau` was
+  taught to reach a folder-rooted group (`Plot1/Pens/Pen_*`) and given the three animal bands; proved with a control
+  (a hen scaled 3x printed `TOO BIG`). The probe reads `ok` on all nine animals, and the `scale-checker` agent
+  answers **`SCALE OK`** ("Pig now 0.9 m ... Cow 1.5 m ... Hen 0.7 m ... hen < pig < cow reads at a glance"). Its one
+  finding — the pig read as bulky as a cow at 1.1 — is fixed: `Config.Pens` pig `height = 0.9`, band tightened to
+  0.7-1.0.
+- **Not verified:** not published; the dishes' effects not watched in a fight; phones.
 
 ## 2026-12-01: PUBLISHED, commit 2ee5ce4 is live
 

@@ -5129,5 +5129,40 @@
 			"PfWildflowers_Paint": 92303428161924,
 			"PfWildflowers_Paint2": 96883535562167
 		}
+	},
+	"PfCow": {
+		"model": 92723544943779,
+		"texture": 0,
+		"pieces": {
+			"PfCow_Paint": 136515948175130,
+			"PfCow_Paint2": 115431697932589,
+			"PfCow_White": 107314842750155,
+			"PfCow_Wood": 73366492704813,
+			"PfCow_Wood2": 74528774836410,
+			"PfCow_Wood3": 91408517099030
+		}
+	},
+	"PfHen": {
+		"model": 104964467306507,
+		"texture": 0,
+		"pieces": {
+			"PfHen_Paint": 122461546160135,
+			"PfHen_Paint2": 127384603153771,
+			"PfHen_Paint3": 125881456542201,
+			"PfHen_Paint4": 87107218604746,
+			"PfHen_Wood": 80051954969855
+		}
+	},
+	"PfPig": {
+		"model": 83588924191131,
+		"texture": 0,
+		"pieces": {
+			"PfPig_Paint": 120063704837622,
+			"PfPig_Paint2": 127507967534607,
+			"PfPig_Paint3": 115432729470867,
+			"PfPig_Wood": 114472133643245,
+			"PfPig_Wood2": 78175846990813,
+			"PfPig_Wood3": 72689038778103
+		}
 	}
 }

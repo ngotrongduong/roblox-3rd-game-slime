@@ -1505,7 +1505,8 @@ Config.Pens = {
 		{
 			animal = "Pig",
 			kit = "PfPig",
-			height = 1.1,
+			-- (the shoulder of a real adult pig; at 1.1 the scale-checker read it as bulky as a cow, 2026-12-01)
+			height = 0.9,
 			meat = "pork",
 			dish = "porkBun",
 			villageLevel = 20,

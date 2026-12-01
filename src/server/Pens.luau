@@ -50,7 +50,8 @@ local function stock(pen: Pen)
 	local def = C.Pens[pen.index]
 	for k = 1, def.animals do
 		local turn = (k / def.animals) * math.pi * 2
-		local reach = 6 + (k % 2) * 4
+		-- (a ring small enough that even a cow, 6.7 studs long, keeps clear of the paddock's 28-stud-wide fences)
+		local reach = 5 + (k % 2) * 3
 		local model = PantryStages.place(
 			pen.model,
 			pen.frame,
@@ -179,6 +180,9 @@ function PensServer.attach(parent: Instance, plot: number, frame: CFrame): (numb
 			post = post,
 			prompt = prompt,
 			frame = frame,
+			-- the near strip, between the gate and the brook (z -103..-97 of the village plan), where the paddock's
+			-- hay and water trough stand: the far half is the brook and the shelters, and an animal in the water
+			-- reads as a mistake
 			middle = Vector2.new(xc, z0 + 16),
 			stocked = false,
 			level = 0,
