@@ -40,7 +40,9 @@ the eras, lamps and paths too, many decorations a level, each placed, turned and
   MarbleBench), one beside each path facing it and two facing the fountain from the gate side.
 - Level 3: 8 more lamps on the paths' far halves.
 - Level 4: market stalls round the plaza, one more each era (FlowerCart, FruitStall, IceCreamCart,
-  BakeryKiosk, GooVending), the older ones stay; a notice board inside the gate and one at the plaza.
+  BakeryKiosk, GooVending), the older ones stay; the notice board on the plaza, in a path gap facing
+  the fountain (the owner, 2026-12-02: the middle of the village, where there is room), carrying the
+  card that says what the village is being built of and where it comes from (shared/NoticeBoard).
 - Level 5: garden pieces in the path gaps (two, four from era 3, the newest and the one before by
   turns) and eight flower planters lining the gate path.
 - Levels 6-10: plaza paving, path paving, fence walls, fence pillars, gate each move up one tier.

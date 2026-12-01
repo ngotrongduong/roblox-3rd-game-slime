@@ -1,5 +1,43 @@
 # Status
 
+## 2026-12-02 — The village notice board (the owner: "Làm bảng tin"; "bảng tin cho vào khu giữa trung tâm làng đi")
+
+The last step of the build-material plan. The board has stood in the village since the village was built and said
+nothing at all; now it is the one place that tells a player where a material comes from.
+
+- **Four lines, no table** (`src/shared/NoticeBoard.luau`, pure, `tests/spec/notice_board.luau`): what the village is
+  being built of now (`Village.upgradeMaterial`, the same material the upgrade pad asks for), what to break for it and
+  in which land — in the node's own prompt words, so the board and the thing out in the grass say the same ("Dig Clay
+  Banks in the Sunny Meadow") — the material the next era wants and the village level it opens at, and the line that
+  says a squad sent there brings it home too. No amounts: the pad already says what a step costs.
+  **The one level of each era that asks for a material the player may not break yet** (10, 20, 30, 40 — the era turns
+  one level before `Harvest.openLevel`) says `Yours to break at village level N` instead, because until then the
+  squads really are the only way, which is how the first clay, stone, copper and marble come home.
+- **It is read as a card, not as paint on the board.** The first pass wrote the lines on the board itself with a
+  SurfaceGui; at the game's camera distance on a phone that came out a pixel or two high. It is now a BillboardGui
+  sized in screen pixels (the owner's standing rule for world labels), on an invisible anchor 1.6 studs over the
+  board's top, hidden beyond 60 studs so it is not clutter from across the village.
+- **It stands on the plaza, not at the gate** (the owner, mid-job: "bảng tin cho vào khu giữa trung tâm làng đi, khu
+  đó có nhiều chỗ trống") — in a path gap with no seating nook, facing the centrepiece, so a player coming up the gate
+  avenue reads its face. `docs/areas/village.md` said "one inside the gate and one at the plaza"; now there is the
+  plaza's, and the community green keeps its own in eras 1-2.
+- **The boards were lecterns and are now boards.** `NOTICE_FOOT` was 3.6 for four of the five eras, and the foot, not
+  the height, was what really sized the model: era 2 came out 1.24 m, the kiosk 1.5 m, the holoboard 1.4 m. (The scale
+  checker caught the same fault on the signpost on 2026-11-25 and only that one was fixed.) Measured in play after the
+  change, against a 1.75 m player: Signpost 2.31 m, NoticeBoard 2.10 m, ClockPost 3.85 m, InfoKiosk 2.45 m,
+  HoloBoard 2.80 m on a 3.37 x 3.34 m base. The last three are the scale checker's own numbers: a clock post is never
+  shorter than the street lamp beside it (3.22 m), an info totem is read standing, and a display board cannot be the
+  smallest thing on the marble plaza. It answered `SCALE OK` on the re-check, with the era-5 board clearing its
+  nearest neighbour by 2.4 m.
+- **Proved in a MapWork play test (2026-12-02),** all five eras' boards built and read from the game's own camera:
+  era 1 "The village is built of Timber / Chop Timber Trees in the Home Vale / Clay from village level 11", era 2
+  Clay / Sunny Meadow / Stone from 21, era 3 Stone / Mushroom Grove / Copper from 31, era 4 Marble / "Yours to break
+  at village level 41", era 5 Marble / Frozen Ice / "Every land is yours to work".
+  `tools/check.ps1` → `CHECK OK` (999 tests), `tools/types.ps1` → `TYPES OK`.
+- **Not done:** the plan's "today's remaining allowance" line — the daily allowance was never built, so there is no
+  number to show; and the five build materials still have no icons (`ConfigDungeon.luau`, `icon = ""`), which the card
+  would wear beside its lines. **Not verified:** not published; phones.
+
 ## 2026-12-02 — The squads bring the build material home (the owner: "Squad kiếm nguyên liệu")
 
 Step 5 of the build-material plan. The player's own hands are the two entries below; this is the other half of every

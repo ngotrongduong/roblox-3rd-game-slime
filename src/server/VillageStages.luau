@@ -13,7 +13,7 @@
 --                        lamp, a flower pot), the picnic green and the community green
 --   level 3              the lamp posts in the era's style, and eight more along the paths' far halves
 --   level 4              the market street (one stall more every era, the older ones stay) and
---                        the notice board at the gate
+--                        the notice board on the plaza
 --   level 5              the gardens: one garden piece of each era so far, and planters lining
 --                        the gate avenue
 --                        (what levels 2-5 add stays in every later era: never smaller; before its
@@ -34,6 +34,7 @@ local VillageGreenery = require(script.Parent.VillageGreenery)
 local VillagePlan = require(game:GetService("ReplicatedStorage").Shared.VillagePlan)
 local ServerStorage = game:GetService("ServerStorage")
 local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
+local NoticeBoard = require(game:GetService("ReplicatedStorage").Shared.NoticeBoard)
 
 local VillageStages = {}
 
@@ -100,9 +101,15 @@ local BENCHES = { "LogBench", "ParkBench", "IronBench", "PfParkBench", "MarbleBe
 local BENCH_HEIGHT = { 1.8, 2.7, 2.7, 2.7, 2.8 }
 local BENCH_FOOT = { 4.4, 4.4, 4.4, 5.2, 4.4 }
 local NOTICES = { "Signpost", "NoticeBoard", "ClockPost", "InfoKiosk", "HoloBoard" }
--- (the signpost 2.3 m, its boards over a person's eye: at 1.4 m it read as a toy, the scale checker, 2026-11-25)
-local NOTICE_HEIGHT = { 6.6, 4.6, 8, 5.2, 5.4 }
-local NOTICE_FOOT = { 6, 3.6, 3.6, 3.6, 3.6 }
+-- (the signpost 2.3 m, its boards over a person's eye: at 1.4 m it read as a toy, the scale checker, 2026-11-25.
+-- The other four were left at a foot of 3.6, which is what really set their size - the era 2 board came out 1.24 m,
+-- the kiosk 1.5 and the holoboard 1.4, all of them lecterns. A board a village reads standing is 2.1 m, so each foot
+-- is now wide enough for its model to reach the height asked for; measured in play, 2026-12-02)
+-- (and the scale checker's three on the new sizes, 2026-12-02: a clock post is never shorter than the street lamp
+-- beside it, so era 3 is 3.85 m; an info totem is read standing, 2.45 m; and a display board on the marble plaza
+-- cannot be the smallest thing in the square, 2.80 m)
+local NOTICE_HEIGHT = { 6.6, 6, 11, 7, 8 }
+local NOTICE_FOOT = { 6, 6.2, 3.6, 6.1, 8 }
 -- (the first three eras' pieces are the Polyfork ones the owner approved, 2026-11-25, for the birdbath, the cone
 -- topiary and the sundial: a birdhouse on its post 1.8 m, a flower bed 1 x 1 m and 0.4 m high, a stone well 1.6 m
 -- across and 1.86 m to its beam; the old ones stand in while their meshes have not loaded)
@@ -342,6 +349,69 @@ end
 
 -- The village's layer for a level. `village` is the plot's Village model (paving, well, gate,
 -- fence, lamps); `frame` is the plot's frame at the ground's top.
+-- The village's notice on the board on the plaza (the owner, 2026-12-02: "Làm bảng tin"; the words are
+-- shared/NoticeBoard): a parchment card over the board's own panel, a BillboardGui sized in Offset pixels so it is
+-- the same size on a phone as on a screen (the owner's rule for world labels) and can be read from where the player
+-- stands. Letters painted on the board itself could not be: the boards are a metre and a quarter tall, so at the
+-- game's camera distance the lines came out a pixel or two high on a phone. It shows only inside NOTICE_READ studs,
+-- so it is not clutter from across the village, and every era's board being a different model, the card is measured
+-- from the one it belongs to.
+local NOTICE_PAPER = Color3.fromRGB(246, 236, 207)
+local NOTICE_INK = Color3.fromRGB(74, 54, 38)
+local NOTICE_FADED = Color3.fromRGB(124, 104, 86)
+local NOTICE_CARD = Vector2.new(300, 116) -- the card on screen, in pixels
+local NOTICE_READ = 60 -- studs: beyond this the card hides
+local function nailNotice(model: Model, level: number)
+	local pivot, size = model:GetBoundingBox()
+	local notice = NoticeBoard.notice(level)
+	-- over the board's top edge, not on its panel: a card standing on the panel is cut into by the board's own frame
+	-- (seen in play, 2026-12-02), and these boards are small enough that the card would hide the whole of one
+	local at = pivot.Position + Vector3.new(0, size.Y * 0.5 + 1.6, 0)
+	local anchor = part(model, "Notice", Vector3.new(0.2, 0.2, 0.2), CFrame.new(at), NOTICE_PAPER)
+	anchor.Transparency = 1
+	anchor.CanCollide = false
+	anchor.CanQuery = false
+	anchor.CanTouch = false
+	local gui = Instance.new("BillboardGui")
+	gui.Name = "NoticeCard"
+	gui.Adornee = anchor
+	gui.Size = UDim2.fromOffset(NOTICE_CARD.X, NOTICE_CARD.Y)
+	gui.AlwaysOnTop = false
+	gui.LightInfluence = 0
+	gui.MaxDistance = NOTICE_READ
+	gui.Parent = anchor
+	local back = Instance.new("Frame")
+	back.Name = "Paper"
+	back.Size = UDim2.fromScale(1, 1)
+	back.BackgroundColor3 = NOTICE_PAPER
+	back.BorderSizePixel = 0
+	back.Parent = gui
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 8)
+	corner.Parent = back
+	-- a line of the notice, `top` pixels down the card and `high` tall: the letters fill the line and shrink when the
+	-- words are long, never below where they stop being letters
+	local function line(text: string, top: number, high: number, colour: Color3, bold: boolean)
+		local label = Instance.new("TextLabel")
+		label.BackgroundTransparency = 1
+		label.Position = UDim2.fromOffset(10, top)
+		label.Size = UDim2.fromOffset(NOTICE_CARD.X - 20, high)
+		label.TextScaled = true
+		label.Font = if bold then Enum.Font.FredokaOne else Enum.Font.Gotham
+		label.TextColor3 = colour
+		label.Text = text
+		label.Parent = back
+		local limit = Instance.new("UITextSizeConstraint")
+		limit.MinTextSize = 10
+		limit.MaxTextSize = high - 3
+		limit.Parent = label
+	end
+	line(notice.title, 8, 28, NOTICE_INK, true)
+	line(notice.where, 38, 26, NOTICE_INK, false)
+	line(notice.later, 64, 24, NOTICE_FADED, false)
+	line(notice.footer, 88, 22, NOTICE_FADED, false)
+end
+
 function VillageStages.build(village: Instance, frame: CFrame, level: number): Model
 	local era, s, tiers = VillageStages.state(level)
 	-- what a level step of the era adds stays in every later era (the owner: the village never gets
@@ -1039,7 +1109,14 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 		-- and straight over the lane at its ends
 		bunting(L[1], R[1], 10)
 		bunting(L[3], R[3], 10)
-		put(NOTICES[em], Vector3.new(9.5, 0, -HALF + 10), Vector3.new(-1, 0, 0), NOTICE_HEIGHT[em], NOTICE_FOOT[em])
+		-- the notice board on the plaza, not at the gate (the owner, 2026-12-02: "bảng tin cho vào khu giữa trung tâm
+		-- làng đi, khu đó có nhiều chỗ trống"): on the plaza's paving in the path gap across from the gate, one of the
+		-- four with no seating nook (NOOKS), facing the centrepiece, so a player coming up the avenue reads its face
+		local gap = dirOf(GAPS[1])
+		local board = put(NOTICES[em], gap * (plazaR - 2.5), -gap, NOTICE_HEIGHT[em], NOTICE_FOOT[em])
+		if board then
+			nailNotice(board, level)
+		end
 	end
 
 	-- ===== level 5: the garden pieces behind the nooks and in the back gaps, each kind once (the
