@@ -246,6 +246,13 @@ local function itemPicture(parent: Instance, item: Item, size: number, props: Ui
 		return UiFood.icon(parent, item.id, size, props)
 	elseif item.kind == "potion" then
 		return UiKit.icon(parent, "potion_" .. item.id, size, props)
+	elseif item.kind == "pass" then
+		-- a game pass: the picture of its Robux list entry (the owner's gift)
+		for _, product in Config.Robux.Products do
+			if product.key == item.id then
+				return UiKit.icon(parent, product.icon, size, props)
+			end
+		end
 	end
 	return UiDungeon.dropIcon(parent, item.id, size, props)
 end
@@ -398,6 +405,32 @@ end
 UiRewards.fromObject = fromObject
 UiRewards.pictures = pictures
 UiRewards.claim = claim
+
+-- The owner's gift (UiEvents, from the AdminGiftNotice the server sets): its words in a toast, then the chest sound and the prize
+-- card with a picture and a number for each part { kind, id, count } (shared/AdminGift.parts). A luck, gold or hatch part counts
+-- minutes of that potion.
+function UiRewards.gift(words: any, parts: any)
+	local reward: Reward = { coins = 0, luck = 0, spins = 0, items = {} }
+	for _, part in if type(parts) == "table" then parts else {} do
+		local count = math.max(1, num(part.count))
+		local kind = part.kind
+		if kind == "coins" then
+			reward.coins = count
+		elseif kind == "spins" then
+			reward.spins = count
+		elseif kind == "luck" then
+			reward.luck = count
+		elseif kind == "gold" or kind == "hatch" then
+			table.insert(reward.items, { kind = "potion", id = tostring(kind), count = count })
+		elseif type(part.id) == "string" then
+			table.insert(reward.items, { kind = tostring(kind), id = part.id, count = count })
+		end
+	end
+	UiKit.toast(if type(words) == "string" then words else Config.Admin.NoticeText, "welcome_gift")
+	SoundKit.play("chest")
+	-- (the toast and the card share one place: the card comes as the toast goes)
+	task.delay(U.ToastSeconds, showPrize, reward, true)
+end
 
 -- ===== tiles, rows and lists =====
 

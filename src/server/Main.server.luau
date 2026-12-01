@@ -6,6 +6,7 @@ local StarterPlayer = game:GetService("StarterPlayer")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local FarmSave = require(ReplicatedStorage.Shared.FarmSave)
+local Admin = require(script.Parent.Admin)
 local Analytics = require(script.Parent.Analytics)
 local Arena = require(script.Parent.Arena)
 local AreaUpgrade = require(script.Parent.AreaUpgrade)
@@ -14,6 +15,7 @@ local DungeonPortal = require(script.Parent.DungeonPortal)
 local EventClock = require(script.Parent.EventClock)
 local Feedback = require(script.Parent.Feedback)
 local Guide = require(script.Parent.Guide)
+local Highscores = require(script.Parent.Highscores)
 local Leaderboard = require(script.Parent.Leaderboard)
 local LibraryKit = require(script.Parent.LibraryKit)
 local Matte = require(script.Parent.Matte)
@@ -68,6 +70,10 @@ Feedback.start()
 
 -- The Market's leaderboard reads the loaded farms and sends the best slime of each player to its stores.
 Leaderboard.start()
+Highscores.start()
+
+-- The owner's admin panel: gifts and events, for his account only (after the profiles it grants into).
+Admin.start()
 
 -- The Arena: its remote, the ladder's leader ticks and the matches in flight (after the profiles it reads).
 Arena.start()

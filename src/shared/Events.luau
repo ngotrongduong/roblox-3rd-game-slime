@@ -14,6 +14,36 @@ function Events.forceRainbow(untilTime: number)
 	forcedUntil = untilTime
 end
 
+-- Fast Hatch has no clock: only the owner's admin panel starts it (module state like forceRainbow, set by server/Admin).
+local fastUntil = 0
+
+function Events.forceFastHatch(untilTime: number)
+	fastUntil = untilTime
+end
+
+-- (active, endsAt): whether Fast Hatch runs at `now`.
+function Events.fastHatch(now: number): (boolean, number?)
+	if now < fastUntil then
+		return true, fastUntil
+	end
+	return false, nil
+end
+
+-- The events the admin started, as the stores keep them: { rainbow = end time, fastHatch = end time } (0 or absent: none).
+-- The one place a record is read into the running state, so a message and a poll do the same thing. A field the record does
+-- not have leaves that event as it is (Studio's debug menu may be running a Rainbow Hour of its own).
+function Events.applyAdmin(record: any)
+	if type(record) ~= "table" then
+		return
+	end
+	if type(record.rainbow) == "number" then
+		Events.forceRainbow(record.rainbow)
+	end
+	if type(record.fastHatch) == "number" then
+		Events.forceFastHatch(record.fastHatch)
+	end
+end
+
 -- (active, endsAt, nextAt): whether Rainbow Hour runs at `now`, when it ends (nil when not), and when the next one starts.
 function Events.rainbow(now: number): (boolean, number?, number)
 	local R = Config.Events.RainbowHour

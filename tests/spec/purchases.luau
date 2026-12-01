@@ -691,10 +691,7 @@ return function(T)
 		T.ok(result.ok and result.migrated)
 		T.eq(result.data.coins, 777)
 		T.same(result.data.boosts, { gold = 0, hatch = 0 })
-		T.same(
-			result.data.robux,
-			{ receipts = {}, passes = {}, starterBought = false, rerolls = 0, savers = 0, drinks = 0, hatchAlls = 0 }
-		)
+		T.same(result.data.robux, FarmState.newRobux())
 		T.eq(#result.data.teams, 6)
 		T.same(result.data.teams[1].members, { "s1", "s2" })
 		T.eq(result.data.teams[1].repeatOn, true)
@@ -730,10 +727,7 @@ return function(T)
 		farm.boosts, farm.robux = "x", 7
 		local blank: any = FarmState.repair(farm, NOW)
 		T.same(blank.boosts, { gold = 0, hatch = 0 })
-		T.same(
-			blank.robux,
-			{ receipts = {}, passes = {}, starterBought = false, rerolls = 0, savers = 0, drinks = 0, hatchAlls = 0 }
-		)
+		T.same(blank.robux, FarmState.newRobux())
 		T.eq(#FarmState.repair(farm, NOW).teams, 6)
 	end)
 end

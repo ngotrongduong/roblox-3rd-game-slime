@@ -113,7 +113,7 @@ end
 -- ===== effects =====
 
 -- Eggs already in their clock hatch `factor` times faster from now on (a hatch boost that starts while they are growing).
-local function speedUpEggs(farm: Farm, now: number, factor: number)
+function Products.speedUpEggs(farm: Farm, now: number, factor: number)
 	if factor <= 1 then
 		return
 	end
@@ -172,7 +172,22 @@ function Products.setPass(farm: Farm, key: string, owned: boolean, now: number):
 	end
 	if owned and product.vip then
 		-- (a Hatch Potion already running has sped them up once: only the VIP's own factor is added)
-		speedUpEggs(farm, now, Config.Robux.HatchFactorVip)
+		Products.speedUpEggs(farm, now, Config.Robux.HatchFactorVip)
+	end
+	return true
+end
+
+-- The owner's gift of a pass (not a Roblox pass: the same perk, kept in robux.gifted so the join check never takes it away and
+-- a receipt is never confused with it). False when it is not a pass or was already gifted.
+function Products.giftPass(farm: Farm, key: string, now: number): boolean
+	local product = Products.get(key)
+	if not product or product.kind ~= "pass" or farm.robux.gifted[key] then
+		return false
+	end
+	local had = Boosts.owns(farm, key)
+	farm.robux.gifted[key] = true
+	if product.vip and not had then
+		Products.speedUpEggs(farm, now, Config.Robux.HatchFactorVip)
 	end
 	return true
 end
@@ -198,7 +213,7 @@ function Products.grant(farm: Farm, key: string, now: number): (boolean, string)
 		local running = Boosts.active(farm, kind, now)
 		local ends = Boosts.addPotion(farm, kind, product.minutes * 60, now)
 		if kind == "hatch" and not running then
-			speedUpEggs(farm, now, Config.Robux.HatchFactorPotion)
+			Products.speedUpEggs(farm, now, Config.Robux.HatchFactorPotion)
 		end
 		return true, kind .. " potion until " .. ends
 	elseif product.effect == "energy" then

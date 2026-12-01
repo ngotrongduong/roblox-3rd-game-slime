@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
+local UiAdmin = require(script.Parent.UiAdmin)
 local UiFood = require(script.Parent.UiFood)
 local UiKit = require(script.Parent.UiKit)
 
@@ -240,6 +241,8 @@ function UiHud.start(
 		Visible = false,
 	})
 	edge = group
+	-- The owner's admin panel button (UiAdmin): shown only to the player the server marked IsAdmin.
+	UiAdmin.attach(group)
 	-- The owner's debug menu button: Studio only. Found by name and not required at the top, because the publish build removes
 	-- the module (tools/build_publish.luau) and the published game must start without it.
 	if RunService:IsStudio() then

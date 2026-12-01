@@ -64,6 +64,9 @@ return {
 		potion_luck = 125363840422006,
 		potion_gold = 88033178692091,
 		potion_hatch = 72802531338833,
+		-- ChatGPT, 2026-12-01: the owner's admin button (crown on crossed tools) and the Fast Hatch event (a racing egg)
+		admin_tools = 80415739100058,
+		fast_hatch = 94119211095869,
 		-- The two egg potions (the owner's own art, 2026-12-01): a crowned rainbow flask, a red flask with a muscle badge
 		-- (its badge's arm redrawn by ChatGPT at the owner's word, 2026-12-01: art/icons/potion_stat_v2.png)
 		potion_mutation = 92024720342360,

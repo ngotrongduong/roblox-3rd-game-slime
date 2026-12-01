@@ -5,20 +5,19 @@
 -- end times (`farm.boosts.gold` / `.hatch`, and `farm.luckPotionUntil` for the luck potion that the rewards also pay).
 -- The farm is typed loosely on purpose: hand-built farms of older specs have none of these fields and mean "nothing owned".
 local Config = if script then require(script.Parent.Config) else require("./Config")
+local Events = if script then require(script.Parent.Events) else require("./Events")
 
 local Boosts = {}
 
-local function passes(farm: any): { [string]: boolean }
-	local robux = farm.robux
-	if type(robux) == "table" and type(robux.passes) == "table" then
-		return robux.passes
-	end
-	return {}
-end
-
--- Whether the farm's owner has the pass `key` (Config.Robux.Products, kind "pass").
+-- Whether the farm's owner has the pass `key` (Config.Robux.Products, kind "pass"): bought (robux.passes, what Roblox said)
+-- or given by the owner's admin panel (robux.gifted, which the join-time Roblox check never touches).
 function Boosts.owns(farm: any, key: string): boolean
-	return passes(farm)[key] == true
+	local robux = farm.robux
+	if type(robux) ~= "table" then
+		return false
+	end
+	return (type(robux.passes) == "table" and robux.passes[key] == true)
+		or (type(robux.gifted) == "table" and robux.gifted[key] == true)
 end
 
 function Boosts.isVip(farm: any): boolean
@@ -100,6 +99,9 @@ function Boosts.hatchFactor(farm: any, now: number): number
 	end
 	if Boosts.active(farm, "hatch", now) then
 		factor *= Config.Robux.HatchFactorPotion
+	end
+	if Events.fastHatch(now) then
+		factor *= Config.Events.FastHatch.Factor
 	end
 	return factor
 end

@@ -183,6 +183,11 @@ export type Robux = {
 	savers: number,
 	drinks: number,
 	hatchAlls: number,
+	-- Given by the owner's admin panel (server/Admin, shared/AdminGift): gifted = pass keys owned as a gift (kept apart from
+	-- `passes`, which the join check mirrors from Roblox), adminGifts = the ids of the gifts already applied, newest last, at
+	-- most Config.Admin.GiftIdsKept (a gift is never applied twice).
+	gifted: { [string]: boolean },
+	adminGifts: { string },
 }
 
 -- The Arena (shared/ArenaRules; schema 11). Times are server seconds, days and weeks ArenaSeason.dayOf / weekOf numbers,
@@ -432,7 +437,17 @@ function FarmState.newBoosts(): Boosts
 end
 
 function FarmState.newRobux(): Robux
-	return { receipts = {}, passes = {}, starterBought = false, rerolls = 0, savers = 0, drinks = 0, hatchAlls = 0 }
+	return {
+		receipts = {},
+		passes = {},
+		starterBought = false,
+		rerolls = 0,
+		savers = 0,
+		drinks = 0,
+		hatchAlls = 0,
+		gifted = {},
+		adminGifts = {},
+	}
 end
 
 function FarmState.newArena(now: number): Arena
@@ -1664,6 +1679,17 @@ local function validateRobux(raw: any): Robux
 				out.passes[product.key] = true
 			end
 		end
+	end
+	if type(raw.gifted) == "table" then
+		for _, product in Config.Robux.Products do
+			if product.kind == "pass" and raw.gifted[product.key] == true then
+				out.gifted[product.key] = true
+			end
+		end
+	end
+	out.adminGifts = stringList(raw.adminGifts)
+	while #out.adminGifts > Config.Admin.GiftIdsKept do
+		table.remove(out.adminGifts, 1)
 	end
 	out.starterBought = raw.starterBought == true
 	out.rerolls = nonNegInt(raw.rerolls, 0)

@@ -3,6 +3,7 @@
 -- when it starts and a rainbow in the sky) and the Welcome Back gift (a sheet, and a gift chip to open it again). Pure
 -- drawing: the server publishes ReplicatedStorage.RainbowUntil and the village's WelcomeBack and decides the claim.
 local HttpService = game:GetService("HttpService")
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
@@ -159,6 +160,9 @@ function UiEvents.start(own: () -> Folder?)
 	rainbow.root.Visible = false
 	local present = UiKit.chip(bar, "welcome_gift", "", W.ChipOrder + 1)
 	present.root.Visible = false
+	-- Fast Hatch (the owner's panel starts it): the Hatch Potion's flask, as the hatching is faster
+	local fast = UiKit.chip(bar, "fast_hatch", "", W.ChipOrder + 2)
+	fast.root.Visible = false
 	UiKit.feel(
 		UiKit.make("TextButton", {
 			Name = "Open",
@@ -177,6 +181,25 @@ function UiEvents.start(own: () -> Folder?)
 				openGift(data)
 			end
 		end)
+
+	-- The owner's gift: a notice on the player after every gift that was applied (a new id each), shown once.
+	local player = Players.LocalPlayer
+	local lastGift = ""
+	local function giftNotice()
+		local raw = player:GetAttribute(Config.Admin.NoticeAttribute)
+		if type(raw) ~= "string" then
+			return
+		end
+		local ok, data = pcall(function()
+			return HttpService:JSONDecode(raw)
+		end)
+		if ok and type(data) == "table" and type(data.id) == "string" and data.id ~= lastGift then
+			lastGift = data.id
+			UiRewards.gift(data.text, data.parts)
+		end
+	end
+	player:GetAttributeChangedSignal(Config.Admin.NoticeAttribute):Connect(giftNotice)
+	giftNotice()
 
 	local running: boolean? = nil
 	local shown = false
@@ -202,6 +225,14 @@ function UiEvents.start(own: () -> Folder?)
 			end
 			if on ~= shown and fadeRainbow(folder, on) then
 				shown = on
+			end
+
+			local fastUntil = ReplicatedStorage:GetAttribute("FastHatchUntil")
+			local fastLeft = if type(fastUntil) == "number" then fastUntil - workspace:GetServerTimeNow() else 0
+			fast.root.Visible = fastLeft > 0
+			if fastLeft > 0 then
+				local seconds = math.floor(fastLeft)
+				fast.set(string.format("x%d %d:%02d", Config.Events.FastHatch.Factor, seconds // 60, seconds % 60))
 			end
 
 			-- (after the tutorial, as the trophy: RewardsOpen)

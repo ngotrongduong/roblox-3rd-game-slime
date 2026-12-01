@@ -1092,6 +1092,9 @@ Config.Events = {
 	-- Rainbow Hour: this long from each start hour (UTC; 01:00 is the US evening, 13:00 Asia's), every luck chance is
 	-- LuckFactor times, a REAL factor outside the luck-label curve (the new-player boost's kind).
 	RainbowHour = { StartHoursUtc = { 1, 13 }, Seconds = 3600, LuckFactor = 2 },
+	-- Fast Hatch (an event only the owner's admin panel starts): while it runs, eggs hatch Factor times faster, on top of VIP
+	-- and the Hatch Potion (Boosts.hatchFactor).
+	FastHatch = { Factor = 2 },
 	-- Welcome Back gift: a farm away MinDays or more finds a box at the next join (BigDays or more: the bigger box). Coins are
 	-- a share of the cheapest next upgrade, as the check-in's day 7 pays (Config.Rewards.Daily[7]); LuckMinutes of luck potion.
 	WelcomeBack = {
@@ -2415,6 +2418,99 @@ Config.Leaderboard = {
 	TextMin = 8,
 	TextMax = 96,
 	ScreenLookSeconds = 3,
+}
+
+-- ===== The owner's admin panel (src/server/Admin.luau; the owner, 2026-12-01) =====
+Config.Admin = {
+	-- The only accounts the panel answers (Mue_you). Checked on the server at every call.
+	UserIds = { 2366260872 },
+	-- RemoteFunction name in ReplicatedStorage.Remotes; the admin's own Player attribute that tells the client to show the button.
+	Remote = "Admin",
+	Attribute = "IsAdmin",
+	-- A call is refused when it comes sooner than this after the last one (seconds).
+	GapSeconds = 0.3,
+	-- Gifts wait in GiftStore under the target's UserId until they are applied and saved; Topic carries the "apply now" message
+	-- to the server holding the player. EventStore holds the events the admin started (every server reads it, so a server that
+	-- starts later joins in and a missed message heals) and is read every EventPollSeconds.
+	GiftStore = "GooLineage_AdminGifts_v1",
+	EventStore = "GooLineage_AdminEvents_v1",
+	Topic = "GooLineage_Admin",
+	EventPollSeconds = 30,
+	-- A queue holds at most this many gifts a player; a save remembers the ids of the last GiftIdsKept applied gifts.
+	QueueMax = 50,
+	GiftIdsKept = 200,
+	-- A server looks at the queues of its players this often as well (a gift whose message was lost).
+	QueueCheckSeconds = 60,
+	-- The most one gift may hold.
+	Max = { coins = 1_000_000_000, spins = 100, minutes = 1440, potions = 20, material = 1000 },
+	-- Admin events run at most this long (minutes).
+	EventMaxMinutes = 720,
+	-- Published on the receiving player: JSON { id, text, parts = { { kind, id, count } } }, a new one for each applied gift.
+	NoticeAttribute = "AdminGiftNotice",
+	NoticeText = "A gift from the game owner!",
+	-- The panel (client/UiAdmin): the edge button's picture, the sheet's greatest size, the minutes an event button starts, and
+	-- the gift's amount fields (field = the gift's key, icon = a Config.Ui.Icons name).
+	Panel = {
+		Icon = "admin_tools",
+		Width = 560,
+		Height = 600,
+		EventMinutes = { 15, 30, 60, 120 },
+		Fields = {
+			{ field = "coins", icon = "coins" },
+			{ field = "spins", icon = "spin" },
+			{ field = "luck", icon = "potion_luck" },
+			{ field = "gold", icon = "potion_gold" },
+			{ field = "hatch", icon = "potion_hatch" },
+			{ field = "mutation", icon = "potion_mutation" },
+			{ field = "stat", icon = "potion_stat" },
+		},
+		-- The two events: the Events key, the picture and the word on its row.
+		Events = {
+			{ event = "rainbow", icon = "rainbow_hour", text = "Rainbow Hour", clock = "RainbowUntil" },
+			{ event = "fastHatch", icon = "fast_hatch", text = "Fast Hatch", clock = "FastHatchUntil" },
+		},
+	},
+}
+
+-- ===== The Market's highscore boards (src/server/Highscores.luau; the owner, 2026-12-01) =====
+-- Same stores and rules as Config.Leaderboard: one row a player, the top Config.Leaderboard.Rows, memory in Studio. Published:
+-- ReplicatedStorage.<Folder> with attributes Title, Count and Row1..RowN ("player<TAB>score").
+Config.Highscores = {
+	-- A player's score is sent when it grew, at most this often, and when they leave.
+	WriteGapSeconds = 60,
+	WriteCheckSeconds = 10,
+	ReadSeconds = 60,
+	LiveSeconds = 5,
+	ShutdownSeconds = 15,
+	Empty = "No scores yet",
+	-- The boards are drawn on the back of the Top Slimes board (client/LeaderboardScreen): its Backing part (32 x 22
+	-- studs) holds two screens side by side, each this size, this far out of the Backing's back face.
+	Backing = "Backing",
+	ScreenWidth = 15.2,
+	ScreenHeight = 21,
+	ScreenDepth = 0.1,
+	ScreenGap = 0.02,
+	Boards = {
+		-- the eggs a player hatched (the starter slimes are not counted: nobody hatched them)
+		{
+			id = "hatched",
+			Folder = "HighscoreHatched",
+			Title = "Most Slimes Hatched",
+			-- its screen's centre, studs along the Backing's width (-8: the left half seen from behind the board)
+			Across = -8,
+			ScoreStore = "GooLineage_ScoreHatched_v1",
+			NameStore = "GooLineage_ScoreHatchedNames_v1",
+		},
+		-- the dual and secret kinds of slime a player found
+		{
+			id = "mutations",
+			Folder = "HighscoreMutations",
+			Title = "Most Mutations Found",
+			Across = 8,
+			ScoreStore = "GooLineage_ScoreMutations_v1",
+			NameStore = "GooLineage_ScoreMutationsNames_v1",
+		},
+	},
 }
 
 -- ===== The plots of a server (src/server/Plots.luau; the owner, 2026-11-02: up to 8 players, a plot each) =====
