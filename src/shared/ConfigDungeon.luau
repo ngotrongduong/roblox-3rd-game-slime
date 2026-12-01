@@ -1531,6 +1531,16 @@ return {
 		ember_core = { name = "Ember Core", short = "Ember", kind = "material", icon = 78182808861046 },
 		-- Frozen Ice's trophy (icon from ChatGPT, art/icons/dg_frost_fang.png)
 		frost_fang = { name = "Frost Fang", short = "Fang", kind = "material", icon = 116041071019115 },
+		-- The village's build materials (the owner, 2026-12-01): what each of the five eras is made of, gathered by hand
+		-- from the world and dropped by the packs of the region that owns them. They pay for area upgrades
+		-- (Config.Village.UpgradeMaterials) and never for gear, so the Smithy's slow rates stay as they are. Last in
+		-- DropOrder, so the bag lists them after the gear materials. No picture yet: a plain tile with the short name
+		-- until ChatGPT's icons are in.
+		timber = { name = "Timber", short = "Timber", kind = "material", icon = "" },
+		clay = { name = "Clay", short = "Clay", kind = "material", icon = "" },
+		stone = { name = "Stone", short = "Stone", kind = "material", icon = "" },
+		copper = { name = "Copper", short = "Copper", kind = "material", icon = "" },
+		marble = { name = "Marble", short = "Marble", kind = "material", icon = "" },
 	},
 	DropOrder = {
 		"coins",
@@ -1546,6 +1556,11 @@ return {
 		"glow_spore",
 		"ember_core",
 		"frost_fang",
+		"timber",
+		"clay",
+		"stone",
+		"copper",
+		"marble",
 	},
 
 	-- ===== The run (server/Dungeon) =====

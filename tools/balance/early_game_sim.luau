@@ -309,6 +309,10 @@ local function upgrades()
 		if farm.coins < price then
 			return
 		end
+		-- this sim measures the coin road; the build material each step also asks for is handed over so it stays a coin
+		-- measurement (tools/balance/material_road.luau measures whether that material arrives in time)
+		local item, need = VillageRules.upgradeMaterial(farm.areas[area].level)
+		farm.materials[item] = (farm.materials[item] or 0) + need
 		assert(VillageRules.upgrade(farm, area))
 		spent += price
 	end

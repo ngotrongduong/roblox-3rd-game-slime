@@ -161,8 +161,16 @@ return function(T: any)
 		T.eq(farm.coins, price - 1)
 		T.eq((farm.areas :: any)[area].level, level)
 		farm.coins = price
+		-- the step also wants its era's build material now (the owner, 2026-12-01); without it the request is refused
+		-- and still takes nothing
+		T.eq(select(2, VillageRequests.run(farm, upgrade, NOW, env())), "NO_MATERIAL")
+		T.eq(farm.coins, price)
+		T.eq((farm.areas :: any)[area].level, level)
+		local item, need = Village.upgradeMaterial(level)
+		farm.materials[item] = need
 		T.ok(VillageRequests.run(farm, upgrade, NOW, env()))
 		T.eq(farm.coins, 0)
+		T.eq(farm.materials[item], 0)
 		T.eq((farm.areas :: any)[area].level, level + 1)
 		T.ok(VillageRequests.run(farm, upgrade, NOW, env({ freeUpgrades = true })))
 		T.eq(farm.coins, 0)

@@ -40,6 +40,19 @@ function Village.upgradeCost(level: number): number
 	return anchors[#anchors].price
 end
 
+-- What the step from `level` to the next asks for beside its coins (Config.Village.UpgradeMaterials): the build material
+-- of the era that step raises the area into, and how many. Level 10 -> 11 is the first step of era 2, so it asks for that
+-- era's material at its `first` amount.
+function Village.upgradeMaterial(level: number): (string, number)
+	local built = level + 1
+	local era = math.clamp(math.ceil(built / 10), 1, #Config.Village.UpgradeMaterials)
+	local row = Config.Village.UpgradeMaterials[era]
+	-- which of the era's ten steps this is, 1 to 10
+	local step = math.clamp(built - (era - 1) * 10, 1, 10)
+	local amount = row.first + (row.last - row.first) * (step - 1) / 9
+	return row.item, math.max(1, math.floor(amount + 0.5))
+end
+
 -- Battle income fills the vault only to its ceiling; selling may go over it.
 function Village.coinCap(pantryLevel: number): number
 	return math.max(Config.Village.CoinCapMin, Config.Village.CoinCapPriceFactor * Village.upgradeCost(pantryLevel))
@@ -62,8 +75,13 @@ function Village.upgrade(farm: Farm, areaId: string, free: boolean?): (boolean, 
 	if not free and farm.coins < price then
 		return false, "NO_COINS"
 	end
+	local item, need = Village.upgradeMaterial(area.level)
+	if not free and (farm.materials[item] or 0) < need then
+		return false, "NO_MATERIAL"
+	end
 	if not free then
 		farm.coins -= price
+		farm.materials[item] = (farm.materials[item] or 0) - need
 	end
 	area.level += 1
 	-- Retain all assigned slots and progress; only grow the arrays.

@@ -86,9 +86,21 @@ return function(T)
 		T.eq(select(2, Village.upgrade(farm, "wrong")), "NO_AREA")
 		T.eq(select(2, Village.upgrade(farm, "fishing")), "NO_COINS")
 		farm.coins = 99999999
+		-- coins alone no longer buy a level: the step wants its era's build material too (the owner, 2026-12-01)
+		T.eq(select(2, Village.upgrade(farm, "fishing")), "NO_MATERIAL")
+		-- the step to level 2 is era 1's first, so Timber; the step to 11 is era 2's first, so Clay
+		T.same({ Village.upgradeMaterial(1) }, { "timber", 1 })
+		T.same({ Village.upgradeMaterial(9) }, { "timber", 5 })
+		T.same({ Village.upgradeMaterial(10) }, { "clay", 4 })
+		T.same({ Village.upgradeMaterial(49) }, { "marble", 48 })
+		farm.materials.timber = 999
+		farm.materials.clay = 999
 		for _ = 1, 10 do
 			T.ok(Village.upgrade(farm, "fishing"))
 		end
+		-- ten steps took their materials: era 1's rising 1..5 for levels 2-10, then era 2's first 4 for level 11
+		T.eq(farm.materials.timber, 999 - (1 + 2 + 2 + 3 + 3 + 4 + 4 + 5 + 5))
+		T.eq(farm.materials.clay, 999 - 4)
 		T.eq(farm.areas.fishing.level, 11)
 		T.eq(#farm.work.fishing.slots, 2)
 		farm.areas.garden.level = 50

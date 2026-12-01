@@ -1238,6 +1238,20 @@ Config.Village = {
 		{ level = 45, price = 440000 },
 		{ level = 49, price = 700000 },
 	},
+	-- What an upgrade asks for beside its coins (the owner, 2026-12-01: "người chơi phải chạy ra ngoài chặt cây để lấy gỗ
+	-- nâng cấp nhà"). One material an era, each what that era's buildings are actually made of (the looks in
+	-- server/Granary.luau): the step that raises an area into era n is paid in era n's material, so the Granary's step to
+	-- level 11 asks for the Clay of its painted era. `first` and `last` are how many the era's first and last of its ten
+	-- steps ask for, in a straight line between. The player gathers them by hand from the world and the packs of each
+	-- material's own region drop them.
+	-- FIRST PASS: tools/balance/material_road.luau settles these five pairs against docs/ECONOMY.md's hours.
+	UpgradeMaterials = {
+		{ item = "timber", first = 1, last = 5 },
+		{ item = "clay", first = 4, last = 12 },
+		{ item = "stone", first = 10, last = 22 },
+		{ item = "copper", first = 16, last = 34 },
+		{ item = "marble", first = 24, last = 48 },
+	},
 	CoinCapMin = 2000,
 	-- (six upgrades of the pantry's level: one village level's worth of one area)
 	CoinCapPriceFactor = 6,
@@ -1384,6 +1398,79 @@ Config.Village = {
 	SeatApproachStuds = 2.2,
 	-- A slime warming itself takes a seat within this distance of the fire; else it stands by the fire.
 	SeatWarmStuds = 14,
+}
+
+-- Taking the village's build materials out of the world by hand (the owner, 2026-12-01: "người chơi có thể thu thập
+-- trực tiếp trong map nhưng có giới hạn bởi level của làng, level làng cao thì cho phép khai thác nhiều nguyên liệu
+-- hơn"). One tier a village era, in the order of Config.Village.UpgradeMaterials: tier n opens at village level
+-- (n - 1) * TierLevels + 1 and its nodes stand in `region`, so the village's level is what lets a player take the richer
+-- material at all - 2 timber from a tree, 6 marble from a block - and the Forge's tools raise it further.
+--   walkSeconds   the walk from one node of the tier to the next
+--   hits          swings to break it, at SwingSeconds each
+--   yield         what one node gives
+--   nodes         how many of them stand within that walk
+--   respawnSeconds how long one takes to grow back
+-- Timber is limited by the swinging, the other four by how fast their patch regrows.
+--   dropPerFight  what a won fight against a pack of that region brings home (the owner: "tỷ lệ drop đồ cần phải tính
+--                 toán để phù hợp với tốc độ phát triển của làng")
+-- tools/balance/material_road.luau settles every number here: hand gathering covers about half of what the road needs
+-- an hour and the squads the rest, except tier 1, which is the player's own hands ("lúc đầu người chơi phải chạy ra
+-- ngoài chặt cây").
+Config.Harvest = {
+	SwingSeconds = 0.8,
+	TierLevels = 10,
+	Tiers = {
+		{
+			item = "timber",
+			region = "vale",
+			walkSeconds = 12,
+			hits = 4,
+			yield = 2,
+			nodes = 14,
+			respawnSeconds = 90,
+			dropPerFight = 1,
+		},
+		{
+			item = "clay",
+			region = "meadow",
+			walkSeconds = 14,
+			hits = 4,
+			yield = 3,
+			nodes = 10,
+			respawnSeconds = 300,
+			dropPerFight = 4,
+		},
+		{
+			item = "stone",
+			region = "mushroom",
+			walkSeconds = 18,
+			hits = 5,
+			yield = 4,
+			nodes = 8,
+			respawnSeconds = 600,
+			dropPerFight = 1.5,
+		},
+		{
+			item = "copper",
+			region = "ember",
+			walkSeconds = 22,
+			hits = 6,
+			yield = 5,
+			nodes = 6,
+			respawnSeconds = 1200,
+			dropPerFight = 0.6,
+		},
+		{
+			item = "marble",
+			region = "frost",
+			walkSeconds = 30,
+			hits = 8,
+			yield = 6,
+			nodes = 5,
+			respawnSeconds = 2700,
+			dropPerFight = 0.3,
+		},
+	},
 }
 
 -- Slimes choose a destination rather than receiving instantaneous food/energy effects.

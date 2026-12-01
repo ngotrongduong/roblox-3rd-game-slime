@@ -319,6 +319,29 @@ Spice dishes are a coin sink with no coin loop: they cannot be sold (`Food.sella
 3600 s and +5% for 5400 s to all four stats. The kitchen tables above cover the 16 old dishes only; the 6 new dishes are not
 measured (`tools/balance` has no run for them), and neither are the dungeon's materials an hour.
 
+## The village's build materials (2026-12-01, measured)
+
+An area upgrade costs coins **and** the build material of the era it raises the area into
+(`Config.Village.UpgradeMaterials`, `Village.upgradeMaterial`). The player gathers it by hand out in the world and his
+squads bring it home from the packs of the region that owns it (`Config.Harvest`); `tools/balance/material_road.luau`
+measures both against the road's hours above and refuses numbers that fall outside the design.
+
+| Era | Village | Material | The whole village needs | Road hours | Needs/h | By hand/h | Hands' share | Squads/h | Material hours |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | 1-10 | Timber | 174 | 0.17 | 1015 | 474 | 92% | 40 | 0.34 |
+| 2 | 10-20 | Clay | 480 | 0.76 | 631 | 360 | 56% | 288 | 0.74 |
+| 3 | 20-30 | Stone | 960 | 2.71 | 354 | 192 | 53% | 168 | 2.67 |
+| 4 | 30-40 | Copper | 1500 | 8.42 | 178 | 90 | 50% | 91 | 8.28 |
+| 5 | 40-50 | Marble | 2160 | 26.16 | 83 | 40 | 45% | 48 | 24.55 |
+
+Village 50 is reached at 38.4 h with the material gate against 38.2 h on coins alone: from era 2 on the coins stay the
+gate and the material arrives just before it is needed. Era 1 is the exception on purpose - it is the player's own hands
+(the owner: "lúc đầu người chơi phải chạy ra ngoài chặt cây"), which stretches village 10 from 10 to 20 minutes and
+gives the first session something to do.
+
+What this rests on (assumed, not measured): 40 won fights an hour a team, a new team at full use five village levels
+after it opens, and the player gathering his own era's tier while the farm earns. A play test moves all three.
+
 ## Sources
 
 - Prices grow by a fixed share while income grows more slowly: [The Math of Idle Games](https://www.gamedeveloper.com/design/the-math-of-idle-games-part-i),

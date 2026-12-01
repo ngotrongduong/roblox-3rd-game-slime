@@ -3,8 +3,9 @@
 -- at every upgradable place, instead of an E prompt. Stepping onto it upgrades the area one level (paid and
 -- saved by VillageRemotes.upgrade); stepping off and on again is the next level. Only the plot's owner is
 -- counted (every plot has its own pads, Plots.ownerOf). The pad carries its state in attributes (AreaId, Plot, Level,
--- MaxLevel, Cost) and the tag "UpgradePad"; src/client/UpgradePads.client.luau draws the price over the pads of the
--- viewing player's own plot, green or red.
+-- MaxLevel, Cost, and Need/NeedItem: how much of which build material the step also asks for) and the tag
+-- "UpgradePad"; src/client/UpgradePads.client.luau draws the price and the material over the pads of the viewing
+-- player's own plot, green or red.
 -- Standing on the pad is a distance check (no Touched events: they miss a standing player).
 local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -87,13 +88,18 @@ function UpgradePads.add(parent: Instance, plot: number, areaId: string, at: CFr
 	pad:SetAttribute("MaxLevel", Config.Village.MaxLevel)
 	pad:SetAttribute("Level", 1)
 	pad:SetAttribute("Cost", 0)
+	pad:SetAttribute("Need", 0)
+	pad:SetAttribute("NeedItem", "")
 	CollectionService:AddTag(pad, TAG)
 	m.Parent = parent
 	table.insert(pads, { part = pad, plot = plot, areaId = areaId, on = false })
 
 	return function(level: number)
+		local item, need = VillageRules.upgradeMaterial(level)
 		pad:SetAttribute("Level", level)
 		pad:SetAttribute("Cost", if P.FreeUpgrades then 0 else VillageRules.upgradeCost(level))
+		pad:SetAttribute("Need", if P.FreeUpgrades then 0 else need)
+		pad:SetAttribute("NeedItem", item)
 	end
 end
 
