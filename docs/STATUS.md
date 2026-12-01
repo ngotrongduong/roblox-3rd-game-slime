@@ -15,8 +15,14 @@
 - The animals are the Polyfork CC0 hen, pig and cow (`tools/blender/polyfork_kit.py`, real sizes 0.65 / 1.10 /
   1.46 m high). `polyfork_kit.py` now drops the backdrop dome those files ship and keeps the uploaded mesh ids from
   `art/models/village_ids.json`, so a re-run no longer wipes the village's props.
-- Checked: CHECK OK (984 tests), TYPES OK. **Not verified:** no Studio play test, no `SCALE OK` — the animals' 17
-  mesh rows are still `mesh = 0`, waiting for the owner's yes on the previews before the upload. Not published.
+- Checked: CHECK OK (984 tests), TYPES OK. **Played in MapWork** (debug preset `late`, village 40): the three gates
+  stand in the pasture 28 studs apart, the prompts read `Buy - 800` / `Buy - 15,000` / `Buy - 600,000` and are off
+  below the pasture's step; buying the Hen paddock printed `pens: Mue_you bought the Hen paddock for 800`; the gate
+  turned to `Collect 1 Poultry` 300 s later, and collecting took the storehouse's poultry from 58 to 59 and the sign
+  back to `Growing`. The recipe (debug presets, pressing a world prompt) is now step 5-6 of skill `village-playtest`.
+- **Not verified:** no `SCALE OK`, and no animal is visible in game — the 17 mesh rows are still `mesh = 0`. The
+  upload needs a Studio whose place is saved to Roblox (`persistedToCloud`); both open places are local files, so
+  `tools/kit/upload_village_pieces.js` answers "Scope 'asset:read' has not been granted". Not published.
 
 ## 2026-12-01: PUBLISHED, commit 2ee5ce4 is live
 

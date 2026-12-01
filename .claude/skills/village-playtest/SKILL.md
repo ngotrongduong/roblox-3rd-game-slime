@@ -15,6 +15,14 @@ Read `docs/LESSONS-village.md` first. Studio: the one named `MapWork.rbxlx` (`li
 4. Give jobs from the Client datamodel (one call every 1.2 s, the remote is rate limited):
    `game.ReplicatedStorage.Remotes.Village:InvokeServer({ action = "Assign", area = "fishing", slot = 1, slimeId = "slime-3", asReserve = false })`,
    `{ action = "SetPair", index = 1, a = "slime-1", b = "slime-2" }`, `{ action = "SetTrainingStat", slot = 1, stat = "attack" }`.
+5. A late-game farm, for anything gated on the village level or on coins: from the Client datamodel
+   `game.ReplicatedStorage.Remotes.Debug:InvokeServer({ action = "late" })` (`early` = village 5 / 2k coins,
+   `mid` = 16 / 50k, `late` = 40 / 1,000,000; `DebugPresets` holds them). `execute_luau` cannot change a save any other
+   way: it gets its own copy of `PlayerData`, and `OnServerInvoke` cannot be read back on the server.
+6. To press a world ProximityPrompt: move the character within range in the **Server** datamodel
+   (`character:PivotTo(CFrame.lookAt(gate.Position + Vector3.new(0, 1, 5), gate.Position))` — the server re-checks the
+   distance), then in the **Client** datamodel `prompt:InputHoldBegin()`, `task.wait(0.6)`, `prompt:InputHoldEnd()`.
+   A plot's own objects live under `workspace.Map.Plot1`, not `workspace.Villages` (that holds the sim's folders).
 
 ## 2. When something looks wrong: this order
 1. **Console first**: `get_console_output`. A repeating error explains more than any theory.
