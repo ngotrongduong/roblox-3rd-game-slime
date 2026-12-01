@@ -9,6 +9,7 @@ local FarmState = require("../../src/shared/FarmState")
 local ProfileLogic = require("../../src/shared/ProfileLogic")
 local Rng = require("../../src/shared/Rng")
 local VillageRequests = require("../../src/shared/VillageRequests")
+local WorldPacks = require("../../src/shared/WorldPacks")
 local WorldPlan = require("../../src/shared/WorldPlan")
 local ZoneFights = require("../../src/shared/ZoneFights")
 
@@ -126,6 +127,48 @@ return function(T: any)
 			for _, line in def.drops do
 				T.ok(line.item ~= "boar_tusk", "no trophy listed for a mini zone")
 			end
+		end
+	end)
+
+	-- the owner, 2026-12-01/02: the squads bring the village's build material home. A guard pays a lump of its own
+	-- region's (Config.World.BuildDrop), and the Reward table's "basic" is the zone's map's own, not a flat ore
+	T.test("a guard pays the build material of its region, and its region's own basic", function()
+		local builds: { [string]: boolean } = {}
+		for id in W.Zones :: { [string]: any } do
+			local numbers, place = ZoneFights.zone(id)
+			local era = WorldPacks.buildDrop(WorldPacks.region(place.x, place.z))
+			T.ok(era, id .. " stands in a region with a build material")
+			local lump = (W.BuildDrop :: any)[place.kind]
+			local want = if lump then math.max(1, math.floor((era :: any).perFight * lump + 0.5)) else 0
+			local found, basics = 0, 0
+			for _, line in ZoneFights.reward(id) do
+				if line.item == (era :: any).item then
+					found = line.min
+					T.eq(line.max, line.min, "a lump, not a range")
+					T.eq(line.chance, 1, "every guard pays it")
+				elseif line.item == (Config.Dungeon.Maps :: any)[numbers.map].basic then
+					basics += 1
+				end
+			end
+			T.eq(found, want, id .. " pays " .. want .. " " .. (era :: any).item)
+			if lump then
+				builds[(era :: any).item] = true
+			end
+			if place.kind == "mini" then
+				T.eq(basics, 1, id .. " pays its own map's basic")
+			end
+		end
+		-- the zones are spread over the regions, so they are not all one material
+		local kinds = 0
+		for _ in builds do
+			kinds += 1
+		end
+		T.ok(kinds >= 3, "the zones pay at least three of the five build materials")
+		-- a boss's lump is bigger than a mini's of the same region, as its coins are; the mega pays none at all
+		T.ok(W.BuildDrop.boss > W.BuildDrop.mini)
+		T.eq(W.BuildDrop.mega, nil)
+		for _, line in ZoneFights.reward("heart") do
+			T.ok(line.item ~= "clay", "the Heart pays no build material")
 		end
 	end)
 

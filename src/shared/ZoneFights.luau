@@ -81,19 +81,26 @@ function ZoneFights.plan(id: string, wave: number, seed: number): { Monster }
 end
 
 -- What the zone's guard pays: Config.World.Reward of the zone's kind, the coins raised by the zone's level as a pack
--- monster's are (WorldPacks.killReward). No trophy: those are the Dungeon's own.
+-- monster's are (WorldPacks.killReward), `basic` swapped for the basic of the zone's own map, and the village build
+-- material of the region it stands in (Config.World.BuildDrop). No trophy: those are the Dungeon's own.
 function ZoneFights.reward(id: string): { any }
-	local _, place = ZoneFights.zone(id)
+	local numbers, place = ZoneFights.zone(id)
 	local grow = 1 + ZoneFights.level(id) * Config.Economy.SellLevelStep
 	local out: { any } = {}
 	for _, line in (W.Reward :: any)[place.kind] do
 		local scale = if line.item == "coins" then grow else 1
 		table.insert(out, {
-			item = line.item,
+			item = if line.item == "basic" then (Config.Dungeon.Maps :: any)[numbers.map].basic else line.item,
 			chance = line.chance,
 			min = math.floor(line.min * scale + 0.5),
 			max = math.floor(line.max * scale + 0.5),
 		})
+	end
+	local era = WorldPacks.buildDrop(WorldPacks.region(place.x, place.z))
+	local lump = (W.BuildDrop :: any)[place.kind]
+	if era and lump then
+		local amount = math.max(1, math.floor(era.perFight * lump + 0.5))
+		table.insert(out, { item = era.item, chance = 1, min = amount, max = amount })
 	end
 	return out
 end

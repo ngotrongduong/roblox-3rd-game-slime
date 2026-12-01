@@ -1,5 +1,36 @@
 # Status
 
+## 2026-12-02 — The squads bring the build material home (the owner: "Squad kiếm nguyên liệu")
+
+Step 5 of the build-material plan. The player's own hands are the two entries below; this is the other half of every
+era's supply, and the whole reason the five regions are split by material.
+
+- **Every won pack pays its region's build material**, on top of the basic and the catalysts it already paid
+  (`WorldPacks.loot`, one more roll in the pack's own stream): the whole units every time and the fraction as the
+  chance of one more, so a pack pays `Config.Harvest.Tiers.dropPerFight` on average — 1 timber in the Home Vale,
+  4 clay in the Sunny Meadow, 1.5 stone in the Mushroom Grove, 0.6 copper in the Ember Lava, 0.3 marble in the Frozen
+  Ice. Those five numbers were already what `tools/balance/material_road.luau` counted the squads' half of the road
+  on; nothing in the sim moved, so the road is where it was: `MATERIAL ROAD OK`, village 50 at 38.4 h against the
+  38.2 h `docs/ECONOMY.md` allots, the squads carrying 8 / 38 / 40 / 46 / 57% of the five eras.
+- **A mini or boss guard pays a lump of it too** — `Config.World.BuildDrop`, mini 3 and boss 9 pack fights' worth,
+  the same shape as its coins. Read from the running engine, all 14 zones: m1/m2 12 clay, m3/m4/m7 5 stone,
+  m5/m6/m8 2 copper, m9/m10 1 marble, b1 14 stone, b2 5 copper, b3 3 marble. With the rests (mini 300 s, boss 900 s)
+  that is some 12-14% on top of the hour, so it does not move the road either.
+  **The Heart pays none:** it stands in the Sunny Meadow, and the last fight of the game paying a pile of clay nobody
+  needs is not a reward (it was 96 clay on the first pass, which is how the hole showed).
+- **A long-standing wart fixed on the way:** `Config.World.Reward.mini` handed out `ore` in every region. The line is
+  now `basic`, the placeholder the Dungeon's own loot lines already use, and `ZoneFights.reward` swaps it for the
+  basic of the zone's own map — wood in the Meadow, silk in the Grove, crystal in the Ice.
+- **Proved end to end in a MapWork play test (2026-12-02),** a real squad of four sent at three regions' packs:
+  `p8x12 won, paid wood x1, timber x1` (Home Vale), `p9x11 won, paid wood x1, clay x4` (Sunny Meadow),
+  `p7x8 won, paid silk x1, stone x2` (Mushroom Grove — the 1.5 rolled its extra unit). `tools/check.ps1` →
+  `CHECK OK` (997 tests), `tools/types.ps1` → `TYPES OK`.
+- **Not proved in engine:** a zone guard's lump paid by a fought win — only the reward lines the engine builds for all
+  14 zones were read, because a zone run is several waves deep; the lines are what `shared/Dungeon` rolls, the same
+  path the guards' coins and cores already take, and `tests/spec/zone_fights.luau` checks every zone's number.
+- **Not done here:** the gate notice board (plan step 6's other half — the board that says what the village needs and
+  which region drops what). **Not verified:** not published; phones.
+
 ## 2026-12-02 — The village Forge sells the pickaxes (the owner: "Lò rèn bán cuốc")
 
 Step 6 of the build-material plan, the Forge half. The four nodes are the entry below.

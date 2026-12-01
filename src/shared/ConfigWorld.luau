@@ -252,10 +252,21 @@ return {
 	-- guard pays about what two or three packs round it do, a boss three times that (the owner, 2026-11-14: the guards'
 	-- coins match their new levels; they were 10-120 before). Every other monster of a zone drops what its def says
 	-- (coins and food only).
+	-- `basic` is not an item: shared/ZoneFights.reward swaps it for the basic of the zone's own map, the one the packs
+	-- around it pay, the way the Dungeon's own lines do (shared/Dungeon.lootLines). It was a flat "ore" in every region
+	-- until 2026-12-02.
+	-- A mini or boss guard also pays the village build material of its region, BuildDrop times what one pack of that
+	-- region brings home (Config.Harvest.Tiers.dropPerFight): about as many pack fights' worth as its coins are, so a
+	-- zone beaten once a rest is worth the trip for the village as well as the purse. At mini 3 / boss 9 that is some
+	-- 12-14% on top of the hour the packs and the player's own hands bring in (the steady faucet the road is balanced
+	-- on, tools/balance/material_road.luau), so the road does not move.
+	-- The mega has no line: the Heart of the World stands in the Sunny Meadow, and the last fight of the game paying a
+	-- pile of clay nobody needs is not a reward. Its coins, cores and essence are.
+	BuildDrop = { mini = 3, boss = 9 },
 	Reward = {
 		mini = {
 			{ item = "coins", chance = 1, min = 1000, max = 1600 },
-			{ item = "ore", chance = 1, min = 1, max = 2 },
+			{ item = "basic", chance = 1, min = 1, max = 2 },
 			{ item = "rare_part", chance = 0.5, min = 1, max = 1 },
 			{ item = "monster_core", chance = 0.15, min = 1, max = 1 },
 		},

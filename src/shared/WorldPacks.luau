@@ -47,12 +47,28 @@ function WorldPacks.material(id: string, x: number, z: number): string
 	return (Config.Dungeon.Maps :: any)[WorldPacks.mapOf(x, z)].basic
 end
 
+-- The village build material the packs and the guards of `region` bring home, and how much one won fight pays on
+-- average (Config.Harvest.Tiers: `region`, `item`, `dropPerFight`), or nil for a region no village era is built of.
+function WorldPacks.buildDrop(region: string): { item: string, perFight: number }?
+	for _, tier in Config.Harvest.Tiers do
+		if tier.region == region then
+			return { item = tier.item, perFight = tier.dropPerFight }
+		end
+	end
+	return nil
+end
+
 -- What winning the pack `prefix` (its monsters' id stem, new with every roll of the pack) pays, in the pack's own stream:
--- { item, amount } for its basic and, by level, a second unit, a Core Fragment and a Monster Core. Every line spends its
--- roll hit or not, so the drop is fixed by the pack's roll.
-function WorldPacks.loot(prefix: string, basic: string, level: number): { { item: string, amount: number } }
+-- { item, amount } for its basic and, by level, a second unit, a Core Fragment and a Monster Core, plus the build
+-- material of `region` when it is given. Every line spends its roll hit or not, so the drop is fixed by the pack's roll.
+function WorldPacks.loot(
+	prefix: string,
+	basic: string,
+	level: number,
+	region: string?
+): { { item: string, amount: number } }
 	local rng = Rng.new(Rng.hash(prefix .. ":loot"))
-	local second, rare, core = rng:next(), rng:next(), rng:next()
+	local second, rare, core, build = rng:next(), rng:next(), rng:next(), rng:next()
 	local out = { { item = basic, amount = 1 } }
 	if level >= P.SecondBasicFrom and second < P.SecondBasicChance then
 		out[1].amount = 2
@@ -62,6 +78,16 @@ function WorldPacks.loot(prefix: string, basic: string, level: number): { { item
 	end
 	if level >= P.MonsterCoreFrom and core < P.MonsterCoreChance then
 		table.insert(out, { item = "monster_core", amount = 1 })
+	end
+	-- the region's build material, whatever the pack's level (the owner, 2026-12-01: "các squad slime chiến đấu ở các
+	-- zone mang nguyên liệu về"): the whole units every time and the fraction as the chance of one more, so a pack pays
+	-- dropPerFight on average - the number tools/balance/material_road.luau counts the squads' half of the road on.
+	local era = if region then WorldPacks.buildDrop(region) else nil
+	if era then
+		local amount = math.floor(era.perFight) + (if build < era.perFight % 1 then 1 else 0)
+		if amount > 0 then
+			table.insert(out, { item = era.item, amount = amount })
+		end
 	end
 	return out
 end

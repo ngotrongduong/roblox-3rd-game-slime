@@ -351,6 +351,45 @@ return function(T: any)
 		end
 	)
 
+	-- the squads' half of the build-material road (tools/balance/material_road.luau): a won pack must really pay
+	-- Config.Harvest.Tiers.dropPerFight of its region's material on average, or the road the sim settled is fiction
+	T.test("a won pack brings home the build material of its own region, at the rate the road counts on", function()
+		local regions: { [string]: boolean } = {}
+		for _, tier in Config.Harvest.Tiers do
+			T.eq(regions[tier.region], nil, "one tier a region")
+			regions[tier.region] = true
+			local era = WorldPacks.buildDrop(tier.region)
+			T.eq((era :: any).item, tier.item)
+		end
+		for _, region in WorldPlan.Regions do
+			T.ok(regions[region.id], "region " .. region.id .. " has a build material")
+		end
+		T.eq(WorldPacks.buildDrop("nowhere"), nil)
+		-- no region given, no build line (the pack's own basic and catalysts are untouched)
+		T.same(WorldPacks.loot("p1x1-7", "wood", 30), WorldPacks.loot("p1x1-7", "wood", 30, nil))
+		for _, tier in Config.Harvest.Tiers do
+			local tries, got, lines = 4000, 0, 0
+			for n = 1, tries do
+				for _, drop in WorldPacks.loot("p9x9-" .. n, "ore", 30, tier.region) do
+					if drop.item == tier.item then
+						got += drop.amount
+						lines += 1
+						-- the whole units every time, one more or not: never any other amount
+						T.ok(
+							drop.amount == math.floor(tier.dropPerFight)
+								or drop.amount == math.floor(tier.dropPerFight) + 1,
+							tier.item .. " paid " .. drop.amount
+						)
+					end
+				end
+			end
+			T.near(got / tries, tier.dropPerFight, 0.03)
+			if tier.dropPerFight >= 1 then
+				T.eq(lines, tries, tier.item .. " is paid by every won pack")
+			end
+		end
+	end)
+
 	T.test("every recipe is two basics and its catalysts, by family", function()
 		T.same(S.Recipes["sword-core"].materials, { ore = 12, wood = 8, rare_part = 2 })
 		T.same(S.Recipes["shield-bramble"].materials, { ore = 20, crystal = 12, monster_core = 3 })

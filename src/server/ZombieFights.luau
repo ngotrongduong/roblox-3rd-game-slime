@@ -62,8 +62,10 @@ type Group = {
 	id: string,
 	band: number,
 	map: string,
-	-- the basic material it pays when won (WorldPacks.material) and, fixed by this roll of the pack, all it pays
+	-- the basic material it pays when won (WorldPacks.material), the region whose village build material it also pays,
+	-- and, fixed by this roll of the pack, all it pays
 	material: string,
+	region: string,
 	loot: { { item: string, amount: number } },
 	level: number,
 	zombies: { Monster },
@@ -208,7 +210,7 @@ local function spawnGroup(group: Group)
 	packSerial += 1
 	local prefix = group.id .. "-" .. packSerial
 	group.zombies = WorldPacks.pack(prefix, group.map, group.level, packRng)
-	group.loot = WorldPacks.loot(prefix, group.material, group.level)
+	group.loot = WorldPacks.loot(prefix, group.material, group.level, group.region)
 	group.byId = {}
 	group.folder:ClearAllChildren()
 	for _, monster in group.zombies do
@@ -270,6 +272,7 @@ local function makePacks()
 			band = band,
 			map = WorldPacks.mapOf(spot.plan[1], spot.plan[2]),
 			material = WorldPacks.material(spot.id, spot.plan[1], spot.plan[2]),
+			region = WorldPacks.region(spot.plan[1], spot.plan[2]),
 			loot = {},
 			level = level,
 			zombies = {},
