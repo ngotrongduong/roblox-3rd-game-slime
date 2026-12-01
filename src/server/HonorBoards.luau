@@ -81,6 +81,27 @@ local function place(entry: any, market: Instance)
 	screen.CFrame = base * CFrame.new(s.x, s.y, s.z - H.ScreenDepth / 2)
 	screen.Parent = board
 
+	local F = H.Fill
+	local lamp = Instance.new("Part")
+	lamp.Name = "Fill"
+	lamp.Anchored = true
+	lamp.CanCollide = false
+	lamp.CanQuery = false
+	lamp.CanTouch = false
+	lamp.Transparency = 1
+	lamp.Size = Vector3.new(0.2, 0.2, 0.2)
+	lamp.CFrame =
+		CFrame.lookAt((base * CFrame.new(0, F.Up, -F.Out)).Position, (base * CFrame.new(0, F.AimUp, 0)).Position)
+	local light = Instance.new("SpotLight")
+	light.Face = Enum.NormalId.Front
+	light.Angle = F.Angle
+	light.Range = F.Range
+	light.Brightness = F.Brightness
+	light.Color = Color3.fromHex(F.Colour)
+	light.Shadows = false
+	light.Parent = lamp
+	lamp.Parent = board
+
 	-- streamed in whole: piece by piece a phone would show half a board
 	board.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
 	board.Parent = market

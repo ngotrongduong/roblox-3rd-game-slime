@@ -2496,6 +2496,9 @@ Config.Highscores = {
 	-- The bush the saved Market still has where a board stands (server/HonorBoards takes it out): its name and how near.
 	ReplacesDecor = "QtBush_Common_Flowers",
 	ReplacesWithin = 6,
+	-- The boards face each other, so one stands in shade for half the day and the sky turns its colours blue: a warm
+	-- spotlight this far out in front and up, aimed at the board's middle, keeps them true. No shadows (cheap on phones).
+	Fill = { Out = 9, Up = 9, AimUp = 8, Brightness = 4, Range = 30, Angle = 90, Colour = "#FFF1DC" },
 	Boards = {
 		-- the eggs a player hatched (the starter slimes are not counted: nobody hatched them)
 		{
@@ -2536,9 +2539,32 @@ Config.Highscores = {
 			Folder = "HighscoreMutations",
 			Title = "Most Mutations Found",
 			Model = "HonorMutations",
-			Asset = 134771533050707,
+			-- built in Blender (tools/blender/honor_mutations_build.py), painted and finished as the Hatched board
+			Asset = 115834634613516,
+			-- (purple and gold a touch warmer than the render: in the shade the sky light pulls them to blue and olive)
+			Colours = {
+				Gold = "#F7A51E",
+				Stone = "#8A55A6",
+				StoneDark = "#674C80",
+				Teal = "#2E7F7A",
+				Potion = "#8EE830",
+				Glass = "#EAFBF4",
+				CrystalCyan = "#5FE6EC",
+				CrystalViolet = "#A75BE6",
+				Panel = "#2B2125",
+				GemRed = "#E8352F",
+				GemOrange = "#FBC21E",
+				GemGreen = "#5CD613",
+				GemBlue = "#2E9BF0",
+				GemViolet = "#A23FE0",
+				SlimePink = "#EE4C84",
+				SlimeCyan = "#3FD6C8",
+				Ink = "#3A1F2E",
+			},
+			BodyMaterial = "SmoothPlastic",
+			Materials = { Stone = "Limestone", StoneDark = "Limestone" },
 			Spot = { x = -66, z = 0 },
-			Screen = { x = 0, y = 7.16, z = -0.22, width = 7.02, height = 7.82 },
+			Screen = { x = -0.06, y = 7.11, z = -0.67, width = 7.27, height = 7.95 },
 			ScoreStore = "GooLineage_ScoreMutations_v1",
 			NameStore = "GooLineage_ScoreMutationsNames_v1",
 		},
