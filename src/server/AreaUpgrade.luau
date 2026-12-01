@@ -14,6 +14,7 @@ local ServerStorage = game:GetService("ServerStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Layout = require(ReplicatedStorage.Shared.Layout)
+local ForgeShop = require(script.Parent.ForgeShop)
 local PensServer = require(script.Parent.Pens)
 local PlayerData = require(script.Parent.PlayerData)
 local Plots = require(script.Parent.Plots)
@@ -94,8 +95,9 @@ local function attach(plotNumber: number, plot: Model, levels: { [string]: numbe
 	local villageFrame = Layout.plotFrame(plotNumber) * CFrame.new(0, GROUND, 0)
 	local villageLayer: Model? = nil
 	local villageLevel = 0
-	-- set below, once the plot's paddocks stand (they follow the village's level too)
+	-- set below, once the plot's paddocks and the Forge's counter stand (they follow the village's level too)
 	local setPens: ((number) -> ())? = nil
+	local setForge: ((number) -> ())? = nil
 	local function refreshVillage(effects: boolean?)
 		if not village then
 			return
@@ -111,6 +113,9 @@ local function attach(plotNumber: number, plot: Model, levels: { [string]: numbe
 		villageLevel = v
 		if setPens then
 			setPens(v)
+		end
+		if setForge then
+			setForge(v)
 		end
 		local stage = VillageStages.build(village, villageFrame, v)
 		if effects and villageLayer then
@@ -135,6 +140,12 @@ local function attach(plotNumber: number, plot: Model, levels: { [string]: numbe
 	pensFolder.Name = "Pens"
 	pensFolder.Parent = plot
 	setPens = PensServer.attach(pensFolder, plotNumber, villageFrame)
+
+	-- the Forge's counter, out of the village layer for the same reason
+	local forgeFolder = Instance.new("Folder")
+	forgeFolder.Name = "Forge"
+	forgeFolder.Parent = plot
+	setForge = ForgeShop.attach(forgeFolder, plotNumber, villageFrame)
 
 	local function setUp(name: string, col: number, row: number, areaId: string, startLevel: number)
 		local area = plot:FindFirstChild(name)

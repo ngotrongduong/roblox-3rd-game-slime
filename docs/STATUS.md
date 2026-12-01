@@ -1,5 +1,38 @@
 # Status
 
+## 2026-12-02 — The village Forge sells the pickaxes (the owner: "Lò rèn bán cuốc")
+
+Step 6 of the build-material plan, the Forge half. The four nodes are the entry below.
+
+- **One pickaxe a tier, bought in order at the Forge's counter.** `Config.Harvest.Tools`: Pickaxe I 400 coins +
+  8 Timber, II 4,000 + 16 Clay, III 45,000 + 35 Stone, IV 300,000 + 55 Copper — each paid for out of the era just
+  finished, so the surplus of one era buys the tool of the next. `farm.pickaxes` counts the ones owned and tier n needs
+  n-1 of them (`Harvest.picksNeeded`); tier 1 is the axe every player carries and needs none. A pickaxe is only sold at
+  the village level of the tier it digs (21, 31, 41), so it cannot be bought and left idle.
+- **The shop is a prompt, not a sheet.** The plan asked for a client sheet with a Tools tab; a ProximityPrompt on an
+  invisible counter 5 studs in front of the Forge's door says the whole line and buys on a hold — no remote, no UI
+  file. `src/server/ForgeShop.luau` follows `src/server/Pens.luau` (the paddock gates): the counter lives in a `Forge`
+  folder beside the plot, not inside `VillageStage`, which is rebuilt on every village level, and the prompt text is
+  refreshed on a loop. `Harvest.buyPick` is all-or-nothing and `repair` caps `pickaxes` at the number the Forge sells.
+- **The road still holds.** The pickaxes are a material sink, so `material_road.luau` now charges each one to the era
+  that gathers it and the three middle yields went up to carry it (clay 3→4, stone 6→7, copper 6→7) —
+  `lune run tools/balance/material_road.luau` → `MATERIAL ROAD OK`, village 50 at 38.4 h against the 38.2 h
+  `docs/ECONOMY.md` allots, control still failing. `tools/check.ps1` → `CHECK OK` (995 tests),
+  `tools/types.ps1` → `TYPES OK`.
+- **Proved end to end in a MapWork play test (2026-12-02),** the ladder walked by holding the real prompts: at village
+  16 the counter read `Buy Pickaxe I - 400 and 8 Timber`, the hold printed `[GooLineage] forge: Mue_you bought
+  Pickaxe I` and the text became `Pickaxe II - needs village level 21`; a Clay Bank then paid `item=clay count=4`.
+  At village 40 with one pickaxe a Boulder refused with `why=Pickaxe II needed from the Forge` and stayed standing;
+  buying II and III at the counter turned the same Boulder into `item=stone count=7` and a Copper Vein into
+  `item=copper count=7`, while a Marble Column still answered `Village level 41 needed`. (The village level was raised
+  with `Remotes.Debug`'s `mid` / `late` presets, which is how a gated tier can be reached in a Studio test at all.)
+- **Skipped on purpose:** a yield bonus per pickaxe tier (the plan's "a better tool raises yield per swing" — the tier
+  gate is the whole job) and four distinct pickaxe models (all four swing `PfPickaxe`).
+- **Art still missing:** a wood-chip burst texture (the dust stands in) and the five build-material icons
+  (`ConfigDungeon.luau:1539-1543`, `icon = ""`).
+- **Not done here:** the squads' region drops (plan step 5), the gate notice board (step 6's other half).
+  **Not verified:** not published; phones.
+
 ## 2026-12-02 — Clay, stone, copper and marble: the other four materials are mined with a pickaxe (the owner: "Làm tier 2-5"; "cuốc có rất nhiều trong asset pack"; "Upload đi")
 
 Step 4 of the build-material plan, minus the Forge (below). Tier 1 is the entry above.
@@ -25,9 +58,9 @@ Step 4 of the build-material plan, minus the Forge (below). Tier 1 is the entry 
   welded into the hand (2.56-stud handle, 4 welded parts) and the swing animation played; each node was looked at at
   the game's own camera distance. The `scale-checker` agent answered `SCALE OK` for all five pieces and their
   leftovers. `tools/check.ps1` → `CHECK OK` (992 tests), `tools/types.ps1` → `TYPES OK`.
-- **Not proved in engine:** breaking a tier 2-5 node and collecting its material, because a Studio test save cannot be
-  raised to village level 11+ by script; the gate and the payout are covered by `tests/spec/harvest.luau` and the path
-  through the server is the one tier 1 runs.
+- **Not proved in engine on the day:** breaking a tier 2-5 node and collecting its material, because a Studio test save
+  cannot be raised to village level 11+ by script. (Done the same day with `Remotes.Debug`'s presets — see the entry
+  above: clay, stone and copper all paid in play.)
 - **Art still missing:** a wood-chip burst texture (the dust stands in) and the five build-material icons
   (`ConfigDungeon.luau:1539-1543`, `icon = ""`).
 - **Not done here:** the Forge's pickaxe ladder (plan §6 — one pickaxe serves all four tiers for now), the squads'

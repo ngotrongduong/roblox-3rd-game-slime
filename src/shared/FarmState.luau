@@ -310,6 +310,9 @@ export type Farm = {
 	-- The pasture's paddocks, one number each (schema 19; Config.Pens, shared/Pens): 0 while a paddock stands empty,
 	-- otherwise the server time its meat started counting.
 	pens: { number },
+	-- How many of the Forge's pickaxes have been bought (Config.Harvest.Tools, shared/Harvest): 0 for the axe alone,
+	-- and each one lets the harvest tier above it be broken. A save written before the Forge sold them repairs to 0.
+	pickaxes: number,
 	-- The gear bag: crafted pieces nobody wears, by gear id (schema 10; shared/Gear).
 	gear: { [string]: number },
 
@@ -768,6 +771,7 @@ function FarmState.newFarm(now: number): Farm
 		spices = FarmState.newSpices(),
 		potions = { mutation = 0, stat = 0 },
 		pens = FarmState.newPens(),
+		pickaxes = 0,
 		gear = {},
 		lifetime = {
 			coinsEarned = 0,
@@ -2191,6 +2195,8 @@ function FarmState.repair(data: any, now: number): (Farm, { string }, boolean)
 		spices = spices,
 		potions = potions,
 		pens = pens,
+		-- (never more pickaxes than the Forge sells, so a save from a build that had more cannot dig a tier that is gone)
+		pickaxes = math.min(nonNegInt(data.pickaxes, 0), #Config.Harvest.Tools),
 		gear = gearBag,
 		lifetime = lifetime,
 		avatar = validateAvatar(data.avatar, now, warnings),

@@ -1439,6 +1439,21 @@ Config.Harvest = {
 		Animation = 522635514,
 		SwingShare = 0.62,
 	},
+	-- The village Forge's pickaxes (the owner, 2026-12-02: "Lò rèn bán cuốc", from his direction of 2026-12-01: "lò rèn
+	-- trong làng làm nguồn cung cấp / nâng cấp dụng cụ khai thác khoáng vật"). Tier 1 is the axe every player carries;
+	-- every tier above it needs a pickaxe of its own rank, bought at the Forge's counter one after the other -
+	-- Tools[n] is the nth pickaxe and tier n + 1 is what it can dig (farm.pickaxes counts the ones owned).
+	-- It costs coins and the material of the era just finished, so the surplus of one era buys the tool of the next:
+	-- about one area upgrade's coins (Config.Village.UpgradePrices) and a third of one village level's material
+	-- (UpgradeMaterials across the six areas) at the level it opens at. tools/balance/material_road.luau charges those
+	-- materials to the era that gathers them, and the yields below carry them: the road has to stay on the coins.
+	-- All four swing the same pickaxe model; only what it may break changes.
+	Tools = {
+		{ name = "Pickaxe I", coins = 400, item = "timber", count = 8 },
+		{ name = "Pickaxe II", coins = 4000, item = "clay", count = 16 },
+		{ name = "Pickaxe III", coins = 45000, item = "stone", count = 35 },
+		{ name = "Pickaxe IV", coins = 300000, item = "copper", count = 55 },
+	},
 	Tiers = {
 		{
 			item = "timber",
@@ -1484,7 +1499,8 @@ Config.Harvest = {
 			region = "meadow",
 			walkSeconds = 14,
 			hits = 4,
-			yield = 3,
+			-- (one more than the road alone needs: the era also has to pay for the Forge's next pickaxe, Tools above)
+			yield = 4,
 			nodes = 10,
 			respawnSeconds = 300,
 			dropPerFight = 4,
@@ -1515,8 +1531,9 @@ Config.Harvest = {
 			region = "mushroom",
 			walkSeconds = 18,
 			hits = 5,
-			-- one node gives more than the balance first set, because its region holds fewer of them (below)
-			yield = 6,
+			-- one node gives more than the balance first set, because its region holds fewer of them (below) and the era
+			-- also has to pay for the Forge's next pickaxe (Tools above)
+			yield = 7,
 			nodes = 6,
 			respawnSeconds = 600,
 			dropPerFight = 1.5,
@@ -1544,7 +1561,8 @@ Config.Harvest = {
 			region = "ember",
 			walkSeconds = 22,
 			hits = 6,
-			yield = 6,
+			-- (one more than the road alone needs: the era also has to pay for the Forge's last pickaxe, Tools above)
+			yield = 7,
 			-- what the Ember Lava fits at 22 s apart, counted by tests/spec/harvest (the balance asked for 6)
 			nodes = 5,
 			respawnSeconds = 1200,

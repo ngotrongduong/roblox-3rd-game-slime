@@ -66,6 +66,12 @@ local function stretch(era: number)
 		teamSum += teams(level)
 		steps += 1
 	end
+	-- the pickaxe the Forge sells for the next tier is paid for out of this era's own material (Config.Harvest.Tools)
+	local tool = H.Tools[era]
+	if tool then
+		assert(tool.item == tier.item, `Tools[{era}] costs {tool.item} but era {era} gathers {tier.item}`)
+		need += tool.count
+	end
 	return need, minutes / 60, teamSum / steps
 end
 

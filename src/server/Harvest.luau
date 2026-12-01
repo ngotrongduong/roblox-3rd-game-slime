@@ -298,14 +298,14 @@ local function use(node: Node, player: Player)
 	-- (taken before the save is touched, so two players holding the same tree cannot both fell it)
 	node.standing = nil
 	local def = H.Tiers[node.tier]
-	local got, need = 0, nil :: number?
+	local got, why = 0, nil :: string?
 	local ok = PlayerData.update(player, function(farm: any)
-		got, need = HarvestRules.chop(farm, node.tier, os.time())
+		got, why = HarvestRules.chop(farm, node.tier, os.time())
 	end)
 	if not ok or got <= 0 then
 		node.standing = tree
-		if need then
-			remote:FireClient(player, { need = need, at = node.post.Position })
+		if why then
+			remote:FireClient(player, { why = why, at = node.post.Position })
 		end
 		return
 	end

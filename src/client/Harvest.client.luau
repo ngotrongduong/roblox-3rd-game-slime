@@ -77,8 +77,9 @@ harvest.OnClientEvent:Connect(function(data: any)
 		return
 	end
 	local at = if typeof(data.at) == "Vector3" then data.at else nil
-	if type(data.need) == "number" then
-		UiKit.toast("Village level " .. data.need .. " needed")
+	-- (the refusal arrives in the words it is shown in: the village level the tier waits for, or the Forge's pickaxe)
+	if type(data.why) == "string" then
+		UiKit.toast(data.why)
 		return
 	end
 	local known = (Config.Dungeon.Materials :: any)[data.item]

@@ -3,8 +3,9 @@
 -- phải chạy ra ngoài chặt cây", "người chơi có thể thu thập trực tiếp trong map nhưng có giới hạn bởi level của làng").
 -- Pure rules; the server (server/Harvest) stands the nodes on the real ground, holds the prompts and pays. Positions are
 -- the plan's (x east, z south).
--- Nothing of this is saved: a node's yield goes straight into farm.materials, and the throttle is the world itself -
--- the swings, the walk between nodes and how long a node takes to grow back (tools/balance/material_road.luau).
+-- A node's yield goes straight into farm.materials and the throttle is the world itself - the swings, the walk between
+-- nodes and how long a node takes to grow back (tools/balance/material_road.luau). The only thing saved is how many of
+-- the Forge's pickaxes the player has bought (farm.pickaxes), which is what lets the richer tiers be broken at all.
 local Config = if script then require(script.Parent.Config) else require("./Config")
 local FarmState = if script then require(script.Parent.FarmState) else require("./FarmState")
 local Rewards = if script then require(script.Parent.Rewards) else require("./Rewards")
@@ -76,16 +77,55 @@ function Harvest.spot(
 	return nil, nil
 end
 
--- Breaks one node of `tier` into the farm: the tier's yield of its material, or 0 with the village level it waits for
--- when the farm is not far enough along.
-function Harvest.chop(farm: Farm, tier: number, now: number): (number, number?)
+-- How many of the Forge's pickaxes a tier needs in hand: none for tier 1, which is the axe every player carries, and
+-- then one a tier (Config.Harvest.Tools).
+function Harvest.picksNeeded(tier: number): number
+	return math.max(0, tier - 1)
+end
+
+-- Buys the next pickaxe at the Forge, or says in one word why not. All or nothing: a refusal changes nothing.
+function Harvest.buyPick(farm: Farm): (boolean, string?)
+	local rank = farm.pickaxes + 1
+	local def = H.Tools[rank]
+	if not def then
+		return false, "NO_TOOL" -- (every pickaxe already bought)
+	end
+	-- a pickaxe is no use before the tier it digs, so it is sold at that tier's own village level
+	if Village.level(farm) < Harvest.openLevel(rank + 1) then
+		return false, "NO_LEVEL"
+	end
+	if farm.coins < def.coins then
+		return false, "NO_COINS"
+	end
+	local have = farm.materials[def.item] or 0
+	if have < def.count then
+		return false, "NO_MATERIAL"
+	end
+	farm.coins -= def.coins
+	local left = have - def.count
+	if left > 0 then
+		farm.materials[def.item] = left
+	else
+		farm.materials[def.item] = nil -- (an empty entry is dropped, as the Smithy's are)
+	end
+	farm.pickaxes = rank
+	return true
+end
+
+-- Breaks one node of `tier` into the farm: the tier's yield of its material, or 0 and what the player is still
+-- missing, in the words the toast shows.
+function Harvest.chop(farm: Farm, tier: number, now: number): (number, string?)
 	local def = H.Tiers[tier]
 	if not def then
 		return 0, nil
 	end
 	local need = Harvest.openLevel(tier)
 	if Village.level(farm) < need then
-		return 0, need
+		return 0, `Village level {need} needed`
+	end
+	local picks = Harvest.picksNeeded(tier)
+	if farm.pickaxes < picks then
+		return 0, `{H.Tools[picks].name} needed from the Forge`
 	end
 	Rewards.pay(farm, {
 		coins = 0,

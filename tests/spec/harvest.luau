@@ -52,9 +52,9 @@ return function(T)
 
 	T.test("chopping a tree puts its timber in the farm", function()
 		local farm = atLevel(1)
-		local got, need = Harvest.chop(farm, 1, NOW)
+		local got, why = Harvest.chop(farm, 1, NOW)
 		T.eq(got, Config.Harvest.Tiers[1].yield)
-		T.eq(need, nil)
+		T.eq(why, nil)
 		T.eq(farm.materials.timber, Config.Harvest.Tiers[1].yield)
 		Harvest.chop(farm, 1, NOW)
 		T.eq(farm.materials.timber, Config.Harvest.Tiers[1].yield * 2)
@@ -69,13 +69,54 @@ return function(T)
 
 	T.test("a tier the village has not reached gives nothing and says what it waits for", function()
 		local farm = atLevel(1)
-		local got, need = Harvest.chop(farm, 3, NOW)
+		local got, why = Harvest.chop(farm, 3, NOW)
 		T.eq(got, 0)
-		T.eq(need, Harvest.openLevel(3))
+		T.eq(why, `Village level {Harvest.openLevel(3)} needed`)
 		T.eq(farm.materials.stone, nil)
-		-- and the same tier pays once the village is far enough along
+		-- and the same tier pays once the village is far enough along and the Forge's pickaxes are in hand
 		local grown = atLevel(Harvest.openLevel(3))
+		grown.pickaxes = Harvest.picksNeeded(3)
 		T.eq(Harvest.chop(grown, 3, NOW), Config.Harvest.Tiers[3].yield)
+	end)
+
+	T.test("a tier above the axe gives nothing without the Forge's pickaxe", function()
+		local farm = atLevel(Harvest.openLevel(3))
+		farm.pickaxes = 1
+		local got, why = Harvest.chop(farm, 3, NOW)
+		T.eq(got, 0)
+		T.eq(why, `{Config.Harvest.Tools[2].name} needed from the Forge`)
+		T.eq(farm.materials.stone, nil)
+		-- tier 1 is the axe every player carries, so it never waits for one
+		T.eq(Harvest.picksNeeded(1), 0)
+		T.ok(Harvest.chop(atLevel(1), 1, NOW) > 0, "a tree is chopped with no pickaxe bought")
+	end)
+
+	T.test("the Forge sells its pickaxes one after the other, each for coins and the era before it", function()
+		local farm = atLevel(Harvest.openLevel(2))
+		local def = Config.Harvest.Tools[1]
+		-- nothing in the purse: a refusal changes nothing
+		local ok, why = Harvest.buyPick(farm)
+		T.eq(ok, false)
+		T.eq(why, "NO_COINS")
+		T.eq(farm.pickaxes, 0)
+		farm.coins = def.coins
+		T.eq(select(2, Harvest.buyPick(farm)), "NO_MATERIAL")
+		farm.materials[def.item] = def.count
+		T.eq(Harvest.buyPick(farm), true)
+		T.eq(farm.pickaxes, 1)
+		T.eq(farm.coins, 0)
+		T.eq(farm.materials[def.item], nil)
+		-- the second one waits for the village level of the tier it digs
+		T.eq(select(2, Harvest.buyPick(farm)), "NO_LEVEL")
+	end)
+
+	T.test("the Forge runs out of pickaxes at the last tier", function()
+		local farm = atLevel(50)
+		farm.pickaxes = #Config.Harvest.Tools
+		T.eq(select(2, Harvest.buyPick(farm)), "NO_TOOL")
+		-- one pickaxe a tier above the axe, so the last tier is reachable and no pickaxe is left over
+		T.eq(#Config.Harvest.Tools, #Config.Harvest.Tiers - 1)
+		T.eq(Harvest.picksNeeded(#Config.Harvest.Tiers), #Config.Harvest.Tools)
 	end)
 
 	T.test("a tier that does not exist is refused", function()
