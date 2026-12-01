@@ -1,5 +1,24 @@
 # Status
 
+## 2026-12-02 — The five build materials have their pictures (the owner: "làm icon cho 5 nguyên liệu đi")
+
+Timber, Clay, Stone, Copper and Marble had `icon = ""` since they were made, so every drop, bag row and reward tile
+showed a plain tile with the short name — a stand-in, never the final look.
+
+- **ChatGPT drew all five in one sheet, first try** (`art/inbox/build_materials.webp`), with four of the game's own
+  dungeon icons attached as the style lock. Cut, keyed and sized to 256 px into `art/icons/dg_timber.png`,
+  `dg_clay`, `dg_stone`, `dg_copper`, `dg_marble`.
+- **Each is what the era is built of, not what it is dug from,** so none of them reads as a material the game already
+  has: Timber is sawn planks tied with rope where Hardwood is round logs, Stone is cut masonry blocks where Iron Ore
+  is a rough rock, Clay is a wet lump with two roof tiles, Copper is three ingots with patina in the crevices, Marble
+  is a veined block with a gold-leaf edge.
+- **Uploaded and wired** (`ConfigDungeon.luau` `Materials`, ids 124402164973784 / 101451175661260 / 123226258760748 /
+  116683080253217 / 72410407772376). No code changed: `UiDungeon.dropIcon` already draws a numeric `icon` and falls
+  back to the name tile only when there is none.
+- **Seen in the running game (MapWork, 2026-12-02):** all five drawn on the client straight from `Config`, and
+  `ContentProvider:GetAssetFetchStatus` reads `Success` on every one. `tools/check.ps1` → `CHECK OK` (999 tests).
+- **Not verified:** not published; phones; not yet seen inside the bag and the drop sheet with real amounts.
+
 ## 2026-12-02 — The village notice board (the owner: "Làm bảng tin"; "bảng tin cho vào khu giữa trung tâm làng đi")
 
 The last step of the build-material plan. The board has stood in the village since the village was built and said
@@ -35,8 +54,8 @@ nothing at all; now it is the one place that tells a player where a material com
   at village level 41", era 5 Marble / Frozen Ice / "Every land is yours to work".
   `tools/check.ps1` → `CHECK OK` (999 tests), `tools/types.ps1` → `TYPES OK`.
 - **Not done:** the plan's "today's remaining allowance" line — the daily allowance was never built, so there is no
-  number to show; and the five build materials still have no icons (`ConfigDungeon.luau`, `icon = ""`), which the card
-  would wear beside its lines. **Not verified:** not published; phones.
+  number to show. (The five build materials had no icons either; the entry above fixed that the same day.)
+  **Not verified:** not published; phones.
 
 ## 2026-12-02 — The squads bring the build material home (the owner: "Squad kiếm nguyên liệu")
 

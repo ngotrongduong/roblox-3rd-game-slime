@@ -1534,13 +1534,15 @@ return {
 		-- The village's build materials (the owner, 2026-12-01): what each of the five eras is made of, gathered by hand
 		-- from the world and dropped by the packs of the region that owns them. They pay for area upgrades
 		-- (Config.Village.UpgradeMaterials) and never for gear, so the Smithy's slow rates stay as they are. Last in
-		-- DropOrder, so the bag lists them after the gear materials. No picture yet: a plain tile with the short name
-		-- until ChatGPT's icons are in.
-		timber = { name = "Timber", short = "Timber", kind = "material", icon = "" },
-		clay = { name = "Clay", short = "Clay", kind = "material", icon = "" },
-		stone = { name = "Stone", short = "Stone", kind = "material", icon = "" },
-		copper = { name = "Copper", short = "Copper", kind = "material", icon = "" },
-		marble = { name = "Marble", short = "Marble", kind = "material", icon = "" },
+		-- DropOrder, so the bag lists them after the gear materials. (The pictures: ChatGPT in the game's icon style,
+		-- 2026-12-02, art/icons/dg_timber.png and the four beside it; each one is what the era is built of, not what
+		-- it is dug from, so Timber is sawn planks where Hardwood is round logs and Stone is cut blocks where Iron
+		-- Ore is a rock.)
+		timber = { name = "Timber", short = "Timber", kind = "material", icon = 124402164973784 },
+		clay = { name = "Clay", short = "Clay", kind = "material", icon = 101451175661260 },
+		stone = { name = "Stone", short = "Stone", kind = "material", icon = 123226258760748 },
+		copper = { name = "Copper", short = "Copper", kind = "material", icon = 116683080253217 },
+		marble = { name = "Marble", short = "Marble", kind = "material", icon = 72410407772376 },
 	},
 	DropOrder = {
 		"coins",
