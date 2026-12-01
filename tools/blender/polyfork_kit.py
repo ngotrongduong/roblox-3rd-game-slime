@@ -22,6 +22,7 @@ S = 2.857
 LIB = "C:/Roblox 3rd game/art/library/polyfork/"
 FARM = LIB + "kit-cozy-farm-cc979f/"
 NAT = LIB + "kit-nature-forest-kit-f29d6a/"
+MINE = LIB + "kit-mining/"
 G.OUT = "C:/Roblox 3rd game/art/models/polyfork/blender/"
 CONFIG = "C:/Roblox 3rd game/src/shared/ConfigPolyforkKit.luau"
 IDS = "C:/Roblox 3rd game/art/models/village_ids.json"  # (tools/kit/upload_village_pieces.js writes it)
@@ -47,8 +48,26 @@ PIECES = [
 	("PfHen", FARM + "chicken.glb", 1, False, None),
 	("PfPig", FARM + "farm-pig.glb", 1, False, None),
 	("PfCow", FARM + "cow.glb", 1, False, None),
+	# What the player gathers the village's build materials from (the owner, 2026-12-01: "Làm tier 2-5"; "cuốc có rất
+	# nhiều trong asset pack"). Config.Harvest.Tiers stands these in their own regions; the printed metres must read as
+	# a pickaxe of 0.8 m, a clay bank of 1.6 x 1.2 m, a stone outcrop of 2.0 x 1.5 m, a copper vein of 1.8 x 1.4 m and a
+	# marble spire of 1.4 x 2.4 m against a player of 1.75 m. (The marble went through three files: a plain grey
+	# rock-spire, then a 6 cm crystal-veined-slab and a brown mineral-geode-cluster; the karst limestone peak is the one
+	# that reads as pale cut stone.)
+	# (and the karst peak turned out to be a whole tree-topped mesa: the broken column is the one a player mines.)
+	("PfPickaxe", MINE + "mining-pickaxe.glb", 1, True, None),
+	("PfClayBank", MINE + "sandstone-outcrop.glb", 1, False, None),
+	("PfStoneOutcrop", MINE + "rock-outcrop.glb", 1, False, None),
+	("PfCopperVein", MINE + "copper-ore-deposit.glb", 1, False, None),
+	("PfMarbleSpire", MINE + "broken-stone-column.glb", 1, False, None),
 ]
 COLOURS = {}  # key -> {slot: (r, g, b) 0-255}
+# A slot the pack paints wrong for what the game calls the piece: the copper deposit's nuggets are the pack's beige, so
+# at the game's camera distance they read as wood chips in a rock rather than copper (play test 2026-12-02). The mesh
+# does not change, only the colour the game paints it, so a re-run needs no new upload.
+TINT = {
+	"PfCopperVein": {"Wood": (198, 112, 54), "Wood2": (224, 148, 82)},
+}
 
 
 def faces_of(path, scale, copies):
@@ -122,6 +141,9 @@ def piece(key, path, scale, painted, copies):
 			base = slot_of(col, painted)
 			used[base] = used.get(base, 0) + 1
 			slot = base if used[base] == 1 else "%s%d" % (base, used[base])
+			over = TINT.get(key, {}).get(slot)
+			if over:
+				col = tuple(c / 255 for c in over)
 			G.COL[slot] = tuple(col)
 			COLOURS[key][slot] = tuple(round(x * 255) for x in col)
 			# (corners shared, so the normals are turned out over each whole shape, not face by face)

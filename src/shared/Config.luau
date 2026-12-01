@@ -1438,10 +1438,6 @@ Config.Harvest = {
 		-- to SwingShare of a beat, so one swing a beat and the blade lands at the end of it - where the chop sound is.
 		Animation = 522635514,
 		SwingShare = 0.62,
-		-- the tool in the fist: where its middle sits from the right hand's own middle (studs, the hand's frame) and how
-		-- it is turned there, so the handle runs through the fist and the head stands clear
-		GripOffset = { 0, -0.9, -0.2 },
-		GripTurn = { -100, 0, 0 },
 	},
 	Tiers = {
 		{
@@ -1468,9 +1464,20 @@ Config.Harvest = {
 			burstColour = { 122, 86, 54 },
 			action = "Chop",
 			object = "Timber Tree",
-			-- the Stone Axe of the owner's own weapon set (Config.Weapons.Models["axe-wood"]), at the length of a real
-			-- felling axe (0.9 m) rather than the slime's
-			tool = { mesh = 82094551334869, texture = "rbxassetid://99476749570444", lengthStuds = 2.6 },
+			-- The tool in the fist: one uploaded mesh (`mesh` and its picture) or a model of several the library holds
+			-- (`kit`), at `lengthStuds` along its longest side; `grip` is where its middle sits from the right hand's own
+			-- middle (studs, the hand's frame) and `turn` how it is turned there, so the handle runs through the fist and
+			-- the head stands clear.
+			-- Here: the Stone Axe of the owner's own weapon set (Config.Weapons.Models["axe-wood"]), at the length of a
+			-- real felling axe (0.9 m) rather than the slime's.
+			tool = {
+				mesh = 82094551334869,
+				texture = "rbxassetid://99476749570444",
+				kit = "",
+				lengthStuds = 2.6,
+				grip = { 0, -0.9, -0.2 },
+				turn = { -100, 0, 0 },
+			},
 		},
 		{
 			item = "clay",
@@ -1481,72 +1488,114 @@ Config.Harvest = {
 			nodes = 10,
 			respawnSeconds = 300,
 			dropPerFight = 4,
-			-- (no model chosen yet, so no bank stands in the world: a tier with an empty kit is left out)
-			kit = {},
-			height = 0,
-			stump = "",
-			stumpHeight = 0,
+			-- The mined tiers wear the owner's own Polyfork pack (tools/blender/polyfork_kit.py), at the size the pack
+			-- built them: a clay bank of 2.5 m. What is left while it grows back is the same bank, lower in the ground.
+			kit = { "PfClayBank" },
+			height = 7.2,
+			stump = "PfClayBank",
+			stumpHeight = 2.9,
 			burstColour = { 176, 108, 74 },
 			action = "Dig",
 			object = "Clay Bank",
-			-- (the pickaxe the owner asked for, 2026-12-01: "khi nào khai thác quặng bằng cuốc cũng như vậy". No model of
-			-- one exists yet - the weapon set has no pickaxe - so these four swing empty-handed until it does; a tool
-			-- with no mesh is simply not held.)
-			tool = { mesh = 0, texture = "", lengthStuds = 2.4 },
+			-- the pickaxe the owner asked for, 2026-12-01: "khi nào khai thác quặng bằng cuốc cũng như vậy"; from the same
+			-- pack ("cuốc có rất nhiều trong asset pack"), at the length of a real one (0.9 m)
+			tool = {
+				mesh = 0,
+				texture = "",
+				kit = "PfPickaxe",
+				lengthStuds = 2.57,
+				grip = { 0, -0.9, -0.2 },
+				-- (the pickaxe's handle runs along its own Z, the axe's along Y, so it is turned a quarter further;
+				-- looked at in the MapWork play test 2026-12-02)
+				turn = { -190, 0, 0 },
+			},
 		},
 		{
 			item = "stone",
 			region = "mushroom",
 			walkSeconds = 18,
 			hits = 5,
-			yield = 4,
-			nodes = 8,
+			-- one node gives more than the balance first set, because its region holds fewer of them (below)
+			yield = 6,
+			nodes = 6,
 			respawnSeconds = 600,
 			dropPerFight = 1.5,
-			kit = {},
-			height = 0,
-			stump = "",
-			stumpHeight = 0,
+			-- what the Mushroom Grove fits at 18 s apart, counted by tests/spec/harvest (the balance asked for 8)
+			kit = { "PfStoneOutcrop" },
+			height = 5.9,
+			stump = "PfStoneOutcrop",
+			stumpHeight = 2.4,
 			burstColour = { 150, 150, 152 },
 			action = "Mine",
 			object = "Boulder",
-			tool = { mesh = 0, texture = "", lengthStuds = 2.4 },
+			tool = {
+				mesh = 0,
+				texture = "",
+				kit = "PfPickaxe",
+				lengthStuds = 2.57,
+				grip = { 0, -0.9, -0.2 },
+				-- (the pickaxe's handle runs along its own Z, the axe's along Y, so it is turned a quarter further;
+				-- looked at in the MapWork play test 2026-12-02)
+				turn = { -190, 0, 0 },
+			},
 		},
 		{
 			item = "copper",
 			region = "ember",
 			walkSeconds = 22,
 			hits = 6,
-			yield = 5,
-			nodes = 6,
+			yield = 6,
+			-- what the Ember Lava fits at 22 s apart, counted by tests/spec/harvest (the balance asked for 6)
+			nodes = 5,
 			respawnSeconds = 1200,
 			dropPerFight = 0.6,
-			kit = {},
-			height = 0,
-			stump = "",
-			stumpHeight = 0,
+			-- (raised from 3.7 after the play test 2026-12-02: at the game's camera the knee-high version was lost among
+			-- the Ember Lava's own rocks)
+			kit = { "PfCopperVein" },
+			height = 5.1,
+			stump = "PfCopperVein",
+			stumpHeight = 2.1,
 			burstColour = { 196, 120, 62 },
 			action = "Mine",
 			object = "Copper Vein",
-			tool = { mesh = 0, texture = "", lengthStuds = 2.4 },
+			tool = {
+				mesh = 0,
+				texture = "",
+				kit = "PfPickaxe",
+				lengthStuds = 2.57,
+				grip = { 0, -0.9, -0.2 },
+				-- (the pickaxe's handle runs along its own Z, the axe's along Y, so it is turned a quarter further;
+				-- looked at in the MapWork play test 2026-12-02)
+				turn = { -190, 0, 0 },
+			},
 		},
 		{
 			item = "marble",
 			region = "frost",
 			walkSeconds = 30,
 			hits = 8,
-			yield = 6,
-			nodes = 5,
+			yield = 9,
+			-- what the Frozen Ice fits at 30 s apart, counted by tests/spec/harvest (the balance asked for 5)
+			nodes = 3,
 			respawnSeconds = 2700,
 			dropPerFight = 0.3,
-			kit = {},
-			height = 0,
-			stump = "",
-			stumpHeight = 0,
+			kit = { "PfMarbleSpire" },
+			height = 7.2,
+			stump = "PfMarbleSpire",
+			stumpHeight = 2.9,
 			burstColour = { 226, 224, 218 },
 			action = "Mine",
-			object = "Marble Block",
-			tool = { mesh = 0, texture = "", lengthStuds = 2.4 },
+			object = "Marble Column",
+			tool = {
+				mesh = 0,
+				texture = "",
+				kit = "PfPickaxe",
+				lengthStuds = 2.57,
+				grip = { 0, -0.9, -0.2 },
+				-- (the pickaxe's handle runs along its own Z, the axe's along Y, so it is turned a quarter further;
+				-- looked at in the MapWork play test 2026-12-02)
+				turn = { -190, 0, 0 },
+			},
 		},
 	},
 }

@@ -1222,5 +1222,448 @@
    }
   },
   "triangles": 2538
+ },
+ "PfPickaxe": {
+  "objects": {
+   "PfPickaxe_Wood": {
+    "size_studs_xyz": [
+     0.203,
+     0.249,
+     2.574
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.162,
+     0.004
+    ],
+    "triangles": 144,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.047
+   },
+   "PfPickaxe_Wood2": {
+    "size_studs_xyz": [
+     0.234,
+     0.25,
+     0.737
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.158,
+     0.524
+    ],
+    "triangles": 272,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.022
+   },
+   "PfPickaxe_Wood3": {
+    "size_studs_xyz": [
+     0.106,
+     0.391,
+     0.309
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.196,
+     -1.136
+    ],
+    "triangles": 58,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
+   },
+   "PfPickaxe_Stone": {
+    "size_studs_xyz": [
+     1.943,
+     0.325,
+     0.396
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.196,
+     -0.986
+    ],
+    "triangles": 188,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.164
+   },
+   "PfPickaxe_Stone2": {
+    "size_studs_xyz": [
+     1.943,
+     0.325,
+     0.362
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     0.196,
+     -0.97
+    ],
+    "triangles": 48,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.009
+   }
+  },
+  "triangles": 710
+ },
+ "PfClayBank": {
+  "objects": {
+   "PfClayBank_Paint": {
+    "size_studs_xyz": [
+     11.707,
+     7.142,
+     6.153
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.571,
+     0.0
+    ],
+    "triangles": 524,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 181.949
+   },
+   "PfClayBank_Paint2": {
+    "size_studs_xyz": [
+     11.689,
+     5.828,
+     6.105
+    ],
+    "centre_studs_xyz": [
+     0.009,
+     3.971,
+     0.024
+    ],
+    "triangles": 186,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 63.88
+   },
+   "PfClayBank_Wood": {
+    "size_studs_xyz": [
+     10.346,
+     3.337,
+     3.641
+    ],
+    "centre_studs_xyz": [
+     -0.459,
+     3.303,
+     0.586
+    ],
+    "triangles": 46,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 11.116
+   },
+   "PfClayBank_Paint3": {
+    "size_studs_xyz": [
+     2.131,
+     0.463,
+     1.177
+    ],
+    "centre_studs_xyz": [
+     -4.062,
+     0.232,
+     -1.226
+    ],
+    "triangles": 30,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.361
+   }
+  },
+  "triangles": 786
+ },
+ "PfStoneOutcrop": {
+  "objects": {
+   "PfStoneOutcrop_Paint": {
+    "size_studs_xyz": [
+     7.143,
+     5.714,
+     7.143
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     2.857,
+     0.0
+    ],
+    "triangles": 206,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 74.919
+   },
+   "PfStoneOutcrop_Stone": {
+    "size_studs_xyz": [
+     6.321,
+     3.67,
+     6.601
+    ],
+    "centre_studs_xyz": [
+     0.158,
+     1.835,
+     0.015
+    ],
+    "triangles": 57,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 12.782
+   },
+   "PfStoneOutcrop_White": {
+    "size_studs_xyz": [
+     6.349,
+     5.596,
+     6.784
+    ],
+    "centre_studs_xyz": [
+     -0.27,
+     3.05,
+     -0.099
+    ],
+    "triangles": 393,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 9.405
+   },
+   "PfStoneOutcrop_Leaf": {
+    "size_studs_xyz": [
+     3.82,
+     2.838,
+     3.102
+    ],
+    "centre_studs_xyz": [
+     -0.38,
+     2.579,
+     -0.369
+    ],
+    "triangles": 40,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.287
+   },
+   "PfStoneOutcrop_Wood": {
+    "size_studs_xyz": [
+     6.456,
+     0.634,
+     6.186
+    ],
+    "centre_studs_xyz": [
+     0.186,
+     0.317,
+     -0.346
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.003
+   }
+  },
+  "triangles": 756
+ },
+ "PfCopperVein": {
+  "objects": {
+   "PfCopperVein_Stone": {
+    "size_studs_xyz": [
+     4.591,
+     2.571,
+     2.719
+    ],
+    "centre_studs_xyz": [
+     0.06,
+     1.286,
+     0.028
+    ],
+    "triangles": 248,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 9.972
+   },
+   "PfCopperVein_Stone2": {
+    "size_studs_xyz": [
+     2.074,
+     1.714,
+     2.108
+    ],
+    "centre_studs_xyz": [
+     -1.318,
+     0.857,
+     -0.334
+    ],
+    "triangles": 89,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 3.45
+   },
+   "PfCopperVein_Wood": {
+    "size_studs_xyz": [
+     4.126,
+     2.099,
+     1.299
+    ],
+    "centre_studs_xyz": [
+     -0.23,
+     1.308,
+     -0.638
+    ],
+    "triangles": 286,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.644
+   },
+   "PfCopperVein_Wood2": {
+    "size_studs_xyz": [
+     3.564,
+     1.321,
+     1.182
+    ],
+    "centre_studs_xyz": [
+     0.028,
+     1.696,
+     -0.695
+    ],
+    "triangles": 33,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 0.258
+   },
+   "PfCopperVein_Leaf": {
+    "size_studs_xyz": [
+     2.297,
+     0.811,
+     0.865
+    ],
+    "centre_studs_xyz": [
+     -0.606,
+     1.141,
+     -0.855
+    ],
+    "triangles": 29,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": -0.147
+   }
+  },
+  "triangles": 685
+ },
+ "PfMarbleSpire": {
+  "objects": {
+   "PfMarbleSpire_Wood": {
+    "size_studs_xyz": [
+     6.186,
+     7.161,
+     4.701
+    ],
+    "centre_studs_xyz": [
+     0.0,
+     3.581,
+     0.0
+    ],
+    "triangles": 568,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 15.193
+   },
+   "PfMarbleSpire_Stone": {
+    "size_studs_xyz": [
+     2.978,
+     3.252,
+     0.207
+    ],
+    "centre_studs_xyz": [
+     -1.057,
+     2.826,
+     -0.758
+    ],
+    "triangles": 60,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": -0.032
+   },
+   "PfMarbleSpire_Wood2": {
+    "size_studs_xyz": [
+     4.133,
+     4.914,
+     1.887
+    ],
+    "centre_studs_xyz": [
+     -1.027,
+     2.462,
+     -0.238
+    ],
+    "triangles": 72,
+    "origin_location_blender": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "signed_volume": 6.856
+   }
+  },
+  "triangles": 700
  }
 }

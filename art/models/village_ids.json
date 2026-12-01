@@ -5164,5 +5164,57 @@
 			"PfPig_Wood2": 78175846990813,
 			"PfPig_Wood3": 72689038778103
 		}
+	},
+	"PfClayBank": {
+		"model": 71169257340475,
+		"texture": 0,
+		"pieces": {
+			"PfClayBank_Paint": 96032435022653,
+			"PfClayBank_Paint2": 97116397593635,
+			"PfClayBank_Paint3": 129919743961832,
+			"PfClayBank_Wood": 123646127286729
+		}
+	},
+	"PfCopperVein": {
+		"model": 128798190879405,
+		"texture": 0,
+		"pieces": {
+			"PfCopperVein_Leaf": 111190187440400,
+			"PfCopperVein_Stone": 124951928157764,
+			"PfCopperVein_Stone2": 93095982732230,
+			"PfCopperVein_Wood": 104430535579320,
+			"PfCopperVein_Wood2": 124123038964590
+		}
+	},
+	"PfMarbleSpire": {
+		"model": 73398455539930,
+		"texture": 0,
+		"pieces": {
+			"PfMarbleSpire_Stone": 125608585595606,
+			"PfMarbleSpire_Wood": 128880091621729,
+			"PfMarbleSpire_Wood2": 103726090828038
+		}
+	},
+	"PfPickaxe": {
+		"model": 130971161838315,
+		"texture": 0,
+		"pieces": {
+			"PfPickaxe_Stone": 140320557790775,
+			"PfPickaxe_Stone2": 98801129778838,
+			"PfPickaxe_Wood": 132816278278725,
+			"PfPickaxe_Wood2": 124751244143322,
+			"PfPickaxe_Wood3": 85290702929263
+		}
+	},
+	"PfStoneOutcrop": {
+		"model": 110290373136768,
+		"texture": 0,
+		"pieces": {
+			"PfStoneOutcrop_Leaf": 134177572132572,
+			"PfStoneOutcrop_Paint": 73416065279632,
+			"PfStoneOutcrop_Stone": 117250706430248,
+			"PfStoneOutcrop_White": 75898463692155,
+			"PfStoneOutcrop_Wood": 99836512661578
+		}
 	}
 }

@@ -1,5 +1,38 @@
 # Status
 
+## 2026-12-02 — Clay, stone, copper and marble: the other four materials are mined with a pickaxe (the owner: "Làm tier 2-5"; "cuốc có rất nhiều trong asset pack"; "Upload đi")
+
+Step 4 of the build-material plan, minus the Forge (below). Tier 1 is the entry above.
+
+- **Four nodes stand in their own regions.** Clay Bank in the Sunny Meadow (10 nodes, 4 swings, 3 clay, back in 5 min),
+  Boulder in the Mushroom Grove (6, 5, 6 stone, 10 min), Copper Vein in the Ember Lava (5, 6, 6 copper, 20 min),
+  Marble Column in the Frozen Ice (3, 8, 9 marble, 45 min). Each tier opens at the first level of the era it builds
+  (11, 21, 31, 41); before that the prompt says what the village still needs.
+- **The models are the owner's own Polyfork pack** (`tools/blender/polyfork_kit.py`, uploaded as five kit pieces):
+  `PfPickaxe` 0.90 m, `PfClayBank` 2.52 m, `PfStoneOutcrop` 2.07 m, `PfCopperVein` 1.79 m, `PfMarbleSpire` 2.52 m. A
+  mined-out node leaves the same model lower in the ground (0.74-1.02 m), the way a chopped tree leaves its stump.
+  The pack paints the copper deposit's nuggets beige, which read as wood chips at the game's camera, so the piece has
+  the kit's first colour override (`TINT` in the kit script; the mesh is untouched, so no re-upload).
+- **The pickaxe is a model of five meshes, not one.** `src/server/Harvest.luau` welds a library model's parts into its
+  biggest one and hands the character that, beside the single-mesh path the axe uses. The grip moved out of
+  `Config.Harvest.Swing` into each tier's own `tool`, because the pickaxe's handle runs along a different axis.
+- **The regions are smaller than the balance assumed.** A new test stands every tier's nodes and fails if a region
+  cannot hold them: the Grove fits 6 of 8, the Ember Lava 5 of 6, the Frozen Ice 3 of 5. The counts came down and the
+  yields went up (stone 4→6, copper 5→6, marble 6→9) so the road does not move —
+  `tools/balance/material_road.luau` → `MATERIAL ROAD OK`, village 50 at 38.4 h against the 38.2 h `docs/ECONOMY.md`
+  allots, and its control (half the yield) still fails.
+- **Proved in a MapWork play test (2026-12-02).** All 32 nodes of the five tiers stood on real ground; the pickaxe was
+  welded into the hand (2.56-stud handle, 4 welded parts) and the swing animation played; each node was looked at at
+  the game's own camera distance. The `scale-checker` agent answered `SCALE OK` for all five pieces and their
+  leftovers. `tools/check.ps1` → `CHECK OK` (992 tests), `tools/types.ps1` → `TYPES OK`.
+- **Not proved in engine:** breaking a tier 2-5 node and collecting its material, because a Studio test save cannot be
+  raised to village level 11+ by script; the gate and the payout are covered by `tests/spec/harvest.luau` and the path
+  through the server is the one tier 1 runs.
+- **Art still missing:** a wood-chip burst texture (the dust stands in) and the five build-material icons
+  (`ConfigDungeon.luau:1539-1543`, `icon = ""`).
+- **Not done here:** the Forge's pickaxe ladder (plan §6 — one pickaxe serves all four tiers for now), the squads'
+  region drops (step 5), the gate notice board (step 6). **Not verified:** not published; phones.
+
 ## 2026-12-01 — The player chops trees for the Timber the village is built of (the owner: "người chơi thu thập nguyên liệu bằng cách nào"; "Làm luôn"; "họ cầm 1 cây rìu và có action vung rìu chém cây thật khớp cùng với mỗi nhịp")
 
 Step 3 of the build-material plan — the first shippable slice. Steps 1-2 (the five materials, the upgrade gate, the
@@ -25,8 +58,8 @@ balance sim) are commit 7597523.
   `scale-checker` agent answered `SCALE OK` for the tree (6.8× the player) and the stump. `tools/check.ps1` → `CHECK OK`
   (991 tests), `tools/types.ps1` → `TYPES OK`.
 - **Art still missing:** a pickaxe model (none in the weapon set, so tiers 2-5 would swing empty-handed — they stand no
-  nodes yet), a wood-chip burst texture (the dust stands in), and the five build-material icons
-  (`ConfigDungeon.luau:1539-1543`, `icon = ""`).
+  nodes yet; the Polyfork pack gave one the next day, see the entry above), a wood-chip burst texture (the dust stands
+  in), and the five build-material icons (`ConfigDungeon.luau:1539-1543`, `icon = ""`).
 - **Not done here:** plan steps 4-6 — tiers 2-5 and the Forge's pickaxe ladder, the squads' region drops in
   `WorldPacks.loot` / `Config.World.Reward`, the gate notice board. **Not verified:** not published; phones.
 

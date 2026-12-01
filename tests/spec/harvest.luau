@@ -33,6 +33,23 @@ return function(T)
 		T.near(Harvest.apartStuds(1), Config.Harvest.Tiers[1].walkSeconds * Config.World.WalkSpeed, 0.001)
 	end)
 
+	-- the Home Vale could not hold the 14 timber nodes the balance first asked for, so every tier's region is held to
+	-- the count it is given: a region too small for its nodes is a hole in the material road, not a cosmetic miss
+	T.test("every region has room for all of its tier's nodes", function()
+		local Rng = require("../../src/shared/Rng")
+		for tier, def in Config.Harvest.Tiers do
+			local rng = Rng.new(tier * 31 + 5)
+			local taken: { { number } } = {}
+			for _ = 1, def.nodes do
+				local x, z = Harvest.spot(rng, tier, taken)
+				if x and z then
+					table.insert(taken, { x, z })
+				end
+			end
+			T.eq(#taken, def.nodes)
+		end
+	end)
+
 	T.test("chopping a tree puts its timber in the farm", function()
 		local farm = atLevel(1)
 		local got, need = Harvest.chop(farm, 1, NOW)

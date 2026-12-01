@@ -13,6 +13,7 @@ local Config = require(ReplicatedStorage.Shared.Config)
 local HarvestRules = require(ReplicatedStorage.Shared.Harvest)
 local Rng = require(ReplicatedStorage.Shared.Rng)
 local WorldPlan = require(ReplicatedStorage.Shared.WorldPlan)
+local LibraryKit = require(script.Parent.LibraryKit)
 local PantryStages = require(script.Parent.PantryStages)
 local PlayerData = require(script.Parent.PlayerData)
 
@@ -39,6 +40,15 @@ local nodeOf: { [ProximityPrompt]: Node } = {}
 local swinging: { [Player]: Swing } = {}
 local lastSaid: { [Player]: number } = {}
 local toolOf: { [number]: BasePart } = {} -- one loaded mesh a tier, cloned into each hand
+
+-- A part of a held tool: it hangs off the hand's weld and must not drag the character about or be hit by anything.
+local function loose(p: BasePart)
+	p.Anchored = false
+	p.CanCollide = false
+	p.CanQuery = false
+	p.CanTouch = false
+	p.Massless = true
+end
 
 -- The real ground under a world point, or nil where nothing a node may stand on is (the rule the packs and the chests
 -- use: terrain, not water, not a cliff).
@@ -117,33 +127,80 @@ local function fell(node: Node, tree: Model)
 	end
 end
 
--- The tier's tool, loaded from Roblox the first time one is asked for. nil while it loads, and for a tier whose tool
--- has no model yet (the pickaxe): then the player swings bare-handed rather than waits.
-local function toolFor(tier: number): BasePart?
-	local def = H.Tiers[tier].tool
-	if def.mesh == 0 then
+-- A tool the library holds as a model of several meshes (the pickaxe, from the owner's Polyfork pack): its parts are
+-- welded into the biggest of them, and that one part is what the hand then holds.
+local function fromKit(key: string, lengthStuds: number): BasePart?
+	local src = LibraryKit.find(key)
+	if not src or not src:IsA("Model") then
 		return nil
 	end
+	local model = src:Clone() :: Model
+	local _, size = model:GetBoundingBox()
+	model:ScaleTo(model:GetScale() * (lengthStuds / math.max(size.X, size.Y, size.Z)))
+	local parts: { BasePart } = {}
+	for _, d in model:GetDescendants() do
+		if d:IsA("BasePart") then
+			table.insert(parts, d)
+		end
+	end
+	local root = parts[1]
+	for _, p in parts do
+		if p.Size.Magnitude > root.Size.Magnitude then
+			root = p
+		end
+	end
+	if not root then
+		model:Destroy()
+		return nil
+	end
+	for _, p in parts do
+		if p ~= root then
+			local weld = Instance.new("Weld")
+			weld.Part0 = root
+			weld.Part1 = p
+			weld.C0 = root.CFrame:ToObjectSpace(p.CFrame)
+			weld.Parent = p
+			p.Parent = root
+		end
+	end
+	root.Parent = nil
+	model:Destroy()
+	return root
+end
+
+-- The tier's tool, loaded from Roblox the first time one is asked for. nil while it loads: then the player swings
+-- bare-handed rather than waits.
+local function toolFor(tier: number): BasePart?
+	local def = H.Tiers[tier].tool
 	local kept = toolOf[tier]
 	if not kept then
-		local ok, made = pcall(function()
-			return AssetService:CreateMeshPartAsync(Content.fromAssetId(def.mesh))
-		end)
-		if not ok or not made then
+		local built: BasePart? = nil
+		if def.mesh ~= 0 then
+			local ok, made = pcall(function()
+				return AssetService:CreateMeshPartAsync(Content.fromAssetId(def.mesh))
+			end)
+			if ok and made then
+				local part = made :: MeshPart
+				local longest = math.max(part.Size.X, part.Size.Y, part.Size.Z)
+				part.Size = part.Size * (def.lengthStuds / longest)
+				part.TextureID = def.texture
+				built = part
+			end
+		elseif def.kit ~= "" then
+			built = fromKit(def.kit, def.lengthStuds)
+		end
+		if not built then
 			return nil
 		end
-		local part = made :: MeshPart
-		local longest = math.max(part.Size.X, part.Size.Y, part.Size.Z)
-		part.Size = part.Size * (def.lengthStuds / longest)
-		part.TextureID = def.texture
-		part.Anchored = false
-		part.CanCollide = false
-		part.CanQuery = false
-		part.CanTouch = false
-		part.Massless = true
-		part.Name = "HarvestTool"
-		toolOf[tier] = part
-		kept = part
+		for _, p in built:GetDescendants() do
+			if p:IsA("BasePart") then
+				loose(p)
+			end
+		end
+		loose(built)
+		built.Name = "HarvestTool"
+		toolOf[tier] = built
+		kept = built
 	end
 	return kept:Clone()
 end
@@ -200,8 +257,9 @@ local function startSwing(player: Player, node: Node)
 		local weld = Instance.new("Weld")
 		weld.Part0 = hand
 		weld.Part1 = tool
-		weld.C0 = CFrame.new(S.GripOffset[1], S.GripOffset[2], S.GripOffset[3])
-			* CFrame.Angles(math.rad(S.GripTurn[1]), math.rad(S.GripTurn[2]), math.rad(S.GripTurn[3]))
+		local grip = H.Tiers[node.tier].tool
+		weld.C0 = CFrame.new(grip.grip[1], grip.grip[2], grip.grip[3])
+			* CFrame.Angles(math.rad(grip.turn[1]), math.rad(grip.turn[2]), math.rad(grip.turn[3]))
 		weld.Parent = tool
 		tool.Parent = character
 		s.tool = tool
