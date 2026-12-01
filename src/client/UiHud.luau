@@ -329,6 +329,11 @@ function UiHud.rewards(own: Folder?)
 	end
 end
 
+-- The resource strip, for chips of other screens (UiEvents).
+function UiHud.bar(): ScrollingFrame?
+	return strip
+end
+
 function UiHud.setVisible(visible: boolean)
 	if strip then
 		strip.Visible = visible

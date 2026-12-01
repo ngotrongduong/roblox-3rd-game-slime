@@ -68,6 +68,9 @@ return {
 		-- (its badge's arm redrawn by ChatGPT at the owner's word, 2026-12-01: art/icons/potion_stat_v2.png)
 		potion_mutation = 92024720342360,
 		potion_stat = 104493465485131,
+		-- The events (UiEvents): Rainbow Hour's chip and the Welcome Back gift box
+		rainbow_hour = 109674181344140,
+		welcome_gift = 140605148827528,
 		energy_drink = 136065314924947,
 		team_slot = 97132569434412,
 		ranch_slot = 129313087934866,
@@ -388,6 +391,27 @@ return {
 		Badge = { Size = 26, Lift = 3.6, Side = 1.9, Distance = 60 },
 		PromptDistance = 10,
 	},
+	-- The rainbow in the sky during Rainbow Hour (UiEvents), one Beam over the player's plot, seen from its gate: `Distance`
+	-- studs behind the plot's middle (away from the hub), `Span` studs from foot to foot, `Height` the top above the ground,
+	-- `Width` the band's, `Transparency` the band's own, `Emission` its glow, `FadeSeconds` the fade in and out, `Segments`
+	-- the curve's smoothness, `Texture` the owner's seven-band picture (art/textures/sky_rainbow_band.png).
+	Rainbow = {
+		Distance = 600,
+		Span = 700,
+		Height = 260,
+		-- (tuned in a Studio play 2026-12-01: 40 wide read as a thin pale line, Emission 0.5 washed the bands out)
+		Width = 90,
+		Transparency = 0.25,
+		Emission = 0.15,
+		FadeSeconds = 4,
+		Segments = 60,
+		-- art/textures/sky_rainbow_band.png: bands across the image's width (a Beam runs its height along the length), red
+		-- on the outside of the arch
+		Texture = 110188986660491,
+	},
+	-- The Welcome Back sheet (UiEvents): its width and height, the gift box's picture and the Claim button's width (pixels at
+	-- the 720 high base), and the gift chip's order in the top strip.
+	Welcome = { Width = 400, Height = 320, Picture = 96, ClaimWidth = 160, ChipOrder = 20 },
 	-- The Bag (UiBag): a modal with a Materials tab and a Gear tab, read-only. Its size, a tile and the gap between tiles, a
 	-- material's picture, a group header, the small worn badge, a "used in" piece's picture and the details strip's height.
 	Bag = {

@@ -11,6 +11,7 @@ local FarmState = require(ReplicatedStorage.Shared.FarmState)
 local UiArena = require(script.Parent.UiArena)
 local UiBag = require(script.Parent.UiBag)
 local UiBook = require(script.Parent.UiBook)
+local UiEvents = require(script.Parent.UiEvents)
 local UiFeedback = require(script.Parent.UiFeedback)
 local UiFood = require(script.Parent.UiFood)
 local UiGuide = require(script.Parent.UiGuide)
@@ -1203,6 +1204,9 @@ function VillageUI.start()
 			UiShop.open(tab)
 		end,
 	})
+	UiEvents.start(function()
+		return own
+	end)
 	task.spawn(function()
 		while gui.Parent do
 			UiHud.rewards(own)

@@ -379,7 +379,7 @@ local function showPrize(reward: Reward, big: boolean)
 	end)
 end
 
-local function claim(data: { [string]: any }, reward: Reward, onDone: (() -> ())?)
+local function claim(data: { [string]: any }, reward: Reward, onDone: (() -> ())?, onFail: (() -> ())?)
 	local context = ctx
 	if not context then
 		return
@@ -390,7 +390,7 @@ local function claim(data: { [string]: any }, reward: Reward, onDone: (() -> ())
 		if onDone then
 			onDone()
 		end
-	end)
+	end, onFail)
 end
 
 -- For the Index's cards (client/UiIndex): a reward as the server's object sends it, its pictures, and a claim with the prize

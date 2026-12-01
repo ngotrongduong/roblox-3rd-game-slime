@@ -567,6 +567,12 @@ function DebugPresets.socialStep(farm: Farm): (boolean, string)
 	return true, "Tutorial: community step"
 end
 
+-- A 7-day Welcome Back gift waiting to be claimed (replaces a smaller one).
+function DebugPresets.welcomeGift(farm: Farm): (boolean, string)
+	farm.welcomeBack = { days = Config.Events.WelcomeBack.BigDays }
+	return true, "Welcome Back gift ready"
+end
+
 -- ===== the menu =====
 -- What the Studio panel shows, in order: groups of items. `kind`: "farm" runs here (DebugPresets.run); "undo", "fresh" and
 -- "travel" are done by the server (OwnerDebug) because they need the stored copy, a new farm or the character; "arena" goes
@@ -640,6 +646,14 @@ DebugPresets.Menu = {
 		},
 	},
 	{
+		-- (kind "events": server/OwnerDebug starts the server-wide event itself)
+		group = "Events",
+		items = {
+			{ id = "rainbow", text = "Rainbow Hour now", kind = "events" },
+			{ id = "welcome", text = "Welcome Back gift", kind = "farm" },
+		},
+	},
+	{
 		group = "Go to",
 		items = {
 			{ id = "Market", text = "Market", kind = "travel" },
@@ -694,6 +708,8 @@ function DebugPresets.run(farm: Farm, id: any, now: number, args: any): (boolean
 		return DebugPresets.resetGuide(farm)
 	elseif id == "guide_social" then
 		return DebugPresets.socialStep(farm)
+	elseif id == "welcome" then
+		return DebugPresets.welcomeGift(farm)
 	end
 	return false, "Unknown action"
 end

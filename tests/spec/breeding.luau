@@ -5,7 +5,8 @@ local FarmState = require("../../src/shared/FarmState")
 local Rng = require("../../src/shared/Rng")
 local Stats = require("../../src/shared/Stats")
 
-local NOW = 1000000
+-- (16:46 UTC: outside Rainbow Hour, which doubles luck, see Config.Events.RainbowHour)
+local NOW = 1010800
 
 return function(T)
 	T.test("incubation waits for the incubator and scales by baby and breeding levels", function()

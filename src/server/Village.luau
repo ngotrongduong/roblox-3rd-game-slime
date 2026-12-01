@@ -23,6 +23,7 @@ local Stats = require(ReplicatedStorage.Shared.Stats)
 local Stations = require(ReplicatedStorage.Shared.Stations)
 local VillageRules = require(ReplicatedStorage.Shared.Village)
 local VillageSim = require(ReplicatedStorage.Shared.VillageSim)
+local WelcomeBack = require(ReplicatedStorage.Shared.WelcomeBack)
 local Analytics = require(script.Parent.Analytics)
 local PlayerData = require(script.Parent.PlayerData)
 local Plots = require(script.Parent.Plots)
@@ -2180,6 +2181,11 @@ function Village.start()
 		local joinEvents: { VillageSim.Event } = {}
 		PlayerData.update(player, function(farm: any)
 			local last = farm.lastSimulatedAt
+			-- (time away is read here, before the catch-up moves lastSimulatedAt to now; the online tick keeps it current)
+			local days = WelcomeBack.offer(farm, epoch - last)
+			if days then
+				print(Config.LogPrefix, "events:", player.Name, "back after", days, "days, welcome gift ready")
+			end
 			local after, changes = VillageSim.catchUp(farm, last, epoch, rng)
 			for key, value in after do
 				farm[key] = value

@@ -9,6 +9,7 @@
 
 local Boosts = if script then require(script.Parent.Boosts) else require("./Boosts")
 local Config = if script then require(script.Parent.Config) else require("./Config")
+local Events = if script then require(script.Parent.Events) else require("./Events")
 
 local Luck = {}
 
@@ -58,9 +59,11 @@ function Luck.view(farm: LuckFarm, now: number, serverBonus: number?): (number, 
 	return label, Luck.real(label)
 end
 
--- The factor on every rare chance: the new-player boost (real) times the real factor of the label.
+-- The factor on every rare chance: the new-player boost (real) times Rainbow Hour's (real, while it runs) times the real
+-- factor of the label.
 function Luck.multiplier(farm: LuckFarm, now: number, serverBonus: number?): number
-	return newPlayerMultiplier(farm, now) * Luck.real(Luck.label(farm, now, serverBonus))
+	local rainbow = if Events.rainbow(now) then Config.Events.RainbowHour.LuckFactor else 1
+	return newPlayerMultiplier(farm, now) * rainbow * Luck.real(Luck.label(farm, now, serverBonus))
 end
 
 -- Seconds left in the current boosted window; 0 when there is no boost.

@@ -16,6 +16,7 @@ local Shop = if script then require(script.Parent.Shop) else require("./Shop")
 local Social = if script then require(script.Parent.Social) else require("./Social")
 local Stations = if script then require(script.Parent.Stations) else require("./Stations")
 local Village = if script then require(script.Parent.Village) else require("./Village")
+local WelcomeBack = if script then require(script.Parent.WelcomeBack) else require("./WelcomeBack")
 local Wheel = if script then require(script.Parent.Wheel) else require("./Wheel")
 local WorldPacks = if script then require(script.Parent.WorldPacks) else require("./WorldPacks")
 local Zombies = if script then require(script.Parent.Zombies) else require("./Zombies")
@@ -200,6 +201,7 @@ function VillageRequests.valid(data: any, hasPlot: boolean): boolean
 	elseif
 		action == "GuideSkip"
 		or action == "ClaimDaily"
+		or action == "ClaimWelcomeBack"
 		or action == "ClaimQuestBonus"
 		or action == "ClaimWeeklyChest"
 		or action == "IndexSeen"
@@ -427,6 +429,8 @@ function VillageRequests.run(farm: any, data: any, now: number, env: Env): (bool
 		return Guide.skip(farm, now)
 	elseif action == "ClaimDaily" then
 		return Rewards.claimDaily(farm, now)
+	elseif action == "ClaimWelcomeBack" then
+		return WelcomeBack.claim(farm, now)
 	elseif action == "ClaimQuest" then
 		return Rewards.claimQuest(farm, data.index, now)
 	elseif action == "ClaimQuestBonus" then

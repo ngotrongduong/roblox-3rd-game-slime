@@ -9,7 +9,7 @@ already has: coins, luck minutes, materials, gear, dishes and the two new egg po
 
 | # | Event | When | What the player does | Why it brings them back | Cost to build |
 |---|---|---|---|---|---|
-| 1 | Rainbow Hour | twice a day, 1 hour (e.g. 12:00 and 20:00 local time of the main audience) | eggs **laid** in the hour get x2 Secret / Dual chance; the breeding yard glows with a rainbow over the incubators | an appointment twice a day; breeding on time | small: `Config.Luck.ServerBonus` is already the hook |
+| 1 | Rainbow Hour | twice a day, 1 hour (e.g. 12:00 and 20:00 local time of the main audience) | eggs **laid** in the hour get x2 Secret / Dual chance; a big rainbow appears in the sky over the village for the hour (the owner, 2026-12-01) | an appointment twice a day; breeding on time | small: `Config.Luck.ServerBonus` is already the hook |
 | 2 | Weekend Hatch Festival | Fri 00:00 to Sun 24:00 UTC | incubators hatch 2x faster, luck x1.5, a festival quest line of 5 steps (lay 10 eggs, hatch 10, find a new kind...) whose last step pays a Mutation Potion | the weekend peak; a full line to finish | small to medium: quests reuse `shared/Rewards` |
 | 3 | Welcome Back gift | on the first visit after 3+ days away | a gift box: coins, 30 min luck, one Stat Potion; after 7+ days also a Mutation Potion | wins back players who drifted off | small: one check at join, one sheet |
 | 4 | Boss Rush weekend | one weekend in four | the Raid / World Boss drops potions (25% each, as the original game's serums) and double materials | gives the fighting side a goal tied to breeding | medium: drop table + banner |

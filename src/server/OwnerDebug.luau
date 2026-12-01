@@ -17,6 +17,7 @@ local ArenaRules = require(ReplicatedStorage.Shared.ArenaRules)
 local ArenaSeason = require(ReplicatedStorage.Shared.ArenaSeason)
 local Config = require(ReplicatedStorage.Shared.Config)
 local DebugPresets = require(ReplicatedStorage.Shared.DebugPresets)
+local Events = require(ReplicatedStorage.Shared.Events)
 local FarmState = require(ReplicatedStorage.Shared.FarmState)
 local Layout = require(ReplicatedStorage.Shared.Layout)
 local ProfileLogic = require(ReplicatedStorage.Shared.ProfileLogic)
@@ -399,6 +400,9 @@ local function request(player: Player, data: any): { ok: boolean, text: string }
 		return moveTo(player, action)
 	elseif kind == "arena" then
 		return arenaDebug(player, action, data.args)
+	elseif kind == "events" then
+		Events.forceRainbow(os.time() + Config.Events.RainbowHour.Seconds)
+		return reply(true, "Rainbow Hour on")
 	end
 	-- Everything below changes the farm.
 	if Dungeon.inRun(player) then

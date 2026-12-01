@@ -1087,6 +1087,23 @@ Config.Luck = {
 	PerDoubling = 0.4,
 }
 
+-- Events that bring players back (docs/EVENTS.md; rules in shared/Events and shared/WelcomeBack), run by the UTC clock.
+Config.Events = {
+	-- Rainbow Hour: this long from each start hour (UTC; 01:00 is the US evening, 13:00 Asia's), every luck chance is
+	-- LuckFactor times, a REAL factor outside the luck-label curve (the new-player boost's kind).
+	RainbowHour = { StartHoursUtc = { 1, 13 }, Seconds = 3600, LuckFactor = 2 },
+	-- Welcome Back gift: a farm away MinDays or more finds a box at the next join (BigDays or more: the bigger box). Coins are
+	-- a share of the cheapest next upgrade, as the check-in's day 7 pays (Config.Rewards.Daily[7]); LuckMinutes of luck potion.
+	WelcomeBack = {
+		MinDays = 3,
+		BigDays = 7,
+		Coins = 3,
+		LuckMinutes = 30,
+		Items = { { kind = "potion", id = "stat", count = 1 } },
+		BigItems = { { kind = "potion", id = "stat", count = 1 }, { kind = "potion", id = "mutation", count = 1 } },
+	},
+}
+
 Config.Farm = {
 	-- (the owner, 2026-11-04: eight, so a new player fills a team of TeamSize and still has slimes to work and breed)
 	StarterCount = 8,

@@ -7,6 +7,7 @@
 -- just paid for a new find, for a toast) and IndexReady (how many Index cards hold a gift not taken yet, the book's badge). The Lucky Wheel (shared/Wheel) is published as Wheel (JSON of Wheel.view: the free
 -- spins, the bank, the slices with their odds) and WheelSpins (free + bank, for a badge). Claims, quest redraws and wheel
 -- spins come through the Village remote (shared/VillageRequests). Also makes the week's quests when a new UTC week starts.
+-- WelcomeBack (JSON of WelcomeBack.view: days, big, grant; "" for no gift waiting) is published the same way.
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -16,6 +17,7 @@ local Config = require(ReplicatedStorage.Shared.Config)
 local Hatching = require(ReplicatedStorage.Shared.Hatching)
 local RewardRules = require(ReplicatedStorage.Shared.Rewards)
 local Social = require(ReplicatedStorage.Shared.Social)
+local WelcomeBack = require(ReplicatedStorage.Shared.WelcomeBack)
 local Wheel = require(ReplicatedStorage.Shared.Wheel)
 local PlayerData = require(script.Parent.PlayerData)
 local Village = require(script.Parent.Village)
@@ -132,6 +134,8 @@ function Rewards.refresh(player: Player)
 	set(root, "WheelSpins", Wheel.spinsLeft(farm, now, vip))
 	-- (the tutorial's last step points at the trophy: the community rewards are on its sheet)
 	set(root, "RewardsOpen", farm.tutorialDone ~= false or farm.guide.step == "social")
+	local welcome = WelcomeBack.view(farm, now)
+	set(root, "WelcomeBack", if welcome then HttpService:JSONEncode(welcome) else "")
 	set(root, "IndexSeen", farm.rewards.indexSeen)
 	set(root, "IndexReady", RewardRules.indexReady(farm))
 	set(root, "OnlineSince", now - played)

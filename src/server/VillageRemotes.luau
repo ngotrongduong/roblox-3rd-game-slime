@@ -244,6 +244,10 @@ local function request(player: Player, data: any): { ok: boolean, reason: string
 		print(Config.LogPrefix, "rewards:", player.Name, "redrew daily quest", data.index)
 		PlayerData.markKeyMoment(player, "rewards")
 		task.spawn(Rewards.refresh, player)
+	elseif action == "ClaimWelcomeBack" then
+		print(Config.LogPrefix, "events:", player.Name, "claimed the welcome gift, paid", value or 0)
+		PlayerData.markKeyMoment(player, "rewards")
+		task.spawn(Rewards.refresh, player)
 	elseif string.sub(action, 1, 5) == "Claim" or action == "IndexSeen" then
 		print(
 			Config.LogPrefix,

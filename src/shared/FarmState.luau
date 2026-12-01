@@ -323,6 +323,9 @@ export type Farm = {
 	luckPotionUntil: number?,
 	lastSiegeTeam: { string }?,
 	wbKingSlain: boolean?,
+	-- A Welcome Back gift waiting to be claimed: the whole days the farm was away (shared/WelcomeBack). nil for none; an
+	-- optional field like wbKingSlain, so an older save needs no migration.
+	welcomeBack: { days: number }?,
 }
 
 FarmState.SlimeSlots = { "head", "hand", "tail" }
@@ -774,6 +777,7 @@ function FarmState.newFarm(now: number): Farm
 		luckPotionUntil = nil,
 		lastSiegeTeam = nil,
 		wbKingSlain = nil,
+		welcomeBack = nil,
 	}
 end
 
@@ -2159,6 +2163,11 @@ function FarmState.repair(data: any, now: number): (Farm, { string }, boolean)
 			end)
 			else nil,
 		wbKingSlain = if kingSlain then true else nil,
+		welcomeBack = if type(data.welcomeBack) == "table"
+				and isNum(data.welcomeBack.days)
+				and data.welcomeBack.days >= Config.Events.WelcomeBack.MinDays
+			then { days = math.min(math.floor(data.welcomeBack.days), 3650) }
+			else nil,
 	}
 	-- (a save from before squads held the Arena's slime ids: its squad is the village team of the first one in a team)
 	local oldTeam = if type(data.arena) == "table" and data.arena.squad == nil then data.arena.team else nil
