@@ -4424,17 +4424,36 @@ Config.Inn = {
 	Price = { none = 3, dual = 12, secret = 60, material = { common = 15, rare = 25, precious = 50 } },
 	Surcharge = 5,
 	Token = "recruit_token",
-	-- Where the guests stand: six seats { x, z, yaw } in the plot's frame (the frame of Config.VillagePlan.Inn; yaw in
-	-- degrees as there: a thing's front looks at -(sin, cos)). Provisional spots (slice 4 moves them onto the bar's stools):
-	-- on the lawn 44 studs from the plaza's middle (the ring road's inner edge is at 53), in an arc of 8.5 degrees a seat
-	-- (6.5 studs apart) centred on the Inn's door line, each facing outward at the Inn. The first `count` seats are used.
+	-- The bar terrace (InnBar1..5, one an era, server/VillageCivic): the middle of its counter's front edge stands this far
+	-- across the Inn's front from its middle (its door's line) and this far out before it, turned as the Inn, its back to
+	-- the Inn's door; its back corners keep inside the ring road's inner edge (53 from the plaza's middle).
+	Bar = { 6.6, 25 },
+	-- the counter's solid (players and slimes keep out of it): its length by era, its top and depth (studs; 1.1 x 0.6 m)
+	Counter = { 6.86, 9.15, 11.44, 14.3, 17.16 },
+	CounterTop = 3.15,
+	CounterDeep = 1.72,
+	-- Where the guests sit, by the Inn's era: { x, y, z, face } in the bar's frame (x across, y the seat's top over the
+	-- ground, z towards the Inn: guests at -z; face in degrees, the way the guest looks = (sin, cos): 0 the counter, 90 /
+	-- -90 across to a table), from art/models/granary/blender/innbar_seats.txt. The first `count` seats are used.
 	Seats = {
-		{ 8.2, 43.2, 190.8 },
-		{ 14.5, 41.5, 199.3 },
-		{ 20.5, 38.9, 207.8 },
-		{ 26.0, 35.5, 216.3 },
-		{ 31.0, 31.2, 224.8 },
-		{ 35.2, 26.4, 233.3 },
+		{ { -2.43, 2.15, -1.29, 0 }, { 2.43, 2.15, -1.29, 0 } },
+		{ { -3.57, 2.15, -1.29, 0 }, { 0, 2.15, -1.29, 0 }, { 3.57, 2.15, -1.29, 0 } },
+		{ { -4.72, 2.15, -1.29, 0 }, { 4.72, 2.15, -1.29, 0 }, { -5.09, 1.29, -6.58, 90 }, { -1.2, 1.29, -6.58, -90 } },
+		{
+			{ -6.15, 2.15, -1.29, 0 },
+			{ -3.07, 2.15, -1.29, 0 },
+			{ 0, 2.15, -1.29, 0 },
+			{ 3.07, 2.15, -1.29, 0 },
+			{ 6.15, 2.15, -1.29, 0 },
+		},
+		{
+			{ -7.58, 2.37, -1.29, 0 },
+			{ 7.58, 2.37, -1.29, 0 },
+			{ -7.38, 1.52, -6.58, 90 },
+			{ -3.49, 1.52, -6.58, -90 },
+			{ 3.49, 1.52, -6.58, 90 },
+			{ 7.38, 1.52, -6.58, -90 },
+		},
 	},
 	-- how close (studs, on the ground) the character stands to a seat to recruit its guest
 	InviteStuds = 10,

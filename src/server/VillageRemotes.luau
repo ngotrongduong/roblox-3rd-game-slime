@@ -109,7 +109,8 @@ local function envOf(player: Player, social: boolean?): VillageRequests.Env
 		-- A seat of the Inn's bar on the player's own plot.
 		atInn = function(slot: number): boolean
 			local plot = Plots.of(player)
-			return plot ~= nil and ZombieFights.near(player, Inn.seatPoint(plot, slot), Config.Inn.InviteStuds)
+			local seat = if plot then Inn.seat(plot, Inn.eraOf(player), slot) else nil
+			return seat ~= nil and ZombieFights.near(player, seat, Config.Inn.InviteStuds)
 		end,
 		recall = function(team: number)
 			ZombieFights.recall(player, team)
@@ -206,9 +207,16 @@ local function request(player: Player, data: any): { ok: boolean, reason: string
 	elseif action == "Recruit" then
 		print(Config.LogPrefix, "inn:", player.Name, "recruited seat", data.slot, "of hour", data.hour, "for", value)
 		PlayerData.markKeyMoment(player, "inn recruit")
+		-- (the recruit steps down off its seat, onto the ground a stride behind it)
 		local plot = Plots.of(player)
+		local era = Inn.eraOf(player)
+		local seat, facing
 		if plot then
-			Village.arriveAt(player, `inn-{data.hour}-{data.slot}`, Inn.seatPoint(plot, data.slot))
+			seat, facing = Inn.seat(plot, era, data.slot)
+		end
+		if seat and facing then
+			local height = Config.Inn.Seats[era][data.slot][2]
+			Village.arriveAt(player, `inn-{data.hour}-{data.slot}`, seat - facing * 3 - Vector3.new(0, height, 0))
 		end
 		-- the recruit is saved and paid: a failed refresh must not answer the client with an error
 		local refreshed, refreshErr = (pcall :: any)(Inn.refresh, player)

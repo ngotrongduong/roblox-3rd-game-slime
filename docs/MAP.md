@@ -172,6 +172,10 @@ Changing looks by level uses one model per area with numbered pieces that switch
 level (cheap, and always consistent), plus three remodel models per area; every model follows
 the owner's art style and is checked against their paintings.
 
+The Inn's bar terrace (2026-12-03): on the grass before the Inn's door, its middle 6.6 studs across and 25 out
+from the Inn (`Config.Inn.Bar`, inside the ring road's inner edge), one Blender model an Inn era (`InnBar1..5`,
+3.6-4.2 m high, 5.1-8.9 m wide) with its own ground in `VillageCivic.zones()`. Only the counter is solid.
+
 ### 2.2 Food loop (the owner's new rules)
 
 - Raw food: fish (pond), vegetables and berries (garden). Dishes: the kitchen turns raw food into

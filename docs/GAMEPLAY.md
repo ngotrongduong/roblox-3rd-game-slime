@@ -460,3 +460,13 @@ coins" when greyed, and on a piece of Iron and up a Temper row (the trophies it 
 forge scene plays at the anvil (`docs/SMITHY.md` §7). In the slime book, a slime's page has three slots under its card: tap one
 to list the pieces of that slot in the bag (tap a piece to wear it) or "Take off"; the points all its gear adds show as green tags
 under the slots, and the card's own numbers stay the slime's own.
+
+## 15. The Inn's wanderers (2026-12-02/03, the owner: the Inn takes in wandering slimes, no more paid bed)
+
+Each hour, from village level 7 (the Inn), 2 / 3 / 4 / 5 / 6 wandering slimes (by the Inn's era) sit at the bar terrace
+before the Inn for 45 minutes, then the bar stays empty for 15. Their odds are breeding's own, their level 0.95-1.10 of
+the village's best; the player invites one (F, own plot only) and pays its price in **Recruit Tokens**, a bag material
+(the PvP shop, zone guards, chests, the wheel, check-in days 5 and 7, the weekly chest, the 60-minute gift). Rules in
+`shared/Wanderers` (save `farm.inn`, schema 20), the server in `server/Inn`, the screen in `client/UiInn`, the numbers
+in `Config.Inn`; each era's seats are `Config.Inn.Seats` (stools 0.75 m at a 1.1 m counter, chairs at round tables).
+Token numbers and their reasoning: `docs/ECONOMY.md`.

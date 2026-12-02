@@ -1,6 +1,6 @@
 # Status
 
-## 2026-12-02 — Recruit Tokens and the wanderers' rules (slices 1-2 of 4; the owner: "hãy cho nhà trọ là nơi thu nhận thêm slime lang thang … bỏ cái nút Everyone is rested đi")
+## 2026-12-02 — Recruit Tokens and the wanderers at the Inn's bar (all 4 slices done 2026-12-03; the owner: "hãy cho nhà trọ là nơi thu nhận thêm slime lang thang … bỏ cái nút Everyone is rested đi")
 
 The paid bed is gone (`InnRest.luau`, `Village.innRoom/innRest`, `InnBedCoins`, their tests). In its place, the
 plan in four slices: the token, the rules, the server and guests, then the bar terrace in front of the Inn.
@@ -26,12 +26,20 @@ plan in four slices: the token, the rules, the server and guests, then the bar t
   16): 2 guests Lv 28; Recruit took 3 tokens (80 -> 77), `inn-498949-1` joined (population 20 -> 21), the log says
   `inn: Mue_you recruited seat 1 of hour 498949 for 3`; recruiting it again answers TAKEN, from 60 studs TOO_FAR; the
   card closes and the guest goes when its entry goes. `CHECK OK` (1011 tests), `TYPES OK`.
-- **Next: slice 4, the bar terrace.** Five Blender bars are built (`tools/blender/village_innbar.py`, previews
-  `docs/areas/village-v2/review/innbar-sheet.png`) and wait for the owner's yes; then they go in front of the Inn with
-  their own ground in `VillageCivic.zones()`, and `Config.Inn.Seats` becomes their seats per era. Until then the guests
-  stand on the lawn by the Inn's door, partly under a shade tree.
+- **Slice 4, the bar terrace (2026-12-03, the owner: "Yes, put them in").** Five Blender bars
+  (`tools/blender/village_innbar.py`, `InnBar1..5`, uploaded, 47 kit rows in `ConfigCivicKit`) stand 25 studs before
+  the Inn's door (`VillageCivic.bar`, `Config.Inn.Bar`), one an era, with their own ground in `zones()` and one solid
+  box the counter's size (`InnBarCounter`; the rest does not collide). Awnings and the parasol wear Plaster
+  (`BAR_PALETTE`): Fabric on wide faces rendered as dark sacking. `Config.Inn.Seats` holds each era's stools and chairs;
+  the server puts each guest's seat and facing on its entry (`At`, `Facing`), the client seats it (`setSeated`: feet on
+  the seat's top, not on the ground under the stool), and a recruit steps off 3 studs before its seat. Seen in play
+  (MapWork): every era loads whole; era 1 guests sit on the stools (body bottom 4.15 = the seat's top). `prop_scale`
+  (new village mode, `Village ^Inn ^Inn%d$ <level>`): InnBar1-5 3.6-4.2 m high, 5.1-8.9 m wide, the Inn 12 m, all ok;
+  the `scale-checker` agent: `SCALE OK: 0 to fix.` `CHECK OK` (1012 tests), `TYPES OK`.
 - **Not verified.** A visitor on someone else's plot (needs two players) and a rejoin keeping the same guests (tests
-  only: the in-memory store does not outlive a play test); the token numbers are modelled, not played.
+  only: the in-memory store does not outlive a play test); guests seated at eras 2-5 (the test save stays at era 1: only
+  the seat numbers and the test say each era has its seats); a recruit from the new seats; the token numbers are
+  modelled, not played.
 
 ## 2026-12-02 — The Inn is a bed: one knock wakes the whole tired room (the owner: "tiếp tục làm phần tiếp theo đi")
 

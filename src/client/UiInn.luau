@@ -7,7 +7,6 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
-local Layout = require(ReplicatedStorage.Shared.Layout)
 local SlimeActor = require(script.Parent.SlimeActor)
 local SlimeLook = require(script.Parent.SlimeLook)
 local UiKit = require(script.Parent.UiKit)
@@ -34,14 +33,13 @@ local actorsFolder: Folder
 
 local rarityNames = { none = "Wanderer", dual = "Dual", material = "Material", secret = "Secret" }
 
--- Where seat `slot` of a village's plot stands (world point) and which way it faces. The only place that knows how
--- Config.Inn.Seats is laid out: slice 4 changes it to a per-era list.
-local function seatOf(plot: number, slot: number): (Vector3, Vector3)
-	local seat = I.Seats[slot]
-	local frame = Layout.plotFrame(plot) * CFrame.new(0, Config.Map.GroundY or 2, 0)
-	local yaw = math.rad(seat[3])
-	return frame:PointToWorldSpace(Vector3.new(seat[1], 0, seat[2])),
-		frame:VectorToWorldSpace(Vector3.new(-math.sin(yaw), 0, -math.cos(yaw)))
+-- Where a guest sits (its seat's top in the world) and which way it looks: the server works it out (server/Inn).
+local function seatOf(entry: Configuration): (Vector3?, Vector3?)
+	local at, facing = entry:GetAttribute("At"), entry:GetAttribute("Facing")
+	if typeof(at) == "Vector3" and typeof(facing) == "Vector3" then
+		return at, facing
+	end
+	return nil, nil
 end
 
 local function undraw(entry: Configuration)
@@ -179,8 +177,7 @@ local function openCard(entry: Configuration, point: Vector3)
 	tick()
 end
 
-local function draw(entry: Configuration, plot: number, own: boolean)
-	local at, facing = seatOf(plot, entry:GetAttribute("Slot") :: number)
+local function draw(entry: Configuration, at: Vector3, facing: Vector3, own: boolean)
 	local model = SlimeLook.build({
 		Colour = entry:GetAttribute("Colour"),
 		Material = entry:GetAttribute("Material"),
@@ -195,6 +192,7 @@ local function draw(entry: Configuration, plot: number, own: boolean)
 	if actor then
 		actor.body.CanCollide = false
 		SlimeActor.setTravel(actor, at, at, 0, 0, false, "stroll")
+		SlimeActor.setSeated(actor, true) -- (its feet on the seat's top, not on the ground under the stool)
 	end
 	local anchor = ctx.anchor(at + Vector3.new(0, K.PromptLift, 0), "InnGuest")
 	if own then
@@ -226,18 +224,19 @@ local function look()
 	local seen: { [Configuration]: boolean } = {}
 	for _, root in world:GetChildren() do
 		local folder = root:FindFirstChild("Guests")
-		local plot = root:GetAttribute("Plot")
-		if folder and type(plot) == "number" and plot > 0 then
+		if folder then
 			for _, entry in folder:GetChildren() do
-				local slot = entry:GetAttribute("Slot")
-				if entry:IsA("Configuration") and type(slot) == "number" and I.Seats[slot] then
-					local item = drawn[entry]
-					local at = if item then item.at else (seatOf(plot, slot))
+				local at, facing
+				if entry:IsA("Configuration") then
+					at, facing = seatOf(entry)
+				end
+				if at and facing then
+					local item = drawn[entry :: Configuration]
 					local flat = Vector3.new(from.X - at.X, 0, from.Z - at.Z).Magnitude
 					if flat <= K.DrawStuds * (if item then 1.1 else 1) then
-						seen[entry] = true
+						seen[entry :: Configuration] = true
 						if not item then
-							draw(entry, plot, root.Name == tostring(player.UserId))
+							draw(entry :: Configuration, at, facing, root.Name == tostring(player.UserId))
 						end
 					end
 				end

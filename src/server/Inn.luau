@@ -4,7 +4,8 @@
 -- always marks the save dirty), and it publishes the guests that are at the bar in `Villages/<id>/Guests` (a folder
 -- apart: `Slimes` is the player's own slimes). A guest is a Configuration named by its seat, its attributes Slot, Hour,
 -- Id, Level, Attack, Defence, Speed, Hp, Colour, Material, DualId, SecretId ("" when the appearance is not that one),
--- Kind ("none" / "dual" / "material" / "secret"), Price (Recruit Tokens) and Trait; the folder's attributes Hour,
+-- Kind ("none" / "dual" / "material" / "secret"), Price (Recruit Tokens), Trait, At (its seat's top in the world) and
+-- Facing (the way it looks); the folder's attributes Hour,
 -- LeavesAt and NextAt are server time. The folder is empty between the guests' leaving and the next hour.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -17,16 +18,29 @@ local Wanderers = require(ReplicatedStorage.Shared.Wanderers)
 local PlayerData = require(script.Parent.PlayerData)
 local Plots = require(script.Parent.Plots)
 local Village = require(script.Parent.Village)
+local VillageCivic = require(script.Parent.VillageCivic)
 
 local C = Config.Inn
 
 local Inn = {}
 
--- Where seat `slot` stands in the world on plot `plot` (the plot's own frame, as the village layer is built in).
-function Inn.seatPoint(plot: number, slot: number): Vector3
-	local seat = C.Seats[slot]
-	local frame = Layout.plotFrame(plot) * CFrame.new(0, Config.Map.GroundY or 2, 0)
-	return frame:PointToWorldSpace(Vector3.new(seat[1], 0, seat[2]))
+-- Where seat `slot` of the bar of era `era` is on plot `plot` (the plot's own frame, as the village layer is built in):
+-- the seat's top and the way its guest looks; nil when the era has no such seat.
+function Inn.seat(plot: number, era: number, slot: number): (Vector3?, Vector3?)
+	local seat = C.Seats[era] and C.Seats[era][slot]
+	if not seat then
+		return nil, nil
+	end
+	local bar = VillageCivic.bar(Layout.plotFrame(plot) * CFrame.new(0, Config.Map.GroundY or 2, 0))
+	local face = math.rad(seat[4])
+	return bar:PointToWorldSpace(Vector3.new(seat[1], seat[2], seat[3])),
+		bar:VectorToWorldSpace(Vector3.new(math.sin(face), 0, math.cos(face)))
+end
+
+-- The player's Inn's era now (0: not built).
+function Inn.eraOf(player: Player): number
+	local farm = PlayerData.get(player)
+	return if farm then Wanderers.era(FarmState.villageLevel(farm.areas)) else 0
 end
 
 local function guestsFolder(root: Folder): Folder
@@ -40,9 +54,10 @@ local function guestsFolder(root: Folder): Folder
 	return made
 end
 
-local function publish(root: Folder, farm: any, now: number)
+local function publish(root: Folder, farm: any, now: number, plot: number)
 	local folder = guestsFolder(root)
 	local guests = Wanderers.guests(farm, now)
+	local era = Wanderers.era(FarmState.villageLevel(farm.areas))
 	local open = {}
 	for _, guest in guests do
 		if not guest.taken then
@@ -50,8 +65,9 @@ local function publish(root: Folder, farm: any, now: number)
 		end
 	end
 	-- What the folder shows now, kept on the folder itself (a weak table keyed by an Instance loses it: the Lua
-	-- wrapper is collected while the Instance lives), so a look that changes nothing touches nothing.
-	local key = `{farm.inn.hour}|{table.concat(open, ",")}`
+	-- wrapper is collected while the Instance lives), so a look that changes nothing touches nothing. (The era moves
+	-- the seats.)
+	local key = `{farm.inn.hour}|{era}|{table.concat(open, ",")}`
 	if folder:GetAttribute("Shown") == key then
 		return
 	end
@@ -61,7 +77,8 @@ local function publish(root: Folder, farm: any, now: number)
 	folder:SetAttribute("LeavesAt", Wanderers.leavesAt(now))
 	folder:SetAttribute("NextAt", Wanderers.nextAt(now))
 	for _, guest in guests do
-		if not guest.taken then
+		local at, facing = Inn.seat(plot, era, guest.slot)
+		if not guest.taken and at and facing then
 			local slime = guest.slime
 			local design = slime.appearanceMutation
 			local id = design.definitionId or ""
@@ -82,6 +99,8 @@ local function publish(root: Folder, farm: any, now: number)
 			entry:SetAttribute("Kind", design.type)
 			entry:SetAttribute("Price", guest.price)
 			entry:SetAttribute("Trait", slime.trait)
+			entry:SetAttribute("At", at)
+			entry:SetAttribute("Facing", facing)
 			entry.Parent = folder
 		end
 	end
@@ -92,7 +111,8 @@ end
 function Inn.refresh(player: Player)
 	local root = Village.rootOf(player)
 	local farm = PlayerData.get(player)
-	if not root or not farm or Plots.of(player) == nil or not PlayerData.isReady(player) then
+	local plot = Plots.of(player)
+	if not root or not farm or plot == nil or not PlayerData.isReady(player) then
 		return
 	end
 	local now = os.time()
@@ -109,7 +129,7 @@ function Inn.refresh(player: Player)
 		end
 		print(Config.LogPrefix, "inn:", player.Name, "rolled", farm.inn.count, "guests for hour", farm.inn.hour)
 	end
-	publish(root, farm, now)
+	publish(root, farm, now, plot)
 end
 
 -- Called once by Main.

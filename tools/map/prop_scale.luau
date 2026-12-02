@@ -2,6 +2,9 @@
 -- owner's rule (2026-11-24) that nothing stands toy-sized beside a big house, nor giant beside small things.
 --   node tools/studio_mcp.js run tools/map/prop_scale.luau <studio_id> Server ARGS=<file>
 -- The ARGS file holds one line, as for prop_overlaps: `<AreaName> <areaId> <level> <level> ...`.
+-- The village's layer (its level set beforehand, e.g. by the Debug sheet's presets): `Village <prop pattern> <house
+-- pattern> <label>`, e.g. `Village ^Inn ^Inn%d$ 16`: the VillageStage's models whose names match the first pattern, the
+-- house the one matching the second, as it stands now.
 -- The yardstick: a player is 5 studs and stands for 1.75 m, so 1 m is 5 / 1.75 studs. Each prop (a Model in the area
 -- or its stage, or loose parts sharing a `Prop` attribute) is named by the first pattern of SIZES its name matches,
 -- with the height a real one has (metres, lowest and highest); its measured height is printed in metres and marked
@@ -141,6 +144,9 @@ local SIZES: { { any } } = {
 	{ "PfHen", 0.4, 0.8 },
 	{ "PfPig", 0.7, 1.0 },
 	{ "PfCow", 1.3, 1.7 },
+	-- (the Inn's bar terrace, 2026-12-03: a counter 1.1 m under a roof a player walks under, 2.4 m at its lowest edge)
+	{ "InnBar", 3.4, 4.6 },
+	{ "^Inn%d$", 8, 14 }, -- (the Inn itself: two storeys and a roof)
 }
 -- names that stand for a whole small building: under a quarter of the house they read as toys
 local BUILDING = { "Shelter", "Shed", "Hut", "Canopy", "Gazebo", "Silo" }
@@ -150,6 +156,9 @@ local areaName, areaId = args[1], args[2]
 local player = Players:GetPlayers()[1]
 local plotN = player:GetAttribute("Plot") or 1
 local area = workspace.Map:FindFirstChild("Plot" .. plotN):FindFirstChild(areaName)
+-- (the village's layer: only the models matching `only`, its house the one matching `housePattern`)
+local only = if areaName == "Village" then areaId else nil
+local housePattern = if only then args[3] else nil
 local changed = ServerStorage.VillageEvents.AreaLevelChanged
 
 local function frameOf(): CFrame
@@ -200,10 +209,22 @@ local function measure(level: number): { string }
 		end
 		return lo, hi
 	end
-	local stage = area:FindFirstChild("AreaStage") or area:FindFirstChild("PondStage")
+	local stage = area:FindFirstChild("AreaStage")
+		or area:FindFirstChild("PondStage")
+		or area:FindFirstChild("VillageStage")
 	-- the house: the stage's own parts (not its props' parts), their top above the floor
 	local houseParts = {}
-	if stage then
+	if stage and housePattern then
+		for _, d in stage:GetChildren() do
+			if d:IsA("Model") and d.Name:find(housePattern) then
+				for _, p in d:GetDescendants() do
+					if visible(p) then
+						table.insert(houseParts, p)
+					end
+				end
+			end
+		end
+	elseif stage then
 		for _, d in stage:GetChildren() do
 			if visible(d) then
 				table.insert(houseParts, d)
@@ -225,6 +246,9 @@ local function measure(level: number): { string }
 	for _, holder in holders do
 		if holder then
 			for _, d in holder:GetChildren() do
+				if only and not d.Name:find(only) then
+					continue
+				end
 				if d:IsA("Model") and d ~= stage and not d.Name:find("^Pen_") then
 					local parts = {}
 					for _, p in d:GetDescendants() do
@@ -290,6 +314,9 @@ local function measure(level: number): { string }
 end
 
 local out = {}
+if only then
+	return table.concat(measure(tonumber(args[4]) or 0), "\n")
+end
 for k = 3, #args do
 	local level = tonumber(args[k]) :: number
 	changed:Fire(player, areaId, level)

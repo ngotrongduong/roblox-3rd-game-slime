@@ -89,6 +89,15 @@ for e = 1, 5 do
 	set("Soil", e, C(92, 66, 46), Mat.Ground)
 end
 
+-- The bar terrace wears the Inn's colours, but its awnings, parasol and table cloths matte plaster: Fabric on such wide
+-- faces read as dark sacking in Play (2026-12-03), the red and cream stripes as red and charcoal.
+local BAR_PALETTE: { [string]: { [number]: { any } } } = table.clone(PALETTE)
+BAR_PALETTE.Canvas, BAR_PALETTE.Teal = {}, {}
+for e = 1, 5 do
+	BAR_PALETTE.Canvas[e] = { C(245, 236, 215), Mat.Plaster }
+	BAR_PALETTE.Teal[e] = { C(70, 150, 140), Mat.Plaster }
+end
+
 type Site = { name: string, foot: Vector3, yaw: number, step: number }
 
 -- where each one stands that is up at this level: its name, front-centre foot, the way it turns (degrees) and its step
@@ -103,6 +112,13 @@ local function sites(has: (number) -> boolean): { Site }
 	return out
 end
 
+-- The Inn's bar terrace's frame in `frame`: the middle of its counter's front edge on the ground, turned as the Inn, the
+-- guests' side at -Z (Config.Inn.Bar; the guests' seats Config.Inn.Seats are in it).
+function VillageCivic.bar(frame: CFrame): CFrame
+	local c, b = P.Inn, Config.Inn.Bar
+	return frame * CFrame.new(c[1], 0, c[2]) * CFrame.Angles(0, math.rad(c[3]), 0) * CFrame.new(b[1], 0, -b[2])
+end
+
 -- The land they hold (squares to the plot, { x0, x1, z0, z1 }): nothing else of the village is set there.
 function VillageCivic.zones(has: (number) -> boolean, z: { { number } })
 	for _, s in sites(has) do
@@ -112,6 +128,11 @@ function VillageCivic.zones(has: (number) -> boolean, z: { { number } })
 		local mid = s.foot + back * size[2] / 2
 		local half = math.max(size[1], size[2]) / 2 + 6 -- (its pots, bench, lamp and tree round it)
 		table.insert(z, { mid.X - half, mid.X + half, mid.Z - half, mid.Z + half })
+	end
+	if has(P.Inn[4]) then
+		-- (the terrace reaches 11.1 either side and from 8 before the counter to 7.5 behind it, turned 24 degrees)
+		local mid = (VillageCivic.bar(CFrame.identity) * CFrame.new(0, 0, -0.3)).Position
+		table.insert(z, { mid.X - 14, mid.X + 14, mid.Z - 14, mid.Z + 14 })
 	end
 end
 
@@ -220,6 +241,19 @@ function VillageCivic.build(m: Instance, frame: CFrame, eraOf: (number) -> numbe
 		-- (a grown shade tree half the house's height, 6 m at least: beside the 17 m town hall a 5 m one read as a bush)
 		local tree = math.max(6 * M, (hi.Y - lo.Y) / 2)
 		VillageGreenery.tree(m, frame, frame:PointToObjectSpace(at(w / 2 + 5, d - 6).Position), tree)
+
+		if s.name == "Inn" then
+			-- the bar terrace before its door, where the wanderers sit (server/Inn), and its counter's solid
+			local bar = VillageCivic.bar(frame)
+			local I = Config.Inn
+			BreedingStages.wear(m, bar, era, `InnBar{era}`, 0, 0, 0, 0, nil, BAR_PALETTE)
+			solid(
+				m,
+				"InnBarCounter",
+				Vector3.new(I.Counter[era], I.CounterTop, I.CounterDeep),
+				bar * CFrame.new(0, I.CounterTop / 2, I.CounterDeep / 2)
+			)
+		end
 	end
 end
 

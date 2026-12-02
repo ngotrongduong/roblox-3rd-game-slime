@@ -55,6 +55,15 @@ return function(T: any)
 		T.eq(W.count(Config.Village.MaxLevel), C.Guests[#C.Guests])
 	end)
 
+	T.test("every Inn era's bar has a seat for each of its guests and a counter", function()
+		for era, guests in C.Guests do
+			T.eq(#C.Seats[era], guests)
+			T.ok(C.Counter[era] ~= nil, `era {era} has a counter`)
+		end
+		T.eq(W.era(Config.VillagePlan.Inn[4] - 1), 0)
+		T.eq(W.era(Config.Village.MaxLevel), #C.Guests)
+	end)
+
 	T.test("100,000 guests are as rare as breeding two plain slimes of different colours", function()
 		-- what breeding gives, over every ordered pair of different colours (each guest's pair is uniform)
 		local want = { secret = 0, dual = 0, material = 0, none = 0 }

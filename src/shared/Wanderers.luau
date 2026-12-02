@@ -56,14 +56,20 @@ end
 
 -- ===== the roll =====
 
--- How many come at a village level: none before the Inn stands, then the Inn's era's (its look changes every EraLevels
--- levels after it is built).
-function Wanderers.count(villageLevel: number): number
+-- The Inn's era at a village level: 0 before it stands, then 1..5 (its look changes every EraLevels levels after it is
+-- built).
+function Wanderers.era(villageLevel: number): number
 	local built = Config.VillagePlan.Inn[4]
 	if villageLevel < built then
 		return 0
 	end
-	return C.Guests[math.min(#C.Guests, (villageLevel - built) // C.EraLevels + 1)]
+	return math.min(#C.Guests, (villageLevel - built) // C.EraLevels + 1)
+end
+
+-- How many come at a village level: the Inn's era's.
+function Wanderers.count(villageLevel: number): number
+	local era = Wanderers.era(villageLevel)
+	return if era == 0 then 0 else C.Guests[era]
 end
 
 -- The level guests are measured against: the best the farm has ever had or has now (selling the strongest does not make

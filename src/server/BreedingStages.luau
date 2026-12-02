@@ -177,6 +177,9 @@ local PAINT: { [string]: { { any } } } = {
 	-- (the training ground's pieces: TrainingStages wears them through BreedingStages.wear)
 	Leather = { rgb(115, 69, 38, Enum.Material.Fabric) },
 	Canvas = { rgb(220, 204, 164, Enum.Material.Fabric) },
+	-- (the Inn's bar: its counter tops and stools, its parasol and bottles)
+	Plank = { rgb(186, 128, 76, WD) },
+	Teal = { rgb(70, 150, 140, Enum.Material.Fabric) },
 	Red = { rgb(220, 41, 41, SM) },
 	White = { rgb(247, 247, 242, SM) },
 	Rubber = { rgb(38, 38, 43, SM) },

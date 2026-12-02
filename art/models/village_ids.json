@@ -5269,5 +5269,82 @@
 			"OreStone6_Cap": 94385634090381,
 			"OreStone7_Crumb": 139038913412379
 		}
+	},
+	"InnBar1": {
+		"model": 113404271097667,
+		"texture": 0,
+		"pieces": {
+			"InnBar1_Canvas": 127832321216103,
+			"InnBar1_Glow": 116695689331357,
+			"InnBar1_Gold": 128235050891204,
+			"InnBar1_Iron": 132238726685019,
+			"InnBar1_Plank": 128603990162924,
+			"InnBar1_Stone": 124144097924059,
+			"InnBar1_Straw": 113651228434516,
+			"InnBar1_Wood": 104279924010795
+		}
+	},
+	"InnBar2": {
+		"model": 116679159169242,
+		"texture": 0,
+		"pieces": {
+			"InnBar2_Canvas": 126374241515438,
+			"InnBar2_Glow": 128285466028551,
+			"InnBar2_Gold": 131249299967315,
+			"InnBar2_Iron": 89813302262629,
+			"InnBar2_Plank": 75326268772733,
+			"InnBar2_Stone": 88088135206997,
+			"InnBar2_Teal": 121091678810607,
+			"InnBar2_Tiles": 116853790448092,
+			"InnBar2_Trim": 71932672881670,
+			"InnBar2_Wood": 97673825505525
+		}
+	},
+	"InnBar3": {
+		"model": 134328112066042,
+		"texture": 0,
+		"pieces": {
+			"InnBar3_Canvas": 125251693611124,
+			"InnBar3_Glow": 108384544766335,
+			"InnBar3_Gold": 81011508063729,
+			"InnBar3_Iron": 88454080584529,
+			"InnBar3_Plank": 125275289928947,
+			"InnBar3_Stone": 82568462614121,
+			"InnBar3_Teal": 138473652212080,
+			"InnBar3_Tiles": 138179642725205,
+			"InnBar3_Wood": 93931917358038
+		}
+	},
+	"InnBar5": {
+		"model": 118518874369734,
+		"texture": 0,
+		"pieces": {
+			"InnBar5_Canvas": 77885707273652,
+			"InnBar5_Copper": 102382211004820,
+			"InnBar5_Glow": 130906379053850,
+			"InnBar5_Gold": 117879592991282,
+			"InnBar5_Iron": 136604283188457,
+			"InnBar5_Leaf": 130635932324757,
+			"InnBar5_Paint": 139694680561216,
+			"InnBar5_Plank": 134293110360564,
+			"InnBar5_Stone": 121637826196461,
+			"InnBar5_Teal": 137851210860873,
+			"InnBar5_Tiles": 97413424417539
+		}
+	},
+	"InnBar4": {
+		"model": 101008507029435,
+		"texture": 0,
+		"pieces": {
+			"InnBar4_Canvas": 96376919010233,
+			"InnBar4_Copper": 120739855293094,
+			"InnBar4_Glow": 138613873206233,
+			"InnBar4_Gold": 103026932992678,
+			"InnBar4_Goo": 129191773053716,
+			"InnBar4_Iron": 128911517002605,
+			"InnBar4_Plank": 90493022107900,
+			"InnBar4_Teal": 107338911456155,
+			"InnBar4_Wood": 76408944931100
+		}
 	}
 }
