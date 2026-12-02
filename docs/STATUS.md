@@ -1,5 +1,32 @@
 # Status
 
+## 2026-12-02 — The axe bites with its blade, and a timber tree is a bare dead one (the owner: "rìu đang cầm ngược … hãy thay cây đang dùng bằng một cây khô, không có lá để dễ phân biệt")
+
+- **The axe was held backwards, and the solve is why.** The roll about the haft had been searched by scoring
+  `math.abs(edge · travel)`, and an absolute value cannot tell a blade from the poll on the other side of the same
+  head: it picked 108 degrees, which drove the blunt poll into the trunk. Coloured beads on the mesh's own axes
+  (+Y the head, -Y the butt, +X the broad blade, -X the poll) showed the grip *position* was right all along and only
+  the roll was wrong. Re-solved with a **signed** dot against the head's measured fall direction
+  (`(0.00, -0.88, 0.48)` in root space): **`turn = {0, 270, 0}`**, blade `(-0.03, -0.99, -0.15)`, straight down the
+  fall. The same sweep showed the head lands at t=0.20 of the 0.50 s window and holds to 0.30, so `Land` is **0.40**,
+  not the 0.46 that shipped.
+- **A timber tree is now a bare dead tree.** The owner could not tell a tree he may chop from the scenery beside it,
+  so `Config.Harvest.Tiers[1].kit` is `QtDeadTree_1/3/5` instead of the leafy kit pieces. The Vale scatters only green
+  leafy trees (`tools/world/build_scatter.luau`) and `QtDeadTree` is scattered nowhere but Ember, so a leafless trunk
+  in the Vale can only be a timber node. Same `height = 34` as the Vale's own trees, so nothing about its size moved.
+- **The dead tree is painted dry, not burnt.** The library's piece wears a `SurfaceAppearance` whose overlay can only
+  darken the part colour, so in full sun it came out near black. `Config.Harvest.Paints` (a new map beside `Deposits`,
+  keyed by item) gives timber `#9C8870` on `Wood`, and `Harvest.grow` drops the overlay before painting — the owner's
+  "real material, never plastic" rule gets the right material at the same time.
+- **Seen in play (MapWork, 2026-12-02)**, at the game's own camera distance: a bare pale trunk with bare branches,
+  unmistakable beside the Vale's green trees, and the axe one-handed on the haft with its blade against the trunk.
+  `tools/check.ps1` → `CHECK OK` (999 tests), `tools/types.ps1` → `TYPES OK`.
+- **Not verified / known.** The mesh bakes its own dark shading into the bottom third of the trunk, and a MeshPart's
+  baked vertex colour cannot be lifted at run time: a pure white part colour still renders that base near black (tried
+  in play). Sinking the model and the two other bare trees in the library (`CommonTree_Dead_3/4_Grove`, two plain
+  forks) were both tried and were worse, so the dark root stays. Not published, no phone test, no `scale-checker` run
+  — the swap kept the node's height exactly as it was.
+
 ## 2026-12-02 — The tool is really held, one hand on the haft, and the stroke is a plain up-and-down (the owner: "cho tay cầm cuốc/rìu ở cán, cầm bằng 1 tay thôi, dùng động tác vung lên xuống đơn giản thôi là được rồi")
 
 Three faults in one sentence, and one root cause: the harvest tool was a loose `BasePart` welded to `RightHand` at a
@@ -19,8 +46,9 @@ guessed offset, and both tools played the same borrowed stock clip (`522635514`)
   tools now swing **`522635514`** (Roblox's R15 `ToolSlash`, 0.50 s): the arm lifts and falls once in front, the fist
   stays on the haft, the head leads it down. Measured head path in root space `(1.05, 2.54, -2.32)` → `(0.94, -1.29,
   -2.41)` at a constant fist X ≈ 1.0, with a hold at the bottom and a mirrored return, so it loops without a seam.
-  `Land = 0.46`. Two rows are kept in `Config.Harvest.Swing`, not one, so a tool can be given its own clip later
-  without touching anything else.
+  `Land = 0.40` (first read as 0.46; the whole arc was swept afterwards and the head reaches the bottom at t=0.20 of
+  0.50 and holds there to 0.30). Two rows are kept in `Config.Harvest.Swing`, not one, so a tool can be given its own
+  clip later without touching anything else.
 - **Which way the head faces is the tool's `turn`, not the clip's.** `Tool.Grip`'s rotation is a roll about the haft,
   and because `CFrame.Angles(rx, ry, rz) = Rx * Ry * Rz` and the Grip is applied inverted, that roll is the **Y**
   number for both tools: `{0, ry, 0}` for the axe (haft along the mesh's Y) and `{90, ry, 0}` for the pickaxe (haft
@@ -29,8 +57,9 @@ guessed offset, and both tools played the same borrowed stock clip (`522635514`)
   - pickaxe `turn = {90, 91, 0}` — the head is a bar with a point at either end, and 91 degrees stands that bar
     upright, so a point is aimed straight down as the head falls ("khi mũi cuốc hạ xuống, mũi nhọn phải là điểm hướng
     xuống phía dưới"); measured bar direction `(0.15, 0.99, -0.01)`.
-  - axe `turn = {0, 108, 0}` — the axe is double-bitted, so this lines an edge up with the head's own travel and the
-    blade, not a flat cheek, goes into the trunk ("phần lưỡi rìu hướng vào phía thân cây").
+  - axe `turn = {0, 270, 0}` — the broad blade is on the mesh's +X side and the blunt poll on its -X, and 270 turns
+    the blade down the way the head falls, so the blade and not the poll goes into the trunk ("phần lưỡi rìu hướng
+    vào phía thân cây"). (First solved as 108, which was backwards: see the entry above.)
 - **How a clip is judged without equipping anything:** stop the Action tracks on the **server** Animator first (the
   server's own harvest swing blends with yours and corrupts every reading), pose on the client, then sample
   `RightGripAttachment.WorldCFrame.Position + 2.25 * its UpVector` in `HumanoidRootPart` space while stepping

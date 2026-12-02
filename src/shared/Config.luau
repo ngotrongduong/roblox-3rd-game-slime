@@ -1446,8 +1446,8 @@ Config.Harvest = {
 	-- SwingSeconds: one stroke a beat, whatever the beat. Two rows, not one, so a tool can be given its own clip later
 	-- without touching anything else.
 	Swing = {
-		axe = { Animation = 522635514, From = 0, Cycle = 0.5, Land = 0.46 },
-		pick = { Animation = 522635514, From = 0, Cycle = 0.5, Land = 0.46 },
+		axe = { Animation = 522635514, From = 0, Cycle = 0.5, Land = 0.4 },
+		pick = { Animation = 522635514, From = 0, Cycle = 0.5, Land = 0.4 },
 	},
 	-- (the owner, 2026-12-02: "Animation cho việc chặt cây và phá đá còn quá thô. cần làm lại. các khối quặng cũng cần
 	-- làm lại. dựng bằng các khối rời, khi vung cuốc sẽ tạo hiệu ứng va chạm và khi khối quặng bị phá vỡ chúng sẽ nổ
@@ -1500,6 +1500,12 @@ Config.Harvest = {
 	-- (OreCopper2_Vein -> Vein) for the ones that differ, so a player tells the four deposits apart at a glance (the
 	-- owner, 2026-12-02: "nhớ gắn thêm texture cho chúng để dễ phân biệt"). A tier with no row here (the timber tree)
 	-- stands as one kit model and falls over instead.
+	-- A kit node repainted where the library's own look is wrong, by its tier's item. The dead tree wears an overlay
+	-- texture that can only darken the part's colour, so in full sun it came out near black and read as burnt rather
+	-- than dry; the node drops the overlay and paints the bark itself, pale sun-bleached wood on a real material.
+	Paints = {
+		timber = { Colour = "#9C8870", Material = "Wood" },
+	},
 	Deposits = {
 		-- (Slate, not Sandstone: looked at in the MapWork play test 2026-12-02, Sandstone's grain did not show at all on
 		-- a brown bank at the game's camera distance, and Ground and Mud both swallowed the warm colour. Slate's layers
@@ -1580,10 +1586,13 @@ Config.Harvest = {
 			respawnSeconds = 90,
 			dropPerFight = 1,
 			-- the models one node wears (kit keys, one picked a node) and what is left standing while it grows back.
-			-- They are the valley's own scatter trees (tools/world/build_scatter.luau), at the 34 studs it gives them,
-			-- so a tree a player may chop is the tree beside it; the library's own CommonTree renders its trunk black.
-			-- The stump is knee high (0.84 m) and as wide as the trunk it is cut from.
-			kit = { "QtCommonTree_1", "QtCommonTree_3", "QtCommonTree_5" },
+			-- Bare dead trees, because the owner could not tell a tree he may chop from the scenery beside it (2026-12-02:
+			-- "cây lấy gỗ rất giống với những cây trang trí, hãy thay cây đang dùng bằng một cây khô, không có lá").
+			-- The Vale scatters only green leafy trees (tools/world/build_scatter.luau), and QtDeadTree is scattered
+			-- nowhere but Ember, so a leafless trunk here can only be a timber node. 34 studs is the height the scatter
+			-- gives its own trees, so the node still belongs to the wood. The stump is knee high (0.84 m) and as wide as
+			-- the trunk it is cut from.
+			kit = { "QtDeadTree_1", "QtDeadTree_3", "QtDeadTree_5" },
 			-- chip: which chips fly where the blade lands (hit.harvest_chip's variants).
 			chip = "wood",
 			height = 34,
@@ -1605,11 +1614,13 @@ Config.Harvest = {
 				kit = "",
 				lengthStuds = 2.6,
 				grip = { 0, -0.95, 0 },
-				-- the axe is double-bitted, an edge either side of the mesh's X; this roll about the handle turns
-				-- an edge down the way the head falls, so the blade and not a flat cheek goes into the trunk (the
-				-- owner, 2026-12-02: "phần lưỡi rìu hướng vào phía thân cây"). Solved in the MapWork play test by
-				-- searching the roll that lines the edge up with the head's travel at the frame it lands.
-				turn = { 0, 108, 0 },
+				-- The head has a broad blade on the mesh's +X side and a blunt poll on its -X; this roll about
+				-- the handle turns the BLADE down the way the head falls, so it is the blade and not the poll
+				-- that bites the trunk (the owner, 2026-12-02: "rìu đang cầm ngược"). Solved in the play test by
+				-- searching the roll whose +X side best matches the head's own travel over the frames before it
+				-- lands: at 270 the blade points (-0.03, -0.99, -0.15) in root space, straight down the fall. The
+				-- first solve scored the absolute value of that match and so happily put the poll in the wood.
+				turn = { 0, 270, 0 },
 				swing = "axe",
 			},
 		},

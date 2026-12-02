@@ -178,6 +178,20 @@ local function grow(node: Node)
 		end)
 		return
 	end
+	-- a kit node the tier repaints (the timber tree's bark): the library's overlay texture goes, the paint stays
+	local paint = (H.Paints :: any)[def.item]
+	if paint then
+		for _, part in standing:GetDescendants() do
+			if part:IsA("BasePart") then
+				local overlay = part:FindFirstChildWhichIsA("SurfaceAppearance")
+				if overlay then
+					overlay:Destroy()
+				end
+				part.Color = Color3.fromHex(paint.Colour)
+				part.Material = (Enum.Material :: any)[paint.Material]
+			end
+		end
+	end
 	standing.Name = "Standing"
 	-- its pivot at its own foot, so a kick and a fall turn it about the ground the way a real one turns
 	standing.PrimaryPart = nil
