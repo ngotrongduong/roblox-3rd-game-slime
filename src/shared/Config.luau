@@ -1429,14 +1429,22 @@ Config.Harvest = {
 	-- the burst where a node gives way: the dust of it. The chips that fly are Hit.Effect's, which the blow throws.
 	Burst = "burst.cghow_dust_shockwave",
 	-- The tool in the player's hand and one swing of it (the owner, 2026-12-01: "người chơi khi thực hiện việc chặt cây
-	-- thì họ cầm 1 cây rìu và có action vung rìu chém cây thật khớp cùng với mỗi nhịp"). server/Harvest puts the tool in
-	-- the right hand and plays the swing on the character's own Animator, so every player in the world sees it and it
-	-- works on any rig (an avatar's joints may be AnimationConstraints, which no script may turn by hand).
+	-- thì họ cầm 1 cây rìu và có action vung rìu chém cây thật khớp cùng với mỗi nhịp"). server/Harvest hands the player
+	-- a real Roblox Tool, so the avatar's own hold pose and its hand's grip attachment do the holding, and plays the
+	-- swing on the character's own Animator, so every player in the world sees it and it works on any rig (an avatar's
+	-- joints may be AnimationConstraints, which no script may turn by hand).
+	-- The stroke, one a tool. Roblox's own R15 tool swing stood in for both and read as a poke (the owner, 2026-12-02:
+	-- "động tác vung rìu và vung cuốc cũng sai"), so each tool has its own clip, generated for it. A clip holds several
+	-- strokes and a settle at the end, so only a window of it is played: `From` is where the stroke begins and `Cycle`
+	-- how long it runs, chosen so the pose at the end of the window is the pose at its start and the beat repeats
+	-- without a jump. `Land` is where in that window the blade reaches the wood or the stone, measured in Studio off the
+	-- head's own path, so the node's kick, the chop sound and the chip burst all fall on the same instant. The window is
+	-- stretched over SwingSeconds: one stroke a beat, whatever the beat.
 	Swing = {
-		-- Roblox's own R15 tool swing: the arm goes over the shoulder and comes down, which is the chop. It is stretched
-		-- to SwingShare of a beat, so one swing a beat and the blade lands at the end of it - where the chop sound is.
-		Animation = 522635514,
-		SwingShare = 0.62,
+		-- the axe: wound back over the right shoulder, then down and across in front of the chest - at a trunk's height
+		axe = { Animation = 122817716399069, From = 0.3, Cycle = 2.1, Land = 0.62 },
+		-- the pickaxe: lifted overhead on both arms and driven down low in front - at a boulder's height
+		pick = { Animation = 70537914557461, From = 0.6, Cycle = 1.65, Land = 0.82 },
 	},
 	-- (the owner, 2026-12-02: "Animation cho việc chặt cây và phá đá còn quá thô. cần làm lại. các khối quặng cũng cần
 	-- làm lại. dựng bằng các khối rời, khi vung cuốc sẽ tạo hiệu ứng va chạm và khi khối quặng bị phá vỡ chúng sẽ nổ
@@ -1582,18 +1590,20 @@ Config.Harvest = {
 			action = "Chop",
 			object = "Timber Tree",
 			-- The tool in the fist: one uploaded mesh (`mesh` and its picture) or a model of several the library holds
-			-- (`kit`), at `lengthStuds` along its longest side; `grip` is where its middle sits from the right hand's own
-			-- middle (studs, the hand's frame) and `turn` how it is turned there, so the handle runs through the fist and
-			-- the head stands clear.
+			-- (`kit`), at `lengthStuds` along its longest side. `grip` and `turn` are the Tool's own Grip, measured from
+			-- the hand's grip attachment and not from the hand's middle, so the fist closes near the butt of the handle
+			-- and the head stands out at the far end; `swing` names the stroke the arm makes with it (Swing above).
 			-- Here: the Stone Axe of the owner's own weapon set (Config.Weapons.Models["axe-wood"]), at the length of a
-			-- real felling axe (0.9 m) rather than the slime's.
+			-- real felling axe (0.9 m) rather than the slime's. Its handle runs along the mesh's own Y with the head at
+			-- the +Y end, so the fist sits 0.95 studs back down the handle.
 			tool = {
 				mesh = 82094551334869,
 				texture = "rbxassetid://99476749570444",
 				kit = "",
 				lengthStuds = 2.6,
-				grip = { 0, -0.9, -0.2 },
-				turn = { -100, 0, 0 },
+				grip = { 0, -0.95, 0 },
+				turn = { 0, 0, 0 },
+				swing = "axe",
 			},
 		},
 		{
@@ -1626,10 +1636,11 @@ Config.Harvest = {
 				texture = "",
 				kit = "PfPickaxe",
 				lengthStuds = 2.57,
-				grip = { 0, -0.9, -0.2 },
-				-- (the pickaxe's handle runs along its own Z, the axe's along Y, so it is turned a quarter further;
-				-- looked at in the MapWork play test 2026-12-02)
-				turn = { -190, 0, 0 },
+				-- (the pickaxe's handle runs along its own Z, the axe's along Y, so it is turned a quarter round to lie
+				-- along the grip attachment; looked at in the MapWork play test 2026-12-02)
+				grip = { 0, 0, -0.95 },
+				turn = { 90, 0, 0 },
+				swing = "pick",
 			},
 		},
 		{
@@ -1657,10 +1668,11 @@ Config.Harvest = {
 				texture = "",
 				kit = "PfPickaxe",
 				lengthStuds = 2.57,
-				grip = { 0, -0.9, -0.2 },
-				-- (the pickaxe's handle runs along its own Z, the axe's along Y, so it is turned a quarter further;
-				-- looked at in the MapWork play test 2026-12-02)
-				turn = { -190, 0, 0 },
+				-- (the pickaxe's handle runs along its own Z, the axe's along Y, so it is turned a quarter round to lie
+				-- along the grip attachment; looked at in the MapWork play test 2026-12-02)
+				grip = { 0, 0, -0.95 },
+				turn = { 90, 0, 0 },
+				swing = "pick",
 			},
 		},
 		{
@@ -1689,10 +1701,11 @@ Config.Harvest = {
 				texture = "",
 				kit = "PfPickaxe",
 				lengthStuds = 2.57,
-				grip = { 0, -0.9, -0.2 },
-				-- (the pickaxe's handle runs along its own Z, the axe's along Y, so it is turned a quarter further;
-				-- looked at in the MapWork play test 2026-12-02)
-				turn = { -190, 0, 0 },
+				-- (the pickaxe's handle runs along its own Z, the axe's along Y, so it is turned a quarter round to lie
+				-- along the grip attachment; looked at in the MapWork play test 2026-12-02)
+				grip = { 0, 0, -0.95 },
+				turn = { 90, 0, 0 },
+				swing = "pick",
 			},
 		},
 		{
@@ -1718,10 +1731,11 @@ Config.Harvest = {
 				texture = "",
 				kit = "PfPickaxe",
 				lengthStuds = 2.57,
-				grip = { 0, -0.9, -0.2 },
-				-- (the pickaxe's handle runs along its own Z, the axe's along Y, so it is turned a quarter further;
-				-- looked at in the MapWork play test 2026-12-02)
-				turn = { -190, 0, 0 },
+				-- (the pickaxe's handle runs along its own Z, the axe's along Y, so it is turned a quarter round to lie
+				-- along the grip attachment; looked at in the MapWork play test 2026-12-02)
+				grip = { 0, 0, -0.95 },
+				turn = { 90, 0, 0 },
+				swing = "pick",
 			},
 		},
 	},

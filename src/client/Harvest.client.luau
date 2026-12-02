@@ -6,6 +6,7 @@
 local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local StarterGui = game:GetService("StarterGui")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local VfxLib = require(ReplicatedStorage.Shared.VfxLib)
@@ -18,6 +19,12 @@ local player = Players.LocalPlayer
 local swinging: thread? = nil
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local harvest = remotes:WaitForChild(H.Remote) :: RemoteEvent
+
+-- The harvest tool is a real Tool, so Roblox would draw a backpack hotbar for it. Nothing else in the game is ever
+-- held, and the HUD keeps its middle empty (the owner's rule), so the hotbar is turned off for good.
+pcall(function()
+	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Backpack, false)
+end)
 
 -- The tier that gives this material, or nil (a holder the server has not named yet).
 local function tierOf(item: any): any
@@ -73,9 +80,10 @@ ProximityPromptService.PromptButtonHoldBegan:Connect(function(prompt: ProximityP
 	-- (only the client hears a prompt being held, so the server is told: it puts the tool in the hand and swings the arm)
 	harvest:FireServer(true)
 	swinging = task.spawn(function()
-		-- (the blade lands at the end of its fall, not at the top of the swing: the same beat server/Harvest turns the
-		-- arm through, so the sound and the chips are on the stroke)
-		task.wait(H.SwingSeconds * H.Swing.SwingShare)
+		-- (the blade lands partway through its fall, not at the top of the swing: the same instant server/Harvest turns
+		-- the arm through, so the sound and the chips are on the stroke)
+		local stroke = if tier then (H.Swing :: any)[tier.tool.swing] else H.Swing.axe
+		task.wait(H.SwingSeconds * stroke.Land)
 		while true do
 			SoundKit.play("chop", at)
 			if body and tier then

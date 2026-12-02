@@ -1,5 +1,40 @@
 # Status
 
+## 2026-12-02 — The tool is really held, and the axe and the pickaxe have their own strokes (the owner: "vị trí cầm dụng cụ bị sai, tư thế cầm cũng sai, động tác vung rìu và vung cuốc cũng sai")
+
+Three faults in one sentence, and one root cause: the harvest tool was a loose `BasePart` welded to `RightHand` at a
+guessed offset, and both tools played the same borrowed stock clip (`522635514`).
+
+- **Why the hand was wrong.** The player's avatar is an **AnimationConstraint rig** — 15 `AnimationConstraint`, zero
+  `Motor6D` — so no script may pose its joints, and a weld onto the hand's centre has no way of knowing where the fist
+  actually is. The fix is the thing Roblox already has: a real `Tool`, parented straight to the character (equipped
+  without ever passing through the backpack). The engine makes the `RightGrip` weld onto `RightHand.RightGripAttachment`,
+  and the avatar's own `toolnone` pose closes the hand round it. `Tool.Grip` is the only number we set:
+  `Handle.CFrame = RightGripAttachment.WorldCFrame * Grip:Inverse()`, so `grip = {0, -0.95, 0}` puts the fist a
+  hand's width up the butt of the axe's 2.6-stud haft with the head out at the far end. The pickaxe's haft runs along
+  its own Z, so it takes `grip = {0, 0, -0.95}` and a quarter turn, `turn = {90, 0, 0}`.
+- **A stroke a tool, generated for it** (`Config.Harvest.Swing`). The axe `122817716399069` winds back over the right
+  shoulder and comes down across the chest, at a trunk's height; the pickaxe `70537914557461` is lifted overhead on
+  both arms and driven down low in front, at a boulder's height. A clip holds several strokes and a settle, so only a
+  window is played — `From` where the stroke begins, `Cycle` how long it runs, chosen so the pose at the end of the
+  window is the pose at its start and the beat repeats without a jump — stretched over `SwingSeconds`.
+- **The clips were judged by number, not by eye.** Stepping `AnimationTrack.TimePosition` and reading the tool head's
+  position in `HumanoidRootPart` space shows the arc; the first two generations (from long descriptive prompts) had the
+  hands 2.3 studs apart and the head jumping ±3 studs between neighbouring samples, and were thrown away. Short plain
+  prompts gave clean arcs. **An unloaded track reports `Length == 0`**, so every `TimePosition` write is silently a
+  no-op: wait for `track.Length > 0` before sampling anything.
+- **`Land`** (axe 0.62, pick 0.82) is where in the window the blade reaches the wood or the stone, measured off the
+  head's own path, so the node's kick, the chop sound and the chip burst all fall on the same instant.
+- **The backpack hotbar is off for good** (`StarterGui:SetCoreGuiEnabled(Backpack, false)` in `client/Harvest`): a real
+  Tool would draw one, nothing else in the game is ever held, and the HUD keeps its middle empty.
+- **Seen in play (MapWork, 2026-12-02).** The axe: gripped near the butt with the head at the far end, across the chest
+  on the wind-up and leaning into the stroke. The pickaxe, at a clay bank with the clip frozen on its impact frame:
+  bent forward, both arms down, the head driven into the foot of the bank. Server-side, `RightGrip part1 =
+  HarvestTool.Handle`, and the head pieces measure 1.84 studs from the hand on a 2.56-stud haft — the far end.
+  `tools/check.ps1` → `CHECK OK` (999 tests), `tools/types.ps1` → `TYPES OK`.
+- **Not verified:** not published; no phone test; the strokes were seen on the owner's own heavily-costumed avatar, not
+  on a default one.
+
 ## 2026-12-02 — The four ore deposits are in the game, each in its own stone (the owner: "Duyệt, làm tiếp nhưng nhớ gắn thêm texture cho chúng để dễ phân biệt")
 
 The owner approved the Blender deposits, so they are uploaded, wired in and painted. A mined node is no longer a pile

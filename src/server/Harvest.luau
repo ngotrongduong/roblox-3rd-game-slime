@@ -19,7 +19,6 @@ local PantryStages = require(script.Parent.PantryStages)
 local PlayerData = require(script.Parent.PlayerData)
 
 local H = Config.Harvest
-local S = H.Swing
 
 local HarvestServer = {}
 
@@ -32,7 +31,7 @@ type Node = {
 	stump: Model?,
 }
 
-type Swing = { thread: thread?, tool: BasePart?, track: AnimationTrack }
+type Swing = { thread: thread?, tool: Tool?, track: AnimationTrack }
 
 local rng = Rng.new(os.time() + 7)
 local folder: Folder
@@ -40,7 +39,7 @@ local remote: RemoteEvent
 local nodeOf: { [ProximityPrompt]: Node } = {}
 local swinging: { [Player]: Swing } = {}
 local lastSaid: { [Player]: number } = {}
-local toolOf: { [number]: BasePart } = {} -- one loaded mesh a tier, cloned into each hand
+local toolOf: { [number]: Tool } = {} -- one built tool a tier, cloned into each hand
 local depositOf: { [number]: Model } = {} -- one loaded deposit a mined tier, cloned onto each of its nodes
 
 -- A part of a held tool: it hangs off the hand's weld and must not drag the character about or be hit by anything.
@@ -332,8 +331,10 @@ local function fromKit(key: string, lengthStuds: number): BasePart?
 end
 
 -- The tier's tool, loaded from Roblox the first time one is asked for. nil while it loads: then the player swings
--- bare-handed rather than waits.
-local function toolFor(tier: number): BasePart?
+-- bare-handed rather than waits. It is a real Tool: the engine seats its Handle on the hand's grip attachment and the
+-- avatar's own hold pose takes over, which a part welded to the hand never did (the owner, 2026-12-02: "vị trí cầm
+-- dụng cụ bị sai, tư thế cầm cũng sai").
+local function toolFor(tier: number): Tool?
 	local def = H.Tiers[tier].tool
 	local kept = toolOf[tier]
 	if not kept then
@@ -361,9 +362,17 @@ local function toolFor(tier: number): BasePart?
 			end
 		end
 		loose(built)
-		built.Name = "HarvestTool"
-		toolOf[tier] = built
-		kept = built
+		built.Name = "Handle"
+		local tool = Instance.new("Tool")
+		tool.Name = "HarvestTool"
+		tool.RequiresHandle = true
+		tool.CanBeDropped = false
+		tool.ManualActivationOnly = true
+		tool.Grip = CFrame.new(def.grip[1], def.grip[2], def.grip[3])
+			* CFrame.Angles(math.rad(def.turn[1]), math.rad(def.turn[2]), math.rad(def.turn[3]))
+		built.Parent = tool
+		toolOf[tier] = tool
+		kept = tool
 	end
 	return kept:Clone()
 end
@@ -403,8 +412,9 @@ local function startSwing(player: Player, node: Node)
 		from = root.Position
 	end
 	local away = awayFrom(node, from)
+	local sw = (H.Swing :: any)[H.Tiers[node.tier].tool.swing]
 	local animation = Instance.new("Animation")
-	animation.AnimationId = "rbxassetid://" .. S.Animation
+	animation.AnimationId = "rbxassetid://" .. sw.Animation
 	local ok, track = pcall(function()
 		return animator:LoadAnimation(animation)
 	end)
@@ -420,27 +430,23 @@ local function startSwing(player: Player, node: Node)
 		return
 	end
 	if tool then
-		local weld = Instance.new("Weld")
-		weld.Part0 = hand
-		weld.Part1 = tool
-		local grip = H.Tiers[node.tier].tool
-		weld.C0 = CFrame.new(grip.grip[1], grip.grip[2], grip.grip[3])
-			* CFrame.Angles(math.rad(grip.turn[1]), math.rad(grip.turn[2]), math.rad(grip.turn[3]))
-		weld.Parent = tool
+		-- (a Tool parented straight to the character is equipped without ever passing through the backpack)
 		tool.Parent = character
 		s.tool = tool
 	end
 	s.thread = task.spawn(function()
-		-- the swing is stretched to its share of the beat, so the blade lands on the beat and rests until the next one
-		local swing = H.SwingSeconds * S.SwingShare
+		-- One stroke a beat: the window [From, From + Cycle] of the clip is stretched over the beat, and the beat
+		-- starts it again from the top. The window begins and ends on the same pose, so the restart does not show.
+		track.Priority = Enum.AnimationPriority.Action
+		track.Looped = true
+		track:Play(0.12)
+		track:AdjustSpeed(sw.Cycle / H.SwingSeconds)
+		local land = H.SwingSeconds * sw.Land
 		while swinging[player] == s and character.Parent do
-			track:Play(0.08)
-			if track.Length > 0 then
-				track:AdjustSpeed(track.Length / swing)
-			end
-			-- the blade lands at the end of the stroke, so the node takes its kick there: the same beat the client's
-			-- chop sound and chip burst are on
-			task.delay(swing, function()
+			track.TimePosition = sw.From
+			-- the blade reaches the wood partway through the stroke, so the node takes its kick there: the same instant
+			-- the client's chop sound and chip burst are on
+			task.delay(land, function()
 				if swinging[player] == s then
 					jolt(node, away)
 				end
