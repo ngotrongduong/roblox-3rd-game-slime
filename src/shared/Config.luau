@@ -1259,6 +1259,11 @@ Config.Village = {
 	StepSeconds = 60,
 	-- How long a dead slime waits to be revived with food before it is lost for good (the owner, 2026-11-02).
 	GhostSeconds = 15 * 60,
+	-- The Inn's bed: what one tired slime pays to wake up rested instead of napping its way back, with the game's
+	-- one reward rule on top (`coins * (1 + level * 0.05)`), so a strong worker's night costs more. A nap from
+	-- Tired to Rested is about seven minutes of a worker's time (Config.Needs), so the bed is priced at a few
+	-- seconds of what a fight pays at that level: a real coin sink, never enough to matter beside an area upgrade.
+	InnBedCoins = 250,
 	WalkSpeed = 1.5 / 0.55,
 	WalkPerSpeed = 0.02,
 	HopSeconds = 0.55,

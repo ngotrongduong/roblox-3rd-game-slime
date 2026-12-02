@@ -3,6 +3,8 @@
 local Boosts = if script then require(script.Parent.Boosts) else require("./Boosts")
 local Config = if script then require(script.Parent.Config) else require("./Config")
 local FarmState = if script then require(script.Parent.FarmState) else require("./FarmState")
+local Needs = if script then require(script.Parent.Needs) else require("./Needs")
+local Stats = if script then require(script.Parent.Stats) else require("./Stats")
 
 type Farm = typeof(FarmState.newFarm(0))
 local Village = {}
@@ -97,6 +99,53 @@ function Village.upgrade(farm: Farm, areaId: string, free: boolean?): (boolean, 
 		end
 	end
 	return true, nil
+end
+
+-- ===== The Inn =====
+-- The village's Inn had no job but to stand there (Config.VillagePlan.Inn, built at village step 7). It is now the bed:
+-- a slime that has worked itself tired naps on a bench for about seven minutes before it works again, and the player
+-- who would rather not wait pays the Inn to wake the whole room rested at once. A fallen slime is not the Inn's
+-- business - it is revived with food (Zombies.revive).
+
+-- Whether the Inn would take this slime in: asleep, or too tired to work, and not a ghost.
+local function needsBed(slime: any): boolean
+	return slime.ghostUntil == nil and (slime.sleeping == true or Needs.isTired(slime.needs))
+end
+
+-- One bed for one night, by the slime's level (the game's one reward rule).
+function Village.bedPrice(level: number): number
+	return math.ceil(Config.Village.InnBedCoins * (1 + math.max(0, level) * 0.05))
+end
+
+-- How many slimes are at the Inn's door and what the whole room costs.
+function Village.innRoom(farm: Farm): (number, number)
+	local heads, coins = 0, 0
+	for _, slime in farm.slimes do
+		if needsBed(slime) then
+			heads += 1
+			coins += Village.bedPrice(Stats.level(slime.stats))
+		end
+	end
+	return heads, coins
+end
+
+-- Pays for every tired slime at once and wakes them rested. All or nothing, as every other purchase in the game.
+function Village.innRest(farm: Farm): (boolean, string?, number)
+	local heads, coins = Village.innRoom(farm)
+	if heads == 0 then
+		return false, "NOBODY", 0
+	end
+	if farm.coins < coins then
+		return false, "NO_COINS", 0
+	end
+	farm.coins -= coins
+	for _, slime in farm.slimes do
+		if needsBed(slime) then
+			slime.needs.energy = Config.Needs.Max
+			slime.sleeping = nil
+		end
+	end
+	return true, nil, heads
 end
 
 return Village

@@ -1,5 +1,31 @@
 # Status
 
+## 2026-12-02 — The Inn is a bed: one knock wakes the whole tired room (the owner: "tiếp tục làm phần tiếp theo đi")
+
+The build-materials plan is finished, so the next thing on its "Later, one at a time" list is the first village
+building that stands there with no job. The Inn is now the bed.
+
+- **The rule, in `src/shared/Village.luau`.** `innRoom(farm)` counts the slimes at the door — asleep, or too tired to
+  work (`Needs.isTired`) — and adds up what the night costs; `innRest(farm)` pays for all of them at once and sets
+  their energy to full, all or nothing as every other purchase in the game. A ghost is never at the door: a fallen
+  slime is revived with food, not with a bed. One bed is `Config.Village.InnBedCoins` (250) carried by the game's one
+  reward rule, `coins * (1 + level * 0.05)`, so a strong worker's night costs more.
+- **What the player meets, in `src/server/InnRest.luau`.** The whole Inn is the prompt's own line at its door —
+  "Rest 3 slimes - 1,140", or "Everyone is rested" — refreshed on the same loop the Forge's counter uses. There is
+  nothing to choose, so there is no sheet and no new remote; it copies `ForgeShop.luau` line for line. The door post
+  lives in the plot's own `Inn` folder, never in the village layer, which is thrown away whenever the village levels
+  up. Below the Inn's own step (village 7, `Config.VillagePlan.Inn`) the prompt says nothing at all.
+- **Seen in play (MapWork, 2026-12-02).** With the village forced to level 7, the post stands on the Inn's doorstep,
+  the sign read `Rest 8 slimes - 2,400` and was unaffordable at 0 coins; after selling two slimes at the Market it
+  read `Rest 5 slimes - 10` (the bed priced at 1 for the test), the press charged the coins (360 → 358), the log said
+  `inn: Mue_you rested 1` and `Sink Other 2 coins (InnRest)`, and the sign turned to `Everyone is rested`.
+  `ProximityPromptService.PromptShown` fires for it; `screen_capture` does not photograph prompt UI, so the line was
+  read off the instance, not off a picture. `tools/check.ps1` → `CHECK OK` (1001 tests), `tools/types.ps1` → `TYPES OK`.
+- **Not verified / known.** The test needed two temporary edits to the place's own copy of `Config` (`Needs.Tired`
+  high, `InnBedCoins` 1) because `execute_luau` cannot touch the real save; both were undone by re-syncing and the
+  repo never held them. The real 250-coin price has not been felt in play, and no `scale-checker` run was due — the
+  only thing placed is an invisible 1 x 5 x 1 post.
+
 ## 2026-12-02 — The axe bites with its blade, and a timber tree is a bare dead one (the owner: "rìu đang cầm ngược … hãy thay cây đang dùng bằng một cây khô, không có lá để dễ phân biệt")
 
 - **The axe was held backwards, and the solve is why.** The roll about the haft had been searched by scoring
