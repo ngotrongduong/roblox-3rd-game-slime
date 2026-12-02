@@ -1,5 +1,42 @@
 # Status
 
+## 2026-12-02 — Harvesting rebuilt: a card you read standing at it, nodes you can find, and a node that breaks (the owner: "bảng tin hiện lên quá to"; "Phân bố các mỏ quặng và gỗ quá thưa thớt"; "Animation cho việc chặt cây và phá đá còn quá thô")
+
+Five complaints in one message, all about the harvesting the day before. Four are done and seen in the engine; the
+fifth (the ore block rebuilt in Blender) is modelled and waiting for the owner's look.
+
+- **The card is read standing at the board, not from across the village.** `VillageStages` `NOTICE_CARD` is 250 × 98
+  pixels (it was far wider) and `MaxDistance` is `NOTICE_READ = 15` studs, about five steps — past that it is gone, so
+  it never hangs over the view. Its four lines now step down 19 / 13 / 11 / 10 pixels: they were all `TextScaled`, and
+  a short lower line filled its box and drew bigger than the long line above it. A `UITextSizeConstraint` did not hold
+  it back (measured in Studio: a cap of 12 still drew at 20), so the three lines under the headline carry a written
+  `TextSize` and `TextTruncate.AtEnd`, and only the headline is scaled.
+- **Three times the nodes, three times as slow to grow back.** Per tier the walk between nodes is halved and the count
+  raised — timber 6 s / 15 nodes, clay 7 / 30, stone 9 / 18, copper 11 / 14, marble 15 / 9. Tiers 2-5 are patch-limited
+  (`handPerHour = min(swinging, patch)`), so more nodes alone tripled their supply: `respawnSeconds` is multiplied by
+  the same factor (clay 900, stone 1800, copper 3360, marble 8100) and `nodes / respawn` is unchanged, which is why
+  `tools/balance/material_road.luau` still reads `MATERIAL ROAD OK` — shares 95 / 62 / 60 / 54 / 43 %, 38.3 h against
+  the 38.2 h `docs/ECONOMY.md` allots, and the half-yield control still fails. The counts are the most that fit:
+  `tests/spec/harvest.luau`'s room test is the measuring instrument, and capacity is capped by `WorldPacks.cells()`,
+  not by spacing.
+- **Every node is on the map.** `UiMap` reads `Spot`, `Item` and `Ready` off each holder in `workspace.HarvestNodes`
+  and pools an `ImageLabel` of the material's own icon, faded (`Map.NodeFaded = 0.62`) while the node is broken; 13 px
+  on the minimap, 20 on the sheet.
+- **A blow lands, a tree falls, a deposit bursts.** Each swing kicks the node `Hit.KickStuds` away from the player and
+  springs back (`jolt`, five eased steps about its foot — `Model.WorldPivot` only obeys with `PrimaryPart = nil`), and
+  the client plays the new `hit.harvest_chip` at the blade's contact point, a wood or stone variant tinted to the
+  tier. A tree creaks back, goes over 88°, bounces and settles (`fell`, four eased phases) and leaves its stump. A
+  deposit shatters: every piece unanchored with `PhysicalProperties(3.2, 0.65, 0.18, 1, 1)` and thrown out and up, so
+  it tumbles, knocks against its neighbours and lies where it lands before fading.
+- **Seen in play (MapWork, 2026-12-02):** the tree went over and left its stump with `+2 Timber`; the clay deposit's
+  28 parts flew apart and came to rest on the grass; the node markers are on the minimap; the card's four lines read in
+  order at 7 studs. Piles measured after the fix — clay 2.77 m, stone 2.24, copper 1.94, marble 2.70, all over a
+  player's 1.75 m. `tools/check.ps1` → `CHECK OK` (999 tests).
+- **Not done here:** the ore deposits are modelled in Blender (`tools/blender/ore_deposits.py`, 7-8 loose chunks each,
+  122-136 triangles a deposit) but not shown to the owner, so nothing is uploaded and the ore tiers still wear kit
+  models — the pile the player breaks today is stacked flat slabs, which is what he objected to. **Not verified:** not
+  published; phones; the scale checker has not seen the new deposits.
+
 ## 2026-12-02 — The five build materials have their pictures (the owner: "làm icon cho 5 nguyên liệu đi")
 
 Timber, Clay, Stone, Copper and Marble had `icon = ""` since they were made, so every drop, bag row and reward tile

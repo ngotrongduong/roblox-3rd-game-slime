@@ -41,6 +41,8 @@ type Layer = {
 	player: GuiObject,
 	marks: { Mark },
 	packs: { GuiObject },
+	-- the harvest nodes out in the world, each wearing its own material's picture
+	nodes: { ImageLabel },
 	-- the player's own teams that are out, by team number
 	teams: { [number]: GuiObject },
 	size: any,
@@ -183,7 +185,7 @@ local function newLayer(host: GuiObject, S: any, onPick: ((Mark) -> ())?): Layer
 	end
 	local arrow = tinted(host, "map_player", S.Player, WHITE, { Name = "Player", AnchorPoint = CENTRE, ZIndex = 6 })
 	arrow.Visible = false
-	return { host = host, player = arrow, marks = marks, packs = {}, teams = {}, size = S }
+	return { host = host, player = arrow, marks = marks, packs = {}, nodes = {}, teams = {}, size = S }
 end
 
 local function inside(fx: number, fy: number): boolean
@@ -247,6 +249,41 @@ local function update(layer: Layer, place: Place)
 	end
 	for index = used + 1, #layer.packs do
 		layer.packs[index].Visible = false
+	end
+	-- the harvest nodes standing out in the world, each wearing the picture of the material it gives and faded while it
+	-- grows back, so a player sees where to go for timber or copper (the owner, 2026-12-02: "hiển thị vị trí trên bản
+	-- đồ để dễ tìm kiếm hơn"). What the server publishes on each node: Item, Spot, Ready.
+	local standing = 0
+	local grown = workspace:FindFirstChild(Config.Harvest.Folder)
+	for _, node in if grown then grown:GetChildren() else {} do
+		local spot = node:GetAttribute("Spot")
+		local item = node:GetAttribute("Item")
+		local known = if type(item) == "string" then (Config.Dungeon.Materials :: any)[item] else nil
+		local icon = if known then known.icon else nil
+		if typeof(spot) == "Vector3" and type(icon) == "number" and icon > 0 then
+			local fx, fy = place(MapView.plan(spot.X, spot.Z))
+			if inside(fx, fy) then
+				standing += 1
+				local dot = layer.nodes[standing]
+				if not dot then
+					dot = UiKit.make("ImageLabel", {
+						Name = "Node",
+						BackgroundTransparency = 1,
+						AnchorPoint = CENTRE,
+						Size = UDim2.fromOffset(layer.size.Node, layer.size.Node),
+						ZIndex = 1,
+					}, layer.host) :: ImageLabel
+					layer.nodes[standing] = dot
+				end
+				dot.Image = "rbxassetid://" .. tostring(icon)
+				dot.ImageTransparency = if node:GetAttribute("Ready") == true then 0 else C.NodeFaded
+				dot.Position = UDim2.fromScale(fx, fy)
+				dot.Visible = true
+			end
+		end
+	end
+	for index = standing + 1, #layer.nodes do
+		layer.nodes[index].Visible = false
 	end
 	-- the player's own teams that are out: each its picture and number where it is now (the owner, 2026-11-16)
 	local now = workspace:GetServerTimeNow()

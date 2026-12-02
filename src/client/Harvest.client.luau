@@ -19,15 +19,37 @@ local swinging: thread? = nil
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local harvest = remotes:WaitForChild(H.Remote) :: RemoteEvent
 
--- The colour the node's dust wears, from the tier that material belongs to.
-local function dustOf(item: string): Color3
+-- The tier that gives this material, or nil (a holder the server has not named yet).
+local function tierOf(item: any): any
 	for _, tier in H.Tiers do
 		if tier.item == item then
-			local c = tier.burstColour
-			return Color3.fromRGB(c[1], c[2], c[3])
+			return tier
 		end
 	end
-	return Color3.fromRGB(200, 200, 200)
+	return nil
+end
+
+-- The colour a node's dust and chips wear: its own tier's.
+local function colourOf(tier: any): Color3
+	local c = if tier then tier.burstColour else { 200, 200, 200 }
+	return Color3.fromRGB(c[1], c[2], c[3])
+end
+
+-- Where the blade lands on this node: up its own height (never higher than a trunk is chopped) and out towards the
+-- player, from the foot of its post (Config.Harvest.Hit).
+local function contact(post: BasePart, tier: any): Vector3
+	local foot = post.Position - Vector3.new(0, post.Size.Y * 0.5, 0)
+	local character = player.Character
+	local root = if character then character:FindFirstChild("HumanoidRootPart") else nil
+	local toward = Vector3.zero
+	if root and root:IsA("BasePart") then
+		local out = root.Position - foot
+		out = Vector3.new(out.X, 0, out.Z)
+		if out.Magnitude > 0.5 then
+			toward = out.Unit * H.Hit.ReachStuds
+		end
+	end
+	return foot + Vector3.new(0, math.min(tier.height * H.Hit.HeightShare, H.Hit.HeightStuds), 0) + toward
 end
 
 local function stopSwings()
@@ -43,16 +65,25 @@ ProximityPromptService.PromptButtonHoldBegan:Connect(function(prompt: ProximityP
 		return
 	end
 	local post = prompt.Parent
-	local at = if post and post:IsA("BasePart") then post.Position else nil
+	local body = if post and post:IsA("BasePart") then post else nil
+	local at = if body then body.Position else nil
+	local holder = if post then post.Parent else nil
+	local tier = tierOf(if holder then holder:GetAttribute("Item") else nil)
 	stopSwings()
 	-- (only the client hears a prompt being held, so the server is told: it puts the tool in the hand and swings the arm)
 	harvest:FireServer(true)
 	swinging = task.spawn(function()
 		-- (the blade lands at the end of its fall, not at the top of the swing: the same beat server/Harvest turns the
-		-- arm through, so the sound is on the stroke)
+		-- arm through, so the sound and the chips are on the stroke)
 		task.wait(H.SwingSeconds * H.Swing.SwingShare)
 		while true do
 			SoundKit.play("chop", at)
+			if body and tier then
+				pcall(VfxLib.play, H.Hit.Effect, contact(body, tier), {
+					variant = tier.chip,
+					palette = { chip = colourOf(tier) },
+				})
+			end
 			task.wait(H.SwingSeconds)
 		end
 	end)
@@ -87,7 +118,7 @@ harvest.OnClientEvent:Connect(function(data: any)
 		return
 	end
 	if at then
-		local dust = dustOf(data.item)
+		local dust = colourOf(tierOf(data.item))
 		pcall(VfxLib.play, H.Burst, at, { palette = { light = dust, glow = dust } })
 	end
 	SoundKit.play("chop", at)

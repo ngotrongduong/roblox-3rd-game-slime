@@ -359,8 +359,11 @@ end
 local NOTICE_PAPER = Color3.fromRGB(246, 236, 207)
 local NOTICE_INK = Color3.fromRGB(74, 54, 38)
 local NOTICE_FADED = Color3.fromRGB(124, 104, 86)
-local NOTICE_CARD = Vector2.new(300, 116) -- the card on screen, in pixels
-local NOTICE_READ = 60 -- studs: beyond this the card hides
+-- (the owner, 2026-12-02: "bảng tin hiện lên quá to ... khi đến ngay bên cạnh thì nó mới hiện thông tin để tránh che
+-- khuất tầm nhìn". At 60 studs the card hung over half the village from across the plaza; a board is read standing at
+-- it, so it only lights up within a few steps, and it is smaller.)
+local NOTICE_CARD = Vector2.new(250, 98) -- the card on screen, in pixels
+local NOTICE_READ = 15 -- studs: beyond this the card hides (about five steps from the board)
 local function nailNotice(model: Model, level: number)
 	local pivot, size = model:GetBoundingBox()
 	local notice = NoticeBoard.notice(level)
@@ -389,27 +392,35 @@ local function nailNotice(model: Model, level: number)
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, 8)
 	corner.Parent = back
-	-- a line of the notice, `top` pixels down the card and `high` tall: the letters fill the line and shrink when the
-	-- words are long, never below where they stop being letters
-	local function line(text: string, top: number, high: number, colour: Color3, bold: boolean)
+	-- a line of the notice, `top` pixels down the card and `high` tall, its `letters` so many pixels. The headline alone
+	-- is scaled to its box (a long village name must still fit); the three lines under it are fixed and step down, so
+	-- the footnotes can never shout over the headline. They were scaled too at first, and a short lower line filled
+	-- its box and came out bigger than the long line above it - a UITextSizeConstraint did not hold it back (measured
+	-- in Studio, 2026-12-02: a cap of 12 still drew at 20) - so their size is written, not computed.
+	local function line(text: string, top: number, high: number, letters: number, colour: Color3, bold: boolean)
 		local label = Instance.new("TextLabel")
 		label.BackgroundTransparency = 1
 		label.Position = UDim2.fromOffset(10, top)
 		label.Size = UDim2.fromOffset(NOTICE_CARD.X - 20, high)
-		label.TextScaled = true
 		label.Font = if bold then Enum.Font.FredokaOne else Enum.Font.Gotham
 		label.TextColor3 = colour
 		label.Text = text
 		label.Parent = back
-		local limit = Instance.new("UITextSizeConstraint")
-		limit.MinTextSize = 10
-		limit.MaxTextSize = high - 3
-		limit.Parent = label
+		if bold then
+			label.TextScaled = true
+			local limit = Instance.new("UITextSizeConstraint")
+			limit.MinTextSize = 11
+			limit.MaxTextSize = letters
+			limit.Parent = label
+		else
+			label.TextSize = letters
+			label.TextTruncate = Enum.TextTruncate.AtEnd
+		end
 	end
-	line(notice.title, 8, 28, NOTICE_INK, true)
-	line(notice.where, 38, 26, NOTICE_INK, false)
-	line(notice.later, 64, 24, NOTICE_FADED, false)
-	line(notice.footer, 88, 22, NOTICE_FADED, false)
+	line(notice.title, 6, 25, 20, NOTICE_INK, true)
+	line(notice.where, 33, 22, 13, NOTICE_INK, false)
+	line(notice.later, 56, 20, 11, NOTICE_FADED, false)
+	line(notice.footer, 77, 18, 10, NOTICE_FADED, false)
 end
 
 function VillageStages.build(village: Instance, frame: CFrame, level: number): Model

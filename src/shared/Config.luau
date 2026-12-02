@@ -1426,8 +1426,7 @@ Config.Harvest = {
 	-- tries at one node's spot before it is left out of the world. A try picks a cell anywhere on the plan and throws it
 	-- away unless it falls in the tier's own region, so most of them are spent before one counts.
 	Tries = 6000,
-	-- the burst where a node falls. A wood-chip texture of its own is still missing, so the dust stands in, wearing the
-	-- node's own colour.
+	-- the burst where a node gives way: the dust of it. The chips that fly are Hit.Effect's, which the blow throws.
 	Burst = "burst.cghow_dust_shockwave",
 	-- The tool in the player's hand and one swing of it (the owner, 2026-12-01: "người chơi khi thực hiện việc chặt cây
 	-- thì họ cầm 1 cây rìu và có action vung rìu chém cây thật khớp cùng với mỗi nhịp"). server/Harvest puts the tool in
@@ -1438,6 +1437,60 @@ Config.Harvest = {
 		-- to SwingShare of a beat, so one swing a beat and the blade lands at the end of it - where the chop sound is.
 		Animation = 522635514,
 		SwingShare = 0.62,
+	},
+	-- (the owner, 2026-12-02: "Animation cho việc chặt cây và phá đá còn quá thô. cần làm lại. các khối quặng cũng cần
+	-- làm lại. dựng bằng các khối rời, khi vung cuốc sẽ tạo hiệu ứng va chạm và khi khối quặng bị phá vỡ chúng sẽ nổ
+	-- tung văng làm nhiều mảnh ra xung quanh")
+	-- What one landed blow does: the chip burst at the blade's contact point, in the node's own colour, and the kick the
+	-- node takes away from the player. The kick is measured at the TOP of whatever stands, so a 12 m tree and a 2 m
+	-- boulder both move one hand's width and neither looks rubbery. The picture is the client's and the kick the
+	-- server's; both land on the beat the chop sound is on.
+	Hit = {
+		Effect = "hit.harvest_chip",
+		KickStuds = 0.5,
+		Seconds = 0.2,
+		-- where the blade lands on what stands: this share of its height, never higher than HeightStuds (a tree is
+		-- chopped at the trunk, not in its crown), and this far out from its middle towards the player
+		HeightShare = 0.22,
+		HeightStuds = 3.2,
+		ReachStuds = 0.8,
+	},
+	-- The tree going over: it creaks back on itself first, goes over faster and faster away from the player, and bounces
+	-- once where it lands. (The stepped half-second pivot before this read as a plank being pushed over.)
+	Fall = {
+		CreakDegrees = 4,
+		CreakSeconds = 0.24,
+		OverDegrees = 88,
+		OverSeconds = 0.62,
+		BounceDegrees = 5,
+		BounceSeconds = 0.22,
+	},
+	-- A mined node is a pile of loose chunks (Pile below), and breaking it throws them: every piece is cut free of the
+	-- ground, thrown out and up from the middle of the pile, spun, and faded where it lands.
+	-- (the owner, 2026-12-02: "gắn khối lượng vật lý cho chúng để chúng văng ra như thật": every piece is given the
+	-- weight of real rock, so it tumbles, knocks against the others and rolls to rest instead of drifting. Density is
+	-- Roblox's own for stone, friction high and bounce low: a chunk of ore does not skip like a ball.)
+	Shatter = {
+		OutStuds = { 12, 26 },
+		UpStuds = { 26, 48 },
+		SpinRadians = { 8, 26 },
+		Density = 3.2,
+		Friction = 0.65,
+		Elasticity = 0.18,
+		LifeSeconds = 1.7,
+		FadeSeconds = 0.5,
+	},
+	-- How a mined node's pile is stood up: one big block in the middle at BaseShare of the tier's full height, the rest
+	-- round it between SmallShare on a ring of RingShare (shares of that same height), each turned its own way, tilted
+	-- up to TiltDegrees and sunk SinkShare into the ground so it sits in it rather than rests on it (the middle block
+	-- stands on the ground and keeps its whole height: measured in play 2026-12-02, a BaseShare of 0.74 made a copper
+	-- vein 1.40 m where the single model was 1.79, which is the knee-high vein the Ember Lava already swallowed once).
+	Pile = {
+		BaseShare = 1,
+		SmallShare = { 0.3, 0.54 },
+		RingShare = { 0.22, 0.36 },
+		TiltDegrees = 9,
+		SinkShare = 0.08,
 	},
 	-- The village Forge's pickaxes (the owner, 2026-12-02: "Lò rèn bán cuốc", from his direction of 2026-12-01: "lò rèn
 	-- trong làng làm nguồn cung cấp / nâng cấp dụng cụ khai thác khoáng vật"). Tier 1 is the axe every player carries;
@@ -1458,14 +1511,17 @@ Config.Harvest = {
 		{
 			item = "timber",
 			region = "vale",
-			walkSeconds = 12,
+			-- (the owner, 2026-12-02: "Phân bố các mỏ quặng và gỗ quá thưa thớt, khó tìm. cần tăng số lượng phân bố
+			-- lên". Every tier now stands its nodes half as far apart and several times as many of them, so a player
+			-- walking out meets the next one without hunting for it. tools/balance/material_road.luau was run again on
+			-- the shorter walk: the road still lands on the hours docs/ECONOMY.md allots.)
+			walkSeconds = 6,
 			hits = 4,
 			yield = 2,
-			-- what the Home Vale really fits at this spacing, counted in a play test 2026-12-01 (the first pass asked
-			-- for 14; the region is not that big). 7 or 8 of them find a spot, by where the spots fall; even at 7 the
-			-- patch grows back faster than a player can swing (560/h against 474/h), so the hours material_road
-			-- settled do not move.
-			nodes = 8,
+			-- what the Home Vale really fits at this spacing, counted by tests/spec/harvest (which fails when a region
+			-- cannot hold its tier's nodes). The patch still grows back faster than a player can swing, so the hours
+			-- material_road settled do not move.
+			nodes = 15,
 			respawnSeconds = 90,
 			dropPerFight = 1,
 			-- the models one node wears (kit keys, one picked a node) and what is left standing while it grows back.
@@ -1473,6 +1529,10 @@ Config.Harvest = {
 			-- so a tree a player may chop is the tree beside it; the library's own CommonTree renders its trunk black.
 			-- The stump is knee high (0.84 m) and as wide as the trunk it is cut from.
 			kit = { "QtCommonTree_1", "QtCommonTree_3", "QtCommonTree_5" },
+			-- chunks: how many loose pieces a mined node is piled out of (0: it stands as one model and falls over, which
+			-- is what a tree does). chip: which chips fly where the blade lands (hit.harvest_chip's variants).
+			chunks = 0,
+			chip = "wood",
 			height = 34,
 			stump = "Stump",
 			stumpHeight = 2.4,
@@ -1497,16 +1557,21 @@ Config.Harvest = {
 		{
 			item = "clay",
 			region = "meadow",
-			walkSeconds = 14,
+			walkSeconds = 7,
 			hits = 4,
 			-- (one more than the road alone needs: the era also has to pay for the Forge's next pickaxe, Tools above)
 			yield = 4,
-			nodes = 10,
-			respawnSeconds = 300,
+			nodes = 30,
+			-- (three times the nodes, each three times as slow to grow back: the patch gives the same clay an hour
+			-- material_road balanced, and a player looking for one never has to hunt. The same holds for the three
+			-- tiers below.)
+			respawnSeconds = 900,
 			dropPerFight = 4,
 			-- The mined tiers wear the owner's own Polyfork pack (tools/blender/polyfork_kit.py), at the size the pack
 			-- built them: a clay bank of 2.5 m. What is left while it grows back is the same bank, lower in the ground.
 			kit = { "PfClayBank" },
+			chunks = 7,
+			chip = "stone",
 			height = 7.2,
 			stump = "PfClayBank",
 			stumpHeight = 2.9,
@@ -1529,16 +1594,18 @@ Config.Harvest = {
 		{
 			item = "stone",
 			region = "mushroom",
-			walkSeconds = 18,
+			walkSeconds = 9,
 			hits = 5,
 			-- one node gives more than the balance first set, because its region holds fewer of them (below) and the era
 			-- also has to pay for the Forge's next pickaxe (Tools above)
 			yield = 7,
-			nodes = 6,
-			respawnSeconds = 600,
+			nodes = 18,
+			respawnSeconds = 1800,
 			dropPerFight = 1.5,
-			-- what the Mushroom Grove fits at 18 s apart, counted by tests/spec/harvest (the balance asked for 8)
+			-- what the Mushroom Grove fits at 9 s apart, counted by tests/spec/harvest
 			kit = { "PfStoneOutcrop" },
+			chunks = 6,
+			chip = "stone",
 			height = 5.9,
 			stump = "PfStoneOutcrop",
 			stumpHeight = 2.4,
@@ -1559,17 +1626,19 @@ Config.Harvest = {
 		{
 			item = "copper",
 			region = "ember",
-			walkSeconds = 22,
+			walkSeconds = 11,
 			hits = 6,
 			-- (one more than the road alone needs: the era also has to pay for the Forge's last pickaxe, Tools above)
 			yield = 7,
-			-- what the Ember Lava fits at 22 s apart, counted by tests/spec/harvest (the balance asked for 6)
-			nodes = 5,
-			respawnSeconds = 1200,
+			-- what the Ember Lava fits at 11 s apart, counted by tests/spec/harvest
+			nodes = 14,
+			respawnSeconds = 3360,
 			dropPerFight = 0.6,
 			-- (raised from 3.7 after the play test 2026-12-02: at the game's camera the knee-high version was lost among
 			-- the Ember Lava's own rocks)
 			kit = { "PfCopperVein" },
+			chunks = 6,
+			chip = "stone",
 			height = 5.1,
 			stump = "PfCopperVein",
 			stumpHeight = 2.1,
@@ -1590,14 +1659,16 @@ Config.Harvest = {
 		{
 			item = "marble",
 			region = "frost",
-			walkSeconds = 30,
+			walkSeconds = 15,
 			hits = 8,
 			yield = 9,
-			-- what the Frozen Ice fits at 30 s apart, counted by tests/spec/harvest (the balance asked for 5)
-			nodes = 3,
-			respawnSeconds = 2700,
+			-- what the Frozen Ice fits at 15 s apart, counted by tests/spec/harvest
+			nodes = 9,
+			respawnSeconds = 8100,
 			dropPerFight = 0.3,
 			kit = { "PfMarbleSpire" },
+			chunks = 6,
+			chip = "stone",
 			height = 7.2,
 			stump = "PfMarbleSpire",
 			stumpHeight = 2.9,

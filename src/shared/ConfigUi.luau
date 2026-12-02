@@ -596,13 +596,17 @@ return {
 	Map = {
 		Picture = 1024,
 		RefreshSeconds = 0.25,
+		-- how faded a harvest node's marker is while the node is growing back
+		NodeFaded = 0.62,
 		MiniStuds = 700,
 		MiniSize = 72,
 		MiniTall = 104,
 		TallHeight = 680,
 		LabelHeight = 19,
 		-- (Team: the player's own team that is out, TeamIcon with its number; the owner, 2026-11-16)
-		Mini = { Player = 14, Pack = 6, Zone = 14, Home = 16, Team = 14 },
+		-- (Node: a harvest node out in the world, wearing its own material's picture; the owner, 2026-12-02: "hiển thị vị
+		-- trí trên bản đồ để dễ tìm kiếm hơn")
+		Mini = { Player = 14, Pack = 6, Zone = 14, Home = 16, Team = 14, Node = 13 },
 		Sheet = {
 			Width = 820,
 			Height = 720,
@@ -620,6 +624,7 @@ return {
 			Hit = 44,
 			Icon = 28,
 			Team = 24,
+			Node = 20,
 		},
 		ZoneIcons = { mini = "zone_mini", boss = "zone_boss", mega = "zone_heart" },
 		TeamIcon = "slimes",

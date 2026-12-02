@@ -50,6 +50,18 @@ local function loose(p: BasePart)
 	p.Massless = true
 end
 
+-- A number somewhere in [lo, hi].
+local function span(lo: number, hi: number): number
+	return lo + rng:next() * (hi - lo)
+end
+
+-- Which way a node goes when it is struck from `from`: away from it, flat along the ground.
+local function awayFrom(node: Node, from: Vector3): Vector3
+	local out = node.foot - from
+	out = Vector3.new(out.X, 0, out.Z)
+	return if out.Magnitude < 0.5 then Vector3.new(0, 0, 1) else out.Unit
+end
+
 -- The real ground under a world point, or nil where nothing a node may stand on is (the rule the packs and the chests
 -- use: terrain, not water, not a cliff).
 local function ground(x: number, z: number): Vector3?
@@ -77,44 +89,9 @@ local function ground(x: number, z: number): Vector3?
 	return hit.Position
 end
 
--- Stands this node's tree on its post, or tries again later while the library's meshes are still loading.
-local function grow(node: Node)
+-- What is left on the post while the node grows back: the stump of the tree, the vein worn down into the ground.
+local function stumpOn(node: Node)
 	local def = H.Tiers[node.tier]
-	local key = rng:pick(def.kit)
-	local tree = PantryStages.place(node.holder, CFrame.new(node.foot), key, 0, 0, def.height, 99)
-	if not tree then
-		task.delay(10, function()
-			if node.holder.Parent and not node.standing then
-				grow(node)
-			end
-		end)
-		return
-	end
-	tree.Name = "Standing"
-	if node.stump then
-		node.stump:Destroy()
-		node.stump = nil
-	end
-	node.standing = tree
-	local prompt = node.post:FindFirstChildWhichIsA("ProximityPrompt")
-	if prompt then
-		prompt.Enabled = true
-	end
-end
-
--- The tree tips over, slowly at first, and leaves its stump behind.
-local function fell(node: Node, tree: Model)
-	local def = H.Tiers[node.tier]
-	local base = CFrame.new(node.foot)
-	local offset = base:ToObjectSpace(tree:GetPivot())
-	local steps = 14
-	for step = 1, steps do
-		local part = step / steps
-		-- (it leans a little, then goes over: the fall accelerates as a real one does)
-		tree:PivotTo(base * CFrame.Angles(math.rad(85) * part * part, 0, 0) * offset)
-		task.wait(0.04)
-	end
-	tree:Destroy()
 	local stump = PantryStages.place(node.holder, CFrame.new(node.foot), def.stump, 0, 0, def.stumpHeight, 99)
 	if stump then
 		stump.Name = "Stump"
@@ -125,6 +102,174 @@ local function fell(node: Node, tree: Model)
 		end
 		node.stump = stump
 	end
+end
+
+-- A mined node's pile: one big block of it in the middle and the rest of them round it, each turned its own way,
+-- tilted and sunk a little into the ground (Config.Harvest.Pile). They are loose pieces on purpose, so breaking the
+-- node can throw them (the owner, 2026-12-02: "các khối quặng ... dựng bằng các khối rời").
+local function pileOf(node: Node): Model?
+	local def = H.Tiers[node.tier]
+	local P = H.Pile
+	local base = CFrame.new(node.foot)
+	local group = Instance.new("Model")
+	local made = 0
+	for index = 1, def.chunks do
+		local middle = index == 1
+		local share = if middle then P.BaseShare else span(P.SmallShare[1], P.SmallShare[2])
+		local round = (index - 2) / math.max(1, def.chunks - 1) * math.pi * 2 + span(-0.45, 0.45)
+		local out = if middle then 0 else span(P.RingShare[1], P.RingShare[2]) * def.height
+		local at = base
+			* CFrame.new(math.cos(round) * out, 0, math.sin(round) * out)
+			* CFrame.Angles(0, span(0, math.pi * 2), 0)
+		local chunk = PantryStages.place(
+			group,
+			at,
+			rng:pick(def.kit),
+			0,
+			0,
+			def.height * share,
+			99,
+			if middle then 0 else -def.height * share * P.SinkShare
+		)
+		if chunk then
+			made += 1
+			if not middle then
+				local tilt = math.rad(P.TiltDegrees)
+				chunk:PivotTo(chunk:GetPivot() * CFrame.Angles(span(-tilt, tilt), 0, span(-tilt, tilt)))
+			end
+		end
+	end
+	if made == 0 then
+		group:Destroy()
+		return nil
+	end
+	group.Parent = node.holder
+	return group
+end
+
+-- Stands this node on its post, or tries again later while the library's meshes are still loading.
+local function grow(node: Node)
+	local def = H.Tiers[node.tier]
+	local standing = if def.chunks > 0
+		then pileOf(node)
+		else PantryStages.place(node.holder, CFrame.new(node.foot), rng:pick(def.kit), 0, 0, def.height, 99)
+	if not standing then
+		task.delay(10, function()
+			if node.holder.Parent and not node.standing then
+				grow(node)
+			end
+		end)
+		return
+	end
+	standing.Name = "Standing"
+	-- its pivot at its own foot, so a kick and a fall turn it about the ground the way a real one turns
+	standing.PrimaryPart = nil
+	standing.WorldPivot = CFrame.new(node.foot)
+	if node.stump then
+		node.stump:Destroy()
+		node.stump = nil
+	end
+	node.standing = standing
+	node.holder:SetAttribute("Ready", true)
+	local prompt = node.post:FindFirstChildWhichIsA("ProximityPrompt")
+	if prompt then
+		prompt.Enabled = true
+	end
+end
+
+-- The kick one landed blow gives what stands: over a little away from the player, back past where it stood, and still.
+-- The angle is worked out from KickStuds at the TOP of it, so a 12 m tree and a 2 m boulder move the same hand's width
+-- (the owner, 2026-12-02: the chopping "còn quá thô").
+local function jolt(node: Node, away: Vector3)
+	local standing = node.standing
+	if not standing then
+		return
+	end
+	local def = H.Tiers[node.tier]
+	local base = CFrame.new(node.foot)
+	local axis = Vector3.new(away.Z, 0, -away.X)
+	local full = math.atan(H.Hit.KickStuds / def.height)
+	local steps = { 1, 0.3, -0.35, -0.1, 0 }
+	for _, part in steps do
+		if node.standing ~= standing or not standing.Parent then
+			return
+		end
+		standing:PivotTo(base * CFrame.fromAxisAngle(axis, full * part))
+		task.wait(H.Hit.Seconds / #steps)
+	end
+end
+
+-- The tree goes over away from the player and leaves its stump behind: it creaks back on itself, goes over faster and
+-- faster, bounces once where it lands and settles (Config.Harvest.Fall).
+local function fell(node: Node, tree: Model, away: Vector3)
+	local F = H.Fall
+	local base = CFrame.new(node.foot)
+	local axis = Vector3.new(away.Z, 0, -away.X)
+	-- `bend` under 1 slows as it goes, over 1 speeds up
+	local function turn(seconds: number, from: number, to: number, bend: number)
+		local steps = math.max(1, math.floor(seconds * 60))
+		for step = 1, steps do
+			if not tree.Parent then
+				return
+			end
+			local part = (step / steps) ^ bend
+			tree:PivotTo(base * CFrame.fromAxisAngle(axis, math.rad(from + (to - from) * part)))
+			task.wait(1 / 60)
+		end
+	end
+	turn(F.CreakSeconds, 0, -F.CreakDegrees, 0.5)
+	turn(F.OverSeconds, -F.CreakDegrees, F.OverDegrees, 2.2)
+	turn(F.BounceSeconds * 0.45, F.OverDegrees, F.OverDegrees - F.BounceDegrees, 0.6)
+	turn(F.BounceSeconds * 0.55, F.OverDegrees - F.BounceDegrees, F.OverDegrees, 1.4)
+	tree:Destroy()
+	stumpOn(node)
+end
+
+-- A mined node bursts: every chunk of the pile is cut free of the ground, thrown out and up from the middle of it,
+-- spun, and faded where it lands (the owner, 2026-12-02: "khi khối quặng bị phá vỡ chúng sẽ nổ tung văng làm nhiều
+-- mảnh ra xung quanh").
+local function shatter(node: Node, pile: Model)
+	local def = H.Tiers[node.tier]
+	local B = H.Shatter
+	-- (off the node, so what has been thrown is no longer part of what grows back on it)
+	pile.Parent = folder
+	local middle = node.foot + Vector3.new(0, def.height * 0.3, 0)
+	local function spin(): number
+		local turn = span(B.SpinRadians[1], B.SpinRadians[2])
+		return if rng:next() < 0.5 then -turn else turn
+	end
+	local pieces: { BasePart } = {}
+	for _, d in pile:GetDescendants() do
+		if d:IsA("BasePart") then
+			local out = d.Position - middle
+			out = Vector3.new(out.X, 0, out.Z)
+			out = if out.Magnitude < 0.2 then Vector3.new(span(-1, 1), 0, span(-1, 1)).Unit else out.Unit
+			d.Anchored = false
+			d.CanTouch = false
+			d.CastShadow = false
+			-- the weight of real rock, so a piece tumbles and knocks against the others rather than drifting
+			d.Massless = false
+			d.CanCollide = true
+			d.CustomPhysicalProperties = PhysicalProperties.new(B.Density, B.Friction, B.Elasticity, 1, 1)
+			d.AssemblyLinearVelocity = out * span(B.OutStuds[1], B.OutStuds[2])
+				+ Vector3.new(0, span(B.UpStuds[1], B.UpStuds[2]), 0)
+			d.AssemblyAngularVelocity = Vector3.new(spin(), spin(), spin())
+			table.insert(pieces, d)
+		end
+	end
+	stumpOn(node)
+	task.delay(B.LifeSeconds, function()
+		local steps = math.max(1, math.floor(B.FadeSeconds * 20))
+		for step = 1, steps do
+			for _, p in pieces do
+				if p.Parent then
+					p.Transparency = step / steps
+				end
+			end
+			task.wait(B.FadeSeconds / steps)
+		end
+		pile:Destroy()
+	end)
 end
 
 -- A tool the library holds as a model of several meshes (the pickaxe, from the owner's Polyfork pack): its parts are
@@ -233,10 +378,13 @@ local function startSwing(player: Player, node: Node)
 	end
 	-- the axe has to land in the tree, so the player is turned to face it once as the first swing begins
 	local root = character:FindFirstChild("HumanoidRootPart")
+	local from = node.post.Position - Vector3.new(0, 0, 5)
 	if root and root:IsA("BasePart") then
 		local at = node.post.Position
 		root.CFrame = CFrame.lookAt(root.Position, Vector3.new(at.X, root.Position.Y, at.Z))
+		from = root.Position
 	end
+	local away = awayFrom(node, from)
 	local animation = Instance.new("Animation")
 	animation.AnimationId = "rbxassetid://" .. S.Animation
 	local ok, track = pcall(function()
@@ -272,6 +420,13 @@ local function startSwing(player: Player, node: Node)
 			if track.Length > 0 then
 				track:AdjustSpeed(track.Length / swing)
 			end
+			-- the blade lands at the end of the stroke, so the node takes its kick there: the same beat the client's
+			-- chop sound and chip burst are on
+			task.delay(swing, function()
+				if swinging[player] == s then
+					jolt(node, away)
+				end
+			end)
 			task.wait(H.SwingSeconds)
 		end
 		-- (the character was rebuilt under us)
@@ -297,6 +452,8 @@ local function use(node: Node, player: Player)
 	end
 	-- (taken before the save is touched, so two players holding the same tree cannot both fell it)
 	node.standing = nil
+	node.holder:SetAttribute("Ready", false)
+	local away = awayFrom(node, root.Position)
 	local def = H.Tiers[node.tier]
 	local got, why = 0, nil :: string?
 	local ok = PlayerData.update(player, function(farm: any)
@@ -304,6 +461,7 @@ local function use(node: Node, player: Player)
 	end)
 	if not ok or got <= 0 then
 		node.standing = tree
+		node.holder:SetAttribute("Ready", true)
 		if why then
 			remote:FireClient(player, { why = why, at = node.post.Position })
 		end
@@ -317,7 +475,11 @@ local function use(node: Node, player: Player)
 	remote:FireClient(player, { item = def.item, count = got, at = node.post.Position })
 	print(Config.LogPrefix, "harvest:", player.Name, "took", got, def.item)
 	task.spawn(function()
-		fell(node, tree)
+		if def.chunks > 0 then
+			shatter(node, tree)
+		else
+			fell(node, tree, away)
+		end
 		task.wait(def.respawnSeconds)
 		if node.holder.Parent then
 			grow(node)
@@ -331,6 +493,11 @@ local function make(tier: number, px: number, pz: number, foot: Vector3)
 	local holder = Instance.new("Model")
 	holder.Name = "Node_" .. def.item .. "_" .. math.floor(px) .. "_" .. math.floor(pz)
 	holder.ModelStreamingMode = Enum.ModelStreamingMode.Persistent
+	-- what the map reads off a node: which material it gives, where it stands and whether anything stands there now
+	-- (the owner, 2026-12-02: "hiển thị vị trí trên bản đồ để dễ tìm kiếm hơn")
+	holder:SetAttribute("Item", def.item)
+	holder:SetAttribute("Spot", foot)
+	holder:SetAttribute("Ready", false)
 	local post = Instance.new("Part")
 	post.Name = "Post"
 	post.Size = Vector3.new(2, 6, 2)
