@@ -4439,6 +4439,12 @@ Config.Inn = {
 	-- how far the bar reaches on its +x side by era (studs before Scale, from the Blender log): its barrels and lamp
 	-- stand past it
 	BarEnd = { 6.0, 6.6, 9.2, 9.8, 11.1 },
+	-- the string lights from the bar's back corners to the Inn (the owner, 2026-12-03): where they meet the Inn's floor
+	-- beam across its front (studs from its middle, either side of the door), the beam's height and face, the cords' sag
+	Festoon = { -6, 15 },
+	FestoonHeight = 16.4,
+	FestoonFront = -1.7,
+	FestoonSag = 1.5,
 	-- Where the guests sit, by the Inn's era: { x, y, z, face } in the bar's frame (x across, y the seat's top over the
 	-- ground, z towards the Inn: guests at -z; face in degrees, the way the guest looks = (sin, cos): 0 the counter, 90 /
 	-- -90 across to a table), from art/models/granary/blender/innbar_seats.txt. The first `count` seats are used.

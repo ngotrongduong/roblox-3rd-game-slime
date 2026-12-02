@@ -29,6 +29,7 @@ local PantryStages = require(script.Parent.PantryStages)
 local PondStages = require(script.Parent.PondStages)
 local VillageWalls = require(script.Parent.VillageWalls)
 local VillageFountain = require(script.Parent.VillageFountain)
+local VillageCivic = require(script.Parent.VillageCivic)
 local VillageFarm = require(script.Parent.VillageFarm)
 local VillageGreenery = require(script.Parent.VillageGreenery)
 local VillagePlan = require(game:GetService("ReplicatedStorage").Shared.VillagePlan)
@@ -1056,51 +1057,20 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 				end
 			end
 		end
-		-- a festoon from a to b: a sagging cord with a bulb every 1.6 studs, the era's colours in turn, and
-		-- (a few lines only, for cheap phones) one light at its middle
+		-- a festoon from pole to pole (VillageCivic.festoon), the era's colours in turn along the whole street
 		local bulbs = FAIR_BULBS[em]
 		local n = 0
 		local function festoon(a: Vector3, b: Vector3, lit: boolean)
-			local h, sag = FAIR_POLE - 0.4, 1.3
-			local function point(t: number): Vector3
-				return a:Lerp(b, t) + Vector3.new(0, h - sag * 4 * t * (1 - t), 0)
-			end
-			local segs = 8
-			for k = 1, segs do
-				local p0, p1 = point((k - 1) / segs), point(k / segs)
-				bit(
-					"FestoonCord",
-					Vector3.new(0.06, 0.06, (p1 - p0).Magnitude),
-					frame * CFrame.lookAt((p0 + p1) / 2, p1),
-					Color3.fromRGB(60, 55, 50)
-				)
-			end
-			local count = math.floor((b - a).Magnitude / 1.6)
-			for k = 1, count - 1 do
-				n += 1
-				local bulb = part(
-					m,
-					"FestoonBulb",
-					Vector3.new(0.32, 0.32, 0.32),
-					frame * CFrame.new(point(k / count) - Vector3.new(0, 0.3, 0)),
-					bulbs[n % #bulbs + 1],
-					Enum.Material.Neon
-				) :: Part
-				bulb.Shape = Enum.PartType.Ball
-				bulb.CanCollide = false
-				bulb.CastShadow = false
-				bulb:AddTag("Twinkle") -- (client/FairTwinkle)
-			end
-			if lit then
-				local mid = Instance.new("Attachment")
-				mid.Parent = m:FindFirstChild("FairPole") :: BasePart
-				mid.WorldPosition = frame:PointToWorldSpace(point(0.5))
-				local light = Instance.new("PointLight")
-				light.Color = Color3.fromRGB(255, 210, 150)
-				light.Range = 14
-				light.Brightness = 0.7
-				light.Parent = mid
-			end
+			local up = Vector3.new(0, FAIR_POLE - 0.4, 0)
+			n = VillageCivic.festoon(
+				m,
+				frame:PointToWorldSpace(a + up),
+				frame:PointToWorldSpace(b + up),
+				1.3,
+				bulbs,
+				n,
+				lit
+			)
 		end
 		local L, R = lanePoles[1], lanePoles[-1]
 		for j = 1, 2 do

@@ -98,6 +98,9 @@ for e = 1, 5 do
 	BAR_PALETTE.Teal[e] = { C(70, 150, 140), Mat.Plaster }
 end
 
+-- the bar's string lights: warm white and amber, a tavern's
+local BAR_BULBS = { C(255, 226, 160), C(255, 180, 90) }
+
 type Site = { name: string, foot: Vector3, yaw: number, step: number }
 
 -- where each one stands that is up at this level: its name, front-centre foot, the way it turns (degrees) and its step
@@ -153,6 +156,66 @@ local function solid(m: Instance, name: string, size: Vector3, cf: CFrame, shape
 	p.CanTouch = false
 	p.CastShadow = false
 	p.Parent = m
+end
+
+-- A festoon of lights from `a` to `b` (world points, the cord's ends) into `m`: a cord sagging `sag` at its middle, a
+-- bulb every 1.6 studs in `colours` in turn after the `n`th, and (`lit`, a few only for cheap phones) one light at its
+-- middle. Returns the last bulb's n, so the next festoon carries the colours on. (The village fair's and the Inn's.)
+function VillageCivic.festoon(
+	m: Instance,
+	a: Vector3,
+	b: Vector3,
+	sag: number,
+	colours: { Color3 },
+	n: number,
+	lit: boolean
+): number
+	local function point(t: number): Vector3
+		return a:Lerp(b, t) - Vector3.new(0, sag * 4 * t * (1 - t), 0)
+	end
+	local segs = 8
+	local first: BasePart? = nil
+	for k = 1, segs do
+		local p0, p1 = point((k - 1) / segs), point(k / segs)
+		local cord = PantryStages.part(
+			m,
+			"FestoonCord",
+			Vector3.new(0.06, 0.06, (p1 - p0).Magnitude),
+			CFrame.lookAt((p0 + p1) / 2, p1),
+			C(60, 55, 50),
+			Mat.SmoothPlastic
+		)
+		cord.CanCollide = false
+		cord.CastShadow = false
+		first = first or cord
+	end
+	local count = math.floor((b - a).Magnitude / 1.6)
+	for k = 1, count - 1 do
+		n += 1
+		local bulb = PantryStages.part(
+			m,
+			"FestoonBulb",
+			Vector3.new(0.32, 0.32, 0.32),
+			CFrame.new(point(k / count) - Vector3.new(0, 0.3, 0)),
+			colours[n % #colours + 1],
+			Mat.Neon
+		) :: Part
+		bulb.Shape = Enum.PartType.Ball
+		bulb.CanCollide = false
+		bulb.CastShadow = false
+		bulb:AddTag("Twinkle") -- (client/FairTwinkle)
+	end
+	if lit and first then
+		local mid = Instance.new("Attachment")
+		mid.Parent = first
+		mid.WorldPosition = point(0.5)
+		local light = Instance.new("PointLight")
+		light.Color = C(255, 210, 150)
+		light.Range = 14
+		light.Brightness = 0.7
+		light.Parent = mid
+	end
+	return n
 end
 
 -- the model's extents in its own frame `spot` (x across, y up, z front to back)
@@ -249,7 +312,7 @@ function VillageCivic.build(m: Instance, frame: CFrame, eraOf: (number) -> numbe
 			local bar = VillageCivic.bar(frame)
 			local I = Config.Inn
 			m:SetAttribute("InnEra", era) -- (server/Inn seats the guests on the bar that stands)
-			BreedingStages.wear(m, bar, era, `InnBar{era}`, 0, 0, 0, 0, I.Scale, BAR_PALETTE)
+			local barModel = BreedingStages.wear(m, bar, era, `InnBar{era}`, 0, 0, 0, 0, I.Scale, BAR_PALETTE)
 			solid(
 				m,
 				"InnBarCounter",
@@ -291,6 +354,16 @@ function VillageCivic.build(m: Instance, frame: CFrame, eraOf: (number) -> numbe
 				or PantryStages.place(m, at(w / 2 + 1.8, 10), "CrateStack", 0, 0, 2.6, 2.4)
 			local _ = PantryStages.place(m, at(w / 2 + 1.6, 12.6), "Barrel_Oak", 0, 0, 2.6, 2.6)
 				or PantryStages.place(m, at(w / 2 + 1.6, 12.6), "WoodBarrel", 0, 0, 2.6, 2.6)
+			-- string lights from the bar's two back corners (its roof is highest there, every era) to the Inn's floor beam
+			-- either side of its door (nothing over the way in), high over the ring road
+			if barModel then
+				local blo, bhi = extents(barModel, bar)
+				for j, x in { blo.X + 1, bhi.X - 1 } do
+					local from = bar:PointToWorldSpace(Vector3.new(x, bhi.Y - 1, bhi.Z - 0.5))
+					local to = at(I.Festoon[j], I.FestoonFront).Position + Vector3.new(0, I.FestoonHeight, 0)
+					VillageCivic.festoon(m, from, to, I.FestoonSag, BAR_BULBS, j, true)
+				end
+			end
 		end
 	end
 end

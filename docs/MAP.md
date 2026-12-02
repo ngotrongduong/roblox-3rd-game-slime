@@ -179,7 +179,9 @@ with its own ground in `VillageCivic.zones()`. Only the counter is solid.
 Round it (2026-12-03, the owner: "trang trí xung quanh khu nhà Inn và quầy bar"): two oak barrels and a crate stack
 past the counter's far end at the bar's 1.5x (`InnSupply`, 1.3-1.4 m, beside its own 1.5x barrels; `Config.Inn.BarEnd`
 places them by era), and at real size the era's lamp post over its tables' corner, firewood along the Inn's left wall
-(1.1 m) and a crate stack with a barrel by its right wall (0.9 m).
+(1.1 m) and a crate stack with a barrel by its right wall (0.9 m). Two strands of string lights hang from the bar
+roof's back corners to the Inn's floor beam across its front, beside the door, never over it (`Config.Inn.Festoon`,
+`VillageCivic.festoon`, lowest bulb 4.9 m).
 
 ### 2.2 Food loop (the owner's new rules)
 

@@ -43,6 +43,11 @@ plan in four slices: the token, the rules, the server and guests, then the bar t
   again the moment a new layer is parented (seen in play: guests on the new seats 0.05 s after the rebuild, client
   actors on them, every era 1-5). `prop_scale` era 1 and 5 all ok (barrels 0.9 m, InnSupply 1.3-1.4 m, firewood 1.1 m,
   lamps 3.0-3.5 m); `scale-checker`: `SCALE OK (0 to fix)` after its two barrel fixes. `CHECK OK`, `TYPES OK`.
+- **String lights from the bar to the Inn (2026-12-03, the owner: "thêm dây đèn treo từ quầy bar sang Inn").** Two
+  strands from the bar roof's back corners to the Inn's front floor beam, either side of the door (`Config.Inn.Festoon`),
+  warm bulbs, one soft light each. The fair's festoon now uses the same `VillageCivic.festoon`. Seen in play at the game
+  camera, eras 1-5 (`review/inn-festoon-era1..5.jpg`): lowest bulb 4.9 m. `scale-checker`: `SCALE OK`. `CHECK OK`
+  (1012 tests), `TYPES OK`.
   Shots: `docs/areas/village-v2/review/inn-decor-*.jpg`.
 - **The bar 1.5x and on the grass (2026-12-03, the owner: "kích thước hơi nhỏ so với kích thước của slime, có thể tăng
   thêm khoảng 50%", then "có thể bỏ nền gạch dưới chân, chỉ cần quầy bar và ghế ngồi thôi").** `Config.Inn.Scale = 1.5`
