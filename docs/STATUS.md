@@ -1,6 +1,6 @@
 # Status
 
-## 2026-12-02 — The tool is really held, and the axe and the pickaxe have their own strokes (the owner: "vị trí cầm dụng cụ bị sai, tư thế cầm cũng sai, động tác vung rìu và vung cuốc cũng sai")
+## 2026-12-02 — The tool is really held, one hand on the haft, and the stroke is a plain up-and-down (the owner: "cho tay cầm cuốc/rìu ở cán, cầm bằng 1 tay thôi, dùng động tác vung lên xuống đơn giản thôi là được rồi")
 
 Three faults in one sentence, and one root cause: the harvest tool was a loose `BasePart` welded to `RightHand` at a
 guessed offset, and both tools played the same borrowed stock clip (`522635514`).
@@ -13,27 +13,45 @@ guessed offset, and both tools played the same borrowed stock clip (`522635514`)
   `Handle.CFrame = RightGripAttachment.WorldCFrame * Grip:Inverse()`, so `grip = {0, -0.95, 0}` puts the fist a
   hand's width up the butt of the axe's 2.6-stud haft with the head out at the far end. The pickaxe's haft runs along
   its own Z, so it takes `grip = {0, 0, -0.95}` and a quarter turn, `turn = {90, 0, 0}`.
-- **A stroke a tool, generated for it** (`Config.Harvest.Swing`). The axe `122817716399069` winds back over the right
-  shoulder and comes down across the chest, at a trunk's height; the pickaxe `70537914557461` is lifted overhead on
-  both arms and driven down low in front, at a boulder's height. A clip holds several strokes and a settle, so only a
-  window is played — `From` where the stroke begins, `Cycle` how long it runs, chosen so the pose at the end of the
-  window is the pose at its start and the beat repeats without a jump — stretched over `SwingSeconds`.
-- **The clips were judged by number, not by eye.** Stepping `AnimationTrack.TimePosition` and reading the tool head's
-  position in `HumanoidRootPart` space shows the arc; the first two generations (from long descriptive prompts) had the
-  hands 2.3 studs apart and the head jumping ±3 studs between neighbouring samples, and were thrown away. Short plain
-  prompts gave clean arcs. **An unloaded track reports `Length == 0`**, so every `TimePosition` write is silently a
-  no-op: wait for `track.Length > 0` before sampling anything.
-- **`Land`** (axe 0.62, pick 0.82) is where in the window the blade reaches the wood or the stone, measured off the
-  head's own path, so the node's kick, the chop sound and the chip burst all fall on the same instant.
+- **Generated clips were a dead end; Roblox's own one-handed swing is the answer.** Five generated candidates were
+  measured and all five thrown away: two had the arm extended 2.5-3.3 studs and the left hand 3-4 studs from the root,
+  one pointed a held tool up and back at the bottom of its arc, one swept diagonally, one struck on the loop seam. Both
+  tools now swing **`522635514`** (Roblox's R15 `ToolSlash`, 0.50 s): the arm lifts and falls once in front, the fist
+  stays on the haft, the head leads it down. Measured head path in root space `(1.05, 2.54, -2.32)` → `(0.94, -1.29,
+  -2.41)` at a constant fist X ≈ 1.0, with a hold at the bottom and a mirrored return, so it loops without a seam.
+  `Land = 0.46`. Two rows are kept in `Config.Harvest.Swing`, not one, so a tool can be given its own clip later
+  without touching anything else.
+- **Which way the head faces is the tool's `turn`, not the clip's.** `Tool.Grip`'s rotation is a roll about the haft,
+  and because `CFrame.Angles(rx, ry, rz) = Rx * Ry * Rz` and the Grip is applied inverted, that roll is the **Y**
+  number for both tools: `{0, ry, 0}` for the axe (haft along the mesh's Y) and `{90, ry, 0}` for the pickaxe (haft
+  along its Z, so the quarter turn comes first). Both were solved in the play test by searching all 360 degrees for the
+  roll that best met the owner's rule:
+  - pickaxe `turn = {90, 91, 0}` — the head is a bar with a point at either end, and 91 degrees stands that bar
+    upright, so a point is aimed straight down as the head falls ("khi mũi cuốc hạ xuống, mũi nhọn phải là điểm hướng
+    xuống phía dưới"); measured bar direction `(0.15, 0.99, -0.01)`.
+  - axe `turn = {0, 108, 0}` — the axe is double-bitted, so this lines an edge up with the head's own travel and the
+    blade, not a flat cheek, goes into the trunk ("phần lưỡi rìu hướng vào phía thân cây").
+- **How a clip is judged without equipping anything:** stop the Action tracks on the **server** Animator first (the
+  server's own harvest swing blends with yours and corrupts every reading), pose on the client, then sample
+  `RightGripAttachment.WorldCFrame.Position + 2.25 * its UpVector` in `HumanoidRootPart` space while stepping
+  `TimePosition`. **An unloaded track reports `Length == 0`**, so every `TimePosition` write is silently a no-op: wait
+  for `track.Length > 0` before sampling anything.
 - **The backpack hotbar is off for good** (`StarterGui:SetCoreGuiEnabled(Backpack, false)` in `client/Harvest`): a real
   Tool would draw one, nothing else in the game is ever held, and the HUD keeps its middle empty.
-- **Seen in play (MapWork, 2026-12-02).** The axe: gripped near the butt with the head at the far end, across the chest
-  on the wind-up and leaning into the stroke. The pickaxe, at a clay bank with the clip frozen on its impact frame:
-  bent forward, both arms down, the head driven into the foot of the bank. Server-side, `RightGrip part1 =
-  HarvestTool.Handle`, and the head pieces measure 1.84 studs from the hand on a 2.56-stud haft — the far end.
+- **Seen in play (MapWork, 2026-12-02).** The axe at a timber node, at the game's own camera distance: one hand on the
+  haft, the head out at the far end, the arm up with the blade against the trunk in one frame and down beside the body
+  in the next — a plain up-and-down chop with the edge leading. The pickaxe, frozen on the land frame at a clay bank:
+  one hand on the haft, head out front, the bar standing upright with a point straight down.
   `tools/check.ps1` → `CHECK OK` (999 tests), `tools/types.ps1` → `TYPES OK`.
 - **Not verified:** not published; no phone test; the strokes were seen on the owner's own heavily-costumed avatar, not
-  on a default one.
+  on a default one. The pickaxe was seen with its Grip set by hand to the numbers `Config` now holds, not driven
+  through `Harvest.toolFor` — a clay node refuses to start a swing for the in-memory test profile (the Forge's pickaxe
+  gate), so that path is untested in play.
+- **Still owed.** The owner also asked for the axe's stroke to be a horizontal sweep ("động tác vung rìu là theo chiều
+  quét chém ngang"). `ToolSlash`'s arc is vertical and no fixed `Grip` rotation can turn a vertical arc into a
+  horizontal one — the head direction is the hand's rotation times a constant, and the hand turns about the same
+  shoulder axis — so a horizontal sweep needs a clip made by hand (Blender) or the `Grip` animated per frame. The
+  up-and-down he said was enough is what shipped.
 
 ## 2026-12-02 — The four ore deposits are in the game, each in its own stone (the owner: "Duyệt, làm tiếp nhưng nhớ gắn thêm texture cho chúng để dễ phân biệt")
 

@@ -1433,18 +1433,21 @@ Config.Harvest = {
 	-- a real Roblox Tool, so the avatar's own hold pose and its hand's grip attachment do the holding, and plays the
 	-- swing on the character's own Animator, so every player in the world sees it and it works on any rig (an avatar's
 	-- joints may be AnimationConstraints, which no script may turn by hand).
-	-- The stroke, one a tool. Roblox's own R15 tool swing stood in for both and read as a poke (the owner, 2026-12-02:
-	-- "động tác vung rìu và vung cuốc cũng sai"), so each tool has its own clip, generated for it. A clip holds several
-	-- strokes and a settle at the end, so only a window of it is played: `From` is where the stroke begins and `Cycle`
-	-- how long it runs, chosen so the pose at the end of the window is the pose at its start and the beat repeats
-	-- without a jump. `Land` is where in that window the blade reaches the wood or the stone, measured in Studio off the
-	-- head's own path, so the node's kick, the chop sound and the chip burst all fall on the same instant. The window is
-	-- stretched over SwingSeconds: one stroke a beat, whatever the beat.
+	-- The stroke, one a tool. Generated clips were tried first and all of them threw the arm out of reach or turned the
+	-- head back over the shoulder, so both tools swing Roblox's own one-handed R15 tool stroke (522635514): the arm
+	-- lifts and falls once in front, the fist stays on the haft and the head leads it down, which is the simple
+	-- up-and-down the owner asked for ("cầm bằng 1 tay thôi, dùng động tác vung lên xuống đơn giản thôi là được rồi",
+	-- 2026-12-02). Which way the head faces as it falls is the tool's own `turn`, not the clip's.
+	-- A clip may hold several strokes and a settle at the end, so only a window of it is played: `From` is where the
+	-- stroke begins and `Cycle` how long it runs, chosen so the pose at the end of the window is the pose at its start
+	-- and the beat repeats without a jump. `Land` is where in that window the blade reaches the wood or the stone,
+	-- measured in Studio off the head's own path (stepping TimePosition and reading the head in root space), so the
+	-- node's kick, the chop sound and the chip burst all fall on the same instant. The window is stretched over
+	-- SwingSeconds: one stroke a beat, whatever the beat. Two rows, not one, so a tool can be given its own clip later
+	-- without touching anything else.
 	Swing = {
-		-- the axe: wound back over the right shoulder, then down and across in front of the chest - at a trunk's height
-		axe = { Animation = 122817716399069, From = 0.3, Cycle = 2.1, Land = 0.62 },
-		-- the pickaxe: lifted overhead on both arms and driven down low in front - at a boulder's height
-		pick = { Animation = 70537914557461, From = 0.6, Cycle = 1.65, Land = 0.82 },
+		axe = { Animation = 522635514, From = 0, Cycle = 0.5, Land = 0.46 },
+		pick = { Animation = 522635514, From = 0, Cycle = 0.5, Land = 0.46 },
 	},
 	-- (the owner, 2026-12-02: "Animation cho việc chặt cây và phá đá còn quá thô. cần làm lại. các khối quặng cũng cần
 	-- làm lại. dựng bằng các khối rời, khi vung cuốc sẽ tạo hiệu ứng va chạm và khi khối quặng bị phá vỡ chúng sẽ nổ
@@ -1602,7 +1605,11 @@ Config.Harvest = {
 				kit = "",
 				lengthStuds = 2.6,
 				grip = { 0, -0.95, 0 },
-				turn = { 0, 0, 0 },
+				-- the axe is double-bitted, an edge either side of the mesh's X; this roll about the handle turns
+				-- an edge down the way the head falls, so the blade and not a flat cheek goes into the trunk (the
+				-- owner, 2026-12-02: "phần lưỡi rìu hướng vào phía thân cây"). Solved in the MapWork play test by
+				-- searching the roll that lines the edge up with the head's travel at the frame it lands.
+				turn = { 0, 108, 0 },
 				swing = "axe",
 			},
 		},
@@ -1637,9 +1644,13 @@ Config.Harvest = {
 				kit = "PfPickaxe",
 				lengthStuds = 2.57,
 				-- (the pickaxe's handle runs along its own Z, the axe's along Y, so it is turned a quarter round to lie
-				-- along the grip attachment; looked at in the MapWork play test 2026-12-02)
+				-- along the grip attachment; looked at in the MapWork play test 2026-12-02). The pickaxe's head is
+				-- a bar across the end with a point at either side of it, and the second number is the roll about the
+				-- handle: 91 degrees stands that bar upright, so a point is aimed straight down at the stone as the
+				-- head falls (the owner, 2026-12-02: "khi mũi cuốc hạ xuống, mũi nhọn phải là điểm hướng xuống phía
+				-- dưới"). Solved in the play test by searching the roll that stands the bar most nearly vertical.
 				grip = { 0, 0, -0.95 },
-				turn = { 90, 0, 0 },
+				turn = { 90, 91, 0 },
 				swing = "pick",
 			},
 		},
@@ -1669,9 +1680,13 @@ Config.Harvest = {
 				kit = "PfPickaxe",
 				lengthStuds = 2.57,
 				-- (the pickaxe's handle runs along its own Z, the axe's along Y, so it is turned a quarter round to lie
-				-- along the grip attachment; looked at in the MapWork play test 2026-12-02)
+				-- along the grip attachment; looked at in the MapWork play test 2026-12-02). The pickaxe's head is
+				-- a bar across the end with a point at either side of it, and the second number is the roll about the
+				-- handle: 91 degrees stands that bar upright, so a point is aimed straight down at the stone as the
+				-- head falls (the owner, 2026-12-02: "khi mũi cuốc hạ xuống, mũi nhọn phải là điểm hướng xuống phía
+				-- dưới"). Solved in the play test by searching the roll that stands the bar most nearly vertical.
 				grip = { 0, 0, -0.95 },
-				turn = { 90, 0, 0 },
+				turn = { 90, 91, 0 },
 				swing = "pick",
 			},
 		},
@@ -1702,9 +1717,13 @@ Config.Harvest = {
 				kit = "PfPickaxe",
 				lengthStuds = 2.57,
 				-- (the pickaxe's handle runs along its own Z, the axe's along Y, so it is turned a quarter round to lie
-				-- along the grip attachment; looked at in the MapWork play test 2026-12-02)
+				-- along the grip attachment; looked at in the MapWork play test 2026-12-02). The pickaxe's head is
+				-- a bar across the end with a point at either side of it, and the second number is the roll about the
+				-- handle: 91 degrees stands that bar upright, so a point is aimed straight down at the stone as the
+				-- head falls (the owner, 2026-12-02: "khi mũi cuốc hạ xuống, mũi nhọn phải là điểm hướng xuống phía
+				-- dưới"). Solved in the play test by searching the roll that stands the bar most nearly vertical.
 				grip = { 0, 0, -0.95 },
-				turn = { 90, 0, 0 },
+				turn = { 90, 91, 0 },
 				swing = "pick",
 			},
 		},
@@ -1732,9 +1751,13 @@ Config.Harvest = {
 				kit = "PfPickaxe",
 				lengthStuds = 2.57,
 				-- (the pickaxe's handle runs along its own Z, the axe's along Y, so it is turned a quarter round to lie
-				-- along the grip attachment; looked at in the MapWork play test 2026-12-02)
+				-- along the grip attachment; looked at in the MapWork play test 2026-12-02). The pickaxe's head is
+				-- a bar across the end with a point at either side of it, and the second number is the roll about the
+				-- handle: 91 degrees stands that bar upright, so a point is aimed straight down at the stone as the
+				-- head falls (the owner, 2026-12-02: "khi mũi cuốc hạ xuống, mũi nhọn phải là điểm hướng xuống phía
+				-- dưới"). Solved in the play test by searching the roll that stands the bar most nearly vertical.
 				grip = { 0, 0, -0.95 },
-				turn = { 90, 0, 0 },
+				turn = { 90, 91, 0 },
 				swing = "pick",
 			},
 		},
