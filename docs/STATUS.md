@@ -17,10 +17,21 @@ plan in four slices: the token, the rules, the server and guests, then the bar t
   points of breeding's odds, same guests all hour and after a save, every refusal changes nothing, v19 opens as v20).
   `tools/balance/recruit_road.luau`: ACTIVE 5.3 tokens a day, CASUAL 1.7 (docs/ECONOMY.md). `CHECK OK` (1010 tests),
   `TYPES OK`.
-- **Next: slice 3.** `src/server/Inn.luau` at AreaUpgrade's old Inn hook, the `Recruit` request, the new slime standing
-  up from its stool, `src/client/UiInn.luau` (guests drawn, Invite on the owner's own plot, the card with its price),
-  then the `reviewer` agent. Then slice 4, the bar terrace (reference picture, real sizes, the owner's look).
-- **Not verified.** Nothing of the wanderers is in the game yet; the token numbers are modelled, not played.
+- **Slice 3, in the game (2026-12-03).** `src/server/Inn.luau` rolls each hour's guests into the save (only when they
+  are due) and publishes them in `Villages/<id>/Guests` (the key of what is shown sits on the folder's `Shown`
+  attribute: a weak table keyed by the folder lost it and rebuilt the guests every 5 s, closing the card). The `Recruit`
+  village request (`env.atInn`, 10 studs), `Village.arriveAt` (the recruit's first spot is its seat), and
+  `src/client/UiInn.luau` (guests drawn with SlimeLook + SlimeActor, Invite (F) on the owner's own plot, a card with the
+  token count, the price and Recruit, greyed with "Not enough tokens" / "Village full"). Seen in play (MapWork, village
+  16): 2 guests Lv 28; Recruit took 3 tokens (80 -> 77), `inn-498949-1` joined (population 20 -> 21), the log says
+  `inn: Mue_you recruited seat 1 of hour 498949 for 3`; recruiting it again answers TAKEN, from 60 studs TOO_FAR; the
+  card closes and the guest goes when its entry goes. `CHECK OK` (1011 tests), `TYPES OK`.
+- **Next: slice 4, the bar terrace.** Five Blender bars are built (`tools/blender/village_innbar.py`, previews
+  `docs/areas/village-v2/review/innbar-sheet.png`) and wait for the owner's yes; then they go in front of the Inn with
+  their own ground in `VillageCivic.zones()`, and `Config.Inn.Seats` becomes their seats per era. Until then the guests
+  stand on the lawn by the Inn's door, partly under a shade tree.
+- **Not verified.** A visitor on someone else's plot (needs two players) and a rejoin keeping the same guests (tests
+  only: the in-memory store does not outlive a play test); the token numbers are modelled, not played.
 
 ## 2026-12-02 — The Inn is a bed: one knock wakes the whole tired room (the owner: "tiếp tục làm phần tiếp theo đi")
 

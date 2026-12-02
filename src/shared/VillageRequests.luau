@@ -16,6 +16,7 @@ local Shop = if script then require(script.Parent.Shop) else require("./Shop")
 local Social = if script then require(script.Parent.Social) else require("./Social")
 local Stations = if script then require(script.Parent.Stations) else require("./Stations")
 local Village = if script then require(script.Parent.Village) else require("./Village")
+local Wanderers = if script then require(script.Parent.Wanderers) else require("./Wanderers")
 local WelcomeBack = if script then require(script.Parent.WelcomeBack) else require("./WelcomeBack")
 local Wheel = if script then require(script.Parent.Wheel) else require("./Wheel")
 local WorldPacks = if script then require(script.Parent.WorldPacks) else require("./WorldPacks")
@@ -29,6 +30,8 @@ export type Env = {
 	teamOut: (team: number) -> boolean,
 	-- Whether the player stands at their own team banner, inside the village gate (a line-up is set up at home).
 	atHome: () -> boolean,
+	-- Whether the character stands beside seat `slot` of the Inn's bar on the player's own plot.
+	atInn: (slot: number) -> boolean,
 	-- Calls a team that is out exploring back (ZombieFights.recall).
 	recall: (team: number) -> (),
 	attack: (farm: any, team: number, groupId: string, now: number) -> (boolean, string?),
@@ -226,6 +229,13 @@ function VillageRequests.valid(data: any, hasPlot: boolean): boolean
 		return integer(data.step) and data.step >= 1 and data.step <= #Config.Rewards.Online
 	elseif action == "ClaimSocial" then
 		return type(data.kind) == "string" and table.find(Social.Kinds, data.kind) ~= nil
+	elseif action == "Recruit" then
+		return integer(data.hour)
+			and data.hour >= 1
+			and integer(data.slot)
+			and data.slot >= 1
+			and data.slot <= Config.Inn.Guests[#Config.Inn.Guests]
+			and hasPlot
 	end
 	return false
 end
@@ -465,6 +475,14 @@ function VillageRequests.run(farm: any, data: any, now: number, env: Env): (bool
 	elseif action == "ClaimSocial" then
 		local proof = env.socialDone
 		return Social.claim(farm, data.kind, proof ~= nil and proof(data.kind), now)
+	elseif action == "Recruit" then
+		-- (the answer's value is the tokens paid)
+		if not env.atInn(data.slot) then
+			return false, "TOO_FAR"
+		end
+		local held = farm.materials[Config.Inn.Token] or 0
+		local ok, why = Wanderers.recruit(farm, data.hour, data.slot, now)
+		return ok, why, if ok then held - (farm.materials[Config.Inn.Token] or 0) else nil
 	elseif action == "IndexSeen" then
 		if farm.rewards.indexSeen then
 			return false, "TAKEN"

@@ -475,6 +475,9 @@ return {
 	CardWidth = 250,
 	CardHeight = 124,
 	PortraitSize = 72,
+	-- The Inn's guests (client/UiInn): how far from the camera they are drawn, how often that is looked at, the sheet's
+	-- height, the prompt's lift over the seat and the widths of the price and the Recruit button.
+	Inn = { DrawStuds = 320, CheckSeconds = 0.5, SheetHeight = 260, PromptLift = 3, PriceWidth = 80, ButtonWidth = 120 },
 	PortraitDistance = 1.2,
 	PortraitFov = 70,
 	PortraitFaceZoom = 1.12,

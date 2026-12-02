@@ -3,8 +3,10 @@
 local Config = require("../../src/shared/Config")
 local FarmKit = require("../lib/FarmKit")
 local Food = require("../../src/shared/Food")
+local ProfileLogic = require("../../src/shared/ProfileLogic")
 local Village = require("../../src/shared/Village")
 local VillageRequests = require("../../src/shared/VillageRequests")
+local Wanderers = require("../../src/shared/Wanderers")
 
 local NOW = 1000000
 
@@ -42,6 +44,10 @@ end
 
 local function refuse()
 	return false
+end
+
+local function here()
+	return true
 end
 
 return function(T: any)
@@ -312,5 +318,33 @@ return function(T: any)
 		T.eq(farm.teams[1].tactic, "protect")
 		T.ok(VillageRequests.run(farm, { action = "SetTeamTactic", team = 1, tactic = "balanced" }, NOW, env()))
 		T.eq(farm.teams[1].tactic, nil)
+	end)
+
+	T.test("Recruit: the shape, standing at the seat, then the slime comes and the tokens go", function()
+		local seats = Config.Inn.Guests[#Config.Inn.Guests]
+		T.ok(VillageRequests.valid({ action = "Recruit", hour = 5, slot = seats }, true))
+		for _, bad in { { 0, 1 }, { 1.5, 1 }, { 5, 0 }, { 5, seats + 1 }, { 5, 1.5 } } do
+			T.ok(not VillageRequests.valid({ action = "Recruit", hour = bad[1], slot = bad[2] }, true))
+		end
+		T.ok(not VillageRequests.valid({ action = "Recruit", hour = 5, slot = 1 }, false))
+
+		local hour = 500000
+		local now = hour * Config.Inn.CycleSeconds + 600
+		local farm: any = FarmKit.farm(now, FarmKit.many(10))
+		for _, area in farm.areas do
+			area.level = 7
+		end
+		farm.materials[Config.Inn.Token] = 1000
+		Wanderers.ensure(farm, 5, now)
+		local recruit = { action = "Recruit", hour = hour, slot = 1 }
+		local before = ProfileLogic.deepCopy(farm)
+		T.same({ VillageRequests.run(farm, recruit, now, env({ atInn = refuse })) }, { false, "TOO_FAR" })
+		T.same(farm, before)
+
+		local ok, _, paid = VillageRequests.run(farm, recruit, now, env({ atInn = here }))
+		T.ok(ok)
+		T.eq(#farm.slimes, #before.slimes + 1)
+		T.eq(paid, Wanderers.guest(before.inn, 1).price)
+		T.eq(farm.materials[Config.Inn.Token], 1000 - paid)
 	end)
 end

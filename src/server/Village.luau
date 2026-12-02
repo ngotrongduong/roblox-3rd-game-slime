@@ -99,6 +99,8 @@ type Session = {
 	out: { [string]: boolean },
 	-- slimes that came home from a march: the brain places each at the village gate instead of the plaza (once)
 	atGate: { [string]: boolean },
+	-- a slime recruited at the Inn: where it is first placed (once), instead of the plaza
+	arriveAt: { [string]: Vector3 },
 	rng: typeof(Rng.new(0)),
 	cursor: number,
 	active: boolean,
@@ -286,6 +288,7 @@ local function forget(session: Session, id: string)
 	session.actors[id] = nil
 	session.out[id] = nil
 	session.atGate[id] = nil
+	session.arriveAt[id] = nil
 	for key, holder in session.reserved do
 		if holder == id then
 			session.reserved[key] = nil
@@ -1021,7 +1024,12 @@ local function think(
 	if not actor then
 		local home = if session.atGate[slime.id] and session.spots.gate then session.spots.gate else session.spots.plaza
 		session.atGate[slime.id] = nil
-		local centre = if baby then session.spots.nursery else home
+		local arrive = session.arriveAt[slime.id]
+		session.arriveAt[slime.id] = nil
+		local centre: Spot = if arrive
+			then { id = "inn", area = "plaza", x = arrive.X, y = arrive.Y, z = arrive.Z }
+			elseif baby then session.spots.nursery
+			else home
 		local count = 0
 		for _, other in session.actors do
 			if other.current.id == centre.id then
@@ -1030,7 +1038,9 @@ local function think(
 		end
 		-- New slimes need their own standing place before their first action is selected.
 		local angle = (count % Config.Brain.SpotSpreadPlaces) * math.pi * 2 / Config.Brain.SpotSpreadPlaces
-		local radius = (math.floor(count / Config.Brain.SpotSpreadPlaces) + 1) * Config.Brain.SpotSpread
+		local radius = if arrive
+			then 0
+			else (math.floor(count / Config.Brain.SpotSpreadPlaces) + 1) * Config.Brain.SpotSpread
 		local first: Spot = stand({
 			id = centre.id,
 			area = centre.area,
@@ -2132,6 +2142,14 @@ function Village.setOut(player: Player, slimeId: string, out: boolean, atGate: b
 	end
 end
 
+-- A slime just recruited at the Inn stands at `position` when the brain first places it (server/Inn).
+function Village.arriveAt(player: Player, slimeId: string, position: Vector3)
+	local session = sessions[player]
+	if session then
+		session.arriveAt[slimeId] = position
+	end
+end
+
 -- The folder this player's village is published in (workspace.Villages.<id>), nil while it is not up.
 function Village.rootOf(player: Player): Folder?
 	local session = sessions[player]
@@ -2225,6 +2243,7 @@ function Village.start()
 			reserved = {},
 			out = {},
 			atGate = {},
+			arriveAt = {},
 			rng = rng,
 			cursor = 0,
 			active = true,

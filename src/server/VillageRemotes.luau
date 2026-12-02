@@ -13,6 +13,7 @@ local VillageRequests = require(ReplicatedStorage.Shared.VillageRequests)
 local Analytics = require(script.Parent.Analytics)
 local Dungeon = require(script.Parent.Dungeon)
 local Guide = require(script.Parent.Guide)
+local Inn = require(script.Parent.Inn)
 local PlayerData = require(script.Parent.PlayerData)
 local Plots = require(script.Parent.Plots)
 local Purchases = require(script.Parent.Purchases)
@@ -104,6 +105,11 @@ local function envOf(player: Player, social: boolean?): VillageRequests.Env
 			local plot = Plots.of(player)
 			return plot ~= nil
 				and ZombieFights.near(player, Layout.plotMuster(plot).Position, Config.Zombies.GateRangeStuds * 2)
+		end,
+		-- A seat of the Inn's bar on the player's own plot.
+		atInn = function(slot: number): boolean
+			local plot = Plots.of(player)
+			return plot ~= nil and ZombieFights.near(player, Inn.seatPoint(plot, slot), Config.Inn.InviteStuds)
 		end,
 		recall = function(team: number)
 			ZombieFights.recall(player, team)
@@ -197,6 +203,18 @@ local function request(player: Player, data: any): { ok: boolean, reason: string
 	elseif action == "BuySpice" then
 		print(Config.LogPrefix, "shop:", player.Name, "bought", data.count, data.spice, "for", value)
 		PlayerData.markKeyMoment(player, "buyspice")
+	elseif action == "Recruit" then
+		print(Config.LogPrefix, "inn:", player.Name, "recruited seat", data.slot, "of hour", data.hour, "for", value)
+		PlayerData.markKeyMoment(player, "inn recruit")
+		local plot = Plots.of(player)
+		if plot then
+			Village.arriveAt(player, `inn-{data.hour}-{data.slot}`, Inn.seatPoint(plot, data.slot))
+		end
+		-- the recruit is saved and paid: a failed refresh must not answer the client with an error
+		local refreshed, refreshErr = (pcall :: any)(Inn.refresh, player)
+		if not refreshed then
+			warn(Config.LogPrefix, "inn: refresh after recruit failed:", refreshErr)
+		end
 	elseif action == "SetTeam" then
 		print(Config.LogPrefix, "zombies: team", data.team, "line-up", table.concat(data.slimeIds, ","))
 	elseif action == "SetTeamRepeat" then

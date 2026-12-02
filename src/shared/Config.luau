@@ -4424,6 +4424,31 @@ Config.Inn = {
 	Price = { none = 3, dual = 12, secret = 60, material = { common = 15, rare = 25, precious = 50 } },
 	Surcharge = 5,
 	Token = "recruit_token",
+	-- Where the guests stand: six seats { x, z, yaw } in the plot's frame (the frame of Config.VillagePlan.Inn; yaw in
+	-- degrees as there: a thing's front looks at -(sin, cos)). Provisional spots (slice 4 moves them onto the bar's stools):
+	-- on the lawn 44 studs from the plaza's middle (the ring road's inner edge is at 53), in an arc of 8.5 degrees a seat
+	-- (6.5 studs apart) centred on the Inn's door line, each facing outward at the Inn. The first `count` seats are used.
+	Seats = {
+		{ 8.2, 43.2, 190.8 },
+		{ 14.5, 41.5, 199.3 },
+		{ 20.5, 38.9, 207.8 },
+		{ 26.0, 35.5, 216.3 },
+		{ 31.0, 31.2, 224.8 },
+		{ 35.2, 26.4, 233.3 },
+	},
+	-- how close (studs, on the ground) the character stands to a seat to recruit its guest
+	InviteStuds = 10,
+	-- how often the server looks at whether the guests must change (seconds)
+	RefreshSeconds = 5,
+	-- what the player is told when a recruit is refused
+	Reasons = {
+		GONE = "They have left",
+		NO_GUEST = "Nobody there",
+		TAKEN = "Already recruited",
+		SLIME_CAP_REACHED = "Village full",
+		NO_TOKENS = "Not enough tokens",
+		TOO_FAR = "Stand beside the guest",
+	},
 }
 
 -- ===== The Lucky Wheel (docs/MONETIZATION.md §3; rules in shared/Wheel, the screen in client) =====
