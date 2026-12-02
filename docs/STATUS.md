@@ -36,6 +36,14 @@ plan in four slices: the token, the rules, the server and guests, then the bar t
   (MapWork): every era loads whole; era 1 guests sit on the stools (body bottom 4.15 = the seat's top). `prop_scale`
   (new village mode, `Village ^Inn ^Inn%d$ <level>`): InnBar1-5 3.6-4.2 m high, 5.1-8.9 m wide, the Inn 12 m, all ok;
   the `scale-checker` agent: `SCALE OK: 0 to fix.` `CHECK OK` (1012 tests), `TYPES OK`.
+- **The Inn and its bar dressed, guests reseated on a new era (2026-12-03, the owner: "trang trí xung quanh khu nhà Inn
+  và quầy bar"; then: slimes on the bar's seats floated after the village reached a new era).** Supplies at the bar's far
+  end (1.5x, `InnSupply`), a lamp over its tables, firewood and crates at the Inn's walls (`VillageCivic`). The guests
+  now sit on the bar that stands: VillageCivic marks the layer's `InnEra`, server/Inn seats them by it and publishes
+  again the moment a new layer is parented (seen in play: guests on the new seats 0.05 s after the rebuild, client
+  actors on them, every era 1-5). `prop_scale` era 1 and 5 all ok (barrels 0.9 m, InnSupply 1.3-1.4 m, firewood 1.1 m,
+  lamps 3.0-3.5 m); `scale-checker`: `SCALE OK (0 to fix)` after its two barrel fixes. `CHECK OK`, `TYPES OK`.
+  Shots: `docs/areas/village-v2/review/inn-decor-*.jpg`.
 - **The bar 1.5x and on the grass (2026-12-03, the owner: "kích thước hơi nhỏ so với kích thước của slime, có thể tăng
   thêm khoảng 50%", then "có thể bỏ nền gạch dưới chân, chỉ cần quầy bar và ghế ngồi thôi").** `Config.Inn.Scale = 1.5`
   grows the bar, its counter's solid, the seats and the recruit's step together (every number stays the real one).

@@ -37,10 +37,28 @@ function Inn.seat(plot: number, era: number, slot: number): (Vector3?, Vector3?)
 		bar:VectorToWorldSpace(Vector3.new(math.sin(face), 0, math.cos(face)))
 end
 
+local function villageOf(plot: number): Instance?
+	local map = workspace:FindFirstChild("Map")
+	local plotModel = map and map:FindFirstChild("Plot" .. plot)
+	return plotModel and plotModel:FindFirstChild("Village")
+end
+
+-- The era of the bar standing on the plot (VillageCivic marks it on the village layer), else the save's: the guests sit
+-- on the seats that are there, even while the layer is behind or ahead of the save (an upgrade's reveal, a debug level).
+local function builtEra(plot: number?, farm: any): number
+	local village = if plot then villageOf(plot) else nil
+	local stage = village and village:FindFirstChild("VillageStage")
+	local era = stage and stage:GetAttribute("InnEra")
+	if type(era) == "number" then
+		return era
+	end
+	return Wanderers.era(FarmState.villageLevel(farm.areas))
+end
+
 -- The player's Inn's era now (0: not built).
 function Inn.eraOf(player: Player): number
 	local farm = PlayerData.get(player)
-	return if farm then Wanderers.era(FarmState.villageLevel(farm.areas)) else 0
+	return if farm then builtEra(Plots.of(player), farm) else 0
 end
 
 local function guestsFolder(root: Folder): Folder
@@ -57,7 +75,7 @@ end
 local function publish(root: Folder, farm: any, now: number, plot: number)
 	local folder = guestsFolder(root)
 	local guests = Wanderers.guests(farm, now)
-	local era = Wanderers.era(FarmState.villageLevel(farm.areas))
+	local era = builtEra(plot, farm)
 	local open = {}
 	for _, guest in guests do
 		if not guest.taken then
@@ -130,6 +148,22 @@ function Inn.refresh(player: Player)
 		print(Config.LogPrefix, "inn:", player.Name, "rolled", farm.inn.count, "guests for hour", farm.inn.hour)
 	end
 	publish(root, farm, now, plot)
+	-- a new village layer (an upgrade to a new era) moves the seats: publish again at once, not at the next look
+	local village = villageOf(plot)
+	if village and not village:GetAttribute("InnWatched") then
+		village:SetAttribute("InnWatched", true)
+		village.ChildAdded:Connect(function(child)
+			if child.Name ~= "VillageStage" then
+				return
+			end
+			for _, p in Players:GetPlayers() do
+				if Plots.of(p) == plot then
+					-- (deferred: the old layer is destroyed right after the new one is parented)
+					task.defer(pcall, Inn.refresh, p)
+				end
+			end
+		end)
+	end
 end
 
 -- Called once by Main.

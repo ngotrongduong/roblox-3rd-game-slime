@@ -176,6 +176,10 @@ The Inn's bar (2026-12-03): on the grass before the Inn's door, 9 studs across a
 (`Config.Inn.Bar`, between the ring road, the plaza and the pantry's lane), one Blender model an Inn era (`InnBar1..5`),
 no floor of its own, built 1.5x real by the owner's word (`Config.Inn.Scale`, sized to the slimes: 5.4-6.2 m high),
 with its own ground in `VillageCivic.zones()`. Only the counter is solid.
+Round it (2026-12-03, the owner: "trang trí xung quanh khu nhà Inn và quầy bar"): two oak barrels and a crate stack
+past the counter's far end at the bar's 1.5x (`InnSupply`, 1.3-1.4 m, beside its own 1.5x barrels; `Config.Inn.BarEnd`
+places them by era), and at real size the era's lamp post over its tables' corner, firewood along the Inn's left wall
+(1.1 m) and a crate stack with a barrel by its right wall (0.9 m).
 
 ### 2.2 Food loop (the owner's new rules)
 

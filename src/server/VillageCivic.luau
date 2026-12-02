@@ -248,6 +248,7 @@ function VillageCivic.build(m: Instance, frame: CFrame, eraOf: (number) -> numbe
 			-- the bar terrace before its door, where the wanderers sit (server/Inn), and its counter's solid
 			local bar = VillageCivic.bar(frame)
 			local I = Config.Inn
+			m:SetAttribute("InnEra", era) -- (server/Inn seats the guests on the bar that stands)
 			BreedingStages.wear(m, bar, era, `InnBar{era}`, 0, 0, 0, 0, I.Scale, BAR_PALETTE)
 			solid(
 				m,
@@ -255,6 +256,41 @@ function VillageCivic.build(m: Instance, frame: CFrame, eraOf: (number) -> numbe
 				Vector3.new(I.Counter[era], I.CounterTop, I.CounterDeep) * I.Scale,
 				bar * CFrame.new(0, I.CounterTop * I.Scale / 2, I.CounterDeep * I.Scale / 2)
 			)
+			-- what a tavern keeps round it: the bar's supplies past the counter's far end at the bar's own scale (they
+			-- stand beside its 1.5x barrels; real oak barrels 0.9 m, a crate stack 1 m), and at real size the era's lamp
+			-- post (3-3.5 m) over its tables' corner, firewood for the hearth along the Inn's left wall (1.1 m high, 2 m
+			-- long), crates and a barrel by its right wall
+			local e = I.BarEnd[era] * I.Scale
+			local k = I.Scale
+			for _, z in { 1.2, -2.9 } do
+				local at2 = bar * CFrame.new(e + 3.6, 0, z)
+				local barrel = PantryStages.place(m, at2, "Barrel_Oak", 0, 0, 2.6 * k, 2.6 * k)
+					or PantryStages.place(m, at2, "WoodBarrel", 0, 0, 2.6 * k, 2.6 * k)
+				if barrel then
+					barrel.Name = "InnSupply" -- (tools/map/prop_scale rates it at the bar's scale)
+				end
+			end
+			local crate = bar * CFrame.new(e + 3.9, 0, 5.8)
+			local crates = PantryStages.place(m, crate, "CrateStack_Wood", 0, 0, 2.9 * k, 2.6 * k)
+				or PantryStages.place(m, crate, "CrateStack", 0, 0, 2.6 * k, 2.4 * k)
+			if crates then
+				crates.Name = "InnSupply"
+			end
+			-- (its lantern, the model's -X side, toward the tables; the stone era's hangs on its other side)
+			PantryStages.place(
+				m,
+				bar * CFrame.new(e + 3.6, 0, -9) * CFrame.Angles(0, if era == 3 then math.pi else 0, 0),
+				LAMPS[era],
+				0,
+				0,
+				LAMP_HEIGHT[era],
+				5
+			)
+			PantryStages.place(m, at(-(w / 2 + 1.4), 14), "FirewoodPile", 0, 0, 3.2, 5.6, nil, true)
+			local _ = PantryStages.place(m, at(w / 2 + 1.8, 10), "CrateStack_Wood", 0, 0, 2.9, 2.6)
+				or PantryStages.place(m, at(w / 2 + 1.8, 10), "CrateStack", 0, 0, 2.6, 2.4)
+			local _ = PantryStages.place(m, at(w / 2 + 1.6, 12.6), "Barrel_Oak", 0, 0, 2.6, 2.6)
+				or PantryStages.place(m, at(w / 2 + 1.6, 12.6), "WoodBarrel", 0, 0, 2.6, 2.6)
 		end
 	end
 end
