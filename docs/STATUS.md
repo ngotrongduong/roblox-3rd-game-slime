@@ -76,11 +76,11 @@ guessed offset, and both tools played the same borrowed stock clip (`522635514`)
   on a default one. The pickaxe was seen with its Grip set by hand to the numbers `Config` now holds, not driven
   through `Harvest.toolFor` — a clay node refuses to start a swing for the in-memory test profile (the Forge's pickaxe
   gate), so that path is untested in play.
-- **Still owed.** The owner also asked for the axe's stroke to be a horizontal sweep ("động tác vung rìu là theo chiều
-  quét chém ngang"). `ToolSlash`'s arc is vertical and no fixed `Grip` rotation can turn a vertical arc into a
-  horizontal one — the head direction is the hand's rotation times a constant, and the hand turns about the same
-  shoulder axis — so a horizontal sweep needs a clip made by hand (Blender) or the `Grip` animated per frame. The
-  up-and-down he said was enough is what shipped.
+- **Dropped, not owed.** The owner had also asked for the axe's stroke to be a horizontal sweep ("động tác vung rìu là
+  theo chiều quét chém ngang"), which would need a clip made by hand (Blender) or the `Grip` animated per frame:
+  `ToolSlash`'s arc is vertical and no fixed `Grip` rotation can turn a vertical arc into a horizontal one, since the
+  head direction is the hand's rotation times a constant and the hand turns about the same shoulder axis. He let it go
+  on 2026-12-02 ("thôi, cái này không cần nữa"). The up-and-down chop is what the game has.
 
 ## 2026-12-02 — The four ore deposits are in the game, each in its own stone (the owner: "Duyệt, làm tiếp nhưng nhớ gắn thêm texture cho chúng để dễ phân biệt")
 
