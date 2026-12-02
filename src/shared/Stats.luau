@@ -52,6 +52,40 @@ function Stats.level(stats: Stats): number
 	return math.floor(stats.attack + stats.defence + stats.speed + stats.hp / Config.Stats.HpPerLevel)
 end
 
+-- The stats of a slime of exactly `level` (between the starter's and the limits'): the points above the starter shared by
+-- `weights` (four positive numbers in Stats.Keys order; hp counted per HpPerLevel, as the level is), whole, each stat
+-- inside its limit; what a stat has no room for goes to the next one that has.
+function Stats.forLevel(level: number, weights: { number }): Stats
+	local stats = Stats.starter()
+	local top: Stats = {
+		attack = limits("attack").max,
+		defence = limits("defence").max,
+		speed = limits("speed").max,
+		hp = limits("hp").max,
+	}
+	local points = math.clamp(math.floor(level), Stats.level(stats), Stats.level(top)) - Stats.level(stats)
+	local function per(key: string): number
+		return if key == "hp" then Config.Stats.HpPerLevel else 1
+	end
+	local function give(key: string, wanted: number): number
+		local n = math.min(wanted, (limits(key).max - Stats.get(stats, key)) // per(key))
+		Stats.set(stats, key, Stats.get(stats, key) + n * per(key))
+		return n
+	end
+	local total = 0
+	for i = 1, #Stats.Keys do
+		total += weights[i]
+	end
+	local left = points
+	for i, key in Stats.Keys do
+		left -= give(key, math.floor(points * weights[i] / total))
+	end
+	for _, key in Stats.Keys do
+		left -= give(key, left)
+	end
+	return stats
+end
+
 function Stats.clamp(key: string, value: number): number
 	local l = limits(key)
 	return math.clamp(value, l.min, l.max)

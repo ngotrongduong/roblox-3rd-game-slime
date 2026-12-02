@@ -1,6 +1,5 @@
 local Config = require("../../src/shared/Config")
 local FarmState = require("../../src/shared/FarmState")
-local Stats = require("../../src/shared/Stats")
 local Village = require("../../src/shared/Village")
 local WorldPacks = require("../../src/shared/WorldPacks")
 local FarmKit = require("../lib/FarmKit")
@@ -77,34 +76,6 @@ return function(T)
 			area.level = 50
 		end
 		T.same({ FarmState.villageProgress(farm.areas) }, { 6, 6 })
-	end)
-	-- The Inn (the owner's village buildings with no job, 2026-12-01): a tired or sleeping slime is woken rested for
-	-- coins, the whole room at once, and a ghost is not the Inn's business.
-	T.test("the Inn wakes the tired room for coins, all or nothing", function()
-		local tired = FarmKit.slime("s1", { needs = { fullness = 80, energy = 5, fun = 50 } })
-		local asleep = FarmKit.slime("s2", { needs = { fullness = 80, energy = 60, fun = 50 } })
-		asleep.sleeping = true
-		local awake = FarmKit.slime("s3")
-		local dead = FarmKit.slime("s4", { needs = { fullness = 80, energy = 1, fun = 50 }, ghostUntil = 9999 })
-		local farm = FarmKit.farm(1000, { tired, asleep, awake, dead })
-		local heads, coins = Village.innRoom(farm)
-		T.eq(heads, 2, "the tired one and the sleeping one, never the rested one or the ghost")
-		T.eq(coins, Village.bedPrice(Stats.level(tired.stats)) * 2)
-		farm.coins = coins - 1
-		T.eq(select(2, Village.innRest(farm)), "NO_COINS")
-		T.eq(tired.needs.energy, 5, "a refused night changes nothing")
-		farm.coins = coins + 500
-		T.ok(Village.innRest(farm))
-		T.eq(farm.coins, 500)
-		T.eq(tired.needs.energy, Config.Needs.Max)
-		T.eq(asleep.needs.energy, Config.Needs.Max)
-		T.eq(asleep.sleeping, nil)
-		T.eq(dead.needs.energy, 1, "the ghost is revived with food, not with a bed")
-		T.eq(select(2, Village.innRest(farm)), "NOBODY")
-	end)
-	T.test("a bed costs more for a stronger slime", function()
-		T.ok(Village.bedPrice(20) > Village.bedPrice(1))
-		T.eq(Village.bedPrice(0), Config.Village.InnBedCoins)
 	end)
 	T.test("upgrade table endpoints and spending rules", function()
 		T.eq(Village.upgradeCost(1), 70)

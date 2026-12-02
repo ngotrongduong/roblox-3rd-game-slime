@@ -1259,11 +1259,6 @@ Config.Village = {
 	StepSeconds = 60,
 	-- How long a dead slime waits to be revived with food before it is lost for good (the owner, 2026-11-02).
 	GhostSeconds = 15 * 60,
-	-- The Inn's bed: what one tired slime pays to wake up rested instead of napping its way back, with the game's
-	-- one reward rule on top (`coins * (1 + level * 0.05)`), so a strong worker's night costs more. A nap from
-	-- Tired to Rested is about seven minutes of a worker's time (Config.Needs), so the bed is priced at a few
-	-- seconds of what a fight pays at that level: a real coin sink, never enough to matter beside an area upgrade.
-	InnBedCoins = 250,
 	WalkSpeed = 1.5 / 0.55,
 	WalkPerSpeed = 0.02,
 	HopSeconds = 0.55,
@@ -3332,7 +3327,8 @@ Config.Save = {
 	-- 17: the cooking spices (`spices`).
 	-- 18: the egg potions held (`potions`: mutation, stat).
 	-- 19: the pasture's paddocks (`pens`: one clock a paddock, 0 while it stands empty).
-	SchemaVersion = 19,
+	-- 20: the Inn's wanderers of the hour (`inn`: what their roll was made from, and the seats already recruited).
+	SchemaVersion = 20,
 	-- A stored envelope without a version is this one.
 	FirstSchemaVersion = 1,
 
@@ -4179,9 +4175,9 @@ Config.Rewards = {
 		{ coins = 0.75, spins = 1 },
 		{ coins = 1, items = { material("ore", 5) } },
 		{ luck = 30, items = { material("rare_part", 2) } },
-		{ coins = 1.5, spins = 2 },
+		{ coins = 1.5, spins = 2, items = { material("recruit_token", 1) } },
 		{ coins = 2, items = { material("monster_core", 1) } },
-		{ coins = 3, luck = 60, spins = 3, items = { material("monster_core", 2) } },
+		{ coins = 3, luck = 60, spins = 3, items = { material("monster_core", 2), material("recruit_token", 2) } },
 	} :: { Reward },
 	-- Milestones of the total check-ins taken (a run broken does not lose them): each is claimed once, by hand.
 	CheckinMilestones = {
@@ -4258,7 +4254,7 @@ Config.Rewards = {
 	WeeklyChest = {
 		coins = 8,
 		spins = 5,
-		items = { material("monster_core", 2), material("boss_essence", 1) },
+		items = { material("monster_core", 2), material("boss_essence", 1), material("recruit_token", 3) },
 	} :: Reward,
 	-- Online gifts: minutes played this UTC day (earlier visits count); each taken once a day.
 	Online = {
@@ -4270,7 +4266,8 @@ Config.Rewards = {
 		{ minutes = 20, coins = 0.8 },
 		{ minutes = 30, luck = 10, items = { material("rare_part", 1) } },
 		{ minutes = 45, coins = 1, items = { { kind = "dish", id = "grilledFish", count = 1 } } },
-		{ minutes = 60, coins = 1.5, spins = 1 },
+		-- (the hour's gift also brings the Inn's Recruit Token, the owner 2026-12-02: "thưởng daily/hourly rewards")
+		{ minutes = 60, coins = 1.5, spins = 1, items = { material("recruit_token", 1) } },
 	} :: { Gift },
 	-- The server writes the minutes played into the save this often (and when the player leaves).
 	OnlineFlushSeconds = 60,
@@ -4410,6 +4407,25 @@ Config.Goals = {
 	} :: { Goal },
 }
 
+-- ===== The Inn's wanderers (the owner, 2026-12-02; rules shared/Wanderers, server/Inn, client/UiInn) =====
+-- Every CycleSeconds of server time (the same hour for everyone) a new group of wandering slimes sits at the bar in front
+-- of the Inn for StaySeconds, then leaves, and the bar stands empty until the next hour. Guests: how many come, by the
+-- Inn's era (it is built at village level Config.VillagePlan.Inn[4] and takes the next era's look every EraLevels levels
+-- after that). A guest is born by breeding's own rules, from two plain parents of different colours (Config.Inheritance
+-- plainOther, with the farm's luck and its breeding area's rare factor), at LevelBand of the farm's strongest slime.
+-- Inviting one costs Recruit Tokens (Token, a Config.Dungeon.Materials id): Price by its kind (a material slime by its
+-- tier), times 1 + Surcharge for every share of level above the farm's strongest (+10 %, the band's top: x1.5), rounded up.
+Config.Inn = {
+	CycleSeconds = 3600,
+	StaySeconds = 2700,
+	Guests = { 2, 3, 4, 5, 6 },
+	EraLevels = 10,
+	LevelBand = { 0.95, 1.10 },
+	Price = { none = 3, dual = 12, secret = 60, material = { common = 15, rare = 25, precious = 50 } },
+	Surcharge = 5,
+	Token = "recruit_token",
+}
+
 -- ===== The Lucky Wheel (docs/MONETIZATION.md §3; rules in shared/Wheel, the screen in client) =====
 -- Spins: FreePerDay a UTC day, lost if not used (VipFreePerDay more for a VIP), and a bank of spins that never expires (check-in
 -- days, quests, the 60-minute online gift, the wheel itself and Robux fill it; BankCap is only a sanity ceiling for a damaged
@@ -4421,11 +4437,13 @@ Config.Wheel = {
 	VipFreePerDay = 1,
 	BankCap = 9999,
 	Slices = {
-		{ id = "coinsSmall", name = "Coins", weight = 24, reward = { coins = 0.5 } },
+		{ id = "coinsSmall", name = "Coins", weight = 30, reward = { coins = 0.5 } },
 		{ id = "coinsBig", name = "Big Coins", weight = 14, reward = { coins = 1.5 } },
 		{ id = "food", name = "Food Basket", weight = 14, reward = { items = FoodBasket } },
 		{ id = "luck", name = "Luck Potion", weight = 12, reward = { luck = 20 } },
-		{ id = "ore", name = "Iron Ore", weight = 10, reward = { items = { material("ore", 5) } } },
+		-- The Inn's Recruit Token took Iron Ore's place (the owner, 2026-12-02), at a low weight because spins are also sold
+		-- for Robux: the rest of Iron Ore's 10 went back to the small coins. Same place, so the painted face still fits.
+		{ id = "token", name = "Recruit Token", weight = 4, reward = { items = { material("recruit_token", 1) } } },
 		{ id = "fragment", name = "Core Fragments", weight = 9, reward = { items = { material("rare_part", 3) } } },
 		{ id = "spin", name = "Free Spin", weight = 7, reward = { spins = 1 } },
 		{ id = "core", name = "Monster Core", weight = 5, reward = { items = { material("monster_core", 1) } } },

@@ -43,6 +43,18 @@ return function(T)
 		end
 	end)
 
+	T.test("the points buy the Inn's Recruit Token, five a week", function()
+		local f = farm(10000)
+		local o = offer("token1")
+		T.eq(o.item, "recruit_token")
+		for i = 1, o.weeklyLimit do
+			T.same({ Rules.buy(f, NOW, "token1") }, { true })
+			T.eq(f.materials.recruit_token, i)
+		end
+		T.same({ Rules.buy(f, NOW, "token1") }, { false, "SOLD_OUT" })
+		T.eq(f.arena.points, 10000 - o.price * o.weeklyLimit)
+	end)
+
 	T.test("the week ends on Monday 00:00 UTC", function()
 		T.eq(Season.weekEnd(Season.weekOf(NOW)), MONDAY)
 		T.eq(Season.weekOf(MONDAY - 1), Season.weekOf(NOW))

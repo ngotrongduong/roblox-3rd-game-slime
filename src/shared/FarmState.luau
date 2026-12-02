@@ -287,6 +287,16 @@ export type Avatar = {
 	ownedBgs: { string },
 }
 
+-- The Inn's guests of one hour, kept as the inputs of their roll (shared/Wanderers rebuilds the same guests from them).
+export type Inn = {
+	hour: number, -- the hour they came (os.time() // CycleSeconds); 0 = never
+	seed: number,
+	level: number, -- the farm's best level when they came (the anchor)
+	rare: number, -- the rare factor of that moment (luck x the Breeding House)
+	count: number, -- how many came
+	taken: { number }, -- the seats already recruited from
+}
+
 export type Farm = {
 	slimes: { Slime },
 	eggs: { Egg },
@@ -310,6 +320,10 @@ export type Farm = {
 	-- The pasture's paddocks, one number each (schema 19; Config.Pens, shared/Pens): 0 while a paddock stands empty,
 	-- otherwise the server time its meat started counting.
 	pens: { number },
+	-- The Inn's wanderers of one hour (schema 20; shared/Wanderers): the hour they came, and what their roll was made of
+	-- (a seed, the farm's best level, the rare factor, how many) so the same guests are rebuilt on every load; the seats
+	-- already recruited from.
+	inn: Inn,
 	-- How many of the Forge's pickaxes have been bought (Config.Harvest.Tools, shared/Harvest): 0 for the axe alone,
 	-- and each one lets the harvest tier above it be broken. A save written before the Forge sold them repairs to 0.
 	pickaxes: number,
@@ -493,6 +507,11 @@ function FarmState.newPens(): { number }
 		table.insert(pens, 0)
 	end
 	return pens
+end
+
+-- No guests yet: hour 0 is long gone, so the first look rolls the current hour's.
+function FarmState.newInn(): Inn
+	return { hour = 0, seed = 0, level = 0, rare = 1, count = 0, taken = {} }
 end
 
 function FarmState.newTeams(): { Team }
@@ -771,6 +790,7 @@ function FarmState.newFarm(now: number): Farm
 		spices = FarmState.newSpices(),
 		potions = { mutation = 0, stat = 0 },
 		pens = FarmState.newPens(),
+		inn = FarmState.newInn(),
 		pickaxes = 0,
 		gear = {},
 		lifetime = {
@@ -2074,6 +2094,37 @@ function FarmState.repair(data: any, now: number): (Farm, { string }, boolean)
 		end
 	end
 
+	-- The Inn's guests: an hour from the future or a broken roll is no guests (the next look rolls afresh); a seat is
+	-- taken once, and only a seat that came.
+	local inn = FarmState.newInn()
+	local savedInn = data.inn
+	if
+		type(savedInn) == "table"
+		and isNum(savedInn.hour)
+		and savedInn.hour >= 1
+		and savedInn.hour <= now // Config.Inn.CycleSeconds
+		and isNum(savedInn.seed)
+		and isNum(savedInn.level)
+		and isNum(savedInn.rare)
+		and savedInn.rare > 0
+		and isNum(savedInn.count)
+	then
+		inn.hour = math.floor(savedInn.hour)
+		inn.seed = math.floor(savedInn.seed)
+		inn.level = math.max(1, math.floor(savedInn.level))
+		inn.rare = savedInn.rare
+		inn.count = math.clamp(math.floor(savedInn.count), 0, Config.Inn.Guests[#Config.Inn.Guests])
+		if type(savedInn.taken) == "table" then
+			local seen: { [number]: boolean } = {}
+			for _, seat in savedInn.taken do
+				if isNum(seat) and seat == math.floor(seat) and seat >= 1 and seat <= inn.count and not seen[seat] then
+					seen[seat] = true
+					table.insert(inn.taken, seat)
+				end
+			end
+		end
+	end
+
 	local items = validateItems(data.items, warnings)
 
 	local gearBag = validateBag(data.gear, warnings)
@@ -2195,6 +2246,7 @@ function FarmState.repair(data: any, now: number): (Farm, { string }, boolean)
 		spices = spices,
 		potions = potions,
 		pens = pens,
+		inn = inn,
 		-- (never more pickaxes than the Forge sells, so a save from a build that had more cannot dig a tier that is gone)
 		pickaxes = math.min(nonNegInt(data.pickaxes, 0), #Config.Harvest.Tools),
 		gear = gearBag,

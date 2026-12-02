@@ -196,7 +196,7 @@ return function(T: any)
 	end)
 
 	T.test("schema 17 to 18 keeps an old save and adds empty potions; repair caps what is held", function()
-		T.eq(Config.Save.SchemaVersion, 19)
+		T.eq(Config.Save.SchemaVersion, 20)
 		local farm: any = FarmKit.farm(NOW)
 		farm.coins = 4321
 		farm.potions = nil

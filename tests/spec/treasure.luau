@@ -17,6 +17,17 @@ return function(T)
 		T.ok(far > near * 5, "far " .. far .. " near " .. near)
 	end)
 
+	T.test("a chest holds a Recruit Token about TokenChance of the time, never more than one", function()
+		local rng = Rng.new(11)
+		local found, opened = 0, 20000
+		for _ = 1, opened do
+			local n = Treasure.tokens(rng)
+			T.ok(n == 0 or n == 1)
+			found += n
+		end
+		T.ok(math.abs(found / opened - C.TokenChance) < 0.005, "found " .. found .. " in " .. opened)
+	end)
+
 	T.test("Count chests find spots: clear of places, Apart from each other, where the ground says yes", function()
 		local rng = Rng.new(7)
 		local taken = {}

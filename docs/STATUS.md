@@ -1,5 +1,27 @@
 # Status
 
+## 2026-12-02 — Recruit Tokens and the wanderers' rules (slices 1-2 of 4; the owner: "hãy cho nhà trọ là nơi thu nhận thêm slime lang thang … bỏ cái nút Everyone is rested đi")
+
+The paid bed is gone (`InnRest.luau`, `Village.innRoom/innRest`, `InnBedCoins`, their tests). In its place, the
+plan in four slices: the token, the rules, the server and guests, then the bar terrace in front of the Inn.
+
+- **Slice 1, the token.** `recruit_token` is a bag material with its own icon (ChatGPT, bronze coin with a slime and a
+  pink heart, `art/icons/recruit_token.png`, 73419667045631). Seven sources: the PvP shop (150 points, 5 a week), zone
+  guards (mini 5%, boss 20%, the Heart 2), treasure chests (1.5%), the wheel (it took Iron Ore's slice, weight 4), daily
+  check-in days 5 and 7, the weekly chest (3), the 60-minute online gift (1). Seen in play (MapWork): after the debug
+  "Materials +50" the Bag shows the token last, with its picture, x50.
+- **Slice 2, the rules.** `src/shared/Wanderers.luau`: the hour's clock, how many come by the Inn's era (2-6), the
+  guests rebuilt from `farm.inn` (save schema 20, `ProfileLogic.migrateInn`), breeding's own odds, level 0.95-1.10 of the
+  farm's best, the price, and `recruit` (all or nothing; GONE, NO_GUEST, TAKEN, SLIME_CAP_REACHED, NO_TOKENS).
+  `Stats.forLevel` makes whole stats of an exact level. `tests/spec/wanderers.luau` (9 tests: 100,000 guests within 0.5
+  points of breeding's odds, same guests all hour and after a save, every refusal changes nothing, v19 opens as v20).
+  `tools/balance/recruit_road.luau`: ACTIVE 5.3 tokens a day, CASUAL 1.7 (docs/ECONOMY.md). `CHECK OK` (1010 tests),
+  `TYPES OK`.
+- **Next: slice 3.** `src/server/Inn.luau` at AreaUpgrade's old Inn hook, the `Recruit` request, the new slime standing
+  up from its stool, `src/client/UiInn.luau` (guests drawn, Invite on the owner's own plot, the card with its price),
+  then the `reviewer` agent. Then slice 4, the bar terrace (reference picture, real sizes, the owner's look).
+- **Not verified.** Nothing of the wanderers is in the game yet; the token numbers are modelled, not played.
+
 ## 2026-12-02 — The Inn is a bed: one knock wakes the whole tired room (the owner: "tiếp tục làm phần tiếp theo đi")
 
 The build-materials plan is finished, so the next thing on its "Later, one at a time" list is the first village

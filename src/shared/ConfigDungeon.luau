@@ -1543,6 +1543,10 @@ return {
 		stone = { name = "Stone", short = "Stone", kind = "material", icon = 123226258760748 },
 		copper = { name = "Copper", short = "Copper", kind = "material", icon = 116683080253217 },
 		marble = { name = "Marble", short = "Marble", kind = "material", icon = 72410407772376 },
+		-- What the Inn takes to invite a wandering slime into the village (the owner, 2026-12-02; shared/Wanderers). It is
+		-- earned, never bought with Robux: the Arena's points shop, zone guards, treasure chests, the Lucky Wheel and the
+		-- daily, weekly and online gifts. A material in name only: no recipe or upgrade ever asks for it.
+		recruit_token = { name = "Recruit Token", short = "Token", kind = "material", icon = 73419667045631 },
 	},
 	DropOrder = {
 		"coins",
@@ -1563,6 +1567,7 @@ return {
 		"stone",
 		"copper",
 		"marble",
+		"recruit_token",
 	},
 
 	-- ===== The run (server/Dungeon) =====

@@ -163,9 +163,13 @@ open = function(model: Model, player: Player)
 		return
 	end
 	local coins = Treasure.coins(at[1], at[2])
+	local tokens = Treasure.tokens(rng)
 	local paid = 0
 	local ok = PlayerData.update(player, function(farm: any)
 		paid = Zombies.payReward(farm, coins, os.time())
+		if tokens > 0 then
+			farm.materials.recruit_token = (farm.materials.recruit_token or 0) + tokens
+		end
 	end)
 	if not ok then
 		return
@@ -175,7 +179,7 @@ open = function(model: Model, player: Player)
 	local where = chest.Position
 	model:Destroy()
 	PlayerData.markKeyMoment(player, "treasure chest")
-	remote:FireClient(player, { coins = paid, at = where })
+	remote:FireClient(player, { coins = paid, tokens = tokens, at = where })
 	print(
 		Config.LogPrefix,
 		"treasure:",
@@ -184,7 +188,9 @@ open = function(model: Model, player: Player)
 		math.floor(at[1]),
 		math.floor(at[2]),
 		"paid",
-		paid
+		paid,
+		"tokens",
+		tokens
 	)
 	task.delay(C.RespawnSeconds, placeSoon)
 end

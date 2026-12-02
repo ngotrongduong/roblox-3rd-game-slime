@@ -191,6 +191,9 @@ return {
 		Apart = 500,
 		Tries = 40,
 		Coins = 1500,
+		-- the chance a chest also holds one Recruit Token for the Inn (the owner, 2026-12-02: "cũng với tỷ lệ vừa phải"; a
+		-- player sweeping some 60 chests an hour stays under a token an hour, tools/balance/recruit_road.luau)
+		TokenChance = 0.015,
 		RespawnSeconds = 180,
 		PromptRangeStuds = 10,
 		HoldSeconds = 0.5,
@@ -269,17 +272,21 @@ return {
 			{ item = "basic", chance = 1, min = 1, max = 2 },
 			{ item = "rare_part", chance = 0.5, min = 1, max = 1 },
 			{ item = "monster_core", chance = 0.15, min = 1, max = 1 },
+			-- the Inn's Recruit Token (the owner, 2026-12-02: bosses drop it at a moderate rate)
+			{ item = "recruit_token", chance = 0.05, min = 1, max = 1 },
 		},
 		boss = {
 			{ item = "coins", chance = 1, min = 3000, max = 4500 },
 			{ item = "rare_part", chance = 1, min = 2, max = 3 },
 			{ item = "monster_core", chance = 1, min = 1, max = 1 },
 			{ item = "boss_essence", chance = 0.5, min = 1, max = 1 },
+			{ item = "recruit_token", chance = 0.2, min = 1, max = 1 },
 		},
 		mega = {
 			{ item = "coins", chance = 1, min = 8000, max = 12000 },
 			{ item = "monster_core", chance = 1, min = 2, max = 3 },
 			{ item = "boss_essence", chance = 1, min = 2, max = 2 },
+			{ item = "recruit_token", chance = 1, min = 2, max = 2 },
 		},
 	},
 	-- The zones, by their WorldPlan id.

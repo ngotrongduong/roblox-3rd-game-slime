@@ -20,6 +20,11 @@ function Treasure.coins(x: number, z: number): number
 	return math.floor(C.Coins * (1 + level * Config.Economy.SellLevelStep))
 end
 
+-- The Recruit Tokens one opened chest holds besides its coins: one, TokenChance of the time.
+function Treasure.tokens(rng: Rng): number
+	return if rng:next() < C.TokenChance then 1 else 0
+end
+
 -- A spot for a new chest, or nil when Tries tries found none: a random cell of the packs' grid, a random point within the
 -- packs' jitter of its middle, clear of places by the packs' rules, at least Apart from every point of `taken` ({ x, z }
 -- each) and, when given, accepted by `ground` (the server's look at the real land there).

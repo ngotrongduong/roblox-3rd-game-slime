@@ -203,7 +203,7 @@ return function(T: any)
 	end)
 
 	T.test("schema 16 to 17 keeps everything and adds the spice shelf at zero; repair caps what is held", function()
-		T.eq(Config.Save.SchemaVersion, 19)
+		T.eq(Config.Save.SchemaVersion, 20)
 		local farm = FarmKit.farm(NOW)
 		farm.coins = 4321
 		farm.fridge = { grilledFish = 2 }

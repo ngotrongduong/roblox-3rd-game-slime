@@ -342,6 +342,33 @@ gives the first session something to do.
 What this rests on (assumed, not measured): 40 won fights an hour a team, a new team at full use five village levels
 after it opens, and the player gathering his own era's tier while the farm earns. A play test moves all three.
 
+## Recruit Tokens and the Inn's wanderers (2026-12-02, modelled)
+
+A new currency, kept as a bag item (`recruit_token` in `Config.Dungeon.Materials`, never sold for Robux). Every hour of
+server time 2-6 wandering slimes (by the Inn's era) rest at the Inn for 45 minutes; one may be recruited for tokens while
+the village has room (`Config.Inn`, rules `src/shared/Wanderers.luau`). A guest is born by breeding's own odds from two
+plain parents of different colours, at 0.95-1.10 of the farm's strongest level. Price: plain 3, Dual 12, Material
+15/25/50 by tier, Secret 60, up to x1.5 for a guest above the farm's strongest.
+
+`tools/balance/recruit_road.luau` (assumptions in its head; every reward number read from Config):
+
+| Source | Number | ACTIVE (3 h, 7 days) a week | CASUAL (1 h, 5 days) a week |
+|---|---|---|---|
+| PvP shop | 1 for 150 points, 5 a week | 5.0 | 2.0 |
+| Zone guards | mini 5%, boss 20%, the Heart 2 | 16.8 | 1.0 |
+| Daily check-in | day 5: 1, day 7: 2 | 3.0 | 2.1 |
+| Weekly chest | 3 | 3.0 | 1.5 |
+| Online gift | 1 at 60 minutes | 7.0 | 5.0 |
+| Treasure chests | 1.5% a chest | 1.9 | 0.2 |
+| Lucky Wheel | the token slice, weight 4 of 100 | 0.3 | 0.2 |
+| **Total** | | **37 (5.3 a day)** | **12 (1.7 a day)** |
+
+So a plain guest is under a day of tokens for both, a Dual about 3 / 8 days, a Material 4 / 12, a Secret 13 / 40. A chest
+sweeper (60 chests an hour) stays under a token an hour (0.9). The level ladder - each recruit at the band's top raises
+the next guests - climbs at most 10.6% a day for ACTIVE, slower than breeding's own road (13.5% a day). First numbers
+were higher (guards 10% / 30%, chests 3%): the sim refused them (guards over half of ACTIVE's tokens, a sweeper over a
+token an hour). Nothing here is measured in play.
+
 ## Sources
 
 - Prices grow by a fixed share while income grows more slowly: [The Math of Idle Games](https://www.gamedeveloper.com/design/the-math-of-idle-games-part-i),

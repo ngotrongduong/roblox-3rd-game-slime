@@ -15,7 +15,6 @@ local ServerStorage = game:GetService("ServerStorage")
 local Config = require(ReplicatedStorage.Shared.Config)
 local Layout = require(ReplicatedStorage.Shared.Layout)
 local ForgeShop = require(script.Parent.ForgeShop)
-local InnRest = require(script.Parent.InnRest)
 local PensServer = require(script.Parent.Pens)
 local PlayerData = require(script.Parent.PlayerData)
 local Plots = require(script.Parent.Plots)
@@ -99,7 +98,6 @@ local function attach(plotNumber: number, plot: Model, levels: { [string]: numbe
 	-- set below, once the plot's paddocks and the Forge's counter stand (they follow the village's level too)
 	local setPens: ((number) -> ())? = nil
 	local setForge: ((number) -> ())? = nil
-	local setInn: ((number) -> ())? = nil
 	local function refreshVillage(effects: boolean?)
 		if not village then
 			return
@@ -118,9 +116,6 @@ local function attach(plotNumber: number, plot: Model, levels: { [string]: numbe
 		end
 		if setForge then
 			setForge(v)
-		end
-		if setInn then
-			setInn(v)
 		end
 		local stage = VillageStages.build(village, villageFrame, v)
 		if effects and villageLayer then
@@ -151,12 +146,6 @@ local function attach(plotNumber: number, plot: Model, levels: { [string]: numbe
 	forgeFolder.Name = "Forge"
 	forgeFolder.Parent = plot
 	setForge = ForgeShop.attach(forgeFolder, plotNumber, villageFrame)
-
-	-- the Inn's door post, out of the village layer for the same reason
-	local innFolder = Instance.new("Folder")
-	innFolder.Name = "Inn"
-	innFolder.Parent = plot
-	setInn = InnRest.attach(innFolder, plotNumber, villageFrame)
 
 	local function setUp(name: string, col: number, row: number, areaId: string, startLevel: number)
 		local area = plot:FindFirstChild(name)

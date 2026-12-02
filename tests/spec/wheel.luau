@@ -36,11 +36,12 @@ return function(T: any)
 		local expected = {
 			potionMutation = 1,
 			potionStat = 1,
-			coinsSmall = 24,
+			coinsSmall = 30,
 			coinsBig = 14,
 			food = 14,
 			luck = 12,
-			ore = 10,
+			-- (the Inn's Recruit Token took Iron Ore's place, 2026-12-02: low, as spins are also sold)
+			token = 4,
 			fragment = 9,
 			spin = 7,
 			core = 5,
@@ -53,7 +54,8 @@ return function(T: any)
 		local base = Rewards.coinBase(farm)
 		local view = Wheel.view(farm, NOW)
 		T.eq(#view.slices, 11)
-		T.near(view.slices[1].chance, 24, 1e-9)
+		T.near(view.slices[1].chance, 30, 1e-9)
+		T.eq(view.slices[5].items[1].id, "recruit_token")
 		T.ok(view.slices[1].coins >= Config.Rewards.CoinFloor, "small coins never fall under the floor")
 		T.near(view.slices[2].coins, 1.5 * base, 1.5 * base * 0.05, "big coins are one and a half")
 		T.eq(view.slices[9].luck, 60)

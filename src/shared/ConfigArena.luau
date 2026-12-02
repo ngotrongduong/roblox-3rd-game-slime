@@ -200,6 +200,8 @@ return {
 		{ id = "horn2", kind = "material", item = "boar_tusk", count = 2, price = 250, weeklyLimit = 2 },
 		{ id = "essence1", kind = "material", item = "boss_essence", count = 1, price = 600, weeklyLimit = 1 },
 		{ id = "charm_core", kind = "gear", item = "charm-core", count = 1, price = 450, weeklyLimit = 1 },
+		-- the Inn's Recruit Token (the owner, 2026-12-02): five a week take about two thirds of a week's points
+		{ id = "token1", kind = "material", item = "recruit_token", count = 1, price = 150, weeklyLimit = 5 },
 	},
 
 	-- The client's side (client/UiArena, ArenaReplay, ArenaTitles). Sizes are points / pixels, times are seconds.

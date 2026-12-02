@@ -1237,7 +1237,11 @@ function VillageUI.start()
 				)
 			end
 			SoundKit.play("chest", if typeof(data.at) == "Vector3" then data.at else nil)
-			local toast = UiKit.toast("Treasure! +" .. UiKit.money(data.coins), "coins")
+			-- (a chest's Recruit Token rides on the same line: the toast is one at a time)
+			local token = if type(data.tokens) == "number" and data.tokens > 0
+				then " +" .. data.tokens .. " Token"
+				else ""
+			local toast = UiKit.toast("Treasure! +" .. UiKit.money(data.coins) .. token, "coins")
 			if toast then
 				UiKit.coinFly(toast, data.coins)
 			end
