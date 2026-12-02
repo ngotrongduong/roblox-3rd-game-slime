@@ -5216,5 +5216,58 @@
 			"PfStoneOutcrop_White": 75898463692155,
 			"PfStoneOutcrop_Wood": 99836512661578
 		}
+	},
+	"OreClay": {
+		"model": 120415277528209,
+		"texture": 0,
+		"pieces": {
+			"OreClay1_Core": 111524663960985,
+			"OreClay2_Shelf": 123115390907566,
+			"OreClay3_Left": 106680823774774,
+			"OreClay4_Back": 73367845448651,
+			"OreClay5_Front": 107995790440299,
+			"OreClay6_Cap": 137228646126397,
+			"OreClay7_Crumb": 86489296796098
+		}
+	},
+	"OreCopper": {
+		"model": 75493862032086,
+		"texture": 0,
+		"pieces": {
+			"OreCopper1_Core": 120964448488962,
+			"OreCopper2_Vein": 75032503694478,
+			"OreCopper3_VeinLow": 111002602123535,
+			"OreCopper4_Shoulder": 96771738215218,
+			"OreCopper5_Left": 94012285115727,
+			"OreCopper6_Back": 113344309641652,
+			"OreCopper7_Nugget": 116516191818834,
+			"OreCopper8_NuggetSmall": 75330821080152
+		}
+	},
+	"OreMarble": {
+		"model": 138272806964358,
+		"texture": 0,
+		"pieces": {
+			"OreMarble1_Core": 105479387259692,
+			"OreMarble2_Blade": 124762774901652,
+			"OreMarble3_Left": 111403957951725,
+			"OreMarble4_Back": 76035933581016,
+			"OreMarble5_Front": 91685303822158,
+			"OreMarble6_Cap": 120708469548268,
+			"OreMarble7_Crumb": 108756359469865
+		}
+	},
+	"OreStone": {
+		"model": 91119141472844,
+		"texture": 0,
+		"pieces": {
+			"OreStone1_Core": 84256837744784,
+			"OreStone2_Shoulder": 74016738228803,
+			"OreStone3_Left": 77820446232366,
+			"OreStone4_Back": 94303837965390,
+			"OreStone5_Front": 102382641142532,
+			"OreStone6_Cap": 94385634090381,
+			"OreStone7_Crumb": 139038913412379
+		}
 	}
 }

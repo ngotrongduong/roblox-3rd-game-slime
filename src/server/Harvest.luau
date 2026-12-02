@@ -6,6 +6,7 @@
 -- The post never moves, so a node keeps its spot for the life of the server and the walk between them stays the one
 -- tools/balance/material_road.luau balanced.
 local AssetService = game:GetService("AssetService")
+local InsertService = game:GetService("InsertService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -40,6 +41,7 @@ local nodeOf: { [ProximityPrompt]: Node } = {}
 local swinging: { [Player]: Swing } = {}
 local lastSaid: { [Player]: number } = {}
 local toolOf: { [number]: BasePart } = {} -- one loaded mesh a tier, cloned into each hand
+local depositOf: { [number]: Model } = {} -- one loaded deposit a mined tier, cloned onto each of its nodes
 
 -- A part of a held tool: it hangs off the hand's weld and must not drag the character about or be hit by anything.
 local function loose(p: BasePart)
@@ -104,54 +106,70 @@ local function stumpOn(node: Node)
 	end
 end
 
--- A mined node's pile: one big block of it in the middle and the rest of them round it, each turned its own way,
--- tilted and sunk a little into the ground (Config.Harvest.Pile). They are loose pieces on purpose, so breaking the
--- node can throw them (the owner, 2026-12-02: "các khối quặng ... dựng bằng các khối rời").
-local function pileOf(node: Node): Model?
-	local def = H.Tiers[node.tier]
-	local P = H.Pile
-	local base = CFrame.new(node.foot)
-	local group = Instance.new("Model")
-	local made = 0
-	for index = 1, def.chunks do
-		local middle = index == 1
-		local share = if middle then P.BaseShare else span(P.SmallShare[1], P.SmallShare[2])
-		local round = (index - 2) / math.max(1, def.chunks - 1) * math.pi * 2 + span(-0.45, 0.45)
-		local out = if middle then 0 else span(P.RingShare[1], P.RingShare[2]) * def.height
-		local at = base
-			* CFrame.new(math.cos(round) * out, 0, math.sin(round) * out)
-			* CFrame.Angles(0, span(0, math.pi * 2), 0)
-		local chunk = PantryStages.place(
-			group,
-			at,
-			rng:pick(def.kit),
-			0,
-			0,
-			def.height * share,
-			99,
-			if middle then 0 else -def.height * share * P.SinkShare
-		)
-		if chunk then
-			made += 1
-			if not middle then
-				local tilt = math.rad(P.TiltDegrees)
-				chunk:PivotTo(chunk:GetPivot() * CFrame.Angles(span(-tilt, tilt), 0, span(-tilt, tilt)))
-			end
-		end
-	end
-	if made == 0 then
-		group:Destroy()
-		return nil
-	end
-	group.Parent = node.holder
-	return group
+-- The Blender deposit a mined tier stands as (Config.Harvest.Deposits), or nil for a tier that stands as one kit model
+-- and falls over instead (the timber tree).
+local function depositDef(tier: number): any
+	return (H.Deposits :: any)[H.Tiers[tier].item]
 end
 
--- Stands this node on its post, or tries again later while the library's meshes are still loading.
+-- A mined node's deposit: the tier's own uploaded model, loaded from Roblox the first time one is asked for and cloned
+-- onto every node of that tier, turned its own way. Its chunks are loose meshes on purpose, so breaking the node can
+-- throw them (the owner, 2026-12-02: "dựng nhiều khối nhỏ riêng biệt, sau đó ghép chúng lại thành một khối quặng lớn"),
+-- and each is painted by the end of its name so a player tells the four deposits apart.
+local function deposit(node: Node): Model?
+	local def = H.Tiers[node.tier]
+	local dep = depositDef(node.tier)
+	local kept = depositOf[node.tier]
+	if not kept then
+		local ok, asset = pcall(function()
+			return InsertService:LoadAsset(dep.Asset)
+		end)
+		local loaded = asset :: Instance
+		local source = if ok then loaded:FindFirstChildWhichIsA("Model") else nil
+		if not source or not source:FindFirstChildWhichIsA("BasePart", true) then
+			warn(Config.LogPrefix, "harvest: deposit", def.item, "did not load:", if ok then "no parts" else asset)
+			return nil
+		end
+		local built = source :: Model
+		built.Parent = nil
+		loaded:Destroy()
+		for _, part in built:GetDescendants() do
+			if part:IsA("BasePart") then
+				part.Anchored = true
+				part.CanTouch = false
+				part.CanCollide = true
+				-- the piece's own paint where it has one (OreCopper2_Vein -> Vein), the deposit's where it has not
+				local slot = string.match(part.Name, "_(%a+)$")
+				local paint = if slot then dep.Pieces[slot] else nil
+				part.Material = (Enum.Material :: any)[if paint then paint.Material else dep.Material]
+				part.Color = Color3.fromHex(if paint then paint.Colour else dep.Colour)
+				-- a chunk's shadow is not worth its cost on a phone; the core casts one
+				part.CastShadow = string.sub(part.Name, -5) == "_Core"
+				pcall(function()
+					(part :: any).CollisionFidelity = Enum.CollisionFidelity.Box
+				end)
+			end
+		end
+		-- at the height the tier is balanced for, pivoted at the foot's middle so a clone stands on the ground
+		local _, grown = built:GetBoundingBox()
+		built:ScaleTo(built:GetScale() * (def.height / grown.Y))
+		local box, size = built:GetBoundingBox()
+		built.PrimaryPart = nil
+		built.WorldPivot = box * CFrame.new(0, -size.Y / 2, 0)
+		depositOf[node.tier] = built
+		kept = built
+	end
+	local model = kept:Clone()
+	model:PivotTo(CFrame.new(node.foot) * CFrame.Angles(0, span(0, math.pi * 2), 0))
+	model.Parent = node.holder
+	return model
+end
+
+-- Stands this node on its post, or tries again later while the deposit or the library's meshes are still loading.
 local function grow(node: Node)
 	local def = H.Tiers[node.tier]
-	local standing = if def.chunks > 0
-		then pileOf(node)
+	local standing = if depositDef(node.tier)
+		then deposit(node)
 		else PantryStages.place(node.holder, CFrame.new(node.foot), rng:pick(def.kit), 0, 0, def.height, 99)
 	if not standing then
 		task.delay(10, function()
@@ -225,7 +243,7 @@ local function fell(node: Node, tree: Model, away: Vector3)
 	stumpOn(node)
 end
 
--- A mined node bursts: every chunk of the pile is cut free of the ground, thrown out and up from the middle of it,
+-- A mined node bursts: every chunk of the deposit is cut free of the ground, thrown out and up from the middle of it,
 -- spun, and faded where it lands (the owner, 2026-12-02: "khi khối quặng bị phá vỡ chúng sẽ nổ tung văng làm nhiều
 -- mảnh ra xung quanh").
 local function shatter(node: Node, pile: Model)
@@ -475,7 +493,7 @@ local function use(node: Node, player: Player)
 	remote:FireClient(player, { item = def.item, count = got, at = node.post.Position })
 	print(Config.LogPrefix, "harvest:", player.Name, "took", got, def.item)
 	task.spawn(function()
-		if def.chunks > 0 then
+		if depositDef(node.tier) then
 			shatter(node, tree)
 		else
 			fell(node, tree, away)

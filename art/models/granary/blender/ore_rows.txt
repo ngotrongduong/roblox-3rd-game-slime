@@ -1,0 +1,37 @@
+[ore] OreClay  Clay bank, 2.52 m tall, warm red-brown earth
+[ore]   deposit 7.20 studs tall (2.52 m; wanted 7.20) 8.86 studs across = 1.23 x its height, 122 triangles
+[ore]   OreClay1_Core          at (  0.00,  3.60,  0.00) studs  rot (  0 yaw, 0 tilt) deg   7.20 studs high (2.52 m)  24 tris  slot Clay
+[ore]   OreClay2_Shelf         at (  2.80,  1.86, -0.46) studs  rot ( 35 yaw, 8 tilt) deg   3.71 studs high (1.30 m)  18 tris  slot ClayDark
+[ore]   OreClay3_Left          at ( -2.63,  1.57, -0.49) studs  rot (115 yaw, 6 tilt) deg   3.14 studs high (1.10 m)  18 tris  slot Clay
+[ore]   OreClay4_Back          at (  0.40,  1.43,  2.46) studs  rot (250 yaw, 5 tilt) deg   2.86 studs high (1.00 m)  16 tris  slot ClayDark
+[ore]   OreClay5_Front         at ( -0.69,  1.29, -2.40) studs  rot (200 yaw, 7 tilt) deg   2.57 studs high (0.90 m)  16 tris  slot Clay
+[ore]   OreClay6_Cap           at (  0.63,  5.99,  0.57) studs  rot ( 75 yaw,14 tilt) deg   2.14 studs high (0.75 m)  16 tris  slot Clay
+[ore]   OreClay7_Crumb         at (  2.91,  0.93, -2.46) studs  rot (310 yaw,10 tilt) deg   1.86 studs high (0.65 m)  14 tris  slot ClayDark
+[ore] OreStone  Grey boulder, 2.07 m tall
+[ore]   deposit 5.91 studs tall (2.07 m; wanted 5.90) 9.21 studs across = 1.56 x its height, 122 triangles
+[ore]   OreStone1_Core         at (  0.00,  2.96,  0.00) studs  rot (  0 yaw, 0 tilt) deg   5.91 studs high (2.07 m)  24 tris  slot StoneGrey
+[ore]   OreStone2_Shoulder     at (  3.00,  1.79,  0.63) studs  rot ( 40 yaw, 7 tilt) deg   3.57 studs high (1.25 m)  18 tris  slot StoneDark
+[ore]   OreStone3_Left         at ( -2.86,  1.64, -0.57) studs  rot (150 yaw, 6 tilt) deg   3.29 studs high (1.15 m)  18 tris  slot StoneGrey
+[ore]   OreStone4_Back         at (  0.29,  1.36,  2.86) studs  rot (265 yaw, 5 tilt) deg   2.71 studs high (0.95 m)  16 tris  slot StoneGrey
+[ore]   OreStone5_Front        at ( -0.51,  1.21, -2.71) studs  rot (205 yaw, 8 tilt) deg   2.43 studs high (0.85 m)  16 tris  slot StoneDark
+[ore]   OreStone6_Cap          at (  0.74,  4.74, -0.40) studs  rot ( 95 yaw,12 tilt) deg   2.29 studs high (0.80 m)  16 tris  slot StoneGrey
+[ore]   OreStone7_Crumb        at ( -2.51,  0.86,  2.40) studs  rot ( 20 yaw, 9 tilt) deg   1.71 studs high (0.60 m)  14 tris  slot StoneDark
+[ore] OreCopper  Copper vein: grey rock with copper veins and bright nuggets, 1.79 m tall
+[ore]   deposit 5.11 studs tall (1.79 m; wanted 5.10) 8.01 studs across = 1.57 x its height, 136 triangles
+[ore]   OreCopper1_Core        at (  0.00,  2.56,  0.00) studs  rot (  0 yaw, 0 tilt) deg   5.11 studs high (1.79 m)  24 tris  slot VeinRock
+[ore]   OreCopper2_Vein        at (  1.77,  2.70, -1.49) studs  rot ( 28 yaw,16 tilt) deg   3.00 studs high (1.05 m)  16 tris  slot VeinCopper
+[ore]   OreCopper3_VeinLow     at ( -2.00,  1.29,  1.43) studs  rot (158 yaw,12 tilt) deg   2.57 studs high (0.90 m)  16 tris  slot VeinCopper
+[ore]   OreCopper4_Shoulder    at (  2.57,  1.50,  0.74) studs  rot ( 48 yaw, 7 tilt) deg   3.00 studs high (1.05 m)  18 tris  slot VeinRock
+[ore]   OreCopper5_Left        at ( -2.51,  1.36,  0.86) studs  rot (132 yaw, 6 tilt) deg   2.71 studs high (0.95 m)  18 tris  slot VeinRock
+[ore]   OreCopper6_Back        at (  0.23,  1.21,  2.57) studs  rot (262 yaw, 5 tilt) deg   2.43 studs high (0.85 m)  16 tris  slot VeinRock
+[ore]   OreCopper7_Nugget      at (  0.51,  3.69,  1.49) studs  rot ( 80 yaw,11 tilt) deg   1.66 studs high (0.58 m)  14 tris  slot VeinNugget
+[ore]   OreCopper8_NuggetSmall at ( -1.26,  0.86, -2.17) studs  rot (300 yaw, 9 tilt) deg   1.71 studs high (0.60 m)  14 tris  slot VeinNugget
+[ore] OreMarble  Marble outcrop, 2.52 m tall, near-white with faint grey veining
+[ore]   deposit 7.20 studs tall (2.52 m; wanted 7.20) 8.91 studs across = 1.24 x its height, 122 triangles
+[ore]   OreMarble1_Core        at (  0.00,  3.60,  0.00) studs  rot (  0 yaw, 0 tilt) deg   7.20 studs high (2.52 m)  24 tris  slot MarbleWhite
+[ore]   OreMarble2_Blade       at (  2.91,  2.00, -0.57) studs  rot ( 30 yaw, 6 tilt) deg   4.00 studs high (1.40 m)  18 tris  slot MarbleWhite
+[ore]   OreMarble3_Left        at ( -2.86,  1.71,  0.40) studs  rot (140 yaw, 7 tilt) deg   3.43 studs high (1.20 m)  18 tris  slot MarbleVein
+[ore]   OreMarble4_Back        at (  0.34,  1.50,  2.57) studs  rot (255 yaw, 5 tilt) deg   3.00 studs high (1.05 m)  16 tris  slot MarbleWhite
+[ore]   OreMarble5_Front       at ( -0.57,  1.36, -2.51) studs  rot (195 yaw, 8 tilt) deg   2.71 studs high (0.95 m)  16 tris  slot MarbleWhite
+[ore]   OreMarble6_Cap         at (  0.57,  5.97,  0.46) studs  rot ( 70 yaw,13 tilt) deg   2.23 studs high (0.78 m)  16 tris  slot MarbleVein
+[ore]   OreMarble7_Crumb       at (  2.69,  0.91, -2.29) studs  rot (320 yaw,10 tilt) deg   1.83 studs high (0.64 m)  14 tris  slot MarbleWhite

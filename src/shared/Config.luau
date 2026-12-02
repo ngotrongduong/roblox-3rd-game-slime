@@ -1465,8 +1465,8 @@ Config.Harvest = {
 		BounceDegrees = 5,
 		BounceSeconds = 0.22,
 	},
-	-- A mined node is a pile of loose chunks (Pile below), and breaking it throws them: every piece is cut free of the
-	-- ground, thrown out and up from the middle of the pile, spun, and faded where it lands.
+	-- A mined node is a deposit of loose chunks (Deposits below), and breaking it throws them: every piece is cut free of
+	-- the ground, thrown out and up from the middle of the deposit, spun, and faded where it lands.
 	-- (the owner, 2026-12-02: "gắn khối lượng vật lý cho chúng để chúng văng ra như thật": every piece is given the
 	-- weight of real rock, so it tumbles, knocks against the others and rolls to rest instead of drifting. Density is
 	-- Roblox's own for stone, friction high and bounce low: a chunk of ore does not skip like a ball.)
@@ -1480,17 +1480,61 @@ Config.Harvest = {
 		LifeSeconds = 1.7,
 		FadeSeconds = 0.5,
 	},
-	-- How a mined node's pile is stood up: one big block in the middle at BaseShare of the tier's full height, the rest
-	-- round it between SmallShare on a ring of RingShare (shares of that same height), each turned its own way, tilted
-	-- up to TiltDegrees and sunk SinkShare into the ground so it sits in it rather than rests on it (the middle block
-	-- stands on the ground and keeps its whole height: measured in play 2026-12-02, a BaseShare of 0.74 made a copper
-	-- vein 1.40 m where the single model was 1.79, which is the knee-high vein the Ember Lava already swallowed once).
-	Pile = {
-		BaseShare = 1,
-		SmallShare = { 0.3, 0.54 },
-		RingShare = { 0.22, 0.36 },
-		TiltDegrees = 9,
-		SinkShare = 0.08,
+	-- What a mined node stands as, by its tier's item: the owner's own Blender deposits (tools/blender/ore_deposits.py;
+	-- the owner, 2026-12-02: "phải dựng khối quặng bằng blender, dựng nhiều khối nhỏ riêng biệt, sau đó ghép chúng lại
+	-- thành một khối quặng lớn") - a tall core with six or seven loose chunks leaning round it, each its own mesh, so
+	-- breaking the node can throw them. One uploaded Model a tier (ids in art/models/village_ids.json, the pieces and
+	-- their sizes in art/models/granary/blender/ore_rows.txt).
+	-- Every piece is painted here: Material and Colour for the body, and Pieces by the end of the piece's name
+	-- (OreCopper2_Vein -> Vein) for the ones that differ, so a player tells the four deposits apart at a glance (the
+	-- owner, 2026-12-02: "nhớ gắn thêm texture cho chúng để dễ phân biệt"). A tier with no row here (the timber tree)
+	-- stands as one kit model and falls over instead.
+	Deposits = {
+		-- (Slate, not Sandstone: looked at in the MapWork play test 2026-12-02, Sandstone's grain did not show at all on
+		-- a brown bank at the game's camera distance, and Ground and Mud both swallowed the warm colour. Slate's layers
+		-- are what a clay bank really is, and they show.)
+		clay = {
+			Asset = 120415277528209,
+			Material = "Slate",
+			Colour = "#C47E52",
+			Pieces = {
+				Shelf = { Colour = "#A4613F", Material = "Slate" },
+				Back = { Colour = "#A4613F", Material = "Slate" },
+				Crumb = { Colour = "#A4613F", Material = "Slate" },
+			},
+		},
+		stone = {
+			Asset = 91119141472844,
+			Material = "Slate",
+			Colour = "#96969A",
+			Pieces = {
+				Shoulder = { Colour = "#7C7C82", Material = "Slate" },
+				Front = { Colour = "#7C7C82", Material = "Slate" },
+				Crumb = { Colour = "#7C7C82", Material = "Slate" },
+			},
+		},
+		copper = {
+			Asset = 75493862032086,
+			Material = "Rock",
+			Colour = "#8E9298",
+			-- the veins are weathered copper in the grey host rock, the two nuggets bright metal: what tells a copper
+			-- vein from a boulder at the game's camera distance
+			Pieces = {
+				Vein = { Colour = "#C4783E", Material = "CorrodedMetal" },
+				VeinLow = { Colour = "#C4783E", Material = "CorrodedMetal" },
+				Nugget = { Colour = "#EE923C", Material = "Metal" },
+				NuggetSmall = { Colour = "#EE923C", Material = "Metal" },
+			},
+		},
+		marble = {
+			Asset = 138272806964358,
+			Material = "Marble",
+			Colour = "#E6E4DE",
+			Pieces = {
+				Left = { Colour = "#CFCCC6", Material = "Marble" },
+				Cap = { Colour = "#CFCCC6", Material = "Marble" },
+			},
+		},
 	},
 	-- The village Forge's pickaxes (the owner, 2026-12-02: "Lò rèn bán cuốc", from his direction of 2026-12-01: "lò rèn
 	-- trong làng làm nguồn cung cấp / nâng cấp dụng cụ khai thác khoáng vật"). Tier 1 is the axe every player carries;
@@ -1529,9 +1573,7 @@ Config.Harvest = {
 			-- so a tree a player may chop is the tree beside it; the library's own CommonTree renders its trunk black.
 			-- The stump is knee high (0.84 m) and as wide as the trunk it is cut from.
 			kit = { "QtCommonTree_1", "QtCommonTree_3", "QtCommonTree_5" },
-			-- chunks: how many loose pieces a mined node is piled out of (0: it stands as one model and falls over, which
-			-- is what a tree does). chip: which chips fly where the blade lands (hit.harvest_chip's variants).
-			chunks = 0,
+			-- chip: which chips fly where the blade lands (hit.harvest_chip's variants).
 			chip = "wood",
 			height = 34,
 			stump = "Stump",
@@ -1567,10 +1609,9 @@ Config.Harvest = {
 			-- tiers below.)
 			respawnSeconds = 900,
 			dropPerFight = 4,
-			-- The mined tiers wear the owner's own Polyfork pack (tools/blender/polyfork_kit.py), at the size the pack
-			-- built them: a clay bank of 2.5 m. What is left while it grows back is the same bank, lower in the ground.
+			-- A mined tier stands as its Blender deposit (Deposits above); the kit piece is what is left while it grows
+			-- back, the owner's own Polyfork bank (tools/blender/polyfork_kit.py) worn down into the ground.
 			kit = { "PfClayBank" },
-			chunks = 7,
 			chip = "stone",
 			height = 7.2,
 			stump = "PfClayBank",
@@ -1604,7 +1645,6 @@ Config.Harvest = {
 			dropPerFight = 1.5,
 			-- what the Mushroom Grove fits at 9 s apart, counted by tests/spec/harvest
 			kit = { "PfStoneOutcrop" },
-			chunks = 6,
 			chip = "stone",
 			height = 5.9,
 			stump = "PfStoneOutcrop",
@@ -1637,7 +1677,6 @@ Config.Harvest = {
 			-- (raised from 3.7 after the play test 2026-12-02: at the game's camera the knee-high version was lost among
 			-- the Ember Lava's own rocks)
 			kit = { "PfCopperVein" },
-			chunks = 6,
 			chip = "stone",
 			height = 5.1,
 			stump = "PfCopperVein",
@@ -1667,7 +1706,6 @@ Config.Harvest = {
 			respawnSeconds = 8100,
 			dropPerFight = 0.3,
 			kit = { "PfMarbleSpire" },
-			chunks = 6,
 			chip = "stone",
 			height = 7.2,
 			stump = "PfMarbleSpire",

@@ -1,5 +1,28 @@
 # Status
 
+## 2026-12-02 — The four ore deposits are in the game, each in its own stone (the owner: "Duyệt, làm tiếp nhưng nhớ gắn thêm texture cho chúng để dễ phân biệt")
+
+The owner approved the Blender deposits, so they are uploaded, wired in and painted. A mined node is no longer a pile
+of kit slabs: it is one model a tier, a tall core with six or seven loose chunks leaning round it.
+
+- **Uploaded and named.** `tools/kit/upload_village_pieces.js` put the four on his account (`art/models/village_ids.json`):
+  clay `120415277528209`, stone `91119141472844`, copper `75493862032086`, marble `138272806964358`. The upload runs
+  only from the cloud place, never from `MapWork.rbxlx`.
+- **Loaded once a tier, cloned onto every node.** `Harvest.deposit` does what `HonorBoards` does — `InsertService:LoadAsset`,
+  paint, `CollisionFidelity = Box`, scale to the tier's `height`, pivot at the foot — and keeps the loaded model in
+  `depositOf[tier]`, so a region of 30 clay banks loads one asset. Each clone is turned its own way. `Config.Harvest.Pile`
+  and `pileOf` are gone with the slabs they stacked.
+- **Each deposit wears a real material and its own colours** (`Config.Harvest.Deposits`), painted by the end of the
+  piece's name: clay Slate `#C47E52` with darker shelves, stone Slate `#96969A`, copper Rock `#8E9298` with
+  `CorrodedMetal` veins and `Metal` nuggets, marble Marble `#E6E4DE` with grey veining. Sandstone was tried on the clay
+  first and its grain did not show at all at the game's camera distance; Ground and Mud showed grain but swallowed the
+  warm colour and read as dark earth beside the grey boulder. Slate's layers are what a clay bank is, and they show.
+- **Seen in play (MapWork, 2026-12-02):** all four stood and were measured server-side — clay 2.52 m, stone 2.07,
+  copper 1.79, marble 2.52, against a player's 1.75 — and the clay deposit's seven chunks flew apart under their own
+  weight and came to rest on the grass. `tools/check.ps1` → `CHECK OK` (999 tests), `tools/types.ps1` → `TYPES OK`.
+- **Not verified:** not published; no phone test; the copper deposit is dark-on-dark in the Ember Lava at night and is
+  read mostly by its orange veins and the map marker.
+
 ## 2026-12-02 — Harvesting rebuilt: a card you read standing at it, nodes you can find, and a node that breaks (the owner: "bảng tin hiện lên quá to"; "Phân bố các mỏ quặng và gỗ quá thưa thớt"; "Animation cho việc chặt cây và phá đá còn quá thô")
 
 Five complaints in one message, all about the harvesting the day before. Four are done and seen in the engine; the
@@ -32,10 +55,10 @@ fifth (the ore block rebuilt in Blender) is modelled and waiting for the owner's
   28 parts flew apart and came to rest on the grass; the node markers are on the minimap; the card's four lines read in
   order at 7 studs. Piles measured after the fix — clay 2.77 m, stone 2.24, copper 1.94, marble 2.70, all over a
   player's 1.75 m. `tools/check.ps1` → `CHECK OK` (999 tests).
-- **Not done here:** the ore deposits are modelled in Blender (`tools/blender/ore_deposits.py`, 7-8 loose chunks each,
-  122-136 triangles a deposit) but not shown to the owner, so nothing is uploaded and the ore tiers still wear kit
-  models — the pile the player breaks today is stacked flat slabs, which is what he objected to. **Not verified:** not
-  published; phones; the scale checker has not seen the new deposits.
+- **Not done here:** the ore deposits were modelled in Blender (`tools/blender/ore_deposits.py`, 7-8 loose chunks each,
+  122-136 triangles a deposit) but not yet shown to the owner, so the ore tiers still wore kit models — the pile the
+  player broke was stacked flat slabs, which is what he objected to. Done in the entry above. **Not verified:** not
+  published; phones.
 
 ## 2026-12-02 — The five build materials have their pictures (the owner: "làm icon cho 5 nguyên liệu đi")
 
