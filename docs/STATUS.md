@@ -22,6 +22,12 @@ of kit slabs: it is one model a tier, a tall core with six or seven loose chunks
   weight and came to rest on the grass. `tools/check.ps1` → `CHECK OK` (999 tests), `tools/types.ps1` → `TYPES OK`.
 - **Not verified:** not published; no phone test; the copper deposit is dark-on-dark in the Ember Lava at night and is
   read mostly by its orange veins and the map marker.
+- **Left for later, the owner's call ("Để sau", 2026-12-02):** the copper deposit's two orange vein pieces are thin
+  flat plates and the left one stands about a metre clear of the core, so it reads as a dropped shard rather than ore
+  broken off the vein (the `scale-checker` agent's one non-size note). The fix is `tools/blender/ore_deposits.py`:
+  move `OreCopper2_Vein` and `OreCopper3_VeinLow` against the core and thicken them, re-run
+  `tools/blender/ore_deposits.ps1` with `ORE_ONLY=OreCopper`, show him the preview, upload again and put the new id in
+  `Config.Harvest.Deposits.copper.Asset` and `art/models/village_ids.json`.
 
 ## 2026-12-02 — Harvesting rebuilt: a card you read standing at it, nodes you can find, and a node that breaks (the owner: "bảng tin hiện lên quá to"; "Phân bố các mỏ quặng và gỗ quá thưa thớt"; "Animation cho việc chặt cây và phá đá còn quá thô")
 
