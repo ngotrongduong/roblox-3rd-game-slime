@@ -468,5 +468,6 @@ before the Inn for 45 minutes, then the bar stays empty for 15. Their odds are b
 the village's best; the player invites one (F, own plot only) and pays its price in **Recruit Tokens**, a bag material
 (the PvP shop, zone guards, chests, the wheel, check-in days 5 and 7, the weekly chest, the 60-minute gift). Rules in
 `shared/Wanderers` (save `farm.inn`, schema 20), the server in `server/Inn`, the screen in `client/UiInn`, the numbers
-in `Config.Inn`; each era's seats are `Config.Inn.Seats` (stools 0.75 m at a 1.1 m counter, chairs at round tables).
+in `Config.Inn`; each era's seats are `Config.Inn.Seats` (real sizes: stools 0.75 m at a 1.1 m counter, chairs at round tables; the
+whole bar is built `Config.Inn.Scale` = 1.5 times that, the owner's size for the slimes).
 Token numbers and their reasoning: `docs/ECONOMY.md`.

@@ -33,7 +33,7 @@ function Inn.seat(plot: number, era: number, slot: number): (Vector3?, Vector3?)
 	end
 	local bar = VillageCivic.bar(Layout.plotFrame(plot) * CFrame.new(0, Config.Map.GroundY or 2, 0))
 	local face = math.rad(seat[4])
-	return bar:PointToWorldSpace(Vector3.new(seat[1], seat[2], seat[3])),
+	return bar:PointToWorldSpace(Vector3.new(seat[1], seat[2], seat[3]) * C.Scale),
 		bar:VectorToWorldSpace(Vector3.new(math.sin(face), 0, math.cos(face)))
 end
 

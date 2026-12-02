@@ -5270,20 +5270,6 @@
 			"OreStone7_Crumb": 139038913412379
 		}
 	},
-	"InnBar1": {
-		"model": 113404271097667,
-		"texture": 0,
-		"pieces": {
-			"InnBar1_Canvas": 127832321216103,
-			"InnBar1_Glow": 116695689331357,
-			"InnBar1_Gold": 128235050891204,
-			"InnBar1_Iron": 132238726685019,
-			"InnBar1_Plank": 128603990162924,
-			"InnBar1_Stone": 124144097924059,
-			"InnBar1_Straw": 113651228434516,
-			"InnBar1_Wood": 104279924010795
-		}
-	},
 	"InnBar2": {
 		"model": 116679159169242,
 		"texture": 0,
@@ -5315,23 +5301,6 @@
 			"InnBar3_Wood": 93931917358038
 		}
 	},
-	"InnBar5": {
-		"model": 118518874369734,
-		"texture": 0,
-		"pieces": {
-			"InnBar5_Canvas": 77885707273652,
-			"InnBar5_Copper": 102382211004820,
-			"InnBar5_Glow": 130906379053850,
-			"InnBar5_Gold": 117879592991282,
-			"InnBar5_Iron": 136604283188457,
-			"InnBar5_Leaf": 130635932324757,
-			"InnBar5_Paint": 139694680561216,
-			"InnBar5_Plank": 134293110360564,
-			"InnBar5_Stone": 121637826196461,
-			"InnBar5_Teal": 137851210860873,
-			"InnBar5_Tiles": 97413424417539
-		}
-	},
 	"InnBar4": {
 		"model": 101008507029435,
 		"texture": 0,
@@ -5345,6 +5314,35 @@
 			"InnBar4_Plank": 90493022107900,
 			"InnBar4_Teal": 107338911456155,
 			"InnBar4_Wood": 76408944931100
+		}
+	},
+	"InnBar1": {
+		"model": 132500119587206,
+		"texture": 0,
+		"pieces": {
+			"InnBar1_Canvas": 127832321216103,
+			"InnBar1_Glow": 116695689331357,
+			"InnBar1_Gold": 128235050891204,
+			"InnBar1_Iron": 132238726685019,
+			"InnBar1_Plank": 128603990162924,
+			"InnBar1_Straw": 113651228434516,
+			"InnBar1_Wood": 82599317279430
+		}
+	},
+	"InnBar5": {
+		"model": 132613509185117,
+		"texture": 0,
+		"pieces": {
+			"InnBar5_Canvas": 72140721707800,
+			"InnBar5_Copper": 79340047563343,
+			"InnBar5_Glow": 75820040402626,
+			"InnBar5_Gold": 73397825924775,
+			"InnBar5_Iron": 107974176376326,
+			"InnBar5_Paint": 100597316543072,
+			"InnBar5_Plank": 82617492219480,
+			"InnBar5_Stone": 130211891230218,
+			"InnBar5_Teal": 83554962518799,
+			"InnBar5_Tiles": 74098147629276
 		}
 	}
 }

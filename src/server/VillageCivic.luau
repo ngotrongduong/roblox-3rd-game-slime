@@ -130,9 +130,11 @@ function VillageCivic.zones(has: (number) -> boolean, z: { { number } })
 		table.insert(z, { mid.X - half, mid.X + half, mid.Z - half, mid.Z + half })
 	end
 	if has(P.Inn[4]) then
-		-- (the terrace reaches 11.1 either side and from 8 before the counter to 7.5 behind it, turned 24 degrees)
-		local mid = (VillageCivic.bar(CFrame.identity) * CFrame.new(0, 0, -0.3)).Position
-		table.insert(z, { mid.X - 14, mid.X + 14, mid.Z - 14, mid.Z + 14 })
+		-- (at its real size the terrace reaches 11.1 either side and from 8 before the counter to 7.5 behind it, turned
+		-- 24 degrees; it is built Config.Inn.Scale times that)
+		local k = Config.Inn.Scale
+		local mid = (VillageCivic.bar(CFrame.identity) * CFrame.new(0, 0, -0.3 * k)).Position
+		table.insert(z, { mid.X - 14 * k, mid.X + 14 * k, mid.Z - 14 * k, mid.Z + 14 * k })
 	end
 end
 
@@ -246,12 +248,12 @@ function VillageCivic.build(m: Instance, frame: CFrame, eraOf: (number) -> numbe
 			-- the bar terrace before its door, where the wanderers sit (server/Inn), and its counter's solid
 			local bar = VillageCivic.bar(frame)
 			local I = Config.Inn
-			BreedingStages.wear(m, bar, era, `InnBar{era}`, 0, 0, 0, 0, nil, BAR_PALETTE)
+			BreedingStages.wear(m, bar, era, `InnBar{era}`, 0, 0, 0, 0, I.Scale, BAR_PALETTE)
 			solid(
 				m,
 				"InnBarCounter",
-				Vector3.new(I.Counter[era], I.CounterTop, I.CounterDeep),
-				bar * CFrame.new(0, I.CounterTop / 2, I.CounterDeep / 2)
+				Vector3.new(I.Counter[era], I.CounterTop, I.CounterDeep) * I.Scale,
+				bar * CFrame.new(0, I.CounterTop * I.Scale / 2, I.CounterDeep * I.Scale / 2)
 			)
 		end
 	end

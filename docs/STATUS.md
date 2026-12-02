@@ -36,8 +36,18 @@ plan in four slices: the token, the rules, the server and guests, then the bar t
   (MapWork): every era loads whole; era 1 guests sit on the stools (body bottom 4.15 = the seat's top). `prop_scale`
   (new village mode, `Village ^Inn ^Inn%d$ <level>`): InnBar1-5 3.6-4.2 m high, 5.1-8.9 m wide, the Inn 12 m, all ok;
   the `scale-checker` agent: `SCALE OK: 0 to fix.` `CHECK OK` (1012 tests), `TYPES OK`.
+- **The bar 1.5x and on the grass (2026-12-03, the owner: "kích thước hơi nhỏ so với kích thước của slime, có thể tăng
+  thêm khoảng 50%", then "có thể bỏ nền gạch dưới chân, chỉ cần quầy bar và ghế ngồi thôi").** `Config.Inn.Scale = 1.5`
+  grows the bar, its counter's solid, the seats and the recruit's step together (every number stays the real one).
+  Era 5 lost its paved patio, rails and flower boxes, era 1 its fence piece and stepping stones (InnBar1 and InnBar5
+  rebuilt and uploaded again). The bigger bar overran the pantry's lane at 25 out, so it stands at `Bar = { 9, 28.5 }`,
+  found by a search in play over the lawn between the ring road, the plaza and that lane (closest road per era 3.0,
+  3.1, 1.9, -1.1, -0.5 studs: the last two are roof and parasol edges over the ring road's rim). Seen in play: guests sit
+  with their bottom on the seat's top (5.23); `prop_scale` InnBar5 6.2 m high, 13.3 m wide, ok (its band is now
+  5.1-6.9 m, the owner's 1.5x); bars 5.4-6.2 m high against the 12 m Inn; `scale-checker`: `SCALE OK (0 to fix)`.
+  `CHECK OK` (1012 tests), `TYPES OK`.
 - **Not verified.** A visitor on someone else's plot (needs two players) and a rejoin keeping the same guests (tests
-  only: the in-memory store does not outlive a play test); guests seated at eras 2-5 (the test save stays at era 1: only
+  only: the in-memory store does not outlive a play test); era 2 at 1.5x seen only by numbers; guests seated at eras 2-5 (the test save stays at era 1: only
   the seat numbers and the test say each era has its seats); a recruit from the new seats; the token numbers are
   modelled, not played.
 

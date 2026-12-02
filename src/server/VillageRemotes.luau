@@ -215,7 +215,7 @@ local function request(player: Player, data: any): { ok: boolean, reason: string
 			seat, facing = Inn.seat(plot, era, data.slot)
 		end
 		if seat and facing then
-			local height = Config.Inn.Seats[era][data.slot][2]
+			local height = Config.Inn.Seats[era][data.slot][2] * Config.Inn.Scale
 			Village.arriveAt(player, `inn-{data.hour}-{data.slot}`, seat - facing * 3 - Vector3.new(0, height, 0))
 		end
 		-- the recruit is saved and paid: a failed refresh must not answer the client with an error

@@ -1,12 +1,12 @@
 # The Inn's outdoor bar terrace, one model an era: InnBar1 .. InnBar5 (reference: docs/areas/village-v2/inn-bar-ref-sheet.webp,
 # ChatGPT, five panels, era 1..5 left to right; style lock = the Inn's own sheet). Shapes, parts and era looks from the panels;
 # sizes are REAL, not the panel's (in the picture the counter reaches a man's head and slimes sit on its top).
-# Era looks: 1 thatch on a braced timber frame, a plank on two barrels, a barrel beside, hanging lanterns, a rail fence piece and
-#   stepping stones; 2 painted posts with bracket lanterns, a striped awning with a scalloped front, a painted counter with a pale
+# Era looks: 1 thatch on a braced timber frame, a plank on two barrels, a barrel beside, hanging lanterns (the
+#   panel's fence piece and stepping stones left out); 2 painted posts with bracket lanterns, a striped awning with a scalloped front, a painted counter with a pale
 #   stone front; 3 red tiles on stone piers and timber, a stone counter with a wooden top, one round table, a barrel; 4 a riveted
 #   dark-steel frame, a copper pipe from a glowing green tank to the counter's tap, string lights, a teal parasol, a steel
-#   counter with copper trim and rivets; 5 white columns, gold capitals and finials, a blue hipped roof with gold ridges, a paved
-#   patio with low rails and flower boxes, a marble counter with a gold edge, two round tables with gold chairs.
+#   counter with copper trim and rivets; 5 white columns, gold capitals and finials, a blue hipped roof with gold ridges, a marble
+#   counter with a gold edge, two round tables with gold chairs.
 #   Every era: mugs and plates of food along the counter (one set before each stool), a keg or tap, and the barkeeper's
 #   bottle shelf or barrels behind.
 # Colours: slots named as the Inn's (Wood, Trim, Paint, Stone, Straw, Tiles) are painted in the game by VillageCivic's PALETTE
@@ -68,7 +68,7 @@ STOOL_Y = 0.45  # stools 0.45 m in front of the counter's front edge
 TAB_Y = 2.30  # the round tables' centres, 2.3 m out (6.6 studs)
 KEEPER_Y = -1.05  # the barkeeper's spot, 0.45 m behind the counter's back (room for a 0.9 m slime)
 SHELF_Y0, SHELF_Y1 = YB - 0.32, YB - 0.1  # the bottle shelf, 0.22 m deep, behind the back posts (barkeeper clear to -1.5)
-PATIO = 0.08  # era 5 paved patio 0.08 m (0.23)
+PATIO = 0.0  # (era 5 stands on the grass: its paved patio is gone, the owner 2026-12-03)
 # mug 0.12 m (0.34), plate 0.25 m (0.72), keg 0.34 m, bottle 0.27 m, lanterns 0.3 m; whole terrace <= 8 x 5 m (printed)
 
 
@@ -276,16 +276,7 @@ def era1():
 	barrel(t, (0.75, YB - 0.2, 0.9), 0.34, 0.15)
 	for x in (-hx + 0.2, hx - 0.2):
 		hang_lantern(t, x, YF, zr(YF) - 0.18)
-	# a short rail fence piece at the front right (the panel's corner) and three stepping stones toward the counter
-	fx0, fx1, fy = -3.3, -2.0, 2.1
-	for k in range(3):
-		x = fx0 + (fx1 - fx0) * k / 2
-		post(t["Wood"], x, fy, 0, 0.8, 0.12, 0.02)
-		ell(t["Wood"], (x, fy, 0.8), 0.07, 0.07, 0.04, 6, 2)
-	for z in (0.35, 0.65):
-		bx(t["Wood"], fx0 - 0.1, fx1 + 0.1, fy - 0.03, fy + 0.03, z - 0.05, z + 0.05, 0.015)
-	for x, y, r in ((0.15, 1.35, 0.24), (-0.3, 1.85, 0.22), (0.2, 2.35, 0.25)):
-		ell(t["Stone"], (x, y, 0.0), r, r * 0.8, 0.05, 8, 2)
+	# (no fence piece or stepping stones before it: the owner, 2026-12-03, only the bar and its seats on the grass)
 	seats = [("stool", x, STOOL_Y, 0) for x in stool_xs(L, 2)]
 	seats_geom(t, seats, "Plank", "Wood")
 	dress(t, L, stool_xs(L, 2), 0, keg=False)
@@ -424,34 +415,7 @@ def era5():
 	t, L, hx = T(), LEN[5], 3.35
 	z0 = PATIO
 	E5, R5 = 3.0, 3.7  # the entablature's foot 3.0 m (lowest edge), the hip's top 3.7 m
-	# the paved patio (its slabs as a grid of joints), a gold kerb, low marble rails with gold-capped posts (gap in the
-	# front middle), a flower box in each front corner
-	px0, px1, py0, py1 = -3.85, 3.85, YB - 0.45, 2.75
-	bx(t["Stone"], px0, px1, py0, py1, 0, z0, 0.01)
-	for k in range(1, 11):
-		x = px0 + (px1 - px0) * k / 11
-		bx(t["Paint"], x - 0.01, x + 0.01, py0 + 0.02, py1 - 0.02, z0, z0 + 0.004, 0.0)
-	for k in range(1, 7):
-		y = py0 + (py1 - py0) * k / 7
-		bx(t["Paint"], px0 + 0.02, px1 - 0.02, y - 0.01, y + 0.01, z0, z0 + 0.004, 0.0)
-	bx(t["Gold"], px0 - 0.02, px1 + 0.02, py1 - 0.04, py1 + 0.02, 0, z0 + 0.01, 0.005)
-	rail_h = 0.55
-	runs = [((px0 + 0.1, py1 - 0.1), (-0.9, py1 - 0.1)), ((0.9, py1 - 0.1), (px1 - 0.1, py1 - 0.1)),
-		((px0 + 0.1, py1 - 0.1), (px0 + 0.1, 0.6)), ((px1 - 0.1, py1 - 0.1), (px1 - 0.1, 0.6))]
-	for a, b in runs:
-		bar(t["Paint"], (a[0], a[1], z0 + rail_h), (b[0], b[1], z0 + rail_h), 0.12, 0.08)
-		d = math.hypot(b[0] - a[0], b[1] - a[1])
-		for k in range(1, int(d / 0.5)):  # (the balusters, plain square ones)
-			f = k / int(d / 0.5)
-			post(t["Paint"], a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, z0, z0 + rail_h - 0.04, 0.06, 0.0)
-		for p in (a, b):
-			bx(t["Paint"], p[0] - 0.09, p[0] + 0.09, p[1] - 0.09, p[1] + 0.09, z0, z0 + rail_h + 0.05, 0.02)
-			ell(t["Gold"], (p[0], p[1], z0 + rail_h + 0.12), 0.07, 0.07, 0.07, 6, 3)
-	for sx in (-1, 1):
-		cxb, cyb = sx * (px1 - 0.55), py1 - 0.45
-		bx(t["Paint"], cxb - 0.3, cxb + 0.3, cyb - 0.16, cyb + 0.16, z0, z0 + 0.3, 0.02)
-		bx(t["Gold"], cxb - 0.32, cxb + 0.32, cyb - 0.18, cyb + 0.18, z0 + 0.27, z0 + 0.31, 0.006)
-		F.flowers(t, cxb - 0.27, cxb + 0.27, cyb - 0.13, cyb + 0.13, z0 + 0.31, ["Tiles", "Canvas"], 4)
+	# (no paved patio, rails or flower boxes: the owner, 2026-12-03, only the bar and its seats on the grass)
 	# shelter: white columns, gold capitals and bases, a gold entablature, a blue hipped roof with gold ridges and finial
 	for sx in (-1, 1):
 		for y in (YB, YF):

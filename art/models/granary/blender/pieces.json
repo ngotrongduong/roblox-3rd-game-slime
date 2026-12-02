@@ -38306,25 +38306,6 @@
     ],
     "signed_volume": 31.202
    },
-   "InnBar1_Stone": {
-    "size_studs_xyz": [
-     2.774,
-     0.286,
-     3.981
-    ],
-    "centre_studs_xyz": [
-     -0.1,
-     0.0,
-     -5.302
-    ],
-    "triangles": 48,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 0.297
-   },
    "InnBar1_Straw": {
     "size_studs_xyz": [
      12.012,
@@ -38346,25 +38327,25 @@
    },
    "InnBar1_Wood": {
     "size_studs_xyz": [
-     15.158,
+     10.868,
      9.059,
-     11.513
+     7.029
     ],
     "centre_studs_xyz": [
-     -2.145,
+     0.0,
      4.522,
-     -0.423
+     1.819
     ],
-    "triangles": 832,
+    "triangles": 576,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 22.239
+    "signed_volume": 21.075
    }
   },
-  "triangles": 3678
+  "triangles": 3374
  },
  "InnBar2": {
   "objects": {
@@ -38917,32 +38898,32 @@
   "objects": {
    "InnBar5_Canvas": {
     "size_studs_xyz": [
-     19.984,
-     2.56,
+     16.588,
+     1.459,
      9.12
     ],
     "centre_studs_xyz": [
-     0.211,
-     2.553,
+     -0.343,
+     2.874,
      -3.102
     ],
-    "triangles": 568,
+    "triangles": 368,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 0.17
+    "signed_volume": 0.16
    },
    "InnBar5_Copper": {
     "size_studs_xyz": [
      17.565,
-     4.57,
+     4.799,
      6.252
     ],
     "centre_studs_xyz": [
      0.0,
-     5.368,
+     5.254,
      -3.503
     ],
     "triangles": 96,
@@ -38956,12 +38937,12 @@
    "InnBar5_Glow": {
     "size_studs_xyz": [
      17.743,
-     4.822,
+     5.051,
      12.268
     ],
     "centre_studs_xyz": [
      0.0,
-     4.853,
+     4.739,
      -0.593
     ],
     "triangles": 224,
@@ -38975,21 +38956,21 @@
    "InnBar5_Gold": {
     "size_studs_xyz": [
      22.182,
-     11.869,
-     14.264
+     11.877,
+     13.884
     ],
     "centre_studs_xyz": [
      0.0,
-     5.935,
-     -0.79
+     5.931,
+     -0.6
     ],
-    "triangles": 3162,
+    "triangles": 2854,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 32.87
+    "signed_volume": 31.285
    },
    "InnBar5_Iron": {
     "size_studs_xyz": [
@@ -38999,7 +38980,7 @@
     ],
     "centre_studs_xyz": [
      7.836,
-     3.861,
+     3.632,
      1.144
     ],
     "triangles": 40,
@@ -39010,43 +38991,24 @@
     ],
     "signed_volume": 0.09
    },
-   "InnBar5_Leaf": {
-    "size_studs_xyz": [
-     20.213,
-     0.4,
-     0.644
-    ],
-    "centre_studs_xyz": [
-     0.0,
-     1.115,
-     -6.578
-    ],
-    "triangles": 64,
-    "origin_location_blender": [
-     0.0,
-     0.0,
-     0.0
-    ],
-    "signed_volume": 0.325
-   },
    "InnBar5_Paint": {
     "size_studs_xyz": [
-     21.965,
-     8.694,
-     13.957
+     20.306,
+     8.923,
+     13.642
     ],
     "centre_studs_xyz": [
      0.0,
-     4.576,
-     -0.887
+     4.462,
+     -1.044
     ],
-    "triangles": 1496,
+    "triangles": 648,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 185.789
+    "signed_volume": 176.898
    },
    "InnBar5_Plank": {
     "size_studs_xyz": [
@@ -39056,7 +39018,7 @@
     ],
     "centre_studs_xyz": [
      2.524,
-     3.861,
+     3.632,
      3.027
     ],
     "triangles": 200,
@@ -39069,22 +39031,22 @@
    },
    "InnBar5_Stone": {
     "size_studs_xyz": [
-     22.022,
-     3.375,
-     14.014
+     17.16,
+     0.172,
+     1.716
     ],
     "centre_studs_xyz": [
      0.0,
-     1.687,
-     -0.858
+     3.06,
+     0.858
     ],
-    "triangles": 88,
+    "triangles": 44,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 75.536
+    "signed_volume": 4.983
    },
    "InnBar5_Teal": {
     "size_studs_xyz": [
@@ -39094,7 +39056,7 @@
     ],
     "centre_studs_xyz": [
      -1.03,
-     4.19,
+     3.961,
      5.405
     ],
     "triangles": 162,
@@ -39103,28 +39065,28 @@
      0.0,
      0.0
     ],
-    "signed_volume": 0.208
+    "signed_volume": 0.2
    },
    "InnBar5_Tiles": {
     "size_studs_xyz": [
      21.733,
-     9.738,
+     9.896,
      13.327
     ],
     "centre_studs_xyz": [
      0.0,
-     6.142,
+     6.063,
      -0.515
     ],
-    "triangles": 480,
+    "triangles": 280,
     "origin_location_blender": [
      0.0,
      0.0,
      0.0
     ],
-    "signed_volume": 112.67
+    "signed_volume": 112.66
    }
   },
-  "triangles": 6580
+  "triangles": 4916
  }
 }

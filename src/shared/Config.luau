@@ -4426,8 +4426,12 @@ Config.Inn = {
 	Token = "recruit_token",
 	-- The bar terrace (InnBar1..5, one an era, server/VillageCivic): the middle of its counter's front edge stands this far
 	-- across the Inn's front from its middle (its door's line) and this far out before it, turned as the Inn, its back to
-	-- the Inn's door; its back corners keep inside the ring road's inner edge (53 from the plaza's middle).
-	Bar = { 6.6, 25 },
+	-- the Inn's door, in the lawn between the ring road (inner edge 53 from the plaza's middle), the plaza (26 at era 5)
+	-- and the pantry's lane: the spot that keeps the 1.5x era 5 bar off all three (searched in play, 2026-12-03).
+	Bar = { 9, 28.5 },
+	-- how many times its real size the whole bar is built, its counter, seats and guests' spots with it (the owner,
+	-- 2026-12-03: "hơi nhỏ so với kích thước của slime", sized to the slimes; every number below is the real one)
+	Scale = 1.5,
 	-- the counter's solid (players and slimes keep out of it): its length by era, its top and depth (studs; 1.1 x 0.6 m)
 	Counter = { 6.86, 9.15, 11.44, 14.3, 17.16 },
 	CounterTop = 3.15,
@@ -4447,12 +4451,12 @@ Config.Inn = {
 			{ 6.15, 2.15, -1.29, 0 },
 		},
 		{
-			{ -7.58, 2.37, -1.29, 0 },
-			{ 7.58, 2.37, -1.29, 0 },
-			{ -7.38, 1.52, -6.58, 90 },
-			{ -3.49, 1.52, -6.58, -90 },
-			{ 3.49, 1.52, -6.58, 90 },
-			{ 7.38, 1.52, -6.58, -90 },
+			{ -7.58, 2.15, -1.29, 0 },
+			{ 7.58, 2.15, -1.29, 0 },
+			{ -7.38, 1.29, -6.58, 90 },
+			{ -3.49, 1.29, -6.58, -90 },
+			{ 3.49, 1.29, -6.58, 90 },
+			{ 7.38, 1.29, -6.58, -90 },
 		},
 	},
 	-- how close (studs, on the ground) the character stands to a seat to recruit its guest

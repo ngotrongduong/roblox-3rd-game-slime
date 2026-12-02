@@ -144,8 +144,9 @@ local SIZES: { { any } } = {
 	{ "PfHen", 0.4, 0.8 },
 	{ "PfPig", 0.7, 1.0 },
 	{ "PfCow", 1.3, 1.7 },
-	-- (the Inn's bar terrace, 2026-12-03: a counter 1.1 m under a roof a player walks under, 2.4 m at its lowest edge)
-	{ "InnBar", 3.4, 4.6 },
+	-- (the Inn's bar terrace, 2026-12-03: a counter 1.1 m under a roof a player walks under, 2.4 m at its lowest edge;
+	-- built 1.5x real by the owner's word the same day, sized to the slimes: Config.Inn.Scale)
+	{ "InnBar", 5.1, 6.9 },
 	{ "^Inn%d$", 8, 14 }, -- (the Inn itself: two storeys and a roof)
 }
 -- names that stand for a whole small building: under a quarter of the house they read as toys
