@@ -3328,7 +3328,8 @@ Config.Save = {
 	-- 18: the egg potions held (`potions`: mutation, stat).
 	-- 19: the pasture's paddocks (`pens`: one clock a paddock, 0 while it stands empty).
 	-- 20: the Inn's wanderers of the hour (`inn`: what their roll was made from, and the seats already recruited).
-	SchemaVersion = 20,
+	-- 21: the Town Hall's orders of the day (`orders`: the day, the three orders as rolled, which are handed in).
+	SchemaVersion = 21,
 	-- A stored envelope without a version is this one.
 	FirstSchemaVersion = 1,
 
@@ -4498,6 +4499,39 @@ Config.Inn = {
 		SLIME_CAP_REACHED = "Village full",
 		NO_TOKENS = "Not enough tokens",
 		TOO_FAR = "Stand beside the guest",
+	},
+}
+
+-- ===== The Town Hall's orders (the owner, 2026-12-03; rules shared/TownOrders, requests via VillageRequests) =====
+-- Each UTC day three orders are rolled for the player (saved as rolled, `farm.orders`), one a tier, for goods the player
+-- already makes, handed in at the Town Hall (open from its step, Config.VillagePlan.TownHall[4]). A tier takes its goods
+-- from one store: `source` "food" a raw fish or vegetable of the storehouse, "material" a build material of the bag (a
+-- Config.Harvest tier the village level and the pickaxes already open), "dish" a dish of the fridge (a recipe the kitchen
+-- can cook that the Market also buys). How many: `base` plus one for every `step` village levels. Reward: `coins` is a share
+-- of the cheapest next upgrade (Rewards.coinBase, as the daily quests pay) and a dish order pays at least Markup times what
+-- its dishes sell for at the Market, so handing in is never worse than selling; `tokens` Recruit Tokens (the hard order only:
+-- one a day keeps the token road near the plan's 3-4 a day for a keen player).
+Config.TownHall = {
+	Tiers = {
+		{ id = "easy", source = "food", base = 6, step = 5, coins = 0.3, tokens = 0 },
+		{ id = "medium", source = "material", base = 6, step = 5, coins = 0.6, tokens = 0 },
+		{ id = "hard", source = "dish", base = 2, step = 10, coins = 1.2, tokens = 1 },
+	},
+	Markup = 1.25,
+	-- A saved order past these is damaged (repair drops the day's orders; the next look rolls afresh).
+	MaxCount = 99,
+	MaxCoins = 100000000,
+	MaxTokens = 9,
+	-- Where the player must stand: this far (studs, on the ground) from the point `Door` = { across, out } before the Town
+	-- Hall's front-centre foot (out along the way its front looks), i.e. at its steps. The hall is 45 studs wide.
+	Door = { 0, 6 },
+	RangeStuds = 16,
+	Reasons = {
+		NO_HALL = "The Town Hall is not built yet",
+		NO_ORDER = "That order is gone",
+		TAKEN = "Already handed in",
+		SHORT = "Not enough goods",
+		TOO_FAR = "Stand at the Town Hall's steps",
 	},
 }
 

@@ -7,7 +7,9 @@
 -- just paid for a new find, for a toast) and IndexReady (how many Index cards hold a gift not taken yet, the book's badge). The Lucky Wheel (shared/Wheel) is published as Wheel (JSON of Wheel.view: the free
 -- spins, the bank, the slices with their odds) and WheelSpins (free + bank, for a badge). Claims, quest redraws and wheel
 -- spins come through the Village remote (shared/VillageRequests). Also makes the week's quests when a new UTC week starts.
--- WelcomeBack (JSON of WelcomeBack.view: days, big, grant; "" for no gift waiting) is published the same way.
+-- WelcomeBack (JSON of WelcomeBack.view: days, big, grant; "" for no gift waiting) is published the same way. So are the Town
+-- Hall's orders: Orders (JSON of TownOrders.view: open, reset, orders { kind, id, name, count, have, coins, tokens, done }),
+-- rolled here when the day turns.
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -17,6 +19,7 @@ local Config = require(ReplicatedStorage.Shared.Config)
 local Hatching = require(ReplicatedStorage.Shared.Hatching)
 local RewardRules = require(ReplicatedStorage.Shared.Rewards)
 local Social = require(ReplicatedStorage.Shared.Social)
+local TownOrders = require(ReplicatedStorage.Shared.TownOrders)
 local WelcomeBack = require(ReplicatedStorage.Shared.WelcomeBack)
 local Wheel = require(ReplicatedStorage.Shared.Wheel)
 local PlayerData = require(script.Parent.PlayerData)
@@ -108,13 +111,25 @@ function Rewards.refresh(player: Player)
 	local now = os.time()
 	local due = now - (flushedAt[player] or now) >= Config.Rewards.OnlineFlushSeconds
 	local fresh = RewardRules.stale(farm, now)
-	if due or fresh then
+	local ordersDue = TownOrders.stale(farm, now)
+	if due or fresh or ordersDue then
 		PlayerData.update(player, function(live: any)
 			if due then
 				RewardRules.addPlayed(live, now, Rewards.unsavedPlay(player))
 			end
 			if RewardRules.ensureQuests(live, player.UserId, now) then
 				print(Config.LogPrefix, "rewards:", player.Name, "has new daily or weekly quests")
+			end
+			if TownOrders.ensure(live, player.UserId, now) then
+				print(
+					Config.LogPrefix,
+					"orders:",
+					player.Name,
+					"has",
+					#live.orders.list,
+					"Town Hall orders for day",
+					live.orders.day
+				)
 			end
 		end)
 		farm = PlayerData.get(player)
@@ -128,6 +143,7 @@ function Rewards.refresh(player: Player)
 	local view = RewardRules.view(farm, now)
 	view.social = Social.view(farm, now)
 	set(root, "Rewards", HttpService:JSONEncode(view))
+	set(root, "Orders", HttpService:JSONEncode(TownOrders.view(farm, now)))
 	set(root, "RewardsReady", RewardRules.ready(farm, now, unsaved) + Social.waiting(farm))
 	local vip = Rewards.isVip(player)
 	set(root, "Wheel", HttpService:JSONEncode(Wheel.view(farm, now, vip)))

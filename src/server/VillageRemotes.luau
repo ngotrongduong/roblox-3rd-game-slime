@@ -112,6 +112,21 @@ local function envOf(player: Player, social: boolean?): VillageRequests.Env
 			local seat = if plot then Inn.seat(plot, Inn.eraOf(player), slot) else nil
 			return seat ~= nil and ZombieFights.near(player, seat, Config.Inn.InviteStuds)
 		end,
+		-- The Town Hall's steps on the player's own plot (the village layer's frame, as Inn.seat builds it).
+		atTownHall = function(): boolean
+			local plot = Plots.of(player)
+			if not plot then
+				return false
+			end
+			local hall = Config.VillagePlan.TownHall
+			local door = Config.TownHall.Door
+			local at = Layout.plotFrame(plot)
+				* CFrame.new(0, Config.Map.GroundY or 2, 0)
+				* CFrame.new(hall[1], 0, hall[2])
+				* CFrame.Angles(0, math.rad(hall[3]), 0)
+				* CFrame.new(door[1], 0, -door[2])
+			return ZombieFights.near(player, at.Position, Config.TownHall.RangeStuds)
+		end,
 		recall = function(team: number)
 			ZombieFights.recall(player, team)
 		end,
@@ -223,6 +238,19 @@ local function request(player: Player, data: any): { ok: boolean, reason: string
 		if not refreshed then
 			warn(Config.LogPrefix, "inn: refresh after recruit failed:", refreshErr)
 		end
+	elseif action == "DeliverOrder" then
+		print(
+			Config.LogPrefix,
+			"orders:",
+			player.Name,
+			"handed in order",
+			data.index,
+			"and was paid",
+			value or 0,
+			"coins"
+		)
+		PlayerData.markKeyMoment(player, "town order")
+		task.spawn(Rewards.refresh, player)
 	elseif action == "SetTeam" then
 		print(Config.LogPrefix, "zombies: team", data.team, "line-up", table.concat(data.slimeIds, ","))
 	elseif action == "SetTeamRepeat" then

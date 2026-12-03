@@ -15,6 +15,7 @@ local Rewards = if script then require(script.Parent.Rewards) else require("./Re
 local Shop = if script then require(script.Parent.Shop) else require("./Shop")
 local Social = if script then require(script.Parent.Social) else require("./Social")
 local Stations = if script then require(script.Parent.Stations) else require("./Stations")
+local TownOrders = if script then require(script.Parent.TownOrders) else require("./TownOrders")
 local Village = if script then require(script.Parent.Village) else require("./Village")
 local Wanderers = if script then require(script.Parent.Wanderers) else require("./Wanderers")
 local WelcomeBack = if script then require(script.Parent.WelcomeBack) else require("./WelcomeBack")
@@ -32,6 +33,8 @@ export type Env = {
 	atHome: () -> boolean,
 	-- Whether the character stands beside seat `slot` of the Inn's bar on the player's own plot.
 	atInn: (slot: number) -> boolean,
+	-- Whether the character stands at the steps of the Town Hall on the player's own plot.
+	atTownHall: () -> boolean,
 	-- Calls a team that is out exploring back (ZombieFights.recall).
 	recall: (team: number) -> (),
 	attack: (farm: any, team: number, groupId: string, now: number) -> (boolean, string?),
@@ -235,6 +238,12 @@ function VillageRequests.valid(data: any, hasPlot: boolean): boolean
 			and integer(data.slot)
 			and data.slot >= 1
 			and data.slot <= Config.Inn.Guests[#Config.Inn.Guests]
+			and hasPlot
+	elseif action == "DeliverOrder" then
+		return integer(data.index)
+			and data.index >= 1
+			and data.index <= #Config.TownHall.Tiers
+			and integer(data.day)
 			and hasPlot
 	end
 	return false
@@ -483,6 +492,12 @@ function VillageRequests.run(farm: any, data: any, now: number, env: Env): (bool
 		local held = farm.materials[Config.Inn.Token] or 0
 		local ok, why = Wanderers.recruit(farm, data.hour, data.slot, now)
 		return ok, why, if ok then held - (farm.materials[Config.Inn.Token] or 0) else nil
+	elseif action == "DeliverOrder" then
+		-- (the answer's value is the coins paid)
+		if not env.atTownHall() then
+			return false, "TOO_FAR"
+		end
+		return TownOrders.deliver(farm, data.index, data.day, now)
 	elseif action == "IndexSeen" then
 		if farm.rewards.indexSeen then
 			return false, "TAKEN"

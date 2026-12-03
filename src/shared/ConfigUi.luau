@@ -478,6 +478,18 @@ return {
 	-- The Inn's guests (client/UiInn): how far from the camera they are drawn, how often that is looked at, the sheet's
 	-- height, the prompt's lift over the seat and the widths of the price and the Recruit button.
 	Inn = { DrawStuds = 320, CheckSeconds = 0.5, SheetHeight = 260, PromptLift = 3, PriceWidth = 80, ButtonWidth = 120 },
+	-- The Town Hall's orders (client/UiOrders): how often the prompt is looked at, its lift over the steps, the sheet's height,
+	-- a row's height, the good's picture, the count column and the Deliver button's width, the reward's picture.
+	Orders = {
+		CheckSeconds = 1,
+		PromptLift = 3,
+		SheetHeight = 320, -- (270 put the "New orders in" line over the third row)
+		RowHeight = 56,
+		Icon = 40,
+		CountWidth = 52,
+		ButtonWidth = 92,
+		RewardIcon = 20,
+	},
 	PortraitDistance = 1.2,
 	PortraitFov = 70,
 	PortraitFaceZoom = 1.12,

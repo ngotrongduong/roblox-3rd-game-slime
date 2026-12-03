@@ -201,7 +201,7 @@ return function(T: any)
 	end)
 
 	T.test("a version 19 save opens as 20 with an empty Inn, and a broken Inn is repaired", function()
-		T.eq(Config.Save.SchemaVersion, 20)
+		T.eq(Config.Save.SchemaVersion, 21)
 		local stored = FarmState.repair(farm(7, 0), NOW)
 		stored.inn = nil
 		local result =

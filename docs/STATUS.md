@@ -1,5 +1,38 @@
 # Status
 
+## 2026-12-03 — Town Hall orders (the owner: "ok làm tòa thị chính đi", after the list of buildings with no job)
+
+The Town Hall stood for looks only. Now it takes **village orders**: each day three requests for goods the player
+already makes (timber and ores from the bag, raw food from the storehouse, dishes from the fridge), handed in at the
+Town Hall for coins and, for the hardest, a Recruit Token. It is a sink for what the village produces, where the daily
+quests only count actions. Decisions (mine, the owner sets direction only):
+
+- Three orders a day (easy, medium, hard), rolled once per day per player and saved as rolled, like the daily quests
+  (`farm.orders = { day, list, done }`, schema 21). Same day reset as the quests (`Rewards.dayOf`).
+- Only items the player can get now: a material whose tool they own or that they have held, a raw food their areas
+  make, a dish their kitchen can cook. Amounts grow with the village level.
+- Reward: coins worth more than selling the goods (`Config.TownHall`), the hard order also 1 Recruit Token. One
+  token a day keeps the token road near the plan's 3-4 a day for a keen player.
+- Handed in standing at the Town Hall's steps on your own plot (a button, then a card: the item's picture, have/need,
+  the reward's picture and number, Deliver dimmed when short). All or nothing, server side, one save write.
+- The orders open when the Town Hall stands (its step, village level 10).
+
+Slices: 1 rules and save (`shared/TownOrders`, tests, schema 21); 2 the remote and the card; 3 seen in play.
+
+**Done (all three).** `src/shared/TownOrders.luau` (roll, ensure, deliver, view), `tests/spec/town_orders.luau`
+(10 tests), `farm.orders` in `FarmState` with repair, `ProfileLogic.migrateOrders` (save schema **21**: a publish must
+shut down old servers), the `DeliverOrder` village request (`env.atTownHall`: your own plot, 16 studs from the hall's
+steps; the request carries the card's `day`, so a card left open over UTC midnight cannot hand in the new day's order),
+`server/Rewards.refresh` rolls and publishes the `Orders` attribute, `src/client/UiOrders.luau` ("Orders" prompt, F, at
+the hall's steps; the "Village Orders" sheet). A repair that drops damaged orders keeps their day, so the same day is
+never rolled again and a paid order cannot come back (the reviewer's finding). Seen in play (MapWork, village 40): from
+afar TOO_FAR; at the hall Golden Carp x14 paid 112,500 by a real click on Deliver (toast, the row ticked, the
+storehouse 870 -> 856), Timber x14 paid 225,000 (bag 250 -> 236), a second hand-in TAKEN, the dish order SHORT with an
+empty fridge; after the day fix, without a day INVALID_ARGUMENT, yesterday's day NO_ORDER, today's paid. Shots
+`docs/areas/village-v2/review/townhall-orders-{card,hall}.jpg`. `CHECK OK` (1021 tests), `TYPES OK`.
+Not verified: the Recruit Token of the hard order paid in play (unit test only), a phone frame, the Deliver button
+clicked after the day fix (the same request sent by script), the card at the real UTC rollover.
+
 ## 2026-12-02 — Recruit Tokens and the wanderers at the Inn's bar (all 4 slices done 2026-12-03; the owner: "hãy cho nhà trọ là nơi thu nhận thêm slime lang thang … bỏ cái nút Everyone is rested đi")
 
 The paid bed is gone (`InnRest.luau`, `Village.innRoom/innRest`, `InnBedCoins`, their tests). In its place, the
@@ -575,6 +608,15 @@ Not seen yet:
 - Roblox's rules for experience videos: 3 uploads a month (rejected ones count), reviewed, real current footage,
   no voice or sung music, no ad claims. The clean cut is the safer one to send.
 - Not done: uploading (the owner's click, Creator Hub > the experience > Thumbnails). Not listened to by ear.
+- 2026-12-03: Roblox rejected the uploaded trailer (asset 131776786249012, "does not meet the Video Quality
+  Guidelines"). Roblox staff on the DevForum: these must be gameplay previews, not trailers (no cinematic cuts, no
+  promotional text). Ours had big RAISE / HATCH / BATTLE words, a white flash frame, beat cuts, a logo end card, and
+  the HUD hidden. Rebuilt as `store/video/GooLineageV2_gameplay.mp4`: 42.8 s, 1920x1080 (Studio Device Simulator
+  set to a 1920x1080 device so the capture is 16:9), 30 fps, 11.6 Mbps, 62 MB, real play in MapWork with the real
+  HUD and the game's own audio: a walk round the fountain, a camera turn over the square, the campfire, the Slime
+  Book, a slime sent to fish. Straight cuts, no text, no effects. The owner-only Admin and Debug buttons and the
+  owner's large avatar wings were hidden for the shots. Not uploaded (the owner's click); 2 of 3 uploads left this
+  month.
 
 ## 2026-11-28 — one slime a garden bed (the owner: "trong khu làm vườn có 4 garden bed, mỗi slime sẽ làm việc trên 1 garden bed riêng")
 

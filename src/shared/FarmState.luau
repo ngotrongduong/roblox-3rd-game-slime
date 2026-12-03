@@ -297,6 +297,13 @@ export type Inn = {
 	taken: { number }, -- the seats already recruited from
 }
 
+-- One of the Town Hall's orders as rolled: `kind` "food" (the storehouse), "material" (the bag) or "dish" (the fridge), the
+-- id in its Config table, how many, and the reward fixed when it was rolled.
+export type Order = { kind: string, id: string, count: number, coins: number, tokens: number }
+
+-- The Town Hall's orders of a UTC day (shared/TownOrders): the day, the orders, and which of them are handed in.
+export type Orders = { day: number, list: { Order }, done: { boolean } }
+
 export type Farm = {
 	slimes: { Slime },
 	eggs: { Egg },
@@ -324,6 +331,8 @@ export type Farm = {
 	-- (a seed, the farm's best level, the rare factor, how many) so the same guests are rebuilt on every load; the seats
 	-- already recruited from.
 	inn: Inn,
+	-- The Town Hall's orders of the day (schema 21; shared/TownOrders): day 0 and none until the first look rolls them.
+	orders: Orders,
 	-- How many of the Forge's pickaxes have been bought (Config.Harvest.Tools, shared/Harvest): 0 for the axe alone,
 	-- and each one lets the harvest tier above it be broken. A save written before the Forge sold them repairs to 0.
 	pickaxes: number,
@@ -512,6 +521,10 @@ end
 -- No guests yet: hour 0 is long gone, so the first look rolls the current hour's.
 function FarmState.newInn(): Inn
 	return { hour = 0, seed = 0, level = 0, rare = 1, count = 0, taken = {} }
+end
+
+function FarmState.newOrders(): Orders
+	return { day = 0, list = {}, done = {} }
 end
 
 function FarmState.newTeams(): { Team }
@@ -791,6 +804,7 @@ function FarmState.newFarm(now: number): Farm
 		potions = { mutation = 0, stat = 0 },
 		pens = FarmState.newPens(),
 		inn = FarmState.newInn(),
+		orders = FarmState.newOrders(),
 		pickaxes = 0,
 		gear = {},
 		lifetime = {
@@ -2125,6 +2139,64 @@ function FarmState.repair(data: any, now: number): (Farm, { string }, boolean)
 		end
 	end
 
+	-- The Town Hall's orders: one damaged order (unknown goods, a count or reward out of range) drops the whole day's list but
+	-- keeps its day, so that day is not rolled again (a fresh roll of the same seed would bring back orders already paid); a
+	-- bad day (from the future) drops all. `done` keeps only a true flag for an order that is there.
+	local orders = FarmState.newOrders()
+	local savedOrders = data.orders
+	local TH = Config.TownHall
+	local function goodOrder(order: any): boolean
+		if type(order) ~= "table" or type(order.id) ~= "string" then
+			return false
+		end
+		local known = if order.kind == "food"
+			then (Config.Food.Raw :: any)[order.id] ~= nil
+			elseif order.kind == "dish" then (Config.Food.Dishes :: any)[order.id] ~= nil
+			elseif order.kind == "material" then ((Config.Dungeon.Materials :: any)[order.id] or {}).kind == "material"
+			else false
+		return known
+			and isNum(order.count)
+			and order.count == math.floor(order.count)
+			and order.count >= 1
+			and order.count <= TH.MaxCount
+			and isNum(order.coins)
+			and order.coins == math.floor(order.coins)
+			and order.coins >= 0
+			and order.coins <= TH.MaxCoins
+			and isNum(order.tokens)
+			and order.tokens == math.floor(order.tokens)
+			and order.tokens >= 0
+			and order.tokens <= TH.MaxTokens
+	end
+	if
+		type(savedOrders) == "table"
+		and isNum(savedOrders.day)
+		and savedOrders.day >= 0
+		and savedOrders.day == math.floor(savedOrders.day)
+		and savedOrders.day <= now // 86400
+		and type(savedOrders.list) == "table"
+		and #savedOrders.list <= #TH.Tiers
+	then
+		local good = true
+		for index = 1, #savedOrders.list do
+			good = good and goodOrder(savedOrders.list[index])
+		end
+		orders.day = savedOrders.day
+		if good then
+			for index = 1, #savedOrders.list do
+				local order = savedOrders.list[index]
+				table.insert(orders.list, {
+					kind = order.kind,
+					id = order.id,
+					count = order.count,
+					coins = order.coins,
+					tokens = order.tokens,
+				})
+				table.insert(orders.done, type(savedOrders.done) == "table" and savedOrders.done[index] == true)
+			end
+		end
+	end
+
 	local items = validateItems(data.items, warnings)
 
 	local gearBag = validateBag(data.gear, warnings)
@@ -2247,6 +2319,7 @@ function FarmState.repair(data: any, now: number): (Farm, { string }, boolean)
 		potions = potions,
 		pens = pens,
 		inn = inn,
+		orders = orders,
 		-- (never more pickaxes than the Forge sells, so a save from a build that had more cannot dig a tier that is gone)
 		pickaxes = math.min(nonNegInt(data.pickaxes, 0), #Config.Harvest.Tools),
 		gear = gearBag,
