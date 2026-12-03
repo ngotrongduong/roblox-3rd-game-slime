@@ -4441,7 +4441,8 @@ Config.Inn = {
 	BarEnd = { 6.0, 6.6, 9.2, 9.8, 11.1 },
 	-- the string lights from the bar's back corner posts to the Inn (the owner, 2026-12-03; then: "dây đèn lơ lửng
 	-- trong không khí", each end now on an iron eye in a real member): where they meet the Inn's floor beam across its
-	-- front (studs from its middle, either side of the door), the beam's height and face, the cords' sag; and on the bar,
+	-- front (studs from its middle, either side of the bay window; the door is at -6.5), the beam's height and face, the
+	-- cords' sag; and on the bar,
 	-- an era's two posts' back faces just under the beam over them (x, y, z in the bar's frame, measured by rays on each
 	-- era's model at its 1.5x; era 4's steel frame is not quite even)
 	-- (the riveted floor beam between the storeys, 10.1-10.9 up, face -2.07 to -2.22: either side of the porch roof,
@@ -4458,9 +4459,10 @@ Config.Inn = {
 		{ { -14, 11.8, 8.3 }, { 14, 11.8, 8.3 } },
 	},
 	-- the greenery round them (the owner, 2026-12-03): the Inn's side walls (studs from its middle, every era) and the
-	-- bar's back wall an era (its back face in the bar's frame; the first era's bar is open between its posts)
+	-- bar's back an era: the farthest its model reaches towards the Inn below 2.5 studs, by rays (the first era's bar
+	-- has no back wall and its two keg barrels stand out to 9.4: "các bồn hoa ... bị chèn đè lên các vật phẩm khác")
 	InnWall = 15.75,
-	BarBack = { 7.7, 8.7, 8.7, 8.7, 8.6 },
+	BarBack = { 9.4, 8.7, 8.7, 8.7, 8.6 },
 	-- Where the guests sit, by the Inn's era: { x, y, z, face } in the bar's frame (x across, y the seat's top over the
 	-- ground, z towards the Inn: guests at -z; face in degrees, the way the guest looks = (sin, cos): 0 the counter, 90 /
 	-- -90 across to a table), from art/models/granary/blender/innbar_seats.txt. The first `count` seats are used.

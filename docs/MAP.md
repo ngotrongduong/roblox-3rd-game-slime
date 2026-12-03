@@ -181,7 +181,7 @@ past the counter's far end at the bar's 1.5x (`InnSupply`, 1.3-1.4 m, beside its
 places them by era), and at real size the era's lamp post over its tables' corner, firewood along the Inn's left wall
 (1.1 m) and a crate stack with a barrel by its right wall (0.9 m). Two strands of string lights hang from iron eyes
 on the bar's two back corner posts (measured an era, `Config.Inn.FestoonBar`) to iron eyes on the Inn's riveted floor
-beam across its front (3.7 m up), either side of the door, never over it (`Config.Inn.Festoon`, `VillageCivic.festoon`,
+beam across its front (3.7 m up), either side of the bay window, clear of the door (`Config.Inn.Festoon`, `VillageCivic.festoon`,
 lowest bulb 2.9 m). Greenery: ivy 4.2 m up each Inn side wall, a 1 m flower bed along each side wall, two beds against
 the bar's back with ivy over them (eras 2-5; the first bar has no back wall) and two 0.9 m flower pots at the bar's
 far end, each era in its own planter and pot (`VillageCivic.ivy`, `Config.Inn.InnWall`, `BarBack`).

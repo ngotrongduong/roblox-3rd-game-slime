@@ -56,6 +56,11 @@ plan in four slices: the token, the rules, the server and guests, then the bar t
   (`VillageCivic.ivy`, moved from `VillageStages`). Seen in play, eras 1-5, side view and game camera
   (`review/inn-festoon-fix-era1..5.jpg`, `inn-greenery-*.jpg`). `prop_scale` era 1 and 5: beds 0.9-1.1 m, pots
   0.8-0.9 m; `scale-checker`: `SCALE OK`. `CHECK OK` (1012 tests), `TYPES OK`.
+  Then (the owner: "các bồn hoa bị đặt sai hướng, hoặc bị chèn đè lên các vật phẩm khác"): the first era's bar has no
+  back wall and its keg barrels stand out to 9.4, so its beds now stand clear behind them (`BarBack`, by rays on every
+  era). The Inn's door pots had stood round the bay window (the door is at -6.5, not 6.6), one cut into its stone base;
+  they now flank the porch steps, clear of the house on every era by rays (`DOOR`). Shots
+  `review/inn-fix2-*.jpg`. `CHECK OK`, `TYPES OK`; sizes unchanged.
 - **The bar 1.5x and on the grass (2026-12-03, the owner: "kích thước hơi nhỏ so với kích thước của slime, có thể tăng
   thêm khoảng 50%", then "có thể bỏ nền gạch dưới chân, chỉ cần quầy bar và ghế ngồi thôi").** `Config.Inn.Scale = 1.5`
   grows the bar, its counter's solid, the seats and the recruit's step together (every number stays the real one).

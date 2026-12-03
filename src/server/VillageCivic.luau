@@ -29,9 +29,11 @@ local NAMES = { "TownHall", "Inn", "Bandstand", "Forge" }
 local SIZE: { [string]: { number } } =
 	{ TownHall = { 45, 39 }, Inn = { 36, 34 }, Bandstand = { 23, 25 }, Forge = { 39, 30 } }
 
--- the way in (its middle across the front and half the width of its steps or porch; studs): the pots stand beside it
+-- the way in (its middle across the front, the pots' distance either side of it and how far out they stand; studs).
+-- The Inn's door is at -6.5 (6.6 had put its pots round the bay window, one cut into its stone base): its pots stand
+-- clear of its porch's angled sides and the bay, measured by rays on every era's model
 local DOOR: { [string]: { number } } =
-	{ TownHall = { 0, 8.5 }, Inn = { 6.6, 4.6 }, Bandstand = { 0, 4.6 }, Forge = { 0, 9 } }
+	{ TownHall = { 0, 8.5, -1.6 }, Inn = { -6.5, 8.5, -3.5 }, Bandstand = { 0, 4.6, -1.6 }, Forge = { 0, 9, -1.6 } }
 
 -- the era props round them (VillageStages' own, at its heights)
 local POTS = { "PropPotClay", "PropPotBarrel", "PropPotStone", "PropPotCrown", "PropPotUrn" }
@@ -389,7 +391,7 @@ function VillageCivic.build(m: Instance, frame: CFrame, eraOf: (number) -> numbe
 		end
 		local door = DOOR[s.name]
 		for _, sx in { -1, 1 } do
-			PantryStages.place(m, at(door[1] + sx * door[2], -1.6), POTS[era], 0, 0, 2.6, 2.4)
+			PantryStages.place(m, at(door[1] + sx * door[2], door[3]), POTS[era], 0, 0, 2.6, 2.4)
 		end
 		PantryStages.place(m, at(-(w / 2 + 4), 3), BENCHES[era], 0, 0, BENCH_HEIGHT[era], BENCH_FOOT[era])
 		-- (the lamp at the front corner, inside the house's width: past it the town hall's stood on the avenue)
