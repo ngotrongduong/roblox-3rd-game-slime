@@ -6,8 +6,9 @@
 -- kitchen's carriers fetch it like any other raw food.
 --
 -- The animals stand in the paddock (the Polyfork models of Config.Pens, placed at their real height) and are built the
--- first time the paddock is seen stocked. They live in the plot's own "Pens" folder, not in the village layer, which is
+-- first time the paddock is seen stocked; each player's own client walks them about (client/PenAnimals). They live in the plot's own "Pens" folder, not in the village layer, which is
 -- thrown away and rebuilt whenever the village's level moves on.
+local CollectionService = game:GetService("CollectionService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
@@ -48,6 +49,8 @@ end
 -- The animals of a paddock that has just been bought, spread round its middle and each turned its own way.
 local function stock(pen: Pen)
 	local def = C.Pens[pen.index]
+	local P = Config.VillagePlan
+	local width, z0 = (P.Pasture[2] - P.Pasture[1]) / P.Paddocks, P.Pasture[3]
 	for k = 1, def.animals do
 		local turn = (k / def.animals) * math.pi * 2
 		-- (a ring small enough that even a cow, 6.7 studs long, keeps clear of the paddock's 28-stud-wide fences)
@@ -70,6 +73,21 @@ local function stock(pen: Pen)
 				d.CanCollide, d.CanQuery, d.CanTouch, d.CastShadow = false, false, false, false
 			end
 		end
+		-- client/PenAnimals walks it about: the ground its pivot may stand on, a box in the paddock's frame from the
+		-- front fence to the hay and the trough, shrunk by the animal's own reach so no part of it crosses a fence
+		local box, size = model:GetBoundingBox()
+		local off = model:GetPivot().Position - box.Position
+		local body = math.max(size.X, size.Z) / 2 + Vector2.new(off.X, off.Z).Magnitude
+		model:SetAttribute("Animal", def.animal)
+		model:SetAttribute(
+			"Pen",
+			pen.frame * CFrame.new(pen.middle.X, 0, z0 + (C.FenceGapStuds + C.WanderDepthStuds) / 2)
+		)
+		model:SetAttribute("HalfX", math.max(0, width / 2 - C.FenceGapStuds - body))
+		model:SetAttribute("HalfZ", math.max(0, (C.WanderDepthStuds - C.FenceGapStuds) / 2 - body))
+		-- (whole or not at all: a part streamed in on its own would stand where the server left it)
+		model.ModelStreamingMode = Enum.ModelStreamingMode.Atomic
+		CollectionService:AddTag(model, "PenAnimal")
 	end
 	pen.stocked = true
 end

@@ -1,5 +1,23 @@
 # Status
 
+## 2026-12-03 — The pasture's animals walk about (the owner: "gắn chuyển động cơ bản cho chúng và chú ý để chúng chỉ đi lại trong khu vực riêng của chúng")
+
+The hens, pigs and cows of the three paddocks no longer stand still. Each stands a while (a hen pecks, a pig roots),
+then turns on the spot and walks to another place in its own paddock, rising with each footfall and swaying with its
+stride (`client/PenAnimals`, numbers in `Config.Pens`: `walk`, `steps`, `bob`, `sway`, `dip`, `RestSeconds`).
+
+- Where it may walk: `server/Pens` puts on each animal the box of its paddock's near strip, from the front fence to the
+  hay and the trough (`WanderDepthStuds` 25, `FenceGapStuds` 1.5), already shrunk by the animal's own reach. Every step
+  is clamped into that box, so no animal leaves its paddock or walks into the hay, the trough or the brook. Pen-mates
+  pick spots away from each other and stop rather than walk through one another.
+- Client only, the whole rigid model moves (the Polyfork meshes have no bones), only animals within 150 studs of the
+  camera, 30 updates a second; the models stream atomically so a part never stays behind.
+
+Seen in play (MapWork, village 40, all three paddocks bought): over 40 s all 9 animals walked (32-54 studs each); the
+furthest any body reached was 13.0 of the paddock's 14 half-width and 11.9 of the 12.75 studs to the hay line; the head
+(comb, snout, horns) is on each model's -Z, the way they walk. `CHECK OK`, `TYPES OK`.
+Not verified: a phone frame, several players' plots at once.
+
 ## 2026-12-03 — The bandstand concert (the owner: "ok làm sân khấu nhạc đi … Chỉ có 1 slime lên biểu diễn và các slime còn lại sẽ cổ vũ … giới hạn tối đa là khoảng 10 con … chỉ những con không phải làm việc")
 
 Every 20 minutes (`Config.Concert`, a 3-minute show, the same clock on every server and client) one free slime climbs the

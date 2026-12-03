@@ -1787,10 +1787,22 @@ Config.Harvest = {
 --   cycleSeconds   how long one meat takes
 --   stackMax       how many wait at the gate before the clock stops, about two hours' worth: an idle player loses
 --                  nothing over a session, but the pasture still has to be visited
+-- How each animal walks about its paddock (client/PenAnimals; the owner, 2026-12-03: "gắn chuyển động cơ bản cho chúng
+-- và chú ý để chúng chỉ đi lại trong khu vực riêng của chúng"):
+--   walk           studs a second (a real hen ambles at about 0.5 m/s, a pig 0.7, a grazing cow 0.9)
+--   steps          footfalls a second; the body rises once a footfall and sways once a stride
+--   bob, sway      how far it rises (studs) and rolls (degrees) with its steps
+--   dip            degrees it tips forward, standing, as it pecks or roots (0: it only looks about)
 Config.Pens = {
 	PromptRangeStuds = 12,
 	-- how often a gate's sign is rewritten (the meat waiting there counts up while the player stands at it)
 	RefreshSeconds = 2,
+	-- where the animals may walk: the paddock's near strip, this many studs deep from its front fence (the hay and the
+	-- trough stand from 26 on, server/VillageFarm, and the brook beyond), and this far clear of every fence
+	WanderDepthStuds = 25,
+	FenceGapStuds = 1.5,
+	-- how long an animal stands between two walks (seconds, the least and the most)
+	RestSeconds = { 2, 8 },
 	Pens = {
 		{
 			animal = "Hen",
@@ -1803,6 +1815,11 @@ Config.Pens = {
 			animals = 4,
 			cycleSeconds = 300,
 			stackMax = 24,
+			walk = 1.4,
+			steps = 4,
+			bob = 0.07,
+			sway = 4,
+			dip = 25,
 		},
 		{
 			animal = "Pig",
@@ -1816,6 +1833,11 @@ Config.Pens = {
 			animals = 3,
 			cycleSeconds = 600,
 			stackMax = 12,
+			walk = 2,
+			steps = 3,
+			bob = 0.06,
+			sway = 3,
+			dip = 4,
 		},
 		{
 			animal = "Cow",
@@ -1828,6 +1850,11 @@ Config.Pens = {
 			animals = 2,
 			cycleSeconds = 1200,
 			stackMax = 8,
+			walk = 2.6,
+			steps = 2.2,
+			bob = 0.08,
+			sway = 2,
+			dip = 0,
 		},
 	},
 }
