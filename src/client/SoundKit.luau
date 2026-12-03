@@ -239,7 +239,8 @@ end
 
 -- The fight the music follows (fight, boss, mega, arena, dungeon) and where it is; nil when it is over. Highest wins:
 -- a boss over a plain fight while both are set.
-local RANK = { dungeon = 1, fight = 2, arena = 3, boss = 4, mega = 5 }
+-- (the bandstand's concert is the lowest: any fight's music wins over it)
+local RANK = { concert = 0, dungeon = 1, fight = 2, arena = 3, boss = 4, mega = 5 }
 local fightKind: string? = nil
 local fightAt: Vector3? = nil
 function SoundKit.setFight(kind: string?, centre: Vector3?)

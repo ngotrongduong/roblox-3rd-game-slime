@@ -11,11 +11,17 @@
 -- `step` returns the pose: sy / sx (height and width factors), leanFwd / leanSide (tip shear, body heights, see
 -- SlimeShape), yaw (radians about the feet), lift (body heights). The client turns it into Bone.Transform.
 
+local Concert = if script then require(script.Parent.Concert) else require("./Concert")
 local Config = if script then require(script.Parent.Config) else require("./Config")
 
 local C = Config.Slime
 
 local SlimeMotion = {}
+
+-- The running concert's start (server seconds) and the server time now: the client sets both every frame (0 = no show),
+-- so every performer and crowd slime moves on the show's beat, in step on every screen.
+SlimeMotion.showStart = 0
+SlimeMotion.now = 0
 
 type Spring = { x: number, v: number, to: number }
 
@@ -42,6 +48,10 @@ export type State = {
 	gait: any,
 	-- While a glide slides: its bob (a squash wave), Hz, forward lean, and how fast it goes now (0..1).
 	glide: { bob: number, hz: number, lean: number, k: number }?,
+	-- A concert: the last beat a move was made on (so one is made once a beat), and this slime's crowd place (0 = the
+	-- performer; the client sets it).
+	beat: number,
+	slot: number,
 }
 
 export type Ctx = {
@@ -94,6 +104,8 @@ function SlimeMotion.new(seed: number?): State
 		walking = false,
 		gait = nil,
 		glide = nil,
+		beat = -1,
+		slot = 0,
 	}
 end
 
@@ -395,6 +407,179 @@ drivers.sob = function(st)
 	st.sq.to = -0.08 + 0.05 * math.sin(TAU * 2.8 * st.t) * (0.6 + 0.4 * math.sin(TAU * 0.3 * st.t))
 	st.lf.to = 0.1
 	st.pf.to = 0.03
+end
+
+-- ===== The concert (Config.Concert; the act and beat from shared/Concert) =====
+
+-- The act, the beat in it and the beat's share gone; on the beat's first frame `fresh` (a move is made once a beat).
+local function onBeat(st: State): (string?, number, number, boolean)
+	if SlimeMotion.showStart <= 0 then
+		return nil, 0, 0, false
+	end
+	local act, beat, share = Concert.moment(SlimeMotion.now - SlimeMotion.showStart)
+	local key = math.floor((SlimeMotion.now - SlimeMotion.showStart) / Concert.beatSeconds())
+	local fresh = key ~= st.beat
+	st.beat = key
+	return act, beat, share, fresh
+end
+
+-- The performer: an act a phrase, each with its own moves on the beat. A full turn about the feet takes one beat (the
+-- turn spring led round to one turn); after it the spring is wound back by a turn, so it never spins back.
+drivers.perform = function(st, dt)
+	local act, beat, share, fresh = onBeat(st)
+	local bounce = pulse(math.pi * share)
+	if (act == "spin" or act == "finale") and beat % 4 == 0 then
+		st.yw.to = TAU * smooth(share)
+	else
+		if st.yw.x > math.pi then
+			st.yw.x -= TAU
+		end
+		st.yw.to = 0
+	end
+	if act == nil then
+		drivers.proud(st, dt, { dirFwd = 0, dirSide = 0 })
+		return
+	elseif act == "intro" then
+		-- warming up: a proud sway and a little hop every other beat
+		st.sq.to = 0.06 + 0.02 * bounce
+		st.lf.to = -0.06
+		st.ls.to = 0.06 * math.sin(math.pi * (beat + share) / 2)
+		if fresh and beat % 2 == 0 then
+			SlimeMotion.hop(st, 0.12)
+		end
+	elseif act == "groove" then
+		-- side to side on every beat, a dip on the beat, a skip every other one
+		st.ls.to = 0.14 * (if beat % 2 == 0 then 1 else -1) * math.sin(math.pi * share)
+		st.sq.to = -0.09 * (1 - bounce) + 0.04
+		st.lf.to = -0.03
+		if fresh and beat % 2 == 1 then
+			SlimeMotion.hop(st, 0.16)
+		end
+	elseif act == "spin" then
+		-- a full turn in the air every four beats, a sway between
+		if beat % 4 == 0 then
+			if fresh then
+				SlimeMotion.hop(st, 0.4, true)
+			end
+		else
+			st.ls.to = 0.1 * math.sin(TAU * (beat + share) / 4)
+			st.sq.to = 0.03 * bounce
+		end
+	elseif act == "jump" then
+		-- the big jumps on 1 and 3 of every four (the crowd answers on the off-beats)
+		st.lf.to = -0.05
+		st.sq.to = 0.05 * bounce
+		if fresh and beat % 4 == 0 then
+			SlimeMotion.hop(st, 0.75)
+		elseif fresh and beat % 4 == 2 then
+			SlimeMotion.hop(st, 0.45)
+		end
+	elseif act == "wave" then
+		-- a slow sweep the way the crowd's wave runs, arms-up stretch on it
+		st.ls.to = 0.18 * math.sin(TAU * (beat + share) / 16)
+		st.sq.to = 0.08 + 0.03 * bounce
+		st.lf.to = -0.08
+	elseif act == "call" then
+		-- calls for four beats (leaning in, puffed, a shout on each beat), then listens four (leaning back, proud)
+		if beat % 8 < 4 then
+			st.lf.to = 0.14
+			st.pf.to = 0.06 * bounce
+			st.sq.to = 0.1 * bounce - 0.03
+			if fresh then
+				SlimeMotion.kick(st, "squash", 1.4)
+			end
+		else
+			st.lf.to = -0.12
+			st.pf.to = 0
+			st.sq.to = 0.07
+			st.ls.to = 0.05 * math.sin(math.pi * (beat + share))
+		end
+	elseif act == "finale" then
+		-- a hop on every beat, higher through the finale, a turn in the air every four, the biggest jump at the end
+		st.ls.to = 0.08 * (if beat % 2 == 0 then 1 else -1) * math.sin(math.pi * share)
+		if fresh then
+			SlimeMotion.hop(st, if beat >= 28 then 1 else 0.3 + 0.02 * beat, beat % 4 == 0)
+		end
+	else
+		-- the bow: a deep lean forward, held, and up again with a little hop at the very end
+		st.ls.to = 0
+		st.lf.to = if beat < 7 then 0.32 else -0.05
+		st.sq.to = if beat < 7 then -0.1 else 0.06
+		if fresh and beat == 8 then
+			SlimeMotion.hop(st, 0.2)
+		end
+	end
+end
+
+-- The crowd: answers the performer's acts, each place a little its own (the wave runs along the places).
+drivers.cheer = function(st, dt)
+	local act, beat, share, fresh = onBeat(st)
+	local bounce = pulse(math.pi * share)
+	local odd = st.slot % 2 == 1
+	if act == nil then
+		drivers.excited(st, dt, { dirFwd = 0, dirSide = 0 })
+		return
+	elseif act == "intro" then
+		-- waiting for it: on tiptoe, now and then a hop of excitement
+		st.sq.to = 0.06 + 0.02 * math.sin(TAU * 0.8 * st.t + st.phase)
+		st.lf.to = -0.04
+		hopLoop(st, dt, 1.6, 0.14, 0.6)
+	elseif act == "groove" then
+		-- a bob on every beat, a skip every other beat, the places in turn
+		st.sq.to = -0.08 * (1 - bounce) + 0.03
+		st.ls.to = 0.05 * math.sin(math.pi * (beat + share) + (if odd then math.pi else 0))
+		if fresh and (beat % 2 == 0) == odd then
+			SlimeMotion.hop(st, 0.14)
+		end
+	elseif act == "spin" then
+		-- the whole crowd sways together, left and right, a jump when the performer turns
+		st.ls.to = 0.13 * math.sin(TAU * (beat + share) / 4)
+		st.sq.to = 0.03 + 0.03 * bounce
+		if fresh and beat % 4 == 0 then
+			SlimeMotion.hop(st, 0.22)
+		end
+	elseif act == "jump" then
+		-- they jump on the off-beats, between the performer's landings
+		st.lf.to = -0.05
+		st.sq.to = 0.04 * bounce
+		if fresh and beat % 2 == 1 then
+			SlimeMotion.hop(st, 0.32)
+		end
+	elseif act == "wave" then
+		-- the wave: place k jumps up on beat k, stretched tall, then settles
+		local turn = (st.slot - 1) % 10
+		st.sq.to = 0.02
+		st.lf.to = -0.05
+		if fresh and beat % 16 == turn then
+			SlimeMotion.hop(st, 0.45)
+			SlimeMotion.kick(st, "squash", 1.6)
+		end
+	elseif act == "call" then
+		-- they listen leaning in, then answer: a jump and a puff on two beats
+		if beat % 8 < 4 then
+			st.lf.to = 0.1
+			st.sq.to = -0.04
+			st.pf.to = 0
+		else
+			st.lf.to = -0.08
+			st.pf.to = 0.05 * bounce
+			st.sq.to = 0.06 * bounce
+			if fresh and beat % 2 == 0 then
+				SlimeMotion.hop(st, 0.36)
+			end
+		end
+	elseif act == "finale" then
+		-- every beat a jump, together, higher at the end
+		st.ls.to = 0.06 * math.sin(math.pi * (beat + share))
+		if fresh then
+			SlimeMotion.hop(st, if beat >= 28 then 0.6 else 0.3)
+		end
+	else
+		-- the applause: quick little hops and shaking with joy
+		st.sq.to = 0.04 * math.sin(TAU * 6 * st.t + st.phase)
+		st.ls.to = 0.03 * math.sin(TAU * 5 * st.t)
+		hopLoop(st, dt, 0.42, 0.08, 0.3)
+	end
 end
 
 -- The names a face can ask for.

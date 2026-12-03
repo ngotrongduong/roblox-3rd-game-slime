@@ -4535,6 +4535,107 @@ Config.TownHall = {
 	},
 }
 
+-- ===== The bandstand's concert (the owner, 2026-12-03; rules shared/Concert, the show client/ConcertStage) =====
+-- Every CycleSeconds (server clock, from Offset) a show of ShowSeconds: ONE free slime takes the stage and up to #Crowd
+-- others cheer in the crowd's places before it; only slimes with no job come (Brain: a worker never gets this far), each
+-- keeps its place until the show ends. PerformScore / CheerScore: how strongly a free slime wants to go (a "play" pastime,
+-- above every other pastime, below a waiting errand). None set out with less than LastCallSeconds of the show left.
+-- The places: the performer on the bandstand's drum, StageForward from its middle toward the ramp (ahead of the music stand
+-- and drum that stand in the middle), up its ramp (EdgeInset in from the drum's rim at the top, FootOut out from the ramp's
+-- foot on the ground); the crowd on the ground before it, { across, out } from the ramp's foot
+-- (two rows, 4.5 studs apart: more than Brain.StopStuds, so nobody is pushed out of its place).
+-- The show (all clients in step by the server's ConcertStart / ConcertEnd): Intro, then one Act a Phrase of PhraseBeats at
+-- Bpm, in turn, then the Finale and the Bow at the end.
+Config.Concert = {
+	CycleSeconds = 1200,
+	ShowSeconds = 180,
+	Offset = 0,
+	PerformScore = 45,
+	CheerScore = 40,
+	LastCallSeconds = 25,
+	EdgeInset = 1.5,
+	FootOut = 1.5,
+	StageForward = 3,
+	Crowd = {
+		{ -4.5, 5 },
+		{ 4.5, 5 },
+		{ -9, 5 },
+		{ 9, 5 },
+		{ -2.2, 9.5 },
+		{ 2.2, 9.5 },
+		{ -6.7, 9.5 },
+		{ 6.7, 9.5 },
+		{ -11.2, 9.5 },
+		{ 11.2, 9.5 },
+	},
+	Bpm = 120,
+	IntroSeconds = 12,
+	PhraseBeats = 16,
+	Acts = { "groove", "spin", "jump", "wave", "call" },
+	FinaleSeconds = 16,
+	BowSeconds = 5,
+	-- The faces (Expressions ids) by act: the performer's, and the crowd's (a slot takes the (slot % n + 1)-th, so a crowd
+	-- does not wear one face); `call` has two halves, the performer calling and the crowd answering.
+	Faces = {
+		stage = {
+			intro = { "proud" },
+			groove = { "wink", "happy" },
+			spin = { "exciting" },
+			jump = { "dare", "exciting" },
+			wave = { "happy" },
+			call = { "laughing", "proud" },
+			finale = { "exciting", "laughing" },
+			bow = { "loved" },
+		},
+		crowd = {
+			intro = { "curious", "admiring", "happy" },
+			groove = { "happy", "laughing", "wink" },
+			spin = { "laughing", "exciting", "surprise" },
+			jump = { "exciting", "laughing", "dare" },
+			wave = { "laughing", "happy", "exciting" },
+			call = { "admiring", "exciting" },
+			finale = { "loved", "exciting", "laughing" },
+			bow = { "loved", "admiring", "happy" },
+		},
+	},
+	-- The performer slides along the stage's front while it grooves and in the finale (studs either way, a slide a phrase).
+	SlideStuds = 3.5,
+	-- The show's lights, built on this client only while a show runs and the camera is within ShowStuds of the stage: Spots
+	-- lights above the drum's rim Lift high, each a SpotLight and a beam onto the stage or swept over the crowd; Glow a light
+	-- on the performer. The colours go round, one a beat.
+	Lights = {
+		ShowStuds = 220,
+		Spots = 4,
+		Lift = 10,
+		RimShare = 0.85,
+		Colours = {
+			{ 255, 70, 170 },
+			{ 70, 200, 255 },
+			{ 255, 200, 60 },
+			{ 140, 255, 110 },
+			{ 190, 110, 255 },
+		},
+		Texture = "band_white",
+		Core = { Width = { 0.6, 3.5 }, Fade = { 0.35, 0.92 }, Brightness = 2.2 },
+		Haze = { Width = { 2, 8 }, Fade = { 0.75, 0.97 }, Brightness = 1 },
+		Spot = { Brightness = 6, Range = 30, Angle = 30 },
+		Glow = { Brightness = 3, Range = 14 },
+		-- how far a crowd beam's spot sweeps (studs either way of the crowd's middle) and how often (beats a sweep)
+		Sweep = 9,
+		SweepBeats = 8,
+	},
+	-- The effects (VfxLib ids): Land on the performer's big landings, Hearts over a cheering slime now and then (Every beats,
+	-- one at a time), Bubbles over the crowd's wave, Finale on the stage at the finale's peak beats.
+	Fx = {
+		Land = "burst.reward_glitter",
+		Hearts = "skill.cghow_heart_attack",
+		HeartsEvery = 6,
+		Bubbles = "burst.cghow_bubbles",
+		Finale = { "burst.prism_pop", "burst.reward_glitter" },
+		Scale = 0.8,
+	},
+}
+
 -- ===== The Lucky Wheel (docs/MONETIZATION.md §3; rules in shared/Wheel, the screen in client) =====
 -- Spins: FreePerDay a UTC day, lost if not used (VipFreePerDay more for a VIP), and a bank of spins that never expires (check-in
 -- days, quests, the 60-minute online gift, the wheel itself and Robux fill it; BankCap is only a sanity ceiling for a damaged

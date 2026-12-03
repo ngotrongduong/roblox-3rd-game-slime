@@ -128,6 +128,15 @@ local VISUAL: { [string]: boolean } = {
 }
 local sessions: { [Player]: Session } = {}
 
+-- How long a slime stays at its action once there: a concert's place until the show ends (Brain: `hold`, kept however late
+-- it arrived), else the action's time when it did something or is a pastime to be seen, else a tick.
+local function stay(action: Action?, did: boolean, epoch: number): number
+	if action and action.hold then
+		return math.max(0, action.hold - epoch)
+	end
+	return if action and (did or VISUAL[action.kind]) then action.seconds else Config.Village.TickSeconds
+end
+
 local function set(inst: Instance, name: string, value: any)
 	if inst:GetAttribute(name) ~= value then
 		inst:SetAttribute(name, value)
@@ -499,6 +508,16 @@ local function show(session: Session, farm: Farm, epoch: number)
 		-- what it wears, JSON { hand?, head?, tail? } of gear ids (the slime card's three slots)
 		set(model, "Gear", HttpService:JSONEncode(slime.gear))
 		set(model, "Action", if actor and actor.action then actor.action.kind else "idle")
+		-- (a concert's crowd place, 1..; 0 otherwise: the clients' crowd wave goes along the places)
+		set(
+			model,
+			"ConcertSlot",
+			if actor
+					and actor.action
+					and actor.action.kind == "cheer"
+				then tonumber(string.sub(actor.action.spot, 7)) or 0
+				else 0
+		)
 		local area, slot, isReserve = working(farm, slime.id)
 		local phase, phaseStart, phaseEnd = "", 0, 0
 		if actor and actor.workPhase then
@@ -996,9 +1015,11 @@ local function advance(
 					did = applied
 				end)
 			end
-			release(session, id, action)
-			actor.finishAt = clock
-				+ (if action and (did or VISUAL[action.kind]) then action.seconds else Config.Village.TickSeconds)
+			-- (a concert's place stays claimed while the slime is in it; any other claim ends on arrival)
+			if not (action and action.hold) then
+				release(session, id, action)
+			end
+			actor.finishAt = clock + stay(action, did, epoch)
 		end
 	end
 end
@@ -1106,6 +1127,11 @@ local function think(
 	end
 	actor.action = action
 	actor.babyOnboard = action.kind == "walkBaby" and actor.current.id == "nursery"
+	-- The concert's performer goes up the bandstand's ramp: walked to its foot, then up to the drum's rim and in to the
+	-- middle (Spots: stage:foot, stage:edge, stage); off the stage it comes down the same way.
+	local foot, edge = session.spots["stage:foot"], session.spots["stage:edge"]
+	local climb = action.kind == "perform" and foot ~= nil and edge ~= nil
+	local onStage = actor.current.id == "stage" and foot ~= nil and edge ~= nil
 	local target = if seat then seat.spot else session.spots[action.spot] or session.spots.plaza
 	if action.spot == "player" and playerPoint then
 		target = {
@@ -1135,7 +1161,7 @@ local function think(
 		-- (where the partner will stand, not the end of its current leg: two slimes walking to each other met
 		-- on one point)
 		target = stopShort(actor.current, partner.route[#partner.route] or partner.current)
-	elseif action.spot ~= "player" and not seat then
+	elseif action.spot ~= "player" and not seat and not climb then
 		local order = 1
 		for otherId, other in session.actors do
 			local otherSpot = if other.action then session.spots[other.action.spot] else nil
@@ -1189,20 +1215,30 @@ local function think(
 	)
 	-- Off a seat: hop down to the ground in front of it first, then walk on from there.
 	local sittingOn = if string.sub(actor.current.id, 1, 5) == "seat:" then seatById(session, actor.current.id) else nil
-	if sittingOn and seat and sittingOn.spot.id == seat.spot.id then
+	if (sittingOn and seat and sittingOn.spot.id == seat.spot.id) or (onStage and climb) then
 		actor.route = {}
 	else
 		local seated = actor.current
 		if sittingOn then
 			actor.current = sittingOn.foot
+		elseif onStage then
+			actor.current = foot :: Spot
 		end
-		actor.route = route(session, actor, action, if seat then seat.foot else target, scale)
+		actor.route =
+			route(session, actor, action, if seat then seat.foot elseif climb then foot :: Spot else target, scale)
 		if seat then
 			table.insert(actor.route, seat.spot)
+		elseif climb then
+			table.insert(actor.route, edge :: Spot)
+			table.insert(actor.route, target)
 		end
 		if sittingOn then
 			actor.current = seated
 			table.insert(actor.route, 1, sittingOn.foot)
+		elseif onStage then
+			actor.current = seated
+			table.insert(actor.route, 1, foot :: Spot)
+			table.insert(actor.route, 1, edge :: Spot)
 		end
 	end
 	actor.lastRefresh = clock
@@ -1245,8 +1281,10 @@ local function think(
 			local _, applied = Brain.arrive(data, slime.id, action, epoch)
 			did = applied
 		end)
-		release(session, slime.id, action)
-		actor.finishAt = clock + (if did or VISUAL[action.kind] then action.seconds else Config.Village.TickSeconds)
+		if not action.hold then
+			release(session, slime.id, action)
+		end
+		actor.finishAt = clock + stay(action, did, epoch)
 		actor.from, actor.to = actor.current, actor.current
 		actor.carrying = false
 		actor.legStart, actor.legEnd = clock, clock

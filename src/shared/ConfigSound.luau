@@ -94,6 +94,7 @@ return {
 		["ui.tab"] = { Volume = 0.35 },
 		upgrade = { Volume = 0.6, Group = "Ui", Steady = true, Cooldown = 0.5 },
 		toast = { Volume = 0.35, Cooldown = 0.3 },
+		cheer = { Volume = 0.55, MaxDistance = 160, Cooldown = 2 },
 		page = { Volume = 0.45, Cooldown = 0.15 },
 	},
 
@@ -275,6 +276,9 @@ return {
 		mega = { 1848159249, 1837946107, 1836763514 },
 		-- Frontiers Underscore 130s, Heroic Combat 174s, Heroic Battle 108s
 		arena = { 1842961239, 1839526371, 1837222909 },
+		-- The bandstand's concert (near the stage while a show runs): Happy Moves 137s (dance pop), Count Me In (e) 104s
+		-- (indie dance), Sax'n Roll 179s (rock and roll)
+		concert = { 1842185278, 1837748133, 9043855320 },
 	},
 
 	-- Stingers: 3-12 s, orchestral.
@@ -374,6 +378,8 @@ return {
 
 	-- One-shot effects, short and dry unless noted.
 	Fx = {
+		-- The concert's crowd cheering at a peak of the show: Wrestling Crowd 1 5s, 4 4s, 6 5s, 3 4s
+		cheer = { 9120974911, 9120974402, 9120974515, 9120974378 },
 		-- Swings
 		-- Sword Swish 201, 301, Sword Whip 101, Whoosh Thick Quick 2, Swish Med High End Sharp Swords
 		["swing.sword"] = { 9119749044, 9119749139, 9119750537, 9120742716, 9126014082 },

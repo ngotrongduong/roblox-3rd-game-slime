@@ -650,6 +650,7 @@ DebugPresets.Menu = {
 		group = "Events",
 		items = {
 			{ id = "rainbow", text = "Rainbow Hour now", kind = "events" },
+			{ id = "concert", text = "Concert now", kind = "events" },
 			{ id = "welcome", text = "Welcome Back gift", kind = "farm" },
 		},
 	},

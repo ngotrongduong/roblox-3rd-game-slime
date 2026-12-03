@@ -1,5 +1,29 @@
 # Status
 
+## 2026-12-03 — The bandstand concert (the owner: "ok làm sân khấu nhạc đi … Chỉ có 1 slime lên biểu diễn và các slime còn lại sẽ cổ vũ … giới hạn tối đa là khoảng 10 con … chỉ những con không phải làm việc")
+
+Every 20 minutes (`Config.Concert`, a 3-minute show, the same clock on every server and client) one free slime climbs the
+bandstand's ramp and performs; up to ten free slimes stand in two rows before the ramp and cheer. Working slimes never
+come (the brain gives them their job first); a slime with an errand does the errand. Each claims its place (`stage`,
+`crowd:1..10`) until the show ends (`hold`), so there is one performer and never more than ten in the crowd.
+
+- The show: an intro, then five acts in turn, one 16-beat phrase each at 120 bpm (groove, spin, jump, wave, call and
+  answer), a finale and a bow (`shared/Concert`). The performer's and the crowd's motions follow the beat
+  (`SlimeMotion` perform / cheer: hops, spins, sways, the crowd's wave running down the rows, call-and-answer), and so do
+  their faces (`Config.Concert.Faces`: proud, wink, dare, laughing, loved; the crowd admiring, exciting, laughing).
+- The stage (`client/ConcertStage`): four stage lights under the bandstand's roof, two on the performer and two swept
+  over the crowd, colours changing on the beat, a glow on the stage; glitter on the big jumps, bubbles on the wave,
+  hearts over the crowd, the finale's bursts; the concert music (licensed APM tracks) and the crowd's cheers. Built only
+  near the stage and only while a show runs.
+- Debug menu: "Concert now".
+
+Seen in play (MapWork, village 40, 40 slimes): exactly 1 `perform` and 10 `cheer`, the performer on the stage's drum
+(y 4.3), the lights and music on, effects at the jumps and finale, then at the end the lights gone, the music back, no
+`perform`/`cheer` left. Shots `docs/areas/village-v2/review/concert-{crowd-night,stage-night,jump,finale,day}.jpg`.
+`CHECK OK` (`tests/spec/concert.luau`), `TYPES OK`.
+Not verified: the cheers heard (the cue's sound was not caught playing), a phone frame, the performer walking down the
+ramp after the show (routing only), the toned-down beams seen at night (seen by day).
+
 ## 2026-12-03 — Town Hall orders (the owner: "ok làm tòa thị chính đi", after the list of buildings with no job)
 
 The Town Hall stood for looks only. Now it takes **village orders**: each day three requests for goods the player

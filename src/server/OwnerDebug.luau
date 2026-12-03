@@ -15,6 +15,7 @@ local ArenaLadder = require(ReplicatedStorage.Shared.ArenaLadder)
 local ArenaPlay = require(ReplicatedStorage.Shared.ArenaPlay)
 local ArenaRules = require(ReplicatedStorage.Shared.ArenaRules)
 local ArenaSeason = require(ReplicatedStorage.Shared.ArenaSeason)
+local Concert = require(ReplicatedStorage.Shared.Concert)
 local Config = require(ReplicatedStorage.Shared.Config)
 local DebugPresets = require(ReplicatedStorage.Shared.DebugPresets)
 local Events = require(ReplicatedStorage.Shared.Events)
@@ -400,6 +401,9 @@ local function request(player: Player, data: any): { ok: boolean, text: string }
 		return moveTo(player, action)
 	elseif kind == "arena" then
 		return arenaDebug(player, action, data.args)
+	elseif kind == "events" and action == "concert" then
+		Concert.force(os.time())
+		return reply(true, "Concert on")
 	elseif kind == "events" then
 		Events.forceRainbow(os.time() + Config.Events.RainbowHour.Seconds)
 		return reply(true, "Rainbow Hour on")

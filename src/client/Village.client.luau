@@ -4,6 +4,7 @@ local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Concert = require(ReplicatedStorage.Shared.Concert)
 local Config = require(ReplicatedStorage.Shared.Config)
 local Layout = require(ReplicatedStorage.Shared.Layout)
 local HatchReveal = require(script.Parent.HatchReveal)
@@ -323,6 +324,9 @@ local function actionMotion(action: string, working: string): string?
 		return "swagger"
 	elseif action == "carryBox" or action == "carryKitchen" or action == "carryDish" or action == "carryEgg" then
 		return "proud"
+	elseif action == "perform" or action == "cheer" then
+		-- (the concert: moves on the show's beat, SlimeMotion)
+		return action
 	end
 	return nil
 end
@@ -619,6 +623,29 @@ local function animate(village: Village, entry: Entry, now: number)
 	elseif WorkMoves.training(entry.moves) then
 		WorkMoves.stopTrain(entry.moves)
 	end
+	-- The concert (Config.Concert): the crowd place it stands in, and the performer sliding along the stage's front while it
+	-- grooves and in the finale (across the way it faces the crowd).
+	local showStart = ReplicatedStorage:GetAttribute("ConcertStart")
+	local showing = type(showStart) == "number" and showStart > 0 and not moving
+	local concertAction = stringAttr(entry.config, "Action", "")
+	if actor then
+		actor.motion.slot = math.floor(number(entry.config, "ConcertSlot", 0))
+	end
+	if showing and concertAction == "perform" and entry.config:GetAttribute("Face") == true then
+		local act, beat, share = Concert.moment(now - (showStart :: number))
+		if act == "groove" or act == "finale" then
+			local toward = at(entry.config, "Face") - to
+			local flatToward = Vector3.new(toward.X, 0, toward.Z)
+			if flatToward.Magnitude > C.FacingThreshold then
+				local across = Vector3.new(-flatToward.Unit.Z, 0, flatToward.Unit.X)
+				local shift = across
+					* (math.sin(math.pi * 2 * (beat + share) / Config.Concert.PhraseBeats) * Config.Concert.SlideStuds)
+				drawFrom += shift
+				drawTo += shift
+				pos += shift
+			end
+		end
+	end
 	if actor then
 		SlimeActor.setTravel(actor, drawFrom, drawTo, start, finish, ghost, gait)
 		SlimeActor.setSeated(actor, entry.config:GetAttribute("Seated") == true)
@@ -636,7 +663,14 @@ local function animate(village: Village, entry: Entry, now: number)
 		then "sad"
 		else if not moving and action == "eat"
 			then "eating"
-			else if not moving and action == "sleep" then "sleep" else emotion
+			else if not moving and action == "sleep"
+				then "sleep"
+				else if showing and (action == "perform" or action == "cheer")
+					then Concert.face(
+						if action == "perform" then 0 else math.floor(number(entry.config, "ConcertSlot", 1)),
+						now - (showStart :: number)
+					)
+					else emotion
 	if actor then
 		local phaseKey = if busy then phase .. "|" .. working else phase
 		if entry.lastEmotion ~= face or entry.lastAction ~= action or entry.lastPhase ~= phaseKey then

@@ -513,6 +513,35 @@ function Spots.build(plotNumber: number, plot: Instance?): { [string]: Spot }
 		end
 	end
 
+	-- The bandstand's concert (Config.Concert), while the bandstand stands (its solids, VillageCivic): the performer's place
+	-- on the drum, StageForward from its middle toward the ramp, facing out the way its ramp runs; the way up (the drum's rim at the ramp's top, the ramp's
+	-- foot on the ground); and the crowd's places on the ground before the ramp, each facing the stage. Not settled like the
+	-- rest: the stage is ON a solid, and the crowd's places are measured clear of the bandstand's pots and lamp.
+	local floor = if village then village:FindFirstChild("BandstandFloor", true) else nil
+	local ramp = if village then village:FindFirstChild("BandstandSteps", true) else nil
+	if floor and ramp and floor:IsA("BasePart") and ramp:IsA("BasePart") then
+		local CC = Config.Concert
+		local ground = floor.Position.Y - floor.Size.X / 2
+		local drum = Vector3.new(floor.Position.X, ground + floor.Size.X, floor.Position.Z)
+		local out = Vector3.new(ramp.Position.X - drum.X, 0, ramp.Position.Z - drum.Z).Unit
+		local across = Vector3.new(-out.Z, 0, out.X)
+		local foot = Vector3.new(ramp.Position.X, ground, ramp.Position.Z) + out * (ramp.Size.Z / 2 + CC.FootOut)
+		local edge = drum + out * (floor.Size.Y / 2 - CC.EdgeInset)
+		local facing = drum + out * 30
+		result.stage = plain("stage", "plaza", drum + out * CC.StageForward)
+		result.stage.fx, result.stage.fy, result.stage.fz = facing.X, facing.Y, facing.Z
+		result["stage:edge"] = plain("stage:edge", "plaza", edge)
+		result["stage:foot"] = plain("stage:foot", "plaza", foot)
+		for k, place in CC.Crowd do
+			local at = foot + across * place[1] + out * place[2]
+			local spot = plain("crowd:" .. k, "plaza", at)
+			spot.fx, spot.fy, spot.fz = drum.X, drum.Y, drum.Z
+			result[spot.id] = spot
+		end
+		found += 1
+		table.insert(foundNames, "stage and " .. #CC.Crowd .. " crowd (bandstand)")
+	end
+
 	-- World markers can be added later without changing brain destinations.
 	if plot then
 		print(Config.LogPrefix, "village spots found:", found, table.concat(foundNames, ", "))

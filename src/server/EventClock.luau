@@ -4,6 +4,7 @@
 -- starts (the client counts down with workspace:GetServerTimeNow()).
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Concert = require(ReplicatedStorage.Shared.Concert)
 local Config = require(ReplicatedStorage.Shared.Config)
 local Events = require(ReplicatedStorage.Shared.Events)
 
@@ -28,6 +29,20 @@ local function track(attribute: string, name: string, current: (number) -> (bool
 	end
 end
 
+-- The bandstand's concert (shared/Concert): ConcertStart / ConcertEnd, the running show's server times, 0 between shows;
+-- the clients play the show from them, all in step.
+local function concert()
+	local on, into, endsAt = Concert.clock(os.time())
+	local start = if on then endsAt - Config.Concert.ShowSeconds else 0
+	if ReplicatedStorage:GetAttribute("ConcertStart") ~= start then
+		if on then
+			print(Config.LogPrefix, "events: concert started", into, "s ago (until " .. endsAt .. ")")
+		end
+		ReplicatedStorage:SetAttribute("ConcertStart", start)
+		ReplicatedStorage:SetAttribute("ConcertEnd", if on then endsAt else 0)
+	end
+end
+
 function EventClock.start()
 	local rainbow = track("RainbowUntil", "Rainbow Hour", Events.rainbow :: any)
 	local fast = track("FastHatchUntil", "Fast Hatch", Events.fastHatch)
@@ -35,6 +50,7 @@ function EventClock.start()
 		while true do
 			rainbow()
 			fast()
+			concert()
 			task.wait(1)
 		end
 	end)

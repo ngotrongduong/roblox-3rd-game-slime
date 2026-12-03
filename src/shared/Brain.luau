@@ -1,6 +1,7 @@
 --!strict
 -- Pure, deterministic smart-object choices. Only arrival applies resources or friendship.
 local Breeding = if script then require(script.Parent.Breeding) else require("./Breeding")
+local Concert = if script then require(script.Parent.Concert) else require("./Concert")
 local Config = if script then require(script.Parent.Config) else require("./Config")
 local FarmState = if script then require(script.Parent.FarmState) else require("./FarmState")
 local Food = if script then require(script.Parent.Food) else require("./Food")
@@ -44,6 +45,9 @@ export type Action = {
 	-- Which load of a waiting pile this courier takes (1 = the first CarryAmount items, 2 = the next...), so several
 	-- free slimes can share one full bin instead of one carrying while the others look on.
 	batch: number?,
+	-- A concert's place (perform, cheer): kept, with its claim, until this server time (the show's end), however late
+	-- the slime got there.
+	hold: number?,
 }
 
 local Brain = {}
@@ -62,6 +66,8 @@ function Brain.reservationKeys(action: Action): { string }
 		return { "egg:" .. action.eggId, action.spot }
 	elseif action.kind == "feedBaby" and action.partner then
 		return { "baby:" .. action.partner }
+	elseif action.kind == "perform" or action.kind == "cheer" then
+		return { action.spot }
 	end
 	return {}
 end
@@ -357,6 +363,25 @@ function Brain.choose(farm: Farm, slimeId: string, ctx: Context, now: number, rn
 					a2.partner = other
 					offer(a2, "social", Config.Brain.SocialScore)
 				end
+			end
+		end
+	end
+	-- The bandstand's concert (Config.Concert): while a show runs, one free slime takes the stage and the first free crowd
+	-- place is offered; each keeps its place until the show ends. (A worker never gets here: only free slimes come.)
+	local on, _, endsAt = Concert.clock(now)
+	if on and endsAt - now >= Config.Concert.LastCallSeconds and ctx.spots and ctx.spots.stage then
+		local function show(kind: string, spot: string, emotion: string): Action
+			local a = make(kind, spot, emotion)
+			a.seconds = endsAt - now
+			a.hold = endsAt
+			return a
+		end
+		offer(show("perform", "stage", "proud"), "play", Config.Concert.PerformScore)
+		for k = 1, #Config.Concert.Crowd do
+			local a = show("cheer", "crowd:" .. k, "exciting")
+			if (ctx.spots :: any)[a.spot] and unclaimed(ctx, slimeId, a) then
+				offer(a, "play", Config.Concert.CheerScore)
+				break
 			end
 		end
 	end
