@@ -33,7 +33,6 @@ local VillageCivic = require(script.Parent.VillageCivic)
 local VillageFarm = require(script.Parent.VillageFarm)
 local VillageGreenery = require(script.Parent.VillageGreenery)
 local VillagePlan = require(game:GetService("ReplicatedStorage").Shared.VillagePlan)
-local ServerStorage = game:GetService("ServerStorage")
 local Config = require(game:GetService("ReplicatedStorage").Shared.Config)
 local NoticeBoard = require(game:GetService("ReplicatedStorage").Shared.NoticeBoard)
 
@@ -257,77 +256,6 @@ end
 function VillageStages.tierName(level: number): string
 	local _, _, tiers = VillageStages.state(level)
 	return TIERS[tiers[1]].name
-end
-
--- An ivy vine climbing a wall from the ground: `face` stands at the wall's face at its foot, its
--- front away from the wall. A wandering stem with two side branches, the kit's ivy leaf along them
--- by turns either side, smaller as it climbs (the owner, 2026-10-28: the vine made of green slabs
--- was not pretty). The leaf is one generated mesh shared by every copy.
-local function ivyVine(parent: Instance, face: CFrame, height: number, seed: number)
-	local kit = ServerStorage:FindFirstChild("PropKit")
-	if not kit then
-		local bundle = ServerStorage:FindFirstChild("Kit")
-		kit = bundle and bundle:FindFirstChild("PropKit")
-	end
-	local src = kit and kit:FindFirstChild("IvyLeaf")
-	local leaf = src and src:FindFirstChildWhichIsA("BasePart", true)
-	if not leaf then
-		return
-	end
-	local stemColour = Color3.fromRGB(92, 104, 58)
-	local rng = Random.new(seed)
-	local function stem(a: Vector3, b: Vector3, thick: number)
-		local p = part(
-			parent,
-			"IvyStem",
-			Vector3.new(thick, thick, (b - a).Magnitude + thick),
-			face * CFrame.lookAt((a + b) / 2, b),
-			stemColour,
-			Enum.Material.SmoothPlastic
-		)
-		p.CanCollide = false
-		p.CastShadow = false
-	end
-	local function leafAt(at: Vector3, size: number, turn: number)
-		local l = leaf:Clone() :: BasePart
-		l.Name = "IvyLeaf"
-		l.Size = leaf.Size * (size / math.max(leaf.Size.X, leaf.Size.Y))
-		l.CFrame = face * CFrame.new(at) * CFrame.Angles(rng:NextNumber(-0.25, 0.25), 0, turn)
-		l.Anchored = true
-		l.CanCollide = false
-		l.CanTouch = false
-		l.CanQuery = false
-		l.CastShadow = false
-		l.Parent = parent
-	end
-	-- the stems: points up the wall (x across, y up, z out from the face)
-	local function climb(from: Vector3, dir: Vector3, len: number, thick: number, leafSize: number)
-		local steps = math.max(2, math.floor(len / 1.15))
-		local p = from
-		for j = 1, steps do
-			local t = j / steps
-			local q = from + dir * len * t + Vector3.new(math.sin(t * 5 + seed) * 0.35, 0, 0)
-			q = Vector3.new(q.X, q.Y, -0.12)
-			stem(p, q, thick * (1 - t * 0.5))
-			-- (a pair of leaves at every step, one either side, the upper one smaller)
-			for _, side in { -1, 1 } do
-				local up = if (j + side) % 4 == 0 then 0.35 else 0
-				leafAt(
-					q + Vector3.new(side * rng:NextNumber(0.5, 0.8), 0.1 + up, -0.1),
-					leafSize * (1.05 - t * 0.4) * rng:NextNumber(0.85, 1.15) * (1 - up),
-					side * rng:NextNumber(0.3, 0.9)
-				)
-			end
-			p = q
-		end
-	end
-	climb(Vector3.new(0, 0, -0.12), Vector3.new(0.08, 1, 0).Unit, height, 0.3, 2.1)
-	climb(Vector3.new(0.1, height * 0.25, -0.12), Vector3.new(-0.8, 1, 0).Unit, height * 0.5, 0.22, 1.8)
-	climb(Vector3.new(0, height * 0.45, -0.12), Vector3.new(0.85, 1, 0).Unit, height * 0.45, 0.2, 1.7)
-	-- a few leaves at its root
-	for k = -1, 1 do
-		leafAt(Vector3.new(k * 0.8, 0.6, -0.2), 2, k * 0.9)
-	end
 end
 
 local function dirOf(degrees: number): Vector3
@@ -750,7 +678,7 @@ function VillageStages.build(village: Instance, frame: CFrame, level: number): M
 	end
 
 	-- ===== 3, 4, 5 the fence and the main gate, each era's own (VillageWalls) =====
-	VillageWalls.build(m, frame, era, tiers, { glow = glow, ivy = ivyVine })
+	VillageWalls.build(m, frame, era, tiers, { glow = glow, ivy = VillageCivic.ivy })
 
 	-- ===== the farm land: the pasture, the orchard, the field (VillageFarm, the owner's site plan) =====
 	VillageFarm.build(m, frame, era, s)

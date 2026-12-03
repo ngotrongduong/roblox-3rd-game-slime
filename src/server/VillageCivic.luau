@@ -16,6 +16,8 @@ local Granary = require(script.Parent.Granary)
 local PantryStages = require(script.Parent.PantryStages)
 local VillageGreenery = require(script.Parent.VillageGreenery)
 
+local ServerStorage = game:GetService("ServerStorage")
+
 local VillageCivic = {}
 
 local P = Config.VillagePlan
@@ -38,6 +40,7 @@ local BENCH_HEIGHT = { 1.8, 2.7, 2.7, 2.7, 2.8 }
 local BENCH_FOOT = { 4.4, 4.4, 4.4, 5.2, 4.4 }
 local LAMPS = { "PropLampWood", "PropLampPainted", "PropLampStone", "PropLampTech", "PropLampRoyal" }
 local LAMP_HEIGHT = { 8.6, 9, 9.2, 9.6, 10 }
+local BEDS = { "PropPlanterWood", "PropPlanterRiveted", "PropPlanterStone", "PropPlanterCrown", "PropPlanterRoyal" }
 
 -- The colours: a slot's colour and material an era, from the landmarks' looks. Shiny plastic becomes plaster.
 local function matte(m: Enum.Material?, fallback: Enum.Material): Enum.Material
@@ -219,6 +222,104 @@ function VillageCivic.festoon(
 end
 
 -- the model's extents in its own frame `spot` (x across, y up, z front to back)
+-- An ivy vine climbing a wall from the ground: `face` stands at the wall's face at its foot, its
+-- front away from the wall. A wandering stem with two side branches, the kit's ivy leaf along them
+-- by turns either side, smaller as it climbs (the owner, 2026-10-28: the vine made of green slabs
+-- was not pretty). The leaf is one generated mesh shared by every copy. (The village walls' and the Inn's.)
+function VillageCivic.ivy(parent: Instance, face: CFrame, height: number, seed: number)
+	local kit = ServerStorage:FindFirstChild("PropKit")
+	if not kit then
+		local bundle = ServerStorage:FindFirstChild("Kit")
+		kit = bundle and bundle:FindFirstChild("PropKit")
+	end
+	local src = kit and kit:FindFirstChild("IvyLeaf")
+	local leaf = src and src:FindFirstChildWhichIsA("BasePart", true)
+	if not leaf then
+		return
+	end
+	local stemColour = Color3.fromRGB(92, 104, 58)
+	local rng = Random.new(seed)
+	local function stem(a: Vector3, b: Vector3, thick: number)
+		local p = PantryStages.part(
+			parent,
+			"IvyStem",
+			Vector3.new(thick, thick, (b - a).Magnitude + thick),
+			face * CFrame.lookAt((a + b) / 2, b),
+			stemColour,
+			Enum.Material.SmoothPlastic
+		)
+		p.CanCollide = false
+		p.CastShadow = false
+	end
+	local function leafAt(at: Vector3, size: number, turn: number)
+		local l = leaf:Clone() :: BasePart
+		l.Name = "IvyLeaf"
+		l.Size = leaf.Size * (size / math.max(leaf.Size.X, leaf.Size.Y))
+		l.CFrame = face * CFrame.new(at) * CFrame.Angles(rng:NextNumber(-0.25, 0.25), 0, turn)
+		l.Anchored = true
+		l.CanCollide = false
+		l.CanTouch = false
+		l.CanQuery = false
+		l.CastShadow = false
+		l.Parent = parent
+	end
+	-- the stems: points up the wall (x across, y up, z out from the face)
+	local function climb(from: Vector3, dir: Vector3, len: number, thick: number, leafSize: number)
+		local steps = math.max(2, math.floor(len / 1.15))
+		local p = from
+		for j = 1, steps do
+			local t = j / steps
+			local q = from + dir * len * t + Vector3.new(math.sin(t * 5 + seed) * 0.35, 0, 0)
+			q = Vector3.new(q.X, q.Y, -0.12)
+			stem(p, q, thick * (1 - t * 0.5))
+			-- (a pair of leaves at every step, one either side, the upper one smaller)
+			for _, side in { -1, 1 } do
+				local up = if (j + side) % 4 == 0 then 0.35 else 0
+				leafAt(
+					q + Vector3.new(side * rng:NextNumber(0.5, 0.8), 0.1 + up, -0.1),
+					leafSize * (1.05 - t * 0.4) * rng:NextNumber(0.85, 1.15) * (1 - up),
+					side * rng:NextNumber(0.3, 0.9)
+				)
+			end
+			p = q
+		end
+	end
+	climb(Vector3.new(0, 0, -0.12), Vector3.new(0.08, 1, 0).Unit, height, 0.3, 2.1)
+	climb(Vector3.new(0.1, height * 0.25, -0.12), Vector3.new(-0.8, 1, 0).Unit, height * 0.5, 0.22, 1.8)
+	climb(Vector3.new(0, height * 0.45, -0.12), Vector3.new(0.85, 1, 0).Unit, height * 0.45, 0.2, 1.7)
+	-- a few leaves at its root
+	for k = -1, 1 do
+		leafAt(Vector3.new(k * 0.8, 0.6, -0.2), 2, k * 0.9)
+	end
+end
+
+-- An iron eye a cord hangs from: a short dark bolt out of a member's face (`spot` on the face, looking out of it) and a
+-- ring on its end. Returns the ring's middle, where the cord ends.
+local function eye(m: Instance, spot: CFrame): Vector3
+	local bolt = PantryStages.part(
+		m,
+		"FestoonEye",
+		Vector3.new(0.14, 0.14, 0.6),
+		spot * CFrame.new(0, 0, -0.15),
+		C(48, 46, 44),
+		Mat.Metal
+	)
+	local ring = PantryStages.part(
+		m,
+		"FestoonEye",
+		Vector3.new(0.3, 0.3, 0.3),
+		spot * CFrame.new(0, 0, -0.45),
+		C(48, 46, 44),
+		Mat.Metal
+	) :: Part
+	ring.Shape = Enum.PartType.Ball
+	for _, p in { bolt, ring } do
+		p.CanCollide = false
+		p.CastShadow = false
+	end
+	return ring.Position
+end
+
 local function extents(model: Model, spot: CFrame): (Vector3, Vector3)
 	local lo, hi = Vector3.one * math.huge, -Vector3.one * math.huge
 	for _, p in model:GetDescendants() do
@@ -312,7 +413,7 @@ function VillageCivic.build(m: Instance, frame: CFrame, eraOf: (number) -> numbe
 			local bar = VillageCivic.bar(frame)
 			local I = Config.Inn
 			m:SetAttribute("InnEra", era) -- (server/Inn seats the guests on the bar that stands)
-			local barModel = BreedingStages.wear(m, bar, era, `InnBar{era}`, 0, 0, 0, 0, I.Scale, BAR_PALETTE)
+			BreedingStages.wear(m, bar, era, `InnBar{era}`, 0, 0, 0, 0, I.Scale, BAR_PALETTE)
 			solid(
 				m,
 				"InnBarCounter",
@@ -354,15 +455,47 @@ function VillageCivic.build(m: Instance, frame: CFrame, eraOf: (number) -> numbe
 				or PantryStages.place(m, at(w / 2 + 1.8, 10), "CrateStack", 0, 0, 2.6, 2.4)
 			local _ = PantryStages.place(m, at(w / 2 + 1.6, 12.6), "Barrel_Oak", 0, 0, 2.6, 2.6)
 				or PantryStages.place(m, at(w / 2 + 1.6, 12.6), "WoodBarrel", 0, 0, 2.6, 2.6)
-			-- string lights from the bar's two back corners (its roof is highest there, every era) to the Inn's floor beam
-			-- either side of its door (nothing over the way in), high over the ring road
-			if barModel then
-				local blo, bhi = extents(barModel, bar)
-				for j, x in { blo.X + 1, bhi.X - 1 } do
-					local from = bar:PointToWorldSpace(Vector3.new(x, bhi.Y - 1, bhi.Z - 0.5))
-					local to = at(I.Festoon[j], I.FestoonFront).Position + Vector3.new(0, I.FestoonHeight, 0)
-					VillageCivic.festoon(m, from, to, I.FestoonSag, BAR_BULBS, j, true)
+			-- greenery (the owner, 2026-12-03: "thêm vài chậu cây, bồn hoa, hoa cỏ dây leo"), all real size: ivy 4.2 m
+			-- up each of the Inn's side walls near its front, a raised flower bed (1 m high, 1.5 m long) along each side
+			-- wall past the firewood and the crates; at the bar two beds against its back with ivy 1.9 m up the back
+			-- wall over them (no wall in the first era: no ivy), and two flower pots (0.9 m) at its other end
+			for _, sx in { -1, 1 } do
+				VillageCivic.ivy(m, at(sx * I.InnWall, 6) * CFrame.Angles(0, -sx * math.pi / 2, 0), 12, 7 + sx)
+				PantryStages.place(
+					m,
+					at(sx * (I.InnWall + 1.5), if sx < 0 then 21 else 18),
+					BEDS[era],
+					0,
+					0,
+					2.86,
+					3,
+					nil,
+					true
+				)
+				local back = bar * CFrame.new(sx * math.abs(I.FestoonBar[era][1][1]) * 0.45, 0, I.BarBack[era])
+				PantryStages.place(
+					m,
+					back * CFrame.new(0, 0, 1.45) * CFrame.Angles(0, math.pi, 0),
+					BEDS[era],
+					0,
+					0,
+					2.86,
+					4.3
+				)
+				if era > 1 then
+					VillageCivic.ivy(m, back * CFrame.Angles(0, math.pi, 0), 5.5, 11 + sx)
 				end
+			end
+			for _, z in { 1.2, 5.8 } do
+				PantryStages.place(m, bar * CFrame.new(-(e + 2.4), 0, z), POTS[era], 0, 0, 2.6, 2.4)
+			end
+			-- string lights from the bar's two back corner posts to the Inn's floor beam either side of its door (nothing
+			-- over the way in), high over the ring road; each end hangs on an iron eye screwed into its member
+			for j, x in I.Festoon do
+				local post = I.FestoonBar[era][j]
+				local from = eye(m, bar * CFrame.new(post[1], post[2], post[3]) * CFrame.Angles(0, math.pi, 0))
+				local to = eye(m, at(x, I.FestoonFront) * CFrame.new(0, I.FestoonHeight, 0))
+				VillageCivic.festoon(m, from, to, I.FestoonSag, BAR_BULBS, j, true)
 			end
 		end
 	end

@@ -49,6 +49,13 @@ plan in four slices: the token, the rules, the server and guests, then the bar t
   camera, eras 1-5 (`review/inn-festoon-era1..5.jpg`): lowest bulb 4.9 m. `scale-checker`: `SCALE OK`. `CHECK OK`
   (1012 tests), `TYPES OK`.
   Shots: `docs/areas/village-v2/review/inn-decor-*.jpg`.
+- **The lights fixed, and greenery (2026-12-03, the owner: "dây đèn lơ lửng trong không khí"; "thêm vài chậu cây, bồn
+  hoa, hoa cỏ dây leo").** Each strand now ends on an iron eye screwed into a real member: the bar's back corner posts
+  (measured by rays on every era, `Config.Inn.FestoonBar`) and the Inn's riveted floor beam (3.7 m up); lowest bulb
+  2.9 m. Ivy up the Inn's side walls and the bar's back wall, 1 m flower beds, 0.9 m pots at the bar's end
+  (`VillageCivic.ivy`, moved from `VillageStages`). Seen in play, eras 1-5, side view and game camera
+  (`review/inn-festoon-fix-era1..5.jpg`, `inn-greenery-*.jpg`). `prop_scale` era 1 and 5: beds 0.9-1.1 m, pots
+  0.8-0.9 m; `scale-checker`: `SCALE OK`. `CHECK OK` (1012 tests), `TYPES OK`.
 - **The bar 1.5x and on the grass (2026-12-03, the owner: "kích thước hơi nhỏ so với kích thước của slime, có thể tăng
   thêm khoảng 50%", then "có thể bỏ nền gạch dưới chân, chỉ cần quầy bar và ghế ngồi thôi").** `Config.Inn.Scale = 1.5`
   grows the bar, its counter's solid, the seats and the recruit's step together (every number stays the real one).

@@ -4439,12 +4439,28 @@ Config.Inn = {
 	-- how far the bar reaches on its +x side by era (studs before Scale, from the Blender log): its barrels and lamp
 	-- stand past it
 	BarEnd = { 6.0, 6.6, 9.2, 9.8, 11.1 },
-	-- the string lights from the bar's back corners to the Inn (the owner, 2026-12-03): where they meet the Inn's floor
-	-- beam across its front (studs from its middle, either side of the door), the beam's height and face, the cords' sag
-	Festoon = { -6, 15 },
-	FestoonHeight = 16.4,
-	FestoonFront = -1.7,
+	-- the string lights from the bar's back corner posts to the Inn (the owner, 2026-12-03; then: "dây đèn lơ lửng
+	-- trong không khí", each end now on an iron eye in a real member): where they meet the Inn's floor beam across its
+	-- front (studs from its middle, either side of the door), the beam's height and face, the cords' sag; and on the bar,
+	-- an era's two posts' back faces just under the beam over them (x, y, z in the bar's frame, measured by rays on each
+	-- era's model at its 1.5x; era 4's steel frame is not quite even)
+	-- (the riveted floor beam between the storeys, 10.1-10.9 up, face -2.07 to -2.22: either side of the porch roof,
+	-- clear of the bay window's roof on the left; 16.4 up they had landed on the upper storey's plaster by a window)
+	Festoon = { 0.5, 13.5 },
+	FestoonHeight = 10.5,
+	FestoonFront = -2.15,
 	FestoonSag = 1.5,
+	FestoonBar = {
+		{ { -7, 9.8, 7.68 }, { 7, 9.8, 7.68 } },
+		{ { -8.8, 10.9, 7.62 }, { 8.8, 10.9, 7.62 } },
+		{ { -10.6, 10.8, 8.27 }, { 10.6, 10.8, 8.27 } },
+		{ { -12.4, 10.2, 7.7 }, { 12.2, 9.7, 7.64 } },
+		{ { -14, 11.8, 8.3 }, { 14, 11.8, 8.3 } },
+	},
+	-- the greenery round them (the owner, 2026-12-03): the Inn's side walls (studs from its middle, every era) and the
+	-- bar's back wall an era (its back face in the bar's frame; the first era's bar is open between its posts)
+	InnWall = 15.75,
+	BarBack = { 7.7, 8.7, 8.7, 8.7, 8.6 },
 	-- Where the guests sit, by the Inn's era: { x, y, z, face } in the bar's frame (x across, y the seat's top over the
 	-- ground, z towards the Inn: guests at -z; face in degrees, the way the guest looks = (sin, cos): 0 the counter, 90 /
 	-- -90 across to a table), from art/models/granary/blender/innbar_seats.txt. The first `count` seats are used.

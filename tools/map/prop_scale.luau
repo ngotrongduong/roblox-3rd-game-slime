@@ -24,6 +24,8 @@ local SIZES: { { any } } = {
 	{ "PottedTree", 1.8, 3.2 }, -- (a young fruit tree in a tub, indoors)
 	{ "BushPot", 1, 2.2 },
 	{ "PotGroup", 0.4, 1.3 },
+	{ "PropPotUrn", 0.7, 1.4 }, -- (a garden urn on its foot)
+	{ "PropPot", 0.5, 1.1 }, -- (a big patio flower pot)
 	{ "PottingBench", 1.5, 2.3 },
 	{ "GardenTools", 1.6, 2.4 },
 	{ "VineTrellis", 1.6, 3 },
